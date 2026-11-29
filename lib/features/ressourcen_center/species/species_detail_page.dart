@@ -12,6 +12,7 @@ import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/dialogs/delete_dialog.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
+import 'package:birdbreeder/theme/app_surfaces.dart';
 
 @RoutePage(name: 'SpeciesDetailRoute')
 class SpeciesDetailPage extends StatelessWidget {
@@ -126,11 +127,7 @@ class SpeciesDetailPage extends StatelessWidget {
                   else
                     Container(
                       height: 300,
-                      decoration: BoxDecoration(
-                        color: cs.surface,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: cs.outlineVariant),
-                      ),
+                      decoration: AppSurfaces.card(context),
                       child: ListView.builder(
                         itemCount: birds.length,
                         itemBuilder: (context, i) {
@@ -186,11 +183,7 @@ class SpeciesDetailPage extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(vertical: 22),
-      decoration: BoxDecoration(
-        color: cs.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: cs.outlineVariant),
-      ),
+      decoration: AppSurfaces.card(context),
       child: Text(
         label,
         textAlign: TextAlign.center,
@@ -269,11 +262,7 @@ class _LifecycleCard extends StatelessWidget {
     final speciesTr = context.tr.species;
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
-      decoration: BoxDecoration(
-        color: cs.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: cs.outlineVariant),
-      ),
+      decoration: AppSurfaces.card(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

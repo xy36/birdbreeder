@@ -15,6 +15,7 @@ typedef RunningBrood = ({
   BreedingPair? pair,
   int day,
   int eggCount,
+  int? incubationDays,
 });
 
 /// What the "Today" page shows, computed from the raw resources.
@@ -29,6 +30,7 @@ class HomeSummary {
     required this.eggsIncubating,
     required this.monthNet,
     required this.expectedHatches,
+    required this.hatchesThisWeek,
     required this.runningBroods,
   });
 
@@ -65,6 +67,9 @@ class HomeSummary {
     String? speciesOf(Egg egg) =>
         egg.speciesId ?? birdsById[pairOf(egg)?.motherId]?.speciesId;
 
+    int? incubationOf(BreedingPair? pair) =>
+        incubationBySpecies[birdsById[pair?.motherId]?.speciesId];
+
     final hatches = <ExpectedHatch>[
       for (final egg in incubating)
         if (incubationBySpecies[speciesOf(egg)] case final days?)
@@ -83,6 +88,7 @@ class HomeSummary {
             pair: pairsById[brood.breedingPair],
             day: today.difference(_dateOnly(brood.start!)).inDays + 1,
             eggCount: resources.eggs.where((e) => e.broodId == brood.id).length,
+            incubationDays: incubationOf(pairsById[brood.breedingPair]),
           ),
     ]..sort((a, b) => b.brood.start!.compareTo(a.brood.start!));
 
@@ -96,6 +102,8 @@ class HomeSummary {
       eggsIncubating: incubating.length,
       monthNet: _monthNet(resources, now),
       expectedHatches: hatches,
+      hatchesThisWeek:
+          hatches.where((h) => h.date.difference(today).inDays < 7).length,
       runningBroods: running,
     );
   }
@@ -111,7 +119,13 @@ class HomeSummary {
   /// Incubating eggs whose species has an incubation period, soonest first.
   final List<ExpectedHatch> expectedHatches;
 
+  /// Expected hatches due within the next seven days, overdue ones included.
+  final int hatchesThisWeek;
+
   /// Broods that have started and not ended, newest first.
+  ///
+  /// `incubationDays` is the incubation period of the mother's species, so
+  /// the day count can be shown as progress; null when it is unknown.
   final List<RunningBrood> runningBroods;
 
   static bool _isIncubating(Egg egg) =>

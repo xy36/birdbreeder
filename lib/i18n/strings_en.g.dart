@@ -98,6 +98,8 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsSnackbarsEn snackbars = _TranslationsSnackbarsEn._(_root);
   @override
   late final _TranslationsHomeEn home = _TranslationsHomeEn._(_root);
+  @override
+  late final _TranslationsCalendarEn calendar = _TranslationsCalendarEn._(_root);
 }
 
 // Path: app
@@ -378,6 +380,8 @@ class _TranslationsCagesEn extends TranslationsCagesDe {
   late final _TranslationsCagesFiltersEn filters = _TranslationsCagesFiltersEn._(_root);
   @override
   late final _TranslationsCagesTypesEn types = _TranslationsCagesTypesEn._(_root);
+  @override
+  String brood_day({required Object Day}) => 'Brood · day ${Day}';
 }
 
 // Path: species
@@ -1335,6 +1339,39 @@ class _TranslationsHomeEn extends TranslationsHomeDe {
   late final _TranslationsHomeBroodsEn broods = _TranslationsHomeBroodsEn._(_root);
   @override
   late final _TranslationsHomeEmptyEn empty = _TranslationsHomeEmptyEn._(_root);
+  @override
+  late final _TranslationsHomeHeroEn hero = _TranslationsHomeHeroEn._(_root);
+}
+
+// Path: calendar
+class _TranslationsCalendarEn extends TranslationsCalendarDe {
+  _TranslationsCalendarEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Breeding calendar';
+  @override
+  String get hatch => 'Hatch expected';
+  @override
+  String get fledge => 'Fledging expected';
+  @override
+  String get today => 'Today';
+  @override
+  String get tomorrow => 'Tomorrow';
+  @override
+  String get overdue => 'Overdue';
+  @override
+  String get set_status => 'Set status';
+  @override
+  String get show_all => 'All dates';
+  @override
+  String get day_empty => 'Nothing is due on this day.';
+  @override
+  late final _TranslationsCalendarEmptyEn empty = _TranslationsCalendarEmptyEn._(_root);
 }
 
 // Path: finances.categories
@@ -2022,6 +2059,8 @@ class _TranslationsCagesFiltersEn extends TranslationsCagesFiltersDe {
   String get quarantine => 'Quarantine';
   @override
   String get empty => 'Empty';
+  @override
+  String get breeding => 'Brood running';
 }
 
 // Path: cages.types
@@ -3718,6 +3757,10 @@ class _TranslationsHomeHatchesEn extends TranslationsHomeHatchesDe {
         one: '${Count} day overdue',
         other: '${Count} days overdue',
       );
+  @override
+  String get calendar => 'Calendar';
+  @override
+  String get tomorrow => 'tomorrow';
 }
 
 // Path: home.broods
@@ -3739,6 +3782,8 @@ class _TranslationsHomeBroodsEn extends TranslationsHomeBroodsDe {
         one: '${Count} egg',
         other: '${Count} eggs',
       );
+  @override
+  String progress({required Object Day, required Object Total}) => 'Day ${Day} of ${Total}';
 }
 
 // Path: home.empty
@@ -3756,6 +3801,38 @@ class _TranslationsHomeEmptyEn extends TranslationsHomeEmptyDe {
   String get body => 'Start a brood for a breeding pair and you will see here when the chicks are due.';
   @override
   String get action => 'Go to breedings';
+}
+
+// Path: home.hero
+class _TranslationsHomeHeroEn extends TranslationsHomeHeroDe {
+  _TranslationsHomeHeroEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String hatches_week({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${Count} chick this week',
+        other: '${Count} chicks this week',
+      );
+}
+
+// Path: calendar.empty
+class _TranslationsCalendarEmptyEn extends TranslationsCalendarEmptyDe {
+  _TranslationsCalendarEmptyEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'No dates yet';
+  @override
+  String get body => 'Once eggs are recorded and the species has incubation and fledging periods, hatch and fledge dates appear here.';
 }
 
 // Path: finances.categories.filters
@@ -4281,6 +4358,8 @@ class _TranslationsBirdSectionsParentEn extends TranslationsBirdSectionsParentDe
   String get title => 'Parents';
   @override
   String get sub_title => 'Information about the bird\'s parents';
+  @override
+  String get full_pedigree => 'View full pedigree';
 }
 
 // Path: bird.sections.breeder

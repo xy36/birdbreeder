@@ -25,10 +25,10 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color statusInfo;
 
   static const AppColors light = AppColors(
-    income: Color(0xff2e7d32),
+    income: Color(0xff2e6b3f),
     expense: Color(0xffc62828),
-    sexMale: Color(0xff1976d2),
-    sexFemale: Color(0xffd81b60),
+    sexMale: Color(0xff2f5d9e),
+    sexFemale: Color(0xffa3385e),
     sexUnknown: Color(0xff616161),
     statusSuccess: Color(0xff2e7d32),
     statusWarning: Color(0xffed6c02),
@@ -39,8 +39,8 @@ class AppColors extends ThemeExtension<AppColors> {
   static const AppColors dark = AppColors(
     income: Color(0xff81c784),
     expense: Color(0xffef9a9a),
-    sexMale: Color(0xff64b5f6),
-    sexFemale: Color(0xfff48fb1),
+    sexMale: Color(0xff9db9f0),
+    sexFemale: Color(0xfff0a3c0),
     sexUnknown: Color(0xff9e9e9e),
     statusSuccess: Color(0xff81c784),
     statusWarning: Color(0xffffb74d),

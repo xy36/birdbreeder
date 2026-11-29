@@ -71,6 +71,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final TranslationsDocumentsDe documents = TranslationsDocumentsDe.internal(_root);
   late final TranslationsSnackbarsDe snackbars = TranslationsSnackbarsDe.internal(_root);
   late final TranslationsHomeDe home = TranslationsHomeDe.internal(_root);
+  late final TranslationsCalendarDe calendar = TranslationsCalendarDe.internal(_root);
 }
 
 // Path: app
@@ -377,6 +378,9 @@ class TranslationsCagesDe {
 
   late final TranslationsCagesFiltersDe filters = TranslationsCagesFiltersDe.internal(_root);
   late final TranslationsCagesTypesDe types = TranslationsCagesTypesDe.internal(_root);
+
+  /// de: 'Brut · Tag {{day}}'
+  String brood_day({required Object Day}) => 'Brut · Tag ${Day}';
 }
 
 // Path: species
@@ -1490,6 +1494,45 @@ class TranslationsHomeDe {
   late final TranslationsHomeHatchesDe hatches = TranslationsHomeHatchesDe.internal(_root);
   late final TranslationsHomeBroodsDe broods = TranslationsHomeBroodsDe.internal(_root);
   late final TranslationsHomeEmptyDe empty = TranslationsHomeEmptyDe.internal(_root);
+  late final TranslationsHomeHeroDe hero = TranslationsHomeHeroDe.internal(_root);
+}
+
+// Path: calendar
+class TranslationsCalendarDe {
+  TranslationsCalendarDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Zuchtkalender'
+  String get title => 'Zuchtkalender';
+
+  /// de: 'Schlupf erwartet'
+  String get hatch => 'Schlupf erwartet';
+
+  /// de: 'Ausfliegen erwartet'
+  String get fledge => 'Ausfliegen erwartet';
+
+  /// de: 'Heute'
+  String get today => 'Heute';
+
+  /// de: 'Morgen'
+  String get tomorrow => 'Morgen';
+
+  /// de: 'Überfällig'
+  String get overdue => 'Überfällig';
+
+  /// de: 'Status setzen'
+  String get set_status => 'Status setzen';
+
+  /// de: 'Alle Termine'
+  String get show_all => 'Alle Termine';
+
+  /// de: 'An diesem Tag steht nichts an.'
+  String get day_empty => 'An diesem Tag steht nichts an.';
+
+  late final TranslationsCalendarEmptyDe empty = TranslationsCalendarEmptyDe.internal(_root);
 }
 
 // Path: finances.categories
@@ -2270,6 +2313,9 @@ class TranslationsCagesFiltersDe {
 
   /// de: 'Leere'
   String get empty => 'Leere';
+
+  /// de: 'Brut läuft'
+  String get breeding => 'Brut läuft';
 }
 
 // Path: cages.types
@@ -4118,6 +4164,12 @@ class TranslationsHomeHatchesDe {
         one: '${Count} Tag überfällig',
         other: '${Count} Tage überfällig',
       );
+
+  /// de: 'Kalender'
+  String get calendar => 'Kalender';
+
+  /// de: 'morgen'
+  String get tomorrow => 'morgen';
 }
 
 // Path: home.broods
@@ -4140,6 +4192,9 @@ class TranslationsHomeBroodsDe {
         one: '${Count} Ei',
         other: '${Count} Eier',
       );
+
+  /// de: 'Tag {{day}} von {{total}}'
+  String progress({required Object Day, required Object Total}) => 'Tag ${Day} von ${Total}';
 }
 
 // Path: home.empty
@@ -4158,6 +4213,38 @@ class TranslationsHomeEmptyDe {
 
   /// de: 'Zu den Züchtungen'
   String get action => 'Zu den Züchtungen';
+}
+
+// Path: home.hero
+class TranslationsHomeHeroDe {
+  TranslationsHomeHeroDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: '(one) {{{count}} Küken diese Woche} (other) {{{count}} Küken diese Woche}'
+  String hatches_week({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${Count} Küken diese Woche',
+        other: '${Count} Küken diese Woche',
+      );
+}
+
+// Path: calendar.empty
+class TranslationsCalendarEmptyDe {
+  TranslationsCalendarEmptyDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Keine Termine'
+  String get title => 'Keine Termine';
+
+  /// de: 'Sobald Eier erfasst sind und bei der Art Brut- und Nestlingsdauer hinterlegt sind, erscheinen hier Schlupf- und Ausfliegetermine.'
+  String get body =>
+      'Sobald Eier erfasst sind und bei der Art Brut- und Nestlingsdauer hinterlegt sind, erscheinen hier Schlupf- und Ausfliegetermine.';
 }
 
 // Path: finances.categories.filters
@@ -4740,6 +4827,9 @@ class TranslationsBirdSectionsParentDe {
 
   /// de: 'Informationen zu den Eltern des Vogels'
   String get sub_title => 'Informationen zu den Eltern des Vogels';
+
+  /// de: 'Ganzen Stammbaum ansehen'
+  String get full_pedigree => 'Ganzen Stammbaum ansehen';
 }
 
 // Path: bird.sections.breeder

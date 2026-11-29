@@ -377,13 +377,15 @@
             "aviaries": "Volieren",
             "breeding_boxes": "Zuchtboxen",
             "quarantine": "Quarantäne",
-            "empty": "Leere"
+            "empty": "Leere",
+            "breeding": "Brut läuft"
         },
         "types": {
             "aviary": "Voliere",
             "breeding_box": "Zuchtbox",
             "quarantine": "Quarantäne"
-        }
+        },
+        "brood_day(day)": "Brut · Tag {{day}}"
     },
     "species": {
         "title": "Arten",
@@ -796,7 +798,8 @@
             },
             "parent": {
                 "title": "Eltern",
-                "subTitle": "Informationen zu den Eltern des Vogels"
+                "subTitle": "Informationen zu den Eltern des Vogels",
+                "full_pedigree": "Ganzen Stammbaum ansehen"
             },
             "breeder": {
                 "title": "Züchter",
@@ -1432,7 +1435,9 @@
             "overdue(param=count)": {
                 "one": "{{count}} Tag überfällig",
                 "other": "{{count}} Tage überfällig"
-            }
+            },
+            "calendar": "Kalender",
+            "tomorrow": "morgen"
         },
         "broods": {
             "title": "Laufende Bruten",
@@ -1440,12 +1445,34 @@
             "eggs(param=count)": {
                 "one": "{{count}} Ei",
                 "other": "{{count}} Eier"
-            }
+            },
+            "progress(day, total)": "Tag {{day}} von {{total}}"
         },
         "empty": {
             "title": "Gerade läuft keine Brut",
             "body": "Starte eine Brut bei einem Zuchtpaar – dann siehst du hier, wann die Küken schlüpfen.",
             "action": "Zu den Züchtungen"
+        },
+        "hero": {
+            "hatches_week(param=count)": {
+                "one": "{{count}} Küken diese Woche",
+                "other": "{{count}} Küken diese Woche"
+            }
+        }
+    },
+    "calendar": {
+        "title": "Zuchtkalender",
+        "hatch": "Schlupf erwartet",
+        "fledge": "Ausfliegen erwartet",
+        "today": "Heute",
+        "tomorrow": "Morgen",
+        "overdue": "Überfällig",
+        "set_status": "Status setzen",
+        "show_all": "Alle Termine",
+        "day_empty": "An diesem Tag steht nichts an.",
+        "empty": {
+            "title": "Keine Termine",
+            "body": "Sobald Eier erfasst sind und bei der Art Brut- und Nestlingsdauer hinterlegt sind, erscheinen hier Schlupf- und Ausfliegetermine."
         }
     }
 }

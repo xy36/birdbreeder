@@ -8,6 +8,7 @@ import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
+import 'package:birdbreeder/theme/app_surfaces.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Read-only detail screen for a single [Contact].
@@ -39,7 +40,9 @@ class ContactViewPage extends StatelessWidget {
                 Text(
                   context.tr.contacts.detail.title,
                   style: const TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.w500,),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
                 Text(
                   current.fullName,
@@ -426,11 +429,7 @@ class _ContactMethods extends StatelessWidget {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: cs.surface,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: cs.outlineVariant),
-            ),
+            decoration: AppSurfaces.card(context),
             child: Text(
               l10n.contacts.detail.no_contact_data,
               textAlign: TextAlign.center,
@@ -442,11 +441,7 @@ class _ContactMethods extends StatelessWidget {
           )
         else
           Container(
-            decoration: BoxDecoration(
-              color: cs.surface,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: cs.outlineVariant),
-            ),
+            decoration: AppSurfaces.card(context),
             clipBehavior: Clip.antiAlias,
             child: Column(
               children: [
@@ -581,11 +576,7 @@ class _LinkedBirds extends StatelessWidget {
           count: links.length,
         ),
         Container(
-          decoration: BoxDecoration(
-            color: cs.surface,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: cs.outlineVariant),
-          ),
+          decoration: AppSurfaces.card(context),
           clipBehavior: Clip.antiAlias,
           child: Column(
             children: [

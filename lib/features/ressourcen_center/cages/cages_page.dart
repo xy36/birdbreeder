@@ -1,11 +1,13 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/birds_extension.dart';
+import 'package:birdbreeder/core/extensions/contact_extension.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
+import 'package:birdbreeder/features/home/domain/home_summary.dart';
 import 'package:birdbreeder/features/ressourcen_center/cages/cage_details_sheet.dart';
 import 'package:birdbreeder/features/ressourcen_center/cages/cubit/cages_filter_cubit.dart';
 import 'package:birdbreeder/features/ressourcen_center/cages/cubit/cages_filter_state.dart';
-import 'package:birdbreeder/features/ressourcen_center/cages/widgets/cage_row.dart';
+import 'package:birdbreeder/features/ressourcen_center/cages/widgets/cage_card.dart';
 import 'package:birdbreeder/features/ressourcen_center/widgets/resource_overview_ui.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
@@ -36,10 +38,24 @@ class _CagesTabView extends StatelessWidget {
     final filterCubit = context.watch<CagesFilterCubit>();
     final filterState = filterCubit.state;
     final cages = res.cages;
-    final occByCage = <String, int>{
+    final ownBirds = res.birds.relevantBirds;
+    final birdsByCage = {
       for (final c in cages)
-        c.id: res.birds.relevantBirds.where((b) => b.cageId == c.id).length,
+        c.id: ownBirds.where((b) => b.cageId == c.id).toList(),
     };
+    final occByCage = {
+      for (final entry in birdsByCage.entries) entry.key: entry.value.length,
+    };
+    // The newest running brood wins when a cage somehow holds two.
+    final broodDayByCage = <String, int>{};
+    for (final running in HomeSummary.from(
+      res,
+      appUserId: res.contacts.appUser?.id,
+      now: DateTime.now(),
+    ).runningBroods) {
+      final cageId = running.brood.cage;
+      if (cageId != null) broodDayByCage.putIfAbsent(cageId, () => running.day);
+    }
 
     final totalOccupied = occByCage.values.fold<int>(0, (a, b) => a + b);
     final totalCapacity = cages.fold<int>(0, (a, c) {
@@ -49,7 +65,11 @@ class _CagesTabView extends StatelessWidget {
     });
     final ratio = totalCapacity == 0 ? 0.0 : totalOccupied / totalCapacity;
 
-    final filtered = filterCubit.filterCages(cages, occByCage);
+    final filtered = filterCubit.filterCages(
+      cages,
+      occByCage,
+      breedingCageIds: broodDayByCage.keys.toSet(),
+    );
     final byLocation = filterCubit.groupByLocation(filtered);
 
     OverviewChipData chip(
@@ -69,6 +89,12 @@ class _CagesTabView extends StatelessWidget {
     final cagesTr = context.tr.cages;
     final chips = <OverviewChipData>[
       chip(CageTypeFilter.all, cagesTr.filters.all, cages.length),
+      chip(
+        CageTypeFilter.breeding,
+        cagesTr.filters.breeding,
+        cages.where((c) => broodDayByCage.containsKey(c.id)).length,
+        icon: AppIcons.hatchExpected,
+      ),
       chip(
         CageTypeFilter.aviary,
         cagesTr.filters.aviaries,
@@ -165,20 +191,15 @@ class _CagesTabView extends StatelessWidget {
               label: entry.key,
               count: entry.value.length,
             ),
-            GroupedList(
-              children: [
-                for (var i = 0; i < entry.value.length; i++)
-                  CageRow(
-                    cage: entry.value[i],
-                    occupied: occByCage[entry.value[i].id] ?? 0,
-                    last: i == entry.value.length - 1,
-                    onTap: () => context.router.push(
-                      CageDetailRoute(cage: entry.value[i]),
-                    ),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 4),
+            for (final cage in entry.value) ...[
+              CageCard(
+                cage: cage,
+                birds: birdsByCage[cage.id] ?? const [],
+                broodDay: broodDayByCage[cage.id],
+                onTap: () => context.router.push(CageDetailRoute(cage: cage)),
+              ),
+              const SizedBox(height: 10),
+            ],
           ],
           if (filtered.isEmpty)
             Padding(

@@ -21,8 +21,9 @@ final _canary = Species(
   incubationDays: 13,
 );
 
-final _pair = BreedingPair.create(fatherId: 'father', motherId: 'mother')
-    .copyWith(id: 'pair');
+final BreedingPair _pair =
+    BreedingPair.create(fatherId: 'father', motherId: 'mother')
+        .copyWith(id: 'pair');
 
 final _brood = Brood(
   id: 'brood',
@@ -84,6 +85,22 @@ void main() {
       [('1', DateTime(2026, 12, 4)), ('2', DateTime(2026, 12, 5))],
     );
     expect(summary.expectedHatches.first.pair, _pair);
+    expect(summary.hatchesThisWeek, 2);
+  });
+
+  test('a running brood carries the incubation period for progress', () {
+    final summary = HomeSummary.from(
+      exportTestResources(
+        birds: const [Bird(id: 'mother', speciesId: 'canary')],
+        species: [_canary],
+        breedingPairs: [_pair],
+        broods: [_brood],
+      ),
+      appUserId: 'me',
+      now: _now,
+    );
+
+    expect(summary.runningBroods.single.incubationDays, 13);
   });
 
   test('reports running broods with their day count', () {
