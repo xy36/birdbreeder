@@ -1,12 +1,12 @@
 import 'package:birdbreeder/common_imports.dart';
-import 'package:birdbreeder/features/menu/presentation/menu_screen.dart';
-import 'package:birdbreeder/features/menu/presentation/utils/utils.dart';
-import 'package:birdbreeder/features/menu/presentation/widgets/drawer_widget.dart';
+import 'package:birdbreeder/features/menu/presentation/cubit/menu_cubit.dart';
+import 'package:birdbreeder/models/routing/menu_pages.dart';
 import 'package:birdbreeder/shared/icons.dart';
 
-Drawer? sharedMenuDrawer(BuildContext context) =>
-    showMenuAsDrawer(context) ? const Drawer(child: DrawerWidget()) : null;
-
+/// App bar of the pages the navigation shell shows directly.
+///
+/// Primary destinations have no leading button; the bottom bar or the rail
+/// is the way out. Pages reached through "More" get a back button to it.
 class SharedAppBarWithDrawer extends StatelessWidget
     implements PreferredSizeWidget {
   const SharedAppBarWithDrawer({
@@ -24,34 +24,34 @@ class SharedAppBarWithDrawer extends StatelessWidget
 
   final List<Widget>? actions;
 
+  /// Suppresses the back-to-"More" button, e.g. when the page is shown as a
+  /// picker inside a sheet.
   final bool hideMenuButton;
 
   final PreferredSizeWidget? bottom;
 
   @override
   Widget build(BuildContext context) {
-    return showMenuAsDrawer(context)
-        ? AppBar(
-            title: titleWidget ?? Text(title ?? ''),
-            actions: actions,
-            bottom: bottom,
-            leading: hideMenuButton
-                ? null
-                : IconButton(
-                    icon: const Icon(AppIcons.menu),
-                    onPressed: () async {
-                      Menu.toggleMenuDrawer();
-                    },
-                  ),
-          )
-        : AppBar(
-            title: Text(title ?? ''),
-            centerTitle: true,
-            actions: actions,
-            bottom: bottom,
-          );
+    final page = context.watch<MenuCubit?>()?.state.page;
+    final showBack = !hideMenuButton && (page?.isUnderMore ?? false);
+    return AppBar(
+      title: titleWidget ?? Text(title ?? ''),
+      actions: actions,
+      bottom: bottom,
+      automaticallyImplyLeading: false,
+      leading: showBack
+          ? IconButton(
+              icon: const Icon(AppIcons.arrowBack),
+              tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+              onPressed: () =>
+                  context.read<MenuCubit>().emitMenuState(MenuPage.more),
+            )
+          : null,
+    );
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => Size.fromHeight(
+        kToolbarHeight + (bottom?.preferredSize.height ?? 0),
+      );
 }

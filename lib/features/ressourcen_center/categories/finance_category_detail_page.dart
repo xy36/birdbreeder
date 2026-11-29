@@ -241,7 +241,7 @@ class _SparkCard extends StatelessWidget {
                 context.money
                     .withSign(isIncome ? '+' : '−', sum, decimals: false),
                 style: TextStyle(
-                  fontFamily: 'monospace',
+                  fontFeatures: const [FontFeature.tabularFigures()],
                   fontSize: 26,
                   fontWeight: FontWeight.w700,
                   color: accent,
@@ -359,7 +359,7 @@ class _BookingRow extends StatelessWidget {
             child: Text(
               dateStr,
               style: TextStyle(
-                fontFamily: 'monospace',
+                fontFeatures: const [FontFeature.tabularFigures()],
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
                 color: cs.onSurfaceVariant,

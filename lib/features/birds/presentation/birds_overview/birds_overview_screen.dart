@@ -24,6 +24,7 @@ import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/utils/natural_compare.dart';
 import 'package:birdbreeder/shared/widgets/bird_breeder_wrapper.dart';
 import 'package:birdbreeder/shared/widgets/bottom_search_bar.dart';
+import 'package:birdbreeder/shared/widgets/empty_state.dart';
 import 'package:birdbreeder/shared/widgets/sort_chip.dart';
 
 enum BirdOverviewMode {
@@ -195,7 +196,10 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
                                   ),
                                 ),
                                 Expanded(
-                                  child: (_grouped
+                                  // A single "no cage" group adds a card
+                                  // around everything without grouping
+                                  // anything, so it falls back to the list.
+                                  child: (_grouped && !_onlyUncaged(groups)
                                           ? _buildGroupedList(groups)
                                           : _buildFlatList(searchedBirds))
                                       .withRefresher(
@@ -233,20 +237,39 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
   static const _physics =
       AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics());
 
+  static bool _onlyUncaged(List<_CageGroup> groups) =>
+      groups.length == 1 && groups.single.cage == null;
+
+  /// Distinguishes "no birds yet" from "the filter hides every bird", and
+  /// offers the action that fixes each.
   Widget _emptyList() {
+    final tr = context.tr.birds.overview;
+    final hasBirds = context
+        .read<BirdBreederCubit>()
+        .state
+        .birdBreederResources
+        .birds
+        .isNotEmpty;
     return ListView(
       physics: _physics,
       controller: widget.scrollController,
       children: [
-        const SizedBox(height: 120),
-        Center(
-          child: Text(
-            context.tr.birds.overview.empty,
-            style: TextStyle(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
+        if (hasBirds)
+          EmptyState(
+            icon: AppIcons.filterAltOff,
+            title: tr.empty,
+            message: tr.empty_filtered_message,
+            actionLabel: tr.reset_filter,
+            onAction: () => context.read<BirdsFilterCubit>().reset(),
+          )
+        else
+          EmptyState(
+            icon: AppIcons.menuBirds,
+            title: tr.empty_none_title,
+            message: tr.empty_none_message,
+            actionLabel: context.tr.home.actions.add_bird,
+            onAction: () => context.router.push(BirdRoute(bird: null)),
           ),
-        ),
       ],
     );
   }

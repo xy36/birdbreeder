@@ -104,7 +104,8 @@
             "filter_sheet_title": "Filtrer les catégories",
             "filter_clear_all": "Tout désélectionner",
             "filter_apply": "Appliquer",
-            "filter_search_hint": "Rechercher une catégorie …"
+            "filter_search_hint": "Rechercher une catégorie …",
+            "empty_message": "Saisissez recettes et dépenses : nourriture, vétérinaire ou ventes, par exemple."
         },
         "scope": {
             "month": "Mois",
@@ -573,7 +574,8 @@
             "legend": {
                 "title": "Légende"
             }
-        }
+        },
+        "empty_message": "Un couple relie un mâle et une femelle. Les couvées et les œufs se saisissent en dessous."
     },
     "resources": {
         "title": "Ressources",
@@ -630,7 +632,11 @@
             "sale_badge": "À vendre",
             "empty": "Aucun oiseau trouvé",
             "view_grouped": "Grouper par volière",
-            "view_list": "Afficher en liste"
+            "view_list": "Afficher en liste",
+            "empty_none_title": "Aucun oiseau pour l'instant",
+            "empty_none_message": "Ajoutez votre premier oiseau. Photos, parents et vente peuvent être complétés à tout moment.",
+            "empty_filtered_message": "Aucun oiseau ne correspond au filtre ou à la recherche.",
+            "reset_filter": "Réinitialiser le filtre"
         },
         "filter": {
             "show_results(count)": "Afficher {{count}} oiseaux",
@@ -639,6 +645,15 @@
             "show_deceased": "Afficher les décédés",
             "endangered_only": "Espèces menacées uniquement",
             "reportable_only": "Espèces à déclarer uniquement"
+        },
+        "age": {
+            "days(param=count)": {
+                "one": "{{count}} jour",
+                "other": "{{count}} jours"
+            },
+            "months(count)": "{{count}} mois",
+            "years(count)": "{{count}} an(s)",
+            "years_months(years, months)": "{{years}} an(s) {{months}} mois"
         }
     },
     "pedigree": {
@@ -791,7 +806,8 @@
                 "title": "Descendants",
                 "subTitle": "Informations sur les descendants de l'oiseau"
             }
-        }
+        },
+        "more_after_save": "Photos, parents, état et vente se complètent après la création."
     },
     "pair_detail": {
         "father_label": "♂ PÈRE",
@@ -1137,7 +1153,15 @@
             "title": "Catégories financières",
             "description": "Catégories de recettes et de dépenses"
         },
-        "addBird": "Ajouter un oiseau"
+        "addBird": "Ajouter un oiseau",
+        "home": {
+            "title": "Aujourd'hui",
+            "description": "Aperçu du cheptel et des couvées"
+        },
+        "more": {
+            "title": "Plus",
+            "description": "Contacts, données de base et réglages"
+        }
     },
     "error": {
         "message": "Désolé, une erreur s'est produite"
@@ -1381,5 +1405,46 @@
         "sign_in_failed": "Échec de la connexion, veuillez vérifier vos identifiants et votre connexion Internet.",
         "sign_up_failed": "Échec de l'inscription, veuillez vérifier vos saisies et votre connexion Internet.",
         "sign_up_success": "Inscription réussie, vous allez être connecté automatiquement."
+    },
+    "home": {
+        "greeting(name)": "Bonjour, {{name}}",
+        "greeting_anonymous": "Bonjour",
+        "stats": {
+            "birds": "Oiseaux au cheptel",
+            "pairs": "Couples actifs",
+            "eggs": "Œufs en incubation",
+            "month_net": "Solde du mois",
+            "for_sale(count)": "{{count}} en vente"
+        },
+        "actions": {
+            "add_bird": "Ajouter un oiseau",
+            "add_booking": "Ajouter une écriture"
+        },
+        "hatches": {
+            "title": "Éclosions prévues",
+            "egg(number)": "Œuf {{number}}",
+            "today": "aujourd'hui",
+            "in_days(param=count)": {
+                "one": "dans {{count}} jour",
+                "other": "dans {{count}} jours"
+            },
+            "overdue(param=count)": {
+                "one": "{{count}} jour de retard",
+                "other": "{{count}} jours de retard"
+            }
+        },
+        "broods": {
+            "title": "Couvées en cours",
+            "day(day)": "Jour {{day}}",
+            "eggs(param=count)": {
+                "one": "{{count}} œuf",
+                "other": "{{count}} œufs"
+            }
+        },
+        "empty": {
+            "title": "Aucune couvée en cours",
+            "body": "Lancez une couvée pour un couple : vous verrez ici quand les poussins doivent éclore.",
+            "action": "Voir les élevages"
+        }
     }
 }

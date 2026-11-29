@@ -77,9 +77,15 @@ enum BirdSections {
 final formKey = GlobalKey<FormBuilderState>();
 
 class BirdFields extends StatefulWidget {
-  const BirdFields({required this.bird, super.key});
+  const BirdFields({required this.bird, super.key, this.quickCreate = false});
 
   final Bird bird;
+
+  /// Shows only what a new bird needs, without tabs.
+  ///
+  /// Everything else (photos, parents, life stage, sale) is added after the
+  /// first save, when the screen switches to the full tabbed form.
+  final bool quickCreate;
 
   @override
   State<BirdFields> createState() => _BirdFieldsState();
@@ -96,6 +102,20 @@ class _BirdFieldsState extends State<BirdFields> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.quickCreate) {
+      return FormBuilder(
+        key: formKey,
+        child: ListView(
+          padding: const EdgeInsets.only(bottom: 24),
+          children: [
+            BirdSummaryHeader(bird: widget.bird),
+            IdentificationSection(widget.bird),
+            KeepingSection(widget.bird),
+            const _MoreAfterSaveHint(),
+          ],
+        ),
+      );
+    }
     return FormBuilder(
       key: formKey,
       child: NestedScrollView(
@@ -201,4 +221,33 @@ class _PinnedTabBar extends SliverPersistentHeaderDelegate {
 
   @override
   bool shouldRebuild(_PinnedTabBar oldDelegate) => oldDelegate.tabBar != tabBar;
+}
+
+/// Tells the user where the rest of the form went in [BirdFields.quickCreate].
+class _MoreAfterSaveHint extends StatelessWidget {
+  const _MoreAfterSaveHint();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(AppIcons.infoOutline, size: 18, color: scheme.onSurfaceVariant),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              context.tr.bird.more_after_save,
+              style: Theme.of(context)
+                  .textTheme
+                  .bodySmall
+                  ?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

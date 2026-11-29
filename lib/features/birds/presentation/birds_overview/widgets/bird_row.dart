@@ -182,7 +182,7 @@ class _Leading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final images = bird.imagesResolved;
-    if (images.isEmpty) return const _PhotoPlaceholder();
+    if (images.isEmpty) return _PhotoPlaceholder(bird: bird);
     return GestureDetector(
       onTap: () => unawaited(
         ImageLightbox.show(
@@ -207,21 +207,32 @@ class _Leading extends StatelessWidget {
 ///
 /// Matches the photo's footprint exactly — same size, same corner radius — so
 /// rows line up whether or not there is a picture.
+///
+/// Tinted with the bird's color variety, or its sex when no variety color is
+/// set, so rows without photos are still told apart at a glance.
 class _PhotoPlaceholder extends StatelessWidget {
-  const _PhotoPlaceholder();
+  const _PhotoPlaceholder({required this.bird});
+
+  final Bird bird;
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final hex = bird.colorResolved?.hex;
+    final variety = hex == null ? null : _parseHex(hex);
+    final sexColor = bird.sex.colorOf(context);
     return Container(
       width: _leadingSize,
       height: _leadingSize,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: cs.surfaceContainerHighest,
+        color: Color.alphaBlend(
+          (variety ?? sexColor).withValues(alpha: variety == null ? 0.14 : 0.4),
+          cs.surfaceContainerHighest,
+        ),
         borderRadius: BorderRadius.circular(_leadingRadius),
       ),
-      child: Icon(AppIcons.birdAvatar, size: 17, color: cs.onSurfaceVariant),
+      child: Icon(AppIcons.birdAvatar, size: 18, color: sexColor),
     );
   }
 }
@@ -351,9 +362,9 @@ class _AgeLabel extends StatelessWidget {
     final born = bird.effectiveBornAt;
     if (born == null) return const SizedBox.shrink();
     return Text(
-      _ageString(born),
+      _ageString(context, born),
       style: TextStyle(
-        fontFamily: 'monospace',
+        fontFeatures: const [FontFeature.tabularFigures()],
         fontSize: 11,
         fontWeight: FontWeight.w600,
         color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -361,20 +372,24 @@ class _AgeLabel extends StatelessWidget {
     );
   }
 
-  String _ageString(DateTime born) {
+  String _ageString(BuildContext context, DateTime born) {
     final now = bird.diedAt ?? DateTime.now();
     var months = (now.year - born.year) * 12 + (now.month - born.month);
     final years = months ~/ 12;
     months = months % 12;
     final prefix = bird.diedAt != null ? '† ' : '';
 
-    if (years <= 0 && months <= 0) {
-      final days = now.difference(born).inDays;
-      return '$prefix$days T';
-    }
-    if (years > 0 && months > 0) return '$prefix$years J, $months M';
-    if (years > 0) return '$prefix$years J';
-    return '$prefix$months M';
+    final age = context.tr.birds.age;
+    final text = switch ((years, months)) {
+      (<= 0, <= 0) => age.days(
+          count: now.difference(born).inDays,
+          Count: now.difference(born).inDays,
+        ),
+      (> 0, > 0) => age.years_months(Years: years, Months: months),
+      (> 0, _) => age.years(Count: years),
+      _ => age.months(Count: months),
+    };
+    return '$prefix$text';
   }
 }
 

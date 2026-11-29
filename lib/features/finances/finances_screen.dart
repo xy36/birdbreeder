@@ -19,8 +19,10 @@ import 'package:birdbreeder/shared/cubits/currency_cubit/currency_cubit.dart';
 import 'package:birdbreeder/shared/cubits/generic_search_cubit/generic_search_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/utils/formatter/money_formatter.dart';
+import 'package:birdbreeder/shared/widgets/app_filter_chip.dart';
 import 'package:birdbreeder/shared/widgets/bird_breeder_wrapper.dart';
 import 'package:birdbreeder/shared/widgets/bottom_search_bar.dart';
+import 'package:birdbreeder/shared/widgets/empty_state.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 
@@ -156,7 +158,6 @@ class _FinancesScreenState extends State<FinancesScreen> {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return Scaffold(
-      drawer: sharedMenuDrawer(context),
       appBar: SharedAppBarWithDrawer(
         title: context.tr.finances.title,
         actions: [
@@ -280,16 +281,16 @@ class _FinancesScreenState extends State<FinancesScreen> {
                               if (grouped.isEmpty)
                                 SliverFillRemaining(
                                   hasScrollBody: false,
-                                  child: Center(
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(40),
-                                      child: Text(
-                                        context.tr.finances.view.empty,
-                                        style: TextStyle(
-                                          color: cs.onSurfaceVariant,
-                                          fontSize: 13,
-                                        ),
-                                      ),
+                                  child: EmptyState(
+                                    icon: AppIcons.menuFinances,
+                                    title: context.tr.finances.view.empty,
+                                    message:
+                                        context.tr.finances.view.empty_message,
+                                    actionLabel:
+                                        context.tr.home.actions.add_booking,
+                                    onAction: () => openSheet<void>(
+                                      context,
+                                      const AddFinancesSheet(finances: null),
                                     ),
                                   ),
                                 )
@@ -784,53 +785,12 @@ class _KindChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final fg = active ? cs.onPrimary : (color ?? cs.onSurfaceVariant);
-    final bg = active ? (color ?? cs.primary) : cs.surfaceContainer;
-    return InkWell(
+    return AppFilterChip(
+      label: label,
+      selected: active,
+      count: count,
+      accentColor: color,
       onTap: onTap,
-      borderRadius: BorderRadius.circular(100),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(100),
-          border: active ? null : Border.all(color: cs.outlineVariant),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 0.3,
-                color: fg,
-              ),
-            ),
-            const SizedBox(width: 5),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
-              decoration: BoxDecoration(
-                color: active
-                    ? Colors.white.withValues(alpha: 0.18)
-                    : cs.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(100),
-              ),
-              child: Text(
-                '$count',
-                style: TextStyle(
-                  fontFamily: 'monospace',
-                  fontWeight: FontWeight.w700,
-                  fontSize: 11,
-                  color: fg,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -902,33 +862,11 @@ class _AddFilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return InkWell(
+    return AppFilterChip(
+      label: context.tr.finances.view.filter_button,
+      selected: false,
+      icon: AppIcons.add,
       onTap: onTap,
-      borderRadius: BorderRadius.circular(100),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-        decoration: BoxDecoration(
-          color: cs.surfaceContainer,
-          borderRadius: BorderRadius.circular(100),
-          border: Border.all(color: cs.outlineVariant),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(AppIcons.add, size: 14, color: cs.onSurfaceVariant),
-            const SizedBox(width: 3),
-            Text(
-              context.tr.finances.view.filter_button,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: cs.onSurfaceVariant,
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -952,8 +890,7 @@ class _DayGroup extends StatelessWidget {
                 Text(
                   _headerLabel(context, group),
                   style: TextStyle(
-                    fontFamily:
-                        group.kind == _GroupKind.day ? 'monospace' : null,
+                    fontFeatures: const [FontFeature.tabularFigures()],
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: cs.onSurface,

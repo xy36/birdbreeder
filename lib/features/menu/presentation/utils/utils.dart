@@ -1,6 +1,6 @@
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/screen_size_extensions.dart';
 
-bool showMenuAsDrawer(BuildContext context) {
-  return context.isMobile;
-}
+/// Whether the shell uses the phone layout: a bottom navigation bar instead
+/// of a side rail.
+bool useCompactNavigation(BuildContext context) => context.isMobile;

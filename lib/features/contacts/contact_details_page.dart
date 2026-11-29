@@ -15,6 +15,7 @@ import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/bird_breeder_wrapper.dart';
 import 'package:birdbreeder/shared/widgets/navigate_back_button.dart';
 import 'package:birdbreeder/shared/widgets/picker/contact_title_picker_field.dart';
+import 'package:birdbreeder/shared/widgets/save_bar.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 
 final formKey = GlobalKey<FormState>();
@@ -51,21 +52,6 @@ class ContactDetailsPage extends StatelessWidget {
                 centerTitle: false,
                 leading: NavigateBackButton(discardDialogEnabled: isDirty),
                 actions: [
-                  if (isDirty)
-                    IconButton(
-                      tooltip: context.tr.common.save,
-                      icon: Icon(
-                        switch (state.mode) {
-                          ContactMode.edit => AppIcons.save,
-                          ContactMode.create => AppIcons.accept,
-                        },
-                      ),
-                      onPressed: () async {
-                        if (formKey.currentState?.validate() == true) {
-                          await context.read<ContactCubit>().save();
-                        }
-                      },
-                    ),
                   ...switch (state.mode) {
                     ContactMode.edit => [
                         ContactActions.buildMenu(
@@ -77,6 +63,18 @@ class ContactDetailsPage extends StatelessWidget {
                   },
                 ],
               ),
+              bottomNavigationBar: isDirty || state.mode == ContactMode.create
+                  ? SaveBar(
+                      label: context.tr.common.save,
+                      onSave: isDirty
+                          ? () async {
+                              if (formKey.currentState?.validate() ?? false) {
+                                await context.read<ContactCubit>().save();
+                              }
+                            }
+                          : null,
+                    )
+                  : null,
               body: BirdBreederWrapper(
                 child: Form(
                   key: formKey,

@@ -136,7 +136,7 @@ class _CagesTabView extends StatelessWidget {
                 Text(
                   '${(ratio * 100).round()}%',
                   style: TextStyle(
-                    fontFamily: 'monospace',
+                    fontFeatures: const [FontFeature.tabularFigures()],
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: cs.onSurface,

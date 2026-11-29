@@ -73,7 +73,7 @@ class FinanceCategoryRow extends StatelessWidget {
             Text(
               '$usage',
               style: TextStyle(
-                fontFamily: 'monospace',
+                fontFeatures: const [FontFeature.tabularFigures()],
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.3,

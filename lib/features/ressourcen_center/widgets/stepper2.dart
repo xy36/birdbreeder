@@ -46,7 +46,7 @@ class Stepper2 extends StatelessWidget {
               child: Text(
                 current == null ? '—' : '$current',
                 style: TextStyle(
-                  fontFamily: 'monospace',
+                  fontFeatures: const [FontFeature.tabularFigures()],
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
                   color: current == null ? cs.onSurfaceVariant : cs.onSurface,

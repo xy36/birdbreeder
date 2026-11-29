@@ -154,7 +154,7 @@ class _ActivityRow extends StatelessWidget {
             Text(
               _shortDate(activity.date!),
               style: TextStyle(
-                fontFamily: 'monospace',
+                fontFeatures: const [FontFeature.tabularFigures()],
                 fontSize: 10,
                 fontWeight: FontWeight.w600,
                 color: cs.onSurfaceVariant,
@@ -184,7 +184,7 @@ class _NumberPill extends StatelessWidget {
       child: Text(
         '#$number',
         style: TextStyle(
-          fontFamily: 'monospace',
+          fontFeatures: const [FontFeature.tabularFigures()],
           fontSize: 11,
           fontWeight: FontWeight.w700,
           color: cs.onSurfaceVariant,

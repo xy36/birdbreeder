@@ -54,7 +54,7 @@ class ResourceBirdRow extends StatelessWidget {
                         .whereNotNull()
                         .join(' · '),
                     style: TextStyle(
-                      fontFamily: 'monospace',
+                      fontFeatures: const [FontFeature.tabularFigures()],
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
                       color: cs.onSurface,

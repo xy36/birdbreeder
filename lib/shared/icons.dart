@@ -110,13 +110,21 @@ class AppIcons {
   static const IconData chevronLeft = Icons.chevron_left;
 
   static const IconData menu = Icons.menu;
-  static const IconData menuBirds = Icons.check_circle_outline;
+  static const IconData menuBirds = Icons.flutter_dash;
   static const IconData menuContacts = Icons.contacts;
-  static const IconData menuBreedings = Icons.baby_changing_station;
-  static const IconData menuFinances = Icons.attach_money;
+  static const IconData menuBreedings = Icons.egg_outlined;
+  static const IconData menuFinances = Icons.account_balance_wallet_outlined;
   static const IconData menuResources = Icons.folder;
   static const IconData menuCsvImport = Icons.upload_file;
   static const IconData menuAccount = Icons.account_circle;
+  static const IconData menuBreedingsSelected = Icons.egg;
+  static const IconData menuFinancesSelected = Icons.account_balance_wallet;
+  static const IconData menuHome = Icons.home_outlined;
+  static const IconData menuHomeSelected = Icons.home;
+  static const IconData menuMore = Icons.apps_outlined;
+  static const IconData menuMoreSelected = Icons.apps;
+  static const IconData hatchExpected = Icons.egg_alt_outlined;
+  static const IconData forSale = Icons.sell_outlined;
   static const IconData menuCages = Icons.home_work_outlined;
   static const IconData menuColors = Icons.color_lens_outlined;
   static const IconData menuSpecies = Icons.pets_outlined;

@@ -19,13 +19,16 @@ import 'package:birdbreeder/models/breeding/brood_status.dart';
 import 'package:birdbreeder/models/breeding/entity/breeding_pair.dart';
 import 'package:birdbreeder/models/breeding/entity/breeding_pair_status.dart';
 import 'package:birdbreeder/models/breeding/entity/brood.dart';
+import 'package:birdbreeder/models/egg/entity/egg.dart';
 import 'package:birdbreeder/models/ressources/entity/bird_color.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/cubits/generic_search_cubit/generic_search_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/utils.dart';
 import 'package:birdbreeder/shared/utils/natural_compare.dart';
+import 'package:birdbreeder/shared/widgets/app_filter_chip.dart';
 import 'package:birdbreeder/shared/widgets/bottom_search_bar.dart';
+import 'package:birdbreeder/shared/widgets/empty_state.dart';
 import 'package:birdbreeder/shared/widgets/sort_chip.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
@@ -53,9 +56,8 @@ class _BreedingPairsPageState extends State<BreedingPairsPage> {
     final cs = Theme.of(context).colorScheme;
     final tr = context.tr;
     return Scaffold(
-      drawer: sharedMenuDrawer(context),
       appBar: SharedAppBarWithDrawer(
-        title: tr.breeding_pairs.title,
+        title: context.tr.menu.breedings.title,
         actions: [
           IconButton(
             icon: const Icon(AppIcons.export),
@@ -112,20 +114,18 @@ class _BreedingPairsPageState extends State<BreedingPairsPage> {
                   if (groups.isEmpty)
                     SliverFillRemaining(
                       hasScrollBody: false,
-                      child: Padding(
-                        padding: const EdgeInsets.all(40),
-                        child: Center(
-                          child: Text(
-                            _selectedYear == null
-                                ? tr.breeding_pairs.empty
-                                : tr.breeding_pairs.empty_for_year(
-                                    Year: _selectedYear!,
-                                  ),
-                            style: TextStyle(
-                              color: cs.onSurfaceVariant,
-                              fontSize: 13,
-                            ),
-                          ),
+                      child: EmptyState(
+                        icon: AppIcons.menuBreedings,
+                        title: _selectedYear == null
+                            ? tr.breeding_pairs.empty
+                            : tr.breeding_pairs.empty_for_year(
+                                Year: _selectedYear!,
+                              ),
+                        message: tr.breeding_pairs.empty_message,
+                        actionLabel: tr.breeding_pairs.add,
+                        onAction: () => openSheet<void>(
+                          context,
+                          const AddBreedingPairSheet(breedingPair: null),
                         ),
                       ),
                     )
@@ -456,7 +456,7 @@ class _SummaryHeader extends StatelessWidget {
                   Text(
                     '${roster.total}',
                     style: TextStyle(
-                      fontFamily: 'monospace',
+                      fontFeatures: const [FontFeature.tabularFigures()],
                       fontSize: 28,
                       fontWeight: FontWeight.w700,
                       color: cs.onSurface,
@@ -585,7 +585,7 @@ class _LegendRow extends StatelessWidget {
             child: Text(
               abbr,
               style: TextStyle(
-                fontFamily: 'monospace',
+                fontFeatures: const [FontFeature.tabularFigures()],
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: cs.onSurface,
@@ -623,39 +623,11 @@ class _YearChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return InkWell(
+    return AppFilterChip(
+      label: label,
+      selected: active,
+      emphasized: highlighted,
       onTap: onTap,
-      borderRadius: BorderRadius.circular(100),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-        decoration: BoxDecoration(
-          color: active ? cs.primary : cs.surfaceContainer,
-          borderRadius: BorderRadius.circular(100),
-          border: active
-              ? null
-              : Border.all(
-                  color: highlighted ? cs.primary : cs.outlineVariant,
-                ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              label,
-              style: TextStyle(
-                fontFamily: 'monospace',
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.3,
-                color: active
-                    ? cs.onPrimary
-                    : (highlighted ? cs.primary : cs.onSurfaceVariant),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -774,7 +746,7 @@ class _BroodStatusChip extends StatelessWidget {
           Text(
             '$count',
             style: TextStyle(
-              fontFamily: 'monospace',
+              fontFeatures: const [FontFeature.tabularFigures()],
               fontSize: 12,
               fontWeight: FontWeight.w700,
               color: isZero ? cs.onSurfaceVariant : cs.onSurface,
@@ -969,7 +941,7 @@ class _CageFunnel extends StatelessWidget {
           Text(
             '$v',
             style: TextStyle(
-              fontFamily: 'monospace',
+              fontFeatures: const [FontFeature.tabularFigures()],
               fontSize: 12,
               fontWeight: FontWeight.w700,
               color: isZero ? cs.outline : color,
@@ -990,13 +962,17 @@ class _CageFunnel extends StatelessWidget {
 
     return Row(
       children: [
-        cell(abbr.laid, laid, context.appColors.sexFemale),
+        cell(abbr.laid, laid, stageColor(context, EggStatus.laid)),
         arrow(),
-        cell(abbr.fertilized, fertilized, cs.tertiary),
+        cell(
+          abbr.fertilized,
+          fertilized,
+          stageColor(context, EggStatus.fertilized),
+        ),
         arrow(),
-        cell(abbr.hatched, hatched, cs.primary),
+        cell(abbr.hatched, hatched, stageColor(context, EggStatus.hatched)),
         arrow(),
-        cell(abbr.fledged, fledged, cs.secondary),
+        cell(abbr.fledged, fledged, stageColor(context, EggStatus.fledged)),
       ],
     );
   }
@@ -1017,7 +993,7 @@ class _MiniFunnel extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     TextStyle style(Color c, bool isZero) => TextStyle(
-          fontFamily: 'monospace',
+          fontFeatures: const [FontFeature.tabularFigures()],
           fontSize: 11,
           fontWeight: FontWeight.w600,
           color: isZero ? cs.outline : c,
@@ -1106,7 +1082,7 @@ class _PairCard extends StatelessWidget {
                   Text(
                     yearLabel,
                     style: TextStyle(
-                      fontFamily: 'monospace',
+                      fontFeatures: const [FontFeature.tabularFigures()],
                       fontSize: 11,
                       color: cs.onSurfaceVariant,
                       fontWeight: FontWeight.w500,

@@ -61,7 +61,7 @@ class ContactSectionHeader extends StatelessWidget {
           Text(
             '$count',
             style: TextStyle(
-              fontFamily: 'monospace',
+              fontFeatures: const [FontFeature.tabularFigures()],
               fontSize: 11,
               fontWeight: FontWeight.w700,
               color: cs.onSurfaceVariant,

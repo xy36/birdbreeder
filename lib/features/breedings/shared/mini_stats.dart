@@ -1,5 +1,5 @@
 import 'package:birdbreeder/common_imports.dart';
-import 'package:birdbreeder/theme/app_colors.dart';
+import 'package:birdbreeder/models/egg/entity/egg.dart';
 
 class MiniStats extends StatelessWidget {
   const MiniStats({
@@ -17,27 +17,61 @@ class MiniStats extends StatelessWidget {
   final int fledged;
   final bool expanded;
 
+  /// Width per cell from which the full stage names fit.
+  static const _fullLabelWidth = 80.0;
+
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final abbr = context.tr.breeding_pairs.stats.abbr;
-    final stats = [
-      MiniStat(
-        label: abbr.laid,
-        value: laid,
-        color: context.appColors.sexFemale,
-      ),
-      MiniStat(label: abbr.fertilized, value: fertilized, color: cs.tertiary),
-      MiniStat(label: abbr.hatched, value: hatched, color: cs.primary),
-      MiniStat(label: abbr.fledged, value: fledged, color: cs.secondary),
-    ];
-    return Row(
-      mainAxisSize: expanded ? MainAxisSize.max : MainAxisSize.min,
-      spacing: 4,
-      children: expanded ? [for (final s in stats) Expanded(child: s)] : stats,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final full = expanded &&
+            constraints.hasBoundedWidth &&
+            constraints.maxWidth / 4 >= _fullLabelWidth;
+        final names = context.tr.breeding_pairs.stats;
+        String pick(String abbr, String label) => full ? label : abbr;
+        final stats = [
+          MiniStat(
+            label: pick(names.abbr.laid, names.label.laid),
+            tooltip: names.label.laid,
+            value: laid,
+            color: stageColor(context, EggStatus.laid),
+          ),
+          MiniStat(
+            label: pick(names.abbr.fertilized, names.label.fertilized),
+            tooltip: names.label.fertilized,
+            value: fertilized,
+            color: stageColor(context, EggStatus.fertilized),
+          ),
+          MiniStat(
+            label: pick(names.abbr.hatched, names.label.hatched),
+            tooltip: names.label.hatched,
+            value: hatched,
+            color: stageColor(context, EggStatus.hatched),
+          ),
+          MiniStat(
+            label: pick(names.abbr.fledged, names.label.fledged),
+            tooltip: names.label.fledged,
+            value: fledged,
+            color: stageColor(context, EggStatus.fledged),
+          ),
+        ];
+        return Row(
+          mainAxisSize: expanded ? MainAxisSize.max : MainAxisSize.min,
+          spacing: 4,
+          children:
+              expanded ? [for (final s in stats) Expanded(child: s)] : stats,
+        );
+      },
     );
   }
 }
+
+/// Color of a brood stage count, shared by every LG/BF/GS/AF display so the
+/// stages read the same everywhere: neutral, then blue, green, dark green.
+Color stageColor(BuildContext context, EggStatus stage) =>
+    stage == EggStatus.laid
+        ? Theme.of(context).colorScheme.onSurface
+        : stage.chipColor(context);
 
 class MiniStat extends StatelessWidget {
   const MiniStat({
@@ -45,17 +79,21 @@ class MiniStat extends StatelessWidget {
     required this.value,
     required this.color,
     super.key,
+    this.tooltip,
   });
 
   final String label;
   final int value;
   final Color color;
 
+  /// Full stage name, read by screen readers and shown on long press.
+  final String? tooltip;
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final isZero = value == 0;
-    return Container(
+    final cell = Container(
       constraints: const BoxConstraints(minWidth: 30),
       padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
       decoration: BoxDecoration(
@@ -66,8 +104,10 @@ class MiniStat extends StatelessWidget {
         children: [
           Text(
             label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 8,
+              fontSize: 10,
               fontWeight: FontWeight.w700,
               color: cs.onSurfaceVariant,
               letterSpacing: 0.5,
@@ -76,7 +116,7 @@ class MiniStat extends StatelessWidget {
           Text(
             '$value',
             style: TextStyle(
-              fontFamily: 'monospace',
+              fontFeatures: const [FontFeature.tabularFigures()],
               fontSize: 12,
               fontWeight: FontWeight.w700,
               color: isZero ? cs.onSurfaceVariant : color,
@@ -84,6 +124,15 @@ class MiniStat extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+    if (tooltip == null) return cell;
+    return Tooltip(
+      message: tooltip,
+      child: Semantics(
+        label: '$tooltip: $value',
+        excludeSemantics: true,
+        child: cell,
       ),
     );
   }

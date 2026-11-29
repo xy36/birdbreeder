@@ -427,7 +427,7 @@ class _StatChip extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              fontFamily: 'monospace',
+              fontFeatures: const [FontFeature.tabularFigures()],
               fontSize: 13,
               fontWeight: FontWeight.w700,
               color: accent,
@@ -599,7 +599,7 @@ class _InbreedingRow extends StatelessWidget {
                 Text(
                   contributionPercent,
                   style: TextStyle(
-                    fontFamily: 'monospace',
+                    fontFeatures: const [FontFeature.tabularFigures()],
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: cs.onSurface,
@@ -1120,7 +1120,7 @@ class _PedigreeNode extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontFamily: 'monospace',
+                  fontFeatures: const [FontFeature.tabularFigures()],
                   fontSize: 9,
                   color: mutedFg,
                 ),

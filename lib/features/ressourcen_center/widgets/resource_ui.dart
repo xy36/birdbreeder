@@ -109,7 +109,7 @@ class _AppBar extends StatelessWidget {
                         color: cs.onSurfaceVariant,
                         fontWeight: FontWeight.w500,
                         letterSpacing: 0.3,
-                        fontFamily: 'monospace',
+                        fontFeatures: const [FontFeature.tabularFigures()],
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -187,7 +187,7 @@ class StatCell extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              fontFamily: 'monospace',
+              fontFeatures: const [FontFeature.tabularFigures()],
               fontSize: 22,
               fontWeight: FontWeight.w700,
               color: color ?? cs.onSurface,
@@ -257,7 +257,7 @@ class SectionLabel extends StatelessWidget {
               child: Text(
                 '$count',
                 style: TextStyle(
-                  fontFamily: 'monospace',
+                  fontFeatures: const [FontFeature.tabularFigures()],
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   color: cs.onSurface,

@@ -396,7 +396,7 @@ class _DayMark extends StatelessWidget {
         text,
         textAlign: TextAlign.right,
         style: TextStyle(
-          fontFamily: 'monospace',
+          fontFeatures: const [FontFeature.tabularFigures()],
           fontSize: 9,
           fontWeight: FontWeight.w600,
           color: Theme.of(context).colorScheme.onSurfaceVariant,

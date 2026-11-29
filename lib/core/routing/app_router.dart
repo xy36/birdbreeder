@@ -19,7 +19,9 @@ import 'package:birdbreeder/features/csv_import/csv_import_page.dart';
 import 'package:birdbreeder/features/export/presentation/header/pdf_header_edit_page.dart';
 import 'package:birdbreeder/features/export/presentation/header/pdf_header_list_page.dart';
 import 'package:birdbreeder/features/finances/finances_page.dart';
+import 'package:birdbreeder/features/home/home_page.dart';
 import 'package:birdbreeder/features/menu/presentation/menu_page.dart';
+import 'package:birdbreeder/features/more/more_page.dart';
 import 'package:birdbreeder/features/ressourcen_center/cages/cage_detail_page.dart';
 import 'package:birdbreeder/features/ressourcen_center/cages/cages_page.dart';
 import 'package:birdbreeder/features/ressourcen_center/categories/categories_page.dart';
@@ -48,11 +50,9 @@ class AppRouter extends RootStackRouter {
           initial: true,
           transitionsBuilder: TransitionsBuilders.slideLeft,
           children: [
-            AutoRoute(
-              page: BirdsOverviewRoute.page,
-              path: 'birds',
-              initial: true,
-            ),
+            AutoRoute(page: HomeRoute.page, path: 'home', initial: true),
+            AutoRoute(page: BirdsOverviewRoute.page, path: 'birds'),
+            AutoRoute(page: MoreRoute.page, path: 'more'),
             AutoRoute(page: BirdRoute.page, path: 'birds/bird'),
             AutoRoute(page: BirdPhotosRoute.page, path: 'birds/bird/photos'),
             AutoRoute(page: PedigreeRoute.page, path: 'birds/pedigree'),

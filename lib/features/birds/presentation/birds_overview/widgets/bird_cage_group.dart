@@ -145,7 +145,7 @@ class _Header extends StatelessWidget {
         Text(
           '$count',
           style: const TextStyle(
-            fontFamily: 'monospace',
+            fontFeatures: [FontFeature.tabularFigures()],
             fontSize: 18,
             fontWeight: FontWeight.w700,
             letterSpacing: 0.5,

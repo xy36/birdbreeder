@@ -329,7 +329,7 @@ class _ColorRow extends StatelessWidget {
                   child: Text(
                     hex.toUpperCase(),
                     style: TextStyle(
-                      fontFamily: 'monospace',
+                      fontFeatures: const [FontFeature.tabularFigures()],
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                       color: cs.onSurface,

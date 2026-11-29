@@ -104,7 +104,8 @@
             "filter_sheet_title": "Kategorien filtern",
             "filter_clear_all": "Alle abwählen",
             "filter_apply": "Übernehmen",
-            "filter_search_hint": "Kategorie suchen …"
+            "filter_search_hint": "Kategorie suchen …",
+            "empty_message": "Erfasse Einnahmen und Ausgaben – etwa Futter, Tierarzt oder Verkäufe."
         },
         "scope": {
             "month": "Monat",
@@ -573,7 +574,8 @@
             "legend": {
                 "title": "Legende"
             }
-        }
+        },
+        "empty_message": "Ein Zuchtpaar verbindet Hahn und Henne. Darunter legst du Bruten und Eier an."
     },
     "resources": {
         "title": "Ressourcen",
@@ -630,7 +632,11 @@
             "sale_badge": "Verkauf",
             "empty": "Keine Vögel gefunden",
             "view_grouped": "Nach Voliere gruppieren",
-            "view_list": "Als Liste anzeigen"
+            "view_list": "Als Liste anzeigen",
+            "empty_none_title": "Noch keine Vögel",
+            "empty_none_message": "Lege deinen ersten Vogel an. Fotos, Eltern und Verkauf kannst du jederzeit ergänzen.",
+            "empty_filtered_message": "Kein Vogel passt zu Filter oder Suche.",
+            "reset_filter": "Filter zurücksetzen"
         },
         "filter": {
             "show_results(count)": "{{count}} Vögel anzeigen",
@@ -639,6 +645,15 @@
             "show_deceased": "Verstorbene anzeigen",
             "endangered_only": "Nur gefährdete Arten",
             "reportable_only": "Nur meldepflichtige Arten"
+        },
+        "age": {
+            "days(param=count)": {
+                "one": "{{count}} Tag",
+                "other": "{{count}} Tage"
+            },
+            "months(count)": "{{count}} Mon.",
+            "years(count)": "{{count}} J.",
+            "years_months(years, months)": "{{years}} J. {{months}} Mon."
         }
     },
     "pedigree": {
@@ -791,7 +806,8 @@
                 "title": "Nachkommen",
                 "subTitle": "Informationen zu den Nachkommen des Vogels"
             }
-        }
+        },
+        "more_after_save": "Fotos, Eltern, Zustand und Verkauf ergänzt du nach dem Anlegen."
     },
     "pair_detail": {
         "father_label": "♂ VATER",
@@ -1137,7 +1153,15 @@
             "title": "Finanzkategorien",
             "description": "Einnahme- und Ausgabe-Kategorien"
         },
-        "addBird": "Vogel hinzufügen"
+        "addBird": "Vogel hinzufügen",
+        "home": {
+            "title": "Heute",
+            "description": "Überblick über Bestand und Bruten"
+        },
+        "more": {
+            "title": "Mehr",
+            "description": "Kontakte, Stammdaten und Einstellungen"
+        }
     },
     "error": {
         "message": "Entschuldigung, es ist ein Fehler aufgetreten"
@@ -1381,5 +1405,46 @@
         "sign_in_failed": "Anmeldung fehlgeschlagen, bitte überprüfen Sie Ihre Anmeldedaten und Ihre Internetverbindung.",
         "sign_up_failed": "Registrierung fehlgeschlagen, bitte überprüfen Sie Ihre Eingaben und Ihre Internetverbindung.",
         "sign_up_success": "Registrierung erfolgreich, Sie werden automatisch angemeldet."
+    },
+    "home": {
+        "greeting(name)": "Hallo, {{name}}",
+        "greeting_anonymous": "Hallo",
+        "stats": {
+            "birds": "Vögel im Bestand",
+            "pairs": "Aktive Paare",
+            "eggs": "Eier in Brut",
+            "month_net": "Saldo diesen Monat",
+            "for_sale(count)": "{{count}} im Verkauf"
+        },
+        "actions": {
+            "add_bird": "Vogel anlegen",
+            "add_booking": "Buchung erfassen"
+        },
+        "hatches": {
+            "title": "Erwarteter Schlupf",
+            "egg(number)": "Ei {{number}}",
+            "today": "heute",
+            "in_days(param=count)": {
+                "one": "in {{count}} Tag",
+                "other": "in {{count}} Tagen"
+            },
+            "overdue(param=count)": {
+                "one": "{{count}} Tag überfällig",
+                "other": "{{count}} Tage überfällig"
+            }
+        },
+        "broods": {
+            "title": "Laufende Bruten",
+            "day(day)": "Tag {{day}}",
+            "eggs(param=count)": {
+                "one": "{{count}} Ei",
+                "other": "{{count}} Eier"
+            }
+        },
+        "empty": {
+            "title": "Gerade läuft keine Brut",
+            "body": "Starte eine Brut bei einem Zuchtpaar – dann siehst du hier, wann die Küken schlüpfen.",
+            "action": "Zu den Züchtungen"
+        }
     }
 }
