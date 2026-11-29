@@ -38,7 +38,8 @@ class ContactViewPage extends StatelessWidget {
               children: [
                 Text(
                   context.tr.contacts.detail.title,
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                  style: const TextStyle(
+                      fontSize: 16, fontWeight: FontWeight.w500,),
                 ),
                 Text(
                   current.fullName,
@@ -276,7 +277,7 @@ class _StatCell extends StatelessWidget {
               Text(
                 value,
                 style: TextStyle(
-                  fontFamily: 'monospace',
+                  fontFeatures: const [FontFeature.tabularFigures()],
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
                   color: color,
@@ -336,7 +337,7 @@ class _SectionLabel extends StatelessWidget {
               child: Text(
                 '$count',
                 style: TextStyle(
-                  fontFamily: 'monospace',
+                  fontFeatures: const [FontFeature.tabularFigures()],
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   color: cs.onSurface,

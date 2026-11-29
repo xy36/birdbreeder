@@ -116,16 +116,9 @@ class _ContactsPageState extends State<ContactsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final contactsCount = context
-        .watch<BirdBreederCubit>()
-        .state
-        .birdBreederResources
-        .contacts
-        .length;
-
     return Scaffold(
       appBar: SharedAppBarWithDrawer(
-        title: context.tr.contacts.title(Count: contactsCount),
+        title: context.tr.menu.contacts.title,
       ),
       body: BirdBreederWrapper(
         child: BlocBuilder<BirdBreederCubit, BirdBreederState>(

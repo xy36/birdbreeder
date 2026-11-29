@@ -82,7 +82,9 @@ class BroodSheetContent extends StatelessWidget {
                           child: Text(
                             '#${number ?? '?'}',
                             style: TextStyle(
-                              fontFamily: 'monospace',
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0.3,
@@ -94,7 +96,9 @@ class BroodSheetContent extends StatelessWidget {
                           Text(
                             tr.pair_detail.day(Day: day),
                             style: TextStyle(
-                              fontFamily: 'monospace',
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
                               color: cs.onTertiaryContainer,
@@ -118,7 +122,9 @@ class BroodSheetContent extends StatelessWidget {
                                   ),
                             style: TextStyle(
                               fontSize: 11,
-                              fontFamily: 'monospace',
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
                               color: cs.onSurfaceVariant,
                             ),
                           ),
@@ -239,7 +245,7 @@ class _EggCard extends StatelessWidget {
                 Text(
                   '#${egg.number}',
                   style: TextStyle(
-                    fontFamily: 'monospace',
+                    fontFeatures: const [FontFeature.tabularFigures()],
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: cs.onSurfaceVariant,

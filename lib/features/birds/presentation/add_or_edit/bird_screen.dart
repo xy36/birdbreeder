@@ -3,9 +3,9 @@ import 'package:birdbreeder/features/birds/presentation/add_or_edit/cubit/bird_c
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/bird_fields.dart';
 import 'package:birdbreeder/models/bird/bird_actions.dart';
 import 'package:birdbreeder/models/bird/bird_mode.dart';
-import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/bird_breeder_wrapper.dart';
 import 'package:birdbreeder/shared/widgets/navigate_back_button.dart';
+import 'package:birdbreeder/shared/widgets/save_bar.dart';
 
 class BirdScreen extends StatelessWidget {
   const BirdScreen({super.key});
@@ -26,19 +26,6 @@ class BirdScreen extends StatelessWidget {
             centerTitle: false,
             leading: NavigateBackButton(discardDialogEnabled: isDirty),
             actions: <Widget>[
-              if (isDirty)
-                IconButton(
-                  tooltip: context.tr.common.save,
-                  icon: Icon(
-                    switch (state.mode) {
-                      BirdMode.edit => AppIcons.save,
-                      BirdMode.create => AppIcons.accept,
-                    },
-                  ),
-                  onPressed: () async {
-                    await context.read<BirdCubit>().save();
-                  },
-                ),
               if (state.mode == BirdMode.edit)
                 BirdActions.buildMenu(
                   context,
@@ -52,10 +39,22 @@ class BirdScreen extends StatelessWidget {
                 ),
             ],
           ),
+          bottomNavigationBar: isDirty || state.mode == BirdMode.create
+              ? SaveBar(
+                  label: state.mode == BirdMode.create
+                      ? context.tr.home.actions.add_bird
+                      : context.tr.common.save,
+                  onSave:
+                      isDirty ? () => context.read<BirdCubit>().save() : null,
+                )
+              : null,
           body: BirdBreederWrapper(
             child: state.maybeWhen(
               loaded: (bird, isEdit) {
-                return BirdFields(bird: bird);
+                return BirdFields(
+                  bird: bird,
+                  quickCreate: state.mode == BirdMode.create,
+                );
               },
               loading: (bird, isEdit) {
                 return const Center(child: CircularProgressIndicator());

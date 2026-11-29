@@ -104,7 +104,8 @@
             "filter_sheet_title": "Filtrar categorías",
             "filter_clear_all": "Deseleccionar todo",
             "filter_apply": "Aplicar",
-            "filter_search_hint": "Buscar categoría …"
+            "filter_search_hint": "Buscar categoría …",
+            "empty_message": "Registra ingresos y gastos, por ejemplo comida, veterinario o ventas."
         },
         "scope": {
             "month": "Mes",
@@ -573,7 +574,8 @@
             "legend": {
                 "title": "Leyenda"
             }
-        }
+        },
+        "empty_message": "Una pareja une macho y hembra. Debajo registras nidadas y huevos."
     },
     "resources": {
         "title": "Recursos",
@@ -630,7 +632,11 @@
             "sale_badge": "En venta",
             "empty": "No se han encontrado pájaros",
             "view_grouped": "Agrupar por pajarera",
-            "view_list": "Mostrar como lista"
+            "view_list": "Mostrar como lista",
+            "empty_none_title": "Aún no hay aves",
+            "empty_none_message": "Añade tu primera ave. Fotos, padres y venta se pueden completar en cualquier momento.",
+            "empty_filtered_message": "Ningún ave coincide con el filtro o la búsqueda.",
+            "reset_filter": "Restablecer filtro"
         },
         "filter": {
             "show_results(count)": "Mostrar {{count}} pájaros",
@@ -639,6 +645,15 @@
             "show_deceased": "Mostrar fallecidos",
             "endangered_only": "Solo especies amenazadas",
             "reportable_only": "Solo especies declarables"
+        },
+        "age": {
+            "days(param=count)": {
+                "one": "{{count}} día",
+                "other": "{{count}} días"
+            },
+            "months(count)": "{{count}} m",
+            "years(count)": "{{count}} a",
+            "years_months(years, months)": "{{years}} a {{months}} m"
         }
     },
     "pedigree": {
@@ -791,7 +806,8 @@
                 "title": "Descendientes",
                 "subTitle": "Datos sobre los descendientes del pájaro"
             }
-        }
+        },
+        "more_after_save": "Fotos, padres, estado y venta se añaden después de crear el ave."
     },
     "pair_detail": {
         "father_label": "♂ PADRE",
@@ -1103,7 +1119,8 @@
         },
         "breedings": {
             "title": "Crías",
-            "description": "Parejas activas y pasadas"
+            "description": "Parejas activas y pasadas",
+            "short": "Cría"
         },
         "resources": {
             "title": "Recursos",
@@ -1137,7 +1154,15 @@
             "title": "Categorías financieras",
             "description": "Categorías de ingresos y gastos"
         },
-        "addBird": "Añadir pájaro"
+        "addBird": "Añadir pájaro",
+        "home": {
+            "title": "Hoy",
+            "description": "Resumen de aves y nidadas"
+        },
+        "more": {
+            "title": "Más",
+            "description": "Contactos, datos maestros y ajustes"
+        }
     },
     "error": {
         "message": "Lo sentimos, se ha producido un error"
@@ -1381,5 +1406,46 @@
         "sign_in_failed": "No se ha podido iniciar sesión, comprueba tus credenciales y tu conexión a Internet.",
         "sign_up_failed": "No se ha podido completar el registro, comprueba tus datos y tu conexión a Internet.",
         "sign_up_success": "Registro correcto, se iniciará tu sesión automáticamente."
+    },
+    "home": {
+        "greeting(name)": "Hola, {{name}}",
+        "greeting_anonymous": "Hola",
+        "stats": {
+            "birds": "Aves en el plantel",
+            "pairs": "Parejas activas",
+            "eggs": "Huevos en incubación",
+            "month_net": "Saldo de este mes",
+            "for_sale(count)": "{{count}} en venta"
+        },
+        "actions": {
+            "add_bird": "Añadir ave",
+            "add_booking": "Añadir apunte"
+        },
+        "hatches": {
+            "title": "Eclosión prevista",
+            "egg(number)": "Huevo {{number}}",
+            "today": "hoy",
+            "in_days(param=count)": {
+                "one": "en {{count}} día",
+                "other": "en {{count}} días"
+            },
+            "overdue(param=count)": {
+                "one": "{{count}} día de retraso",
+                "other": "{{count}} días de retraso"
+            }
+        },
+        "broods": {
+            "title": "Nidadas en curso",
+            "day(day)": "Día {{day}}",
+            "eggs(param=count)": {
+                "one": "{{count}} huevo",
+                "other": "{{count}} huevos"
+            }
+        },
+        "empty": {
+            "title": "No hay ninguna nidada en curso",
+            "body": "Inicia una nidada en una pareja y verás aquí cuándo nacen los pollos.",
+            "action": "Ir a las crías"
+        }
     }
 }

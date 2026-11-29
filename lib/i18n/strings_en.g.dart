@@ -96,6 +96,8 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsDocumentsEn documents = _TranslationsDocumentsEn._(_root);
   @override
   late final _TranslationsSnackbarsEn snackbars = _TranslationsSnackbarsEn._(_root);
+  @override
+  late final _TranslationsHomeEn home = _TranslationsHomeEn._(_root);
 }
 
 // Path: app
@@ -577,6 +579,8 @@ class _TranslationsBreedingPairsEn extends TranslationsBreedingPairsDe {
   late final _TranslationsBreedingPairsSortByEn sort_by = _TranslationsBreedingPairsSortByEn._(_root);
   @override
   late final _TranslationsBreedingPairsStatsEn stats = _TranslationsBreedingPairsStatsEn._(_root);
+  @override
+  String get empty_message => 'A breeding pair links a cock and a hen. Broods and eggs are recorded under it.';
 }
 
 // Path: resources
@@ -628,6 +632,8 @@ class _TranslationsBirdsEn extends TranslationsBirdsDe {
   late final _TranslationsBirdsOverviewEn overview = _TranslationsBirdsOverviewEn._(_root);
   @override
   late final _TranslationsBirdsFilterEn filter = _TranslationsBirdsFilterEn._(_root);
+  @override
+  late final _TranslationsBirdsAgeEn age = _TranslationsBirdsAgeEn._(_root);
 }
 
 // Path: pedigree
@@ -776,6 +782,8 @@ class _TranslationsBirdEn extends TranslationsBirdDe {
   late final _TranslationsBirdSummaryEn summary = _TranslationsBirdSummaryEn._(_root);
   @override
   late final _TranslationsBirdSectionsEn sections = _TranslationsBirdSectionsEn._(_root);
+  @override
+  String get more_after_save => 'Photos, parents, condition and sale can be added once the bird is created.';
 }
 
 // Path: pair_detail
@@ -1150,6 +1158,10 @@ class _TranslationsMenuEn extends TranslationsMenuDe {
   late final _TranslationsMenuFinanceCategoriesEn finance_categories = _TranslationsMenuFinanceCategoriesEn._(_root);
   @override
   String get add_bird => 'Add bird';
+  @override
+  late final _TranslationsMenuHomeEn home = _TranslationsMenuHomeEn._(_root);
+  @override
+  late final _TranslationsMenuMoreEn more = _TranslationsMenuMoreEn._(_root);
 }
 
 // Path: error
@@ -1298,6 +1310,31 @@ class _TranslationsSnackbarsEn extends TranslationsSnackbarsDe {
   String get sign_up_failed => 'Sign-up failed, please check your input and your internet connection.';
   @override
   String get sign_up_success => 'Sign-up successful, you will be signed in automatically.';
+}
+
+// Path: home
+class _TranslationsHomeEn extends TranslationsHomeDe {
+  _TranslationsHomeEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String greeting({required Object Name}) => 'Hello, ${Name}';
+  @override
+  String get greeting_anonymous => 'Hello';
+  @override
+  late final _TranslationsHomeStatsEn stats = _TranslationsHomeStatsEn._(_root);
+  @override
+  late final _TranslationsHomeActionsEn actions = _TranslationsHomeActionsEn._(_root);
+  @override
+  late final _TranslationsHomeHatchesEn hatches = _TranslationsHomeHatchesEn._(_root);
+  @override
+  late final _TranslationsHomeBroodsEn broods = _TranslationsHomeBroodsEn._(_root);
+  @override
+  late final _TranslationsHomeEmptyEn empty = _TranslationsHomeEmptyEn._(_root);
 }
 
 // Path: finances.categories
@@ -1455,6 +1492,8 @@ class _TranslationsFinancesViewEn extends TranslationsFinancesViewDe {
   String get filter_apply => 'Apply';
   @override
   String get filter_search_hint => 'Search category …';
+  @override
+  String get empty_message => 'Record income and expenses – feed, vet bills or sales, for example.';
 }
 
 // Path: finances.scope
@@ -2411,6 +2450,14 @@ class _TranslationsBirdsOverviewEn extends TranslationsBirdsOverviewDe {
   String get view_grouped => 'Group by aviary';
   @override
   String get view_list => 'Show as list';
+  @override
+  String get empty_none_title => 'No birds yet';
+  @override
+  String get empty_none_message => 'Add your first bird. Photos, parents and sales can be added any time.';
+  @override
+  String get empty_filtered_message => 'No bird matches the filter or search.';
+  @override
+  String get reset_filter => 'Reset filter';
 }
 
 // Path: birds.filter
@@ -2434,6 +2481,29 @@ class _TranslationsBirdsFilterEn extends TranslationsBirdsFilterDe {
   String get endangered_only => 'Endangered species only';
   @override
   String get reportable_only => 'Reportable species only';
+}
+
+// Path: birds.age
+class _TranslationsBirdsAgeEn extends TranslationsBirdsAgeDe {
+  _TranslationsBirdsAgeEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String days({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${Count} day',
+        other: '${Count} days',
+      );
+  @override
+  String months({required Object Count}) => '${Count} mo';
+  @override
+  String years({required Object Count}) => '${Count} yr';
+  @override
+  String years_months({required Object Years, required Object Months}) => '${Years} yr ${Months} mo';
 }
 
 // Path: pedigree.stats
@@ -3076,6 +3146,8 @@ class _TranslationsMenuBreedingsEn extends TranslationsMenuBreedingsDe {
   String get title => 'Breedings';
   @override
   String get description => 'Active & past breeding pairs';
+  @override
+  String get short => 'Breeding';
 }
 
 // Path: menu.resources
@@ -3196,6 +3268,36 @@ class _TranslationsMenuFinanceCategoriesEn extends TranslationsMenuFinanceCatego
   String get title => 'Finance categories';
   @override
   String get description => 'Income and expense categories';
+}
+
+// Path: menu.home
+class _TranslationsMenuHomeEn extends TranslationsMenuHomeDe {
+  _TranslationsMenuHomeEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Today';
+  @override
+  String get description => 'Overview of stock and broods';
+}
+
+// Path: menu.more
+class _TranslationsMenuMoreEn extends TranslationsMenuMoreDe {
+  _TranslationsMenuMoreEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'More';
+  @override
+  String get description => 'Contacts, master data and settings';
 }
 
 // Path: dialog.discard_changes
@@ -3551,6 +3653,109 @@ class _TranslationsDocumentsReceiptEn extends TranslationsDocumentsReceiptDe {
   String get signature_seller => 'Place, date, signature of transferring party';
   @override
   String get signature_buyer => 'Place, date, signature of receiving party';
+}
+
+// Path: home.stats
+class _TranslationsHomeStatsEn extends TranslationsHomeStatsDe {
+  _TranslationsHomeStatsEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get birds => 'Birds in stock';
+  @override
+  String get pairs => 'Active pairs';
+  @override
+  String get eggs => 'Eggs incubating';
+  @override
+  String get month_net => 'Balance this month';
+  @override
+  String for_sale({required Object Count}) => '${Count} for sale';
+}
+
+// Path: home.actions
+class _TranslationsHomeActionsEn extends TranslationsHomeActionsDe {
+  _TranslationsHomeActionsEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get add_bird => 'Add bird';
+  @override
+  String get add_booking => 'Add booking';
+}
+
+// Path: home.hatches
+class _TranslationsHomeHatchesEn extends TranslationsHomeHatchesDe {
+  _TranslationsHomeHatchesEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Expected hatching';
+  @override
+  String egg({required Object Number}) => 'Egg ${Number}';
+  @override
+  String get today => 'today';
+  @override
+  String in_days({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'in ${Count} day',
+        other: 'in ${Count} days',
+      );
+  @override
+  String overdue({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${Count} day overdue',
+        other: '${Count} days overdue',
+      );
+}
+
+// Path: home.broods
+class _TranslationsHomeBroodsEn extends TranslationsHomeBroodsDe {
+  _TranslationsHomeBroodsEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Running broods';
+  @override
+  String day({required Object Day}) => 'Day ${Day}';
+  @override
+  String eggs({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${Count} egg',
+        other: '${Count} eggs',
+      );
+}
+
+// Path: home.empty
+class _TranslationsHomeEmptyEn extends TranslationsHomeEmptyDe {
+  _TranslationsHomeEmptyEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'No brood is running';
+  @override
+  String get body => 'Start a brood for a breeding pair and you will see here when the chicks are due.';
+  @override
+  String get action => 'Go to breedings';
 }
 
 // Path: finances.categories.filters

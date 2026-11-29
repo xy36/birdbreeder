@@ -70,6 +70,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final TranslationsExportDe export = TranslationsExportDe.internal(_root);
   late final TranslationsDocumentsDe documents = TranslationsDocumentsDe.internal(_root);
   late final TranslationsSnackbarsDe snackbars = TranslationsSnackbarsDe.internal(_root);
+  late final TranslationsHomeDe home = TranslationsHomeDe.internal(_root);
 }
 
 // Path: app
@@ -633,6 +634,9 @@ class TranslationsBreedingPairsDe {
 
   late final TranslationsBreedingPairsSortByDe sort_by = TranslationsBreedingPairsSortByDe.internal(_root);
   late final TranslationsBreedingPairsStatsDe stats = TranslationsBreedingPairsStatsDe.internal(_root);
+
+  /// de: 'Ein Zuchtpaar verbindet Hahn und Henne. Darunter legst du Bruten und Eier an.'
+  String get empty_message => 'Ein Zuchtpaar verbindet Hahn und Henne. Darunter legst du Bruten und Eier an.';
 }
 
 // Path: resources
@@ -678,6 +682,7 @@ class TranslationsBirdsDe {
 
   late final TranslationsBirdsOverviewDe overview = TranslationsBirdsOverviewDe.internal(_root);
   late final TranslationsBirdsFilterDe filter = TranslationsBirdsFilterDe.internal(_root);
+  late final TranslationsBirdsAgeDe age = TranslationsBirdsAgeDe.internal(_root);
 }
 
 // Path: pedigree
@@ -871,6 +876,9 @@ class TranslationsBirdDe {
   late final TranslationsBirdTabsDe tabs = TranslationsBirdTabsDe.internal(_root);
   late final TranslationsBirdSummaryDe summary = TranslationsBirdSummaryDe.internal(_root);
   late final TranslationsBirdSectionsDe sections = TranslationsBirdSectionsDe.internal(_root);
+
+  /// de: 'Fotos, Eltern, Zustand und Verkauf ergänzt du nach dem Anlegen.'
+  String get more_after_save => 'Fotos, Eltern, Zustand und Verkauf ergänzt du nach dem Anlegen.';
 }
 
 // Path: pair_detail
@@ -1309,6 +1317,9 @@ class TranslationsMenuDe {
 
   /// de: 'Vogel hinzufügen'
   String get add_bird => 'Vogel hinzufügen';
+
+  late final TranslationsMenuHomeDe home = TranslationsMenuHomeDe.internal(_root);
+  late final TranslationsMenuMoreDe more = TranslationsMenuMoreDe.internal(_root);
 }
 
 // Path: error
@@ -1458,6 +1469,27 @@ class TranslationsSnackbarsDe {
 
   /// de: 'Registrierung erfolgreich, Sie werden automatisch angemeldet.'
   String get sign_up_success => 'Registrierung erfolgreich, Sie werden automatisch angemeldet.';
+}
+
+// Path: home
+class TranslationsHomeDe {
+  TranslationsHomeDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Hallo, {{name}}'
+  String greeting({required Object Name}) => 'Hallo, ${Name}';
+
+  /// de: 'Hallo'
+  String get greeting_anonymous => 'Hallo';
+
+  late final TranslationsHomeStatsDe stats = TranslationsHomeStatsDe.internal(_root);
+  late final TranslationsHomeActionsDe actions = TranslationsHomeActionsDe.internal(_root);
+  late final TranslationsHomeHatchesDe hatches = TranslationsHomeHatchesDe.internal(_root);
+  late final TranslationsHomeBroodsDe broods = TranslationsHomeBroodsDe.internal(_root);
+  late final TranslationsHomeEmptyDe empty = TranslationsHomeEmptyDe.internal(_root);
 }
 
 // Path: finances.categories
@@ -1646,6 +1678,9 @@ class TranslationsFinancesViewDe {
 
   /// de: 'Kategorie suchen …'
   String get filter_search_hint => 'Kategorie suchen …';
+
+  /// de: 'Erfasse Einnahmen und Ausgaben – etwa Futter, Tierarzt oder Verkäufe.'
+  String get empty_message => 'Erfasse Einnahmen und Ausgaben – etwa Futter, Tierarzt oder Verkäufe.';
 }
 
 // Path: finances.scope
@@ -2702,6 +2737,18 @@ class TranslationsBirdsOverviewDe {
 
   /// de: 'Als Liste anzeigen'
   String get view_list => 'Als Liste anzeigen';
+
+  /// de: 'Noch keine Vögel'
+  String get empty_none_title => 'Noch keine Vögel';
+
+  /// de: 'Lege deinen ersten Vogel an. Fotos, Eltern und Verkauf kannst du jederzeit ergänzen.'
+  String get empty_none_message => 'Lege deinen ersten Vogel an. Fotos, Eltern und Verkauf kannst du jederzeit ergänzen.';
+
+  /// de: 'Kein Vogel passt zu Filter oder Suche.'
+  String get empty_filtered_message => 'Kein Vogel passt zu Filter oder Suche.';
+
+  /// de: 'Filter zurücksetzen'
+  String get reset_filter => 'Filter zurücksetzen';
 }
 
 // Path: birds.filter
@@ -2729,6 +2776,31 @@ class TranslationsBirdsFilterDe {
 
   /// de: 'Nur meldepflichtige Arten'
   String get reportable_only => 'Nur meldepflichtige Arten';
+}
+
+// Path: birds.age
+class TranslationsBirdsAgeDe {
+  TranslationsBirdsAgeDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: '(one) {{{count}} Tag} (other) {{{count}} Tage}'
+  String days({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${Count} Tag',
+        other: '${Count} Tage',
+      );
+
+  /// de: '{{count}} Mon.'
+  String months({required Object Count}) => '${Count} Mon.';
+
+  /// de: '{{count}} J.'
+  String years({required Object Count}) => '${Count} J.';
+
+  /// de: '{{years}} J. {{months}} Mon.'
+  String years_months({required Object Years, required Object Months}) => '${Years} J. ${Months} Mon.';
 }
 
 // Path: pedigree.stats
@@ -3434,6 +3506,9 @@ class TranslationsMenuBreedingsDe {
 
   /// de: 'Aktive & vergangene Zuchtpaare'
   String get description => 'Aktive & vergangene Zuchtpaare';
+
+  /// de: 'Zucht'
+  String get short => 'Zucht';
 }
 
 // Path: menu.resources
@@ -3554,6 +3629,36 @@ class TranslationsMenuFinanceCategoriesDe {
 
   /// de: 'Einnahme- und Ausgabe-Kategorien'
   String get description => 'Einnahme- und Ausgabe-Kategorien';
+}
+
+// Path: menu.home
+class TranslationsMenuHomeDe {
+  TranslationsMenuHomeDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Heute'
+  String get title => 'Heute';
+
+  /// de: 'Überblick über Bestand und Bruten'
+  String get description => 'Überblick über Bestand und Bruten';
+}
+
+// Path: menu.more
+class TranslationsMenuMoreDe {
+  TranslationsMenuMoreDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Mehr'
+  String get title => 'Mehr';
+
+  /// de: 'Kontakte, Stammdaten und Einstellungen'
+  String get description => 'Kontakte, Stammdaten und Einstellungen';
 }
 
 // Path: dialog.discard_changes
@@ -3942,6 +4047,117 @@ class TranslationsDocumentsReceiptDe {
 
   /// de: 'Ort, Datum, Unterschrift übernehmende Person'
   String get signature_buyer => 'Ort, Datum, Unterschrift übernehmende Person';
+}
+
+// Path: home.stats
+class TranslationsHomeStatsDe {
+  TranslationsHomeStatsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Vögel im Bestand'
+  String get birds => 'Vögel im Bestand';
+
+  /// de: 'Aktive Paare'
+  String get pairs => 'Aktive Paare';
+
+  /// de: 'Eier in Brut'
+  String get eggs => 'Eier in Brut';
+
+  /// de: 'Saldo diesen Monat'
+  String get month_net => 'Saldo diesen Monat';
+
+  /// de: '{{count}} im Verkauf'
+  String for_sale({required Object Count}) => '${Count} im Verkauf';
+}
+
+// Path: home.actions
+class TranslationsHomeActionsDe {
+  TranslationsHomeActionsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Vogel anlegen'
+  String get add_bird => 'Vogel anlegen';
+
+  /// de: 'Buchung erfassen'
+  String get add_booking => 'Buchung erfassen';
+}
+
+// Path: home.hatches
+class TranslationsHomeHatchesDe {
+  TranslationsHomeHatchesDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Erwarteter Schlupf'
+  String get title => 'Erwarteter Schlupf';
+
+  /// de: 'Ei {{number}}'
+  String egg({required Object Number}) => 'Ei ${Number}';
+
+  /// de: 'heute'
+  String get today => 'heute';
+
+  /// de: '(one) {in {{count}} Tag} (other) {in {{count}} Tagen}'
+  String in_days({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'in ${Count} Tag',
+        other: 'in ${Count} Tagen',
+      );
+
+  /// de: '(one) {{{count}} Tag überfällig} (other) {{{count}} Tage überfällig}'
+  String overdue({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${Count} Tag überfällig',
+        other: '${Count} Tage überfällig',
+      );
+}
+
+// Path: home.broods
+class TranslationsHomeBroodsDe {
+  TranslationsHomeBroodsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Laufende Bruten'
+  String get title => 'Laufende Bruten';
+
+  /// de: 'Tag {{day}}'
+  String day({required Object Day}) => 'Tag ${Day}';
+
+  /// de: '(one) {{{count}} Ei} (other) {{{count}} Eier}'
+  String eggs({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${Count} Ei',
+        other: '${Count} Eier',
+      );
+}
+
+// Path: home.empty
+class TranslationsHomeEmptyDe {
+  TranslationsHomeEmptyDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Gerade läuft keine Brut'
+  String get title => 'Gerade läuft keine Brut';
+
+  /// de: 'Starte eine Brut bei einem Zuchtpaar – dann siehst du hier, wann die Küken schlüpfen.'
+  String get body => 'Starte eine Brut bei einem Zuchtpaar – dann siehst du hier, wann die Küken schlüpfen.';
+
+  /// de: 'Zu den Züchtungen'
+  String get action => 'Zu den Züchtungen';
 }
 
 // Path: finances.categories.filters

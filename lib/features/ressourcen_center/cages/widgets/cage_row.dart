@@ -140,7 +140,7 @@ class CageRow extends StatelessWidget {
                   TextSpan(
                     text: '$occupied',
                     style: TextStyle(
-                      fontFamily: 'monospace',
+                      fontFeatures: const [FontFeature.tabularFigures()],
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: cs.onSurface,
@@ -149,7 +149,7 @@ class CageRow extends StatelessWidget {
                   TextSpan(
                     text: '/$capacity',
                     style: TextStyle(
-                      fontFamily: 'monospace',
+                      fontFeatures: const [FontFeature.tabularFigures()],
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
                       color: cs.outline,

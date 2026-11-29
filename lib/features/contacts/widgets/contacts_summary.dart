@@ -35,7 +35,7 @@ class ContactsSummary extends StatelessWidget {
           Text(
             '$total',
             style: TextStyle(
-              fontFamily: 'monospace',
+              fontFeatures: const [FontFeature.tabularFigures()],
               fontSize: 28,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.5,

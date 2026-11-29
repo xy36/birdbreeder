@@ -137,7 +137,7 @@ class SpeciesCard extends StatelessWidget {
                       Text(
                         '$birds',
                         style: TextStyle(
-                          fontFamily: 'monospace',
+                          fontFeatures: const [FontFeature.tabularFigures()],
                           fontSize: 22,
                           fontWeight: FontWeight.w700,
                           color: cs.tertiary,
@@ -181,7 +181,7 @@ class SpeciesCard extends StatelessWidget {
                     Text(
                       context.tr.species.lifecycle_total(Days: total),
                       style: TextStyle(
-                        fontFamily: 'monospace',
+                        fontFeatures: const [FontFeature.tabularFigures()],
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                         color: cs.onSurface,
@@ -219,7 +219,9 @@ class SpeciesCard extends StatelessWidget {
                                   Text(
                                     '${incub}T',
                                     style: TextStyle(
-                                      fontFamily: 'monospace',
+                                      fontFeatures: const [
+                                        FontFeature.tabularFigures(),
+                                      ],
                                       fontSize: 10,
                                       fontWeight: FontWeight.w700,
                                       color: context.appColors.sexFemale,
@@ -247,7 +249,9 @@ class SpeciesCard extends StatelessWidget {
                                   Text(
                                     '${fledge}T',
                                     style: TextStyle(
-                                      fontFamily: 'monospace',
+                                      fontFeatures: const [
+                                        FontFeature.tabularFigures(),
+                                      ],
                                       fontSize: 10,
                                       fontWeight: FontWeight.w700,
                                       color: cs.onTertiaryContainer,

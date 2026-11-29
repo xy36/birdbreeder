@@ -80,7 +80,9 @@ class _CategoriesTabView extends StatelessWidget {
     final expRatio = cats.isEmpty ? 0.5 : expense.length / cats.length;
 
     return Scaffold(
-      appBar: SharedAppBarWithDrawer(title: catsTr.title),
+      appBar: SharedAppBarWithDrawer(
+        title: context.tr.menu.finance_categories.title,
+      ),
       body: OverviewScaffoldBody(
         summary: OverviewSummary(
           total: cats.length,

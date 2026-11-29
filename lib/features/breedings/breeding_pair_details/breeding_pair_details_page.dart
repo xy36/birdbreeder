@@ -553,7 +553,7 @@ class _BroodsCounter extends StatelessWidget {
           Text(
             '$count',
             style: TextStyle(
-              fontFamily: 'monospace',
+              fontFeatures: const [FontFeature.tabularFigures()],
               fontSize: 12,
               fontWeight: FontWeight.w700,
               color: cs.onSurface,
@@ -660,7 +660,7 @@ class _CurrentBroodHero extends StatelessWidget {
                         child: Text(
                           '#${broodIndex(brood) ?? '?'}',
                           style: TextStyle(
-                            fontFamily: 'monospace',
+                            fontFeatures: const [FontFeature.tabularFigures()],
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0.3,
@@ -672,7 +672,7 @@ class _CurrentBroodHero extends StatelessWidget {
                         Text(
                           tr.pair_detail.day(Day: day),
                           style: TextStyle(
-                            fontFamily: 'monospace',
+                            fontFeatures: const [FontFeature.tabularFigures()],
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
                             color: cs.onTertiaryContainer,
@@ -704,7 +704,7 @@ class _CurrentBroodHero extends StatelessWidget {
                       ),
                       style: TextStyle(
                         fontSize: 11,
-                        fontFamily: 'monospace',
+                        fontFeatures: const [FontFeature.tabularFigures()],
                         color: cs.onSurfaceVariant,
                       ),
                     ),
@@ -779,7 +779,7 @@ class _EggMiniTile extends StatelessWidget {
               Text(
                 '#${egg.number}',
                 style: TextStyle(
-                  fontFamily: 'monospace',
+                  fontFeatures: const [FontFeature.tabularFigures()],
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   color: cs.onSurfaceVariant,
@@ -965,7 +965,7 @@ class _HistoryBroodCard extends StatelessWidget {
                 Text(
                   '${context.tr.pair_detail.brood_short} #${_index(brood) ?? '?'}',
                   style: TextStyle(
-                    fontFamily: 'monospace',
+                    fontFeatures: const [FontFeature.tabularFigures()],
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: cs.onSurface,
@@ -987,7 +987,7 @@ class _HistoryBroodCard extends StatelessWidget {
             Text(
               dates,
               style: TextStyle(
-                fontFamily: 'monospace',
+                fontFeatures: const [FontFeature.tabularFigures()],
                 fontSize: 11,
                 color: cs.onSurfaceVariant,
               ),

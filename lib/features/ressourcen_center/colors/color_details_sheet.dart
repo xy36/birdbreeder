@@ -206,7 +206,7 @@ class _ColorPickerField extends StatelessWidget {
                     ? hex!.toUpperCase()
                     : '#RRGGBB',
                 style: TextStyle(
-                  fontFamily: 'monospace',
+                  fontFeatures: const [FontFeature.tabularFigures()],
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                   color: (hex != null && hex!.isNotEmpty)

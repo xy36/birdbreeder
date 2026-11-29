@@ -104,7 +104,8 @@
             "filter_sheet_title": "Filter categories",
             "filter_clear_all": "Deselect all",
             "filter_apply": "Apply",
-            "filter_search_hint": "Search category …"
+            "filter_search_hint": "Search category …",
+            "empty_message": "Record income and expenses – feed, vet bills or sales, for example."
         },
         "scope": {
             "month": "Month",
@@ -573,7 +574,8 @@
             "legend": {
                 "title": "Legend"
             }
-        }
+        },
+        "empty_message": "A breeding pair links a cock and a hen. Broods and eggs are recorded under it."
     },
     "resources": {
         "title": "Resources",
@@ -630,7 +632,11 @@
             "sale_badge": "For sale",
             "empty": "No birds found",
             "view_grouped": "Group by aviary",
-            "view_list": "Show as list"
+            "view_list": "Show as list",
+            "empty_none_title": "No birds yet",
+            "empty_none_message": "Add your first bird. Photos, parents and sales can be added any time.",
+            "empty_filtered_message": "No bird matches the filter or search.",
+            "reset_filter": "Reset filter"
         },
         "filter": {
             "show_results(count)": "Show {{count}} birds",
@@ -639,6 +645,15 @@
             "show_deceased": "Show deceased",
             "endangered_only": "Endangered species only",
             "reportable_only": "Reportable species only"
+        },
+        "age": {
+            "days(param=count)": {
+                "one": "{{count}} day",
+                "other": "{{count}} days"
+            },
+            "months(count)": "{{count}} mo",
+            "years(count)": "{{count}} yr",
+            "years_months(years, months)": "{{years}} yr {{months}} mo"
         }
     },
     "pedigree": {
@@ -791,7 +806,8 @@
                 "title": "Offspring",
                 "subTitle": "Information about the bird's offspring"
             }
-        }
+        },
+        "more_after_save": "Photos, parents, condition and sale can be added once the bird is created."
     },
     "pair_detail": {
         "father_label": "♂ FATHER",
@@ -1103,7 +1119,8 @@
         },
         "breedings": {
             "title": "Breedings",
-            "description": "Active & past breeding pairs"
+            "description": "Active & past breeding pairs",
+            "short": "Breeding"
         },
         "resources": {
             "title": "Resources",
@@ -1137,7 +1154,15 @@
             "title": "Finance categories",
             "description": "Income and expense categories"
         },
-        "addBird": "Add bird"
+        "addBird": "Add bird",
+        "home": {
+            "title": "Today",
+            "description": "Overview of stock and broods"
+        },
+        "more": {
+            "title": "More",
+            "description": "Contacts, master data and settings"
+        }
     },
     "error": {
         "message": "Sorry, an error occurred"
@@ -1381,5 +1406,46 @@
         "sign_in_failed": "Sign-in failed, please check your credentials and your internet connection.",
         "sign_up_failed": "Sign-up failed, please check your input and your internet connection.",
         "sign_up_success": "Sign-up successful, you will be signed in automatically."
+    },
+    "home": {
+        "greeting(name)": "Hello, {{name}}",
+        "greeting_anonymous": "Hello",
+        "stats": {
+            "birds": "Birds in stock",
+            "pairs": "Active pairs",
+            "eggs": "Eggs incubating",
+            "month_net": "Balance this month",
+            "for_sale(count)": "{{count}} for sale"
+        },
+        "actions": {
+            "add_bird": "Add bird",
+            "add_booking": "Add booking"
+        },
+        "hatches": {
+            "title": "Expected hatching",
+            "egg(number)": "Egg {{number}}",
+            "today": "today",
+            "in_days(param=count)": {
+                "one": "in {{count}} day",
+                "other": "in {{count}} days"
+            },
+            "overdue(param=count)": {
+                "one": "{{count}} day overdue",
+                "other": "{{count}} days overdue"
+            }
+        },
+        "broods": {
+            "title": "Running broods",
+            "day(day)": "Day {{day}}",
+            "eggs(param=count)": {
+                "one": "{{count}} egg",
+                "other": "{{count}} eggs"
+            }
+        },
+        "empty": {
+            "title": "No brood is running",
+            "body": "Start a brood for a breeding pair and you will see here when the chicks are due.",
+            "action": "Go to breedings"
+        }
     }
 }

@@ -114,7 +114,9 @@ class CageDetailPage extends StatelessWidget {
                             Text(
                               '$occupied',
                               style: TextStyle(
-                                fontFamily: 'monospace',
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
                                 fontSize: 28,
                                 fontWeight: FontWeight.w700,
                                 color: cs.onSurface,
@@ -126,7 +128,9 @@ class CageDetailPage extends StatelessWidget {
                               child: Text(
                                 '/$capacity',
                                 style: TextStyle(
-                                  fontFamily: 'monospace',
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
                                   fontSize: 20,
                                   fontWeight: FontWeight.w500,
                                   color: cs.outline,
@@ -152,7 +156,9 @@ class CageDetailPage extends StatelessWidget {
                               child: Text(
                                 full ? 'VOLL' : '${capacity - occupied} frei',
                                 style: TextStyle(
-                                  fontFamily: 'monospace',
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                   color: full

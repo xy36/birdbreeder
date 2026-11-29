@@ -55,7 +55,7 @@ class ColorRow extends StatelessWidget {
           ? Text(
               color.hex!.toUpperCase(),
               style: TextStyle(
-                fontFamily: 'monospace',
+                fontFeatures: const [FontFeature.tabularFigures()],
                 fontSize: 10,
                 fontWeight: FontWeight.w600,
                 color: cs.onSurfaceVariant,
@@ -81,7 +81,7 @@ class ColorRow extends StatelessWidget {
             Text(
               '$usage',
               style: TextStyle(
-                fontFamily: 'monospace',
+                fontFeatures: const [FontFeature.tabularFigures()],
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.3,

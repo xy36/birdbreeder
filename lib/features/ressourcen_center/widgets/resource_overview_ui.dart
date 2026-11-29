@@ -1,5 +1,6 @@
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/app_filter_chip.dart';
 import 'package:birdbreeder/shared/widgets/bottom_search_bar.dart';
 
 /// Sticky summary chrome reused across resource overview pages.
@@ -37,7 +38,7 @@ class OverviewSummary extends StatelessWidget {
                 Text(
                   '$total',
                   style: TextStyle(
-                    fontFamily: 'monospace',
+                    fontFeatures: const [FontFeature.tabularFigures()],
                     fontSize: 26,
                     fontWeight: FontWeight.w700,
                     color: cs.onSurface,
@@ -118,58 +119,12 @@ class OverviewChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final fg = data.active ? cs.onPrimary : cs.onSurfaceVariant;
-    final bg = data.active ? cs.primary : cs.surfaceContainer;
-    final countBg = data.active
-        ? Colors.white.withValues(alpha: 0.18)
-        : cs.surfaceContainerHighest;
-    return InkWell(
+    return AppFilterChip(
+      label: data.label,
+      selected: data.active,
+      icon: data.icon,
+      count: data.count,
       onTap: data.onTap,
-      borderRadius: BorderRadius.circular(100),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(100),
-          border: data.active ? null : Border.all(color: cs.outlineVariant),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (data.icon != null) ...[
-              Icon(data.icon, size: 13, color: fg),
-              const SizedBox(width: 5),
-            ],
-            Text(
-              data.label,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 0.3,
-                color: fg,
-              ),
-            ),
-            const SizedBox(width: 5),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
-              decoration: BoxDecoration(
-                color: countBg,
-                borderRadius: BorderRadius.circular(100),
-              ),
-              child: Text(
-                '${data.count}',
-                style: TextStyle(
-                  fontFamily: 'monospace',
-                  fontWeight: FontWeight.w700,
-                  fontSize: 11,
-                  color: fg,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -217,7 +172,7 @@ class GroupLabel extends StatelessWidget {
             child: Text(
               '$count',
               style: TextStyle(
-                fontFamily: 'monospace',
+                fontFeatures: const [FontFeature.tabularFigures()],
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
                 color: cs.onSurface,

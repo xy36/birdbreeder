@@ -1,38 +1,20 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:birdbreeder/core/extensions/build_context_extensions.dart';
+import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/backup/backup_reminder_dialog.dart';
 import 'package:birdbreeder/features/menu/presentation/cubit/menu_cubit.dart';
 import 'package:birdbreeder/features/menu/presentation/utils/utils.dart';
-import 'package:birdbreeder/features/menu/presentation/widgets/drawer_widget.dart';
+import 'package:birdbreeder/models/routing/menu_pages.dart';
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class Menu {
-  static final GlobalKey<ScaffoldState> _menuScaffoldKey =
-      GlobalKey<ScaffoldState>();
-
-  static void openMenuDrawer() {
-    _menuScaffoldKey.currentState?.openDrawer();
-  }
-
-  static void closeMenuDrawer() {
-    _menuScaffoldKey.currentState?.closeDrawer();
-  }
-
-  static bool isMenuDrawerOpen() {
-    return _menuScaffoldKey.currentState?.isDrawerOpen ?? false;
-  }
-
-  static void toggleMenuDrawer() {
-    if (isMenuDrawerOpen()) {
-      closeMenuDrawer();
-    } else {
-      openMenuDrawer();
-    }
-  }
-}
-
+/// The app shell: the current page plus the primary navigation.
+///
+/// Phones get a bottom [NavigationBar]; wider screens get a
+/// [NavigationRail] and a centred content column, so lists and forms do
+/// not stretch across a tablet.
 class MenuScreen extends StatefulWidget {
   const MenuScreen({
     required this.child,
@@ -40,13 +22,20 @@ class MenuScreen extends StatefulWidget {
   });
   final Widget child;
 
+  /// Widest the page content may grow on large screens.
+  static const maxContentWidth = 840.0;
+
   @override
   State<MenuScreen> createState() => _MenuScreenState();
 }
 
 class _MenuScreenState extends State<MenuScreen> {
-  late Drawer drawer;
   bool _reminderChecked = false;
+
+  /// Keeps the nested router alive when the layout switches between phone
+  /// and rail, e.g. on rotation. Without it the router is rebuilt at its
+  /// initial route while the selected destination stays where it was.
+  final GlobalKey _contentKey = GlobalKey();
 
   @override
   void initState() {
@@ -65,41 +54,99 @@ class _MenuScreenState extends State<MenuScreen> {
     });
   }
 
+  /// Shows [page] as the only route of the shell's stack.
+  ///
+  /// Replacing the whole nested stack, not just its top, means a tab never
+  /// keeps a detail page of another tab underneath it.
+  void _show(MenuPage page) {
+    final inner = context.router.innerRouterOf<StackRouter>(MenuRoute.name);
+    (inner ?? context.router).replaceAll([page.routeName]);
+  }
+
+  void _select(MenuPage current, MenuPage page) {
+    // Re-selecting the active destination returns to its root page.
+    if (current == page) return _show(page);
+    context.read<MenuCubit>().emitMenuState(page);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final hasDrawer = showMenuAsDrawer(context);
-    // The top inset is left to each page's AppBar, which paints its own
-    // background behind the status bar. Padding it here instead leaves a
-    // bare black strip on Android, where dark status icons disappear.
-    return SafeArea(
-      top: false,
-      child: BlocListener<MenuCubit, MenuState>(
-        listener: (context, state) {
-          if (hasDrawer) Menu.closeMenuDrawer();
-          context.router.replace(state.page.routeName);
-        },
-        child: BlocBuilder<MenuCubit, MenuState>(
-          builder: (context, state) {
-            const drawer = Drawer(
-              child: DrawerWidget(),
-            );
+    final compact = useCompactNavigation(context);
+    return BlocConsumer<MenuCubit, MenuState>(
+      listener: (context, state) => _show(state.page),
+      builder: (context, state) {
+        final selected = MenuPage.destinations.indexOf(state.page.destination);
+        void onSelect(int index) =>
+            _select(state.page, MenuPage.destinations[index]);
 
-            return Scaffold(
-              key: Menu._menuScaffoldKey,
-              // drawerEdgeDragWidth: 500,
-              drawer: hasDrawer ? drawer : null,
-              //drawerEnableOpenDragGesture: hasDrawer,
-              body: Row(
-                children: [
-                  Expanded(
-                    child: widget.child,
+        if (compact) {
+          // The top inset is left to each page's AppBar, which paints its own
+          // background behind the status bar.
+          return Scaffold(
+            body: KeyedSubtree(key: _contentKey, child: widget.child),
+            bottomNavigationBar: NavigationBar(
+              selectedIndex: selected,
+              onDestinationSelected: onSelect,
+              destinations: [
+                for (final page in MenuPage.destinations)
+                  NavigationDestination(
+                    icon: Icon(page.icon),
+                    selectedIcon: Icon(page.selectedIcon),
+                    label: page.getShortLabel(context),
                   ),
-                ],
+              ],
+            ),
+          );
+        }
+
+        return Scaffold(
+          body: Row(
+            children: [
+              // Paints the rail color behind the status bar too.
+              ColoredBox(
+                color: Theme.of(context).navigationRailTheme.backgroundColor ??
+                    Theme.of(context).colorScheme.surface,
+                child: SafeArea(
+                  right: false,
+                  child: NavigationRail(
+                    selectedIndex: selected,
+                    onDestinationSelected: onSelect,
+                    labelType: NavigationRailLabelType.all,
+                    groupAlignment: -0.85,
+                    leading: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        context.tr.app.title,
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
+                    ),
+                    destinations: [
+                      for (final page in MenuPage.destinations)
+                        NavigationRailDestination(
+                          icon: Icon(page.icon),
+                          selectedIcon: Icon(page.selectedIcon),
+                          label: Text(page.getShortLabel(context)),
+                        ),
+                    ],
+                  ),
+                ),
               ),
-            );
-          },
-        ),
-      ),
+              const VerticalDivider(width: 1),
+              Expanded(
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: MenuScreen.maxContentWidth,
+                    ),
+                    child: KeyedSubtree(key: _contentKey, child: widget.child),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

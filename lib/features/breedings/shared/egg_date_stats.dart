@@ -87,7 +87,7 @@ class _Segment extends StatelessWidget {
         Text(
           '$dd.$mm.',
           style: TextStyle(
-            fontFamily: 'monospace',
+            fontFeatures: const [FontFeature.tabularFigures()],
             fontSize: 11,
             fontWeight: FontWeight.w700,
             color: color,

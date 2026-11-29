@@ -336,6 +336,15 @@ class MaterialTheme {
 
   ThemeData theme(BuildContext context, ColorScheme colorScheme) {
     final isLight = colorScheme.brightness == Brightness.light;
+    // Geometry (sizes, weights) and colors together; ThemeData.textTheme
+    // alone carries only colors until Theme.of localizes it.
+    final typography = Typography.material2021(colorScheme: colorScheme);
+    final base = typography.englishLike
+        .merge(isLight ? typography.black : typography.white);
+    final cardShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(14),
+      side: BorderSide(color: colorScheme.outlineVariant),
+    );
     return ThemeData(
       useMaterial3: true,
       brightness: colorScheme.brightness,
@@ -349,13 +358,74 @@ class MaterialTheme {
         centerTitle: false,
         scrolledUnderElevation: 0,
         backgroundColor: colorScheme.surface,
+        // Bolder than the Material default so the page title outranks the
+        // big summary numbers underneath it.
+        titleTextStyle: base.titleLarge?.copyWith(
+          fontWeight: FontWeight.w700,
+          color: colorScheme.onSurface,
+        ),
       ),
       dividerTheme: DividerThemeData(
         space: 1,
         color: colorScheme.outlineVariant,
       ),
-      chipTheme: const ChipThemeData(
-        side: BorderSide.none,
+      cardTheme: CardThemeData(
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        color: colorScheme.surface,
+        shape: cardShape,
+      ),
+      // One look for every filter, choice and status chip in the app.
+      chipTheme: ChipThemeData(
+        shape: StadiumBorder(
+          side: BorderSide(color: colorScheme.outlineVariant),
+        ),
+        side: BorderSide(color: colorScheme.outlineVariant),
+        backgroundColor: colorScheme.surface,
+        selectedColor: colorScheme.secondaryContainer,
+        showCheckmark: false,
+        labelStyle: base.labelLarge?.copyWith(
+          fontWeight: FontWeight.w600,
+          color: colorScheme.onSurfaceVariant,
+        ),
+        secondaryLabelStyle: base.labelLarge?.copyWith(
+          fontWeight: FontWeight.w600,
+          color: colorScheme.onSecondaryContainer,
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          visualDensity: VisualDensity.compact,
+          textStyle: WidgetStatePropertyAll(
+            base.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+          ),
+          side: WidgetStatePropertyAll(
+            BorderSide(color: colorScheme.outlineVariant),
+          ),
+        ),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: colorScheme.surfaceContainer,
+        indicatorColor: colorScheme.secondaryContainer,
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => base.labelMedium?.copyWith(
+            fontWeight: states.contains(WidgetState.selected)
+                ? FontWeight.w700
+                : FontWeight.w500,
+          ),
+        ),
+      ),
+      navigationRailTheme: NavigationRailThemeData(
+        backgroundColor: colorScheme.surfaceContainerLow,
+        indicatorColor: colorScheme.secondaryContainer,
+        selectedLabelTextStyle: base.labelMedium?.copyWith(
+          fontWeight: FontWeight.w700,
+          color: colorScheme.onSurface,
+        ),
+        unselectedLabelTextStyle: base.labelMedium?.copyWith(
+          color: colorScheme.onSurfaceVariant,
+        ),
       ),
       // buttonTheme: ButtonThemeData(
       //   shape: RoundedRectangleBorder(

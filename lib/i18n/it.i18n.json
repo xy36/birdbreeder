@@ -104,7 +104,8 @@
             "filter_sheet_title": "Filtra categorie",
             "filter_clear_all": "Deseleziona tutto",
             "filter_apply": "Applica",
-            "filter_search_hint": "Cerca categoria …"
+            "filter_search_hint": "Cerca categoria …",
+            "empty_message": "Registra entrate e uscite, ad esempio mangime, veterinario o vendite."
         },
         "scope": {
             "month": "Mese",
@@ -573,7 +574,8 @@
             "legend": {
                 "title": "Legenda"
             }
-        }
+        },
+        "empty_message": "Una coppia unisce maschio e femmina. Sotto registri covate e uova."
     },
     "resources": {
         "title": "Risorse",
@@ -630,7 +632,11 @@
             "sale_badge": "In vendita",
             "empty": "Nessun uccello trovato",
             "view_grouped": "Raggruppa per voliera",
-            "view_list": "Mostra come elenco"
+            "view_list": "Mostra come elenco",
+            "empty_none_title": "Ancora nessun uccello",
+            "empty_none_message": "Aggiungi il tuo primo uccello. Foto, genitori e vendita si possono completare in qualsiasi momento.",
+            "empty_filtered_message": "Nessun uccello corrisponde al filtro o alla ricerca.",
+            "reset_filter": "Reimposta filtro"
         },
         "filter": {
             "show_results(count)": "Mostra {{count}} uccelli",
@@ -639,6 +645,15 @@
             "show_deceased": "Mostra deceduti",
             "endangered_only": "Solo specie minacciate",
             "reportable_only": "Solo specie da denunciare"
+        },
+        "age": {
+            "days(param=count)": {
+                "one": "{{count}} giorno",
+                "other": "{{count}} giorni"
+            },
+            "months(count)": "{{count}} mesi",
+            "years(count)": "{{count}} anni",
+            "years_months(years, months)": "{{years}} a {{months}} m"
         }
     },
     "pedigree": {
@@ -791,7 +806,8 @@
                 "title": "Discendenti",
                 "subTitle": "Informazioni sui discendenti dell'uccello"
             }
-        }
+        },
+        "more_after_save": "Foto, genitori, stato e vendita si aggiungono dopo la creazione."
     },
     "pair_detail": {
         "father_label": "♂ PADRE",
@@ -1103,7 +1119,8 @@
         },
         "breedings": {
             "title": "Allevamenti",
-            "description": "Coppie attive e passate"
+            "description": "Coppie attive e passate",
+            "short": "Covate"
         },
         "resources": {
             "title": "Risorse",
@@ -1137,7 +1154,15 @@
             "title": "Categorie finanziarie",
             "description": "Categorie di entrate e uscite"
         },
-        "addBird": "Aggiungi uccello"
+        "addBird": "Aggiungi uccello",
+        "home": {
+            "title": "Oggi",
+            "description": "Panoramica di soggetti e covate"
+        },
+        "more": {
+            "title": "Altro",
+            "description": "Contatti, dati di base e impostazioni"
+        }
     },
     "error": {
         "message": "Spiacenti, si è verificato un errore"
@@ -1381,5 +1406,46 @@
         "sign_in_failed": "Accesso non riuscito, controlla le tue credenziali e la connessione a Internet.",
         "sign_up_failed": "Registrazione non riuscita, controlla i dati inseriti e la connessione a Internet.",
         "sign_up_success": "Registrazione riuscita, verrai connesso automaticamente."
+    },
+    "home": {
+        "greeting(name)": "Ciao, {{name}}",
+        "greeting_anonymous": "Ciao",
+        "stats": {
+            "birds": "Uccelli in allevamento",
+            "pairs": "Coppie attive",
+            "eggs": "Uova in incubazione",
+            "month_net": "Saldo del mese",
+            "for_sale(count)": "{{count}} in vendita"
+        },
+        "actions": {
+            "add_bird": "Aggiungi uccello",
+            "add_booking": "Aggiungi movimento"
+        },
+        "hatches": {
+            "title": "Schiuse previste",
+            "egg(number)": "Uovo {{number}}",
+            "today": "oggi",
+            "in_days(param=count)": {
+                "one": "tra {{count}} giorno",
+                "other": "tra {{count}} giorni"
+            },
+            "overdue(param=count)": {
+                "one": "{{count}} giorno di ritardo",
+                "other": "{{count}} giorni di ritardo"
+            }
+        },
+        "broods": {
+            "title": "Covate in corso",
+            "day(day)": "Giorno {{day}}",
+            "eggs(param=count)": {
+                "one": "{{count}} uovo",
+                "other": "{{count}} uova"
+            }
+        },
+        "empty": {
+            "title": "Nessuna covata in corso",
+            "body": "Avvia una covata per una coppia: qui vedrai quando nasceranno i pulcini.",
+            "action": "Vai agli allevamenti"
+        }
     }
 }

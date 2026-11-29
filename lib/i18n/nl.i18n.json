@@ -104,7 +104,8 @@
             "filter_sheet_title": "Categorieën filteren",
             "filter_clear_all": "Alles deselecteren",
             "filter_apply": "Toepassen",
-            "filter_search_hint": "Categorie zoeken …"
+            "filter_search_hint": "Categorie zoeken …",
+            "empty_message": "Leg inkomsten en uitgaven vast, bijvoorbeeld voer, dierenarts of verkopen."
         },
         "scope": {
             "month": "Maand",
@@ -573,7 +574,8 @@
             "legend": {
                 "title": "Legenda"
             }
-        }
+        },
+        "empty_message": "Een kweekkoppel verbindt man en pop. Daaronder leg je broedsels en eieren vast."
     },
     "resources": {
         "title": "Bronnen",
@@ -630,7 +632,11 @@
             "sale_badge": "Te koop",
             "empty": "Geen vogels gevonden",
             "view_grouped": "Op volière groeperen",
-            "view_list": "Als lijst tonen"
+            "view_list": "Als lijst tonen",
+            "empty_none_title": "Nog geen vogels",
+            "empty_none_message": "Voeg je eerste vogel toe. Foto's, ouders en verkoop kun je altijd later aanvullen.",
+            "empty_filtered_message": "Geen vogel past bij filter of zoekopdracht.",
+            "reset_filter": "Filter resetten"
         },
         "filter": {
             "show_results(count)": "{{count}} vogels tonen",
@@ -639,6 +645,15 @@
             "show_deceased": "Overleden tonen",
             "endangered_only": "Alleen bedreigde soorten",
             "reportable_only": "Alleen meldingsplichtige soorten"
+        },
+        "age": {
+            "days(param=count)": {
+                "one": "{{count}} dag",
+                "other": "{{count}} dagen"
+            },
+            "months(count)": "{{count}} mnd",
+            "years(count)": "{{count}} jr",
+            "years_months(years, months)": "{{years}} jr {{months}} mnd"
         }
     },
     "pedigree": {
@@ -791,7 +806,8 @@
                 "title": "Nakomelingen",
                 "subTitle": "Gegevens over de nakomelingen van de vogel"
             }
-        }
+        },
+        "more_after_save": "Foto's, ouders, conditie en verkoop vul je aan na het aanmaken."
     },
     "pair_detail": {
         "father_label": "♂ VADER",
@@ -1103,7 +1119,8 @@
         },
         "breedings": {
             "title": "Kweek",
-            "description": "Actieve & afgeronde kweekkoppels"
+            "description": "Actieve & afgeronde kweekkoppels",
+            "short": "Kweek"
         },
         "resources": {
             "title": "Bronnen",
@@ -1137,7 +1154,15 @@
             "title": "Financiële categorieën",
             "description": "Categorieën voor inkomsten en uitgaven"
         },
-        "addBird": "Vogel toevoegen"
+        "addBird": "Vogel toevoegen",
+        "home": {
+            "title": "Vandaag",
+            "description": "Overzicht van bestand en broedsels"
+        },
+        "more": {
+            "title": "Meer",
+            "description": "Contacten, stamgegevens en instellingen"
+        }
     },
     "error": {
         "message": "Sorry, er is een fout opgetreden"
@@ -1381,5 +1406,46 @@
         "sign_in_failed": "Inloggen mislukt, controleer je inloggegevens en je internetverbinding.",
         "sign_up_failed": "Registreren mislukt, controleer je invoer en je internetverbinding.",
         "sign_up_success": "Registratie geslaagd, je wordt automatisch ingelogd."
+    },
+    "home": {
+        "greeting(name)": "Hallo, {{name}}",
+        "greeting_anonymous": "Hallo",
+        "stats": {
+            "birds": "Vogels in bestand",
+            "pairs": "Actieve koppels",
+            "eggs": "Eieren in broed",
+            "month_net": "Saldo deze maand",
+            "for_sale(count)": "{{count}} te koop"
+        },
+        "actions": {
+            "add_bird": "Vogel toevoegen",
+            "add_booking": "Boeking toevoegen"
+        },
+        "hatches": {
+            "title": "Verwacht uitkomen",
+            "egg(number)": "Ei {{number}}",
+            "today": "vandaag",
+            "in_days(param=count)": {
+                "one": "over {{count}} dag",
+                "other": "over {{count}} dagen"
+            },
+            "overdue(param=count)": {
+                "one": "{{count}} dag te laat",
+                "other": "{{count}} dagen te laat"
+            }
+        },
+        "broods": {
+            "title": "Lopende broedsels",
+            "day(day)": "Dag {{day}}",
+            "eggs(param=count)": {
+                "one": "{{count}} ei",
+                "other": "{{count}} eieren"
+            }
+        },
+        "empty": {
+            "title": "Er loopt geen broedsel",
+            "body": "Start een broedsel bij een kweekkoppel, dan zie je hier wanneer de kuikens uitkomen.",
+            "action": "Naar kweken"
+        }
     }
 }

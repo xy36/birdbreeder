@@ -4,6 +4,7 @@ import 'package:birdbreeder/features/birds/presentation/birds_overview/widgets/b
 import 'package:birdbreeder/models/bird/bird_filter.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/app_filter_chip.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 
 /// Always-visible inline filter bar for the birds overview.
@@ -169,55 +170,12 @@ class _FilterDropdownChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final fg = active ? cs.onPrimary : cs.onSurfaceVariant;
-    final bg = active ? cs.primary : cs.surfaceContainer;
-
-    return InkWell(
+    return AppFilterChip(
+      label: label,
+      selected: active,
+      count: active && count > 0 ? count : null,
+      dropdown: true,
       onTap: onTap,
-      borderRadius: BorderRadius.circular(100),
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(12, 6, 8, 6),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(100),
-          border: active ? null : Border.all(color: cs.outlineVariant),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 0.2,
-                color: fg,
-              ),
-            ),
-            if (active && count > 0) ...[
-              const SizedBox(width: 6),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.22),
-                  borderRadius: BorderRadius.circular(100),
-                ),
-                child: Text(
-                  '$count',
-                  style: TextStyle(
-                    fontFamily: 'monospace',
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: fg,
-                  ),
-                ),
-              ),
-            ],
-            Icon(AppIcons.expand, size: 18, color: fg),
-          ],
-        ),
-      ),
     );
   }
 }

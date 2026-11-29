@@ -4,6 +4,7 @@ import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/shared/icons.dart';
 
 enum MenuPage {
+  home(),
   birds(),
   contacts(),
   breedings(),
@@ -13,42 +14,56 @@ enum MenuPage {
   colors(),
   financesCategories(),
   csvImport(),
-  account();
+  account(),
+  more();
 
   const MenuPage();
 
-  /// should sidemenu be expanded when this page is selected
-  final bool expandSideMenu = true;
+  /// The destinations of the bottom bar and the navigation rail, in order.
+  ///
+  /// Every other page lives behind [more].
+  static const List<MenuPage> destinations = [
+    home,
+    birds,
+    breedings,
+    finances,
+    more,
+  ];
 
-  /// Returns the icon for the page
-  IconData get icon {
-    switch (this) {
-      case MenuPage.birds:
-        return AppIcons.menuBirds;
-      case MenuPage.contacts:
-        return AppIcons.menuContacts;
-      case MenuPage.breedings:
-        return AppIcons.menuBreedings;
-      case MenuPage.finances:
-        return AppIcons.menuFinances;
-      case MenuPage.species:
-        return AppIcons.species;
-      case MenuPage.cages:
-        return AppIcons.cage;
-      case MenuPage.colors:
-        return AppIcons.color;
-      case MenuPage.financesCategories:
-        return AppIcons.menuFinances;
-      case MenuPage.csvImport:
-        return AppIcons.menuCsvImport;
-      case MenuPage.account:
-        return AppIcons.menuAccount;
-    }
-  }
+  /// The destination that is highlighted while this page is shown.
+  MenuPage get destination => destinations.contains(this) ? this : more;
 
-  /// Returns the label for the page
+  /// Whether this page is reached through the [more] hub, so its app bar
+  /// offers a way back there.
+  bool get isUnderMore => destination == more && this != more;
+
+  IconData get icon => switch (this) {
+        MenuPage.home => AppIcons.menuHome,
+        MenuPage.birds => AppIcons.menuBirds,
+        MenuPage.contacts => AppIcons.menuContacts,
+        MenuPage.breedings => AppIcons.menuBreedings,
+        MenuPage.finances => AppIcons.menuFinances,
+        MenuPage.species => AppIcons.species,
+        MenuPage.cages => AppIcons.menuCages,
+        MenuPage.colors => AppIcons.color,
+        MenuPage.financesCategories => AppIcons.menuCategories,
+        MenuPage.csvImport => AppIcons.menuCsvImport,
+        MenuPage.account => AppIcons.menuAccount,
+        MenuPage.more => AppIcons.menuMore,
+      };
+
+  /// The filled variant shown for the selected destination.
+  IconData get selectedIcon => switch (this) {
+        MenuPage.home => AppIcons.menuHomeSelected,
+        MenuPage.breedings => AppIcons.menuBreedingsSelected,
+        MenuPage.finances => AppIcons.menuFinancesSelected,
+        MenuPage.more => AppIcons.menuMoreSelected,
+        _ => icon,
+      };
+
   String getLabel(BuildContext context) {
     return switch (this) {
+      MenuPage.home => context.tr.menu.home.title,
       MenuPage.birds => context.tr.menu.birds.title,
       MenuPage.contacts => context.tr.menu.contacts.title,
       MenuPage.breedings => context.tr.menu.breedings.title,
@@ -59,11 +74,20 @@ enum MenuPage {
       MenuPage.financesCategories => context.tr.menu.finance_categories.title,
       MenuPage.csvImport => context.tr.menu.csv_import.title,
       MenuPage.account => context.tr.menu.account.title,
+      MenuPage.more => context.tr.menu.more.title,
     };
   }
 
+  /// Label in the bottom bar and the rail, where long words wrap at large
+  /// text sizes; titles keep [getLabel].
+  String getShortLabel(BuildContext context) => switch (this) {
+        MenuPage.breedings => context.tr.menu.breedings.short,
+        _ => getLabel(context),
+      };
+
   String getSubtitle(BuildContext context) {
     return switch (this) {
+      MenuPage.home => context.tr.menu.home.description,
       MenuPage.birds => context.tr.menu.birds.description,
       MenuPage.contacts => context.tr.menu.contacts.description,
       MenuPage.breedings => context.tr.menu.breedings.description,
@@ -75,12 +99,14 @@ enum MenuPage {
         context.tr.menu.finance_categories.description,
       MenuPage.csvImport => context.tr.menu.csv_import.description,
       MenuPage.account => context.tr.menu.account.description,
+      MenuPage.more => context.tr.menu.more.description,
     };
   }
 
   /// Returns the route name for the page
   PageRouteInfo get routeName {
     return switch (this) {
+      MenuPage.home => const HomeRoute(),
       MenuPage.birds => const BirdsOverviewRoute(),
       MenuPage.contacts => const ContactsRoute(),
       MenuPage.breedings => const BreedingPairsRoute(),
@@ -91,6 +117,7 @@ enum MenuPage {
       MenuPage.colors => const ColorsTabRoute(),
       MenuPage.financesCategories => const CategoriesTabRoute(),
       MenuPage.csvImport => const CsvImportRoute(),
+      MenuPage.more => const MoreRoute(),
     };
   }
 }
