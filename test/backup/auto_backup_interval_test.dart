@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:path/path.dart' as p;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -60,7 +61,15 @@ void main() {
       expect(await BackupService.shouldAutoSnapshot(), isFalse);
     });
 
+    test('shouldAutoSnapshot is false before the database exists', () async {
+      // A fresh install has nothing to back up, and snapshotting a missing
+      // file would throw.
+      await BackupService.setAutoInterval(AutoBackupInterval.daily);
+      expect(await BackupService.shouldAutoSnapshot(), isFalse);
+    });
+
     test('shouldAutoSnapshot is true when no snapshot exists yet', () async {
+      File(p.join(tempDir.path, 'birdbreeder.sqlite')).writeAsStringSync('');
       await BackupService.setAutoInterval(AutoBackupInterval.daily);
       expect(await BackupService.shouldAutoSnapshot(), isTrue);
     });
