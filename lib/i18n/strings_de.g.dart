@@ -174,6 +174,7 @@ class TranslationsAccountDe {
   late final TranslationsAccountProfileDe profile = TranslationsAccountProfileDe.internal(_root);
   late final TranslationsAccountUserDe user = TranslationsAccountUserDe.internal(_root);
   late final TranslationsAccountEventsDe events = TranslationsAccountEventsDe.internal(_root);
+  late final TranslationsAccountDemoDe demo = TranslationsAccountDemoDe.internal(_root);
 }
 
 // Path: backup
@@ -1905,6 +1906,41 @@ class TranslationsAccountEventsDe {
         one: '1 Eintrag übertragen. Lokal-Modus aktiv.',
         other: '{count} Einträge übertragen. Lokal-Modus aktiv.',
       );
+}
+
+// Path: account.demo
+class TranslationsAccountDemoDe {
+  TranslationsAccountDemoDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Entwicklung'
+  String get section => 'Entwicklung';
+
+  /// de: 'Demodaten laden'
+  String get title => 'Demodaten laden';
+
+  /// de: 'Legt einen kompletten Beispielbestand an: Vögel über drei Generationen, Paare, laufende Bruten, Käfige, Kontakte und Buchungen.'
+  String get subtitle =>
+      'Legt einen kompletten Beispielbestand an: Vögel über drei Generationen, Paare, laufende Bruten, Käfige, Kontakte und Buchungen.';
+
+  /// de: 'Demodaten laden?'
+  String get confirm_title => 'Demodaten laden?';
+
+  /// de: 'Rund 20 Vögel mit Bruten, Käfigen, Kontakten und Buchungen werden zu deinem Bestand hinzugefügt. Vorhandene Daten bleiben unverändert.'
+  String get confirm_body =>
+      'Rund 20 Vögel mit Bruten, Käfigen, Kontakten und Buchungen werden zu deinem Bestand hinzugefügt. Vorhandene Daten bleiben unverändert.';
+
+  /// de: 'Laden'
+  String get confirm_action => 'Laden';
+
+  /// de: 'Demodaten geladen'
+  String get done => 'Demodaten geladen';
+
+  /// de: 'Die Demodaten konnten nicht vollständig geladen werden.'
+  String get failed => 'Die Demodaten konnten nicht vollständig geladen werden.';
 }
 
 // Path: backup.external

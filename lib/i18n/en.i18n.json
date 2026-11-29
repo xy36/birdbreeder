@@ -176,6 +176,16 @@
                 "one": "1 entry transferred. Local mode active.",
                 "other": "{count} entries transferred. Local mode active."
             }
+        },
+        "demo": {
+            "section": "Development",
+            "title": "Load demo data",
+            "subtitle": "Creates a complete sample stock: birds across three generations, pairs, running broods, cages, contacts and bookings.",
+            "confirm_title": "Load demo data?",
+            "confirm_body": "About 20 birds with broods, cages, contacts and bookings are added to your stock. Existing data stays unchanged.",
+            "confirm_action": "Load",
+            "done": "Demo data loaded",
+            "failed": "The demo data could not be loaded completely."
         }
     },
     "backup": {

@@ -176,6 +176,16 @@
                 "one": "1 Eintrag übertragen. Lokal-Modus aktiv.",
                 "other": "{count} Einträge übertragen. Lokal-Modus aktiv."
             }
+        },
+        "demo": {
+            "section": "Entwicklung",
+            "title": "Demodaten laden",
+            "subtitle": "Legt einen kompletten Beispielbestand an: Vögel über drei Generationen, Paare, laufende Bruten, Käfige, Kontakte und Buchungen.",
+            "confirm_title": "Demodaten laden?",
+            "confirm_body": "Rund 20 Vögel mit Bruten, Käfigen, Kontakten und Buchungen werden zu deinem Bestand hinzugefügt. Vorhandene Daten bleiben unverändert.",
+            "confirm_action": "Laden",
+            "done": "Demodaten geladen",
+            "failed": "Die Demodaten konnten nicht vollständig geladen werden."
         }
     },
     "backup": {

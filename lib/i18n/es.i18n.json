@@ -176,6 +176,16 @@
                 "one": "1 entrada transferida. Modo local activo.",
                 "other": "{count} entradas transferidas. Modo local activo."
             }
+        },
+        "demo": {
+            "section": "Desarrollo",
+            "title": "Cargar datos de demostración",
+            "subtitle": "Crea un plantel de ejemplo completo: aves de tres generaciones, parejas, crías en curso, jaulas, contactos y movimientos.",
+            "confirm_title": "¿Cargar datos de demostración?",
+            "confirm_body": "Se añadirán unas 20 aves con crías, jaulas, contactos y movimientos. Los datos existentes no se modifican.",
+            "confirm_action": "Cargar",
+            "done": "Datos de demostración cargados",
+            "failed": "No se pudieron cargar todos los datos de demostración."
         }
     },
     "backup": {

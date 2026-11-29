@@ -176,6 +176,16 @@
                 "one": "1 voce trasferita. Modalità locale attiva.",
                 "other": "{count} voci trasferite. Modalità locale attiva."
             }
+        },
+        "demo": {
+            "section": "Sviluppo",
+            "title": "Carica dati demo",
+            "subtitle": "Crea un allevamento di esempio completo: uccelli su tre generazioni, coppie, covate in corso, gabbie, contatti e registrazioni.",
+            "confirm_title": "Caricare i dati demo?",
+            "confirm_body": "Vengono aggiunti circa 20 uccelli con covate, gabbie, contatti e registrazioni. I dati esistenti restano invariati.",
+            "confirm_action": "Carica",
+            "done": "Dati demo caricati",
+            "failed": "Non è stato possibile caricare tutti i dati demo."
         }
     },
     "backup": {

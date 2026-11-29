@@ -206,6 +206,8 @@ class _TranslationsAccountNl extends TranslationsAccountDe {
   late final _TranslationsAccountUserNl user = _TranslationsAccountUserNl._(_root);
   @override
   late final _TranslationsAccountEventsNl events = _TranslationsAccountEventsNl._(_root);
+  @override
+  late final _TranslationsAccountDemoNl demo = _TranslationsAccountDemoNl._(_root);
 }
 
 // Path: backup
@@ -1701,6 +1703,35 @@ class _TranslationsAccountEventsNl extends TranslationsAccountEventsDe {
         one: '1 vermelding overgezet. Lokale modus actief.',
         other: '{count} vermeldingen overgezet. Lokale modus actief.',
       );
+}
+
+// Path: account.demo
+class _TranslationsAccountDemoNl extends TranslationsAccountDemoDe {
+  _TranslationsAccountDemoNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get section => 'Ontwikkeling';
+  @override
+  String get title => 'Demogegevens laden';
+  @override
+  String get subtitle =>
+      'Maakt een volledig voorbeeldbestand aan: vogels over drie generaties, koppels, lopende broedsels, kooien, contacten en boekingen.';
+  @override
+  String get confirm_title => 'Demogegevens laden?';
+  @override
+  String get confirm_body =>
+      'Er worden ongeveer 20 vogels met broedsels, kooien, contacten en boekingen toegevoegd. Bestaande gegevens blijven ongewijzigd.';
+  @override
+  String get confirm_action => 'Laden';
+  @override
+  String get done => 'Demogegevens geladen';
+  @override
+  String get failed => 'De demogegevens konden niet volledig worden geladen.';
 }
 
 // Path: backup.external

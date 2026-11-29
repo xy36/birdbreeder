@@ -176,6 +176,16 @@
                 "one": "1 vermelding overgezet. Lokale modus actief.",
                 "other": "{count} vermeldingen overgezet. Lokale modus actief."
             }
+        },
+        "demo": {
+            "section": "Ontwikkeling",
+            "title": "Demogegevens laden",
+            "subtitle": "Maakt een volledig voorbeeldbestand aan: vogels over drie generaties, koppels, lopende broedsels, kooien, contacten en boekingen.",
+            "confirm_title": "Demogegevens laden?",
+            "confirm_body": "Er worden ongeveer 20 vogels met broedsels, kooien, contacten en boekingen toegevoegd. Bestaande gegevens blijven ongewijzigd.",
+            "confirm_action": "Laden",
+            "done": "Demogegevens geladen",
+            "failed": "De demogegevens konden niet volledig worden geladen."
         }
     },
     "backup": {
