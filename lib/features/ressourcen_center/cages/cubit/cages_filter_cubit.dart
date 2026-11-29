@@ -15,11 +15,13 @@ class CagesFilterCubit extends Cubit<CagesFilterState> {
 
   void reset() => emit(const CagesFilterState());
 
-  /// Filter cages by current state. `occupiedByCage` maps cage id → count.
+  /// Filter cages by current state. `occupiedByCage` maps cage id → count;
+  /// [breedingCageIds] are the cages with a running brood.
   List<Cage> filterCages(
     List<Cage> cages,
-    Map<String, int> occupiedByCage,
-  ) {
+    Map<String, int> occupiedByCage, {
+    Set<String> breedingCageIds = const {},
+  }) {
     final q = state.query.trim().toLowerCase();
     final filtered = cages.where((c) {
       switch (state.typeFilter) {
@@ -29,6 +31,8 @@ class CagesFilterCubit extends Cubit<CagesFilterState> {
           if (c.type != CageType.breedingBox) return false;
         case CageTypeFilter.quarantine:
           if (c.type != CageType.quarantine) return false;
+        case CageTypeFilter.breeding:
+          if (!breedingCageIds.contains(c.id)) return false;
         case CageTypeFilter.empty:
           if ((occupiedByCage[c.id] ?? 0) > 0) return false;
         case CageTypeFilter.all:

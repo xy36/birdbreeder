@@ -387,13 +387,15 @@
             "aviaries": "Pajareras",
             "breeding_boxes": "Jaulas de cría",
             "quarantine": "Cuarentena",
-            "empty": "Vacías"
+            "empty": "Vacías",
+            "breeding": "Cría en curso"
         },
         "types": {
             "aviary": "Pajarera",
             "breeding_box": "Jaula de cría",
             "quarantine": "Cuarentena"
-        }
+        },
+        "brood_day(day)": "Cría · día {{day}}"
     },
     "species": {
         "title": "Especies",
@@ -806,7 +808,8 @@
             },
             "parent": {
                 "title": "Padres",
-                "subTitle": "Datos sobre los padres del pájaro"
+                "subTitle": "Datos sobre los padres del pájaro",
+                "full_pedigree": "Ver el pedigrí completo"
             },
             "breeder": {
                 "title": "Criador",
@@ -1442,7 +1445,9 @@
             "overdue(param=count)": {
                 "one": "{{count}} día de retraso",
                 "other": "{{count}} días de retraso"
-            }
+            },
+            "calendar": "Calendario",
+            "tomorrow": "mañana"
         },
         "broods": {
             "title": "Nidadas en curso",
@@ -1450,12 +1455,34 @@
             "eggs(param=count)": {
                 "one": "{{count}} huevo",
                 "other": "{{count}} huevos"
-            }
+            },
+            "progress(day, total)": "Día {{day}} de {{total}}"
         },
         "empty": {
             "title": "No hay ninguna nidada en curso",
             "body": "Inicia una nidada en una pareja y verás aquí cuándo nacen los pollos.",
             "action": "Ir a las crías"
+        },
+        "hero": {
+            "hatches_week(param=count)": {
+                "one": "{{count}} polluelo esta semana",
+                "other": "{{count}} polluelos esta semana"
+            }
+        }
+    },
+    "calendar": {
+        "title": "Calendario de cría",
+        "hatch": "Eclosión prevista",
+        "fledge": "Salida del nido prevista",
+        "today": "Hoy",
+        "tomorrow": "Mañana",
+        "overdue": "Atrasado",
+        "set_status": "Cambiar estado",
+        "show_all": "Todas las fechas",
+        "day_empty": "No hay nada previsto este día.",
+        "empty": {
+            "title": "Sin fechas",
+            "body": "Cuando haya huevos registrados y la especie tenga periodos de incubación y de nido, aquí aparecerán las fechas de eclosión y de salida del nido."
         }
     }
 }

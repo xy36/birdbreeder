@@ -10,6 +10,7 @@ import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/hash_image.dart';
 import 'package:birdbreeder/shared/widgets/image_lightbox.dart';
+import 'package:birdbreeder/theme/app_surfaces.dart';
 
 /// Full-screen manager for one bird's photos.
 ///
@@ -556,11 +557,7 @@ class _Hint extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: scheme.surface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: scheme.outlineVariant),
-      ),
+      decoration: AppSurfaces.card(context),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

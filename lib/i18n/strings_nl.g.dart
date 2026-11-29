@@ -98,6 +98,8 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsSnackbarsNl snackbars = _TranslationsSnackbarsNl._(_root);
   @override
   late final _TranslationsHomeNl home = _TranslationsHomeNl._(_root);
+  @override
+  late final _TranslationsCalendarNl calendar = _TranslationsCalendarNl._(_root);
 }
 
 // Path: app
@@ -380,6 +382,8 @@ class _TranslationsCagesNl extends TranslationsCagesDe {
   late final _TranslationsCagesFiltersNl filters = _TranslationsCagesFiltersNl._(_root);
   @override
   late final _TranslationsCagesTypesNl types = _TranslationsCagesTypesNl._(_root);
+  @override
+  String brood_day({required Object Day}) => 'Broed · dag ${Day}';
 }
 
 // Path: species
@@ -1338,6 +1342,39 @@ class _TranslationsHomeNl extends TranslationsHomeDe {
   late final _TranslationsHomeBroodsNl broods = _TranslationsHomeBroodsNl._(_root);
   @override
   late final _TranslationsHomeEmptyNl empty = _TranslationsHomeEmptyNl._(_root);
+  @override
+  late final _TranslationsHomeHeroNl hero = _TranslationsHomeHeroNl._(_root);
+}
+
+// Path: calendar
+class _TranslationsCalendarNl extends TranslationsCalendarDe {
+  _TranslationsCalendarNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Kweekkalender';
+  @override
+  String get hatch => 'Uitkomen verwacht';
+  @override
+  String get fledge => 'Uitvliegen verwacht';
+  @override
+  String get today => 'Vandaag';
+  @override
+  String get tomorrow => 'Morgen';
+  @override
+  String get overdue => 'Te laat';
+  @override
+  String get set_status => 'Status wijzigen';
+  @override
+  String get show_all => 'Alle data';
+  @override
+  String get day_empty => 'Op deze dag staat niets gepland.';
+  @override
+  late final _TranslationsCalendarEmptyNl empty = _TranslationsCalendarEmptyNl._(_root);
 }
 
 // Path: finances.categories
@@ -2053,6 +2090,8 @@ class _TranslationsCagesFiltersNl extends TranslationsCagesFiltersDe {
   String get quarantine => 'Quarantaine';
   @override
   String get empty => 'Lege';
+  @override
+  String get breeding => 'Broed loopt';
 }
 
 // Path: cages.types
@@ -3750,6 +3789,10 @@ class _TranslationsHomeHatchesNl extends TranslationsHomeHatchesDe {
         one: '${Count} dag te laat',
         other: '${Count} dagen te laat',
       );
+  @override
+  String get calendar => 'Kalender';
+  @override
+  String get tomorrow => 'morgen';
 }
 
 // Path: home.broods
@@ -3771,6 +3814,8 @@ class _TranslationsHomeBroodsNl extends TranslationsHomeBroodsDe {
         one: '${Count} ei',
         other: '${Count} eieren',
       );
+  @override
+  String progress({required Object Day, required Object Total}) => 'Dag ${Day} van ${Total}';
 }
 
 // Path: home.empty
@@ -3788,6 +3833,38 @@ class _TranslationsHomeEmptyNl extends TranslationsHomeEmptyDe {
   String get body => 'Start een broedsel bij een kweekkoppel, dan zie je hier wanneer de kuikens uitkomen.';
   @override
   String get action => 'Naar kweken';
+}
+
+// Path: home.hero
+class _TranslationsHomeHeroNl extends TranslationsHomeHeroDe {
+  _TranslationsHomeHeroNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String hatches_week({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        count,
+        one: '${Count} kuiken deze week',
+        other: '${Count} kuikens deze week',
+      );
+}
+
+// Path: calendar.empty
+class _TranslationsCalendarEmptyNl extends TranslationsCalendarEmptyDe {
+  _TranslationsCalendarEmptyNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Geen data';
+  @override
+  String get body => 'Zodra eieren zijn vastgelegd en de soort een broed- en nestduur heeft, verschijnen hier de data voor uitkomen en uitvliegen.';
 }
 
 // Path: finances.categories.filters
@@ -4313,6 +4390,8 @@ class _TranslationsBirdSectionsParentNl extends TranslationsBirdSectionsParentDe
   String get title => 'Ouders';
   @override
   String get sub_title => 'Gegevens over de ouders van de vogel';
+  @override
+  String get full_pedigree => 'Volledige stamboom bekijken';
 }
 
 // Path: bird.sections.breeder

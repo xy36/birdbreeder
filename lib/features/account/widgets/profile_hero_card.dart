@@ -5,6 +5,7 @@ import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/theme/app_surfaces.dart';
 
 /// Profile hero showing the contact flagged as the app user (`isAppUser`).
 class ProfileHeroCard extends StatelessWidget {
@@ -32,11 +33,7 @@ class ProfileHeroCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      decoration: BoxDecoration(
-        color: scheme.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: scheme.outlineVariant),
-      ),
+      decoration: AppSurfaces.card(context),
       child: Row(
         children: [
           Container(

@@ -9,16 +9,11 @@ enum CageType {
   breedingBox,
   quarantine;
 
-  String getDisplayName(BuildContext context) {
-    switch (this) {
-      case CageType.aviary:
-        return 'Voliere';
-      case CageType.breedingBox:
-        return 'Zuchtbox';
-      case CageType.quarantine:
-        return 'Quarantäne';
-    }
-  }
+  String getDisplayName(BuildContext context) => switch (this) {
+        CageType.aviary => context.tr.cages.types.aviary,
+        CageType.breedingBox => context.tr.cages.types.breeding_box,
+        CageType.quarantine => context.tr.cages.types.quarantine,
+      };
 }
 
 @freezed

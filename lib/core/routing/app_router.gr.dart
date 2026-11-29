@@ -180,6 +180,22 @@ class BirdsOverviewRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [BreedingCalendarPage]
+class BreedingCalendarRoute extends PageRouteInfo<void> {
+  const BreedingCalendarRoute({List<PageRouteInfo>? children})
+      : super(BreedingCalendarRoute.name, initialChildren: children);
+
+  static const String name = 'BreedingCalendarRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const BreedingCalendarPage();
+    },
+  );
+}
+
+/// generated route for
 /// [BreedingPairDetailsPage]
 class BreedingPairDetailsRoute
     extends PageRouteInfo<BreedingPairDetailsRouteArgs> {

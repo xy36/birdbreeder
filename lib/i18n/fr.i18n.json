@@ -387,13 +387,15 @@
             "aviaries": "Volières",
             "breeding_boxes": "Cages d'élevage",
             "quarantine": "Quarantaine",
-            "empty": "Vides"
+            "empty": "Vides",
+            "breeding": "Couvée en cours"
         },
         "types": {
             "aviary": "Volière",
             "breeding_box": "Cage d'élevage",
             "quarantine": "Quarantaine"
-        }
+        },
+        "brood_day(day)": "Couvée · jour {{day}}"
     },
     "species": {
         "title": "Espèces",
@@ -806,7 +808,8 @@
             },
             "parent": {
                 "title": "Parents",
-                "subTitle": "Informations sur les parents de l'oiseau"
+                "subTitle": "Informations sur les parents de l'oiseau",
+                "full_pedigree": "Voir tout le pedigree"
             },
             "breeder": {
                 "title": "Éleveur",
@@ -1442,7 +1445,9 @@
             "overdue(param=count)": {
                 "one": "{{count}} jour de retard",
                 "other": "{{count}} jours de retard"
-            }
+            },
+            "calendar": "Calendrier",
+            "tomorrow": "demain"
         },
         "broods": {
             "title": "Couvées en cours",
@@ -1450,12 +1455,34 @@
             "eggs(param=count)": {
                 "one": "{{count}} œuf",
                 "other": "{{count}} œufs"
-            }
+            },
+            "progress(day, total)": "Jour {{day}} sur {{total}}"
         },
         "empty": {
             "title": "Aucune couvée en cours",
             "body": "Lancez une couvée pour un couple : vous verrez ici quand les poussins doivent éclore.",
             "action": "Voir les élevages"
+        },
+        "hero": {
+            "hatches_week(param=count)": {
+                "one": "{{count}} poussin cette semaine",
+                "other": "{{count}} poussins cette semaine"
+            }
+        }
+    },
+    "calendar": {
+        "title": "Calendrier d'élevage",
+        "hatch": "Éclosion prévue",
+        "fledge": "Envol prévu",
+        "today": "Aujourd'hui",
+        "tomorrow": "Demain",
+        "overdue": "En retard",
+        "set_status": "Changer le statut",
+        "show_all": "Toutes les dates",
+        "day_empty": "Rien de prévu ce jour-là.",
+        "empty": {
+            "title": "Aucune date",
+            "body": "Dès que des œufs sont saisis et que l'espèce a une durée d'incubation et d'envol, les dates d'éclosion et d'envol apparaissent ici."
         }
     }
 }

@@ -1,5 +1,6 @@
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/theme/app_surfaces.dart';
 
 /// Shared visual primitives for the redesigned account screen: uppercase
 /// section labels, bordered cards, icon-badge rows and info strips. Colors come
@@ -48,14 +49,9 @@ class AccountCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: scheme.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: scheme.outlineVariant),
-      ),
+      decoration: AppSurfaces.card(context),
       child: child,
     );
   }

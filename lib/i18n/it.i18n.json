@@ -387,13 +387,15 @@
             "aviaries": "Voliere",
             "breeding_boxes": "Gabbie da cova",
             "quarantine": "Quarantena",
-            "empty": "Vuote"
+            "empty": "Vuote",
+            "breeding": "Covata in corso"
         },
         "types": {
             "aviary": "Voliera",
             "breeding_box": "Gabbia da cova",
             "quarantine": "Quarantena"
-        }
+        },
+        "brood_day(day)": "Covata · giorno {{day}}"
     },
     "species": {
         "title": "Specie",
@@ -806,7 +808,8 @@
             },
             "parent": {
                 "title": "Genitori",
-                "subTitle": "Informazioni sui genitori dell'uccello"
+                "subTitle": "Informazioni sui genitori dell'uccello",
+                "full_pedigree": "Vedi il pedigree completo"
             },
             "breeder": {
                 "title": "Allevatore",
@@ -1442,7 +1445,9 @@
             "overdue(param=count)": {
                 "one": "{{count}} giorno di ritardo",
                 "other": "{{count}} giorni di ritardo"
-            }
+            },
+            "calendar": "Calendario",
+            "tomorrow": "domani"
         },
         "broods": {
             "title": "Covate in corso",
@@ -1450,12 +1455,34 @@
             "eggs(param=count)": {
                 "one": "{{count}} uovo",
                 "other": "{{count}} uova"
-            }
+            },
+            "progress(day, total)": "Giorno {{day}} di {{total}}"
         },
         "empty": {
             "title": "Nessuna covata in corso",
             "body": "Avvia una covata per una coppia: qui vedrai quando nasceranno i pulcini.",
             "action": "Vai agli allevamenti"
+        },
+        "hero": {
+            "hatches_week(param=count)": {
+                "one": "{{count}} pulcino questa settimana",
+                "other": "{{count}} pulcini questa settimana"
+            }
+        }
+    },
+    "calendar": {
+        "title": "Calendario di allevamento",
+        "hatch": "Schiusa prevista",
+        "fledge": "Involo previsto",
+        "today": "Oggi",
+        "tomorrow": "Domani",
+        "overdue": "In ritardo",
+        "set_status": "Cambia stato",
+        "show_all": "Tutte le date",
+        "day_empty": "Niente in programma in questo giorno.",
+        "empty": {
+            "title": "Nessuna data",
+            "body": "Quando le uova sono registrate e la specie ha i periodi di incubazione e di involo, qui compaiono le date di schiusa e di involo."
         }
     }
 }
