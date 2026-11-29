@@ -76,6 +76,7 @@
             "category": "Kategorie auswählen",
             "amount": "Betrag eingeben",
             "amount_invalid": "Bitte einen gültigen Betrag eingeben",
+            "new_category_kind(name)": "Ist „{{name}}“ eine Einnahme oder eine Ausgabe?",
             "notes": "Beschreibung",
             "bird": "Relevanter Vogel"
         },

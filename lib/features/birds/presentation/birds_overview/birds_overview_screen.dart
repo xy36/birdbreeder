@@ -180,7 +180,9 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
                               children: [
                                 BirdsRosterSummary(
                                   total: searchedBirds.length,
-                                  cageCount: groups.length,
+                                  cageCount: groups
+                                      .where((g) => g.cage != null)
+                                      .length,
                                   forSale: forSale,
                                   trailing: SortChip<BirdSort>(
                                     current: filter.sort ?? BirdSort.updated,

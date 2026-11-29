@@ -17,6 +17,7 @@ import 'package:birdbreeder/shared/cubits/locale_cubit/locale_cubit.dart';
 import 'package:birdbreeder/shared/cubits/theme_cubit/theme_cubit.dart';
 import 'package:birdbreeder/theme.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:form_builder_validators/form_builder_validators.dart';
 
 class App extends StatelessWidget {
   const App({
@@ -119,7 +120,7 @@ class _LoadingApp extends StatelessWidget {
       themeMode: themeMode,
       locale: TranslationProvider.of(context).flutterLocale,
       supportedLocales: AppLocaleUtils.supportedLocales,
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      localizationsDelegates: _localizationsDelegates,
       home: const Scaffold(body: Center(child: CircularProgressIndicator())),
     );
   }
@@ -141,7 +142,7 @@ class _OnboardingApp extends StatelessWidget {
       themeMode: themeMode,
       locale: TranslationProvider.of(context).flutterLocale,
       supportedLocales: AppLocaleUtils.supportedLocales,
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      localizationsDelegates: _localizationsDelegates,
       home: const OnboardingScreen(),
     );
   }
@@ -197,8 +198,15 @@ class _RouterApp extends StatelessWidget {
         ),
         locale: TranslationProvider.of(context).flutterLocale,
         supportedLocales: AppLocaleUtils.supportedLocales,
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        localizationsDelegates: _localizationsDelegates,
       ),
     );
   }
 }
+
+/// Material strings plus the messages of `form_builder_validators`, which
+/// otherwise fall back to English whatever the app language is.
+const _localizationsDelegates = <LocalizationsDelegate<Object?>>[
+  ...GlobalMaterialLocalizations.delegates,
+  FormBuilderLocalizations.delegate,
+];

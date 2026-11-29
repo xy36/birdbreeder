@@ -28,6 +28,7 @@ class BirdScreen extends StatelessWidget {
             actions: <Widget>[
               if (isDirty)
                 IconButton(
+                  tooltip: context.tr.common.save,
                   icon: Icon(
                     switch (state.mode) {
                       BirdMode.edit => AppIcons.save,
@@ -42,7 +43,12 @@ class BirdScreen extends StatelessWidget {
                 BirdActions.buildMenu(
                   context,
                   state.bird,
-                  [BirdActions.duplicate, BirdActions.delete],
+                  [
+                    BirdActions.pedigree,
+                    BirdActions.documents,
+                    BirdActions.duplicate,
+                    BirdActions.delete,
+                  ],
                 ),
             ],
           ),

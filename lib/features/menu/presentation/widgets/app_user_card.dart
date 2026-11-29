@@ -43,7 +43,8 @@ class AppUserCard extends StatelessWidget {
                       context.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 Text(
-                  'Züchternummer $breederNumber',
+                  context.tr.account.profile
+                      .breeder_number(Value: breederNumber),
                   style: context.bodySmall,
                 ),
               ],

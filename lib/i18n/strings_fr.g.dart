@@ -1378,6 +1378,8 @@ class _TranslationsFinancesAddFr extends TranslationsFinancesAddDe {
   @override
   String get amount_invalid => 'Veuillez saisir un montant valide';
   @override
+  String new_category_kind({required Object Name}) => '« ${Name} » est-il un revenu ou une dépense ?';
+  @override
   String get notes => 'Description';
   @override
   String get bird => 'Oiseau concerné';

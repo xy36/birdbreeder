@@ -53,6 +53,7 @@ class ContactDetailsPage extends StatelessWidget {
                 actions: [
                   if (isDirty)
                     IconButton(
+                      tooltip: context.tr.common.save,
                       icon: Icon(
                         switch (state.mode) {
                           ContactMode.edit => AppIcons.save,
@@ -117,7 +118,6 @@ class ContactDetailsPage extends StatelessWidget {
                             icon: AppIcons.contactSectionPersonal,
                             title: context.tr.contacts.sections.personal,
                             collapsible: true,
-                            errorCount: 0, // or compute dynamically per section
                             children: [
                               SectionGrid(
                                 children: [

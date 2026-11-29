@@ -28,7 +28,7 @@ enum BirdActions implements ItemAction<Bird> {
     return moreMenu<Bird>(
       context,
       bird,
-      values
+      (include ?? values)
           .map(
             (action) => (
               icon: action.icon,

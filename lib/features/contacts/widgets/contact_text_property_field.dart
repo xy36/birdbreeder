@@ -50,6 +50,9 @@ class ContactTextPropertyField extends StatelessWidget {
           name: name,
           onChanged: onChanged,
           initialValue: initialValue,
+          // Re-checked per field, not per form: a form-wide revalidation
+          // rebuilds every field and drops fast keystrokes on Android.
+          autovalidateMode: AutovalidateMode.onUserInteraction,
           minLines: minLines,
           maxLines: maxLines,
           decoration: InputDecoration(

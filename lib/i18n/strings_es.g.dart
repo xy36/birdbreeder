@@ -1378,6 +1378,8 @@ class _TranslationsFinancesAddEs extends TranslationsFinancesAddDe {
   @override
   String get amount_invalid => 'Introduce un importe válido';
   @override
+  String new_category_kind({required Object Name}) => '¿«${Name}» es un ingreso o un gasto?';
+  @override
   String get notes => 'Descripción';
   @override
   String get bird => 'Pájaro relacionado';

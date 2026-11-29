@@ -1378,6 +1378,8 @@ class _TranslationsFinancesAddNl extends TranslationsFinancesAddDe {
   @override
   String get amount_invalid => 'Voer een geldig bedrag in';
   @override
+  String new_category_kind({required Object Name}) => 'Is "${Name}" een inkomst of een uitgave?';
+  @override
   String get notes => 'Omschrijving';
   @override
   String get bird => 'Betreffende vogel';

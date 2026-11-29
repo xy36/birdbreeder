@@ -88,6 +88,8 @@ class GenericPickerField<T> extends StatelessWidget {
       initialValue: initialValue,
       enabled: enabled,
       validator: validator,
+      // Re-checked once the user picks, so a stale error disappears.
+      autovalidateMode: AutovalidateMode.onUserInteraction,
       builder: (field) {
         final value = field.value;
         final hasValue = value != null;

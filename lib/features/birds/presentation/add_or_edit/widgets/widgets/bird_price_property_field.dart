@@ -55,6 +55,7 @@ class BirdPricePropertyField extends StatelessWidget {
           onTapOutside: (event) {
             FocusManager.instance.primaryFocus?.unfocus();
           },
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
           inputFormatters: [priceFormatter.inputFormatter],
           decoration: InputDecoration(
             hintText: hint ?? label,
