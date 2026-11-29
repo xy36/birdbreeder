@@ -600,7 +600,7 @@ class _MonthHeader extends StatelessWidget {
                 Text(
                   '${net >= 0 ? '+' : '−'}${context.money.amount(net.abs())}',
                   style: TextStyle(
-                    fontFamily: 'monospace',
+                    fontFeatures: const [FontFeature.tabularFigures()],
                     fontSize: 28,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
@@ -754,7 +754,7 @@ class _SplitCard extends StatelessWidget {
           Text(
             context.money.withSign(sign, amount),
             style: TextStyle(
-              fontFamily: 'monospace',
+              fontFeatures: const [FontFeature.tabularFigures()],
               fontSize: 16,
               fontWeight: FontWeight.w700,
               color: color,
@@ -1007,7 +1007,7 @@ class _DayGroup extends StatelessWidget {
                   child: Text(
                     context.money.signed(group.total),
                     style: TextStyle(
-                      fontFamily: 'monospace',
+                      fontFeatures: const [FontFeature.tabularFigures()],
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.3,
@@ -1158,7 +1158,7 @@ class _TxRow extends StatelessWidget {
             Text(
               amountText,
               style: TextStyle(
-                fontFamily: 'monospace',
+                fontFeatures: const [FontFeature.tabularFigures()],
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
                 color: accent,

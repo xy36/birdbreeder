@@ -76,6 +76,7 @@
             "category": "Seleccionar categoría",
             "amount": "Introducir importe",
             "amount_invalid": "Introduce un importe válido",
+            "new_category_kind(name)": "¿«{{name}}» es un ingreso o un gasto?",
             "notes": "Descripción",
             "bird": "Pájaro relacionado"
         },

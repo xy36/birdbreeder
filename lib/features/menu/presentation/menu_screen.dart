@@ -68,7 +68,11 @@ class _MenuScreenState extends State<MenuScreen> {
   @override
   Widget build(BuildContext context) {
     final hasDrawer = showMenuAsDrawer(context);
+    // The top inset is left to each page's AppBar, which paints its own
+    // background behind the status bar. Padding it here instead leaves a
+    // bare black strip on Android, where dark status icons disappear.
     return SafeArea(
+      top: false,
       child: BlocListener<MenuCubit, MenuState>(
         listener: (context, state) {
           if (hasDrawer) Menu.closeMenuDrawer();

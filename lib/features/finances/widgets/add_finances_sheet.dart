@@ -145,6 +145,8 @@ class _AddFinancesSheetState extends State<AddFinancesSheet> {
                         children: <Widget>[
                           TextFormField(
                             controller: _titleCtrl,
+                            autovalidateMode:
+                                AutovalidateMode.onUserInteraction,
                             minLines: 1,
                             decoration: InputDecoration(
                               labelText: context.tr.finances.add.title,
@@ -187,11 +189,16 @@ class _AddFinancesSheetState extends State<AddFinancesSheet> {
                           ),
                           TextFormField(
                             controller: _amountCtrl,
+                            autovalidateMode:
+                                AutovalidateMode.onUserInteraction,
                             decoration: InputDecoration(
                               labelText: context.tr.finances.add.amount,
                               alignLabelWithHint: true,
                             ),
                             enabled: !_submitting,
+                            keyboardType: const TextInputType.numberWithOptions(
+                              decimal: true,
+                            ),
                             inputFormatters: [_priceFormatter.inputFormatter],
                             validator: (value) {
                               final amount = _priceFormatter.parse(value);

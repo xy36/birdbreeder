@@ -76,6 +76,7 @@
             "category": "Seleziona categoria",
             "amount": "Inserisci importo",
             "amount_invalid": "Inserisci un importo valido",
+            "new_category_kind(name)": "«{{name}}» è un’entrata o un’uscita?",
             "notes": "Descrizione",
             "bird": "Uccello interessato"
         },

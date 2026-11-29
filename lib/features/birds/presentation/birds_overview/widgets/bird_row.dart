@@ -288,7 +288,7 @@ class _PriceTag extends StatelessWidget {
         Text(
           context.money.format(price, decimals: false),
           style: TextStyle(
-            fontFamily: 'monospace',
+            fontFeatures: const [FontFeature.tabularFigures()],
             fontSize: 12,
             fontWeight: FontWeight.w700,
             color: cs.primary,

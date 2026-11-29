@@ -1377,6 +1377,8 @@ class _TranslationsFinancesAddIt extends TranslationsFinancesAddDe {
   @override
   String get amount_invalid => 'Inserisci un importo valido';
   @override
+  String new_category_kind({required Object Name}) => '«${Name}» è un’entrata o un’uscita?';
+  @override
   String get notes => 'Descrizione';
   @override
   String get bird => 'Uccello interessato';

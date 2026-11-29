@@ -76,6 +76,7 @@
             "category": "Choisir une catégorie",
             "amount": "Saisir un montant",
             "amount_invalid": "Veuillez saisir un montant valide",
+            "new_category_kind(name)": "« {{name}} » est-il un revenu ou une dépense ?",
             "notes": "Description",
             "bird": "Oiseau concerné"
         },

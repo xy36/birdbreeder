@@ -381,7 +381,7 @@ class _BookingRow extends StatelessWidget {
           Text(
             context.money.signed(amount),
             style: TextStyle(
-              fontFamily: 'monospace',
+              fontFeatures: const [FontFeature.tabularFigures()],
               fontSize: 13,
               fontWeight: FontWeight.w700,
               color: isPositive

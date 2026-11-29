@@ -286,7 +286,7 @@ class _BreedingPairsPageState extends State<BreedingPairsPage> {
   }
 
   _Roster _roster(List<BreedingPair> pairs, int? year) {
-    final cages = <String?>{};
+    final cages = <String>{};
     var laid = 0;
     var fertilized = 0;
     var hatched = 0;
@@ -295,7 +295,8 @@ class _BreedingPairsPageState extends State<BreedingPairsPage> {
     var pairsPaused = 0;
     var pairsFinished = 0;
     for (final p in pairs) {
-      cages.add(p.cageResolved?.name);
+      final cageName = p.cageResolved?.name;
+      if (cageName != null) cages.add(cageName);
       final eggBroods = _broodsInYear(p, year);
       laid += eggBroods.laidCount;
       fertilized += eggBroods.fertilizedCount;

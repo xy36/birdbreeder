@@ -1551,6 +1551,9 @@ class TranslationsFinancesAddDe {
   /// de: 'Bitte einen gültigen Betrag eingeben'
   String get amount_invalid => 'Bitte einen gültigen Betrag eingeben';
 
+  /// de: 'Ist „{{name}}“ eine Einnahme oder eine Ausgabe?'
+  String new_category_kind({required Object Name}) => 'Ist „${Name}“ eine Einnahme oder eine Ausgabe?';
+
   /// de: 'Beschreibung'
   String get notes => 'Beschreibung';
 

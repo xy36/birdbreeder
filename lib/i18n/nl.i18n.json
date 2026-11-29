@@ -76,6 +76,7 @@
             "category": "Categorie kiezen",
             "amount": "Bedrag invoeren",
             "amount_invalid": "Voer een geldig bedrag in",
+            "new_category_kind(name)": "Is \"{{name}}\" een inkomst of een uitgave?",
             "notes": "Omschrijving",
             "bird": "Betreffende vogel"
         },

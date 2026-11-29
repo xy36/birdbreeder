@@ -1377,6 +1377,8 @@ class _TranslationsFinancesAddEn extends TranslationsFinancesAddDe {
   @override
   String get amount_invalid => 'Please enter a valid amount';
   @override
+  String new_category_kind({required Object Name}) => 'Is “${Name}” income or an expense?';
+  @override
   String get notes => 'Description';
   @override
   String get bird => 'Related bird';

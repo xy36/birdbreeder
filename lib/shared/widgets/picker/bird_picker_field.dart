@@ -32,6 +32,8 @@ class BirdPickerField extends StatelessWidget {
       initialValue: initialValue,
       enabled: enabled,
       validator: validator,
+      // Re-checked once the user picks, so a stale error disappears.
+      autovalidateMode: AutovalidateMode.onUserInteraction,
       builder: (field) {
         final bird = field.value;
         final hasValue = bird != null;

@@ -31,23 +31,26 @@ class DrawerWidget extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(8),
               color: accentColor,
-              child: Column(
-                children: [
-                  const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      const Icon(AppIcons.birdAvatar),
-                      const SizedBox(width: 8),
-                      Text(
-                        'BirdBreeder',
-                        style: context.headlineSmall,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 32),
-                  const AppUserCard(),
-                  const SizedBox(height: 12),
-                ],
+              child: SafeArea(
+                bottom: false,
+                child: Column(
+                  children: [
+                    const SizedBox(height: 16),
+                    Row(
+                      children: [
+                        const Icon(AppIcons.birdAvatar),
+                        const SizedBox(width: 8),
+                        Text(
+                          'BirdBreeder',
+                          style: context.headlineSmall,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 32),
+                    const AppUserCard(),
+                    const SizedBox(height: 12),
+                  ],
+                ),
               ),
             ),
             Expanded(

@@ -128,6 +128,7 @@ class _OnboardingFormState extends State<_OnboardingForm> {
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _lastNameCtrl,
+                    autovalidateMode: AutovalidateMode.onUserInteraction,
                     textCapitalization: TextCapitalization.words,
                     autofillHints: const [AutofillHints.familyName],
                     decoration: InputDecoration(
@@ -141,6 +142,7 @@ class _OnboardingFormState extends State<_OnboardingForm> {
                   const SizedBox(height: 16),
                   TextFormField(
                     controller: _numberCtrl,
+                    autovalidateMode: AutovalidateMode.onUserInteraction,
                     decoration: InputDecoration(
                       labelText: tr.breeder_number,
                       prefixIcon: const Icon(AppIcons.breederNumber),

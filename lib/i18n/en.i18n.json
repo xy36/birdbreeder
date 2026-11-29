@@ -76,6 +76,7 @@
             "category": "Select category",
             "amount": "Enter amount",
             "amount_invalid": "Please enter a valid amount",
+            "new_category_kind(name)": "Is “{{name}}” income or an expense?",
             "notes": "Description",
             "bird": "Related bird"
         },

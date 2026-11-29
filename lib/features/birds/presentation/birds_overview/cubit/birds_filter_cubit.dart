@@ -10,6 +10,7 @@ class BirdsFilterCubit extends Cubit<BirdFilter> {
     String? currentUserContactId,
     Species? Function(Bird bird)? resolveSpecies,
   })  : _resolveSpecies = resolveSpecies ?? ((bird) => bird.speciesResolved),
+        _appUserContactId = currentUserContactId,
         _defaultFilter = currentUserContactId != null
             ? BirdFilter(ownerIds: [currentUserContactId])
             : const BirdFilter(),
@@ -24,6 +25,9 @@ class BirdsFilterCubit extends Cubit<BirdFilter> {
   final Species? Function(Bird bird) _resolveSpecies;
 
   BirdFilter _defaultFilter;
+
+  /// The app user's contact, which owns every bird that has no owner set.
+  String? _appUserContactId;
 
   /// The baseline filter (current user as owner, default sale/life stages).
   ///
@@ -47,6 +51,7 @@ class BirdsFilterCubit extends Cubit<BirdFilter> {
         _defaultFilter.ownerIds.first == appUserContactId;
     if (alreadySeeded) return;
 
+    _appUserContactId = appUserContactId;
     final wasAtDefault = state == _defaultFilter;
     _defaultFilter = BirdFilter(ownerIds: [appUserContactId]);
     if (wasAtDefault) emit(_defaultFilter);
@@ -75,7 +80,10 @@ class BirdsFilterCubit extends Cubit<BirdFilter> {
       if (f.colorIds.isNotEmpty && !f.colorIds.contains(b.colorId)) {
         return false;
       }
-      if (f.ownerIds.isNotEmpty && !f.ownerIds.contains(b.ownerId)) {
+      // A bird without an owner belongs to the app user, so the default
+      // "my birds" filter never hides it.
+      final ownerId = b.ownerId ?? _appUserContactId;
+      if (f.ownerIds.isNotEmpty && !f.ownerIds.contains(ownerId)) {
         return false;
       }
 
