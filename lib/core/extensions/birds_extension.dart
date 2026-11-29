@@ -34,10 +34,19 @@ extension BirdsExtension on Bird {
     return isRingNumberMatch || isColorMatch || isSpeciesMatch || isCageMatch;
   }
 
+  /// Sets the owner to the current user's contact.
+  ///
+  /// Remote mode uses the logged-in user's linked contact. In local mode
+  /// there is no logged-in user, so it falls back to the contact flagged as
+  /// app user — the same contact the birds overview filters on by default.
   Bird addUserAsOwner() {
     return copyWith(
-      ownerId:
-          s1<IAuthenticationService>().currentUser().asValue?.value?.contactId,
+      ownerId: s1<IAuthenticationService>()
+              .currentUser()
+              .asValue
+              ?.value
+              ?.contactId ??
+          _birdBreederResources().contacts.appUser?.id,
     );
   }
 
