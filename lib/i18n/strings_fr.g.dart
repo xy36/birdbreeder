@@ -208,6 +208,8 @@ class _TranslationsAccountFr extends TranslationsAccountDe {
   late final _TranslationsAccountUserFr user = _TranslationsAccountUserFr._(_root);
   @override
   late final _TranslationsAccountEventsFr events = _TranslationsAccountEventsFr._(_root);
+  @override
+  late final _TranslationsAccountDemoFr demo = _TranslationsAccountDemoFr._(_root);
 }
 
 // Path: backup
@@ -1738,6 +1740,34 @@ class _TranslationsAccountEventsFr extends TranslationsAccountEventsDe {
         one: '1 entrée transférée. Mode local actif.',
         other: '{count} entrées transférées. Mode local actif.',
       );
+}
+
+// Path: account.demo
+class _TranslationsAccountDemoFr extends TranslationsAccountDemoDe {
+  _TranslationsAccountDemoFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get section => 'Développement';
+  @override
+  String get title => 'Charger des données de démo';
+  @override
+  String get subtitle =>
+      'Crée un élevage d\'exemple complet : oiseaux sur trois générations, couples, couvées en cours, cages, contacts et écritures.';
+  @override
+  String get confirm_title => 'Charger des données de démo ?';
+  @override
+  String get confirm_body => 'Environ 20 oiseaux avec couvées, cages, contacts et écritures sont ajoutés. Les données existantes restent inchangées.';
+  @override
+  String get confirm_action => 'Charger';
+  @override
+  String get done => 'Données de démo chargées';
+  @override
+  String get failed => 'Les données de démo n\'ont pas pu être chargées entièrement.';
 }
 
 // Path: backup.external

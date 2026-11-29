@@ -208,6 +208,8 @@ class _TranslationsAccountIt extends TranslationsAccountDe {
   late final _TranslationsAccountUserIt user = _TranslationsAccountUserIt._(_root);
   @override
   late final _TranslationsAccountEventsIt events = _TranslationsAccountEventsIt._(_root);
+  @override
+  late final _TranslationsAccountDemoIt demo = _TranslationsAccountDemoIt._(_root);
 }
 
 // Path: backup
@@ -1737,6 +1739,34 @@ class _TranslationsAccountEventsIt extends TranslationsAccountEventsDe {
         one: '1 voce trasferita. Modalità locale attiva.',
         other: '{count} voci trasferite. Modalità locale attiva.',
       );
+}
+
+// Path: account.demo
+class _TranslationsAccountDemoIt extends TranslationsAccountDemoDe {
+  _TranslationsAccountDemoIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get section => 'Sviluppo';
+  @override
+  String get title => 'Carica dati demo';
+  @override
+  String get subtitle =>
+      'Crea un allevamento di esempio completo: uccelli su tre generazioni, coppie, covate in corso, gabbie, contatti e registrazioni.';
+  @override
+  String get confirm_title => 'Caricare i dati demo?';
+  @override
+  String get confirm_body => 'Vengono aggiunti circa 20 uccelli con covate, gabbie, contatti e registrazioni. I dati esistenti restano invariati.';
+  @override
+  String get confirm_action => 'Carica';
+  @override
+  String get done => 'Dati demo caricati';
+  @override
+  String get failed => 'Non è stato possibile caricare tutti i dati demo.';
 }
 
 // Path: backup.external

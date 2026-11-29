@@ -208,6 +208,8 @@ class _TranslationsAccountEn extends TranslationsAccountDe {
   late final _TranslationsAccountUserEn user = _TranslationsAccountUserEn._(_root);
   @override
   late final _TranslationsAccountEventsEn events = _TranslationsAccountEventsEn._(_root);
+  @override
+  late final _TranslationsAccountDemoEn demo = _TranslationsAccountDemoEn._(_root);
 }
 
 // Path: backup
@@ -1737,6 +1739,33 @@ class _TranslationsAccountEventsEn extends TranslationsAccountEventsDe {
         one: '1 entry transferred. Local mode active.',
         other: '{count} entries transferred. Local mode active.',
       );
+}
+
+// Path: account.demo
+class _TranslationsAccountDemoEn extends TranslationsAccountDemoDe {
+  _TranslationsAccountDemoEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get section => 'Development';
+  @override
+  String get title => 'Load demo data';
+  @override
+  String get subtitle => 'Creates a complete sample stock: birds across three generations, pairs, running broods, cages, contacts and bookings.';
+  @override
+  String get confirm_title => 'Load demo data?';
+  @override
+  String get confirm_body => 'About 20 birds with broods, cages, contacts and bookings are added to your stock. Existing data stays unchanged.';
+  @override
+  String get confirm_action => 'Load';
+  @override
+  String get done => 'Demo data loaded';
+  @override
+  String get failed => 'The demo data could not be loaded completely.';
 }
 
 // Path: backup.external

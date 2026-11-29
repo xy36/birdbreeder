@@ -1,7 +1,9 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:birdbreeder/app_config.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/account/account_section.dart';
+import 'package:birdbreeder/features/account/demo/demo_data_card.dart';
 import 'package:birdbreeder/features/account/widgets/account_ui.dart';
 import 'package:birdbreeder/features/account/widgets/appearance_section.dart';
 import 'package:birdbreeder/features/account/widgets/cloud_backup_card.dart';
@@ -10,6 +12,7 @@ import 'package:birdbreeder/features/account/widgets/language_section.dart';
 import 'package:birdbreeder/features/account/widgets/manual_backup_card.dart';
 import 'package:birdbreeder/features/account/widgets/profile_hero_card.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
+import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/shared/icons.dart';
 
 class AccountScreen extends StatefulWidget {
@@ -105,6 +108,14 @@ class _AccountScreenState extends State<AccountScreen> {
                 label: tr.backup.cloud.section_title,
               ),
               const CloudBackupCard(),
+            ],
+            if (s1.get<AppConfig>().appFlavor == AppFlavor.development) ...[
+              const SizedBox(height: 16),
+              AccountSectionLabel(
+                icon: AppIcons.scienceOutlined,
+                label: tr.account.demo.section,
+              ),
+              const DemoDataCard(),
             ],
           ],
         ),

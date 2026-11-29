@@ -176,6 +176,16 @@
                 "one": "1 entrée transférée. Mode local actif.",
                 "other": "{count} entrées transférées. Mode local actif."
             }
+        },
+        "demo": {
+            "section": "Développement",
+            "title": "Charger des données de démo",
+            "subtitle": "Crée un élevage d'exemple complet : oiseaux sur trois générations, couples, couvées en cours, cages, contacts et écritures.",
+            "confirm_title": "Charger des données de démo ?",
+            "confirm_body": "Environ 20 oiseaux avec couvées, cages, contacts et écritures sont ajoutés. Les données existantes restent inchangées.",
+            "confirm_action": "Charger",
+            "done": "Données de démo chargées",
+            "failed": "Les données de démo n'ont pas pu être chargées entièrement."
         }
     },
     "backup": {
