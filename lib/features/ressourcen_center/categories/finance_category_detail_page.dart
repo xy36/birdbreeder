@@ -11,6 +11,7 @@ import 'package:birdbreeder/shared/widgets/category_avatar.dart';
 import 'package:birdbreeder/shared/widgets/dialogs/delete_dialog.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
+import 'package:birdbreeder/theme/app_surfaces.dart';
 
 @RoutePage(name: 'CategoryDetailRoute')
 class CategoryDetailPage extends StatelessWidget {
@@ -115,11 +116,7 @@ class CategoryDetailPage extends StatelessWidget {
                     )
                   else
                     Container(
-                      decoration: BoxDecoration(
-                        color: cs.surface,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: cs.outlineVariant),
-                      ),
+                      decoration: AppSurfaces.card(context),
                       child: Column(
                         children: [
                           for (var i = 0; i < bookings.length && i < 8; i++)
@@ -180,11 +177,7 @@ class CategoryDetailPage extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(vertical: 22),
-      decoration: BoxDecoration(
-        color: cs.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: cs.outlineVariant),
-      ),
+      decoration: AppSurfaces.card(context),
       child: Text(
         label,
         textAlign: TextAlign.center,
@@ -226,11 +219,7 @@ class _SparkCard extends StatelessWidget {
     ];
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      decoration: BoxDecoration(
-        color: cs.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: cs.outlineVariant),
-      ),
+      decoration: AppSurfaces.card(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

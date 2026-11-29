@@ -32,6 +32,7 @@ import 'package:birdbreeder/shared/widgets/empty_state.dart';
 import 'package:birdbreeder/shared/widgets/sort_chip.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
+import 'package:birdbreeder/theme/app_surfaces.dart';
 
 enum BreedingPairSortField { cage, updated, created }
 
@@ -783,11 +784,7 @@ class _GroupCard extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final tr = context.tr;
     return Container(
-      decoration: BoxDecoration(
-        color: cs.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: cs.outlineVariant),
-      ),
+      decoration: AppSurfaces.card(context),
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [

@@ -377,13 +377,15 @@
             "aviaries": "Volières",
             "breeding_boxes": "Broedkooien",
             "quarantine": "Quarantaine",
-            "empty": "Lege"
+            "empty": "Lege",
+            "breeding": "Broed loopt"
         },
         "types": {
             "aviary": "Volière",
             "breeding_box": "Broedkooi",
             "quarantine": "Quarantaine"
-        }
+        },
+        "brood_day(day)": "Broed · dag {{day}}"
     },
     "species": {
         "title": "Soorten",
@@ -796,7 +798,8 @@
             },
             "parent": {
                 "title": "Ouders",
-                "subTitle": "Gegevens over de ouders van de vogel"
+                "subTitle": "Gegevens over de ouders van de vogel",
+                "full_pedigree": "Volledige stamboom bekijken"
             },
             "breeder": {
                 "title": "Kweker",
@@ -1432,7 +1435,9 @@
             "overdue(param=count)": {
                 "one": "{{count}} dag te laat",
                 "other": "{{count}} dagen te laat"
-            }
+            },
+            "calendar": "Kalender",
+            "tomorrow": "morgen"
         },
         "broods": {
             "title": "Lopende broedsels",
@@ -1440,12 +1445,34 @@
             "eggs(param=count)": {
                 "one": "{{count}} ei",
                 "other": "{{count}} eieren"
-            }
+            },
+            "progress(day, total)": "Dag {{day}} van {{total}}"
         },
         "empty": {
             "title": "Er loopt geen broedsel",
             "body": "Start een broedsel bij een kweekkoppel, dan zie je hier wanneer de kuikens uitkomen.",
             "action": "Naar kweken"
+        },
+        "hero": {
+            "hatches_week(param=count)": {
+                "one": "{{count}} kuiken deze week",
+                "other": "{{count}} kuikens deze week"
+            }
+        }
+    },
+    "calendar": {
+        "title": "Kweekkalender",
+        "hatch": "Uitkomen verwacht",
+        "fledge": "Uitvliegen verwacht",
+        "today": "Vandaag",
+        "tomorrow": "Morgen",
+        "overdue": "Te laat",
+        "set_status": "Status wijzigen",
+        "show_all": "Alle data",
+        "day_empty": "Op deze dag staat niets gepland.",
+        "empty": {
+            "title": "Geen data",
+            "body": "Zodra eieren zijn vastgelegd en de soort een broed- en nestduur heeft, verschijnen hier de data voor uitkomen en uitvliegen."
         }
     }
 }

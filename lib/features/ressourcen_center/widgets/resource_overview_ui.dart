@@ -2,6 +2,7 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/app_filter_chip.dart';
 import 'package:birdbreeder/shared/widgets/bottom_search_bar.dart';
+import 'package:birdbreeder/theme/app_surfaces.dart';
 
 /// Sticky summary chrome reused across resource overview pages.
 class OverviewSummary extends StatelessWidget {
@@ -193,13 +194,8 @@ class GroupedList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     return Container(
-      decoration: BoxDecoration(
-        color: cs.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: cs.outlineVariant),
-      ),
+      decoration: AppSurfaces.card(context),
       clipBehavior: Clip.antiAlias,
       child: Column(children: children),
     );

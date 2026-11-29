@@ -98,6 +98,8 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsSnackbarsIt snackbars = _TranslationsSnackbarsIt._(_root);
   @override
   late final _TranslationsHomeIt home = _TranslationsHomeIt._(_root);
+  @override
+  late final _TranslationsCalendarIt calendar = _TranslationsCalendarIt._(_root);
 }
 
 // Path: app
@@ -378,6 +380,8 @@ class _TranslationsCagesIt extends TranslationsCagesDe {
   late final _TranslationsCagesFiltersIt filters = _TranslationsCagesFiltersIt._(_root);
   @override
   late final _TranslationsCagesTypesIt types = _TranslationsCagesTypesIt._(_root);
+  @override
+  String brood_day({required Object Day}) => 'Covata · giorno ${Day}';
 }
 
 // Path: species
@@ -1335,6 +1339,39 @@ class _TranslationsHomeIt extends TranslationsHomeDe {
   late final _TranslationsHomeBroodsIt broods = _TranslationsHomeBroodsIt._(_root);
   @override
   late final _TranslationsHomeEmptyIt empty = _TranslationsHomeEmptyIt._(_root);
+  @override
+  late final _TranslationsHomeHeroIt hero = _TranslationsHomeHeroIt._(_root);
+}
+
+// Path: calendar
+class _TranslationsCalendarIt extends TranslationsCalendarDe {
+  _TranslationsCalendarIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Calendario di allevamento';
+  @override
+  String get hatch => 'Schiusa prevista';
+  @override
+  String get fledge => 'Involo previsto';
+  @override
+  String get today => 'Oggi';
+  @override
+  String get tomorrow => 'Domani';
+  @override
+  String get overdue => 'In ritardo';
+  @override
+  String get set_status => 'Cambia stato';
+  @override
+  String get show_all => 'Tutte le date';
+  @override
+  String get day_empty => 'Niente in programma in questo giorno.';
+  @override
+  late final _TranslationsCalendarEmptyIt empty = _TranslationsCalendarEmptyIt._(_root);
 }
 
 // Path: finances.categories
@@ -2023,6 +2060,8 @@ class _TranslationsCagesFiltersIt extends TranslationsCagesFiltersDe {
   String get quarantine => 'Quarantena';
   @override
   String get empty => 'Vuote';
+  @override
+  String get breeding => 'Covata in corso';
 }
 
 // Path: cages.types
@@ -3720,6 +3759,10 @@ class _TranslationsHomeHatchesIt extends TranslationsHomeHatchesDe {
         one: '${Count} giorno di ritardo',
         other: '${Count} giorni di ritardo',
       );
+  @override
+  String get calendar => 'Calendario';
+  @override
+  String get tomorrow => 'domani';
 }
 
 // Path: home.broods
@@ -3741,6 +3784,8 @@ class _TranslationsHomeBroodsIt extends TranslationsHomeBroodsDe {
         one: '${Count} uovo',
         other: '${Count} uova',
       );
+  @override
+  String progress({required Object Day, required Object Total}) => 'Giorno ${Day} di ${Total}';
 }
 
 // Path: home.empty
@@ -3758,6 +3803,39 @@ class _TranslationsHomeEmptyIt extends TranslationsHomeEmptyDe {
   String get body => 'Avvia una covata per una coppia: qui vedrai quando nasceranno i pulcini.';
   @override
   String get action => 'Vai agli allevamenti';
+}
+
+// Path: home.hero
+class _TranslationsHomeHeroIt extends TranslationsHomeHeroDe {
+  _TranslationsHomeHeroIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String hatches_week({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(
+        count,
+        one: '${Count} pulcino questa settimana',
+        other: '${Count} pulcini questa settimana',
+      );
+}
+
+// Path: calendar.empty
+class _TranslationsCalendarEmptyIt extends TranslationsCalendarEmptyDe {
+  _TranslationsCalendarEmptyIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Nessuna data';
+  @override
+  String get body =>
+      'Quando le uova sono registrate e la specie ha i periodi di incubazione e di involo, qui compaiono le date di schiusa e di involo.';
 }
 
 // Path: finances.categories.filters
@@ -4283,6 +4361,8 @@ class _TranslationsBirdSectionsParentIt extends TranslationsBirdSectionsParentDe
   String get title => 'Genitori';
   @override
   String get sub_title => 'Informazioni sui genitori dell\'uccello';
+  @override
+  String get full_pedigree => 'Vedi il pedigree completo';
 }
 
 // Path: bird.sections.breeder

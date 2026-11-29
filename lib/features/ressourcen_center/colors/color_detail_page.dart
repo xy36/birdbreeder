@@ -12,6 +12,7 @@ import 'package:birdbreeder/shared/utils.dart';
 import 'package:birdbreeder/shared/widgets/dialogs/delete_dialog.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
+import 'package:birdbreeder/theme/app_surfaces.dart';
 
 @RoutePage(name: 'ColorDetailRoute')
 class ColorDetailPage extends StatelessWidget {
@@ -110,11 +111,7 @@ class ColorDetailPage extends StatelessWidget {
                   else
                     Container(
                       height: 300,
-                      decoration: BoxDecoration(
-                        color: cs.surface,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: cs.outlineVariant),
-                      ),
+                      decoration: AppSurfaces.card(context),
                       child: ListView.builder(
                         itemCount: birds.length,
                         itemBuilder: (context, i) => ResourceBirdRow(
@@ -168,11 +165,7 @@ class ColorDetailPage extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(vertical: 22),
-      decoration: BoxDecoration(
-        color: cs.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: cs.outlineVariant),
-      ),
+      decoration: AppSurfaces.card(context),
       child: Text(
         context.tr.colors.no_birds_with_color,
         textAlign: TextAlign.center,

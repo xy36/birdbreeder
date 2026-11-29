@@ -25,6 +25,7 @@ import 'package:birdbreeder/shared/widgets/bottom_search_bar.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
+import 'package:birdbreeder/theme/app_surfaces.dart';
 
 class FinancesScreen extends StatefulWidget {
   const FinancesScreen({super.key});
@@ -313,9 +314,8 @@ class _FinancesScreenState extends State<FinancesScreen> {
                         Padding(
                           padding: const EdgeInsets.fromLTRB(0, 0, 16, 16),
                           child: BottomSearchBar(
-                            onSearch: (q) => context
-                                .read<FinanceSearchCubit>()
-                                .setSearch(q),
+                            onSearch: (q) =>
+                                context.read<FinanceSearchCubit>().setSearch(q),
                             onAdd: () async {
                               await openSheet<void>(
                                 context,
@@ -964,11 +964,7 @@ class _DayGroup extends StatelessWidget {
             ),
           ),
           Container(
-            decoration: BoxDecoration(
-              color: cs.surface,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: cs.outlineVariant),
-            ),
+            decoration: AppSurfaces.card(context),
             clipBehavior: Clip.antiAlias,
             child: Column(
               children: [

@@ -377,13 +377,15 @@
             "aviaries": "Aviaries",
             "breeding_boxes": "Breeding boxes",
             "quarantine": "Quarantine",
-            "empty": "Empty"
+            "empty": "Empty",
+            "breeding": "Brood running"
         },
         "types": {
             "aviary": "Aviary",
             "breeding_box": "Breeding box",
             "quarantine": "Quarantine"
-        }
+        },
+        "brood_day(day)": "Brood · day {{day}}"
     },
     "species": {
         "title": "Species",
@@ -796,7 +798,8 @@
             },
             "parent": {
                 "title": "Parents",
-                "subTitle": "Information about the bird's parents"
+                "subTitle": "Information about the bird's parents",
+                "full_pedigree": "View full pedigree"
             },
             "breeder": {
                 "title": "Breeder",
@@ -1432,7 +1435,9 @@
             "overdue(param=count)": {
                 "one": "{{count}} day overdue",
                 "other": "{{count}} days overdue"
-            }
+            },
+            "calendar": "Calendar",
+            "tomorrow": "tomorrow"
         },
         "broods": {
             "title": "Running broods",
@@ -1440,12 +1445,34 @@
             "eggs(param=count)": {
                 "one": "{{count}} egg",
                 "other": "{{count}} eggs"
-            }
+            },
+            "progress(day, total)": "Day {{day}} of {{total}}"
         },
         "empty": {
             "title": "No brood is running",
             "body": "Start a brood for a breeding pair and you will see here when the chicks are due.",
             "action": "Go to breedings"
+        },
+        "hero": {
+            "hatches_week(param=count)": {
+                "one": "{{count}} chick this week",
+                "other": "{{count}} chicks this week"
+            }
+        }
+    },
+    "calendar": {
+        "title": "Breeding calendar",
+        "hatch": "Hatch expected",
+        "fledge": "Fledging expected",
+        "today": "Today",
+        "tomorrow": "Tomorrow",
+        "overdue": "Overdue",
+        "set_status": "Set status",
+        "show_all": "All dates",
+        "day_empty": "Nothing is due on this day.",
+        "empty": {
+            "title": "No dates yet",
+            "body": "Once eggs are recorded and the species has incubation and fledging periods, hatch and fledge dates appear here."
         }
     }
 }

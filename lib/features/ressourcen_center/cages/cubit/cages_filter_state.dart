@@ -2,7 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'cages_filter_state.freezed.dart';
 
-enum CageTypeFilter { all, aviary, breedingBox, quarantine, empty }
+enum CageTypeFilter { all, breeding, aviary, breedingBox, quarantine, empty }
 
 enum CageSortField { name, created, capacity }
 

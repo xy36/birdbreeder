@@ -98,6 +98,8 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsSnackbarsEs snackbars = _TranslationsSnackbarsEs._(_root);
   @override
   late final _TranslationsHomeEs home = _TranslationsHomeEs._(_root);
+  @override
+  late final _TranslationsCalendarEs calendar = _TranslationsCalendarEs._(_root);
 }
 
 // Path: app
@@ -378,6 +380,8 @@ class _TranslationsCagesEs extends TranslationsCagesDe {
   late final _TranslationsCagesFiltersEs filters = _TranslationsCagesFiltersEs._(_root);
   @override
   late final _TranslationsCagesTypesEs types = _TranslationsCagesTypesEs._(_root);
+  @override
+  String brood_day({required Object Day}) => 'Cría · día ${Day}';
 }
 
 // Path: species
@@ -1336,6 +1340,39 @@ class _TranslationsHomeEs extends TranslationsHomeDe {
   late final _TranslationsHomeBroodsEs broods = _TranslationsHomeBroodsEs._(_root);
   @override
   late final _TranslationsHomeEmptyEs empty = _TranslationsHomeEmptyEs._(_root);
+  @override
+  late final _TranslationsHomeHeroEs hero = _TranslationsHomeHeroEs._(_root);
+}
+
+// Path: calendar
+class _TranslationsCalendarEs extends TranslationsCalendarDe {
+  _TranslationsCalendarEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Calendario de cría';
+  @override
+  String get hatch => 'Eclosión prevista';
+  @override
+  String get fledge => 'Salida del nido prevista';
+  @override
+  String get today => 'Hoy';
+  @override
+  String get tomorrow => 'Mañana';
+  @override
+  String get overdue => 'Atrasado';
+  @override
+  String get set_status => 'Cambiar estado';
+  @override
+  String get show_all => 'Todas las fechas';
+  @override
+  String get day_empty => 'No hay nada previsto este día.';
+  @override
+  late final _TranslationsCalendarEmptyEs empty = _TranslationsCalendarEmptyEs._(_root);
 }
 
 // Path: finances.categories
@@ -2023,6 +2060,8 @@ class _TranslationsCagesFiltersEs extends TranslationsCagesFiltersDe {
   String get quarantine => 'Cuarentena';
   @override
   String get empty => 'Vacías';
+  @override
+  String get breeding => 'Cría en curso';
 }
 
 // Path: cages.types
@@ -3720,6 +3759,10 @@ class _TranslationsHomeHatchesEs extends TranslationsHomeHatchesDe {
         one: '${Count} día de retraso',
         other: '${Count} días de retraso',
       );
+  @override
+  String get calendar => 'Calendario';
+  @override
+  String get tomorrow => 'mañana';
 }
 
 // Path: home.broods
@@ -3741,6 +3784,8 @@ class _TranslationsHomeBroodsEs extends TranslationsHomeBroodsDe {
         one: '${Count} huevo',
         other: '${Count} huevos',
       );
+  @override
+  String progress({required Object Day, required Object Total}) => 'Día ${Day} de ${Total}';
 }
 
 // Path: home.empty
@@ -3758,6 +3803,39 @@ class _TranslationsHomeEmptyEs extends TranslationsHomeEmptyDe {
   String get body => 'Inicia una nidada en una pareja y verás aquí cuándo nacen los pollos.';
   @override
   String get action => 'Ir a las crías';
+}
+
+// Path: home.hero
+class _TranslationsHomeHeroEs extends TranslationsHomeHeroDe {
+  _TranslationsHomeHeroEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String hatches_week({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        count,
+        one: '${Count} polluelo esta semana',
+        other: '${Count} polluelos esta semana',
+      );
+}
+
+// Path: calendar.empty
+class _TranslationsCalendarEmptyEs extends TranslationsCalendarEmptyDe {
+  _TranslationsCalendarEmptyEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Sin fechas';
+  @override
+  String get body =>
+      'Cuando haya huevos registrados y la especie tenga periodos de incubación y de nido, aquí aparecerán las fechas de eclosión y de salida del nido.';
 }
 
 // Path: finances.categories.filters
@@ -4283,6 +4361,8 @@ class _TranslationsBirdSectionsParentEs extends TranslationsBirdSectionsParentDe
   String get title => 'Padres';
   @override
   String get sub_title => 'Datos sobre los padres del pájaro';
+  @override
+  String get full_pedigree => 'Ver el pedigrí completo';
 }
 
 // Path: bird.sections.breeder

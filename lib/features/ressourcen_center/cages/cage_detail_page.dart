@@ -10,6 +10,7 @@ import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/dialogs/delete_dialog.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
+import 'package:birdbreeder/theme/app_surfaces.dart';
 
 @RoutePage(name: 'CageDetailRoute')
 class CageDetailPage extends StatelessWidget {
@@ -218,11 +219,7 @@ class CageDetailPage extends StatelessWidget {
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(vertical: 22),
-                      decoration: BoxDecoration(
-                        color: cs.surface,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: cs.outlineVariant),
-                      ),
+                      decoration: AppSurfaces.card(context),
                       child: Text(
                         context.tr.species.no_birds,
                         textAlign: TextAlign.center,
@@ -234,11 +231,7 @@ class CageDetailPage extends StatelessWidget {
                     )
                   else
                     Container(
-                      decoration: BoxDecoration(
-                        color: cs.surface,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: cs.outlineVariant),
-                      ),
+                      decoration: AppSurfaces.card(context),
                       child: Column(
                         children: [
                           for (var i = 0; i < birds.length && i < 8; i++)
