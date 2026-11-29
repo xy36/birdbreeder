@@ -1119,7 +1119,8 @@
         },
         "breedings": {
             "title": "Kweek",
-            "description": "Actieve & afgeronde kweekkoppels"
+            "description": "Actieve & afgeronde kweekkoppels",
+            "short": "Kweek"
         },
         "resources": {
             "title": "Bronnen",

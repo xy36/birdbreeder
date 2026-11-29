@@ -308,15 +308,21 @@ class _FinancesScreenState extends State<FinancesScreen> {
                             ],
                           ),
                         ),
-                        BottomSearchBar(
-                          onSearch: (q) =>
-                              context.read<FinanceSearchCubit>().setSearch(q),
-                          onAdd: () async {
-                            await openSheet<void>(
-                              context,
-                              const AddFinancesSheet(finances: null),
-                            );
-                          },
+                        // Same insets the Scaffold gives the search bar on
+                        // the other lists, where it sits in the FAB slot.
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(0, 0, 16, 16),
+                          child: BottomSearchBar(
+                            onSearch: (q) => context
+                                .read<FinanceSearchCubit>()
+                                .setSearch(q),
+                            onAdd: () async {
+                              await openSheet<void>(
+                                context,
+                                const AddFinancesSheet(finances: null),
+                              );
+                            },
+                          ),
                         ),
                       ],
                     );

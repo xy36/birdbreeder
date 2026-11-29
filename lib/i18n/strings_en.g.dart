@@ -3146,6 +3146,8 @@ class _TranslationsMenuBreedingsEn extends TranslationsMenuBreedingsDe {
   String get title => 'Breedings';
   @override
   String get description => 'Active & past breeding pairs';
+  @override
+  String get short => 'Breeding';
 }
 
 // Path: menu.resources

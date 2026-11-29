@@ -250,6 +250,8 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
         .birdBreederResources
         .birds
         .isNotEmpty;
+    final filterCubit = context.read<BirdsFilterCubit>();
+    final filterActive = filterCubit.state != filterCubit.defaultFilter;
     return ListView(
       physics: _physics,
       controller: widget.scrollController,
@@ -259,7 +261,9 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
             icon: AppIcons.filterAltOff,
             title: tr.empty,
             message: tr.empty_filtered_message,
-            actionLabel: tr.reset_filter,
+            // Only offered when a filter is set; a search without hits is
+            // fixed in the search field, not here.
+            actionLabel: filterActive ? tr.reset_filter : null,
             onAction: () => context.read<BirdsFilterCubit>().reset(),
           )
         else

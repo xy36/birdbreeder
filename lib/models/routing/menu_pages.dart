@@ -78,6 +78,13 @@ enum MenuPage {
     };
   }
 
+  /// Label in the bottom bar and the rail, where long words wrap at large
+  /// text sizes; titles keep [getLabel].
+  String getShortLabel(BuildContext context) => switch (this) {
+        MenuPage.breedings => context.tr.menu.breedings.short,
+        _ => getLabel(context),
+      };
+
   String getSubtitle(BuildContext context) {
     return switch (this) {
       MenuPage.home => context.tr.menu.home.description,

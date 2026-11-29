@@ -1119,7 +1119,8 @@
         },
         "breedings": {
             "title": "Élevages",
-            "description": "Couples actifs et passés"
+            "description": "Couples actifs et passés",
+            "short": "Élevage"
         },
         "resources": {
             "title": "Ressources",

@@ -1119,7 +1119,8 @@
         },
         "breedings": {
             "title": "Crías",
-            "description": "Parejas activas y pasadas"
+            "description": "Parejas activas y pasadas",
+            "short": "Cría"
         },
         "resources": {
             "title": "Recursos",

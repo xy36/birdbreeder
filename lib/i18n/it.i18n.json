@@ -1119,7 +1119,8 @@
         },
         "breedings": {
             "title": "Allevamenti",
-            "description": "Coppie attive e passate"
+            "description": "Coppie attive e passate",
+            "short": "Covate"
         },
         "resources": {
             "title": "Risorse",

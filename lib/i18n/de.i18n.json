@@ -1119,7 +1119,8 @@
         },
         "breedings": {
             "title": "Züchtungen",
-            "description": "Aktive & vergangene Zuchtpaare"
+            "description": "Aktive & vergangene Zuchtpaare",
+            "short": "Zucht"
         },
         "resources": {
             "title": "Ressourcen",

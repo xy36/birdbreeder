@@ -92,7 +92,7 @@ class _MenuScreenState extends State<MenuScreen> {
                   NavigationDestination(
                     icon: Icon(page.icon),
                     selectedIcon: Icon(page.selectedIcon),
-                    label: page.getLabel(context),
+                    label: page.getShortLabel(context),
                   ),
               ],
             ),
@@ -102,28 +102,33 @@ class _MenuScreenState extends State<MenuScreen> {
         return Scaffold(
           body: Row(
             children: [
-              SafeArea(
-                right: false,
-                child: NavigationRail(
-                  selectedIndex: selected,
-                  onDestinationSelected: onSelect,
-                  labelType: NavigationRailLabelType.all,
-                  groupAlignment: -0.85,
-                  leading: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: Text(
-                      context.tr.app.title,
-                      style: Theme.of(context).textTheme.titleSmall,
-                    ),
-                  ),
-                  destinations: [
-                    for (final page in MenuPage.destinations)
-                      NavigationRailDestination(
-                        icon: Icon(page.icon),
-                        selectedIcon: Icon(page.selectedIcon),
-                        label: Text(page.getLabel(context)),
+              // Paints the rail color behind the status bar too.
+              ColoredBox(
+                color: Theme.of(context).navigationRailTheme.backgroundColor ??
+                    Theme.of(context).colorScheme.surface,
+                child: SafeArea(
+                  right: false,
+                  child: NavigationRail(
+                    selectedIndex: selected,
+                    onDestinationSelected: onSelect,
+                    labelType: NavigationRailLabelType.all,
+                    groupAlignment: -0.85,
+                    leading: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        context.tr.app.title,
+                        style: Theme.of(context).textTheme.titleSmall,
                       ),
-                  ],
+                    ),
+                    destinations: [
+                      for (final page in MenuPage.destinations)
+                        NavigationRailDestination(
+                          icon: Icon(page.icon),
+                          selectedIcon: Icon(page.selectedIcon),
+                          label: Text(page.getShortLabel(context)),
+                        ),
+                    ],
+                  ),
                 ),
               ),
               const VerticalDivider(width: 1),

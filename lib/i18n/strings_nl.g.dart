@@ -3147,6 +3147,8 @@ class _TranslationsMenuBreedingsNl extends TranslationsMenuBreedingsDe {
   String get title => 'Kweek';
   @override
   String get description => 'Actieve & afgeronde kweekkoppels';
+  @override
+  String get short => 'Kweek';
 }
 
 // Path: menu.resources

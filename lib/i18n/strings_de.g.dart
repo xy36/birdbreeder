@@ -3506,6 +3506,9 @@ class TranslationsMenuBreedingsDe {
 
   /// de: 'Aktive & vergangene Zuchtpaare'
   String get description => 'Aktive & vergangene Zuchtpaare';
+
+  /// de: 'Zucht'
+  String get short => 'Zucht';
 }
 
 // Path: menu.resources
