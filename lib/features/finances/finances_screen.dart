@@ -223,9 +223,9 @@ class _FinancesScreenState extends State<FinancesScreen> {
                     final expense = searched.expense;
                     final net = searched.net;
                     final grouped = _buildGroups(searched);
-                    return Column(
+                    return Stack(
                       children: [
-                        Expanded(
+                        Positioned.fill(
                           child: CustomScrollView(
                             physics: const AlwaysScrollableScrollPhysics(
                               parent: BouncingScrollPhysics(),
@@ -297,8 +297,12 @@ class _FinancesScreenState extends State<FinancesScreen> {
                                 )
                               else
                                 SliverPadding(
-                                  padding:
-                                      const EdgeInsets.fromLTRB(10, 6, 10, 90),
+                                  padding: const EdgeInsets.fromLTRB(
+                                    10,
+                                    6,
+                                    10,
+                                    BottomSearchBar.listPadding,
+                                  ),
                                   sliver: SliverList(
                                     delegate: SliverChildBuilderDelegate(
                                       (_, i) => _DayGroup(group: grouped[i]),
@@ -309,11 +313,12 @@ class _FinancesScreenState extends State<FinancesScreen> {
                             ],
                           ),
                         ),
-                        // Same insets the Scaffold gives the search bar on
-                        // the other lists, where it sits in the FAB slot.
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(0, 0, 16, 16),
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
                           child: BottomSearchBar(
+                            hint: context.tr.common.search_in.bookings,
                             onSearch: (q) =>
                                 context.read<FinanceSearchCubit>().setSearch(q),
                             onAdd: () async {

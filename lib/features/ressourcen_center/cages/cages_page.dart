@@ -215,6 +215,7 @@ class _CagesTabView extends StatelessWidget {
             ),
         ],
         bottomBar: OverviewBottomBar(
+          hint: context.tr.common.search_in.cages,
           onSearch: filterCubit.setQuery,
           onAdd: () => openSheet<void>(context, const CageDetailsSheet()),
         ),

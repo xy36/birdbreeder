@@ -1090,7 +1090,17 @@
             "select": "Seleziona",
             "text": "Inserisci"
         },
-        "required": "Questo campo deve essere compilato"
+        "required": "Questo campo deve essere compilato",
+        "search_in": {
+            "birds": "Cerca uccelli",
+            "pairs": "Cerca coppie",
+            "contacts": "Cerca contatti",
+            "bookings": "Cerca registrazioni",
+            "cages": "Cerca gabbie",
+            "species": "Cerca specie",
+            "colors": "Cerca colori",
+            "categories": "Cerca categorie"
+        }
     },
     "auth": {
         "sign_in": "Accedi",

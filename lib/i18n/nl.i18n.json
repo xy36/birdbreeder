@@ -1090,7 +1090,17 @@
             "select": "Kiezen",
             "text": "Invoeren"
         },
-        "required": "Dit veld moet ingevuld worden"
+        "required": "Dit veld moet ingevuld worden",
+        "search_in": {
+            "birds": "Vogels zoeken",
+            "pairs": "Koppels zoeken",
+            "contacts": "Contacten zoeken",
+            "bookings": "Boekingen zoeken",
+            "cages": "Kooien zoeken",
+            "species": "Soorten zoeken",
+            "colors": "Kleuren zoeken",
+            "categories": "Categorieën zoeken"
+        }
     },
     "auth": {
         "sign_in": "Inloggen",

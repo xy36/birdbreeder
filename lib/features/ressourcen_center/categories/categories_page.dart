@@ -218,6 +218,7 @@ class _CategoriesTabView extends StatelessWidget {
             ),
         ],
         bottomBar: OverviewBottomBar(
+          hint: context.tr.common.search_in.categories,
           onSearch: filterCubit.setQuery,
           onAdd: () => openSheet<void>(context, const CategoriesDetailsSheet()),
         ),

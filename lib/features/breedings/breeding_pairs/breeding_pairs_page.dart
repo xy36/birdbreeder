@@ -132,7 +132,12 @@ class _BreedingPairsPageState extends State<BreedingPairsPage> {
                     )
                   else
                     SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(10, 8, 10, 110),
+                      padding: const EdgeInsets.fromLTRB(
+                        10,
+                        8,
+                        10,
+                        BottomSearchBar.listPadding,
+                      ),
                       sliver: SliverList.builder(
                         itemCount: groups.length,
                         itemBuilder: (_, i) => Padding(
@@ -157,7 +162,9 @@ class _BreedingPairsPageState extends State<BreedingPairsPage> {
           );
         },
       ),
+      floatingActionButtonLocation: BottomSearchBar.location,
       floatingActionButton: BottomSearchBar(
+        hint: context.tr.common.search_in.pairs,
         onSearch: (q) => context.read<BreedingPairSearchCubit>().setSearch(q),
         onAdd: () async {
           await openSheet<void>(

@@ -223,7 +223,9 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
           ),
         ),
       ),
+      floatingActionButtonLocation: BottomSearchBar.location,
       floatingActionButton: BottomSearchBar(
+        hint: context.tr.common.search_in.birds,
         onSearch: (query) {
           context.read<BirdSearchCubit>().setSearch(query);
         },
@@ -285,7 +287,10 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
     return ListView.builder(
       physics: _physics,
       controller: widget.scrollController,
-      padding: const EdgeInsets.only(top: 4, bottom: 96),
+      padding: const EdgeInsets.only(
+        top: 4,
+        bottom: BottomSearchBar.listPadding,
+      ),
       itemCount: groups.length,
       itemBuilder: (context, i) {
         final group = groups[i];
@@ -308,7 +313,10 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
     return ListView.builder(
       physics: _physics,
       controller: widget.scrollController,
-      padding: const EdgeInsets.only(top: 4, bottom: 96),
+      padding: const EdgeInsets.only(
+        top: 4,
+        bottom: BottomSearchBar.listPadding,
+      ),
       itemCount: birds.length,
       itemBuilder: (context, i) {
         return ColoredBox(

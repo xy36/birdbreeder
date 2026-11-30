@@ -1210,6 +1210,8 @@ class TranslationsCommonDe {
 
   /// de: 'Dieses Feld muss ausgefüllt werden'
   String get required => 'Dieses Feld muss ausgefüllt werden';
+
+  late final TranslationsCommonSearchInDe search_in = TranslationsCommonSearchInDe.internal(_root);
 }
 
 // Path: auth
@@ -3335,6 +3337,39 @@ class TranslationsCommonHintDe {
 
   /// de: 'Eingabe'
   String get text => 'Eingabe';
+}
+
+// Path: common.search_in
+class TranslationsCommonSearchInDe {
+  TranslationsCommonSearchInDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Vögel suchen'
+  String get birds => 'Vögel suchen';
+
+  /// de: 'Paare suchen'
+  String get pairs => 'Paare suchen';
+
+  /// de: 'Kontakte suchen'
+  String get contacts => 'Kontakte suchen';
+
+  /// de: 'Buchungen suchen'
+  String get bookings => 'Buchungen suchen';
+
+  /// de: 'Käfige suchen'
+  String get cages => 'Käfige suchen';
+
+  /// de: 'Arten suchen'
+  String get species => 'Arten suchen';
+
+  /// de: 'Farben suchen'
+  String get colors => 'Farben suchen';
+
+  /// de: 'Kategorien suchen'
+  String get categories => 'Kategorien suchen';
 }
 
 // Path: auth.validators

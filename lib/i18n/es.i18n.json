@@ -1090,7 +1090,17 @@
             "select": "Seleccionar",
             "text": "Introducir"
         },
-        "required": "Este campo debe rellenarse"
+        "required": "Este campo debe rellenarse",
+        "search_in": {
+            "birds": "Buscar aves",
+            "pairs": "Buscar parejas",
+            "contacts": "Buscar contactos",
+            "bookings": "Buscar movimientos",
+            "cages": "Buscar jaulas",
+            "species": "Buscar especies",
+            "colors": "Buscar colores",
+            "categories": "Buscar categorías"
+        }
     },
     "auth": {
         "sign_in": "Iniciar sesión",

@@ -1090,7 +1090,17 @@
             "select": "Choisir",
             "text": "Saisir"
         },
-        "required": "Ce champ doit être rempli"
+        "required": "Ce champ doit être rempli",
+        "search_in": {
+            "birds": "Rechercher des oiseaux",
+            "pairs": "Rechercher des couples",
+            "contacts": "Rechercher des contacts",
+            "bookings": "Rechercher des écritures",
+            "cages": "Rechercher des cages",
+            "species": "Rechercher des espèces",
+            "colors": "Rechercher des couleurs",
+            "categories": "Rechercher des catégories"
+        }
     },
     "auth": {
         "sign_in": "Se connecter",

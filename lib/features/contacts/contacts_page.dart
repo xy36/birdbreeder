@@ -174,7 +174,9 @@ class _ContactsPageState extends State<ContactsPage> {
           },
         ),
       ),
+      floatingActionButtonLocation: BottomSearchBar.location,
       floatingActionButton: BottomSearchBar(
+        hint: context.tr.common.search_in.contacts,
         onSearch: (query) {
           context.read<ContactSearchCubit>().setSearch(query);
         },
@@ -223,7 +225,12 @@ class _GroupedList extends StatelessWidget {
                   parent: BouncingScrollPhysics(),
                 ),
                 padding:
-                    const EdgeInsets.fromLTRB(10, _kListTopPadding, 22, 100),
+                    const EdgeInsets.fromLTRB(
+                  10,
+                  _kListTopPadding,
+                  22,
+                  BottomSearchBar.listPadding,
+                ),
                 itemCount: grouped.items.length,
                 itemBuilder: (context, i) {
                   final item = grouped.items[i];
@@ -248,7 +255,8 @@ class _GroupedList extends StatelessWidget {
               ),
               Positioned(
                 top: _kListTopPadding,
-                bottom: 10,
+                // Ends above the search capsule instead of running under it.
+                bottom: 84,
                 right: 2,
                 child: ValueListenableBuilder<String?>(
                   valueListenable: activeLetter,
