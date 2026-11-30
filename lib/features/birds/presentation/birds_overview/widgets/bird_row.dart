@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/birds_extension.dart';
-import 'package:birdbreeder/models/bird/bird_actions.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
@@ -10,13 +9,13 @@ import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/hash_image.dart';
 import 'package:birdbreeder/shared/widgets/image_lightbox.dart';
 
-/// Ultra-compact, single-line row for a bird inside a cage group.
+/// Compact row for a bird inside a cage group.
 ///
-/// Layout mirrors the "Grouped by Cage" overview: the bird's photo (or a
-/// stand-in), the sex glyph and the ring number in a monospace font with an
-/// optional life-stage marker, a subtitle pairing the colour swatch with
-/// colour and species, an optional sale price and the bird's age. Deceased
-/// birds are dimmed.
+/// A small photo (or a neutral stand-in) with the color variety as a little
+/// box on its corner, the sex glyph and ring number, and species and color
+/// as words. Age and at most one status chip (for sale, sold) sit on the
+/// right. Actions live in the profile, which a tap opens. Deceased birds are
+/// dimmed.
 class BirdRow extends StatelessWidget {
   const BirdRow({
     required this.bird,
@@ -37,16 +36,12 @@ class BirdRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final isDeceased = bird.diedAt != null;
-    final isForSale =
-        bird.saleStatus == SaleStatus.listed && bird.askingPrice != null;
-
     return InkWell(
       onTap: onTap,
       child: Opacity(
-        opacity: isDeceased ? 0.55 : 1,
+        opacity: bird.diedAt != null ? 0.55 : 1,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding: const EdgeInsets.fromLTRB(14, 9, 14, 9),
           decoration: BoxDecoration(
             border: Border(
               bottom: isLast
@@ -57,31 +52,34 @@ class BirdRow extends StatelessWidget {
           child: Row(
             children: [
               _Leading(bird: bird),
-              const SizedBox(width: 10),
-              Expanded(child: _main(context)),
-              if (bird.isSold) ...[
-                const SizedBox(width: 8),
-                _SoldTag(price: bird.finalPrice),
-              ] else if (isForSale) ...[
-                const SizedBox(width: 8),
-                _PriceTag(price: bird.askingPrice!),
-              ],
+              const SizedBox(width: 12),
+              Expanded(child: _Main(bird: bird, showCage: showCage)),
               const SizedBox(width: 8),
-              _AgeLabel(bird: bird),
-              BirdActions.buildMenu(context, bird),
+              _Trailing(bird: bird),
             ],
           ),
         ),
       ),
     );
   }
+}
 
-  Widget _main(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final ring = bird.ringNumber ?? '—';
-    final color = bird.colorResolved;
-    final species = bird.speciesResolved?.name;
+class _Main extends StatelessWidget {
+  const _Main({required this.bird, required this.showCage});
+
+  final Bird bird;
+  final bool showCage;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
     final cage = bird.cageResolved;
+    final details = [
+      bird.speciesResolved?.name,
+      bird.colorResolved?.name,
+      if (showCage) cage?.name,
+    ].whereType<String>().where((part) => part.isNotEmpty).join(' · ');
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -89,36 +87,16 @@ class BirdRow extends StatelessWidget {
       children: [
         Row(
           children: [
-            if (showCage && cage != null) ...[
-              // cage icon
-              Icon(
-                switch (cage.type) {
-                  CageType.aviary => AppIcons.cageAviary,
-                  CageType.breedingBox => AppIcons.cageBreedingBox,
-                  CageType.quarantine => AppIcons.cageQuarantine,
-                  null => AppIcons.cageAviary,
-                },
-                size: 11,
-                color: cs.onSurfaceVariant,
-              ),
-              Text(
-                cage.name ?? '',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
-              ),
-              const SizedBox(width: 4),
-            ],
             _SexGlyph(sex: bird.sex),
             const SizedBox(width: 5),
             Flexible(
               child: Text(
-                ring,
+                bird.ringNumber ?? '—',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontFamily: 'monospace',
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.3,
                   color: cs.onSurface,
@@ -138,26 +116,92 @@ class BirdRow extends StatelessWidget {
             ],
           ],
         ),
-        const SizedBox(height: 1),
-        Row(
-          children: [
-            if (color?.hex != null && color!.hex!.isNotEmpty) ...[
-              _Swatch(hex: color.hex!),
-              const SizedBox(width: 4),
+        if (details.isNotEmpty) ...[
+          const SizedBox(height: 2),
+          Row(
+            children: [
+              if (showCage && cage != null) ...[
+                Icon(
+                  switch (cage.type) {
+                    CageType.breedingBox => AppIcons.cageBreedingBox,
+                    CageType.quarantine => AppIcons.cageQuarantine,
+                    CageType.aviary || null => AppIcons.cageAviary,
+                  },
+                  size: 12,
+                  color: cs.onSurfaceVariant,
+                ),
+                const SizedBox(width: 4),
+              ],
+              Flexible(
+                child: Text(
+                  details,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall
+                      ?.copyWith(color: cs.onSurfaceVariant),
+                ),
+              ),
             ],
-            Flexible(
-              child: Text(
-                [
-                  color?.name,
-                  species,
-                ].whereType<String>().join(' · '),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// Age on top, and below it the one sale fact worth seeing in a list.
+class _Trailing extends StatelessWidget {
+  const _Trailing({required this.bird});
+
+  final Bird bird;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final money = context.money;
+    final listed =
+        bird.saleStatus == SaleStatus.listed && bird.askingPrice != null;
+    final soldFor = bird.finalPrice;
+    final chip = bird.isSold
+        ? (
+            [
+              context.tr.common.sale_status.sold,
+              if (soldFor != null) money.format(soldFor, decimals: false),
+            ].join(' · '),
+            cs.surfaceContainerHigh,
+            cs.onSurfaceVariant,
+          )
+        : listed
+            ? (
+                money.format(bird.askingPrice!, decimals: false),
+                cs.secondaryContainer,
+                cs.onSecondaryContainer,
+              )
+            : null;
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        _AgeLabel(bird: bird),
+        if (chip != null) ...[
+          const SizedBox(height: 4),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            decoration: BoxDecoration(
+              color: chip.$2,
+              borderRadius: BorderRadius.circular(100),
+            ),
+            child: Text(
+              chip.$1,
+              style: TextStyle(
+                fontFeatures: const [FontFeature.tabularFigures()],
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: chip.$3,
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ],
     );
   }
@@ -165,15 +209,11 @@ class BirdRow extends StatelessWidget {
 
 /// Side length of the leading slot, shared by the photo and its stand-in so
 /// rows line up whether or not the bird has a picture.
-const double _leadingSize = 32;
+const double _leadingSize = 36;
 
-const double _leadingRadius = 6;
+const double _leadingRadius = 8;
 
-/// Leading element of a bird row: the first photo if the bird has one,
-/// otherwise a neutral stand-in.
-///
-/// Carries no sex information — that lives next to the ring number, in one
-/// place, whether or not the bird has a picture.
+/// The bird's picture with its color variety as a small box on the corner.
 class _Leading extends StatelessWidget {
   const _Leading({required this.bird});
 
@@ -181,8 +221,56 @@ class _Leading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final hex = bird.colorResolved?.hex;
+    final variety = hex == null || hex.isEmpty ? null : _parseHex(hex);
+    return SizedBox(
+      width: _leadingSize,
+      height: _leadingSize,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(child: _Picture(bird: bird)),
+          if (variety != null)
+            Positioned(
+              right: -4,
+              bottom: -4,
+              child: Container(
+                width: 15,
+                height: 15,
+                decoration: BoxDecoration(
+                  color: variety,
+                  borderRadius: BorderRadius.circular(4),
+                  border:
+                      Border.all(color: cs.surfaceContainerLowest, width: 2),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The first photo if the bird has one, otherwise a neutral stand-in.
+class _Picture extends StatelessWidget {
+  const _Picture({required this.bird});
+
+  final Bird bird;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     final images = bird.imagesResolved;
-    if (images.isEmpty) return _PhotoPlaceholder(bird: bird);
+    if (images.isEmpty) {
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          color: cs.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(_leadingRadius),
+        ),
+        child: Icon(AppIcons.birdAvatar, size: 18, color: cs.onSurfaceVariant),
+      );
+    }
     return GestureDetector(
       onTap: () => unawaited(
         ImageLightbox.show(
@@ -198,64 +286,6 @@ class _Leading extends StatelessWidget {
           height: _leadingSize,
           child: HashImage(hash: images.first.hash),
         ),
-      ),
-    );
-  }
-}
-
-/// Stand-in for the photo slot when a bird has no images.
-///
-/// Matches the photo's footprint exactly — same size, same corner radius — so
-/// rows line up whether or not there is a picture.
-///
-/// Neutral on purpose: the sex already sits next to the ring number, so the
-/// tile only adds the color variety as a small dot instead of tinting the
-/// whole slot, which made long lists look patchy.
-class _PhotoPlaceholder extends StatelessWidget {
-  const _PhotoPlaceholder({required this.bird});
-
-  final Bird bird;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final hex = bird.colorResolved?.hex;
-    final variety = hex == null ? null : _parseHex(hex);
-    return SizedBox(
-      width: _leadingSize,
-      height: _leadingSize,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: cs.surfaceContainerHigh,
-                borderRadius: BorderRadius.circular(_leadingRadius),
-              ),
-              child: Icon(
-                AppIcons.birdAvatar,
-                size: 18,
-                color: cs.onSurfaceVariant,
-              ),
-            ),
-          ),
-          if (variety != null)
-            Positioned(
-              right: -3,
-              bottom: -3,
-              child: Container(
-                width: 14,
-                height: 14,
-                decoration: BoxDecoration(
-                  color: variety,
-                  shape: BoxShape.circle,
-                  border:
-                      Border.all(color: cs.surfaceContainerLowest, width: 2),
-                ),
-              ),
-            ),
-        ],
       ),
     );
   }
@@ -278,99 +308,11 @@ class _SexGlyph extends StatelessWidget {
       child: Text(
         sex.symbol,
         style: TextStyle(
-          fontSize: 12,
+          fontSize: 14,
           fontWeight: FontWeight.w700,
           height: 1,
           color: sex.colorOf(context),
         ),
-      ),
-    );
-  }
-}
-
-class _Swatch extends StatelessWidget {
-  const _Swatch({required this.hex});
-
-  final String hex;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 8,
-      height: 8,
-      decoration: BoxDecoration(
-        color: _parseHex(hex),
-        borderRadius: BorderRadius.circular(4),
-        border: Border.all(color: Theme.of(context).colorScheme.outline),
-      ),
-    );
-  }
-}
-
-class _PriceTag extends StatelessWidget {
-  const _PriceTag({required this.price});
-
-  final double price;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(AppIcons.sell, size: 11, color: cs.primary),
-        const SizedBox(width: 3),
-        Text(
-          context.money.format(price, decimals: false),
-          style: TextStyle(
-            fontFeatures: const [FontFeature.tabularFigures()],
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            color: cs.primary,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// Muted "sold" marker shown in the row for birds with `saleStatus == sold`.
-///
-/// Mirrors [_PriceTag] but reads as a completed/past state (muted colours)
-/// rather than the active green "for sale" tag. Shows the final price when set.
-class _SoldTag extends StatelessWidget {
-  const _SoldTag({this.price});
-
-  final double? price;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final sold = context.tr.common.sale_status.sold;
-    final label = price != null
-        ? '$sold · ${context.money.format(price!, decimals: false)}'
-        : sold;
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
-        color: cs.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(100),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(AppIcons.sold, size: 11, color: cs.onSurfaceVariant),
-          const SizedBox(width: 3),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: cs.onSurfaceVariant,
-            ),
-          ),
-        ],
       ),
     );
   }
