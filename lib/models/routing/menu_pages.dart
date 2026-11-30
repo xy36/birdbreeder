@@ -52,13 +52,14 @@ enum MenuPage {
         MenuPage.more => AppIcons.menuMore,
       };
 
-  /// The filled variant shown for the selected destination.
-  IconData get selectedIcon => switch (this) {
+  /// The two-tone variant shown for the selected destination.
+  DuotoneIconData? get selectedIcon => switch (this) {
         MenuPage.home => AppIcons.menuHomeSelected,
+        MenuPage.birds => AppIcons.menuBirdsSelected,
         MenuPage.breedings => AppIcons.menuBreedingsSelected,
         MenuPage.finances => AppIcons.menuFinancesSelected,
         MenuPage.more => AppIcons.menuMoreSelected,
-        _ => icon,
+        _ => null,
       };
 
   String getLabel(BuildContext context) {

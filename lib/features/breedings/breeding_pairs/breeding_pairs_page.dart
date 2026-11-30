@@ -958,7 +958,7 @@ class _CageFunnel extends StatelessWidget {
     Widget arrow() => Padding(
           padding: const EdgeInsets.symmetric(horizontal: 6),
           child: Icon(
-            Icons.arrow_forward,
+            AppIcons.arrowForward,
             size: 10,
             color: cs.outline,
           ),

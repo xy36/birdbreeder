@@ -7,6 +7,8 @@ import 'package:birdbreeder/features/menu/presentation/utils/utils.dart';
 import 'package:birdbreeder/models/routing/menu_pages.dart';
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
+import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/duotone_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -91,7 +93,7 @@ class _MenuScreenState extends State<MenuScreen> {
                 for (final page in MenuPage.destinations)
                   NavigationDestination(
                     icon: Icon(page.icon),
-                    selectedIcon: Icon(page.selectedIcon),
+                    selectedIcon: _SelectedIcon(page),
                     label: page.getShortLabel(context),
                   ),
               ],
@@ -124,7 +126,7 @@ class _MenuScreenState extends State<MenuScreen> {
                       for (final page in MenuPage.destinations)
                         NavigationRailDestination(
                           icon: Icon(page.icon),
-                          selectedIcon: Icon(page.selectedIcon),
+                          selectedIcon: _SelectedIcon(page),
                           label: Text(page.getShortLabel(context)),
                         ),
                     ],
@@ -149,4 +151,17 @@ class _MenuScreenState extends State<MenuScreen> {
       },
     );
   }
+}
+
+/// The duotone glyph of a selected destination, or its plain icon.
+class _SelectedIcon extends StatelessWidget {
+  const _SelectedIcon(this.page);
+
+  final MenuPage page;
+
+  @override
+  Widget build(BuildContext context) => switch (page.selectedIcon) {
+        final DuotoneIconData icon => DuotoneIcon(icon),
+        null => Icon(page.icon),
+      };
 }

@@ -110,7 +110,7 @@ class BreedingPairDetailsPage extends StatelessWidget {
                     ],
                     if (currentBrood != null) ...[
                       _SectionLabel(
-                        icon: Icons.local_fire_department,
+                        icon: AppIcons.currentBrood,
                         label: tr.pair_detail.current_brood,
                         accent: cs.tertiary,
                       ),

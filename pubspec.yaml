@@ -113,6 +113,18 @@ flutter:
     # it — a "€" or a smart quote in a note would abort the export.
     - assets/fonts/
 
+  # Phosphor icons (MIT), drawn through AppIcons in lib/shared/icons.dart.
+  fonts:
+    - family: PhosphorRegular
+      fonts:
+        - asset: assets/fonts/phosphor/Phosphor.ttf
+    - family: PhosphorFill
+      fonts:
+        - asset: assets/fonts/phosphor/Phosphor-Fill.ttf
+    - family: PhosphorDuotone
+      fonts:
+        - asset: assets/fonts/phosphor/Phosphor-Duotone.ttf
+
 flutter_launcher_icons:
   android: true
   ios: true
