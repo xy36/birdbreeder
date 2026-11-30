@@ -102,6 +102,7 @@ class _ColorsTabView extends StatelessWidget {
             ),
         ],
         bottomBar: OverviewBottomBar(
+          hint: context.tr.common.search_in.colors,
           onSearch: filterCubit.setQuery,
           onAdd: () => openSheet<void>(context, const ColorDetailsSheet()),
         ),

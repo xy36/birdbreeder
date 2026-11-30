@@ -1050,6 +1050,8 @@ class _TranslationsCommonEn extends TranslationsCommonDe {
   late final _TranslationsCommonHintEn hint = _TranslationsCommonHintEn._(_root);
   @override
   String get required => 'This field is required';
+  @override
+  late final _TranslationsCommonSearchInEn search_in = _TranslationsCommonSearchInEn._(_root);
 }
 
 // Path: auth
@@ -2998,6 +3000,33 @@ class _TranslationsCommonHintEn extends TranslationsCommonHintDe {
   String get select => 'Select';
   @override
   String get text => 'Enter';
+}
+
+// Path: common.search_in
+class _TranslationsCommonSearchInEn extends TranslationsCommonSearchInDe {
+  _TranslationsCommonSearchInEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get birds => 'Search birds';
+  @override
+  String get pairs => 'Search pairs';
+  @override
+  String get contacts => 'Search contacts';
+  @override
+  String get bookings => 'Search bookings';
+  @override
+  String get cages => 'Search cages';
+  @override
+  String get species => 'Search species';
+  @override
+  String get colors => 'Search colors';
+  @override
+  String get categories => 'Search categories';
 }
 
 // Path: auth.validators

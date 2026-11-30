@@ -278,18 +278,19 @@ class OverviewBottomBar extends StatelessWidget {
   const OverviewBottomBar({
     required this.onSearch,
     required this.onAdd,
+    required this.hint,
     super.key,
   });
 
   final ValueChanged<String> onSearch;
   final VoidCallback onAdd;
 
+  /// What the field searches, e.g. "Käfige suchen".
+  final String hint;
+
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12, right: 16),
-      child: BottomSearchBar(onSearch: onSearch, onAdd: onAdd),
-    );
+    return BottomSearchBar(onSearch: onSearch, onAdd: onAdd, hint: hint);
   }
 }
 
@@ -318,7 +319,12 @@ class OverviewScaffoldBody extends StatelessWidget {
                 physics: const AlwaysScrollableScrollPhysics(
                   parent: BouncingScrollPhysics(),
                 ),
-                padding: const EdgeInsets.fromLTRB(10, 8, 10, 100),
+                padding: const EdgeInsets.fromLTRB(
+                  10,
+                  8,
+                  10,
+                  BottomSearchBar.listPadding,
+                ),
                 children: bodyChildren,
               ),
             ),

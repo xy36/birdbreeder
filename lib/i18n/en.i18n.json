@@ -1090,7 +1090,17 @@
             "select": "Select",
             "text": "Enter"
         },
-        "required": "This field is required"
+        "required": "This field is required",
+        "search_in": {
+            "birds": "Search birds",
+            "pairs": "Search pairs",
+            "contacts": "Search contacts",
+            "bookings": "Search bookings",
+            "cages": "Search cages",
+            "species": "Search species",
+            "colors": "Search colors",
+            "categories": "Search categories"
+        }
     },
     "auth": {
         "sign_in": "Sign in",

@@ -88,6 +88,7 @@ class _SpeciesTabView extends StatelessWidget {
             ),
         ],
         bottomBar: OverviewBottomBar(
+          hint: context.tr.common.search_in.species,
           onSearch: filterCubit.setQuery,
           onAdd: () => openSheet<void>(context, const SpeciesDetailsSheet()),
         ),

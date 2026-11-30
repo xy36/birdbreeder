@@ -1050,6 +1050,8 @@ class _TranslationsCommonNl extends TranslationsCommonDe {
   late final _TranslationsCommonHintNl hint = _TranslationsCommonHintNl._(_root);
   @override
   String get required => 'Dit veld moet ingevuld worden';
+  @override
+  late final _TranslationsCommonSearchInNl search_in = _TranslationsCommonSearchInNl._(_root);
 }
 
 // Path: auth
@@ -3000,6 +3002,33 @@ class _TranslationsCommonHintNl extends TranslationsCommonHintDe {
   String get select => 'Kiezen';
   @override
   String get text => 'Invoeren';
+}
+
+// Path: common.search_in
+class _TranslationsCommonSearchInNl extends TranslationsCommonSearchInDe {
+  _TranslationsCommonSearchInNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get birds => 'Vogels zoeken';
+  @override
+  String get pairs => 'Koppels zoeken';
+  @override
+  String get contacts => 'Contacten zoeken';
+  @override
+  String get bookings => 'Boekingen zoeken';
+  @override
+  String get cages => 'Kooien zoeken';
+  @override
+  String get species => 'Soorten zoeken';
+  @override
+  String get colors => 'Kleuren zoeken';
+  @override
+  String get categories => 'Categorieën zoeken';
 }
 
 // Path: auth.validators

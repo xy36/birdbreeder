@@ -1050,6 +1050,8 @@ class _TranslationsCommonFr extends TranslationsCommonDe {
   late final _TranslationsCommonHintFr hint = _TranslationsCommonHintFr._(_root);
   @override
   String get required => 'Ce champ doit être rempli';
+  @override
+  late final _TranslationsCommonSearchInFr search_in = _TranslationsCommonSearchInFr._(_root);
 }
 
 // Path: auth
@@ -3001,6 +3003,33 @@ class _TranslationsCommonHintFr extends TranslationsCommonHintDe {
   String get select => 'Choisir';
   @override
   String get text => 'Saisir';
+}
+
+// Path: common.search_in
+class _TranslationsCommonSearchInFr extends TranslationsCommonSearchInDe {
+  _TranslationsCommonSearchInFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get birds => 'Rechercher des oiseaux';
+  @override
+  String get pairs => 'Rechercher des couples';
+  @override
+  String get contacts => 'Rechercher des contacts';
+  @override
+  String get bookings => 'Rechercher des écritures';
+  @override
+  String get cages => 'Rechercher des cages';
+  @override
+  String get species => 'Rechercher des espèces';
+  @override
+  String get colors => 'Rechercher des couleurs';
+  @override
+  String get categories => 'Rechercher des catégories';
 }
 
 // Path: auth.validators

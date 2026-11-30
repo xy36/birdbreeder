@@ -1090,7 +1090,17 @@
             "select": "Auswählen",
             "text": "Eingabe"
         },
-        "required": "Dieses Feld muss ausgefüllt werden"
+        "required": "Dieses Feld muss ausgefüllt werden",
+        "search_in": {
+            "birds": "Vögel suchen",
+            "pairs": "Paare suchen",
+            "contacts": "Kontakte suchen",
+            "bookings": "Buchungen suchen",
+            "cages": "Käfige suchen",
+            "species": "Arten suchen",
+            "colors": "Farben suchen",
+            "categories": "Kategorien suchen"
+        }
     },
     "auth": {
         "sign_in": "Anmelden",
