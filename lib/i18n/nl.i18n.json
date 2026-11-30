@@ -820,7 +820,91 @@
                 "subTitle": "Gegevens over de nakomelingen van de vogel"
             }
         },
-        "more_after_save": "Foto's, ouders, conditie en verkoop vul je aan na het aanmaken."
+        "more_after_save": "Foto's, ouders, conditie en verkoop vul je aan na het aanmaken.",
+        "profile": {
+            "broods": "Broedsels",
+            "in_brood(day)": "Broedt · dag {{day}}",
+            "deceased": "Overleden",
+            "edit": "Bewerken",
+            "actions": {
+                "move": "Verplaatsen",
+                "photos": "Foto's",
+                "pedigree": "Stamboom",
+                "sell": "Verkopen",
+                "documents": "Documenten"
+            },
+            "cards": {
+                "profile": "Profiel",
+                "lineage": "Afstamming",
+                "breeding": "Kweek",
+                "life": "Levensgegevens",
+                "trade": "Handel",
+                "notes": "Notities",
+                "timeline": "Levensloop"
+            },
+            "rows": {
+                "ring": "Ringnummer",
+                "species": "Soort",
+                "color": "Kleur",
+                "sex": "Geslacht",
+                "owner": "Eigenaar",
+                "cage": "Kooi",
+                "father": "Vader",
+                "mother": "Moeder",
+                "grandparents": "Grootouders",
+                "grandparents_known(known)": "{{known}} van 4 bekend",
+                "breeder": "Kweker",
+                "partner": "Huidige partner",
+                "offspring": "Nakomelingen",
+                "hatched": "Uitgekomen",
+                "fledged": "Uitgevlogen",
+                "died": "Overleden",
+                "status": "Status",
+                "price": "Prijs",
+                "bought": "Gekocht",
+                "sold": "Verkocht",
+                "bookings": "Boekingen"
+            },
+            "no_notes": "Nog geen notities.",
+            "no_offspring": "Nog geen nakomelingen.",
+            "no_bookings": "Geen boekingen voor deze vogel.",
+            "timeline_empty": "Nog geen gegevens voor de levensloop.",
+            "events": {
+                "laid": "Ei gelegd",
+                "hatched": "Uitgekomen",
+                "fledged": "Uitgevlogen",
+                "bought": "Gekocht",
+                "bought_from(name)": "Gekocht van {{name}}",
+                "listed": "Te koop gezet",
+                "sold": "Verkocht",
+                "sold_to(name)": "Verkocht aan {{name}}",
+                "brood": "Broedsel gestart",
+                "brood_with(partner)": "Broedsel met {{partner}} gestart",
+                "died": "Overleden"
+            }
+        },
+        "create": {
+            "origin_question": "Waar komt de vogel vandaan?",
+            "origin": {
+                "own": "Eigen kweek",
+                "bought": "Gekocht",
+                "other": "Overig"
+            },
+            "egg_question": "Uit welk ei?",
+            "eggs_open(param=count)": {
+                "one": "{{count}} zonder vogel",
+                "other": "{{count}} zonder vogel"
+            },
+            "egg_search": "Ring van de ouders of kooi",
+            "egg_taken": "Ouders, soort, uitkomstdatum en kweker worden uit het broedsel overgenomen.",
+            "pick_parents": "Staat er niet bij? Kies de ouders zelf",
+            "pick_egg": "Toch uit een ei kiezen",
+            "no_eggs": "Geen uitgekomen ei zonder vogel gevonden. Kies de ouders zelf.",
+            "no_match": "Geen broedsel past bij de zoekopdracht.",
+            "hatched_on(date)": "uitgekomen {{date}}",
+            "fledged_on(date)": "uitgevlogen {{date}}",
+            "details": "Over de vogel"
+        }
     },
     "pair_detail": {
         "father_label": "♂ VADER",

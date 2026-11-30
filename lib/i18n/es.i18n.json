@@ -820,7 +820,91 @@
                 "subTitle": "Datos sobre los descendientes del pájaro"
             }
         },
-        "more_after_save": "Fotos, padres, estado y venta se añaden después de crear el ave."
+        "more_after_save": "Fotos, padres, estado y venta se añaden después de crear el ave.",
+        "profile": {
+            "broods": "Crías",
+            "in_brood(day)": "En cría · día {{day}}",
+            "deceased": "Fallecido",
+            "edit": "Editar",
+            "actions": {
+                "move": "Trasladar",
+                "photos": "Fotos",
+                "pedigree": "Pedigrí",
+                "sell": "Vender",
+                "documents": "Documentos"
+            },
+            "cards": {
+                "profile": "Ficha",
+                "lineage": "Ascendencia",
+                "breeding": "Cría",
+                "life": "Datos de vida",
+                "trade": "Comercio",
+                "notes": "Notas",
+                "timeline": "Historial"
+            },
+            "rows": {
+                "ring": "Número de anilla",
+                "species": "Especie",
+                "color": "Color",
+                "sex": "Sexo",
+                "owner": "Propietario",
+                "cage": "Jaula",
+                "father": "Padre",
+                "mother": "Madre",
+                "grandparents": "Abuelos",
+                "grandparents_known(known)": "{{known}} de 4 conocidos",
+                "breeder": "Criador",
+                "partner": "Pareja actual",
+                "offspring": "Descendencia",
+                "hatched": "Eclosionado",
+                "fledged": "Salió del nido",
+                "died": "Fallecido",
+                "status": "Estado",
+                "price": "Precio",
+                "bought": "Comprado",
+                "sold": "Vendido",
+                "bookings": "Movimientos"
+            },
+            "no_notes": "Aún no hay notas.",
+            "no_offspring": "Aún no hay descendencia.",
+            "no_bookings": "No hay movimientos de esta ave.",
+            "timeline_empty": "Aún no hay datos para el historial.",
+            "events": {
+                "laid": "Huevo puesto",
+                "hatched": "Eclosionado",
+                "fledged": "Salió del nido",
+                "bought": "Comprado",
+                "bought_from(name)": "Comprado a {{name}}",
+                "listed": "Puesto a la venta",
+                "sold": "Vendido",
+                "sold_to(name)": "Vendido a {{name}}",
+                "brood": "Cría iniciada",
+                "brood_with(partner)": "Cría con {{partner}} iniciada",
+                "died": "Fallecido"
+            }
+        },
+        "create": {
+            "origin_question": "¿De dónde viene el ave?",
+            "origin": {
+                "own": "Cría propia",
+                "bought": "Comprada",
+                "other": "Otro"
+            },
+            "egg_question": "¿De qué huevo?",
+            "eggs_open(param=count)": {
+                "one": "{{count}} sin ave",
+                "other": "{{count}} sin ave"
+            },
+            "egg_search": "Anilla de los padres o jaula",
+            "egg_taken": "Padres, especie, fecha de eclosión y criador se toman de la cría.",
+            "pick_parents": "¿No está? Elige los padres tú mismo",
+            "pick_egg": "Elegir de un huevo",
+            "no_eggs": "No hay huevos eclosionados sin ave. Elige los padres tú mismo.",
+            "no_match": "Ninguna cría coincide con la búsqueda.",
+            "hatched_on(date)": "eclosionado {{date}}",
+            "fledged_on(date)": "salió del nido {{date}}",
+            "details": "Datos del ave"
+        }
     },
     "pair_detail": {
         "father_label": "♂ PADRE",

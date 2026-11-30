@@ -1,12 +1,15 @@
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/cubit/bird_cubit.dart';
-import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/bird_fields.dart';
-import 'package:birdbreeder/models/bird/bird_actions.dart';
+import 'package:birdbreeder/features/birds/presentation/create/new_bird_form.dart';
+import 'package:birdbreeder/features/birds/presentation/profile/bird_profile_view.dart';
 import 'package:birdbreeder/models/bird/bird_mode.dart';
+import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/shared/widgets/bird_breeder_wrapper.dart';
 import 'package:birdbreeder/shared/widgets/navigate_back_button.dart';
 import 'package:birdbreeder/shared/widgets/save_bar.dart';
 
+/// A saved bird opens as its read-only profile; a new one as the create
+/// form.
 class BirdScreen extends StatelessWidget {
   const BirdScreen({super.key});
 
@@ -14,60 +17,40 @@ class BirdScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<BirdCubit, BirdState>(
       builder: (context, state) {
-        final isDirty = context.read<BirdCubit>().initialBird != state.bird;
-        return Scaffold(
-          appBar: AppBar(
-            title: Text(
-              switch (state.mode) {
-                BirdMode.edit => context.tr.bird.edit,
-                BirdMode.create => context.tr.bird.add,
-              },
-            ),
-            centerTitle: false,
-            leading: NavigateBackButton(discardDialogEnabled: isDirty),
-            actions: <Widget>[
-              if (state.mode == BirdMode.edit)
-                BirdActions.buildMenu(
-                  context,
-                  state.bird,
-                  [
-                    BirdActions.pedigree,
-                    BirdActions.documents,
-                    BirdActions.duplicate,
-                    BirdActions.delete,
-                  ],
-                ),
-            ],
-          ),
-          bottomNavigationBar: isDirty || state.mode == BirdMode.create
-              ? SaveBar(
-                  label: state.mode == BirdMode.create
-                      ? context.tr.home.actions.add_bird
-                      : context.tr.common.save,
-                  onSave:
-                      isDirty ? () => context.read<BirdCubit>().save() : null,
-                )
-              : null,
-          body: BirdBreederWrapper(
-            child: state.maybeWhen(
-              loaded: (bird, isEdit) {
-                return BirdFields(
-                  bird: bird,
-                  quickCreate: state.mode == BirdMode.create,
-                );
-              },
-              loading: (bird, isEdit) {
-                return const Center(child: CircularProgressIndicator());
-              },
-              orElse: () {
-                return Center(
-                  child: Text(context.tr.common.something_went_wrong),
-                );
-              },
-            ),
-          ),
-        );
+        if (state is BirdLoading) {
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
+        }
+        return switch (state.mode) {
+          BirdMode.edit =>
+            BirdBreederWrapper(child: BirdProfileView(bird: state.bird)),
+          BirdMode.create => _CreateScaffold(bird: state.bird),
+        };
       },
+    );
+  }
+}
+
+class _CreateScaffold extends StatelessWidget {
+  const _CreateScaffold({required this.bird});
+
+  final Bird bird;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<BirdCubit>();
+    final isDirty = cubit.initialBird != bird;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(context.tr.bird.add),
+        leading: NavigateBackButton(discardDialogEnabled: isDirty),
+      ),
+      bottomNavigationBar: SaveBar(
+        label: context.tr.home.actions.add_bird,
+        onSave: cubit.save,
+      ),
+      body: BirdBreederWrapper(child: NewBirdForm(bird: bird)),
     );
   }
 }

@@ -2,6 +2,7 @@ import 'package:birdbreeder/core/extensions/birds_extension.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/cubit/bird_cubit_event.dart';
 import 'package:birdbreeder/models/bird/bird_mode.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
+import 'package:birdbreeder/models/egg/entity/egg.dart';
 import 'package:birdbreeder/models/ressources/entity/bird_color.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/models/ressources/entity/species.dart';
@@ -30,6 +31,42 @@ class BirdCubit extends Cubit<BirdState>
   Bird? initialBird;
   final BirdBreederCubit birdBreederCubit;
 
+  /// The hatched egg a new bird is created from, linked to it on save.
+  Egg? sourceEgg;
+
+  /// Fills a new bird from [egg]: its brood's parents, the species, color,
+  /// cage and lifecycle dates. Passing null forgets the egg again but keeps
+  /// what was filled in, so switching to manual parents loses nothing.
+  void takeFromEgg(Egg? egg) {
+    sourceEgg = egg;
+    if (egg == null) return;
+    final resources = birdBreederCubit.state.birdBreederResources;
+    final brood =
+        resources.broods.where((b) => b.id == egg.broodId).firstOrNull;
+    final pair = resources.breedingPairs
+        .where((p) => p.id == brood?.breedingPair)
+        .firstOrNull;
+    final mother =
+        resources.birds.where((b) => b.id == pair?.motherId).firstOrNull;
+    final bird = state.bird;
+    changeBird(
+      bird.copyWith(
+        fatherId: pair?.fatherId ?? bird.fatherId,
+        motherId: pair?.motherId ?? bird.motherId,
+        speciesId: egg.speciesId ?? mother?.speciesId ?? bird.speciesId,
+        colorId: egg.colorId ?? bird.colorId,
+        cageId: egg.cageId ?? brood?.cage ?? bird.cageId,
+        ringNumber: egg.ringnumber ?? bird.ringNumber,
+        broodId: egg.broodId,
+        breederId: bird.ownerId,
+        laidAt: egg.laidAt,
+        hatchedAt: egg.hatchedAt,
+        fledgedAt: egg.fledgedAt,
+        bornAt: egg.hatchedAt,
+      ),
+    );
+  }
+
   Future<void> changeBird(Bird bird) async {
     return emit(
       BirdLoaded(
@@ -55,6 +92,14 @@ class BirdCubit extends Cubit<BirdState>
     }
 
     initialBird = result;
+    final egg = sourceEgg;
+    if (state.mode == BirdMode.create && egg != null) {
+      // The egg has become this bird; it no longer shows up as unassigned.
+      await birdBreederCubit.updateEgg(
+        egg.copyWith(birdId: result.id, status: EggStatus.inStock),
+      );
+      sourceEgg = null;
+    }
 
     emit(
       BirdLoaded(

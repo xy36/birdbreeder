@@ -884,6 +884,9 @@ class TranslationsBirdDe {
 
   /// de: 'Fotos, Eltern, Zustand und Verkauf ergänzt du nach dem Anlegen.'
   String get more_after_save => 'Fotos, Eltern, Zustand und Verkauf ergänzt du nach dem Anlegen.';
+
+  late final TranslationsBirdProfileDe profile = TranslationsBirdProfileDe.internal(_root);
+  late final TranslationsBirdCreateDe create = TranslationsBirdCreateDe.internal(_root);
 }
 
 // Path: pair_detail
@@ -2975,6 +2978,96 @@ class TranslationsBirdSectionsDe {
   late final TranslationsBirdSectionsChildrenDe children = TranslationsBirdSectionsChildrenDe.internal(_root);
 }
 
+// Path: bird.profile
+class TranslationsBirdProfileDe {
+  TranslationsBirdProfileDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Bruten'
+  String get broods => 'Bruten';
+
+  /// de: 'In Brut · Tag {{day}}'
+  String in_brood({required Object Day}) => 'In Brut · Tag ${Day}';
+
+  /// de: 'Verstorben'
+  String get deceased => 'Verstorben';
+
+  /// de: 'Bearbeiten'
+  String get edit => 'Bearbeiten';
+
+  late final TranslationsBirdProfileActionsDe actions = TranslationsBirdProfileActionsDe.internal(_root);
+  late final TranslationsBirdProfileCardsDe cards = TranslationsBirdProfileCardsDe.internal(_root);
+  late final TranslationsBirdProfileRowsDe rows = TranslationsBirdProfileRowsDe.internal(_root);
+
+  /// de: 'Noch keine Notizen.'
+  String get no_notes => 'Noch keine Notizen.';
+
+  /// de: 'Noch keine Nachkommen.'
+  String get no_offspring => 'Noch keine Nachkommen.';
+
+  /// de: 'Keine Buchungen zu diesem Vogel.'
+  String get no_bookings => 'Keine Buchungen zu diesem Vogel.';
+
+  /// de: 'Noch keine Daten für den Lebenslauf.'
+  String get timeline_empty => 'Noch keine Daten für den Lebenslauf.';
+
+  late final TranslationsBirdProfileEventsDe events = TranslationsBirdProfileEventsDe.internal(_root);
+}
+
+// Path: bird.create
+class TranslationsBirdCreateDe {
+  TranslationsBirdCreateDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Woher kommt der Vogel?'
+  String get origin_question => 'Woher kommt der Vogel?';
+
+  late final TranslationsBirdCreateOriginDe origin = TranslationsBirdCreateOriginDe.internal(_root);
+
+  /// de: 'Aus welchem Ei?'
+  String get egg_question => 'Aus welchem Ei?';
+
+  /// de: '(one) {{{count}} ohne Vogel} (other) {{{count}} ohne Vogel}'
+  String eggs_open({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${Count} ohne Vogel',
+        other: '${Count} ohne Vogel',
+      );
+
+  /// de: 'Ring der Eltern oder Käfig'
+  String get egg_search => 'Ring der Eltern oder Käfig';
+
+  /// de: 'Eltern, Art, Schlupfdatum und Züchter werden aus der Brut übernommen.'
+  String get egg_taken => 'Eltern, Art, Schlupfdatum und Züchter werden aus der Brut übernommen.';
+
+  /// de: 'Nicht dabei? Eltern selbst wählen'
+  String get pick_parents => 'Nicht dabei? Eltern selbst wählen';
+
+  /// de: 'Doch aus einem Ei wählen'
+  String get pick_egg => 'Doch aus einem Ei wählen';
+
+  /// de: 'Kein geschlüpftes Ei ohne Vogel gefunden. Wähle die Eltern selbst.'
+  String get no_eggs => 'Kein geschlüpftes Ei ohne Vogel gefunden. Wähle die Eltern selbst.';
+
+  /// de: 'Keine Brut passt zur Suche.'
+  String get no_match => 'Keine Brut passt zur Suche.';
+
+  /// de: 'geschlüpft {{date}}'
+  String hatched_on({required Object Date}) => 'geschlüpft ${Date}';
+
+  /// de: 'ausgeflogen {{date}}'
+  String fledged_on({required Object Date}) => 'ausgeflogen ${Date}';
+
+  /// de: 'Angaben zum Vogel'
+  String get details => 'Angaben zum Vogel';
+}
+
 // Path: pair_detail.kpi
 class TranslationsPairDetailKpiDe {
   TranslationsPairDetailKpiDe.internal(this._root);
@@ -4896,6 +4989,192 @@ class TranslationsBirdSectionsChildrenDe {
 
   /// de: 'Informationen zu den Nachkommen des Vogels'
   String get sub_title => 'Informationen zu den Nachkommen des Vogels';
+}
+
+// Path: bird.profile.actions
+class TranslationsBirdProfileActionsDe {
+  TranslationsBirdProfileActionsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Umsetzen'
+  String get move => 'Umsetzen';
+
+  /// de: 'Fotos'
+  String get photos => 'Fotos';
+
+  /// de: 'Stammbaum'
+  String get pedigree => 'Stammbaum';
+
+  /// de: 'Verkaufen'
+  String get sell => 'Verkaufen';
+
+  /// de: 'Dokumente'
+  String get documents => 'Dokumente';
+}
+
+// Path: bird.profile.cards
+class TranslationsBirdProfileCardsDe {
+  TranslationsBirdProfileCardsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Steckbrief'
+  String get profile => 'Steckbrief';
+
+  /// de: 'Abstammung'
+  String get lineage => 'Abstammung';
+
+  /// de: 'Zucht'
+  String get breeding => 'Zucht';
+
+  /// de: 'Lebensdaten'
+  String get life => 'Lebensdaten';
+
+  /// de: 'Handel'
+  String get trade => 'Handel';
+
+  /// de: 'Notizen'
+  String get notes => 'Notizen';
+
+  /// de: 'Lebenslauf'
+  String get timeline => 'Lebenslauf';
+}
+
+// Path: bird.profile.rows
+class TranslationsBirdProfileRowsDe {
+  TranslationsBirdProfileRowsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Ringnummer'
+  String get ring => 'Ringnummer';
+
+  /// de: 'Art'
+  String get species => 'Art';
+
+  /// de: 'Farbe'
+  String get color => 'Farbe';
+
+  /// de: 'Geschlecht'
+  String get sex => 'Geschlecht';
+
+  /// de: 'Besitzer'
+  String get owner => 'Besitzer';
+
+  /// de: 'Käfig'
+  String get cage => 'Käfig';
+
+  /// de: 'Vater'
+  String get father => 'Vater';
+
+  /// de: 'Mutter'
+  String get mother => 'Mutter';
+
+  /// de: 'Großeltern'
+  String get grandparents => 'Großeltern';
+
+  /// de: '{{known}} von 4 bekannt'
+  String grandparents_known({required Object Known}) => '${Known} von 4 bekannt';
+
+  /// de: 'Züchter'
+  String get breeder => 'Züchter';
+
+  /// de: 'Aktueller Partner'
+  String get partner => 'Aktueller Partner';
+
+  /// de: 'Nachkommen'
+  String get offspring => 'Nachkommen';
+
+  /// de: 'Geschlüpft'
+  String get hatched => 'Geschlüpft';
+
+  /// de: 'Ausgeflogen'
+  String get fledged => 'Ausgeflogen';
+
+  /// de: 'Verstorben'
+  String get died => 'Verstorben';
+
+  /// de: 'Status'
+  String get status => 'Status';
+
+  /// de: 'Preis'
+  String get price => 'Preis';
+
+  /// de: 'Gekauft'
+  String get bought => 'Gekauft';
+
+  /// de: 'Verkauft'
+  String get sold => 'Verkauft';
+
+  /// de: 'Buchungen'
+  String get bookings => 'Buchungen';
+}
+
+// Path: bird.profile.events
+class TranslationsBirdProfileEventsDe {
+  TranslationsBirdProfileEventsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Ei gelegt'
+  String get laid => 'Ei gelegt';
+
+  /// de: 'Geschlüpft'
+  String get hatched => 'Geschlüpft';
+
+  /// de: 'Ausgeflogen'
+  String get fledged => 'Ausgeflogen';
+
+  /// de: 'Zugekauft'
+  String get bought => 'Zugekauft';
+
+  /// de: 'Gekauft von {{name}}'
+  String bought_from({required Object Name}) => 'Gekauft von ${Name}';
+
+  /// de: 'Zum Verkauf angeboten'
+  String get listed => 'Zum Verkauf angeboten';
+
+  /// de: 'Verkauft'
+  String get sold => 'Verkauft';
+
+  /// de: 'Verkauft an {{name}}'
+  String sold_to({required Object Name}) => 'Verkauft an ${Name}';
+
+  /// de: 'Brut gestartet'
+  String get brood => 'Brut gestartet';
+
+  /// de: 'Brut mit {{partner}} gestartet'
+  String brood_with({required Object Partner}) => 'Brut mit ${Partner} gestartet';
+
+  /// de: 'Verstorben'
+  String get died => 'Verstorben';
+}
+
+// Path: bird.create.origin
+class TranslationsBirdCreateOriginDe {
+  TranslationsBirdCreateOriginDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Nachzucht'
+  String get own => 'Nachzucht';
+
+  /// de: 'Zugekauft'
+  String get bought => 'Zugekauft';
+
+  /// de: 'Sonstiges'
+  String get other => 'Sonstiges';
 }
 
 // Path: common.sell.price
