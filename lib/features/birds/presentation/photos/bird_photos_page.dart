@@ -17,8 +17,8 @@ import 'package:birdbreeder/theme/app_surfaces.dart';
 /// A large capture action (camera or gallery), a three-column grid of the
 /// bird's photos, a cover-photo star toggle (the cover is the image at
 /// position 0, shown in lists and on the detail page) and per-photo deletion.
-/// Changes persist immediately through [BirdBreederCubit]; the bottom bar only
-/// closes the screen.
+/// Changes persist immediately through [BirdBreederCubit]; the done button
+/// only closes the screen.
 @RoutePage()
 class BirdPhotosPage extends StatelessWidget {
   const BirdPhotosPage({required this.bird, super.key});
@@ -161,8 +161,7 @@ class BirdPhotosPage extends StatelessWidget {
               left: 12,
               right: 12,
               bottom: 14,
-              child: _SaveBar(
-                cancelLabel: context.tr.common.cancel,
+              child: _DoneBar(
                 doneLabel: tr.done,
                 onClose: () => Navigator.of(context).maybePop(),
               ),
@@ -575,15 +574,13 @@ class _Hint extends StatelessWidget {
   }
 }
 
-/// Floating bottom bar with a ghost cancel and a primary done action.
-class _SaveBar extends StatelessWidget {
-  const _SaveBar({
-    required this.cancelLabel,
-    required this.doneLabel,
-    required this.onClose,
-  });
+/// Floating bottom bar with the done action.
+///
+/// There is deliberately no cancel: every change on this page is saved the
+/// moment it happens, so a cancel button would promise an undo it cannot keep.
+class _DoneBar extends StatelessWidget {
+  const _DoneBar({required this.doneLabel, required this.onClose});
 
-  final String cancelLabel;
   final String doneLabel;
   final VoidCallback onClose;
 
@@ -605,32 +602,18 @@ class _SaveBar extends StatelessWidget {
           ),
         ],
       ),
-      child: Row(
-        children: [
-          TextButton(
-            onPressed: onClose,
-            style: TextButton.styleFrom(
-              foregroundColor: scheme.onSurfaceVariant,
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-            ),
-            child: Text(cancelLabel),
+      child: FilledButton.icon(
+        onPressed: onClose,
+        style: FilledButton.styleFrom(
+          backgroundColor: scheme.primary,
+          foregroundColor: scheme.onPrimary,
+          minimumSize: const Size.fromHeight(44),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(22),
           ),
-          Expanded(
-            child: FilledButton.icon(
-              onPressed: onClose,
-              style: FilledButton.styleFrom(
-                backgroundColor: scheme.primary,
-                foregroundColor: scheme.onPrimary,
-                minimumSize: const Size.fromHeight(44),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(22),
-                ),
-              ),
-              icon: const Icon(AppIcons.check, size: 18),
-              label: Text(doneLabel),
-            ),
-          ),
-        ],
+        ),
+        icon: const Icon(AppIcons.check, size: 18),
+        label: Text(doneLabel),
       ),
     );
   }

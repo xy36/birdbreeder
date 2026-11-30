@@ -82,8 +82,12 @@ Future<void> _maybeAutoSnapshot() async {
         await CloudBackupManager.syncSnapshot(snapshot);
       }
       // Safe point to reclaim orphaned image blobs (post-rotation, never
-      // during restore). No-op until an image producer exists.
-      await ImageStore.gc(await ImageReferenceResolver.referencedHashes());
+      // during restore). Blobs of the kept snapshots stay, so restoring one
+      // still finds its photos.
+      await ImageStore.gc({
+        ...await ImageReferenceResolver.referencedHashes(),
+        ...await BackupService.imageHashesInSnapshots(),
+      });
     }
   } on Object catch (e, st) {
     logger.w('Auto-snapshot failed: $e', error: e, stackTrace: st);

@@ -2057,8 +2057,8 @@ class TranslationsBackupRestoreSheetDe {
   /// de: 'CLOUD'
   String get kind_cloud => 'CLOUD';
 
-  /// de: 'MANUELL'
-  String get kind_manual => 'MANUELL';
+  /// de: 'GERÄT'
+  String get kind_local => 'GERÄT';
 
   /// de: 'Datei vom Gerät wählen'
   String get pick_file_title => 'Datei vom Gerät wählen';

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer' as developer;
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -420,35 +421,25 @@ class BackupService {
     return true;
   }
 
-  /// Overwrites the live DB (and later images) from [source]. Caller must
-  /// have reset DI / closed the AppDatabase before calling, and must trigger
-  /// an app restart afterwards.
-  static Future<void> overwriteDatabase(File source) async {
-    // Caller usually calls s1.reset() first, so do NOT touch GetIt here.
-    final dst = await _dbFile();
+  /// Checks that [source] is a restorable backup without touching the live
+  /// database.
+  ///
+  /// Throws a [FormatException] for every file [overwriteDatabase] would
+  /// reject, so a restore can stop before it closes the running database.
+  static Future<void> validateBackup(File source) async {
+    _decodeBackup(await source.readAsBytes());
+  }
 
-    for (final suffix in const ['-wal', '-shm']) {
-      final side = File('${dst.path}$suffix');
-      if (side.existsSync()) {
-        try {
-          await side.delete();
-        } on Object catch (_) {
-          // ignore; best effort
-        }
-      }
-    }
-
-    final bytes = await source.readAsBytes();
-
-    // Detect format by content, not by filename. Cloud storages rename
-    // shared backups and drop the extension.
+  /// The database bytes of a backup, plus the archive and manifest of a
+  /// bundle (null for a legacy raw SQLite file).
+  ///
+  /// Detects the format by content, not by filename: cloud storages rename
+  /// shared backups and drop the extension.
+  static ({List<int> database, Archive? archive, BackupManifest? manifest})
+      _decodeBackup(List<int> bytes) {
     if (_isSqliteBytes(bytes)) {
-      // Legacy raw .sqlite/.db backup.
-      await dst.writeAsBytes(bytes, flush: true);
-      await markSharedExternally();
-      return;
+      return (database: bytes, archive: null, manifest: null);
     }
-
     if (!_isZipBytes(bytes)) {
       throw const FormatException(
         'Die Datei ist kein gültiges BirdBreeder-Backup '
@@ -456,7 +447,18 @@ class BackupService {
       );
     }
 
-    final archive = ZipDecoder().decodeBytes(bytes);
+    final Archive archive;
+    try {
+      archive = ZipDecoder().decodeBytes(bytes);
+    } on Object catch (e, st) {
+      developer.log(
+        'Backup archive could not be decoded',
+        name: 'backup',
+        error: e,
+        stackTrace: st,
+      );
+      throw const FormatException('Das Backup ist beschädigt.');
+    }
 
     final manifest = _readManifest(archive);
     if (manifest.format > currentFormatVersion) {
@@ -471,10 +473,44 @@ class BackupService {
     if (dbArchiveFile == null) {
       throw const FormatException('Backup enthält keine Datenbank-Datei.');
     }
-    final dbBytes = dbArchiveFile.content as List<int>;
-    await dst.writeAsBytes(dbBytes, flush: true);
+    return (
+      database: dbArchiveFile.content as List<int>,
+      archive: archive,
+      manifest: manifest,
+    );
+  }
 
-    await _restoreImagesIfAny(archive, manifest);
+  /// Overwrites the live DB and restores embedded images from [source].
+  ///
+  /// Caller must have reset DI / closed the AppDatabase before calling, and
+  /// must trigger an app restart afterwards.
+  static Future<void> overwriteDatabase(File source) async {
+    // Caller usually calls s1.reset() first, so do NOT touch GetIt here.
+    final dst = await _dbFile();
+    final backup = _decodeBackup(await source.readAsBytes());
+
+    for (final suffix in const ['-wal', '-shm']) {
+      final side = File('${dst.path}$suffix');
+      if (side.existsSync()) {
+        try {
+          await side.delete();
+        } on Object catch (_) {
+          // ignore; best effort
+        }
+      }
+    }
+
+    // Written beside the live file and swapped in, so a failed write never
+    // leaves a half-written database behind.
+    final staging = File('${dst.path}.restore');
+    await staging.writeAsBytes(backup.database, flush: true);
+    await staging.rename(dst.path);
+
+    final archive = backup.archive;
+    final manifest = backup.manifest;
+    if (archive != null && manifest != null) {
+      await _restoreImagesIfAny(archive, manifest);
+    }
     await markSharedExternally();
   }
 
@@ -484,6 +520,31 @@ class BackupService {
     final bytes = await bundle.readAsBytes();
     if (!_isZipBytes(bytes)) return null;
     return _readManifest(ZipDecoder().decodeBytes(bytes));
+  }
+
+  /// Image hashes referenced by the local snapshots that are still kept.
+  ///
+  /// Snapshots carry only the hashes, not the blobs. The image cleanup has to
+  /// spare these blobs, or restoring an older snapshot brings a deleted photo
+  /// back as an empty placeholder on a device without a cloud folder. A
+  /// snapshot that cannot be read is skipped rather than failing the cleanup.
+  static Future<Set<String>> imageHashesInSnapshots() async {
+    final hashes = <String>{};
+    for (final snapshot in await listSnapshots()) {
+      try {
+        final manifest = await readManifest(snapshot);
+        if (manifest != null) hashes.addAll(manifest.imageHashes);
+      } on Object catch (e, st) {
+        developer.log(
+          'Unreadable snapshot skipped: ${snapshot.path}',
+          name: 'backup',
+          level: 900,
+          error: e,
+          stackTrace: st,
+        );
+      }
+    }
+    return hashes;
   }
 
   static BackupManifest _readManifest(Archive archive) {

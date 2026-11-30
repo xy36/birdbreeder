@@ -220,7 +220,7 @@
             "title": "Back-up kiezen",
             "available": "Beschikbare back-ups",
             "kind_cloud": "CLOUD",
-            "kind_manual": "HANDMATIG",
+            "kind_local": "APPARAAT",
             "pick_file_title": "Bestand van apparaat kiezen",
             "pick_file_sub": "Handmatig een .zip-back-up kiezen",
             "empty": "Geen back-ups gevonden",

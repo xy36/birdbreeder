@@ -1835,7 +1835,7 @@ class _TranslationsBackupRestoreSheetIt extends TranslationsBackupRestoreSheetDe
   @override
   String get kind_cloud => 'CLOUD';
   @override
-  String get kind_manual => 'MANUALE';
+  String get kind_local => 'DISPOSITIVO';
   @override
   String get pick_file_title => 'Scegli file dal dispositivo';
   @override

@@ -220,7 +220,7 @@
             "title": "Backup auswählen",
             "available": "Verfügbare Sicherungen",
             "kind_cloud": "CLOUD",
-            "kind_manual": "MANUELL",
+            "kind_local": "GERÄT",
             "pick_file_title": "Datei vom Gerät wählen",
             "pick_file_sub": ".zip-Backup manuell auswählen",
             "empty": "Keine Backups gefunden",
