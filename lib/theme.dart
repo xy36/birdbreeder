@@ -83,15 +83,27 @@ class MaterialTheme {
           textStyle: style,
           fontWeight: FontWeight.w600,
         );
-    return body.copyWith(
-      displayLarge: serif(base.displayLarge),
-      displayMedium: serif(base.displayMedium),
-      displaySmall: serif(base.displaySmall),
-      headlineLarge: serif(base.headlineLarge),
-      headlineMedium: serif(base.headlineMedium),
-      headlineSmall: serif(base.headlineSmall),
-    );
+    return body
+        .copyWith(
+          displayLarge: serif(base.displayLarge),
+          displayMedium: serif(base.displayMedium),
+          displaySmall: serif(base.displaySmall),
+          headlineLarge: serif(base.headlineLarge),
+          headlineMedium: serif(base.headlineMedium),
+          headlineSmall: serif(base.headlineSmall),
+        )
+        .apply(fontFamilyFallback: _symbolFallback);
   }
+
+  /// Fonts with plain ♂ and ♀ glyphs, tried before the system fonts.
+  ///
+  /// Inter and Fraunces have no sex symbols, and Android's next fallback is
+  /// its color emoji font, which draws them in fixed cyan and magenta no
+  /// matter what text color the theme asks for.
+  static final List<String> _symbolFallback = [
+    GoogleFonts.notoSansSymbols2().fontFamily!,
+    GoogleFonts.notoSansSymbols().fontFamily!,
+  ];
 
   ThemeData theme(BuildContext context, ColorScheme colorScheme) {
     final isLight = colorScheme.brightness == Brightness.light;

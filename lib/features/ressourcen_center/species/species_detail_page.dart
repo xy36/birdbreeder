@@ -96,7 +96,7 @@ class SpeciesDetailPage extends StatelessWidget {
                 StatCell(
                   value: '${birds.length}',
                   label: speciesTr.stats.stock,
-                  color: cs.tertiary,
+                  color: cs.primary,
                 ),
                 StatCell(
                   value: '$males',
@@ -299,8 +299,8 @@ class _LifecycleCard extends StatelessWidget {
                       flex: fledge,
                       icon: AppIcons.pets,
                       label: speciesTr.chick_until_fledge,
-                      background: cs.tertiaryContainer,
-                      foreground: cs.onTertiaryContainer,
+                      background: cs.secondaryContainer,
+                      foreground: cs.onSecondaryContainer,
                     ),
                 ],
               ),

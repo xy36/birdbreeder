@@ -230,7 +230,9 @@ class _ActionIconButton extends StatelessWidget {
         onPressed: enabled ? onPressed : null,
         icon: Icon(
           icon,
-          color: enabled ? Theme.of(context).colorScheme.primary : Colors.grey,
+          color: enabled
+              ? Theme.of(context).colorScheme.primary
+              : Theme.of(context).colorScheme.outline,
         ),
       ),
     );

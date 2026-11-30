@@ -436,13 +436,13 @@ class _PhotoTile extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
               decoration: BoxDecoration(
-                color: scheme.tertiary,
+                color: scheme.primary,
                 borderRadius: BorderRadius.circular(100),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(AppIcons.star, size: 10, color: scheme.onTertiary),
+                  Icon(AppIcons.star, size: 10, color: scheme.onPrimary),
                   const SizedBox(width: 3),
                   Text(
                     tr.cover_badge.toUpperCase(),
@@ -450,7 +450,7 @@ class _PhotoTile extends StatelessWidget {
                       fontSize: 9,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.4,
-                      color: scheme.onTertiary,
+                      color: scheme.onPrimary,
                     ),
                   ),
                 ],

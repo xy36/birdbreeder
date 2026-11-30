@@ -19,7 +19,7 @@ enum BreedingPairStatus {
     return switch (this) {
       BreedingPairStatus.active => scheme.primary,
       BreedingPairStatus.paused => scheme.secondary,
-      BreedingPairStatus.finished => scheme.tertiary,
+      BreedingPairStatus.finished => scheme.onSurfaceVariant,
     };
   }
 
@@ -29,7 +29,7 @@ enum BreedingPairStatus {
     return switch (this) {
       BreedingPairStatus.active => scheme.primaryContainer,
       BreedingPairStatus.paused => scheme.secondaryContainer,
-      BreedingPairStatus.finished => scheme.tertiaryContainer,
+      BreedingPairStatus.finished => scheme.surfaceContainerHigh,
     };
   }
 

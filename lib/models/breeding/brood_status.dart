@@ -12,11 +12,14 @@ enum BroodStatus {
         completed => AppIcons.broodStatusCompleted,
       };
 
-  Color get color => switch (this) {
-        inactive => Colors.grey,
-        active => Colors.green,
-        completed => Colors.blue,
-      };
-
-  Icon get icon => Icon(iconData, color: color);
+  /// A running brood uses the brood accent; waiting and finished ones stay
+  /// neutral so the running one stands out.
+  Color colorOf(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return switch (this) {
+      inactive => scheme.outline,
+      active => scheme.tertiary,
+      completed => scheme.onSurfaceVariant,
+    };
+  }
 }

@@ -8,6 +8,7 @@ import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/dialogs/delete_dialog.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
+import 'package:birdbreeder/theme/app_colors.dart';
 
 enum BroodActions implements ItemAction<Brood> {
   open,
@@ -40,7 +41,7 @@ enum BroodActions implements ItemAction<Brood> {
   Icon get icon {
     return switch (this) {
       edit => const Icon(AppIcons.edit),
-      delete => const Icon(AppIcons.delete, color: Colors.red),
+      delete => const Icon(AppIcons.delete, color: AppColors.destructive),
       open => const Icon(AppIcons.open),
     };
   }

@@ -162,8 +162,8 @@ class SnackbarService {
     switch (type) {
       case SnackBarType.success:
         return _SnackStyle(
-          bg: s.tertiaryContainer,
-          fg: s.onTertiaryContainer,
+          bg: s.secondaryContainer,
+          fg: s.onSecondaryContainer,
           icon: AppIcons.snackSuccess,
         );
       case SnackBarType.info:

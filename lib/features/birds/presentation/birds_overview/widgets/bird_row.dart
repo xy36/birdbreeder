@@ -208,8 +208,9 @@ class _Leading extends StatelessWidget {
 /// Matches the photo's footprint exactly — same size, same corner radius — so
 /// rows line up whether or not there is a picture.
 ///
-/// Tinted with the bird's color variety, or its sex when no variety color is
-/// set, so rows without photos are still told apart at a glance.
+/// Neutral on purpose: the sex already sits next to the ring number, so the
+/// tile only adds the color variety as a small dot instead of tinting the
+/// whole slot, which made long lists look patchy.
 class _PhotoPlaceholder extends StatelessWidget {
   const _PhotoPlaceholder({required this.bird});
 
@@ -220,19 +221,42 @@ class _PhotoPlaceholder extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final hex = bird.colorResolved?.hex;
     final variety = hex == null ? null : _parseHex(hex);
-    final sexColor = bird.sex.colorOf(context);
-    return Container(
+    return SizedBox(
       width: _leadingSize,
       height: _leadingSize,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: Color.alphaBlend(
-          (variety ?? sexColor).withValues(alpha: variety == null ? 0.14 : 0.4),
-          cs.surfaceContainerHighest,
-        ),
-        borderRadius: BorderRadius.circular(_leadingRadius),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: cs.surfaceContainerHigh,
+                borderRadius: BorderRadius.circular(_leadingRadius),
+              ),
+              child: Icon(
+                AppIcons.birdAvatar,
+                size: 18,
+                color: cs.onSurfaceVariant,
+              ),
+            ),
+          ),
+          if (variety != null)
+            Positioned(
+              right: -3,
+              bottom: -3,
+              child: Container(
+                width: 14,
+                height: 14,
+                decoration: BoxDecoration(
+                  color: variety,
+                  shape: BoxShape.circle,
+                  border:
+                      Border.all(color: cs.surfaceContainerLowest, width: 2),
+                ),
+              ),
+            ),
+        ],
       ),
-      child: Icon(AppIcons.birdAvatar, size: 18, color: sexColor),
     );
   }
 }

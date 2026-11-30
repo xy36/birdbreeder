@@ -26,27 +26,33 @@ class AppColors extends ThemeExtension<AppColors> {
 
   static const AppColors light = AppColors(
     income: Color(0xff2e6b3f),
-    expense: Color(0xffc62828),
-    sexMale: Color(0xff2f5d9e),
+    expense: Color(0xffa33d24),
+    sexMale: Color(0xff3b6a9e),
     sexFemale: Color(0xffa3385e),
-    sexUnknown: Color(0xff616161),
-    statusSuccess: Color(0xff2e7d32),
-    statusWarning: Color(0xffed6c02),
-    statusError: Color(0xffc62828),
-    statusInfo: Color(0xff0277bd),
+    sexUnknown: Color(0xff5c6a61),
+    statusSuccess: Color(0xff3f6b4e),
+    statusWarning: Color(0xff875a0c),
+    statusError: Color(0xffa8261e),
+    statusInfo: Color(0xff3d6680),
   );
 
   static const AppColors dark = AppColors(
-    income: Color(0xff81c784),
-    expense: Color(0xffef9a9a),
+    income: Color(0xff8cc49a),
+    expense: Color(0xfff0a48f),
     sexMale: Color(0xff9db9f0),
     sexFemale: Color(0xfff0a3c0),
-    sexUnknown: Color(0xff9e9e9e),
-    statusSuccess: Color(0xff81c784),
-    statusWarning: Color(0xffffb74d),
-    statusError: Color(0xffef9a9a),
-    statusInfo: Color(0xff4fc3f7),
+    sexUnknown: Color(0xff9aa39c),
+    statusSuccess: Color(0xffa5d0b1),
+    statusWarning: Color(0xffe7c27a),
+    statusError: Color(0xfff2b8b5),
+    statusInfo: Color(0xff9cc3db),
   );
+
+  /// Delete actions in menus, which are built without a [BuildContext].
+  ///
+  /// A mid red that keeps at least 3:1 against both the light and the dark
+  /// sheet background, the minimum for icons.
+  static const Color destructive = Color(0xffc0392b);
 
   @override
   AppColors copyWith({

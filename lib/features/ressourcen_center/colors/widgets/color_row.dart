@@ -66,7 +66,7 @@ class ColorRow extends StatelessWidget {
       trailing: Container(
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
         decoration: BoxDecoration(
-          color: usage > 0 ? cs.tertiaryContainer : cs.surfaceContainer,
+          color: usage > 0 ? cs.secondaryContainer : cs.surfaceContainer,
           borderRadius: BorderRadius.circular(100),
         ),
         child: Row(
@@ -75,7 +75,7 @@ class ColorRow extends StatelessWidget {
             Icon(
               AppIcons.pets,
               size: 11,
-              color: usage > 0 ? cs.tertiary : cs.outline,
+              color: usage > 0 ? cs.secondary : cs.outline,
             ),
             const SizedBox(width: 4),
             Text(
