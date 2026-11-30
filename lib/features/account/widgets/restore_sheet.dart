@@ -14,7 +14,7 @@ import 'package:birdbreeder/theme/app_colors.dart';
 class _RestoreItem {
   _RestoreItem.cloud(CloudEntry e)
       : isCloud = true,
-        label = e.name,
+        label = backupDisplayName(e.name),
         sub = _fmtSize(e.size),
         cloud = e,
         file = null;
@@ -161,8 +161,10 @@ class _RestoreSheetState extends State<RestoreSheet> {
     } else {
       await widget.cubit.restore(item.file!);
     }
-    // On success the app restarts via runApp; if we get here it failed.
-    if (mounted) setState(() => _restoring = false);
+    // On success the app restarts via runApp; if we get here it failed. Close
+    // the sheet so the error snackbar from the cubit's listener is visible
+    // instead of hidden behind the modal.
+    if (mounted) Navigator.of(context).pop();
   }
 
   Future<void> _pickFromDevice() async {
@@ -373,7 +375,7 @@ class _RestoreTile extends StatelessWidget {
               borderRadius: BorderRadius.circular(100),
             ),
             child: Text(
-              isCloud ? tr.kind_cloud : tr.kind_manual,
+              isCloud ? tr.kind_cloud : tr.kind_local,
               style: TextStyle(
                 fontSize: 9,
                 fontWeight: FontWeight.w700,

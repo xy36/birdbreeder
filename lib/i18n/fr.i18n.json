@@ -220,7 +220,7 @@
             "title": "Choisir une sauvegarde",
             "available": "Sauvegardes disponibles",
             "kind_cloud": "CLOUD",
-            "kind_manual": "MANUEL",
+            "kind_local": "APPAREIL",
             "pick_file_title": "Choisir un fichier sur l'appareil",
             "pick_file_sub": "Sélectionner manuellement une sauvegarde .zip",
             "empty": "Aucune sauvegarde trouvée",

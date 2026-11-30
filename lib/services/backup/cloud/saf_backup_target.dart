@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_target.dart';
 import 'package:birdbreeder/services/backup/cloud/image_index.dart';
+import 'package:flutter/foundation.dart';
 import 'package:saf_stream/saf_stream.dart';
 import 'package:saf_util/saf_util.dart';
 
@@ -58,7 +59,7 @@ class SafBackupTarget implements CloudBackupTarget {
     if (dir == null) return null;
     return CloudLocation(
       id: dir.uri,
-      displayName: _displayName(dir.uri, dir.name),
+      displayName: displayName(dir.uri, dir.name),
     );
   }
 
@@ -69,7 +70,8 @@ class SafBackupTarget implements CloudBackupTarget {
   /// `<Provider> / <folder>` using the picked folder's leaf [leafName]. Only the
   /// device's own `externalstorage` provider encodes a real path
   /// (`primary:Backups/BirdBreeder`), which we show in full.
-  static String _displayName(String treeUri, String leafName) {
+  @visibleForTesting
+  static String displayName(String treeUri, String leafName) {
     final authority = Uri.tryParse(treeUri)?.host ?? '';
 
     if (authority == 'com.android.externalstorage.documents') {
@@ -77,7 +79,12 @@ class SafBackupTarget implements CloudBackupTarget {
       const marker = '/tree/';
       final markerIndex = decoded.indexOf(marker);
       if (markerIndex != -1) {
-        final documentId = decoded.substring(markerIndex + marker.length);
+        // A picked folder comes back as `…/tree/<id>/document/<id>`; only the
+        // tree id names the folder.
+        final documentId = decoded
+            .substring(markerIndex + marker.length)
+            .split('/document/')
+            .first;
         final colon = documentId.indexOf(':');
         final volume = colon >= 0 ? documentId.substring(0, colon) : '';
         final path = colon >= 0 ? documentId.substring(colon + 1) : documentId;

@@ -1,16 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:birdbreeder/app.dart';
 import 'package:birdbreeder/features/backup/cubit/backup_cubit_event.dart';
-import 'package:birdbreeder/i18n/strings.g.dart';
+import 'package:birdbreeder/features/backup/restore_and_restart.dart';
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
-import 'package:birdbreeder/services/database/app_database.dart';
-import 'package:birdbreeder/services/injection.dart';
 import 'package:bloc/bloc.dart';
 import 'package:bloc_presentation/bloc_presentation.dart';
-import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'backup_cubit.freezed.dart';
@@ -74,7 +70,7 @@ class BackupCubit extends Cubit<BackupState>
     try {
       return await BackupService.pickRestoreFile();
     } on Exception catch (e) {
-      emitPresentation(BackupCubitEvent.restoreFailed(e.toString()));
+      emitPresentation(BackupCubitEvent.restoreFailed(restoreErrorMessage(e)));
       return null;
     }
   }
@@ -82,22 +78,9 @@ class BackupCubit extends Cubit<BackupState>
   /// Caller must have already confirmed; this commits and restarts.
   Future<void> restoreFromFile(File file) async {
     try {
-      // Image-free bundles (external mode) only carry hashes; pull the blobs
-      // from the cloud folder afterwards — mirroring [BackupListCubit.restore].
-      // Embedded bundles restore their blobs inside overwriteDatabase.
-      final externalHashes = await CloudBackupManager.imageHashesFromBundle(
-        file,
-      );
-      if (s1.isRegistered<AppDatabase>()) {
-        await s1.get<AppDatabase>().close();
-      }
-      await s1.reset();
-      await BackupService.overwriteDatabase(file);
-      await CloudBackupManager.restoreExternalImages(externalHashes);
-      await initializeDependencyInjection();
-      runApp(TranslationProvider(child: const App()));
+      await restoreAndRestart(file);
     } on Exception catch (e) {
-      emitPresentation(BackupCubitEvent.restoreFailed(e.toString()));
+      emitPresentation(BackupCubitEvent.restoreFailed(restoreErrorMessage(e)));
     }
   }
 }

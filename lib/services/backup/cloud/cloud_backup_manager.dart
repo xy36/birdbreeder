@@ -56,7 +56,9 @@ class CloudBackupManager {
 
   static Future<String?> locationName() async {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_prefsLocationNameKey);
+    // Names saved before the label fix repeat the folder after a
+    // "/document/" segment; show only the first half.
+    return prefs.getString(_prefsLocationNameKey)?.split('/document/').first;
   }
 
   static Future<DateTime?> lastSyncAt() async {

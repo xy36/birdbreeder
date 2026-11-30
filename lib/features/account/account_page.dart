@@ -3,6 +3,7 @@ import 'package:birdbreeder/features/account/account_screen.dart';
 import 'package:birdbreeder/features/account/account_section.dart';
 import 'package:birdbreeder/features/backup/cubit/backup_cubit.dart';
 import 'package:birdbreeder/features/backup/cubit/backup_list_cubit.dart';
+import 'package:birdbreeder/features/backup/cubit/backup_list_listener.dart';
 import 'package:birdbreeder/features/backup/cubit/backup_listener.dart';
 import 'package:birdbreeder/features/backup/cubit/cloud_backup_cubit.dart';
 import 'package:birdbreeder/features/backup/cubit/cloud_backup_listener.dart';
@@ -26,8 +27,10 @@ class AccountPage extends StatelessWidget {
         BlocProvider(create: (_) => CloudBackupCubit()),
       ],
       child: BackupListener(
-        child: CloudBackupListener(
-          child: AccountScreen(scrollTo: scrollTo),
+        child: BackupListListener(
+          child: CloudBackupListener(
+            child: AccountScreen(scrollTo: scrollTo),
+          ),
         ),
       ),
     );

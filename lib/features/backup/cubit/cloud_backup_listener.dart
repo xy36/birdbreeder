@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:birdbreeder/common_imports.dart';
+import 'package:birdbreeder/features/backup/cubit/backup_cubit.dart';
 import 'package:birdbreeder/features/backup/cubit/cloud_backup_cubit.dart';
 import 'package:birdbreeder/features/backup/cubit/cloud_backup_cubit_event.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_target.dart';
@@ -21,6 +24,14 @@ class CloudBackupListener
                 context.snackError(tr.sync_failed(Error: message));
               case CloudUnavailable(:final reason):
                 context.snackError(_unavailableMessage(context, reason));
+            }
+            // "Sync now" writes a fresh local snapshot whatever the cloud
+            // outcome, so the manual-backup card has a newer "last backup".
+            if (event
+                case CloudSyncSucceeded() ||
+                    CloudSyncFailed() ||
+                    CloudUnavailable()) {
+              unawaited(context.read<BackupCubit>().refresh());
             }
           },
         );

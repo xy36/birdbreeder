@@ -220,7 +220,7 @@
             "title": "Seleziona backup",
             "available": "Backup disponibili",
             "kind_cloud": "CLOUD",
-            "kind_manual": "MANUALE",
+            "kind_local": "DISPOSITIVO",
             "pick_file_title": "Scegli file dal dispositivo",
             "pick_file_sub": "Seleziona manualmente un backup .zip",
             "empty": "Nessun backup trovato",

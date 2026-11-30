@@ -220,7 +220,7 @@
             "title": "Seleccionar copia de seguridad",
             "available": "Copias disponibles",
             "kind_cloud": "NUBE",
-            "kind_manual": "MANUAL",
+            "kind_local": "DISPOSITIVO",
             "pick_file_title": "Elegir archivo del dispositivo",
             "pick_file_sub": "Seleccionar manualmente una copia .zip",
             "empty": "No se han encontrado copias",

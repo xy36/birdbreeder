@@ -1837,7 +1837,7 @@ class _TranslationsBackupRestoreSheetNl extends TranslationsBackupRestoreSheetDe
   @override
   String get kind_cloud => 'CLOUD';
   @override
-  String get kind_manual => 'HANDMATIG';
+  String get kind_local => 'APPARAAT';
   @override
   String get pick_file_title => 'Bestand van apparaat kiezen';
   @override
