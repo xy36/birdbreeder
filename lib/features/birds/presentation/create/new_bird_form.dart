@@ -13,6 +13,7 @@ import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/egg/entity/egg.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/icon_segment_picker.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
 import 'package:intl/intl.dart';
 
@@ -61,24 +62,29 @@ class _NewBirdFormState extends State<NewBirdForm> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
             _Label(tr.origin_question),
-            SegmentedButton<BirdOrigin>(
+            IconSegmentPicker<BirdOrigin>(
               segments: [
-                ButtonSegment(
+                (
                   value: BirdOrigin.own,
-                  label: Text(tr.origin.own),
+                  icon: AppIcons.hatchExpected,
+                  label: tr.origin.own,
+                  iconColor: null,
                 ),
-                ButtonSegment(
+                (
                   value: BirdOrigin.bought,
-                  label: Text(tr.origin.bought),
+                  icon: AppIcons.sell,
+                  label: tr.origin.bought,
+                  iconColor: null,
                 ),
-                ButtonSegment(
+                (
                   value: BirdOrigin.other,
-                  label: Text(tr.origin.other),
+                  icon: AppIcons.originOther,
+                  label: tr.origin.other,
+                  iconColor: null,
                 ),
               ],
-              selected: {_origin},
-              showSelectedIcon: false,
-              onSelectionChanged: (s) => _setOrigin(s.first),
+              selected: _origin,
+              onChanged: _setOrigin,
             ),
             const SizedBox(height: 16),
             if (_origin == BirdOrigin.own)
