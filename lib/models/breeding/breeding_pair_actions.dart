@@ -7,6 +7,7 @@ import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/dialogs/delete_dialog.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
+import 'package:birdbreeder/theme/app_colors.dart';
 
 enum BreedingPairActions implements ItemAction<BreedingPair> {
   editPair,
@@ -36,7 +37,7 @@ enum BreedingPairActions implements ItemAction<BreedingPair> {
   @override
   Icon get icon => switch (this) {
         editPair => const Icon(AppIcons.edit),
-        removePair => const Icon(AppIcons.delete, color: Colors.red),
+        removePair => const Icon(AppIcons.delete, color: AppColors.destructive),
       };
 
   @override

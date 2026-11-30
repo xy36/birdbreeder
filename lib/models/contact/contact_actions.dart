@@ -6,6 +6,7 @@ import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/dialogs/delete_dialog.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
+import 'package:birdbreeder/theme/app_colors.dart';
 
 enum ContactActions implements ItemAction<Contact> {
   delete;
@@ -32,7 +33,7 @@ enum ContactActions implements ItemAction<Contact> {
   @override
   Icon get icon {
     return switch (this) {
-      delete => const Icon(AppIcons.delete, color: Colors.red),
+      delete => const Icon(AppIcons.delete, color: AppColors.destructive),
     };
   }
 

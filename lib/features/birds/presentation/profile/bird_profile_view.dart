@@ -275,8 +275,8 @@ class _StatusChips extends StatelessWidget {
               bird.saleStatus.getDisplayName(context),
               if (price != null) context.money.format(price, decimals: false),
             ].join(' · '),
-            scheme.tertiaryContainer,
-            scheme.onTertiaryContainer,
+            scheme.secondaryContainer,
+            scheme.onSecondaryContainer,
           ),
         if (cage != null && cage.isNotEmpty)
           _Chip(

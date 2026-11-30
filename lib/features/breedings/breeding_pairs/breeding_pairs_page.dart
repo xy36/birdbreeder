@@ -699,7 +699,7 @@ class _PairStatusRow extends StatelessWidget {
         _BroodStatusChip(
           count: paused,
           label: status.paused,
-          color: cs.tertiary,
+          color: cs.secondary,
         ),
         _BroodStatusChip(
           count: finished,
@@ -1125,7 +1125,8 @@ class _PairCard extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return switch (status) {
       BreedingPairStatus.active => cs.primary,
-      BreedingPairStatus.paused => cs.tertiary,
+      // Apricot is reserved for broods and eggs; a pause is just quieter.
+      BreedingPairStatus.paused => cs.secondary,
       BreedingPairStatus.finished => cs.outline,
     };
   }

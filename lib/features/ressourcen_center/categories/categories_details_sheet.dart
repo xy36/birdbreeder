@@ -8,6 +8,7 @@ import 'package:birdbreeder/models/finance/finance_category_kind.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/utils.dart';
+import 'package:birdbreeder/theme.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 
@@ -32,7 +33,7 @@ class _CategoriesDetailsSheetState extends State<CategoriesDetailsSheet> {
     _category = widget.initialCategory ??
         FinanceCategory.create(
           name: '',
-          color: Colors.blue.toARGB32().toRadixString(16),
+          color: MaterialTheme.seed.toARGB32().toRadixString(16),
           kind: FinanceCategoryKind.income,
         );
   }

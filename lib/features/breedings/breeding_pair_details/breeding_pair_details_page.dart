@@ -468,12 +468,12 @@ class _StatusChip extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final bg = switch (status) {
       BreedingPairStatus.active => cs.primaryContainer,
-      BreedingPairStatus.paused => cs.tertiaryContainer,
+      BreedingPairStatus.paused => cs.secondaryContainer,
       BreedingPairStatus.finished => cs.surfaceContainerHighest,
     };
     final fg = switch (status) {
       BreedingPairStatus.active => cs.onPrimaryContainer,
-      BreedingPairStatus.paused => cs.onTertiaryContainer,
+      BreedingPairStatus.paused => cs.onSecondaryContainer,
       BreedingPairStatus.finished => cs.onSurfaceVariant,
     };
     return Container(

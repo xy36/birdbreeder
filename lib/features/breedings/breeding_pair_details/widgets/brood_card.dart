@@ -35,7 +35,10 @@ class BroodCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  brood.status.icon,
+                  Icon(
+                    brood.status.iconData,
+                    color: brood.status.colorOf(context),
+                  ),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(

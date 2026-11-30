@@ -16,9 +16,13 @@ enum Sex {
       };
 
   /// Unicode glyph used in compact UI badges.
+  ///
+  /// The trailing variation selector U+FE0E asks for the plain text glyph:
+  /// without it Android draws ♂ and ♀ as color emoji in fixed cyan and
+  /// magenta, ignoring the text color and the theme.
   String get symbol => switch (this) {
-        Sex.male => '♂',
-        Sex.female => '♀',
+        Sex.male => '♂\u{FE0E}',
+        Sex.female => '♀\u{FE0E}',
         Sex.unknown => '?',
       };
 

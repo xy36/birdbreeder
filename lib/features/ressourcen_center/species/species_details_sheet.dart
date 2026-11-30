@@ -547,7 +547,7 @@ class _ImageSection extends StatelessWidget {
       showDragHandle: true,
       builder: (sheetContext) => SafeArea(
         child: ListTile(
-          leading: const Icon(AppIcons.delete, color: Colors.red),
+          leading: const Icon(AppIcons.delete, color: AppColors.destructive),
           title: Text(sheetContext.tr.species.image_remove),
           onTap: () => Navigator.of(sheetContext).pop(true),
         ),

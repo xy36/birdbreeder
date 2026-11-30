@@ -12,6 +12,7 @@ import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/utils/formatter/money_formatter.dart';
 import 'package:birdbreeder/shared/widgets/dialogs/delete_dialog.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
+import 'package:birdbreeder/theme/app_colors.dart';
 
 enum BirdActions implements ItemAction<Bird> {
   edit,
@@ -46,7 +47,7 @@ enum BirdActions implements ItemAction<Bird> {
       edit => const Icon(AppIcons.edit),
       pedigree => const Icon(AppIcons.pedigree),
       documents => const Icon(AppIcons.description),
-      delete => const Icon(AppIcons.delete, color: Colors.red),
+      delete => const Icon(AppIcons.delete, color: AppColors.destructive),
       duplicate => const Icon(AppIcons.duplicate),
     };
   }

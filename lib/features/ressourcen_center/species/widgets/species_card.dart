@@ -140,7 +140,7 @@ class SpeciesCard extends StatelessWidget {
                           fontFeatures: const [FontFeature.tabularFigures()],
                           fontSize: 22,
                           fontWeight: FontWeight.w700,
-                          color: cs.tertiary,
+                          color: cs.primary,
                           height: 1,
                         ),
                       ),
@@ -235,7 +235,7 @@ class SpeciesCard extends StatelessWidget {
                           Expanded(
                             flex: fledge,
                             child: Container(
-                              color: cs.tertiaryContainer,
+                              color: cs.secondaryContainer,
                               alignment: Alignment.center,
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -243,7 +243,7 @@ class SpeciesCard extends StatelessWidget {
                                   Icon(
                                     AppIcons.pets,
                                     size: 11,
-                                    color: cs.onTertiaryContainer,
+                                    color: cs.onSecondaryContainer,
                                   ),
                                   const SizedBox(width: 3),
                                   Text(
@@ -254,7 +254,7 @@ class SpeciesCard extends StatelessWidget {
                                       ],
                                       fontSize: 10,
                                       fontWeight: FontWeight.w700,
-                                      color: cs.onTertiaryContainer,
+                                      color: cs.onSecondaryContainer,
                                     ),
                                   ),
                                 ],

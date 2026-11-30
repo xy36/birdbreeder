@@ -82,7 +82,7 @@ class ColorDetailPage extends StatelessWidget {
                 StatCell(
                   value: '${birds.length}',
                   label: colorsTr.stats.birds,
-                  color: cs.tertiary,
+                  color: cs.primary,
                 ),
                 StatCell(
                   value: '$males',

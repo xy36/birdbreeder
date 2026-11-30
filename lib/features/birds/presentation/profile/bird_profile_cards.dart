@@ -15,6 +15,7 @@ import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/purc
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/status_and_life_cycle/life_stage_section.dart';
 import 'package:birdbreeder/features/birds/presentation/profile/bird_edit_sheet.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
+import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
@@ -217,13 +218,17 @@ class _LineageCard extends StatelessWidget {
       children: [
         _InfoRow(
           tr.father,
-          father == null ? '—' : '♂ ${father.ringNumber ?? '?'}',
+          father == null
+              ? '—'
+              : '${Sex.male.symbol} ${father.ringNumber ?? '?'}',
           valueColor: father == null ? null : colors.sexMale,
           onTap: father == null ? null : () => _openBird(context, father),
         ),
         _InfoRow(
           tr.mother,
-          mother == null ? '—' : '♀ ${mother.ringNumber ?? '?'}',
+          mother == null
+              ? '—'
+              : '${Sex.female.symbol} ${mother.ringNumber ?? '?'}',
           valueColor: mother == null ? null : colors.sexFemale,
           onTap: mother == null ? null : () => _openBird(context, mother),
         ),

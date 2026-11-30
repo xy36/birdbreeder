@@ -568,7 +568,7 @@ class _MonthHeader extends StatelessWidget {
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(
-                        color: cs.tertiaryContainer,
+                        color: cs.secondaryContainer,
                         borderRadius: BorderRadius.circular(100),
                       ),
                       child: Text(
@@ -577,7 +577,7 @@ class _MonthHeader extends StatelessWidget {
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.5,
-                          color: cs.onTertiaryContainer,
+                          color: cs.onSecondaryContainer,
                         ),
                       ),
                     ),
@@ -922,7 +922,7 @@ class _DayGroup extends StatelessWidget {
                         vertical: 1,
                       ),
                       decoration: BoxDecoration(
-                        color: cs.tertiaryContainer,
+                        color: cs.secondaryContainer,
                         borderRadius: BorderRadius.circular(100),
                       ),
                       child: Text(
@@ -931,7 +931,7 @@ class _DayGroup extends StatelessWidget {
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.3,
-                          color: cs.onTertiaryContainer,
+                          color: cs.onSecondaryContainer,
                         ),
                       ),
                     ),

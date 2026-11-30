@@ -50,7 +50,7 @@ class SpeciesAvatar extends StatelessWidget {
           placeholder: (_, __) => Container(
             width: size,
             height: size,
-            color: cs.tertiaryContainer,
+            color: cs.secondaryContainer,
           ),
           errorWidget: (_, __, ___) => _initialsFallback(cs),
         ),
@@ -73,14 +73,14 @@ class SpeciesAvatar extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: cs.tertiaryContainer,
+        color: cs.secondaryContainer,
         borderRadius: BorderRadius.circular(size * 0.27),
       ),
       alignment: Alignment.center,
       child: Text(
         initialsFor(name),
         style: TextStyle(
-          color: cs.onTertiaryContainer,
+          color: cs.onSecondaryContainer,
           fontWeight: FontWeight.w700,
           fontSize: size * 0.4,
         ),

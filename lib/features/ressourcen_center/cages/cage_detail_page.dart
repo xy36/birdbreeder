@@ -200,7 +200,7 @@ class CageDetailPage extends StatelessWidget {
                       .length
                       .toString(),
                   label: cagesTr.birds_count_label,
-                  color: cs.tertiary,
+                  color: cs.primary,
                 ),
               ],
             ),
@@ -341,7 +341,7 @@ class _CapacityBar extends StatelessWidget {
     final fillColor = full
         ? context.appColors.expense
         : ratio > 0.7
-            ? cs.tertiary
+            ? context.appColors.statusWarning
             : cs.primary;
     return ClipRRect(
       borderRadius: BorderRadius.circular(5),
