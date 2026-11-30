@@ -790,6 +790,10 @@ class _TranslationsBirdFr extends TranslationsBirdDe {
   late final _TranslationsBirdSectionsFr sections = _TranslationsBirdSectionsFr._(_root);
   @override
   String get more_after_save => 'Photos, parents, état et vente se complètent après la création.';
+  @override
+  late final _TranslationsBirdProfileFr profile = _TranslationsBirdProfileFr._(_root);
+  @override
+  late final _TranslationsBirdCreateFr create = _TranslationsBirdCreateFr._(_root);
 }
 
 // Path: pair_detail
@@ -2673,6 +2677,82 @@ class _TranslationsBirdSectionsFr extends TranslationsBirdSectionsDe {
   late final _TranslationsBirdSectionsChildrenFr children = _TranslationsBirdSectionsChildrenFr._(_root);
 }
 
+// Path: bird.profile
+class _TranslationsBirdProfileFr extends TranslationsBirdProfileDe {
+  _TranslationsBirdProfileFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get broods => 'Couvées';
+  @override
+  String in_brood({required Object Day}) => 'En couvée · jour ${Day}';
+  @override
+  String get deceased => 'Décédé';
+  @override
+  String get edit => 'Modifier';
+  @override
+  late final _TranslationsBirdProfileActionsFr actions = _TranslationsBirdProfileActionsFr._(_root);
+  @override
+  late final _TranslationsBirdProfileCardsFr cards = _TranslationsBirdProfileCardsFr._(_root);
+  @override
+  late final _TranslationsBirdProfileRowsFr rows = _TranslationsBirdProfileRowsFr._(_root);
+  @override
+  String get no_notes => 'Pas encore de notes.';
+  @override
+  String get no_offspring => 'Pas encore de descendants.';
+  @override
+  String get no_bookings => 'Aucune écriture pour cet oiseau.';
+  @override
+  String get timeline_empty => 'Pas encore de données pour l\'historique.';
+  @override
+  late final _TranslationsBirdProfileEventsFr events = _TranslationsBirdProfileEventsFr._(_root);
+}
+
+// Path: bird.create
+class _TranslationsBirdCreateFr extends TranslationsBirdCreateDe {
+  _TranslationsBirdCreateFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get origin_question => 'D\'où vient l\'oiseau ?';
+  @override
+  late final _TranslationsBirdCreateOriginFr origin = _TranslationsBirdCreateOriginFr._(_root);
+  @override
+  String get egg_question => 'De quel œuf ?';
+  @override
+  String eggs_open({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(
+        count,
+        one: '${Count} sans oiseau',
+        other: '${Count} sans oiseau',
+      );
+  @override
+  String get egg_search => 'Bague des parents ou cage';
+  @override
+  String get egg_taken => 'Parents, espèce, date d\'éclosion et éleveur sont repris de la couvée.';
+  @override
+  String get pick_parents => 'Absent ? Choisir les parents soi-même';
+  @override
+  String get pick_egg => 'Choisir quand même un œuf';
+  @override
+  String get no_eggs => 'Aucun œuf éclos sans oiseau. Choisis les parents toi-même.';
+  @override
+  String get no_match => 'Aucune couvée ne correspond à la recherche.';
+  @override
+  String hatched_on({required Object Date}) => 'éclos le ${Date}';
+  @override
+  String fledged_on({required Object Date}) => 'envolé le ${Date}';
+  @override
+  String get details => 'À propos de l\'oiseau';
+}
+
 // Path: pair_detail.kpi
 class _TranslationsPairDetailKpiFr extends TranslationsPairDetailKpiDe {
   _TranslationsPairDetailKpiFr._(TranslationsFr root)
@@ -4426,6 +4506,155 @@ class _TranslationsBirdSectionsChildrenFr extends TranslationsBirdSectionsChildr
   String get title => 'Descendants';
   @override
   String get sub_title => 'Informations sur les descendants de l\'oiseau';
+}
+
+// Path: bird.profile.actions
+class _TranslationsBirdProfileActionsFr extends TranslationsBirdProfileActionsDe {
+  _TranslationsBirdProfileActionsFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get move => 'Déplacer';
+  @override
+  String get photos => 'Photos';
+  @override
+  String get pedigree => 'Pedigree';
+  @override
+  String get sell => 'Vendre';
+  @override
+  String get documents => 'Documents';
+}
+
+// Path: bird.profile.cards
+class _TranslationsBirdProfileCardsFr extends TranslationsBirdProfileCardsDe {
+  _TranslationsBirdProfileCardsFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get profile => 'Fiche';
+  @override
+  String get lineage => 'Ascendance';
+  @override
+  String get breeding => 'Élevage';
+  @override
+  String get life => 'Données de vie';
+  @override
+  String get trade => 'Commerce';
+  @override
+  String get notes => 'Notes';
+  @override
+  String get timeline => 'Historique';
+}
+
+// Path: bird.profile.rows
+class _TranslationsBirdProfileRowsFr extends TranslationsBirdProfileRowsDe {
+  _TranslationsBirdProfileRowsFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get ring => 'Numéro de bague';
+  @override
+  String get species => 'Espèce';
+  @override
+  String get color => 'Couleur';
+  @override
+  String get sex => 'Sexe';
+  @override
+  String get owner => 'Propriétaire';
+  @override
+  String get cage => 'Cage';
+  @override
+  String get father => 'Père';
+  @override
+  String get mother => 'Mère';
+  @override
+  String get grandparents => 'Grands-parents';
+  @override
+  String grandparents_known({required Object Known}) => '${Known} sur 4 connus';
+  @override
+  String get breeder => 'Éleveur';
+  @override
+  String get partner => 'Partenaire actuel';
+  @override
+  String get offspring => 'Descendants';
+  @override
+  String get hatched => 'Éclos';
+  @override
+  String get fledged => 'Envolé';
+  @override
+  String get died => 'Décédé';
+  @override
+  String get status => 'Statut';
+  @override
+  String get price => 'Prix';
+  @override
+  String get bought => 'Acheté';
+  @override
+  String get sold => 'Vendu';
+  @override
+  String get bookings => 'Écritures';
+}
+
+// Path: bird.profile.events
+class _TranslationsBirdProfileEventsFr extends TranslationsBirdProfileEventsDe {
+  _TranslationsBirdProfileEventsFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get laid => 'Œuf pondu';
+  @override
+  String get hatched => 'Éclos';
+  @override
+  String get fledged => 'Envolé';
+  @override
+  String get bought => 'Acheté';
+  @override
+  String bought_from({required Object Name}) => 'Acheté à ${Name}';
+  @override
+  String get listed => 'Mis en vente';
+  @override
+  String get sold => 'Vendu';
+  @override
+  String sold_to({required Object Name}) => 'Vendu à ${Name}';
+  @override
+  String get brood => 'Couvée démarrée';
+  @override
+  String brood_with({required Object Partner}) => 'Couvée avec ${Partner} démarrée';
+  @override
+  String get died => 'Décédé';
+}
+
+// Path: bird.create.origin
+class _TranslationsBirdCreateOriginFr extends TranslationsBirdCreateOriginDe {
+  _TranslationsBirdCreateOriginFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get own => 'Élevé';
+  @override
+  String get bought => 'Acheté';
+  @override
+  String get other => 'Autre';
 }
 
 // Path: common.sell.price

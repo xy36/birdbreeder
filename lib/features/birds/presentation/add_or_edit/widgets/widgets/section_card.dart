@@ -2,6 +2,22 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/widgets/section_badge.dart';
 import 'package:birdbreeder/shared/icons.dart';
 
+/// Renders every [SectionCard] below it as its bare fields.
+///
+/// The bird form's sections are reused inside the profile's edit sheets and
+/// the create form, where the sheet or the surrounding card already gives the
+/// context, so a second card with icon, title and subtitle would only repeat
+/// it.
+class PlainSectionScope extends InheritedWidget {
+  const PlainSectionScope({required super.child, super.key});
+
+  static bool of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<PlainSectionScope>() != null;
+
+  @override
+  bool updateShouldNotify(PlainSectionScope oldWidget) => false;
+}
+
 class SectionCard extends StatefulWidget {
   const SectionCard({
     required this.icon,
@@ -45,6 +61,16 @@ class _SectionCardState extends State<SectionCard> {
 
   @override
   Widget build(BuildContext context) {
+    if (PlainSectionScope.of(context)) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 16,
+        children: [
+          ...widget.children,
+          if (widget.footer != null) widget.footer!,
+        ],
+      );
+    }
     final theme = Theme.of(context);
     final showBadge = widget.errorCount != null;
     final hasErrors = (widget.errorCount ?? 0) > 0;

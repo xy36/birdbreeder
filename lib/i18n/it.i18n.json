@@ -820,7 +820,91 @@
                 "subTitle": "Informazioni sui discendenti dell'uccello"
             }
         },
-        "more_after_save": "Foto, genitori, stato e vendita si aggiungono dopo la creazione."
+        "more_after_save": "Foto, genitori, stato e vendita si aggiungono dopo la creazione.",
+        "profile": {
+            "broods": "Covate",
+            "in_brood(day)": "In cova · giorno {{day}}",
+            "deceased": "Deceduto",
+            "edit": "Modifica",
+            "actions": {
+                "move": "Sposta",
+                "photos": "Foto",
+                "pedigree": "Pedigree",
+                "sell": "Vendi",
+                "documents": "Documenti"
+            },
+            "cards": {
+                "profile": "Scheda",
+                "lineage": "Discendenza",
+                "breeding": "Allevamento",
+                "life": "Dati di vita",
+                "trade": "Commercio",
+                "notes": "Note",
+                "timeline": "Storia"
+            },
+            "rows": {
+                "ring": "Numero anello",
+                "species": "Specie",
+                "color": "Colore",
+                "sex": "Sesso",
+                "owner": "Proprietario",
+                "cage": "Gabbia",
+                "father": "Padre",
+                "mother": "Madre",
+                "grandparents": "Nonni",
+                "grandparents_known(known)": "{{known}} su 4 noti",
+                "breeder": "Allevatore",
+                "partner": "Partner attuale",
+                "offspring": "Prole",
+                "hatched": "Schiuso",
+                "fledged": "Involato",
+                "died": "Deceduto",
+                "status": "Stato",
+                "price": "Prezzo",
+                "bought": "Acquistato",
+                "sold": "Venduto",
+                "bookings": "Registrazioni"
+            },
+            "no_notes": "Ancora nessuna nota.",
+            "no_offspring": "Ancora nessuna prole.",
+            "no_bookings": "Nessuna registrazione per questo uccello.",
+            "timeline_empty": "Ancora nessun dato per la storia.",
+            "events": {
+                "laid": "Uovo deposto",
+                "hatched": "Schiuso",
+                "fledged": "Involato",
+                "bought": "Acquistato",
+                "bought_from(name)": "Acquistato da {{name}}",
+                "listed": "Messo in vendita",
+                "sold": "Venduto",
+                "sold_to(name)": "Venduto a {{name}}",
+                "brood": "Covata iniziata",
+                "brood_with(partner)": "Covata con {{partner}} iniziata",
+                "died": "Deceduto"
+            }
+        },
+        "create": {
+            "origin_question": "Da dove viene l'uccello?",
+            "origin": {
+                "own": "Allevato",
+                "bought": "Acquistato",
+                "other": "Altro"
+            },
+            "egg_question": "Da quale uovo?",
+            "eggs_open(param=count)": {
+                "one": "{{count}} senza uccello",
+                "other": "{{count}} senza uccello"
+            },
+            "egg_search": "Anello dei genitori o gabbia",
+            "egg_taken": "Genitori, specie, data di schiusa e allevatore vengono presi dalla covata.",
+            "pick_parents": "Non c'è? Scegli tu i genitori",
+            "pick_egg": "Scegli comunque da un uovo",
+            "no_eggs": "Nessun uovo schiuso senza uccello. Scegli tu i genitori.",
+            "no_match": "Nessuna covata corrisponde alla ricerca.",
+            "hatched_on(date)": "schiuso il {{date}}",
+            "fledged_on(date)": "involato il {{date}}",
+            "details": "Dati dell'uccello"
+        }
     },
     "pair_detail": {
         "father_label": "♂ PADRE",

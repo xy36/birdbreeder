@@ -820,7 +820,91 @@
                 "subTitle": "Informations sur les descendants de l'oiseau"
             }
         },
-        "more_after_save": "Photos, parents, état et vente se complètent après la création."
+        "more_after_save": "Photos, parents, état et vente se complètent après la création.",
+        "profile": {
+            "broods": "Couvées",
+            "in_brood(day)": "En couvée · jour {{day}}",
+            "deceased": "Décédé",
+            "edit": "Modifier",
+            "actions": {
+                "move": "Déplacer",
+                "photos": "Photos",
+                "pedigree": "Pedigree",
+                "sell": "Vendre",
+                "documents": "Documents"
+            },
+            "cards": {
+                "profile": "Fiche",
+                "lineage": "Ascendance",
+                "breeding": "Élevage",
+                "life": "Données de vie",
+                "trade": "Commerce",
+                "notes": "Notes",
+                "timeline": "Historique"
+            },
+            "rows": {
+                "ring": "Numéro de bague",
+                "species": "Espèce",
+                "color": "Couleur",
+                "sex": "Sexe",
+                "owner": "Propriétaire",
+                "cage": "Cage",
+                "father": "Père",
+                "mother": "Mère",
+                "grandparents": "Grands-parents",
+                "grandparents_known(known)": "{{known}} sur 4 connus",
+                "breeder": "Éleveur",
+                "partner": "Partenaire actuel",
+                "offspring": "Descendants",
+                "hatched": "Éclos",
+                "fledged": "Envolé",
+                "died": "Décédé",
+                "status": "Statut",
+                "price": "Prix",
+                "bought": "Acheté",
+                "sold": "Vendu",
+                "bookings": "Écritures"
+            },
+            "no_notes": "Pas encore de notes.",
+            "no_offspring": "Pas encore de descendants.",
+            "no_bookings": "Aucune écriture pour cet oiseau.",
+            "timeline_empty": "Pas encore de données pour l'historique.",
+            "events": {
+                "laid": "Œuf pondu",
+                "hatched": "Éclos",
+                "fledged": "Envolé",
+                "bought": "Acheté",
+                "bought_from(name)": "Acheté à {{name}}",
+                "listed": "Mis en vente",
+                "sold": "Vendu",
+                "sold_to(name)": "Vendu à {{name}}",
+                "brood": "Couvée démarrée",
+                "brood_with(partner)": "Couvée avec {{partner}} démarrée",
+                "died": "Décédé"
+            }
+        },
+        "create": {
+            "origin_question": "D'où vient l'oiseau ?",
+            "origin": {
+                "own": "Élevé",
+                "bought": "Acheté",
+                "other": "Autre"
+            },
+            "egg_question": "De quel œuf ?",
+            "eggs_open(param=count)": {
+                "one": "{{count}} sans oiseau",
+                "other": "{{count}} sans oiseau"
+            },
+            "egg_search": "Bague des parents ou cage",
+            "egg_taken": "Parents, espèce, date d'éclosion et éleveur sont repris de la couvée.",
+            "pick_parents": "Absent ? Choisir les parents soi-même",
+            "pick_egg": "Choisir quand même un œuf",
+            "no_eggs": "Aucun œuf éclos sans oiseau. Choisis les parents toi-même.",
+            "no_match": "Aucune couvée ne correspond à la recherche.",
+            "hatched_on(date)": "éclos le {{date}}",
+            "fledged_on(date)": "envolé le {{date}}",
+            "details": "À propos de l'oiseau"
+        }
     },
     "pair_detail": {
         "father_label": "♂ PÈRE",

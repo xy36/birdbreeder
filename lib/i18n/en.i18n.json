@@ -820,7 +820,91 @@
                 "subTitle": "Information about the bird's offspring"
             }
         },
-        "more_after_save": "Photos, parents, condition and sale can be added once the bird is created."
+        "more_after_save": "Photos, parents, condition and sale can be added once the bird is created.",
+        "profile": {
+            "broods": "Broods",
+            "in_brood(day)": "Breeding · day {{day}}",
+            "deceased": "Deceased",
+            "edit": "Edit",
+            "actions": {
+                "move": "Move",
+                "photos": "Photos",
+                "pedigree": "Pedigree",
+                "sell": "Sell",
+                "documents": "Documents"
+            },
+            "cards": {
+                "profile": "Profile",
+                "lineage": "Lineage",
+                "breeding": "Breeding",
+                "life": "Life data",
+                "trade": "Trade",
+                "notes": "Notes",
+                "timeline": "History"
+            },
+            "rows": {
+                "ring": "Ring number",
+                "species": "Species",
+                "color": "Color",
+                "sex": "Sex",
+                "owner": "Owner",
+                "cage": "Cage",
+                "father": "Father",
+                "mother": "Mother",
+                "grandparents": "Grandparents",
+                "grandparents_known(known)": "{{known}} of 4 known",
+                "breeder": "Breeder",
+                "partner": "Current partner",
+                "offspring": "Offspring",
+                "hatched": "Hatched",
+                "fledged": "Fledged",
+                "died": "Died",
+                "status": "Status",
+                "price": "Price",
+                "bought": "Bought",
+                "sold": "Sold",
+                "bookings": "Bookings"
+            },
+            "no_notes": "No notes yet.",
+            "no_offspring": "No offspring yet.",
+            "no_bookings": "No bookings for this bird.",
+            "timeline_empty": "No data for the history yet.",
+            "events": {
+                "laid": "Egg laid",
+                "hatched": "Hatched",
+                "fledged": "Fledged",
+                "bought": "Bought",
+                "bought_from(name)": "Bought from {{name}}",
+                "listed": "Listed for sale",
+                "sold": "Sold",
+                "sold_to(name)": "Sold to {{name}}",
+                "brood": "Brood started",
+                "brood_with(partner)": "Brood with {{partner}} started",
+                "died": "Died"
+            }
+        },
+        "create": {
+            "origin_question": "Where does the bird come from?",
+            "origin": {
+                "own": "Bred",
+                "bought": "Bought",
+                "other": "Other"
+            },
+            "egg_question": "From which egg?",
+            "eggs_open(param=count)": {
+                "one": "{{count}} without bird",
+                "other": "{{count}} without bird"
+            },
+            "egg_search": "Parents' ring or cage",
+            "egg_taken": "Parents, species, hatch date and breeder are taken from the brood.",
+            "pick_parents": "Not listed? Choose the parents yourself",
+            "pick_egg": "Choose from an egg after all",
+            "no_eggs": "No hatched egg without a bird found. Choose the parents yourself.",
+            "no_match": "No brood matches the search.",
+            "hatched_on(date)": "hatched {{date}}",
+            "fledged_on(date)": "fledged {{date}}",
+            "details": "About the bird"
+        }
     },
     "pair_detail": {
         "father_label": "♂ FATHER",

@@ -790,6 +790,10 @@ class _TranslationsBirdNl extends TranslationsBirdDe {
   late final _TranslationsBirdSectionsNl sections = _TranslationsBirdSectionsNl._(_root);
   @override
   String get more_after_save => 'Foto\'s, ouders, conditie en verkoop vul je aan na het aanmaken.';
+  @override
+  late final _TranslationsBirdProfileNl profile = _TranslationsBirdProfileNl._(_root);
+  @override
+  late final _TranslationsBirdCreateNl create = _TranslationsBirdCreateNl._(_root);
 }
 
 // Path: pair_detail
@@ -2672,6 +2676,82 @@ class _TranslationsBirdSectionsNl extends TranslationsBirdSectionsDe {
   late final _TranslationsBirdSectionsChildrenNl children = _TranslationsBirdSectionsChildrenNl._(_root);
 }
 
+// Path: bird.profile
+class _TranslationsBirdProfileNl extends TranslationsBirdProfileDe {
+  _TranslationsBirdProfileNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get broods => 'Broedsels';
+  @override
+  String in_brood({required Object Day}) => 'Broedt · dag ${Day}';
+  @override
+  String get deceased => 'Overleden';
+  @override
+  String get edit => 'Bewerken';
+  @override
+  late final _TranslationsBirdProfileActionsNl actions = _TranslationsBirdProfileActionsNl._(_root);
+  @override
+  late final _TranslationsBirdProfileCardsNl cards = _TranslationsBirdProfileCardsNl._(_root);
+  @override
+  late final _TranslationsBirdProfileRowsNl rows = _TranslationsBirdProfileRowsNl._(_root);
+  @override
+  String get no_notes => 'Nog geen notities.';
+  @override
+  String get no_offspring => 'Nog geen nakomelingen.';
+  @override
+  String get no_bookings => 'Geen boekingen voor deze vogel.';
+  @override
+  String get timeline_empty => 'Nog geen gegevens voor de levensloop.';
+  @override
+  late final _TranslationsBirdProfileEventsNl events = _TranslationsBirdProfileEventsNl._(_root);
+}
+
+// Path: bird.create
+class _TranslationsBirdCreateNl extends TranslationsBirdCreateDe {
+  _TranslationsBirdCreateNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get origin_question => 'Waar komt de vogel vandaan?';
+  @override
+  late final _TranslationsBirdCreateOriginNl origin = _TranslationsBirdCreateOriginNl._(_root);
+  @override
+  String get egg_question => 'Uit welk ei?';
+  @override
+  String eggs_open({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        count,
+        one: '${Count} zonder vogel',
+        other: '${Count} zonder vogel',
+      );
+  @override
+  String get egg_search => 'Ring van de ouders of kooi';
+  @override
+  String get egg_taken => 'Ouders, soort, uitkomstdatum en kweker worden uit het broedsel overgenomen.';
+  @override
+  String get pick_parents => 'Staat er niet bij? Kies de ouders zelf';
+  @override
+  String get pick_egg => 'Toch uit een ei kiezen';
+  @override
+  String get no_eggs => 'Geen uitgekomen ei zonder vogel gevonden. Kies de ouders zelf.';
+  @override
+  String get no_match => 'Geen broedsel past bij de zoekopdracht.';
+  @override
+  String hatched_on({required Object Date}) => 'uitgekomen ${Date}';
+  @override
+  String fledged_on({required Object Date}) => 'uitgevlogen ${Date}';
+  @override
+  String get details => 'Over de vogel';
+}
+
 // Path: pair_detail.kpi
 class _TranslationsPairDetailKpiNl extends TranslationsPairDetailKpiDe {
   _TranslationsPairDetailKpiNl._(TranslationsNl root)
@@ -4422,6 +4502,155 @@ class _TranslationsBirdSectionsChildrenNl extends TranslationsBirdSectionsChildr
   String get title => 'Nakomelingen';
   @override
   String get sub_title => 'Gegevens over de nakomelingen van de vogel';
+}
+
+// Path: bird.profile.actions
+class _TranslationsBirdProfileActionsNl extends TranslationsBirdProfileActionsDe {
+  _TranslationsBirdProfileActionsNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get move => 'Verplaatsen';
+  @override
+  String get photos => 'Foto\'s';
+  @override
+  String get pedigree => 'Stamboom';
+  @override
+  String get sell => 'Verkopen';
+  @override
+  String get documents => 'Documenten';
+}
+
+// Path: bird.profile.cards
+class _TranslationsBirdProfileCardsNl extends TranslationsBirdProfileCardsDe {
+  _TranslationsBirdProfileCardsNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get profile => 'Profiel';
+  @override
+  String get lineage => 'Afstamming';
+  @override
+  String get breeding => 'Kweek';
+  @override
+  String get life => 'Levensgegevens';
+  @override
+  String get trade => 'Handel';
+  @override
+  String get notes => 'Notities';
+  @override
+  String get timeline => 'Levensloop';
+}
+
+// Path: bird.profile.rows
+class _TranslationsBirdProfileRowsNl extends TranslationsBirdProfileRowsDe {
+  _TranslationsBirdProfileRowsNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get ring => 'Ringnummer';
+  @override
+  String get species => 'Soort';
+  @override
+  String get color => 'Kleur';
+  @override
+  String get sex => 'Geslacht';
+  @override
+  String get owner => 'Eigenaar';
+  @override
+  String get cage => 'Kooi';
+  @override
+  String get father => 'Vader';
+  @override
+  String get mother => 'Moeder';
+  @override
+  String get grandparents => 'Grootouders';
+  @override
+  String grandparents_known({required Object Known}) => '${Known} van 4 bekend';
+  @override
+  String get breeder => 'Kweker';
+  @override
+  String get partner => 'Huidige partner';
+  @override
+  String get offspring => 'Nakomelingen';
+  @override
+  String get hatched => 'Uitgekomen';
+  @override
+  String get fledged => 'Uitgevlogen';
+  @override
+  String get died => 'Overleden';
+  @override
+  String get status => 'Status';
+  @override
+  String get price => 'Prijs';
+  @override
+  String get bought => 'Gekocht';
+  @override
+  String get sold => 'Verkocht';
+  @override
+  String get bookings => 'Boekingen';
+}
+
+// Path: bird.profile.events
+class _TranslationsBirdProfileEventsNl extends TranslationsBirdProfileEventsDe {
+  _TranslationsBirdProfileEventsNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get laid => 'Ei gelegd';
+  @override
+  String get hatched => 'Uitgekomen';
+  @override
+  String get fledged => 'Uitgevlogen';
+  @override
+  String get bought => 'Gekocht';
+  @override
+  String bought_from({required Object Name}) => 'Gekocht van ${Name}';
+  @override
+  String get listed => 'Te koop gezet';
+  @override
+  String get sold => 'Verkocht';
+  @override
+  String sold_to({required Object Name}) => 'Verkocht aan ${Name}';
+  @override
+  String get brood => 'Broedsel gestart';
+  @override
+  String brood_with({required Object Partner}) => 'Broedsel met ${Partner} gestart';
+  @override
+  String get died => 'Overleden';
+}
+
+// Path: bird.create.origin
+class _TranslationsBirdCreateOriginNl extends TranslationsBirdCreateOriginDe {
+  _TranslationsBirdCreateOriginNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get own => 'Eigen kweek';
+  @override
+  String get bought => 'Gekocht';
+  @override
+  String get other => 'Overig';
 }
 
 // Path: common.sell.price

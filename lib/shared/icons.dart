@@ -77,7 +77,10 @@ class AppIcons {
   static const IconData add = Icons.add;
   static const IconData duplicate = Icons.copy;
   static const IconData edit = Icons.edit;
+  static const IconData editOutlined = Icons.edit_outlined;
+  static const IconData birdMove = Icons.swap_horiz;
   static const IconData unknown = Icons.question_mark;
+  static const IconData originOther = Icons.more_horiz;
   static const IconData close = Icons.close;
   static const IconData open = Icons.open_in_new;
   static const IconData accept = Icons.check;

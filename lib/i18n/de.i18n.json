@@ -820,7 +820,91 @@
                 "subTitle": "Informationen zu den Nachkommen des Vogels"
             }
         },
-        "more_after_save": "Fotos, Eltern, Zustand und Verkauf ergänzt du nach dem Anlegen."
+        "more_after_save": "Fotos, Eltern, Zustand und Verkauf ergänzt du nach dem Anlegen.",
+        "profile": {
+            "broods": "Bruten",
+            "in_brood(day)": "In Brut · Tag {{day}}",
+            "deceased": "Verstorben",
+            "edit": "Bearbeiten",
+            "actions": {
+                "move": "Umsetzen",
+                "photos": "Fotos",
+                "pedigree": "Stammbaum",
+                "sell": "Verkaufen",
+                "documents": "Dokumente"
+            },
+            "cards": {
+                "profile": "Steckbrief",
+                "lineage": "Abstammung",
+                "breeding": "Zucht",
+                "life": "Lebensdaten",
+                "trade": "Handel",
+                "notes": "Notizen",
+                "timeline": "Lebenslauf"
+            },
+            "rows": {
+                "ring": "Ringnummer",
+                "species": "Art",
+                "color": "Farbe",
+                "sex": "Geschlecht",
+                "owner": "Besitzer",
+                "cage": "Käfig",
+                "father": "Vater",
+                "mother": "Mutter",
+                "grandparents": "Großeltern",
+                "grandparents_known(known)": "{{known}} von 4 bekannt",
+                "breeder": "Züchter",
+                "partner": "Aktueller Partner",
+                "offspring": "Nachkommen",
+                "hatched": "Geschlüpft",
+                "fledged": "Ausgeflogen",
+                "died": "Verstorben",
+                "status": "Status",
+                "price": "Preis",
+                "bought": "Gekauft",
+                "sold": "Verkauft",
+                "bookings": "Buchungen"
+            },
+            "no_notes": "Noch keine Notizen.",
+            "no_offspring": "Noch keine Nachkommen.",
+            "no_bookings": "Keine Buchungen zu diesem Vogel.",
+            "timeline_empty": "Noch keine Daten für den Lebenslauf.",
+            "events": {
+                "laid": "Ei gelegt",
+                "hatched": "Geschlüpft",
+                "fledged": "Ausgeflogen",
+                "bought": "Zugekauft",
+                "bought_from(name)": "Gekauft von {{name}}",
+                "listed": "Zum Verkauf angeboten",
+                "sold": "Verkauft",
+                "sold_to(name)": "Verkauft an {{name}}",
+                "brood": "Brut gestartet",
+                "brood_with(partner)": "Brut mit {{partner}} gestartet",
+                "died": "Verstorben"
+            }
+        },
+        "create": {
+            "origin_question": "Woher kommt der Vogel?",
+            "origin": {
+                "own": "Nachzucht",
+                "bought": "Zugekauft",
+                "other": "Sonstiges"
+            },
+            "egg_question": "Aus welchem Ei?",
+            "eggs_open(param=count)": {
+                "one": "{{count}} ohne Vogel",
+                "other": "{{count}} ohne Vogel"
+            },
+            "egg_search": "Ring der Eltern oder Käfig",
+            "egg_taken": "Eltern, Art, Schlupfdatum und Züchter werden aus der Brut übernommen.",
+            "pick_parents": "Nicht dabei? Eltern selbst wählen",
+            "pick_egg": "Doch aus einem Ei wählen",
+            "no_eggs": "Kein geschlüpftes Ei ohne Vogel gefunden. Wähle die Eltern selbst.",
+            "no_match": "Keine Brut passt zur Suche.",
+            "hatched_on(date)": "geschlüpft {{date}}",
+            "fledged_on(date)": "ausgeflogen {{date}}",
+            "details": "Angaben zum Vogel"
+        }
     },
     "pair_detail": {
         "father_label": "♂ VATER",

@@ -1,0 +1,516 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:birdbreeder/common_imports.dart';
+import 'package:birdbreeder/core/extensions/birds_extension.dart';
+import 'package:birdbreeder/core/extensions/contact_extension.dart';
+import 'package:birdbreeder/core/routing/app_router.dart';
+import 'package:birdbreeder/features/birds/domain/bird_profile_facts.dart';
+import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/breeding/breeder_section.dart';
+import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/breeding/parent_section.dart';
+import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/general/identification_section.dart';
+import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/general/keeping_section.dart';
+import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/general/notes_section.dart';
+import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/purchase_and_sale/purchase_section.dart';
+import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/purchase_and_sale/sale_section.dart';
+import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/purchase_and_sale/sale_status_section.dart';
+import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/status_and_life_cycle/life_stage_section.dart';
+import 'package:birdbreeder/features/birds/presentation/profile/bird_edit_sheet.dart';
+import 'package:birdbreeder/models/bird/entity/bird.dart';
+import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/theme/app_colors.dart';
+import 'package:birdbreeder/theme/app_surfaces.dart';
+import 'package:intl/intl.dart';
+
+/// Opens the trade fields (sale status, purchase, sale) in an edit sheet.
+///
+/// Shared by the trade card and the "Sell" quick action.
+Future<void> openTradeSheet(BuildContext context) => openBirdEditSheet(
+      context,
+      title: context.tr.bird.profile.cards.trade,
+      fields: (bird) => [
+        SaleStatusSection(bird),
+        if (bird.saleStatus != SaleStatus.notForSale) SaleSection(bird),
+        PurchaseSection(bird),
+      ],
+    );
+
+/// The topic cards of the bird profile, each with its own edit sheet.
+class BirdProfileCards extends StatelessWidget {
+  const BirdProfileCards({required this.bird, required this.facts, super.key});
+
+  final Bird bird;
+  final BirdProfileFacts facts;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 12,
+      children: [
+        _ProfileCard(bird: bird),
+        _LineageCard(bird: bird, facts: facts),
+        _BreedingCard(facts: facts),
+        _LifeCard(bird: bird),
+        _TradeCard(bird: bird, facts: facts),
+        _NotesCard(bird: bird),
+        _TimelineCard(facts: facts),
+      ],
+    );
+  }
+}
+
+String _date(BuildContext context, DateTime? date) => date == null
+    ? '—'
+    : DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag())
+        .format(date);
+
+void _openBird(BuildContext context, Bird bird) =>
+    context.router.push(BirdRoute(bird: bird));
+
+class _InfoCard extends StatelessWidget {
+  const _InfoCard({required this.title, required this.children, this.onEdit});
+
+  final String title;
+  final List<Widget> children;
+  final VoidCallback? onEdit;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      decoration: AppSurfaces.card(context),
+      padding: const EdgeInsets.fromLTRB(16, 6, 6, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Text(
+                    title.toUpperCase(),
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.8,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ),
+              if (onEdit != null)
+                IconButton(
+                  tooltip: context.tr.bird.profile.edit,
+                  icon: const Icon(AppIcons.editOutlined, size: 20),
+                  color: theme.colorScheme.primary,
+                  onPressed: onEdit,
+                ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: children,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _InfoRow extends StatelessWidget {
+  const _InfoRow(this.label, this.value, {this.valueColor, this.onTap});
+
+  final String label;
+  final String value;
+  final Color? valueColor;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final row = Container(
+      constraints: BoxConstraints(minHeight: onTap == null ? 36 : 44),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: scheme.surfaceContainer)),
+      ),
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        children: [
+          Text(
+            label,
+            style: theme.textTheme.bodyMedium
+                ?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+                color: valueColor ?? (onTap == null ? null : scheme.primary),
+              ),
+            ),
+          ),
+          if (onTap != null)
+            Icon(AppIcons.chevronRight, size: 18, color: scheme.primary),
+        ],
+      ),
+    );
+    return onTap == null ? row : InkWell(onTap: onTap, child: row);
+  }
+}
+
+class _ProfileCard extends StatelessWidget {
+  const _ProfileCard({required this.bird});
+
+  final Bird bird;
+
+  @override
+  Widget build(BuildContext context) {
+    final tr = context.tr.bird.profile.rows;
+    return _InfoCard(
+      title: context.tr.bird.profile.cards.profile,
+      onEdit: () => openBirdEditSheet(
+        context,
+        title: context.tr.bird.profile.cards.profile,
+        fields: (bird) => [IdentificationSection(bird), KeepingSection(bird)],
+      ),
+      children: [
+        _InfoRow(tr.ring, bird.ringNumber ?? '—'),
+        _InfoRow(tr.species, bird.speciesResolved?.name ?? '—'),
+        _InfoRow(tr.color, bird.colorResolved?.name ?? '—'),
+        _InfoRow(
+          tr.sex,
+          '${bird.sex.symbol} ${bird.sex.getDisplayName(context)}',
+          valueColor: bird.sex.colorOf(context),
+        ),
+        _InfoRow(tr.owner, bird.ownerResolved?.fullName ?? '—'),
+        _InfoRow(tr.cage, bird.cageResolved?.name ?? '—'),
+      ],
+    );
+  }
+}
+
+class _LineageCard extends StatelessWidget {
+  const _LineageCard({required this.bird, required this.facts});
+
+  final Bird bird;
+  final BirdProfileFacts facts;
+
+  @override
+  Widget build(BuildContext context) {
+    final tr = context.tr.bird.profile.rows;
+    final colors = context.appColors;
+    final father = facts.father;
+    final mother = facts.mother;
+    return _InfoCard(
+      title: context.tr.bird.profile.cards.lineage,
+      onEdit: () => openBirdEditSheet(
+        context,
+        title: context.tr.bird.profile.cards.lineage,
+        fields: (bird) => [ParentSection(bird), BreederSection(bird)],
+      ),
+      children: [
+        _InfoRow(
+          tr.father,
+          father == null ? '—' : '♂ ${father.ringNumber ?? '?'}',
+          valueColor: father == null ? null : colors.sexMale,
+          onTap: father == null ? null : () => _openBird(context, father),
+        ),
+        _InfoRow(
+          tr.mother,
+          mother == null ? '—' : '♀ ${mother.ringNumber ?? '?'}',
+          valueColor: mother == null ? null : colors.sexFemale,
+          onTap: mother == null ? null : () => _openBird(context, mother),
+        ),
+        _InfoRow(
+          tr.grandparents,
+          tr.grandparents_known(Known: facts.knownGrandparents),
+        ),
+        _InfoRow(tr.breeder, bird.breederResolved?.fullName ?? '—'),
+        _InfoRow(
+          context.tr.bird.sections.parent.full_pedigree,
+          '',
+          onTap: () => context.router.push(PedigreeRoute(bird: bird)),
+        ),
+      ],
+    );
+  }
+}
+
+class _BreedingCard extends StatelessWidget {
+  const _BreedingCard({required this.facts});
+
+  final BirdProfileFacts facts;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tr = context.tr.bird.profile;
+    final partner = facts.partner;
+    final day = facts.runningBroodDay;
+    return _InfoCard(
+      title: tr.cards.breeding,
+      children: [
+        if (partner != null && day != null) _InfoRow(tr.rows.partner, partner),
+        _InfoRow(tr.broods, '${facts.broodCount}'),
+        _InfoRow(tr.rows.offspring, '${facts.children.length}'),
+        if (facts.children.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              tr.no_offspring,
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+          )
+        else
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final child in facts.children)
+                  ActionChip(
+                    avatar: Text(
+                      child.sex.symbol,
+                      style: TextStyle(color: child.sex.colorOf(context)),
+                    ),
+                    label: Text(child.ringNumber ?? '?'),
+                    onPressed: () => _openBird(context, child),
+                  ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _LifeCard extends StatelessWidget {
+  const _LifeCard({required this.bird});
+
+  final Bird bird;
+
+  @override
+  Widget build(BuildContext context) {
+    final tr = context.tr.bird.profile;
+    return _InfoCard(
+      title: tr.cards.life,
+      onEdit: () => openBirdEditSheet(
+        context,
+        title: tr.cards.life,
+        fields: (bird) => [LifeStageSection(bird)],
+      ),
+      children: [
+        _InfoRow(tr.rows.hatched, _date(context, bird.effectiveBornAt)),
+        _InfoRow(tr.rows.fledged, _date(context, bird.fledgedAt)),
+        if (bird.diedAt != null)
+          _InfoRow(tr.rows.died, _date(context, bird.diedAt)),
+      ],
+    );
+  }
+}
+
+class _TradeCard extends StatelessWidget {
+  const _TradeCard({required this.bird, required this.facts});
+
+  final Bird bird;
+  final BirdProfileFacts facts;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tr = context.tr.bird.profile;
+    final money = context.money;
+    String deal(String? who, DateTime? when, double? price) => [
+          if (who != null) who,
+          if (when != null) _date(context, when),
+          if (price != null) money.format(price),
+        ].join(' · ');
+    return _InfoCard(
+      title: tr.cards.trade,
+      onEdit: () => openTradeSheet(context),
+      children: [
+        _InfoRow(tr.rows.status, bird.saleStatus.getDisplayName(context)),
+        if (bird.saleStatus == SaleStatus.listed ||
+            bird.saleStatus == SaleStatus.reserved)
+          if (bird.askingPrice case final price?)
+            _InfoRow(tr.rows.price, money.format(price)),
+        if (bird.boughtAt != null || bird.boughtFromId != null)
+          _InfoRow(
+            tr.rows.bought,
+            deal(
+              bird.boughtFromResolved?.fullName,
+              bird.boughtAt,
+              bird.boughtPrice,
+            ),
+          ),
+        if (bird.isSold)
+          _InfoRow(
+            tr.rows.sold,
+            deal(bird.soldToResolved?.fullName, bird.soldAt, bird.finalPrice),
+          ),
+        _InfoRow(tr.rows.bookings, '${facts.bookings.length}'),
+        if (facts.bookings.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              tr.no_bookings,
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+          )
+        else
+          for (final booking in facts.bookings)
+            _InfoRow(
+              '${_date(context, booking.date)} · ${booking.title}',
+              money.format(booking.amount),
+            ),
+      ],
+    );
+  }
+}
+
+class _NotesCard extends StatelessWidget {
+  const _NotesCard({required this.bird});
+
+  final Bird bird;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tr = context.tr.bird.profile;
+    final notes = bird.notes?.trim() ?? '';
+    return _InfoCard(
+      title: tr.cards.notes,
+      onEdit: () => openBirdEditSheet(
+        context,
+        title: tr.cards.notes,
+        fields: (bird) => [NotesSection(bird)],
+      ),
+      children: [
+        Text(
+          notes.isEmpty ? tr.no_notes : notes,
+          style: notes.isEmpty
+              ? theme.textTheme.bodySmall
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant)
+              : theme.textTheme.bodyMedium,
+        ),
+      ],
+    );
+  }
+}
+
+class _TimelineCard extends StatelessWidget {
+  const _TimelineCard({required this.facts});
+
+  final BirdProfileFacts facts;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tr = context.tr.bird.profile;
+    return _InfoCard(
+      title: tr.cards.timeline,
+      children: [
+        if (facts.timeline.isEmpty)
+          Text(
+            tr.timeline_empty,
+            style: theme.textTheme.bodySmall
+                ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+        for (final (index, event) in facts.timeline.indexed)
+          _TimelineEntry(
+            event: event,
+            last: index == facts.timeline.length - 1,
+          ),
+      ],
+    );
+  }
+}
+
+class _TimelineEntry extends StatelessWidget {
+  const _TimelineEntry({required this.event, required this.last});
+
+  final BirdEvent event;
+  final bool last;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final tr = context.tr.bird.profile.events;
+    final other = event.other;
+    final (title, dot) = switch (event.kind) {
+      BirdEventKind.laid => (tr.laid, scheme.outline),
+      BirdEventKind.hatched => (tr.hatched, scheme.tertiary),
+      BirdEventKind.fledged => (tr.fledged, scheme.outline),
+      BirdEventKind.bought => (
+          other == null ? tr.bought : tr.bought_from(Name: other),
+          scheme.primary,
+        ),
+      BirdEventKind.listed => (tr.listed, scheme.primary),
+      BirdEventKind.sold => (
+          other == null ? tr.sold : tr.sold_to(Name: other),
+          scheme.primary,
+        ),
+      BirdEventKind.broodStarted => (
+          other == null ? tr.brood : tr.brood_with(Partner: other),
+          scheme.tertiary,
+        ),
+      BirdEventKind.died => (tr.died, scheme.error),
+    };
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            width: 16,
+            child: Column(
+              children: [
+                const SizedBox(height: 5),
+                Container(
+                  width: 12,
+                  height: 12,
+                  decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+                ),
+                if (!last)
+                  Expanded(
+                    child:
+                        Container(width: 2, color: scheme.surfaceContainerHigh),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: theme.textTheme.bodyMedium
+                        ?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                  Text(
+                    _date(context, event.date),
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: scheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
