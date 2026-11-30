@@ -55,8 +55,8 @@ class _ColorsTabView extends StatelessWidget {
 
     final colorsTr = context.tr.colors;
     return Scaffold(
-      appBar: SharedAppBarWithDrawer(title: colorsTr.title),
       body: OverviewScaffoldBody(
+        appBar: SharedAppBarWithDrawer(title: colorsTr.title),
         summary: OverviewSummary(
           total: colors.length,
           label: colorsTr.list_title,

@@ -29,6 +29,7 @@ import 'package:birdbreeder/shared/utils/natural_compare.dart';
 import 'package:birdbreeder/shared/widgets/app_filter_chip.dart';
 import 'package:birdbreeder/shared/widgets/bottom_search_bar.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
+import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 import 'package:birdbreeder/shared/widgets/sort_chip.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
@@ -54,19 +55,8 @@ class _BreedingPairsPageState extends State<BreedingPairsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     final tr = context.tr;
     return Scaffold(
-      appBar: SharedAppBarWithDrawer(
-        title: context.tr.menu.breedings.title,
-        actions: [
-          IconButton(
-            icon: const Icon(AppIcons.export),
-            tooltip: tr.export.title,
-            onPressed: () => unawaited(exportPairs()),
-          ),
-        ],
-      ),
       body: BlocBuilder<BirdBreederCubit, BirdBreederState>(
         builder: (context, state) {
           final allPairs = state.birdBreederResources.breedingPairs;
@@ -90,28 +80,35 @@ class _BreedingPairsPageState extends State<BreedingPairsPage> {
               );
               final roster = _roster(filtered, _selectedYear);
 
-              return CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(
-                  parent: BouncingScrollPhysics(),
+              return FloatingHeaderScrollView(
+                header: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SharedAppBarWithDrawer(
+                      title: context.tr.menu.breedings.title,
+                      actions: [
+                        IconButton(
+                          icon: const Icon(AppIcons.export),
+                          tooltip: tr.export.title,
+                          onPressed: () => unawaited(exportPairs()),
+                        ),
+                      ],
+                    ),
+                    _SummaryHeader(
+                      years: years,
+                      selected: _selectedYear,
+                      onYearTap: (y) => setState(() => _selectedYear = y),
+                      roster: roster,
+                      sortField: _sortField,
+                      sortAsc: _sortAsc,
+                      onSortChanged: (field, asc) => setState(() {
+                        _sortField = field;
+                        _sortAsc = asc;
+                      }),
+                    ),
+                  ],
                 ),
                 slivers: [
-                  PinnedHeaderSliver(
-                    child: Material(
-                      color: cs.surface,
-                      child: _SummaryHeader(
-                        years: years,
-                        selected: _selectedYear,
-                        onYearTap: (y) => setState(() => _selectedYear = y),
-                        roster: roster,
-                        sortField: _sortField,
-                        sortAsc: _sortAsc,
-                        onSortChanged: (field, asc) => setState(() {
-                          _sortField = field;
-                          _sortAsc = asc;
-                        }),
-                      ),
-                    ),
-                  ),
                   if (groups.isEmpty)
                     SliverFillRemaining(
                       hasScrollBody: false,

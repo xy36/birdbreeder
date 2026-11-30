@@ -121,8 +121,8 @@ class _CagesTabView extends StatelessWidget {
     ];
 
     return Scaffold(
-      appBar: SharedAppBarWithDrawer(title: context.tr.cages.title),
       body: OverviewScaffoldBody(
+        appBar: SharedAppBarWithDrawer(title: context.tr.cages.title),
         summary: OverviewSummary(
           total: cages.length,
           label: cagesTr.list_title,

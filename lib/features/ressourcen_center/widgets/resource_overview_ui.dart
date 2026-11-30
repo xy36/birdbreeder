@@ -2,6 +2,7 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/app_filter_chip.dart';
 import 'package:birdbreeder/shared/widgets/bottom_search_bar.dart';
+import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
 
 /// Sticky summary chrome reused across resource overview pages.
@@ -294,15 +295,20 @@ class OverviewBottomBar extends StatelessWidget {
   }
 }
 
-/// Layout: sticky summary on top, scrollable body, floating bottom bar.
+/// Layout: app bar and summary on top, which slide away while the body
+/// scrolls down and return on a scroll up, plus a floating bottom bar.
 class OverviewScaffoldBody extends StatelessWidget {
   const OverviewScaffoldBody({
+    required this.appBar,
     required this.summary,
     required this.bodyChildren,
     required this.bottomBar,
     super.key,
   });
 
+  /// The page's app bar; it lives in the sliding header, not in the
+  /// `Scaffold`.
+  final Widget appBar;
   final Widget summary;
   final List<Widget> bodyChildren;
   final Widget bottomBar;
@@ -311,22 +317,20 @@ class OverviewScaffoldBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Column(
-          children: [
-            summary,
-            Expanded(
-              child: ListView(
-                physics: const AlwaysScrollableScrollPhysics(
-                  parent: BouncingScrollPhysics(),
-                ),
-                padding: const EdgeInsets.fromLTRB(
-                  10,
-                  8,
-                  10,
-                  BottomSearchBar.listPadding,
-                ),
-                children: bodyChildren,
+        FloatingHeaderScrollView(
+          header: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [appBar, summary],
+          ),
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(
+                10,
+                8,
+                10,
+                BottomSearchBar.listPadding,
               ),
+              sliver: SliverList.list(children: bodyChildren),
             ),
           ],
         ),

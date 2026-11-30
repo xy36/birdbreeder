@@ -5,6 +5,7 @@ import 'package:birdbreeder/features/menu/presentation/cubit/menu_cubit.dart';
 import 'package:birdbreeder/features/menu/presentation/widgets/app_user_card.dart';
 import 'package:birdbreeder/models/routing/menu_pages.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 
 /// Hub for every page that is not a primary destination.
 @RoutePage()
@@ -15,32 +16,38 @@ class MorePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final sections = context.tr.menu.sections;
     return Scaffold(
-      appBar: SharedAppBarWithDrawer(title: context.tr.menu.more.title),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-        children: [
-          InkWell(
-            borderRadius: BorderRadius.circular(12),
-            onTap: () =>
-                context.read<MenuCubit>().emitMenuState(MenuPage.account),
-            child: const AppUserCard(),
-          ),
-          const SizedBox(height: 20),
-          _Section(
-            icon: AppIcons.storage,
-            label: sections.data,
-            pages: const [
-              MenuPage.contacts,
-              MenuPage.species,
-              MenuPage.cages,
-              MenuPage.colors,
-              MenuPage.financesCategories,
-            ],
-          ),
-          _Section(
-            icon: AppIcons.menuAccount,
-            label: sections.settings,
-            pages: const [MenuPage.account],
+      body: FloatingHeaderScrollView(
+        header: SharedAppBarWithDrawer(title: context.tr.menu.more.title),
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+            sliver: SliverList.list(
+              children: [
+                InkWell(
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () =>
+                      context.read<MenuCubit>().emitMenuState(MenuPage.account),
+                  child: const AppUserCard(),
+                ),
+                const SizedBox(height: 20),
+                _Section(
+                  icon: AppIcons.storage,
+                  label: sections.data,
+                  pages: const [
+                    MenuPage.contacts,
+                    MenuPage.species,
+                    MenuPage.cages,
+                    MenuPage.colors,
+                    MenuPage.financesCategories,
+                  ],
+                ),
+                _Section(
+                  icon: AppIcons.menuAccount,
+                  label: sections.settings,
+                  pages: const [MenuPage.account],
+                ),
+              ],
+            ),
           ),
         ],
       ),

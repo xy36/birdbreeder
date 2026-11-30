@@ -23,6 +23,7 @@ import 'package:birdbreeder/shared/widgets/app_filter_chip.dart';
 import 'package:birdbreeder/shared/widgets/bird_breeder_wrapper.dart';
 import 'package:birdbreeder/shared/widgets/bottom_search_bar.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
+import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
@@ -157,18 +158,7 @@ class _FinancesScreenState extends State<FinancesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: SharedAppBarWithDrawer(
-        title: context.tr.finances.title,
-        actions: [
-          IconButton(
-            icon: const Icon(AppIcons.export),
-            tooltip: context.tr.export.title,
-            onPressed: () => unawaited(exportFinances()),
-          ),
-        ],
-      ),
       body: BirdBreederWrapper(
         child: BlocBuilder<BirdBreederCubit, BirdBreederState>(
           builder: (context, state) {
@@ -226,59 +216,66 @@ class _FinancesScreenState extends State<FinancesScreen> {
                     return Stack(
                       children: [
                         Positioned.fill(
-                          child: CustomScrollView(
-                            physics: const AlwaysScrollableScrollPhysics(
-                              parent: BouncingScrollPhysics(),
+                          child: FloatingHeaderScrollView(
+                            header: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                SharedAppBarWithDrawer(
+                                  title: context.tr.finances.title,
+                                  actions: [
+                                    IconButton(
+                                      icon: const Icon(AppIcons.export),
+                                      tooltip: context.tr.export.title,
+                                      onPressed: () =>
+                                          unawaited(exportFinances()),
+                                    ),
+                                  ],
+                                ),
+                                _MonthHeader(
+                                  month: _month,
+                                  scope: _scope,
+                                  isCurrentMonth: _isCurrentMonth,
+                                  isCurrentYear: _isCurrentYear,
+                                  onScopeChange: (s) =>
+                                      setState(() => _scope = s),
+                                  onPrev: () => _changeNav(-1),
+                                  onNext: () => _changeNav(1),
+                                  income: income,
+                                  expense: expense,
+                                  net: net,
+                                  inMonth: inMonth,
+                                  categories: categories,
+                                  kindFilter: _kindFilter,
+                                  onKindFilter: (k) =>
+                                      setState(() => _kindFilter = k),
+                                  selectedCategories: _selectedCategories,
+                                  onRemoveCategory: (id) => setState(
+                                    () => _selectedCategories.remove(id),
+                                  ),
+                                  onOpenCategoryFilter: () async {
+                                    final result = await openSheet<Set<String>>(
+                                      context,
+                                      CategoryFilterSheet(
+                                        initial: _selectedCategories,
+                                        categories: categories,
+                                      ),
+                                    );
+                                    if (result != null) {
+                                      setState(() {
+                                        _selectedCategories
+                                          ..clear()
+                                          ..addAll(result);
+                                      });
+                                    }
+                                  },
+                                  customFrom: _customFrom,
+                                  customTo: _customTo,
+                                  onPickFrom: _pickFrom,
+                                  onPickTo: _pickTo,
+                                ),
+                              ],
                             ),
                             slivers: [
-                              PinnedHeaderSliver(
-                                child: Material(
-                                  color: cs.surface,
-                                  child: _MonthHeader(
-                                    month: _month,
-                                    scope: _scope,
-                                    isCurrentMonth: _isCurrentMonth,
-                                    isCurrentYear: _isCurrentYear,
-                                    onScopeChange: (s) =>
-                                        setState(() => _scope = s),
-                                    onPrev: () => _changeNav(-1),
-                                    onNext: () => _changeNav(1),
-                                    income: income,
-                                    expense: expense,
-                                    net: net,
-                                    inMonth: inMonth,
-                                    categories: categories,
-                                    kindFilter: _kindFilter,
-                                    onKindFilter: (k) =>
-                                        setState(() => _kindFilter = k),
-                                    selectedCategories: _selectedCategories,
-                                    onRemoveCategory: (id) => setState(
-                                      () => _selectedCategories.remove(id),
-                                    ),
-                                    onOpenCategoryFilter: () async {
-                                      final result =
-                                          await openSheet<Set<String>>(
-                                        context,
-                                        CategoryFilterSheet(
-                                          initial: _selectedCategories,
-                                          categories: categories,
-                                        ),
-                                      );
-                                      if (result != null) {
-                                        setState(() {
-                                          _selectedCategories
-                                            ..clear()
-                                            ..addAll(result);
-                                        });
-                                      }
-                                    },
-                                    customFrom: _customFrom,
-                                    customTo: _customTo,
-                                    onPickFrom: _pickFrom,
-                                    onPickTo: _pickTo,
-                                  ),
-                                ),
-                              ),
                               if (grouped.isEmpty)
                                 SliverFillRemaining(
                                   hasScrollBody: false,
