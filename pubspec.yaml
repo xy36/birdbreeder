@@ -116,14 +116,16 @@ flutter:
 flutter_launcher_icons:
   android: true
   ios: true
+  # Sources are drawn by tool/branding/feather_icon_generator.py.
   image_path: assets/branding/launcher_icon_1024.png
-  adaptive_icon_background: "#415F91"
-  adaptive_icon_foreground: assets/branding/launcher_icon_1024.png
+  adaptive_icon_background: assets/branding/launcher_background.png
+  adaptive_icon_foreground: assets/branding/launcher_foreground.png
+  adaptive_icon_monochrome: assets/branding/launcher_monochrome.png
   remove_alpha_ios: true
 
 flutter_native_splash:
-  color: "#F3F7FF"
+  color: "#3F6B4E"
   image: assets/branding/splash_logo_1024.png
   android_12:
-    color: "#F3F7FF"
+    color: "#3F6B4E"
     image: assets/branding/splash_logo_1024.png
