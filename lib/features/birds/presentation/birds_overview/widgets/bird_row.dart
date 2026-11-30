@@ -11,12 +11,11 @@ import 'package:birdbreeder/shared/widgets/image_lightbox.dart';
 
 /// Compact row for a bird inside a cage group.
 ///
-/// A stripe in the bird's color variety runs along the left edge, so the
-/// color is shown once and long lists can be scanned by color. Next to it a
-/// small photo (or a neutral stand-in), the sex glyph and ring number, and
-/// species and color as words. Age and at most one status chip (for sale,
-/// sold) sit on the right. Actions live in the profile, which a tap opens.
-/// Deceased birds are dimmed.
+/// A small photo (or a neutral stand-in) with the color variety as a little
+/// box on its corner, the sex glyph and ring number, and species and color
+/// as words. Age and at most one status chip (for sale, sold) sit on the
+/// right. Actions live in the profile, which a tap opens. Deceased birds are
+/// dimmed.
 class BirdRow extends StatelessWidget {
   const BirdRow({
     required this.bird,
@@ -37,14 +36,12 @@ class BirdRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final hex = bird.colorResolved?.hex;
-    final variety = hex == null || hex.isEmpty ? null : _parseHex(hex);
-
     return InkWell(
       onTap: onTap,
       child: Opacity(
         opacity: bird.diedAt != null ? 0.55 : 1,
-        child: DecoratedBox(
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(14, 9, 14, 9),
           decoration: BoxDecoration(
             border: Border(
               bottom: isLast
@@ -52,27 +49,14 @@ class BirdRow extends StatelessWidget {
                   : BorderSide(color: cs.outlineVariant),
             ),
           ),
-          child: IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Container(width: 5, color: variety ?? Colors.transparent),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(10, 9, 14, 9),
-                    child: Row(
-                      children: [
-                        _Leading(bird: bird),
-                        const SizedBox(width: 12),
-                        Expanded(child: _Main(bird: bird, showCage: showCage)),
-                        const SizedBox(width: 8),
-                        _Trailing(bird: bird),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
+          child: Row(
+            children: [
+              _Leading(bird: bird),
+              const SizedBox(width: 12),
+              Expanded(child: _Main(bird: bird, showCage: showCage)),
+              const SizedBox(width: 8),
+              _Trailing(bird: bird),
+            ],
           ),
         ),
       ),
@@ -229,10 +213,7 @@ const double _leadingSize = 36;
 
 const double _leadingRadius = 8;
 
-/// The first photo if the bird has one, otherwise a neutral stand-in.
-///
-/// Carries neither sex nor color: both already have their one place in the
-/// row, next to the ring number and in the stripe.
+/// The bird's picture with its color variety as a small box on the corner.
 class _Leading extends StatelessWidget {
   const _Leading({required this.bird});
 
@@ -241,11 +222,48 @@ class _Leading extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final hex = bird.colorResolved?.hex;
+    final variety = hex == null || hex.isEmpty ? null : _parseHex(hex);
+    return SizedBox(
+      width: _leadingSize,
+      height: _leadingSize,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(child: _Picture(bird: bird)),
+          if (variety != null)
+            Positioned(
+              right: -4,
+              bottom: -4,
+              child: Container(
+                width: 15,
+                height: 15,
+                decoration: BoxDecoration(
+                  color: variety,
+                  borderRadius: BorderRadius.circular(4),
+                  border:
+                      Border.all(color: cs.surfaceContainerLowest, width: 2),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The first photo if the bird has one, otherwise a neutral stand-in.
+class _Picture extends StatelessWidget {
+  const _Picture({required this.bird});
+
+  final Bird bird;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     final images = bird.imagesResolved;
     if (images.isEmpty) {
-      return Container(
-        width: _leadingSize,
-        height: _leadingSize,
+      return DecoratedBox(
         decoration: BoxDecoration(
           color: cs.surfaceContainerHigh,
           borderRadius: BorderRadius.circular(_leadingRadius),
