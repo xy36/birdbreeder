@@ -1578,5 +1578,37 @@
             "title": "Aucune date",
             "body": "Dès que des œufs sont saisis et que l'espèce a une durée d'incubation et d'envol, les dates d'éclosion et d'envol apparaissent ici."
         }
+    },
+    "reminders": {
+        "channel_name": "Rappels d'élevage",
+        "channel_description": "Rappels quotidiens pour le mirage, l'éclosion, le baguage et l'envol",
+        "title(param=count)": {
+            "one": "{{count}} tâche au nid aujourd'hui",
+            "other": "{{count}} tâches au nid aujourd'hui"
+        },
+        "line": "{{task}} : {{pair}} · {{eggs}}",
+        "eggs(param=count)": {
+            "one": "œuf {{numbers}}",
+            "other": "œufs {{numbers}}"
+        },
+        "kind": {
+            "candling": "Mirage",
+            "hatch": "Éclosion prévue",
+            "ringing": "Baguage",
+            "fledge": "Envol prévu"
+        },
+        "settings": {
+            "section": "Rappels",
+            "enabled_title": "Rappels d'élevage",
+            "enabled_subtitle": "Une notification le matin quand quelque chose est prévu au nid",
+            "time": "Heure",
+            "candling_day": "Au {{day}}e jour après la ponte",
+            "ringing_day": "Au {{day}}e jour après l'éclosion",
+            "hatch_hint": "Selon la durée d'incubation de l'espèce",
+            "fledge_hint": "Selon la durée au nid de l'espèce",
+            "earlier": "Un jour plus tôt",
+            "later": "Un jour plus tard",
+            "permission_denied": "Les notifications sont bloquées pour l'app. Autorise-les dans les réglages du système."
+        }
     }
 }

@@ -1578,5 +1578,37 @@
             "title": "Geen data",
             "body": "Zodra eieren zijn vastgelegd en de soort een broed- en nestduur heeft, verschijnen hier de data voor uitkomen en uitvliegen."
         }
+    },
+    "reminders": {
+        "channel_name": "Kweekherinneringen",
+        "channel_description": "Dagelijkse meldingen voor schouwen, uitkomen, ringen en uitvliegen",
+        "title(param=count)": {
+            "one": "Vandaag {{count}} taak bij het nest",
+            "other": "Vandaag {{count}} taken bij het nest"
+        },
+        "line": "{{task}}: {{pair}} · {{eggs}}",
+        "eggs(param=count)": {
+            "one": "ei {{numbers}}",
+            "other": "eieren {{numbers}}"
+        },
+        "kind": {
+            "candling": "Schouwen",
+            "hatch": "Uitkomen verwacht",
+            "ringing": "Ringen",
+            "fledge": "Uitvliegen verwacht"
+        },
+        "settings": {
+            "section": "Herinneringen",
+            "enabled_title": "Kweekherinneringen",
+            "enabled_subtitle": "'s Ochtends een melding als er iets te doen is bij het nest",
+            "time": "Tijd",
+            "candling_day": "Op dag {{day}} na het leggen",
+            "ringing_day": "Op dag {{day}} na het uitkomen",
+            "hatch_hint": "Volgens de broedduur van de soort",
+            "fledge_hint": "Volgens de nestduur van de soort",
+            "earlier": "Een dag eerder",
+            "later": "Een dag later",
+            "permission_denied": "Meldingen zijn geblokkeerd voor de app. Sta ze toe in de systeeminstellingen."
+        }
     }
 }

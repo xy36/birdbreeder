@@ -100,6 +100,8 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsHomeEs home = _TranslationsHomeEs._(_root);
   @override
   late final _TranslationsCalendarEs calendar = _TranslationsCalendarEs._(_root);
+  @override
+  late final _TranslationsRemindersEs reminders = _TranslationsRemindersEs._(_root);
 }
 
 // Path: app
@@ -1381,6 +1383,39 @@ class _TranslationsCalendarEs extends TranslationsCalendarDe {
   String get day_empty => 'No hay nada previsto este día.';
   @override
   late final _TranslationsCalendarEmptyEs empty = _TranslationsCalendarEmptyEs._(_root);
+}
+
+// Path: reminders
+class _TranslationsRemindersEs extends TranslationsRemindersDe {
+  _TranslationsRemindersEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get channel_name => 'Recordatorios de cría';
+  @override
+  String get channel_description => 'Avisos diarios sobre ovoscopia, eclosión, anillado y salida del nido';
+  @override
+  String title({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        count,
+        one: 'Hoy hay ${Count} tarea en el nido',
+        other: 'Hoy hay ${Count} tareas en el nido',
+      );
+  @override
+  String line({required Object Task, required Object Pair, required Object Eggs}) => '${Task}: ${Pair} · ${Eggs}';
+  @override
+  String eggs({required num count, required Object Numbers}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        count,
+        one: 'huevo ${Numbers}',
+        other: 'huevos ${Numbers}',
+      );
+  @override
+  late final _TranslationsRemindersKindEs kind = _TranslationsRemindersKindEs._(_root);
+  @override
+  late final _TranslationsRemindersSettingsEs settings = _TranslationsRemindersSettingsEs._(_root);
 }
 
 // Path: finances.categories
@@ -3974,6 +4009,58 @@ class _TranslationsCalendarEmptyEs extends TranslationsCalendarEmptyDe {
   @override
   String get body =>
       'Cuando haya huevos registrados y la especie tenga periodos de incubación y de nido, aquí aparecerán las fechas de eclosión y de salida del nido.';
+}
+
+// Path: reminders.kind
+class _TranslationsRemindersKindEs extends TranslationsRemindersKindDe {
+  _TranslationsRemindersKindEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get candling => 'Ovoscopia';
+  @override
+  String get hatch => 'Eclosión prevista';
+  @override
+  String get ringing => 'Anillado';
+  @override
+  String get fledge => 'Salida del nido prevista';
+}
+
+// Path: reminders.settings
+class _TranslationsRemindersSettingsEs extends TranslationsRemindersSettingsDe {
+  _TranslationsRemindersSettingsEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get section => 'Recordatorios';
+  @override
+  String get enabled_title => 'Recordatorios de cría';
+  @override
+  String get enabled_subtitle => 'Una notificación por la mañana cuando hay algo pendiente en el nido';
+  @override
+  String get time => 'Hora';
+  @override
+  String candling_day({required Object Day}) => 'El día ${Day} tras la puesta';
+  @override
+  String ringing_day({required Object Day}) => 'El día ${Day} tras la eclosión';
+  @override
+  String get hatch_hint => 'Según el periodo de incubación de la especie';
+  @override
+  String get fledge_hint => 'Según el periodo en el nido de la especie';
+  @override
+  String get earlier => 'Un día antes';
+  @override
+  String get later => 'Un día después';
+  @override
+  String get permission_denied => 'Las notificaciones están bloqueadas para la app. Permítelas en los ajustes del sistema.';
 }
 
 // Path: finances.categories.filters

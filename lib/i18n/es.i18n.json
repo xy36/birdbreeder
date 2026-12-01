@@ -1578,5 +1578,37 @@
             "title": "Sin fechas",
             "body": "Cuando haya huevos registrados y la especie tenga periodos de incubación y de nido, aquí aparecerán las fechas de eclosión y de salida del nido."
         }
+    },
+    "reminders": {
+        "channel_name": "Recordatorios de cría",
+        "channel_description": "Avisos diarios sobre ovoscopia, eclosión, anillado y salida del nido",
+        "title(param=count)": {
+            "one": "Hoy hay {{count}} tarea en el nido",
+            "other": "Hoy hay {{count}} tareas en el nido"
+        },
+        "line": "{{task}}: {{pair}} · {{eggs}}",
+        "eggs(param=count)": {
+            "one": "huevo {{numbers}}",
+            "other": "huevos {{numbers}}"
+        },
+        "kind": {
+            "candling": "Ovoscopia",
+            "hatch": "Eclosión prevista",
+            "ringing": "Anillado",
+            "fledge": "Salida del nido prevista"
+        },
+        "settings": {
+            "section": "Recordatorios",
+            "enabled_title": "Recordatorios de cría",
+            "enabled_subtitle": "Una notificación por la mañana cuando hay algo pendiente en el nido",
+            "time": "Hora",
+            "candling_day": "El día {{day}} tras la puesta",
+            "ringing_day": "El día {{day}} tras la eclosión",
+            "hatch_hint": "Según el periodo de incubación de la especie",
+            "fledge_hint": "Según el periodo en el nido de la especie",
+            "earlier": "Un día antes",
+            "later": "Un día después",
+            "permission_denied": "Las notificaciones están bloqueadas para la app. Permítelas en los ajustes del sistema."
+        }
     }
 }

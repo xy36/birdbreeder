@@ -178,6 +178,8 @@ abstract final class AppIcons {
   static const IconData arrowDown = _Phosphor.arrowDown;
   static const IconData sort = _Phosphor.sortAscending;
   static const IconData history = _Phosphor.clockCounterClockwise;
+  static const IconData reminders = _Phosphor.bell;
+  static const IconData reminderCandling = _Phosphor.flashlight;
 
   // Selected navigation destinations, see DuotoneIcon.
   static const DuotoneIconData menuHomeSelected = (
@@ -223,6 +225,7 @@ abstract final class _Phosphor {
   static const article = IconData(0xe0a8, fontFamily: 'PhosphorRegular');
   static const at = IconData(0xe0ac, fontFamily: 'PhosphorRegular');
   static const baby = IconData(0xe774, fontFamily: 'PhosphorRegular');
+  static const bell = IconData(0xe0ce, fontFamily: 'PhosphorRegular');
   static const bird = IconData(0xe72c, fontFamily: 'PhosphorRegular');
   static const buildings = IconData(0xe102, fontFamily: 'PhosphorRegular');
   static const calendarBlank = IconData(0xe10a, fontFamily: 'PhosphorRegular');
@@ -264,6 +267,7 @@ abstract final class _Phosphor {
   static const fileText = IconData(0xe23a, fontFamily: 'PhosphorRegular');
   static const firstAidKit = IconData(0xe570, fontFamily: 'PhosphorRegular');
   static const flag = IconData(0xe244, fontFamily: 'PhosphorRegular');
+  static const flashlight = IconData(0xe246, fontFamily: 'PhosphorRegular');
   static const flask = IconData(0xe79e, fontFamily: 'PhosphorRegular');
   static const floppyDisk = IconData(0xe248, fontFamily: 'PhosphorRegular');
   static const folder = IconData(0xe24a, fontFamily: 'PhosphorRegular');

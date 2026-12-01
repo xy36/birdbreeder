@@ -11,8 +11,10 @@ import 'package:birdbreeder/features/account/widgets/currency_section.dart';
 import 'package:birdbreeder/features/account/widgets/language_section.dart';
 import 'package:birdbreeder/features/account/widgets/manual_backup_card.dart';
 import 'package:birdbreeder/features/account/widgets/profile_hero_card.dart';
+import 'package:birdbreeder/features/account/widgets/reminders_section.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
 import 'package:birdbreeder/services/injection.dart';
+import 'package:birdbreeder/services/notifications/notification_service.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 
@@ -84,6 +86,14 @@ class _AccountScreenState extends State<AccountScreen> {
                   const AccountCard(child: LanguageSection()),
                   const SizedBox(height: 8),
                   const AccountCard(child: CurrencySection()),
+                  if (NotificationService.isSupported) ...[
+                    const SizedBox(height: 16),
+                    AccountSectionLabel(
+                      icon: AppIcons.reminders,
+                      label: tr.reminders.settings.section,
+                    ),
+                    const RemindersSection(),
+                  ],
                   const SizedBox(height: 16),
                   AccountSectionLabel(
                     icon: AppIcons.export,

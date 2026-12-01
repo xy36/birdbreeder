@@ -1578,5 +1578,37 @@
             "title": "No dates yet",
             "body": "Once eggs are recorded and the species has incubation and fledging periods, hatch and fledge dates appear here."
         }
+    },
+    "reminders": {
+        "channel_name": "Breeding reminders",
+        "channel_description": "Daily notes on candling, hatching, ringing and fledging",
+        "title(param=count)": {
+            "one": "{{count}} task at the nest today",
+            "other": "{{count}} tasks at the nest today"
+        },
+        "line": "{{task}}: {{pair}} · {{eggs}}",
+        "eggs(param=count)": {
+            "one": "egg {{numbers}}",
+            "other": "eggs {{numbers}}"
+        },
+        "kind": {
+            "candling": "Candling",
+            "hatch": "Hatch expected",
+            "ringing": "Ringing",
+            "fledge": "Fledging expected"
+        },
+        "settings": {
+            "section": "Reminders",
+            "enabled_title": "Breeding reminders",
+            "enabled_subtitle": "A morning notification when something is due at the nest",
+            "time": "Time",
+            "candling_day": "On day {{day}} after laying",
+            "ringing_day": "On day {{day}} after hatching",
+            "hatch_hint": "After the species' incubation period",
+            "fledge_hint": "After the species' nestling period",
+            "earlier": "One day earlier",
+            "later": "One day later",
+            "permission_denied": "Notifications are blocked for the app. Allow them in the system settings."
+        }
     }
 }
