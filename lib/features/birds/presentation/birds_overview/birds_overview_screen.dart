@@ -5,6 +5,7 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/birds_extension.dart';
 import 'package:birdbreeder/core/extensions/contact_extension.dart';
 import 'package:birdbreeder/core/extensions/widget_extensions.dart';
+import 'package:birdbreeder/core/genetics/inbreeding_calculator.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/cubit/birds_filter_cubit.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/widgets/bird_cage_group.dart';
@@ -41,10 +42,15 @@ class BirdsOverviewScreen extends StatefulWidget {
     super.key,
     this.mode = BirdOverviewMode.viewer,
     this.scrollController,
+    this.partner,
   });
 
   final BirdOverviewMode mode;
   final ScrollController? scrollController;
+
+  /// The bird a mate is being picked for; each row then shows the inbreeding
+  /// of their offspring.
+  final Bird? partner;
 
   @override
   State<BirdsOverviewScreen> createState() => _BirdsOverviewScreenState();
@@ -219,6 +225,7 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
           ],
         ),
         const BirdFilterBar(),
+        if (widget.partner case final partner?) _PartnerHint(partner: partner),
         BirdsRosterSummary(
           total: searchedBirds.length,
           cageCount: groups.where((g) => g.cage != null).length,
@@ -234,6 +241,22 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
         ),
       ],
     );
+  }
+
+  /// Inbreeding of an offspring of each bird with [BirdsOverviewScreen.partner],
+  /// or null when no mate is being picked.
+  ///
+  /// One calculator serves the whole list so ancestors shared by many
+  /// candidates are only evaluated once.
+  InbreedingResult? Function(Bird bird)? _inbreedingFor() {
+    final partner = widget.partner;
+    if (partner == null) return null;
+    final birds =
+        context.read<BirdBreederCubit>().state.birdBreederResources.birds;
+    final calculator = InbreedingCalculator(
+      resolve: (id) => id == null ? null : birds.findById(id),
+    );
+    return (bird) => calculator.forOffspring(bird, partner);
   }
 
   static bool _onlyUncaged(List<_CageGroup> groups) =>
@@ -279,6 +302,7 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
 
   /// Cage-grouped view: one [BirdCageGroup] card per cage.
   Widget _groupedList(List<_CageGroup> groups) {
+    final inbreedingFor = _inbreedingFor();
     return SliverPadding(
       padding: _listPadding,
       sliver: SliverList.builder(
@@ -290,6 +314,7 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
             cageName: group.name,
             birds: group.birds,
             onTapBird: onTapBird,
+            inbreedingFor: inbreedingFor,
           );
         },
       ),
@@ -299,6 +324,7 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
   /// Flat view: all birds in a single full-width list, no cage grouping.
   Widget _flatList(List<Bird> birds) {
     final cs = Theme.of(context).colorScheme;
+    final inbreedingFor = _inbreedingFor();
     return SliverPadding(
       padding: _listPadding,
       sliver: SliverList.builder(
@@ -311,9 +337,40 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
               isLast: i == birds.length - 1,
               showCage: true,
               onTap: () => onTapBird(birds[i]),
+              inbreeding: inbreedingFor?.call(birds[i]),
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+/// Tells the breeder what the colored chips in the list mean while a mate
+/// is picked.
+class _PartnerHint extends StatelessWidget {
+  const _PartnerHint({required this.partner});
+
+  final Bird partner;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.onSurfaceVariant;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 2),
+      child: Row(
+        children: [
+          Icon(AppIcons.infoOutline, size: 14, color: color),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              context.tr.inbreeding.picker_hint(
+                Partner: '${partner.sex.symbol} ${partner.ringNumber ?? '—'}',
+              ),
+              style: TextStyle(fontSize: 12, color: color),
+            ),
+          ),
+        ],
       ),
     );
   }

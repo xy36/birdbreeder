@@ -15,6 +15,7 @@ class ParentPickerField extends StatelessWidget {
     this.onChanged,
     this.validator,
     this.speciesId,
+    this.partner,
   }) : parentType = ParentType.father;
 
   const ParentPickerField.mother({
@@ -24,6 +25,7 @@ class ParentPickerField extends StatelessWidget {
     this.onChanged,
     this.validator,
     this.speciesId,
+    this.partner,
   }) : parentType = ParentType.mother;
 
   final ParentType parentType;
@@ -35,6 +37,10 @@ class ParentPickerField extends StatelessWidget {
   /// When set, pre-filters the picker to this species (still changeable in the
   /// picker's filter sheet, e.g. for hybrid pairings).
   final String? speciesId;
+
+  /// The mate already chosen; the picker then shows the inbreeding of their
+  /// offspring next to every candidate.
+  final Bird? partner;
 
   String _label(BuildContext c) => switch (parentType) {
         ParentType.father => c.tr.common.father,
@@ -78,6 +84,7 @@ class ParentPickerField extends StatelessWidget {
                       ],
                       speciesIds: speciesId == null ? const [] : [speciesId!],
                     ),
+                    partner: partner,
                   );
                   if (picked != null) {
                     field.didChange(picked);

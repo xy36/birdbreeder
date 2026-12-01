@@ -716,7 +716,8 @@
         "banner_label": "Coefficient de consanguinité : {{percent}}",
         "pair_warning_title": "Avertissement de consanguinité",
         "pair_warning_body": "L'accouplement de ces oiseaux donne un coefficient de consanguinité de {{percent}} ({{severity}}). Créer quand même ?",
-        "proceed_anyway": "Créer quand même"
+        "proceed_anyway": "Créer quand même",
+        "picker_hint": "En couleur : consanguinité des jeunes avec {{partner}}"
     },
     "bird": {
         "title": "Oiseau",

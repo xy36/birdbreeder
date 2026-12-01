@@ -745,6 +745,8 @@ class _TranslationsInbreedingEs extends TranslationsInbreedingDe {
       'El emparejamiento de estos pájaros da un coeficiente de consanguinidad de ${Percent} (${Severity}). ¿Crear de todos modos?';
   @override
   String get proceed_anyway => 'Crear de todos modos';
+  @override
+  String picker_hint({required Object Partner}) => 'Resaltado: consanguinidad de la descendencia con ${Partner}';
 }
 
 // Path: bird

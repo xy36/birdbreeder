@@ -745,6 +745,8 @@ class _TranslationsInbreedingNl extends TranslationsInbreedingDe {
       'Het koppelen van deze vogels geeft een inteeltcoëfficiënt van ${Percent} (${Severity}). Toch aanmaken?';
   @override
   String get proceed_anyway => 'Toch aanmaken';
+  @override
+  String picker_hint({required Object Partner}) => 'Gemarkeerd: inteelt van de jongen met ${Partner}';
 }
 
 // Path: bird

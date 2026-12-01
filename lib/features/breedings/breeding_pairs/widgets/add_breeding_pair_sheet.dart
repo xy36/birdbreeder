@@ -15,6 +15,7 @@ import 'package:birdbreeder/shared/inbreeding_presentation.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_footer.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_header.dart';
 import 'package:birdbreeder/shared/widgets/inbreeding_banner.dart';
+import 'package:birdbreeder/shared/widgets/inbreeding_details_sheet.dart';
 import 'package:birdbreeder/shared/widgets/picker/cage_picker_field.dart';
 import 'package:birdbreeder/shared/widgets/picker/parent_picker_field.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
@@ -170,10 +171,18 @@ class _AddBreedingPairSheetState extends State<AddBreedingPairSheet> {
                     children: <Widget>[
                       if (inbreeding != null &&
                           inbreeding.severity != InbreedingSeverity.none)
-                        InbreedingBanner(result: inbreeding),
+                        InbreedingBanner(
+                          result: inbreeding,
+                          onTap: () =>
+                              showInbreedingDetails(context, inbreeding),
+                        ),
+                      // Keys keep each field's state in place when the banner
+                      // above appears and shifts the list.
                       ParentPickerField.father(
+                        key: const ValueKey('father'),
                         initialValue: _male,
                         speciesId: _female?.speciesId,
+                        partner: _female,
                         validator: FormBuilderValidators.required(),
                         enabled: widget.breedingPair == null,
                         onChanged: (bird) {
@@ -183,8 +192,10 @@ class _AddBreedingPairSheetState extends State<AddBreedingPairSheet> {
                         },
                       ),
                       ParentPickerField.mother(
+                        key: const ValueKey('mother'),
                         initialValue: _female,
                         speciesId: _male?.speciesId,
+                        partner: _male,
                         validator: FormBuilderValidators.required(),
                         enabled: widget.breedingPair == null,
                         onChanged: (bird) {
@@ -236,6 +247,7 @@ class _AddBreedingPairSheetState extends State<AddBreedingPairSheet> {
                         ],
                       ),
                       CagePickerField(
+                        key: const ValueKey('cage'),
                         initialValue: _cage,
                         enabled: !_submitting,
                         onChanged: (cage) => _cage = cage,

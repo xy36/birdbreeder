@@ -1,4 +1,5 @@
 import 'package:birdbreeder/common_imports.dart';
+import 'package:birdbreeder/core/genetics/inbreeding_calculator.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/widgets/bird_row.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
@@ -16,12 +17,17 @@ class BirdCageGroup extends StatelessWidget {
     required this.birds,
     super.key,
     this.onTapBird,
+    this.inbreedingFor,
   });
 
   final Cage? cage;
   final String cageName;
   final List<Bird> birds;
   final void Function(Bird bird)? onTapBird;
+
+  /// Inbreeding with the partner being chosen, per bird; see
+  /// [BirdRow.inbreeding].
+  final InbreedingResult? Function(Bird bird)? inbreedingFor;
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +60,7 @@ class BirdCageGroup extends StatelessWidget {
               bird: bird,
               isLast: i == birds.length - 1,
               onTap: onTapBird == null ? null : () => onTapBird!(bird),
+              inbreeding: inbreedingFor?.call(bird),
             ),
         ],
       ),

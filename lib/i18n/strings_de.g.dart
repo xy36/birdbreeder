@@ -827,6 +827,9 @@ class TranslationsInbreedingDe {
 
   /// de: 'Trotzdem anlegen'
   String get proceed_anyway => 'Trotzdem anlegen';
+
+  /// de: 'Farbig markiert: Inzucht der Nachzucht mit {{partner}}'
+  String picker_hint({required Object Partner}) => 'Farbig markiert: Inzucht der Nachzucht mit ${Partner}';
 }
 
 // Path: bird
