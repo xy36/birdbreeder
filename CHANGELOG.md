@@ -5,36 +5,27 @@
 
 ### Features
 
-* "Nest" look, breeding calendar, pedigree preview and cage cards ([ba512c1](https://github.com/xy36/birdbreeder/commit/ba512c1775a0752a28ba747b0c686583106d8b3a))
 * "Nest" look, breeding calendar, pedigree preview and cage cards ([46722e3](https://github.com/xy36/birdbreeder/commit/46722e30994738313a4225276271f06a312dd333))
 * **birds:** bird row with color stripe and small photo ([2d40947](https://github.com/xy36/birdbreeder/commit/2d40947064bbe6e0d1998a0b5368b48fdd81c9d1))
 * **birds:** color variety as a small box on the avatar ([792ae0e](https://github.com/xy36/birdbreeder/commit/792ae0e8990d550c0a5e70f7dc87a7e7dbce394a))
 * **birds:** read-only bird profile, edit sheets and origin-first create ([3636b95](https://github.com/xy36/birdbreeder/commit/3636b95f4b8c32e65ff501e3f6f5cee0f7f4256e))
-* **birds:** show the sex next to the ring number ([8c484b0](https://github.com/xy36/birdbreeder/commit/8c484b00326a3c71c7cf23564ad3cae7ae434832))
 * **birds:** show the sex next to the ring number ([532520a](https://github.com/xy36/birdbreeder/commit/532520a7ce6032c002316cb7a31d8a14d697d163))
 * **branding:** feather app icon and moss splash screen ([c67619b](https://github.com/xy36/birdbreeder/commit/c67619b2f3aa8cdd009c2f103201ccc8724d98b8))
 * **breedings:** sliding header on the breeding pair page; one header for all lists ([3baf999](https://github.com/xy36/birdbreeder/commit/3baf999836acd98c2d0d3f514434f0411daf5abc))
 * **contacts:** header slides away while scrolling, like the other lists ([3196361](https://github.com/xy36/birdbreeder/commit/3196361f1358bffcd874be745c10be3ab286c8d1))
-* **dev:** load a complete demo stock from the account page ([8eea815](https://github.com/xy36/birdbreeder/commit/8eea815258f218e1738455a6d2cc405b3ce4a0b3))
 * **dev:** load a complete demo stock from the account page ([0c0fc89](https://github.com/xy36/birdbreeder/commit/0c0fc896ca0005e2eef3b3999e3c1f3029b6dc64))
 * redesign navigation and unify list, filter and form styling ([271d0b0](https://github.com/xy36/birdbreeder/commit/271d0b0c6c9b49b52ad52b4e9e1f69a9a1255f02))
-* **theme:** one muted color per meaning ([cf7a116](https://github.com/xy36/birdbreeder/commit/cf7a11694a77566f6eb64045e367665d8dbf98b8))
 * **theme:** one muted color per meaning ([5503255](https://github.com/xy36/birdbreeder/commit/550325567f05b5d9d7e626f477992f60188a47b2))
 * **ui:** headers slide away while scrolling and return on scroll up ([5680471](https://github.com/xy36/birdbreeder/commit/568047114ac092c44521e699fb29fd1ae9aeaa12))
-* **ui:** one search-and-add capsule on every list page ([b3e37b9](https://github.com/xy36/birdbreeder/commit/b3e37b9009ab33ff2f3d5a5070dfccdc1f73860a))
 * **ui:** one search-and-add capsule on every list page ([2f7c889](https://github.com/xy36/birdbreeder/commit/2f7c8898a317ece21dad4e0a5b672dae7d9c1e01))
 * **ui:** Phosphor icons throughout the app ([ee25dfc](https://github.com/xy36/birdbreeder/commit/ee25dfc17966bda3d6ad6e4121f8ecbbb1519d08))
 
 
 ### Bug Fixes
 
-* address findings from a full emulator walkthrough ([8f5e190](https://github.com/xy36/birdbreeder/commit/8f5e190db050abf5d198b6d6659326318f317feb))
 * address findings from a full emulator walkthrough ([5279d58](https://github.com/xy36/birdbreeder/commit/5279d58a630132ae0e330b331884ab90ae6dc932))
-* **backup:** keep photos of local snapshots and harden restore ([2d7a4cf](https://github.com/xy36/birdbreeder/commit/2d7a4cfc7f6f692df6cafa3f059dbf1a5ba81a2b))
 * **backup:** keep photos of local snapshots and harden restore ([d067cf7](https://github.com/xy36/birdbreeder/commit/d067cf7a52b70daba71391034a9b2cbd4d7cf612))
-* **backup:** stop the reminder from firing on fresh installs ([e4e1573](https://github.com/xy36/birdbreeder/commit/e4e1573ce3fe3b514ae4d7dc12283a9046b7961f))
 * **backup:** stop the reminder from firing on fresh installs ([1491e8b](https://github.com/xy36/birdbreeder/commit/1491e8be41fda565e15f07c562ff0aec078f3e2f))
-* **birds:** default new birds to the app user in local mode ([33e9044](https://github.com/xy36/birdbreeder/commit/33e90447868ee02c9105fdf8f9024df410841ff9))
 * **birds:** default new birds to the app user in local mode ([b3de3df](https://github.com/xy36/birdbreeder/commit/b3de3df1a74366aca1ed97b0c4e9477097bdf9a2))
 * polish the redesign after device checks ([76e05db](https://github.com/xy36/birdbreeder/commit/76e05db77399e956f415da15d5e7d4b572f50d1f))
 
