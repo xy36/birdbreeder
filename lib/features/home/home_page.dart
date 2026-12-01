@@ -11,6 +11,7 @@ import 'package:birdbreeder/models/breeding/entity/breeding_pair.dart';
 import 'package:birdbreeder/models/routing/menu_pages.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
@@ -34,49 +35,55 @@ class HomePage extends StatelessWidget {
         summary.expectedHatches.isNotEmpty || summary.runningBroods.isNotEmpty;
 
     return Scaffold(
-      appBar: SharedAppBarWithDrawer(
-        title: context.tr.menu.home.title,
-        actions: [
-          IconButton(
-            tooltip: context.tr.calendar.title,
-            icon: const Icon(AppIcons.eventOutlined),
-            onPressed: () => _openCalendar(context),
-          ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-        children: [
-          _Hero(
-            firstName: resources.contacts.appUser?.firstName,
-            hatchesThisWeek: summary.hatchesThisWeek,
-          ),
-          const SizedBox(height: 20),
-          if (!hasBroods) ...[
-            const _NoBroodsCard(),
-            const SizedBox(height: 20),
-          ],
-          if (summary.expectedHatches.isNotEmpty) ...[
-            _SectionHeader(
-              icon: AppIcons.hatchExpected,
-              label: context.tr.home.hatches.title,
-              action: context.tr.home.hatches.calendar,
-              onAction: () => _openCalendar(context),
+      body: FloatingHeaderScrollView(
+        header: SharedAppBarWithDrawer(
+          title: context.tr.menu.home.title,
+          actions: [
+            IconButton(
+              tooltip: context.tr.calendar.title,
+              icon: const Icon(AppIcons.eventOutlined),
+              onPressed: () => _openCalendar(context),
             ),
-            _HatchStrip(hatches: summary.expectedHatches),
-            const SizedBox(height: 20),
           ],
-          if (summary.runningBroods.isNotEmpty) ...[
-            _SectionHeader(
-              icon: AppIcons.menuBreedings,
-              label: context.tr.home.broods.title,
+        ),
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+            sliver: SliverList.list(
+              children: [
+                _Hero(
+                  firstName: resources.contacts.appUser?.firstName,
+                  hatchesThisWeek: summary.hatchesThisWeek,
+                ),
+                const SizedBox(height: 20),
+                if (!hasBroods) ...[
+                  const _NoBroodsCard(),
+                  const SizedBox(height: 20),
+                ],
+                if (summary.expectedHatches.isNotEmpty) ...[
+                  _SectionHeader(
+                    icon: AppIcons.hatchExpected,
+                    label: context.tr.home.hatches.title,
+                    action: context.tr.home.hatches.calendar,
+                    onAction: () => _openCalendar(context),
+                  ),
+                  _HatchStrip(hatches: summary.expectedHatches),
+                  const SizedBox(height: 20),
+                ],
+                if (summary.runningBroods.isNotEmpty) ...[
+                  _SectionHeader(
+                    icon: AppIcons.menuBreedings,
+                    label: context.tr.home.broods.title,
+                  ),
+                  _BroodList(broods: summary.runningBroods),
+                  const SizedBox(height: 20),
+                ],
+                const _QuickActions(),
+                const SizedBox(height: 20),
+                _StatGrid(summary: summary),
+              ],
             ),
-            _BroodList(broods: summary.runningBroods),
-            const SizedBox(height: 20),
-          ],
-          const _QuickActions(),
-          const SizedBox(height: 20),
-          _StatGrid(summary: summary),
+          ),
         ],
       ),
     );

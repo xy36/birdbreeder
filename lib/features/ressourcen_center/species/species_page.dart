@@ -44,8 +44,8 @@ class _SpeciesTabView extends StatelessWidget {
 
     final speciesTr = context.tr.species;
     return Scaffold(
-      appBar: SharedAppBarWithDrawer(title: speciesTr.title),
       body: OverviewScaffoldBody(
+        appBar: SharedAppBarWithDrawer(title: speciesTr.title),
         summary: OverviewSummary(
           total: species.length,
           label: speciesTr.title,

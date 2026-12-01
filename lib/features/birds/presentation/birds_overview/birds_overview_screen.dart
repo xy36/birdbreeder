@@ -25,6 +25,7 @@ import 'package:birdbreeder/shared/utils/natural_compare.dart';
 import 'package:birdbreeder/shared/widgets/bird_breeder_wrapper.dart';
 import 'package:birdbreeder/shared/widgets/bottom_search_bar.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
+import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 import 'package:birdbreeder/shared/widgets/sort_chip.dart';
 
 enum BirdOverviewMode {
@@ -122,25 +123,6 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: SharedAppBarWithDrawer(
-        title: context.tr.birds.title,
-        hideMenuButton: widget.mode == BirdOverviewMode.picker,
-        actions: [
-          IconButton(
-            icon: Icon(_grouped ? AppIcons.list : AppIcons.cageAviary),
-            tooltip: _grouped
-                ? context.tr.birds.overview.view_list
-                : context.tr.birds.overview.view_grouped,
-            onPressed: () => setState(() => _grouped = !_grouped),
-          ),
-          if (widget.mode == BirdOverviewMode.viewer)
-            IconButton(
-              icon: const Icon(AppIcons.export),
-              tooltip: context.tr.export.title,
-              onPressed: () => unawaited(exportBirds()),
-            ),
-        ],
-      ),
       body: BlocListener<BirdBreederCubit, BirdBreederState>(
         listener: (context, state) {
           final appUserId = state.birdBreederResources.contacts.appUser?.id;
@@ -149,77 +131,44 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
           }
         },
         child: BirdBreederWrapper(
-          child: Column(
-            children: [
-              const BirdFilterBar(),
-              Expanded(
-                child: BlocBuilder<BirdBreederCubit, BirdBreederState>(
-                  builder: (context, state) {
-                    return BlocBuilder<BirdsFilterCubit, BirdFilter>(
-                      builder: (context, filter) {
-                        final birds = state.birdBreederResources.birds;
+          child: BlocBuilder<BirdBreederCubit, BirdBreederState>(
+            builder: (context, state) {
+              return BlocBuilder<BirdsFilterCubit, BirdFilter>(
+                builder: (context, filter) {
+                  final birds = state.birdBreederResources.birds;
+                  final list =
+                      context.watch<BirdsFilterCubit>().filterBirds(birds);
+                  context.read<BirdSearchCubit>().setItems(list);
 
-                        final list = context
-                            .watch<BirdsFilterCubit>()
-                            .filterBirds(birds);
-                        context.read<BirdSearchCubit>().setItems(list);
-
-                        return BlocBuilder<BirdSearchCubit, Query>(
-                          builder: (context, _) {
-                            final searchedBirds =
-                                context.read<BirdSearchCubit>().searchedItems;
-                            final groups = _groupByCage(searchedBirds);
-                            final forSale = searchedBirds
-                                .where(
-                                  (b) =>
-                                      b.saleStatus == SaleStatus.listed &&
-                                      b.askingPrice != null,
-                                )
-                                .length;
-
-                            return Column(
-                              children: [
-                                BirdsRosterSummary(
-                                  total: searchedBirds.length,
-                                  cageCount: groups
-                                      .where((g) => g.cage != null)
-                                      .length,
-                                  forSale: forSale,
-                                  trailing: SortChip<BirdSort>(
-                                    current: filter.sort ?? BirdSort.updated,
-                                    ascending: filter.sortAscending,
-                                    options: BirdSort.values,
-                                    labelFor: (ctx, s) => s.getDisplayName(ctx),
-                                    onChanged: (s, asc) => context
-                                        .read<BirdsFilterCubit>()
-                                        .setSort(s, asc),
-                                  ),
-                                ),
-                                Expanded(
-                                  // A single "no cage" group adds a card
-                                  // around everything without grouping
-                                  // anything, so it falls back to the list.
-                                  child: (_grouped && !_onlyUncaged(groups)
-                                          ? _buildGroupedList(groups)
-                                          : _buildFlatList(searchedBirds))
-                                      .withRefresher(
-                                    onRefresh: () async {
-                                      await context
-                                          .read<BirdBreederCubit>()
-                                          .fetchBirds();
-                                    },
-                                  ),
-                                ),
-                              ],
-                            );
-                          },
-                        );
-                      },
-                    );
-                  },
-                ),
-              ),
-            ],
+                  return BlocBuilder<BirdSearchCubit, Query>(
+                    builder: (context, _) {
+                      final searchedBirds =
+                          context.read<BirdSearchCubit>().searchedItems;
+                      final groups = _groupByCage(searchedBirds);
+                      return FloatingHeaderScrollView(
+                        controller: widget.scrollController,
+                        header: _header(filter, searchedBirds, groups),
+                        slivers: [
+                          if (searchedBirds.isEmpty)
+                            _emptyList()
+                          // A single "no cage" group adds a card around
+                          // everything without grouping anything, so it
+                          // falls back to the list.
+                          else if (_grouped && !_onlyUncaged(groups))
+                            _groupedList(groups)
+                          else
+                            _flatList(searchedBirds),
+                        ],
+                      ).withRefresher(
+                        onRefresh: () async {
+                          await context.read<BirdBreederCubit>().fetchBirds();
+                        },
+                      );
+                    },
+                  );
+                },
+              );
+            },
           ),
         ),
       ),
@@ -236,11 +185,64 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
     );
   }
 
-  static const _physics =
-      AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics());
+  /// App bar, filters and roster summary, which slide away while scrolling.
+  Widget _header(
+    BirdFilter filter,
+    List<Bird> searchedBirds,
+    List<_CageGroup> groups,
+  ) {
+    final forSale = searchedBirds
+        .where(
+          (b) => b.saleStatus == SaleStatus.listed && b.askingPrice != null,
+        )
+        .length;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SharedAppBarWithDrawer(
+          title: context.tr.birds.title,
+          hideMenuButton: widget.mode == BirdOverviewMode.picker,
+          actions: [
+            IconButton(
+              icon: Icon(_grouped ? AppIcons.list : AppIcons.cageAviary),
+              tooltip: _grouped
+                  ? context.tr.birds.overview.view_list
+                  : context.tr.birds.overview.view_grouped,
+              onPressed: () => setState(() => _grouped = !_grouped),
+            ),
+            if (widget.mode == BirdOverviewMode.viewer)
+              IconButton(
+                icon: const Icon(AppIcons.export),
+                tooltip: context.tr.export.title,
+                onPressed: () => unawaited(exportBirds()),
+              ),
+          ],
+        ),
+        const BirdFilterBar(),
+        BirdsRosterSummary(
+          total: searchedBirds.length,
+          cageCount: groups.where((g) => g.cage != null).length,
+          forSale: forSale,
+          trailing: SortChip<BirdSort>(
+            current: filter.sort ?? BirdSort.updated,
+            ascending: filter.sortAscending,
+            options: BirdSort.values,
+            labelFor: (ctx, s) => s.getDisplayName(ctx),
+            onChanged: (s, asc) =>
+                context.read<BirdsFilterCubit>().setSort(s, asc),
+          ),
+        ),
+      ],
+    );
+  }
 
   static bool _onlyUncaged(List<_CageGroup> groups) =>
       groups.length == 1 && groups.single.cage == null;
+
+  static const _listPadding = EdgeInsets.only(
+    top: 4,
+    bottom: BottomSearchBar.listPadding,
+  );
 
   /// Distinguishes "no birds yet" from "the filter hides every bird", and
   /// offers the action that fixes each.
@@ -254,81 +256,65 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
         .isNotEmpty;
     final filterCubit = context.read<BirdsFilterCubit>();
     final filterActive = filterCubit.state != filterCubit.defaultFilter;
-    return ListView(
-      physics: _physics,
-      controller: widget.scrollController,
-      children: [
-        if (hasBirds)
-          EmptyState(
-            icon: AppIcons.filterAltOff,
-            title: tr.empty,
-            message: tr.empty_filtered_message,
-            // Only offered when a filter is set; a search without hits is
-            // fixed in the search field, not here.
-            actionLabel: filterActive ? tr.reset_filter : null,
-            onAction: () => context.read<BirdsFilterCubit>().reset(),
-          )
-        else
-          EmptyState(
-            icon: AppIcons.menuBirds,
-            title: tr.empty_none_title,
-            message: tr.empty_none_message,
-            actionLabel: context.tr.home.actions.add_bird,
-            onAction: () => context.router.push(BirdRoute(bird: null)),
-          ),
-      ],
+    return SliverToBoxAdapter(
+      child: hasBirds
+          ? EmptyState(
+              icon: AppIcons.filterAltOff,
+              title: tr.empty,
+              message: tr.empty_filtered_message,
+              // Only offered when a filter is set; a search without hits is
+              // fixed in the search field, not here.
+              actionLabel: filterActive ? tr.reset_filter : null,
+              onAction: () => context.read<BirdsFilterCubit>().reset(),
+            )
+          : EmptyState(
+              icon: AppIcons.menuBirds,
+              title: tr.empty_none_title,
+              message: tr.empty_none_message,
+              actionLabel: context.tr.home.actions.add_bird,
+              onAction: () => context.router.push(BirdRoute(bird: null)),
+            ),
     );
   }
 
   /// Cage-grouped view: one [BirdCageGroup] card per cage.
-  Widget _buildGroupedList(List<_CageGroup> groups) {
-    if (groups.isEmpty) return _emptyList();
-
-    return ListView.builder(
-      physics: _physics,
-      controller: widget.scrollController,
-      padding: const EdgeInsets.only(
-        top: 4,
-        bottom: BottomSearchBar.listPadding,
+  Widget _groupedList(List<_CageGroup> groups) {
+    return SliverPadding(
+      padding: _listPadding,
+      sliver: SliverList.builder(
+        itemCount: groups.length,
+        itemBuilder: (context, i) {
+          final group = groups[i];
+          return BirdCageGroup(
+            cage: group.cage,
+            cageName: group.name,
+            birds: group.birds,
+            onTapBird: onTapBird,
+          );
+        },
       ),
-      itemCount: groups.length,
-      itemBuilder: (context, i) {
-        final group = groups[i];
-        return BirdCageGroup(
-          cage: group.cage,
-          cageName: group.name,
-          birds: group.birds,
-          onTapBird: onTapBird,
-        );
-      },
     );
   }
 
   /// Flat view: all birds in a single full-width list, no cage grouping.
-  Widget _buildFlatList(List<Bird> birds) {
-    if (birds.isEmpty) return _emptyList();
-
+  Widget _flatList(List<Bird> birds) {
     final cs = Theme.of(context).colorScheme;
-
-    return ListView.builder(
-      physics: _physics,
-      controller: widget.scrollController,
-      padding: const EdgeInsets.only(
-        top: 4,
-        bottom: BottomSearchBar.listPadding,
+    return SliverPadding(
+      padding: _listPadding,
+      sliver: SliverList.builder(
+        itemCount: birds.length,
+        itemBuilder: (context, i) {
+          return ColoredBox(
+            color: cs.surface,
+            child: BirdRow(
+              bird: birds[i],
+              isLast: i == birds.length - 1,
+              showCage: true,
+              onTap: () => onTapBird(birds[i]),
+            ),
+          );
+        },
       ),
-      itemCount: birds.length,
-      itemBuilder: (context, i) {
-        return ColoredBox(
-          color: cs.surface,
-          child: BirdRow(
-            bird: birds[i],
-            isLast: i == birds.length - 1,
-            showCage: true,
-            onTap: () => onTapBird(birds[i]),
-          ),
-        );
-      },
     );
   }
 }

@@ -20,6 +20,7 @@ import 'package:birdbreeder/models/ressources/entity/bird_color.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/utils.dart';
+import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 import 'package:birdbreeder/shared/widgets/inbreeding_banner.dart';
 import 'package:birdbreeder/shared/widgets/navigate_back_button.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
@@ -76,30 +77,28 @@ class BreedingPairDetailsPage extends StatelessWidget {
             : null;
 
         return Scaffold(
-          appBar: AppBar(
-            title: Text(tr.breeding_pairs.title),
-            centerTitle: false,
-            leading: const NavigateBackButton(discardDialogEnabled: false),
-            actions: [BreedingPairActions.buildMenu(context, pair)],
-          ),
-          body: CustomScrollView(
-            physics: const AlwaysScrollableScrollPhysics(
-              parent: BouncingScrollPhysics(),
+          body: FloatingHeaderScrollView(
+            header: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AppBar(
+                  title: Text(tr.breeding_pairs.title),
+                  centerTitle: false,
+                  leading:
+                      const NavigateBackButton(discardDialogEnabled: false),
+                  actions: [BreedingPairActions.buildMenu(context, pair)],
+                ),
+                _IdentityHeader(
+                  pair: pair,
+                  totalBroods: broods.length,
+                  totalLaid: totalLaid,
+                  totalFertilized: totalFertilized,
+                  totalHatched: totalHatched,
+                  totalFledged: totalFledged,
+                ),
+              ],
             ),
             slivers: [
-              PinnedHeaderSliver(
-                child: Material(
-                  color: cs.surface,
-                  child: _IdentityHeader(
-                    pair: pair,
-                    totalBroods: broods.length,
-                    totalLaid: totalLaid,
-                    totalFertilized: totalFertilized,
-                    totalHatched: totalHatched,
-                    totalFledged: totalFledged,
-                  ),
-                ),
-              ),
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(12, 16, 12, 110),
                 sliver: SliverList(
