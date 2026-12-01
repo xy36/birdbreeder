@@ -102,6 +102,8 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsCalendarEn calendar = _TranslationsCalendarEn._(_root);
   @override
   late final _TranslationsRemindersEn reminders = _TranslationsRemindersEn._(_root);
+  @override
+  late final _TranslationsStatsEn stats = _TranslationsStatsEn._(_root);
 }
 
 // Path: app
@@ -1415,6 +1417,54 @@ class _TranslationsRemindersEn extends TranslationsRemindersDe {
   late final _TranslationsRemindersKindEn kind = _TranslationsRemindersKindEn._(_root);
   @override
   late final _TranslationsRemindersSettingsEn settings = _TranslationsRemindersSettingsEn._(_root);
+}
+
+// Path: stats
+class _TranslationsStatsEn extends TranslationsStatsDe {
+  _TranslationsStatsEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Breeding statistics';
+  @override
+  String get open => 'Open breeding statistics';
+  @override
+  late final _TranslationsStatsKpiEn kpi = _TranslationsStatsKpiEn._(_root);
+  @override
+  late final _TranslationsStatsRateEn rate = _TranslationsStatsRateEn._(_root);
+  @override
+  String get pairs => 'Pairs';
+  @override
+  String get seasons => 'Seasons';
+  @override
+  String per_clutch({required Object Value}) => '${Value} young per clutch';
+  @override
+  String clutches({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${Count} clutch',
+        other: '${Count} clutches',
+      );
+  @override
+  String eggs({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${Count} egg',
+        other: '${Count} eggs',
+      );
+  @override
+  String fledged({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${Count} fledged',
+        other: '${Count} fledged',
+      );
+  @override
+  String get explainer =>
+      'Rates only count eggs whose outcome is known. Eggs still being incubated and chicks still in the nest count once it is clear how they turned out. A hatched egg counts as fertile and a chick taken into the stock as fledged, even without a date entered.';
+  @override
+  late final _TranslationsStatsEmptyEn empty = _TranslationsStatsEmptyEn._(_root);
 }
 
 // Path: finances.categories
@@ -4058,6 +4108,57 @@ class _TranslationsRemindersSettingsEn extends TranslationsRemindersSettingsDe {
   String get later => 'One day later';
   @override
   String get permission_denied => 'Notifications are blocked for the app. Allow them in the system settings.';
+}
+
+// Path: stats.kpi
+class _TranslationsStatsKpiEn extends TranslationsStatsKpiDe {
+  _TranslationsStatsKpiEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get clutches => 'Clutches';
+  @override
+  String get laid => 'Eggs';
+  @override
+  String get hatched => 'Hatched';
+  @override
+  String get fledged => 'Fledged';
+}
+
+// Path: stats.rate
+class _TranslationsStatsRateEn extends TranslationsStatsRateDe {
+  _TranslationsStatsRateEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get fertility => 'Fertility';
+  @override
+  String get hatch => 'Hatching';
+  @override
+  String get rearing => 'Rearing';
+}
+
+// Path: stats.empty
+class _TranslationsStatsEmptyEn extends TranslationsStatsEmptyDe {
+  _TranslationsStatsEmptyEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'No clutches yet';
+  @override
+  String get body => 'Once broods with eggs are recorded, you can see here how successful your pairs are.';
 }
 
 // Path: finances.categories.filters

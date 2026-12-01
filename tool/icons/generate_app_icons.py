@@ -236,6 +236,7 @@ MAPPING = {
     'sort': 'sortAscending',
     'history': 'clockCounterClockwise',
     'calendarToday': 'calendar',
+    'stats': 'chartBar',
     'reminders': 'bell',
     'reminderCandling': 'flashlight',
 }

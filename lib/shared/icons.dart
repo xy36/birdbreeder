@@ -178,6 +178,7 @@ abstract final class AppIcons {
   static const IconData arrowDown = _Phosphor.arrowDown;
   static const IconData sort = _Phosphor.sortAscending;
   static const IconData history = _Phosphor.clockCounterClockwise;
+  static const IconData stats = _Phosphor.chartBar;
   static const IconData reminders = _Phosphor.bell;
   static const IconData reminderCandling = _Phosphor.flashlight;
 
@@ -236,6 +237,7 @@ abstract final class _Phosphor {
   static const caretDown = IconData(0xe136, fontFamily: 'PhosphorRegular');
   static const caretLeft = IconData(0xe138, fontFamily: 'PhosphorRegular');
   static const caretRight = IconData(0xe13a, fontFamily: 'PhosphorRegular');
+  static const chartBar = IconData(0xe150, fontFamily: 'PhosphorRegular');
   static const chartLine = IconData(0xe154, fontFamily: 'PhosphorRegular');
   static const chartLineUp = IconData(0xe156, fontFamily: 'PhosphorRegular');
   static const check = IconData(0xe182, fontFamily: 'PhosphorRegular');

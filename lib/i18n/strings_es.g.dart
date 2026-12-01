@@ -102,6 +102,8 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsCalendarEs calendar = _TranslationsCalendarEs._(_root);
   @override
   late final _TranslationsRemindersEs reminders = _TranslationsRemindersEs._(_root);
+  @override
+  late final _TranslationsStatsEs stats = _TranslationsStatsEs._(_root);
 }
 
 // Path: app
@@ -1416,6 +1418,54 @@ class _TranslationsRemindersEs extends TranslationsRemindersDe {
   late final _TranslationsRemindersKindEs kind = _TranslationsRemindersKindEs._(_root);
   @override
   late final _TranslationsRemindersSettingsEs settings = _TranslationsRemindersSettingsEs._(_root);
+}
+
+// Path: stats
+class _TranslationsStatsEs extends TranslationsStatsDe {
+  _TranslationsStatsEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Estadística de cría';
+  @override
+  String get open => 'Abrir estadística de cría';
+  @override
+  late final _TranslationsStatsKpiEs kpi = _TranslationsStatsKpiEs._(_root);
+  @override
+  late final _TranslationsStatsRateEs rate = _TranslationsStatsRateEs._(_root);
+  @override
+  String get pairs => 'Parejas';
+  @override
+  String get seasons => 'Temporadas';
+  @override
+  String per_clutch({required Object Value}) => '${Value} crías por puesta';
+  @override
+  String clutches({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        count,
+        one: '${Count} puesta',
+        other: '${Count} puestas',
+      );
+  @override
+  String eggs({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        count,
+        one: '${Count} huevo',
+        other: '${Count} huevos',
+      );
+  @override
+  String fledged({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        count,
+        one: '${Count} volantón',
+        other: '${Count} volantones',
+      );
+  @override
+  String get explainer =>
+      'Las tasas solo cuentan huevos cuyo resultado se conoce. Los huevos aún en incubación y los pollos aún en el nido cuentan cuando se sabe cómo terminan. Un huevo eclosionado cuenta como fértil y un pollo pasado al plantel como volantón, aunque no se haya anotado la fecha.';
+  @override
+  late final _TranslationsStatsEmptyEs empty = _TranslationsStatsEmptyEs._(_root);
 }
 
 // Path: finances.categories
@@ -4061,6 +4111,57 @@ class _TranslationsRemindersSettingsEs extends TranslationsRemindersSettingsDe {
   String get later => 'Un día después';
   @override
   String get permission_denied => 'Las notificaciones están bloqueadas para la app. Permítelas en los ajustes del sistema.';
+}
+
+// Path: stats.kpi
+class _TranslationsStatsKpiEs extends TranslationsStatsKpiDe {
+  _TranslationsStatsKpiEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get clutches => 'Puestas';
+  @override
+  String get laid => 'Huevos';
+  @override
+  String get hatched => 'Eclosionados';
+  @override
+  String get fledged => 'Volantones';
+}
+
+// Path: stats.rate
+class _TranslationsStatsRateEs extends TranslationsStatsRateDe {
+  _TranslationsStatsRateEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get fertility => 'Fertilidad';
+  @override
+  String get hatch => 'Eclosión';
+  @override
+  String get rearing => 'Crianza';
+}
+
+// Path: stats.empty
+class _TranslationsStatsEmptyEs extends TranslationsStatsEmptyDe {
+  _TranslationsStatsEmptyEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Aún no hay puestas';
+  @override
+  String get body => 'En cuanto registres crías con huevos, verás aquí el éxito de tus parejas.';
 }
 
 // Path: finances.categories.filters

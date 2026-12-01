@@ -1610,5 +1610,40 @@
             "later": "Un jour plus tard",
             "permission_denied": "Les notifications sont bloquées pour l'app. Autorise-les dans les réglages du système."
         }
+    },
+    "stats": {
+        "title": "Statistiques d'élevage",
+        "open": "Ouvrir les statistiques d'élevage",
+        "kpi": {
+            "clutches": "Pontes",
+            "laid": "Œufs",
+            "hatched": "Éclos",
+            "fledged": "Envolés"
+        },
+        "rate": {
+            "fertility": "Fécondité",
+            "hatch": "Éclosion",
+            "rearing": "Élevage"
+        },
+        "pairs": "Couples",
+        "seasons": "Saisons",
+        "per_clutch": "{{value}} jeunes par ponte",
+        "clutches(param=count)": {
+            "one": "{{count}} ponte",
+            "other": "{{count}} pontes"
+        },
+        "eggs(param=count)": {
+            "one": "{{count}} œuf",
+            "other": "{{count}} œufs"
+        },
+        "fledged(param=count)": {
+            "one": "{{count}} envolé",
+            "other": "{{count}} envolés"
+        },
+        "explainer": "Les taux ne comptent que les œufs dont l'issue est connue. Les œufs encore en incubation et les poussins encore au nid comptent dès que l'issue est claire. Un œuf éclos compte comme fécond et un poussin repris dans l'effectif comme envolé, même sans date saisie.",
+        "empty": {
+            "title": "Pas encore de ponte",
+            "body": "Dès que des nichées avec des œufs sont saisies, tu vois ici la réussite de tes couples."
+        }
     }
 }

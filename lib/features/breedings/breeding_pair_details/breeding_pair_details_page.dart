@@ -8,6 +8,8 @@ import 'package:birdbreeder/core/extensions/generic_join.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/breedings/breeding_pair_details/broods_tab/add_brood_sheet.dart';
 import 'package:birdbreeder/features/breedings/shared/mini_stats.dart';
+import 'package:birdbreeder/features/breedings/stats/domain/breeding_stats.dart';
+import 'package:birdbreeder/features/breedings/stats/widgets/tally_rates.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/models/breeding/breeding_pair_actions.dart';
 import 'package:birdbreeder/models/breeding/brood_actions.dart';
@@ -69,6 +71,7 @@ class BreedingPairDetailsPage extends StatelessWidget {
           (b) => b.status == BroodStatus.active,
         );
         final history = broods.where((b) => b != currentBrood).toList();
+        final seasons = BreedingStats.from(res).seasonsOf(pair.id);
 
         final father = pair.fatherResolved;
         final mother = pair.motherResolved;
@@ -150,6 +153,19 @@ class BreedingPairDetailsPage extends StatelessWidget {
                         ),
                         const SizedBox(height: 8),
                       ],
+                    if (seasons.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      _SectionLabel(
+                        icon: AppIcons.stats,
+                        label: tr.stats.seasons,
+                        accent: cs.onSurfaceVariant,
+                      ),
+                      const SizedBox(height: 8),
+                      for (final season in seasons) ...[
+                        _SeasonCard(season: season),
+                        const SizedBox(height: 8),
+                      ],
+                    ],
                   ]),
                 ),
               ),
@@ -1033,6 +1049,60 @@ class _StatusBadge extends StatelessWidget {
           fontWeight: FontWeight.w700,
           letterSpacing: 0.5,
           color: cs.onSurfaceVariant,
+        ),
+      ),
+    );
+  }
+}
+
+/// One season of this pair: clutches, eggs and young, then the rates.
+class _SeasonCard extends StatelessWidget {
+  const _SeasonCard({required this.season});
+
+  final SeasonResult season;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final tr = context.tr.stats;
+    final tally = season.tally;
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Text(
+                  '${season.year}',
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    '${tr.clutches(count: tally.clutches, Count: tally.clutches)}'
+                    ' · ${tr.eggs(count: tally.laid, Count: tally.laid)}',
+                    style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+                  ),
+                ),
+                Text(
+                  tr.fledged(count: tally.fledged, Count: tally.fledged),
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: cs.primary,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            TallyRates(tally: tally),
+          ],
         ),
       ),
     );

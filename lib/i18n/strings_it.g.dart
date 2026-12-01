@@ -102,6 +102,8 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsCalendarIt calendar = _TranslationsCalendarIt._(_root);
   @override
   late final _TranslationsRemindersIt reminders = _TranslationsRemindersIt._(_root);
+  @override
+  late final _TranslationsStatsIt stats = _TranslationsStatsIt._(_root);
 }
 
 // Path: app
@@ -1415,6 +1417,54 @@ class _TranslationsRemindersIt extends TranslationsRemindersDe {
   late final _TranslationsRemindersKindIt kind = _TranslationsRemindersKindIt._(_root);
   @override
   late final _TranslationsRemindersSettingsIt settings = _TranslationsRemindersSettingsIt._(_root);
+}
+
+// Path: stats
+class _TranslationsStatsIt extends TranslationsStatsDe {
+  _TranslationsStatsIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Statistiche di allevamento';
+  @override
+  String get open => 'Apri statistiche di allevamento';
+  @override
+  late final _TranslationsStatsKpiIt kpi = _TranslationsStatsKpiIt._(_root);
+  @override
+  late final _TranslationsStatsRateIt rate = _TranslationsStatsRateIt._(_root);
+  @override
+  String get pairs => 'Coppie';
+  @override
+  String get seasons => 'Stagioni';
+  @override
+  String per_clutch({required Object Value}) => '${Value} piccoli per covata';
+  @override
+  String clutches({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(
+        count,
+        one: '${Count} covata',
+        other: '${Count} covate',
+      );
+  @override
+  String eggs({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(
+        count,
+        one: '${Count} uovo',
+        other: '${Count} uova',
+      );
+  @override
+  String fledged({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(
+        count,
+        one: '${Count} involato',
+        other: '${Count} involati',
+      );
+  @override
+  String get explainer =>
+      'Le percentuali contano solo le uova con esito noto. Le uova ancora in cova e i pulli ancora nel nido contano quando l\'esito è chiaro. Un uovo schiuso conta come fertile e un pullo passato in allevamento come involato, anche senza data inserita.';
+  @override
+  late final _TranslationsStatsEmptyIt empty = _TranslationsStatsEmptyIt._(_root);
 }
 
 // Path: finances.categories
@@ -4062,6 +4112,57 @@ class _TranslationsRemindersSettingsIt extends TranslationsRemindersSettingsDe {
   String get later => 'Un giorno dopo';
   @override
   String get permission_denied => 'Le notifiche sono bloccate per l\'app. Consentile nelle impostazioni di sistema.';
+}
+
+// Path: stats.kpi
+class _TranslationsStatsKpiIt extends TranslationsStatsKpiDe {
+  _TranslationsStatsKpiIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get clutches => 'Covate';
+  @override
+  String get laid => 'Uova';
+  @override
+  String get hatched => 'Schiusi';
+  @override
+  String get fledged => 'Involati';
+}
+
+// Path: stats.rate
+class _TranslationsStatsRateIt extends TranslationsStatsRateDe {
+  _TranslationsStatsRateIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get fertility => 'Fertilità';
+  @override
+  String get hatch => 'Schiusa';
+  @override
+  String get rearing => 'Svezzamento';
+}
+
+// Path: stats.empty
+class _TranslationsStatsEmptyIt extends TranslationsStatsEmptyDe {
+  _TranslationsStatsEmptyIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Ancora nessuna covata';
+  @override
+  String get body => 'Appena registri covate con uova, qui vedi il successo delle tue coppie.';
 }
 
 // Path: finances.categories.filters
