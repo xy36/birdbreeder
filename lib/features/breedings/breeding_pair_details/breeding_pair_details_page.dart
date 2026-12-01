@@ -24,6 +24,7 @@ import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/utils.dart';
 import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 import 'package:birdbreeder/shared/widgets/inbreeding_banner.dart';
+import 'package:birdbreeder/shared/widgets/inbreeding_details_sheet.dart';
 import 'package:birdbreeder/shared/widgets/navigate_back_button.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
@@ -107,7 +108,10 @@ class BreedingPairDetailsPage extends StatelessWidget {
                 sliver: SliverList(
                   delegate: SliverChildListDelegate([
                     if (inbreeding != null && inbreeding.hasInbreeding) ...[
-                      InbreedingBanner(result: inbreeding),
+                      InbreedingBanner(
+                        result: inbreeding,
+                        onTap: () => showInbreedingDetails(context, inbreeding),
+                      ),
                       const SizedBox(height: 14),
                     ],
                     if (currentBrood != null) ...[

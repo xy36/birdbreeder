@@ -747,6 +747,8 @@ class _TranslationsInbreedingIt extends TranslationsInbreedingDe {
       'L\'accoppiamento di questi uccelli produce un coefficiente di consanguineità di ${Percent} (${Severity}). Creare comunque?';
   @override
   String get proceed_anyway => 'Crea comunque';
+  @override
+  String picker_hint({required Object Partner}) => 'Evidenziato: consanguineità della prole con ${Partner}';
 }
 
 // Path: bird

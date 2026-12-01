@@ -747,6 +747,8 @@ class _TranslationsInbreedingEn extends TranslationsInbreedingDe {
       'Pairing these birds results in an inbreeding coefficient of ${Percent} (${Severity}). Create anyway?';
   @override
   String get proceed_anyway => 'Create anyway';
+  @override
+  String picker_hint({required Object Partner}) => 'Highlighted: inbreeding of offspring with ${Partner}';
 }
 
 // Path: bird

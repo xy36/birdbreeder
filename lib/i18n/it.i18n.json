@@ -716,7 +716,8 @@
         "banner_label": "Coefficiente di consanguineità: {{percent}}",
         "pair_warning_title": "Avviso di consanguineità",
         "pair_warning_body": "L'accoppiamento di questi uccelli produce un coefficiente di consanguineità di {{percent}} ({{severity}}). Creare comunque?",
-        "proceed_anyway": "Crea comunque"
+        "proceed_anyway": "Crea comunque",
+        "picker_hint": "Evidenziato: consanguineità della prole con {{partner}}"
     },
     "bird": {
         "title": "Uccello",

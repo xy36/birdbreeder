@@ -716,7 +716,8 @@
         "banner_label": "Inbreeding coefficient: {{percent}}",
         "pair_warning_title": "Inbreeding warning",
         "pair_warning_body": "Pairing these birds results in an inbreeding coefficient of {{percent}} ({{severity}}). Create anyway?",
-        "proceed_anyway": "Create anyway"
+        "proceed_anyway": "Create anyway",
+        "picker_hint": "Highlighted: inbreeding of offspring with {{partner}}"
     },
     "bird": {
         "title": "Bird",

@@ -716,7 +716,8 @@
         "banner_label": "Inteeltcoëfficiënt: {{percent}}",
         "pair_warning_title": "Inteeltwaarschuwing",
         "pair_warning_body": "Het koppelen van deze vogels geeft een inteeltcoëfficiënt van {{percent}} ({{severity}}). Toch aanmaken?",
-        "proceed_anyway": "Toch aanmaken"
+        "proceed_anyway": "Toch aanmaken",
+        "picker_hint": "Gemarkeerd: inteelt van de jongen met {{partner}}"
     },
     "bird": {
         "title": "Vogel",
