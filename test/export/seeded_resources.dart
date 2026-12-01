@@ -8,6 +8,7 @@ import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/models/egg/entity/egg.dart';
 import 'package:birdbreeder/models/finance/entity/finance.dart';
 import 'package:birdbreeder/models/finance/entity/finance_category.dart';
+import 'package:birdbreeder/models/health/entity/health_record.dart';
 import 'package:birdbreeder/models/ressources/entity/bird_color.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/models/ressources/entity/species.dart';
@@ -48,6 +49,7 @@ class _SeededBirdBreederCubit extends BirdBreederCubit {
           _UnusedRepository<Finance>(),
           _UnusedRepository<FinanceCategory>(),
           _UnusedRepository<BirdImage>(),
+          _UnusedRepository<HealthRecord>(),
         );
 
   final BirdBreederResources _resources;

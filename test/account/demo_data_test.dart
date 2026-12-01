@@ -49,6 +49,9 @@ void main() {
       expect(categoryIds, contains(finance.categoryId));
       expect(birdIds, containsAll(_present([finance.birdId])));
     }
+    for (final record in data.healthRecords) {
+      expect(birdIds, contains(record.birdId));
+    }
   });
 
   test('ids are unique and carry the prefix', () {
@@ -63,6 +66,7 @@ void main() {
       ...data.eggs.map((e) => e.id),
       ...data.financeCategories.map((e) => e.id),
       ...data.finances.map((e) => e.id),
+      ...data.healthRecords.map((e) => e.id),
     ];
     expect(ids.toSet(), hasLength(ids.length));
     expect(ids.every((id) => id.startsWith('x')), isTrue);

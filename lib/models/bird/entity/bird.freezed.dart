@@ -31,7 +31,10 @@ mixin _$Bird {
   DateTime? get hatchedAt;
   DateTime? get fledgedAt;
   DateTime? get bornAt;
-  DateTime? get diedAt; // Commerce
+  DateTime? get diedAt;
+
+  /// What the bird died of, if known. Only meaningful with [diedAt].
+  String? get deathCause; // Commerce
   SaleStatus get saleStatus;
   DateTime? get listedAt;
   DateTime? get soldAt;
@@ -84,6 +87,8 @@ mixin _$Bird {
                 other.fledgedAt == fledgedAt) &&
             (identical(other.bornAt, bornAt) || other.bornAt == bornAt) &&
             (identical(other.diedAt, diedAt) || other.diedAt == diedAt) &&
+            (identical(other.deathCause, deathCause) ||
+                other.deathCause == deathCause) &&
             (identical(other.saleStatus, saleStatus) ||
                 other.saleStatus == saleStatus) &&
             (identical(other.listedAt, listedAt) ||
@@ -128,6 +133,7 @@ mixin _$Bird {
         fledgedAt,
         bornAt,
         diedAt,
+        deathCause,
         saleStatus,
         listedAt,
         soldAt,
@@ -143,7 +149,7 @@ mixin _$Bird {
 
   @override
   String toString() {
-    return 'Bird(id: $id, created: $created, updated: $updated, ringNumber: $ringNumber, speciesId: $speciesId, colorId: $colorId, ownerId: $ownerId, breederId: $breederId, sex: $sex, fatherId: $fatherId, motherId: $motherId, cageId: $cageId, broodId: $broodId, laidAt: $laidAt, hatchedAt: $hatchedAt, fledgedAt: $fledgedAt, bornAt: $bornAt, diedAt: $diedAt, saleStatus: $saleStatus, listedAt: $listedAt, soldAt: $soldAt, askingPrice: $askingPrice, finalPrice: $finalPrice, boughtAt: $boughtAt, boughtPrice: $boughtPrice, boughtFromId: $boughtFromId, soldToId: $soldToId, unknownLifecycle: $unknownLifecycle, notes: $notes)';
+    return 'Bird(id: $id, created: $created, updated: $updated, ringNumber: $ringNumber, speciesId: $speciesId, colorId: $colorId, ownerId: $ownerId, breederId: $breederId, sex: $sex, fatherId: $fatherId, motherId: $motherId, cageId: $cageId, broodId: $broodId, laidAt: $laidAt, hatchedAt: $hatchedAt, fledgedAt: $fledgedAt, bornAt: $bornAt, diedAt: $diedAt, deathCause: $deathCause, saleStatus: $saleStatus, listedAt: $listedAt, soldAt: $soldAt, askingPrice: $askingPrice, finalPrice: $finalPrice, boughtAt: $boughtAt, boughtPrice: $boughtPrice, boughtFromId: $boughtFromId, soldToId: $soldToId, unknownLifecycle: $unknownLifecycle, notes: $notes)';
   }
 }
 
@@ -171,6 +177,7 @@ abstract mixin class $BirdCopyWith<$Res> {
       DateTime? fledgedAt,
       DateTime? bornAt,
       DateTime? diedAt,
+      String? deathCause,
       SaleStatus saleStatus,
       DateTime? listedAt,
       DateTime? soldAt,
@@ -214,6 +221,7 @@ class _$BirdCopyWithImpl<$Res> implements $BirdCopyWith<$Res> {
     Object? fledgedAt = freezed,
     Object? bornAt = freezed,
     Object? diedAt = freezed,
+    Object? deathCause = freezed,
     Object? saleStatus = null,
     Object? listedAt = freezed,
     Object? soldAt = freezed,
@@ -299,6 +307,10 @@ class _$BirdCopyWithImpl<$Res> implements $BirdCopyWith<$Res> {
           ? _self.diedAt
           : diedAt // ignore: cast_nullable_to_non_nullable
               as DateTime?,
+      deathCause: freezed == deathCause
+          ? _self.deathCause
+          : deathCause // ignore: cast_nullable_to_non_nullable
+              as String?,
       saleStatus: null == saleStatus
           ? _self.saleStatus
           : saleStatus // ignore: cast_nullable_to_non_nullable
@@ -459,6 +471,7 @@ extension BirdPatterns on Bird {
             DateTime? fledgedAt,
             DateTime? bornAt,
             DateTime? diedAt,
+            String? deathCause,
             SaleStatus saleStatus,
             DateTime? listedAt,
             DateTime? soldAt,
@@ -495,6 +508,7 @@ extension BirdPatterns on Bird {
             _that.fledgedAt,
             _that.bornAt,
             _that.diedAt,
+            _that.deathCause,
             _that.saleStatus,
             _that.listedAt,
             _that.soldAt,
@@ -545,6 +559,7 @@ extension BirdPatterns on Bird {
             DateTime? fledgedAt,
             DateTime? bornAt,
             DateTime? diedAt,
+            String? deathCause,
             SaleStatus saleStatus,
             DateTime? listedAt,
             DateTime? soldAt,
@@ -580,6 +595,7 @@ extension BirdPatterns on Bird {
             _that.fledgedAt,
             _that.bornAt,
             _that.diedAt,
+            _that.deathCause,
             _that.saleStatus,
             _that.listedAt,
             _that.soldAt,
@@ -629,6 +645,7 @@ extension BirdPatterns on Bird {
             DateTime? fledgedAt,
             DateTime? bornAt,
             DateTime? diedAt,
+            String? deathCause,
             SaleStatus saleStatus,
             DateTime? listedAt,
             DateTime? soldAt,
@@ -664,6 +681,7 @@ extension BirdPatterns on Bird {
             _that.fledgedAt,
             _that.bornAt,
             _that.diedAt,
+            _that.deathCause,
             _that.saleStatus,
             _that.listedAt,
             _that.soldAt,
@@ -704,6 +722,7 @@ class _Bird extends Bird {
       this.fledgedAt,
       this.bornAt,
       this.diedAt,
+      this.deathCause,
       this.saleStatus = SaleStatus.notForSale,
       this.listedAt,
       this.soldAt,
@@ -760,6 +779,10 @@ class _Bird extends Bird {
   final DateTime? bornAt;
   @override
   final DateTime? diedAt;
+
+  /// What the bird died of, if known. Only meaningful with [diedAt].
+  @override
+  final String? deathCause;
 // Commerce
   @override
   @JsonKey()
@@ -832,6 +855,8 @@ class _Bird extends Bird {
                 other.fledgedAt == fledgedAt) &&
             (identical(other.bornAt, bornAt) || other.bornAt == bornAt) &&
             (identical(other.diedAt, diedAt) || other.diedAt == diedAt) &&
+            (identical(other.deathCause, deathCause) ||
+                other.deathCause == deathCause) &&
             (identical(other.saleStatus, saleStatus) ||
                 other.saleStatus == saleStatus) &&
             (identical(other.listedAt, listedAt) ||
@@ -876,6 +901,7 @@ class _Bird extends Bird {
         fledgedAt,
         bornAt,
         diedAt,
+        deathCause,
         saleStatus,
         listedAt,
         soldAt,
@@ -891,7 +917,7 @@ class _Bird extends Bird {
 
   @override
   String toString() {
-    return 'Bird(id: $id, created: $created, updated: $updated, ringNumber: $ringNumber, speciesId: $speciesId, colorId: $colorId, ownerId: $ownerId, breederId: $breederId, sex: $sex, fatherId: $fatherId, motherId: $motherId, cageId: $cageId, broodId: $broodId, laidAt: $laidAt, hatchedAt: $hatchedAt, fledgedAt: $fledgedAt, bornAt: $bornAt, diedAt: $diedAt, saleStatus: $saleStatus, listedAt: $listedAt, soldAt: $soldAt, askingPrice: $askingPrice, finalPrice: $finalPrice, boughtAt: $boughtAt, boughtPrice: $boughtPrice, boughtFromId: $boughtFromId, soldToId: $soldToId, unknownLifecycle: $unknownLifecycle, notes: $notes)';
+    return 'Bird(id: $id, created: $created, updated: $updated, ringNumber: $ringNumber, speciesId: $speciesId, colorId: $colorId, ownerId: $ownerId, breederId: $breederId, sex: $sex, fatherId: $fatherId, motherId: $motherId, cageId: $cageId, broodId: $broodId, laidAt: $laidAt, hatchedAt: $hatchedAt, fledgedAt: $fledgedAt, bornAt: $bornAt, diedAt: $diedAt, deathCause: $deathCause, saleStatus: $saleStatus, listedAt: $listedAt, soldAt: $soldAt, askingPrice: $askingPrice, finalPrice: $finalPrice, boughtAt: $boughtAt, boughtPrice: $boughtPrice, boughtFromId: $boughtFromId, soldToId: $soldToId, unknownLifecycle: $unknownLifecycle, notes: $notes)';
   }
 }
 
@@ -920,6 +946,7 @@ abstract mixin class _$BirdCopyWith<$Res> implements $BirdCopyWith<$Res> {
       DateTime? fledgedAt,
       DateTime? bornAt,
       DateTime? diedAt,
+      String? deathCause,
       SaleStatus saleStatus,
       DateTime? listedAt,
       DateTime? soldAt,
@@ -963,6 +990,7 @@ class __$BirdCopyWithImpl<$Res> implements _$BirdCopyWith<$Res> {
     Object? fledgedAt = freezed,
     Object? bornAt = freezed,
     Object? diedAt = freezed,
+    Object? deathCause = freezed,
     Object? saleStatus = null,
     Object? listedAt = freezed,
     Object? soldAt = freezed,
@@ -1048,6 +1076,10 @@ class __$BirdCopyWithImpl<$Res> implements _$BirdCopyWith<$Res> {
           ? _self.diedAt
           : diedAt // ignore: cast_nullable_to_non_nullable
               as DateTime?,
+      deathCause: freezed == deathCause
+          ? _self.deathCause
+          : deathCause // ignore: cast_nullable_to_non_nullable
+              as String?,
       saleStatus: null == saleStatus
           ? _self.saleStatus
           : saleStatus // ignore: cast_nullable_to_non_nullable

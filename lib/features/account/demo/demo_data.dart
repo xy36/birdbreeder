@@ -8,6 +8,7 @@ import 'package:birdbreeder/models/egg/entity/egg.dart';
 import 'package:birdbreeder/models/finance/entity/finance.dart';
 import 'package:birdbreeder/models/finance/entity/finance_category.dart';
 import 'package:birdbreeder/models/finance/finance_category_kind.dart';
+import 'package:birdbreeder/models/health/entity/health_record.dart';
 import 'package:birdbreeder/models/ressources/entity/bird_color.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/models/ressources/entity/species.dart';
@@ -49,6 +50,7 @@ class DemoData {
   final eggs = <Egg>[];
   final financeCategories = <FinanceCategory>[];
   final finances = <Finance>[];
+  final healthRecords = <HealthRecord>[];
 
   String _id(String key) => '$_prefix$key';
 
@@ -62,6 +64,7 @@ class DemoData {
     _addBirds();
     _addBreeding();
     _addFinances();
+    _addHealth();
   }
 
   void _addContacts() {
@@ -373,6 +376,7 @@ class DemoData {
         brood: 'r0',
       ).copyWith(
         diedAt: _ago(150),
+        deathCause: 'Atemwegsinfektion',
         notes: 'Nach kurzer Krankheit verstorben.',
       ),
       // Zebra finch pair.
@@ -605,6 +609,67 @@ class DemoData {
       booking('i1', 'gVerk', 40, 'Verkauf Kanarienhenne', 60, birdKey: 'b11'),
       booking('i2', 'gVerk', 55, 'Zebrafinken-Paar', 20),
       booking('i3', 'gVerk', 30, 'Wellensittich-Hahn', 2),
+    ]);
+  }
+
+  /// Weighings of the breeding cock, a deworming course running right now,
+  /// vaccinations, a cold and routine care.
+  void _addHealth() {
+    HealthRecord entry(
+      String key,
+      String birdKey,
+      HealthRecordKind kind,
+      int daysAgo, {
+      String? name,
+      String? dose,
+      double? grams,
+      int? endsInDays,
+      String? notes,
+    }) =>
+        HealthRecord(
+          id: _id(key),
+          birdId: _id(birdKey),
+          kind: kind,
+          date: _ago(daysAgo),
+          name: name,
+          dose: dose,
+          weightGrams: grams,
+          endsAt: endsInDays == null ? null : _ago(-endsInDays),
+          notes: notes,
+        );
+    const weight = HealthRecordKind.weight;
+    healthRecords.addAll([
+      entry('h1', 'b5', weight, 120, grams: 23.4),
+      entry('h2', 'b5', weight, 90, grams: 24.1),
+      entry('h3', 'b5', weight, 60, grams: 24.8),
+      entry('h4', 'b5', weight, 30, grams: 24.2),
+      entry('h5', 'b5', weight, 2, grams: 25),
+      entry(
+        'h6',
+        'b6',
+        HealthRecordKind.medication,
+        2,
+        name: 'Entwurmung',
+        dose: '1 Tropfen in den Nacken',
+        endsInDays: 3,
+      ),
+      entry('h7', 'b6', weight, 2, grams: 22.6),
+      entry(
+        'h8',
+        'b1',
+        HealthRecordKind.vaccination,
+        200,
+        name: 'Pockenimpfung',
+      ),
+      entry(
+        'h9',
+        'b7',
+        HealthRecordKind.illness,
+        45,
+        name: 'Leichte Erkältung',
+        notes: 'Nach drei Tagen Rotlicht wieder fit.',
+      ),
+      entry('h10', 'b2', HealthRecordKind.care, 14, name: 'Krallen gekürzt'),
     ]);
   }
 }

@@ -1,6 +1,7 @@
 import 'package:awesome_extensions/awesome_extensions.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/status_and_life_cycle/fields/born_at_date_field.dart';
+import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/status_and_life_cycle/fields/death_cause_field.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/status_and_life_cycle/fields/died_at_date_field.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/status_and_life_cycle/fields/fledged_at_date_field.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/status_and_life_cycle/fields/hatched_at_date_field.dart';
@@ -50,6 +51,7 @@ class LifeStageSection extends StatelessWidget {
           duration: const Duration(milliseconds: 300),
         ),
         DiedAtDateField(bird: bird),
+        if (bird.diedAt != null) DeathCauseField(bird: bird),
       ],
     );
   }

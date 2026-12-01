@@ -1611,5 +1611,57 @@
             "later": "Einen Tag später",
             "permission_denied": "Benachrichtigungen sind für die App blockiert. Erlaube sie in den Systemeinstellungen."
         }
+    },
+    "health": {
+        "title": "Gesundheit",
+        "add": "Eintrag hinzufügen",
+        "new_entry": "Neuer Eintrag",
+        "edit_entry": "Eintrag bearbeiten",
+        "delete_title": "Eintrag löschen",
+        "all": "Alle",
+        "active_course": "Behandlung läuft",
+        "chart_title": "Gewichtsverlauf",
+        "chart_semantics": "Gewichtsverlauf aus {{count}} Wägungen, von {{from}} auf {{to}}",
+        "grams": "{{value}} g",
+        "change": "{{value}} g seit der letzten Wägung",
+        "until": "bis {{date}}",
+        "unit_grams": "g",
+        "entries(param=count)": {
+            "one": "{{count}} Eintrag",
+            "other": "{{count}} Einträge"
+        },
+        "kind": {
+            "weight": "Gewicht",
+            "medication": "Medikament",
+            "vaccination": "Impfung",
+            "illness": "Krankheit",
+            "care": "Pflege"
+        },
+        "field": {
+            "date": "Datum",
+            "weight": "Gewicht",
+            "weight_missing": "Bitte ein Gewicht eingeben.",
+            "name_medication": "Medikament",
+            "name_vaccination": "Impfstoff",
+            "name_illness": "Befund",
+            "name_care": "Maßnahme",
+            "name_missing": "Bitte ausfüllen.",
+            "dose": "Dosis",
+            "dose_hint": "z. B. 2 Tropfen ins Trinkwasser",
+            "ends_at": "Behandlung bis",
+            "single_dose": "Einmalige Gabe"
+        },
+        "card": {
+            "none": "Noch nichts erfasst. Tippe auf +, um Gewicht, Medikamente, Impfungen, Krankheiten oder Pflege festzuhalten.",
+            "weight": "Gewicht",
+            "vaccination": "Letzte Impfung",
+            "history": "Verlauf"
+        },
+        "empty": {
+            "title": "Noch keine Einträge",
+            "body": "Halte Gewicht, Medikamente, Impfungen, Krankheiten und Pflege fest, damit du den Verlauf im Blick hast."
+        },
+        "death_cause": "Todesursache",
+        "death_cause_hint": "z. B. Legenot, Infektion, unbekannt"
     }
 }

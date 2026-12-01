@@ -1611,5 +1611,57 @@
             "later": "Een dag later",
             "permission_denied": "Meldingen zijn geblokkeerd voor de app. Sta ze toe in de systeeminstellingen."
         }
+    },
+    "health": {
+        "title": "Gezondheid",
+        "add": "Invoer toevoegen",
+        "new_entry": "Nieuwe invoer",
+        "edit_entry": "Invoer bewerken",
+        "delete_title": "Invoer verwijderen",
+        "all": "Alle",
+        "active_course": "Behandeling loopt",
+        "chart_title": "Gewichtsverloop",
+        "chart_semantics": "Gewichtsverloop uit {{count}} wegingen, van {{from}} naar {{to}}",
+        "grams": "{{value}} g",
+        "change": "{{value}} g sinds de laatste weging",
+        "until": "tot {{date}}",
+        "unit_grams": "g",
+        "entries(param=count)": {
+            "one": "{{count}} invoer",
+            "other": "{{count}} invoeren"
+        },
+        "kind": {
+            "weight": "Gewicht",
+            "medication": "Medicijn",
+            "vaccination": "Vaccinatie",
+            "illness": "Ziekte",
+            "care": "Verzorging"
+        },
+        "field": {
+            "date": "Datum",
+            "weight": "Gewicht",
+            "weight_missing": "Vul een gewicht in.",
+            "name_medication": "Medicijn",
+            "name_vaccination": "Vaccin",
+            "name_illness": "Bevinding",
+            "name_care": "Maatregel",
+            "name_missing": "Vul dit veld in.",
+            "dose": "Dosis",
+            "dose_hint": "bijv. 2 druppels in het drinkwater",
+            "ends_at": "Behandeling tot",
+            "single_dose": "Eenmalige dosis"
+        },
+        "card": {
+            "none": "Nog niets vastgelegd. Tik op + om gewicht, medicijnen, vaccinaties, ziektes of verzorging te noteren.",
+            "weight": "Gewicht",
+            "vaccination": "Laatste vaccinatie",
+            "history": "Verloop"
+        },
+        "empty": {
+            "title": "Nog geen invoer",
+            "body": "Leg gewicht, medicijnen, vaccinaties, ziektes en verzorging vast, zodat je het verloop ziet."
+        },
+        "death_cause": "Doodsoorzaak",
+        "death_cause_hint": "bijv. legnood, infectie, onbekend"
     }
 }

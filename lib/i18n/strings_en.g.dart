@@ -102,6 +102,8 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsCalendarEn calendar = _TranslationsCalendarEn._(_root);
   @override
   late final _TranslationsRemindersEn reminders = _TranslationsRemindersEn._(_root);
+  @override
+  late final _TranslationsHealthEn health = _TranslationsHealthEn._(_root);
 }
 
 // Path: app
@@ -1417,6 +1419,62 @@ class _TranslationsRemindersEn extends TranslationsRemindersDe {
   late final _TranslationsRemindersKindEn kind = _TranslationsRemindersKindEn._(_root);
   @override
   late final _TranslationsRemindersSettingsEn settings = _TranslationsRemindersSettingsEn._(_root);
+}
+
+// Path: health
+class _TranslationsHealthEn extends TranslationsHealthDe {
+  _TranslationsHealthEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Health';
+  @override
+  String get add => 'Add entry';
+  @override
+  String get new_entry => 'New entry';
+  @override
+  String get edit_entry => 'Edit entry';
+  @override
+  String get delete_title => 'Delete entry';
+  @override
+  String get all => 'All';
+  @override
+  String get active_course => 'Treatment running';
+  @override
+  String get chart_title => 'Weight history';
+  @override
+  String chart_semantics({required Object Count, required Object From, required Object To}) =>
+      'Weight history from ${Count} weighings, from ${From} to ${To}';
+  @override
+  String grams({required Object Value}) => '${Value} g';
+  @override
+  String change({required Object Value}) => '${Value} g since last weighing';
+  @override
+  String until({required Object Date}) => 'until ${Date}';
+  @override
+  String get unit_grams => 'g';
+  @override
+  String entries({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${Count} entry',
+        other: '${Count} entries',
+      );
+  @override
+  late final _TranslationsHealthKindEn kind = _TranslationsHealthKindEn._(_root);
+  @override
+  late final _TranslationsHealthFieldEn field = _TranslationsHealthFieldEn._(_root);
+  @override
+  late final _TranslationsHealthCardEn card = _TranslationsHealthCardEn._(_root);
+  @override
+  late final _TranslationsHealthEmptyEn empty = _TranslationsHealthEmptyEn._(_root);
+  @override
+  String get death_cause => 'Cause of death';
+  @override
+  String get death_cause_hint => 'e.g. egg binding, infection, unknown';
 }
 
 // Path: finances.categories
@@ -4060,6 +4118,96 @@ class _TranslationsRemindersSettingsEn extends TranslationsRemindersSettingsDe {
   String get later => 'One day later';
   @override
   String get permission_denied => 'Notifications are blocked for the app. Allow them in the system settings.';
+}
+
+// Path: health.kind
+class _TranslationsHealthKindEn extends TranslationsHealthKindDe {
+  _TranslationsHealthKindEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get weight => 'Weight';
+  @override
+  String get medication => 'Medication';
+  @override
+  String get vaccination => 'Vaccination';
+  @override
+  String get illness => 'Illness';
+  @override
+  String get care => 'Care';
+}
+
+// Path: health.field
+class _TranslationsHealthFieldEn extends TranslationsHealthFieldDe {
+  _TranslationsHealthFieldEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get date => 'Date';
+  @override
+  String get weight => 'Weight';
+  @override
+  String get weight_missing => 'Please enter a weight.';
+  @override
+  String get name_medication => 'Medicine';
+  @override
+  String get name_vaccination => 'Vaccine';
+  @override
+  String get name_illness => 'Finding';
+  @override
+  String get name_care => 'Measure';
+  @override
+  String get name_missing => 'Please fill in.';
+  @override
+  String get dose => 'Dose';
+  @override
+  String get dose_hint => 'e.g. 2 drops in the drinking water';
+  @override
+  String get ends_at => 'Treatment until';
+  @override
+  String get single_dose => 'Single dose';
+}
+
+// Path: health.card
+class _TranslationsHealthCardEn extends TranslationsHealthCardDe {
+  _TranslationsHealthCardEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get none => 'Nothing recorded yet. Tap + to note weight, medication, vaccinations, illnesses or care.';
+  @override
+  String get weight => 'Weight';
+  @override
+  String get vaccination => 'Last vaccination';
+  @override
+  String get history => 'History';
+}
+
+// Path: health.empty
+class _TranslationsHealthEmptyEn extends TranslationsHealthEmptyDe {
+  _TranslationsHealthEmptyEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'No entries yet';
+  @override
+  String get body => 'Record weight, medication, vaccinations, illnesses and care to keep track of how your bird is doing.';
 }
 
 // Path: finances.categories.filters

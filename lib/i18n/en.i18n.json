@@ -1611,5 +1611,57 @@
             "later": "One day later",
             "permission_denied": "Notifications are blocked for the app. Allow them in the system settings."
         }
+    },
+    "health": {
+        "title": "Health",
+        "add": "Add entry",
+        "new_entry": "New entry",
+        "edit_entry": "Edit entry",
+        "delete_title": "Delete entry",
+        "all": "All",
+        "active_course": "Treatment running",
+        "chart_title": "Weight history",
+        "chart_semantics": "Weight history from {{count}} weighings, from {{from}} to {{to}}",
+        "grams": "{{value}} g",
+        "change": "{{value}} g since last weighing",
+        "until": "until {{date}}",
+        "unit_grams": "g",
+        "entries(param=count)": {
+            "one": "{{count}} entry",
+            "other": "{{count}} entries"
+        },
+        "kind": {
+            "weight": "Weight",
+            "medication": "Medication",
+            "vaccination": "Vaccination",
+            "illness": "Illness",
+            "care": "Care"
+        },
+        "field": {
+            "date": "Date",
+            "weight": "Weight",
+            "weight_missing": "Please enter a weight.",
+            "name_medication": "Medicine",
+            "name_vaccination": "Vaccine",
+            "name_illness": "Finding",
+            "name_care": "Measure",
+            "name_missing": "Please fill in.",
+            "dose": "Dose",
+            "dose_hint": "e.g. 2 drops in the drinking water",
+            "ends_at": "Treatment until",
+            "single_dose": "Single dose"
+        },
+        "card": {
+            "none": "Nothing recorded yet. Tap + to note weight, medication, vaccinations, illnesses or care.",
+            "weight": "Weight",
+            "vaccination": "Last vaccination",
+            "history": "History"
+        },
+        "empty": {
+            "title": "No entries yet",
+            "body": "Record weight, medication, vaccinations, illnesses and care to keep track of how your bird is doing."
+        },
+        "death_cause": "Cause of death",
+        "death_cause_hint": "e.g. egg binding, infection, unknown"
     }
 }

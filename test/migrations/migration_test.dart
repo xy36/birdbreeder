@@ -73,16 +73,24 @@ void main() {
     await verifier.migrateAndValidate(db, 7);
   });
 
+  test('migrating from v7 to v8 yields the expected schema', () async {
+    final connection = await verifier.startAt(7);
+    final db = AppDatabase.forTesting(connection);
+    addTearDown(db.close);
+
+    await verifier.migrateAndValidate(db, 8);
+  });
+
   // Restoring a backup writes its raw SQLite file over the live database, so
   // the next launch opens a file that may be several versions behind. These
   // cover the multi-step jumps `stepByStep` then has to make in one go.
-  for (final from in const [1, 2, 3, 4, 5]) {
-    test('restoring a v$from backup migrates all the way to v7', () async {
+  for (final from in const [1, 2, 3, 4, 5, 6]) {
+    test('restoring a v$from backup migrates all the way to v8', () async {
       final connection = await verifier.startAt(from);
       final db = AppDatabase.forTesting(connection);
       addTearDown(db.close);
 
-      await verifier.migrateAndValidate(db, 7);
+      await verifier.migrateAndValidate(db, 8);
     });
   }
 }

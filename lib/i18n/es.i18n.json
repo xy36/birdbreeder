@@ -1611,5 +1611,57 @@
             "later": "Un día después",
             "permission_denied": "Las notificaciones están bloqueadas para la app. Permítelas en los ajustes del sistema."
         }
+    },
+    "health": {
+        "title": "Salud",
+        "add": "Añadir registro",
+        "new_entry": "Nuevo registro",
+        "edit_entry": "Editar registro",
+        "delete_title": "Eliminar registro",
+        "all": "Todos",
+        "active_course": "Tratamiento en curso",
+        "chart_title": "Evolución del peso",
+        "chart_semantics": "Evolución del peso de {{count}} pesajes, de {{from}} a {{to}}",
+        "grams": "{{value}} g",
+        "change": "{{value}} g desde el último pesaje",
+        "until": "hasta {{date}}",
+        "unit_grams": "g",
+        "entries(param=count)": {
+            "one": "{{count}} registro",
+            "other": "{{count}} registros"
+        },
+        "kind": {
+            "weight": "Peso",
+            "medication": "Medicamento",
+            "vaccination": "Vacuna",
+            "illness": "Enfermedad",
+            "care": "Cuidado"
+        },
+        "field": {
+            "date": "Fecha",
+            "weight": "Peso",
+            "weight_missing": "Introduce un peso.",
+            "name_medication": "Medicamento",
+            "name_vaccination": "Vacuna",
+            "name_illness": "Diagnóstico",
+            "name_care": "Medida",
+            "name_missing": "Rellena este campo.",
+            "dose": "Dosis",
+            "dose_hint": "p. ej. 2 gotas en el agua",
+            "ends_at": "Tratamiento hasta",
+            "single_dose": "Dosis única"
+        },
+        "card": {
+            "none": "Aún no hay nada registrado. Toca + para anotar peso, medicamentos, vacunas, enfermedades o cuidados.",
+            "weight": "Peso",
+            "vaccination": "Última vacuna",
+            "history": "Historial"
+        },
+        "empty": {
+            "title": "Aún no hay registros",
+            "body": "Anota peso, medicamentos, vacunas, enfermedades y cuidados para seguir la evolución de tu ave."
+        },
+        "death_cause": "Causa de la muerte",
+        "death_cause_hint": "p. ej. retención de huevo, infección, desconocida"
     }
 }

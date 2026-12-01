@@ -39,6 +39,7 @@ _Bird _$BirdFromJson(Map<String, dynamic> json) => _Bird(
       diedAt: json['diedAt'] == null
           ? null
           : DateTime.parse(json['diedAt'] as String),
+      deathCause: json['deathCause'] as String?,
       saleStatus:
           $enumDecodeNullable(_$SaleStatusEnumMap, json['saleStatus']) ??
               SaleStatus.notForSale,
@@ -79,6 +80,7 @@ Map<String, dynamic> _$BirdToJson(_Bird instance) => <String, dynamic>{
       'fledgedAt': instance.fledgedAt?.toIso8601String(),
       'bornAt': instance.bornAt?.toIso8601String(),
       'diedAt': instance.diedAt?.toIso8601String(),
+      'deathCause': instance.deathCause,
       'saleStatus': _$SaleStatusEnumMap[instance.saleStatus]!,
       'listedAt': instance.listedAt?.toIso8601String(),
       'soldAt': instance.soldAt?.toIso8601String(),

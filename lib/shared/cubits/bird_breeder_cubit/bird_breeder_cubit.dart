@@ -11,6 +11,7 @@ import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/models/egg/entity/egg.dart';
 import 'package:birdbreeder/models/finance/entity/finance.dart';
 import 'package:birdbreeder/models/finance/entity/finance_category.dart';
+import 'package:birdbreeder/models/health/entity/health_record.dart';
 import 'package:birdbreeder/models/ressources/entity/bird_color.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/models/ressources/entity/species.dart';
@@ -32,6 +33,7 @@ part 'crud_files/bird_breeder_cubit.contacts.dart';
 part 'crud_files/bird_breeder_cubit.eggs.dart';
 part 'crud_files/bird_breeder_cubit.finances.dart';
 part 'crud_files/bird_breeder_cubit.finances_categories.dart';
+part 'crud_files/bird_breeder_cubit.health_records.dart';
 part 'crud_files/bird_breeder_cubit.species.dart';
 
 class BirdBreederCubit extends Cubit<BirdBreederState>
@@ -48,6 +50,7 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
     this._financesRepository,
     this._financesCategoriesRepository,
     this._birdImagesRepository,
+    this._healthRecordsRepository,
   ) : super(
           initialState(),
         );
@@ -69,6 +72,7 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
       );
 
   final ICrudRepository<BirdImage> _birdImagesRepository;
+  final ICrudRepository<HealthRecord> _healthRecordsRepository;
   final ICrudRepository<BirdColor> _birdColorsRepository;
   final ICrudRepository<Contact> _contactsRepository;
   final ICrudRepository<Cage> _cagesRepository;
@@ -120,7 +124,8 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
       eggs,
       financesCategories,
       finances,
-      birdImages
+      birdImages,
+      healthRecords,
     ) = await Future.wait([
       fetchBirds(),
       fetchBreedingPairs(),
@@ -133,6 +138,7 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
       fetchFinancesCategories(),
       fetchFinances(),
       fetchBirdImages(),
+      fetchHealthRecords(),
     ]).then(
       (list) => (
         list[0] as List<Bird>,
@@ -146,6 +152,7 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
         list[8] as List<FinanceCategory>,
         list[9] as List<Finance>,
         list[10] as List<BirdImage>,
+        list[11] as List<HealthRecord>,
       ),
     );
 
@@ -161,6 +168,7 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
       financesCategories: financesCategories,
       finances: finances,
       birdImages: birdImages,
+      healthRecords: healthRecords,
     );
   }
 
@@ -176,6 +184,7 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
     List<Egg>? eggs,
     List<FinanceCategory>? financesCategories,
     List<Finance>? finances,
+    List<HealthRecord>? healthRecords,
   }) {
     emit(
       BirdBreederLoaded(
@@ -193,6 +202,8 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
           finances: finances ?? state.birdBreederResources.finances,
           financesCategories: financesCategories ??
               state.birdBreederResources.financesCategories,
+          healthRecords:
+              healthRecords ?? state.birdBreederResources.healthRecords,
         ),
       ),
     );

@@ -1611,5 +1611,57 @@
             "later": "Un jour plus tard",
             "permission_denied": "Les notifications sont bloquées pour l'app. Autorise-les dans les réglages du système."
         }
+    },
+    "health": {
+        "title": "Santé",
+        "add": "Ajouter une entrée",
+        "new_entry": "Nouvelle entrée",
+        "edit_entry": "Modifier l'entrée",
+        "delete_title": "Supprimer l'entrée",
+        "all": "Toutes",
+        "active_course": "Traitement en cours",
+        "chart_title": "Évolution du poids",
+        "chart_semantics": "Évolution du poids sur {{count}} pesées, de {{from}} à {{to}}",
+        "grams": "{{value}} g",
+        "change": "{{value}} g depuis la dernière pesée",
+        "until": "jusqu'au {{date}}",
+        "unit_grams": "g",
+        "entries(param=count)": {
+            "one": "{{count}} entrée",
+            "other": "{{count}} entrées"
+        },
+        "kind": {
+            "weight": "Poids",
+            "medication": "Médicament",
+            "vaccination": "Vaccin",
+            "illness": "Maladie",
+            "care": "Soins"
+        },
+        "field": {
+            "date": "Date",
+            "weight": "Poids",
+            "weight_missing": "Saisis un poids.",
+            "name_medication": "Médicament",
+            "name_vaccination": "Vaccin",
+            "name_illness": "Diagnostic",
+            "name_care": "Soin",
+            "name_missing": "Champ obligatoire.",
+            "dose": "Dose",
+            "dose_hint": "p. ex. 2 gouttes dans l'eau",
+            "ends_at": "Traitement jusqu'au",
+            "single_dose": "Dose unique"
+        },
+        "card": {
+            "none": "Rien de saisi pour le moment. Touche + pour noter poids, médicaments, vaccins, maladies ou soins.",
+            "weight": "Poids",
+            "vaccination": "Dernier vaccin",
+            "history": "Historique"
+        },
+        "empty": {
+            "title": "Pas encore d’entrée",
+            "body": "Note le poids, les médicaments, les vaccins, les maladies et les soins pour suivre l'état de ton oiseau."
+        },
+        "death_cause": "Cause du décès",
+        "death_cause_hint": "p. ex. rétention d'œuf, infection, inconnue"
     }
 }

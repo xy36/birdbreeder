@@ -238,6 +238,12 @@ MAPPING = {
     'calendarToday': 'calendar',
     'reminders': 'bell',
     'reminderCandling': 'flashlight',
+    'health': 'heartbeat',
+    'healthWeight': 'scales',
+    'healthMedication': 'pill',
+    'healthVaccination': 'syringe',
+    'healthIllness': 'thermometer',
+    'healthCare': 'sparkle',
 }
 
 # Navigation destinations get a two-layer glyph when selected.

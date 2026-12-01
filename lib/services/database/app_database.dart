@@ -27,6 +27,7 @@ class Birds extends Table {
   DateTimeColumn get fledgedAt => dateTime().nullable()();
   DateTimeColumn get bornAt => dateTime().nullable()();
   DateTimeColumn get diedAt => dateTime().nullable()();
+  TextColumn get deathCause => text().nullable()();
   TextColumn get saleStatus =>
       text().withDefault(const Constant('notForSale'))();
   DateTimeColumn get listedAt => dateTime().nullable()();
@@ -148,6 +149,28 @@ class PdfHeaderProfiles extends Table {
   TextColumn get footerTemplate => text().nullable()();
   BoolColumn get showPageNumbers =>
       boolean().withDefault(const Constant(true))();
+  DateTimeColumn get created => dateTime().nullable()();
+  DateTimeColumn get updated => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Weighings, medication, vaccinations, illnesses and care of one bird.
+///
+/// One table for every kind keeps the history in a single timeline; the
+/// columns a kind does not use stay null (`weightGrams` only for weighings,
+/// `dose` and `endsAt` only for medication).
+class HealthRecords extends Table {
+  TextColumn get id => text()();
+  TextColumn get bird => text()();
+  TextColumn get kind => text()();
+  DateTimeColumn get date => dateTime()();
+  TextColumn get name => text().nullable()();
+  TextColumn get dose => text().nullable()();
+  RealColumn get weightGrams => real().nullable()();
+  DateTimeColumn get endsAt => dateTime().nullable()();
+  TextColumn get notes => text().nullable()();
   DateTimeColumn get created => dateTime().nullable()();
   DateTimeColumn get updated => dateTime().nullable()();
 
@@ -278,6 +301,7 @@ class BirdColors extends Table {
     Cages,
     BirdColors,
     PdfHeaderProfiles,
+    HealthRecords,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -287,7 +311,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -310,6 +334,10 @@ class AppDatabase extends _$AppDatabase {
           },
           from6To7: (m, schema) async {
             await m.addColumn(schema.species, schema.species.reportable);
+          },
+          from7To8: (m, schema) async {
+            await m.createTable(schema.healthRecords);
+            await m.addColumn(schema.birds, schema.birds.deathCause);
           },
         ),
       );

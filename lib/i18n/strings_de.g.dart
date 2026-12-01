@@ -73,6 +73,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final TranslationsHomeDe home = TranslationsHomeDe.internal(_root);
   late final TranslationsCalendarDe calendar = TranslationsCalendarDe.internal(_root);
   late final TranslationsRemindersDe reminders = TranslationsRemindersDe.internal(_root);
+  late final TranslationsHealthDe health = TranslationsHealthDe.internal(_root);
 }
 
 // Path: app
@@ -1578,6 +1579,73 @@ class TranslationsRemindersDe {
 
   late final TranslationsRemindersKindDe kind = TranslationsRemindersKindDe.internal(_root);
   late final TranslationsRemindersSettingsDe settings = TranslationsRemindersSettingsDe.internal(_root);
+}
+
+// Path: health
+class TranslationsHealthDe {
+  TranslationsHealthDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Gesundheit'
+  String get title => 'Gesundheit';
+
+  /// de: 'Eintrag hinzufügen'
+  String get add => 'Eintrag hinzufügen';
+
+  /// de: 'Neuer Eintrag'
+  String get new_entry => 'Neuer Eintrag';
+
+  /// de: 'Eintrag bearbeiten'
+  String get edit_entry => 'Eintrag bearbeiten';
+
+  /// de: 'Eintrag löschen'
+  String get delete_title => 'Eintrag löschen';
+
+  /// de: 'Alle'
+  String get all => 'Alle';
+
+  /// de: 'Behandlung läuft'
+  String get active_course => 'Behandlung läuft';
+
+  /// de: 'Gewichtsverlauf'
+  String get chart_title => 'Gewichtsverlauf';
+
+  /// de: 'Gewichtsverlauf aus {{count}} Wägungen, von {{from}} auf {{to}}'
+  String chart_semantics({required Object Count, required Object From, required Object To}) =>
+      'Gewichtsverlauf aus ${Count} Wägungen, von ${From} auf ${To}';
+
+  /// de: '{{value}} g'
+  String grams({required Object Value}) => '${Value} g';
+
+  /// de: '{{value}} g seit der letzten Wägung'
+  String change({required Object Value}) => '${Value} g seit der letzten Wägung';
+
+  /// de: 'bis {{date}}'
+  String until({required Object Date}) => 'bis ${Date}';
+
+  /// de: 'g'
+  String get unit_grams => 'g';
+
+  /// de: '(one) {{{count}} Eintrag} (other) {{{count}} Einträge}'
+  String entries({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${Count} Eintrag',
+        other: '${Count} Einträge',
+      );
+
+  late final TranslationsHealthKindDe kind = TranslationsHealthKindDe.internal(_root);
+  late final TranslationsHealthFieldDe field = TranslationsHealthFieldDe.internal(_root);
+  late final TranslationsHealthCardDe card = TranslationsHealthCardDe.internal(_root);
+  late final TranslationsHealthEmptyDe empty = TranslationsHealthEmptyDe.internal(_root);
+
+  /// de: 'Todesursache'
+  String get death_cause => 'Todesursache';
+
+  /// de: 'z. B. Legenot, Infektion, unbekannt'
+  String get death_cause_hint => 'z. B. Legenot, Infektion, unbekannt';
 }
 
 // Path: finances.categories
@@ -4511,6 +4579,111 @@ class TranslationsRemindersSettingsDe {
 
   /// de: 'Benachrichtigungen sind für die App blockiert. Erlaube sie in den Systemeinstellungen.'
   String get permission_denied => 'Benachrichtigungen sind für die App blockiert. Erlaube sie in den Systemeinstellungen.';
+}
+
+// Path: health.kind
+class TranslationsHealthKindDe {
+  TranslationsHealthKindDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Gewicht'
+  String get weight => 'Gewicht';
+
+  /// de: 'Medikament'
+  String get medication => 'Medikament';
+
+  /// de: 'Impfung'
+  String get vaccination => 'Impfung';
+
+  /// de: 'Krankheit'
+  String get illness => 'Krankheit';
+
+  /// de: 'Pflege'
+  String get care => 'Pflege';
+}
+
+// Path: health.field
+class TranslationsHealthFieldDe {
+  TranslationsHealthFieldDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Datum'
+  String get date => 'Datum';
+
+  /// de: 'Gewicht'
+  String get weight => 'Gewicht';
+
+  /// de: 'Bitte ein Gewicht eingeben.'
+  String get weight_missing => 'Bitte ein Gewicht eingeben.';
+
+  /// de: 'Medikament'
+  String get name_medication => 'Medikament';
+
+  /// de: 'Impfstoff'
+  String get name_vaccination => 'Impfstoff';
+
+  /// de: 'Befund'
+  String get name_illness => 'Befund';
+
+  /// de: 'Maßnahme'
+  String get name_care => 'Maßnahme';
+
+  /// de: 'Bitte ausfüllen.'
+  String get name_missing => 'Bitte ausfüllen.';
+
+  /// de: 'Dosis'
+  String get dose => 'Dosis';
+
+  /// de: 'z. B. 2 Tropfen ins Trinkwasser'
+  String get dose_hint => 'z. B. 2 Tropfen ins Trinkwasser';
+
+  /// de: 'Behandlung bis'
+  String get ends_at => 'Behandlung bis';
+
+  /// de: 'Einmalige Gabe'
+  String get single_dose => 'Einmalige Gabe';
+}
+
+// Path: health.card
+class TranslationsHealthCardDe {
+  TranslationsHealthCardDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Noch nichts erfasst. Tippe auf +, um Gewicht, Medikamente, Impfungen, Krankheiten oder Pflege festzuhalten.'
+  String get none => 'Noch nichts erfasst. Tippe auf +, um Gewicht, Medikamente, Impfungen, Krankheiten oder Pflege festzuhalten.';
+
+  /// de: 'Gewicht'
+  String get weight => 'Gewicht';
+
+  /// de: 'Letzte Impfung'
+  String get vaccination => 'Letzte Impfung';
+
+  /// de: 'Verlauf'
+  String get history => 'Verlauf';
+}
+
+// Path: health.empty
+class TranslationsHealthEmptyDe {
+  TranslationsHealthEmptyDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Noch keine Einträge'
+  String get title => 'Noch keine Einträge';
+
+  /// de: 'Halte Gewicht, Medikamente, Impfungen, Krankheiten und Pflege fest, damit du den Verlauf im Blick hast.'
+  String get body => 'Halte Gewicht, Medikamente, Impfungen, Krankheiten und Pflege fest, damit du den Verlauf im Blick hast.';
 }
 
 // Path: finances.categories.filters

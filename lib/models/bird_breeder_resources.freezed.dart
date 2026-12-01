@@ -25,6 +25,7 @@ mixin _$BirdBreederResources implements DiagnosticableTreeMixin {
   List<Species> get species;
   List<FinanceCategory> get financesCategories;
   List<Finance> get finances;
+  List<HealthRecord> get healthRecords;
 
   /// Create a copy of BirdBreederResources
   /// with the given fields replaced by the non-null parameter values.
@@ -48,7 +49,8 @@ mixin _$BirdBreederResources implements DiagnosticableTreeMixin {
       ..add(DiagnosticsProperty('contacts', contacts))
       ..add(DiagnosticsProperty('species', species))
       ..add(DiagnosticsProperty('financesCategories', financesCategories))
-      ..add(DiagnosticsProperty('finances', finances));
+      ..add(DiagnosticsProperty('finances', finances))
+      ..add(DiagnosticsProperty('healthRecords', healthRecords));
   }
 
   @override
@@ -69,7 +71,9 @@ mixin _$BirdBreederResources implements DiagnosticableTreeMixin {
             const DeepCollectionEquality().equals(other.species, species) &&
             const DeepCollectionEquality()
                 .equals(other.financesCategories, financesCategories) &&
-            const DeepCollectionEquality().equals(other.finances, finances));
+            const DeepCollectionEquality().equals(other.finances, finances) &&
+            const DeepCollectionEquality()
+                .equals(other.healthRecords, healthRecords));
   }
 
   @override
@@ -85,11 +89,12 @@ mixin _$BirdBreederResources implements DiagnosticableTreeMixin {
       const DeepCollectionEquality().hash(contacts),
       const DeepCollectionEquality().hash(species),
       const DeepCollectionEquality().hash(financesCategories),
-      const DeepCollectionEquality().hash(finances));
+      const DeepCollectionEquality().hash(finances),
+      const DeepCollectionEquality().hash(healthRecords));
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'BirdBreederResources(birds: $birds, birdImages: $birdImages, breedingPairs: $breedingPairs, broods: $broods, eggs: $eggs, cages: $cages, colors: $colors, contacts: $contacts, species: $species, financesCategories: $financesCategories, finances: $finances)';
+    return 'BirdBreederResources(birds: $birds, birdImages: $birdImages, breedingPairs: $breedingPairs, broods: $broods, eggs: $eggs, cages: $cages, colors: $colors, contacts: $contacts, species: $species, financesCategories: $financesCategories, finances: $finances, healthRecords: $healthRecords)';
   }
 }
 
@@ -110,7 +115,8 @@ abstract mixin class $BirdBreederResourcesCopyWith<$Res> {
       List<Contact> contacts,
       List<Species> species,
       List<FinanceCategory> financesCategories,
-      List<Finance> finances});
+      List<Finance> finances,
+      List<HealthRecord> healthRecords});
 }
 
 /// @nodoc
@@ -137,6 +143,7 @@ class _$BirdBreederResourcesCopyWithImpl<$Res>
     Object? species = null,
     Object? financesCategories = null,
     Object? finances = null,
+    Object? healthRecords = null,
   }) {
     return _then(_self.copyWith(
       birds: null == birds
@@ -183,6 +190,10 @@ class _$BirdBreederResourcesCopyWithImpl<$Res>
           ? _self.finances
           : finances // ignore: cast_nullable_to_non_nullable
               as List<Finance>,
+      healthRecords: null == healthRecords
+          ? _self.healthRecords
+          : healthRecords // ignore: cast_nullable_to_non_nullable
+              as List<HealthRecord>,
     ));
   }
 }
@@ -291,7 +302,8 @@ extension BirdBreederResourcesPatterns on BirdBreederResources {
             List<Contact> contacts,
             List<Species> species,
             List<FinanceCategory> financesCategories,
-            List<Finance> finances)?
+            List<Finance> finances,
+            List<HealthRecord> healthRecords)?
         $default, {
     required TResult orElse(),
   }) {
@@ -309,7 +321,8 @@ extension BirdBreederResourcesPatterns on BirdBreederResources {
             _that.contacts,
             _that.species,
             _that.financesCategories,
-            _that.finances);
+            _that.finances,
+            _that.healthRecords);
       case _:
         return orElse();
     }
@@ -341,7 +354,8 @@ extension BirdBreederResourcesPatterns on BirdBreederResources {
             List<Contact> contacts,
             List<Species> species,
             List<FinanceCategory> financesCategories,
-            List<Finance> finances)
+            List<Finance> finances,
+            List<HealthRecord> healthRecords)
         $default,
   ) {
     final _that = this;
@@ -358,7 +372,8 @@ extension BirdBreederResourcesPatterns on BirdBreederResources {
             _that.contacts,
             _that.species,
             _that.financesCategories,
-            _that.finances);
+            _that.finances,
+            _that.healthRecords);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -389,7 +404,8 @@ extension BirdBreederResourcesPatterns on BirdBreederResources {
             List<Contact> contacts,
             List<Species> species,
             List<FinanceCategory> financesCategories,
-            List<Finance> finances)?
+            List<Finance> finances,
+            List<HealthRecord> healthRecords)?
         $default,
   ) {
     final _that = this;
@@ -406,7 +422,8 @@ extension BirdBreederResourcesPatterns on BirdBreederResources {
             _that.contacts,
             _that.species,
             _that.financesCategories,
-            _that.finances);
+            _that.finances,
+            _that.healthRecords);
       case _:
         return null;
     }
@@ -428,7 +445,8 @@ class _BirdBreederResources extends BirdBreederResources
       required final List<Contact> contacts,
       required final List<Species> species,
       required final List<FinanceCategory> financesCategories,
-      required final List<Finance> finances})
+      required final List<Finance> finances,
+      final List<HealthRecord> healthRecords = const []})
       : _birds = birds,
         _birdImages = birdImages,
         _breedingPairs = breedingPairs,
@@ -440,6 +458,7 @@ class _BirdBreederResources extends BirdBreederResources
         _species = species,
         _financesCategories = financesCategories,
         _finances = finances,
+        _healthRecords = healthRecords,
         super._();
 
   final List<Bird> _birds;
@@ -531,6 +550,15 @@ class _BirdBreederResources extends BirdBreederResources
     return EqualUnmodifiableListView(_finances);
   }
 
+  final List<HealthRecord> _healthRecords;
+  @override
+  @JsonKey()
+  List<HealthRecord> get healthRecords {
+    if (_healthRecords is EqualUnmodifiableListView) return _healthRecords;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_healthRecords);
+  }
+
   /// Create a copy of BirdBreederResources
   /// with the given fields replaced by the non-null parameter values.
   @override
@@ -554,7 +582,8 @@ class _BirdBreederResources extends BirdBreederResources
       ..add(DiagnosticsProperty('contacts', contacts))
       ..add(DiagnosticsProperty('species', species))
       ..add(DiagnosticsProperty('financesCategories', financesCategories))
-      ..add(DiagnosticsProperty('finances', finances));
+      ..add(DiagnosticsProperty('finances', finances))
+      ..add(DiagnosticsProperty('healthRecords', healthRecords));
   }
 
   @override
@@ -575,7 +604,9 @@ class _BirdBreederResources extends BirdBreederResources
             const DeepCollectionEquality().equals(other._species, _species) &&
             const DeepCollectionEquality()
                 .equals(other._financesCategories, _financesCategories) &&
-            const DeepCollectionEquality().equals(other._finances, _finances));
+            const DeepCollectionEquality().equals(other._finances, _finances) &&
+            const DeepCollectionEquality()
+                .equals(other._healthRecords, _healthRecords));
   }
 
   @override
@@ -591,11 +622,12 @@ class _BirdBreederResources extends BirdBreederResources
       const DeepCollectionEquality().hash(_contacts),
       const DeepCollectionEquality().hash(_species),
       const DeepCollectionEquality().hash(_financesCategories),
-      const DeepCollectionEquality().hash(_finances));
+      const DeepCollectionEquality().hash(_finances),
+      const DeepCollectionEquality().hash(_healthRecords));
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'BirdBreederResources(birds: $birds, birdImages: $birdImages, breedingPairs: $breedingPairs, broods: $broods, eggs: $eggs, cages: $cages, colors: $colors, contacts: $contacts, species: $species, financesCategories: $financesCategories, finances: $finances)';
+    return 'BirdBreederResources(birds: $birds, birdImages: $birdImages, breedingPairs: $breedingPairs, broods: $broods, eggs: $eggs, cages: $cages, colors: $colors, contacts: $contacts, species: $species, financesCategories: $financesCategories, finances: $finances, healthRecords: $healthRecords)';
   }
 }
 
@@ -618,7 +650,8 @@ abstract mixin class _$BirdBreederResourcesCopyWith<$Res>
       List<Contact> contacts,
       List<Species> species,
       List<FinanceCategory> financesCategories,
-      List<Finance> finances});
+      List<Finance> finances,
+      List<HealthRecord> healthRecords});
 }
 
 /// @nodoc
@@ -645,6 +678,7 @@ class __$BirdBreederResourcesCopyWithImpl<$Res>
     Object? species = null,
     Object? financesCategories = null,
     Object? finances = null,
+    Object? healthRecords = null,
   }) {
     return _then(_BirdBreederResources(
       birds: null == birds
@@ -691,6 +725,10 @@ class __$BirdBreederResourcesCopyWithImpl<$Res>
           ? _self._finances
           : finances // ignore: cast_nullable_to_non_nullable
               as List<Finance>,
+      healthRecords: null == healthRecords
+          ? _self._healthRecords
+          : healthRecords // ignore: cast_nullable_to_non_nullable
+              as List<HealthRecord>,
     ));
   }
 }
