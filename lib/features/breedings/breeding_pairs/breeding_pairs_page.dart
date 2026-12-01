@@ -88,6 +88,12 @@ class _BreedingPairsPageState extends State<BreedingPairsPage> {
                       title: context.tr.menu.breedings.title,
                       actions: [
                         IconButton(
+                          icon: const Icon(AppIcons.stats),
+                          tooltip: tr.stats.open,
+                          onPressed: () =>
+                              context.router.push(const BreedingStatsRoute()),
+                        ),
+                        IconButton(
                           icon: const Icon(AppIcons.export),
                           tooltip: tr.export.title,
                           onPressed: () => unawaited(exportPairs()),

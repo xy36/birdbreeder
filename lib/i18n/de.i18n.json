@@ -1612,6 +1612,41 @@
             "permission_denied": "Benachrichtigungen sind für die App blockiert. Erlaube sie in den Systemeinstellungen."
         }
     },
+    "stats": {
+        "title": "Zuchtstatistik",
+        "open": "Zuchtstatistik öffnen",
+        "kpi": {
+            "clutches": "Gelege",
+            "laid": "Eier",
+            "hatched": "Geschlüpft",
+            "fledged": "Ausgeflogen"
+        },
+        "rate": {
+            "fertility": "Befruchtung",
+            "hatch": "Schlupf",
+            "rearing": "Aufzucht"
+        },
+        "pairs": "Paare",
+        "seasons": "Saisons",
+        "per_clutch": "{{value}} Junge pro Gelege",
+        "clutches(param=count)": {
+            "one": "{{count}} Gelege",
+            "other": "{{count}} Gelege"
+        },
+        "eggs(param=count)": {
+            "one": "{{count}} Ei",
+            "other": "{{count}} Eier"
+        },
+        "fledged(param=count)": {
+            "one": "{{count}} ausgeflogen",
+            "other": "{{count}} ausgeflogen"
+        },
+        "explainer": "Quoten zählen nur Eier, deren Ausgang feststeht. Eier, die noch bebrütet werden, und Küken im Nest zählen erst mit, wenn klar ist, wie es ausgeht. Ein geschlüpftes Ei gilt als befruchtet, ein in den Bestand übernommenes Küken als ausgeflogen, auch ohne eingetragenes Datum.",
+        "empty": {
+            "title": "Noch keine Gelege",
+            "body": "Sobald Bruten mit Eiern erfasst sind, siehst du hier, wie erfolgreich deine Paare sind."
+        }
+    },
     "health": {
         "title": "Gesundheit",
         "add": "Eintrag hinzufügen",

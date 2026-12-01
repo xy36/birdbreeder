@@ -1612,6 +1612,41 @@
             "permission_denied": "Meldingen zijn geblokkeerd voor de app. Sta ze toe in de systeeminstellingen."
         }
     },
+    "stats": {
+        "title": "Kweekstatistiek",
+        "open": "Kweekstatistiek openen",
+        "kpi": {
+            "clutches": "Legsels",
+            "laid": "Eieren",
+            "hatched": "Uitgekomen",
+            "fledged": "Uitgevlogen"
+        },
+        "rate": {
+            "fertility": "Bevruchting",
+            "hatch": "Uitkomst",
+            "rearing": "Opfok"
+        },
+        "pairs": "Koppels",
+        "seasons": "Seizoenen",
+        "per_clutch": "{{value}} jongen per legsel",
+        "clutches(param=count)": {
+            "one": "{{count}} legsel",
+            "other": "{{count}} legsels"
+        },
+        "eggs(param=count)": {
+            "one": "{{count}} ei",
+            "other": "{{count}} eieren"
+        },
+        "fledged(param=count)": {
+            "one": "{{count}} uitgevlogen",
+            "other": "{{count}} uitgevlogen"
+        },
+        "explainer": "Percentages tellen alleen eieren waarvan de uitkomst bekend is. Eieren die nog bebroed worden en jongen in het nest tellen mee zodra duidelijk is hoe het afloopt. Een uitgekomen ei telt als bevrucht en een jong dat in het bestand is opgenomen als uitgevlogen, ook zonder ingevoerde datum.",
+        "empty": {
+            "title": "Nog geen legsels",
+            "body": "Zodra broedsels met eieren zijn vastgelegd, zie je hier hoe succesvol je koppels zijn."
+        }
+    },
     "health": {
         "title": "Gezondheid",
         "add": "Invoer toevoegen",

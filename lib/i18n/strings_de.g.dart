@@ -73,6 +73,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final TranslationsHomeDe home = TranslationsHomeDe.internal(_root);
   late final TranslationsCalendarDe calendar = TranslationsCalendarDe.internal(_root);
   late final TranslationsRemindersDe reminders = TranslationsRemindersDe.internal(_root);
+  late final TranslationsStatsDe stats = TranslationsStatsDe.internal(_root);
   late final TranslationsHealthDe health = TranslationsHealthDe.internal(_root);
 }
 
@@ -1579,6 +1580,60 @@ class TranslationsRemindersDe {
 
   late final TranslationsRemindersKindDe kind = TranslationsRemindersKindDe.internal(_root);
   late final TranslationsRemindersSettingsDe settings = TranslationsRemindersSettingsDe.internal(_root);
+}
+
+// Path: stats
+class TranslationsStatsDe {
+  TranslationsStatsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Zuchtstatistik'
+  String get title => 'Zuchtstatistik';
+
+  /// de: 'Zuchtstatistik öffnen'
+  String get open => 'Zuchtstatistik öffnen';
+
+  late final TranslationsStatsKpiDe kpi = TranslationsStatsKpiDe.internal(_root);
+  late final TranslationsStatsRateDe rate = TranslationsStatsRateDe.internal(_root);
+
+  /// de: 'Paare'
+  String get pairs => 'Paare';
+
+  /// de: 'Saisons'
+  String get seasons => 'Saisons';
+
+  /// de: '{{value}} Junge pro Gelege'
+  String per_clutch({required Object Value}) => '${Value} Junge pro Gelege';
+
+  /// de: '(one) {{{count}} Gelege} (other) {{{count}} Gelege}'
+  String clutches({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${Count} Gelege',
+        other: '${Count} Gelege',
+      );
+
+  /// de: '(one) {{{count}} Ei} (other) {{{count}} Eier}'
+  String eggs({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${Count} Ei',
+        other: '${Count} Eier',
+      );
+
+  /// de: '(one) {{{count}} ausgeflogen} (other) {{{count}} ausgeflogen}'
+  String fledged({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${Count} ausgeflogen',
+        other: '${Count} ausgeflogen',
+      );
+
+  /// de: 'Quoten zählen nur Eier, deren Ausgang feststeht. Eier, die noch bebrütet werden, und Küken im Nest zählen erst mit, wenn klar ist, wie es ausgeht. Ein geschlüpftes Ei gilt als befruchtet, ein in den Bestand übernommenes Küken als ausgeflogen, auch ohne eingetragenes Datum.'
+  String get explainer =>
+      'Quoten zählen nur Eier, deren Ausgang feststeht. Eier, die noch bebrütet werden, und Küken im Nest zählen erst mit, wenn klar ist, wie es ausgeht. Ein geschlüpftes Ei gilt als befruchtet, ein in den Bestand übernommenes Küken als ausgeflogen, auch ohne eingetragenes Datum.';
+
+  late final TranslationsStatsEmptyDe empty = TranslationsStatsEmptyDe.internal(_root);
 }
 
 // Path: health
@@ -4579,6 +4634,60 @@ class TranslationsRemindersSettingsDe {
 
   /// de: 'Benachrichtigungen sind für die App blockiert. Erlaube sie in den Systemeinstellungen.'
   String get permission_denied => 'Benachrichtigungen sind für die App blockiert. Erlaube sie in den Systemeinstellungen.';
+}
+
+// Path: stats.kpi
+class TranslationsStatsKpiDe {
+  TranslationsStatsKpiDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Gelege'
+  String get clutches => 'Gelege';
+
+  /// de: 'Eier'
+  String get laid => 'Eier';
+
+  /// de: 'Geschlüpft'
+  String get hatched => 'Geschlüpft';
+
+  /// de: 'Ausgeflogen'
+  String get fledged => 'Ausgeflogen';
+}
+
+// Path: stats.rate
+class TranslationsStatsRateDe {
+  TranslationsStatsRateDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Befruchtung'
+  String get fertility => 'Befruchtung';
+
+  /// de: 'Schlupf'
+  String get hatch => 'Schlupf';
+
+  /// de: 'Aufzucht'
+  String get rearing => 'Aufzucht';
+}
+
+// Path: stats.empty
+class TranslationsStatsEmptyDe {
+  TranslationsStatsEmptyDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Noch keine Gelege'
+  String get title => 'Noch keine Gelege';
+
+  /// de: 'Sobald Bruten mit Eiern erfasst sind, siehst du hier, wie erfolgreich deine Paare sind.'
+  String get body => 'Sobald Bruten mit Eiern erfasst sind, siehst du hier, wie erfolgreich deine Paare sind.';
 }
 
 // Path: health.kind

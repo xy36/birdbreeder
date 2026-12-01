@@ -1612,6 +1612,41 @@
             "permission_denied": "Le notifiche sono bloccate per l'app. Consentile nelle impostazioni di sistema."
         }
     },
+    "stats": {
+        "title": "Statistiche di allevamento",
+        "open": "Apri statistiche di allevamento",
+        "kpi": {
+            "clutches": "Covate",
+            "laid": "Uova",
+            "hatched": "Schiusi",
+            "fledged": "Involati"
+        },
+        "rate": {
+            "fertility": "Fertilità",
+            "hatch": "Schiusa",
+            "rearing": "Svezzamento"
+        },
+        "pairs": "Coppie",
+        "seasons": "Stagioni",
+        "per_clutch": "{{value}} piccoli per covata",
+        "clutches(param=count)": {
+            "one": "{{count}} covata",
+            "other": "{{count}} covate"
+        },
+        "eggs(param=count)": {
+            "one": "{{count}} uovo",
+            "other": "{{count}} uova"
+        },
+        "fledged(param=count)": {
+            "one": "{{count}} involato",
+            "other": "{{count}} involati"
+        },
+        "explainer": "Le percentuali contano solo le uova con esito noto. Le uova ancora in cova e i pulli ancora nel nido contano quando l'esito è chiaro. Un uovo schiuso conta come fertile e un pullo passato in allevamento come involato, anche senza data inserita.",
+        "empty": {
+            "title": "Ancora nessuna covata",
+            "body": "Appena registri covate con uova, qui vedi il successo delle tue coppie."
+        }
+    },
     "health": {
         "title": "Salute",
         "add": "Aggiungi voce",

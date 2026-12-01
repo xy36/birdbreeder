@@ -103,6 +103,8 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
   @override
   late final _TranslationsRemindersNl reminders = _TranslationsRemindersNl._(_root);
   @override
+  late final _TranslationsStatsNl stats = _TranslationsStatsNl._(_root);
+  @override
   late final _TranslationsHealthNl health = _TranslationsHealthNl._(_root);
 }
 
@@ -1420,6 +1422,54 @@ class _TranslationsRemindersNl extends TranslationsRemindersDe {
   late final _TranslationsRemindersKindNl kind = _TranslationsRemindersKindNl._(_root);
   @override
   late final _TranslationsRemindersSettingsNl settings = _TranslationsRemindersSettingsNl._(_root);
+}
+
+// Path: stats
+class _TranslationsStatsNl extends TranslationsStatsDe {
+  _TranslationsStatsNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Kweekstatistiek';
+  @override
+  String get open => 'Kweekstatistiek openen';
+  @override
+  late final _TranslationsStatsKpiNl kpi = _TranslationsStatsKpiNl._(_root);
+  @override
+  late final _TranslationsStatsRateNl rate = _TranslationsStatsRateNl._(_root);
+  @override
+  String get pairs => 'Koppels';
+  @override
+  String get seasons => 'Seizoenen';
+  @override
+  String per_clutch({required Object Value}) => '${Value} jongen per legsel';
+  @override
+  String clutches({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        count,
+        one: '${Count} legsel',
+        other: '${Count} legsels',
+      );
+  @override
+  String eggs({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        count,
+        one: '${Count} ei',
+        other: '${Count} eieren',
+      );
+  @override
+  String fledged({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        count,
+        one: '${Count} uitgevlogen',
+        other: '${Count} uitgevlogen',
+      );
+  @override
+  String get explainer =>
+      'Percentages tellen alleen eieren waarvan de uitkomst bekend is. Eieren die nog bebroed worden en jongen in het nest tellen mee zodra duidelijk is hoe het afloopt. Een uitgekomen ei telt als bevrucht en een jong dat in het bestand is opgenomen als uitgevlogen, ook zonder ingevoerde datum.';
+  @override
+  late final _TranslationsStatsEmptyNl empty = _TranslationsStatsEmptyNl._(_root);
 }
 
 // Path: health
@@ -4121,6 +4171,57 @@ class _TranslationsRemindersSettingsNl extends TranslationsRemindersSettingsDe {
   String get later => 'Een dag later';
   @override
   String get permission_denied => 'Meldingen zijn geblokkeerd voor de app. Sta ze toe in de systeeminstellingen.';
+}
+
+// Path: stats.kpi
+class _TranslationsStatsKpiNl extends TranslationsStatsKpiDe {
+  _TranslationsStatsKpiNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get clutches => 'Legsels';
+  @override
+  String get laid => 'Eieren';
+  @override
+  String get hatched => 'Uitgekomen';
+  @override
+  String get fledged => 'Uitgevlogen';
+}
+
+// Path: stats.rate
+class _TranslationsStatsRateNl extends TranslationsStatsRateDe {
+  _TranslationsStatsRateNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get fertility => 'Bevruchting';
+  @override
+  String get hatch => 'Uitkomst';
+  @override
+  String get rearing => 'Opfok';
+}
+
+// Path: stats.empty
+class _TranslationsStatsEmptyNl extends TranslationsStatsEmptyDe {
+  _TranslationsStatsEmptyNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Nog geen legsels';
+  @override
+  String get body => 'Zodra broedsels met eieren zijn vastgelegd, zie je hier hoe succesvol je koppels zijn.';
 }
 
 // Path: health.kind
