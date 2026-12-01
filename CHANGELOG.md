@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.18.0](https://github.com/xy36/birdbreeder/compare/v1.17.0...v1.18.0) (2026-12-01)
+
+
+### Features
+
+* **birds:** health records with weight chart, medication and cause of death ([#53](https://github.com/xy36/birdbreeder/issues/53)) ([b2423f6](https://github.com/xy36/birdbreeder/commit/b2423f60bed571eb6ee896a94c9d65c35c94bfc2))
+* **breedings:** breeding statistics per season and pair ([#52](https://github.com/xy36/birdbreeder/issues/52)) ([adf56d8](https://github.com/xy36/birdbreeder/commit/adf56d88989cb5d883e70eab10d9c013bbd0d724))
+* **breedings:** daily reminders for candling, hatching, ringing and fledging ([#49](https://github.com/xy36/birdbreeder/issues/49)) ([1696b49](https://github.com/xy36/birdbreeder/commit/1696b4984e5c8f9ec7abc315249a88a9837863b0))
+* **breedings:** show inbreeding per candidate while picking a mate ([#51](https://github.com/xy36/birdbreeder/issues/51)) ([7315ebf](https://github.com/xy36/birdbreeder/commit/7315ebfec238f715f8d415292214a84d7ba9e632))
+
 ## [1.17.0](https://github.com/xy36/birdbreeder/compare/v1.16.0...v1.17.0) (2026-12-01)
 
 
