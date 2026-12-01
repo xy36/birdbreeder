@@ -12,6 +12,7 @@ import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.
 import 'package:birdbreeder/shared/cubits/generic_search_cubit/generic_search_cubit.dart';
 import 'package:birdbreeder/shared/widgets/bird_breeder_wrapper.dart';
 import 'package:birdbreeder/shared/widgets/bottom_search_bar.dart';
+import 'package:birdbreeder/shared/widgets/quick_return_header.dart';
 import 'package:flutter/foundation.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
@@ -36,6 +37,10 @@ class _ContactsPageState extends State<ContactsPage> {
   final _activeLetter = ValueNotifier<String?>(null);
   final _stickyOffset = ValueNotifier<double>(0);
 
+  /// How much of the sliding header is on screen; the pinned section title
+  /// and the letter rail sit right below it.
+  final _visibleHeader = ValueNotifier<double>(0);
+
   /// Group letter of each flat list index, for deriving the active letter.
   List<String> _letterOfIndex = const [];
 
@@ -52,6 +57,7 @@ class _ContactsPageState extends State<ContactsPage> {
   void initState() {
     super.initState();
     _positionsListener.itemPositions.addListener(_onPositionsChanged);
+    _visibleHeader.addListener(_onPositionsChanged);
     // The search cubit lives above the router, so a stale query survives
     // navigation while the (stateful) search field is recreated empty. Reset
     // it on entry so the filtered list matches the empty input.
@@ -63,6 +69,7 @@ class _ContactsPageState extends State<ContactsPage> {
     _positionsListener.itemPositions.removeListener(_onPositionsChanged);
     _activeLetter.dispose();
     _stickyOffset.dispose();
+    _visibleHeader.dispose();
     super.dispose();
   }
 
@@ -70,10 +77,15 @@ class _ContactsPageState extends State<ContactsPage> {
     final positions = _positionsListener.itemPositions.value;
     if (positions.isEmpty || _letterOfIndex.isEmpty) return;
 
-    // Topmost item still visible below the list's top edge.
+    // The list scrolls under the header, so its visible top is where the
+    // header ends, not the viewport edge.
+    final headerBottom = _visibleHeader.value;
+    final topEdge = _viewportHeight > 0 ? headerBottom / _viewportHeight : 0;
+
+    // Topmost item still visible below the header.
     ItemPosition? top;
     for (final p in positions) {
-      if (p.itemTrailingEdge <= 0) continue;
+      if (p.itemTrailingEdge <= topEdge) continue;
       if (top == null || p.index < top.index) top = p;
     }
     if (top == null) return;
@@ -88,12 +100,15 @@ class _ContactsPageState extends State<ContactsPage> {
       ItemPosition? next;
       for (final p in positions) {
         if (!_headerIndices.contains(p.index)) continue;
-        if (p.index <= activeHeaderIndex || p.itemLeadingEdge <= 0) continue;
+        if (p.index <= activeHeaderIndex || p.itemLeadingEdge <= topEdge) {
+          continue;
+        }
         if (next == null || p.index < next.index) next = p;
       }
       if (next != null) {
         final topPx = next.itemLeadingEdge * _viewportHeight;
-        const threshold = _kListTopPadding + kContactSectionHeaderHeight;
+        final threshold =
+            headerBottom + _kListTopPadding + kContactSectionHeaderHeight;
         if (topPx < threshold) offset = threshold - topPx;
       }
     }
@@ -116,62 +131,18 @@ class _ContactsPageState extends State<ContactsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final appBar = SharedAppBarWithDrawer(
+      title: context.tr.menu.contacts.title,
+    );
+    final theme = Theme.of(context);
     return Scaffold(
-      appBar: SharedAppBarWithDrawer(
-        title: context.tr.menu.contacts.title,
-      ),
-      body: BirdBreederWrapper(
-        child: BlocBuilder<BirdBreederCubit, BirdBreederState>(
-          builder: (context, state) {
-            final contacts = state.birdBreederResources.contacts;
-            if (contacts.isEmpty) {
-              return const EmpyContactList();
-            }
-
-            context.read<ContactSearchCubit>().setItems(contacts);
-
-            final birds = state.birdBreederResources.birds;
-            final boughtCount =
-                birds.where((bird) => bird.boughtFromId != null).length;
-            final soldCount =
-                birds.where((bird) => bird.soldToId != null).length;
-
-            return BlocBuilder<ContactSearchCubit, Query>(
-              builder: (context, _) {
-                final searchedContacts =
-                    context.read<ContactSearchCubit>().searchedItems;
-                final grouped = groupContactsByLetter(searchedContacts);
-                _letterOfIndex = _buildLetterOfIndex(grouped.items);
-                _letterIndexMap = grouped.letterIndex;
-                _headerIndices = grouped.letterIndex.values.toSet();
-
-                return Column(
-                  children: [
-                    ContactsSummary(
-                      total: searchedContacts.length,
-                      boughtCount: boughtCount,
-                      soldCount: soldCount,
-                    ),
-                    Expanded(
-                      child: _GroupedList(
-                        grouped: grouped,
-                        activeLetter: _activeLetter,
-                        stickyOffset: _stickyOffset,
-                        itemScrollController: _itemScrollController,
-                        positionsListener: _positionsListener,
-                        onViewport: (height) => _viewportHeight = height,
-                        onRefresh: () async {
-                          await context
-                              .read<BirdBreederCubit>()
-                              .fetchContacts();
-                        },
-                      ),
-                    ),
-                  ],
-                );
-              },
-            );
-          },
+      // The header lives in the body so it can slide away; the body starts
+      // below the status bar so the list never runs behind it.
+      body: ColoredBox(
+        color: theme.appBarTheme.backgroundColor ?? theme.colorScheme.surface,
+        child: SafeArea(
+          bottom: false,
+          child: _body(appBar),
         ),
       ),
       floatingActionButtonLocation: BottomSearchBar.location,
@@ -186,11 +157,77 @@ class _ContactsPageState extends State<ContactsPage> {
       ),
     );
   }
+
+  Widget _body(Widget appBar) {
+    return BirdBreederWrapper(
+      child: BlocBuilder<BirdBreederCubit, BirdBreederState>(
+        builder: (context, state) {
+          final contacts = state.birdBreederResources.contacts;
+          if (contacts.isEmpty) {
+            return Column(
+              children: [appBar, const Expanded(child: EmpyContactList())],
+            );
+          }
+
+          context.read<ContactSearchCubit>().setItems(contacts);
+
+          final birds = state.birdBreederResources.birds;
+          final boughtCount =
+              birds.where((bird) => bird.boughtFromId != null).length;
+          final soldCount = birds.where((bird) => bird.soldToId != null).length;
+
+          return BlocBuilder<ContactSearchCubit, Query>(
+            builder: (context, _) {
+              final searchedContacts =
+                  context.read<ContactSearchCubit>().searchedItems;
+              final grouped = groupContactsByLetter(searchedContacts);
+              _letterOfIndex = _buildLetterOfIndex(grouped.items);
+              _letterIndexMap = grouped.letterIndex;
+              _headerIndices = grouped.letterIndex.values.toSet();
+
+              return QuickReturnHeader(
+                visibleHeight: _visibleHeader,
+                header: ColoredBox(
+                  color: Theme.of(context).colorScheme.surface,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      appBar,
+                      ContactsSummary(
+                        total: searchedContacts.length,
+                        boughtCount: boughtCount,
+                        soldCount: soldCount,
+                      ),
+                    ],
+                  ),
+                ),
+                bodyBuilder: (context, headerHeight) => _GroupedList(
+                  grouped: grouped,
+                  topInset: headerHeight,
+                  visibleHeader: _visibleHeader,
+                  activeLetter: _activeLetter,
+                  stickyOffset: _stickyOffset,
+                  itemScrollController: _itemScrollController,
+                  positionsListener: _positionsListener,
+                  onViewport: (height) => _viewportHeight = height,
+                  onRefresh: () async {
+                    await context.read<BirdBreederCubit>().fetchContacts();
+                  },
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
 }
 
 class _GroupedList extends StatelessWidget {
   const _GroupedList({
     required this.grouped,
+    required this.topInset,
+    required this.visibleHeader,
     required this.activeLetter,
     required this.stickyOffset,
     required this.itemScrollController,
@@ -200,6 +237,12 @@ class _GroupedList extends StatelessWidget {
   });
 
   final GroupedContacts grouped;
+
+  /// Full height of the sliding header the list starts below.
+  final double topInset;
+
+  /// The part of that header currently on screen.
+  final ValueListenable<double> visibleHeader;
   final ValueListenable<String?> activeLetter;
   final ValueListenable<double> stickyOffset;
   final ItemScrollController itemScrollController;
@@ -211,10 +254,8 @@ class _GroupedList extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        onViewport(constraints.maxHeight);
-        // ClipRect keeps the pushed-up pinned header from painting over the
-        // summary above: Stack only auto-clips on layout overflow, not on a
-        // Transform paint offset.
+        final viewport = constraints.maxHeight;
+        onViewport(viewport);
         return ClipRect(
           child: Stack(
             children: [
@@ -224,10 +265,9 @@ class _GroupedList extends StatelessWidget {
                 physics: const AlwaysScrollableScrollPhysics(
                   parent: BouncingScrollPhysics(),
                 ),
-                padding:
-                    const EdgeInsets.fromLTRB(
+                padding: EdgeInsets.fromLTRB(
                   10,
-                  _kListTopPadding,
+                  topInset + _kListTopPadding,
                   22,
                   BottomSearchBar.listPadding,
                 ),
@@ -252,12 +292,17 @@ class _GroupedList extends StatelessWidget {
                 grouped: grouped,
                 letter: activeLetter,
                 offset: stickyOffset,
+                headerBottom: visibleHeader,
               ),
-              Positioned(
-                top: _kListTopPadding,
-                // Ends above the search capsule instead of running under it.
-                bottom: 84,
-                right: 2,
+              ValueListenableBuilder<double>(
+                valueListenable: visibleHeader,
+                builder: (context, headerBottom, rail) => Positioned(
+                  top: headerBottom + _kListTopPadding,
+                  // Ends above the search capsule instead of running under it.
+                  bottom: 84,
+                  right: 2,
+                  child: rail!,
+                ),
                 child: ValueListenableBuilder<String?>(
                   valueListenable: activeLetter,
                   builder: (context, letter, _) => AlphabetScrollRail(
@@ -265,13 +310,20 @@ class _GroupedList extends StatelessWidget {
                     activeLetter: letter,
                     onSelect: (target) {
                       final index = grouped.letterIndex[target];
-                      if (index != null && itemScrollController.isAttached) {
-                        itemScrollController.scrollTo(
-                          index: index,
-                          duration: const Duration(milliseconds: 250),
-                          curve: Curves.easeInOut,
-                        );
+                      if (index == null || !itemScrollController.isAttached) {
+                        return;
                       }
+                      // Jumping down hides the header, jumping up brings it
+                      // back; land the section where the list top will be.
+                      final current = grouped.letterIndex[letter] ?? 0;
+                      itemScrollController.scrollTo(
+                        index: index,
+                        alignment: index > current || viewport <= 0
+                            ? 0
+                            : topInset / viewport,
+                        duration: const Duration(milliseconds: 250),
+                        curve: Curves.easeInOut,
+                      );
                     },
                   ),
                 ),
@@ -294,18 +346,27 @@ class _PinnedHeader extends StatelessWidget {
     required this.grouped,
     required this.letter,
     required this.offset,
+    required this.headerBottom,
   });
 
   final GroupedContacts grouped;
   final ValueListenable<String?> letter;
   final ValueListenable<double> offset;
 
+  /// Where the sliding page header currently ends; the pinned title rests
+  /// just below it.
+  final ValueListenable<double> headerBottom;
+
   @override
   Widget build(BuildContext context) {
-    return Positioned(
-      top: _kListTopPadding,
-      left: 10,
-      right: 22,
+    return ValueListenableBuilder<double>(
+      valueListenable: headerBottom,
+      builder: (context, bottom, pinned) => Positioned(
+        top: bottom + _kListTopPadding,
+        left: 10,
+        right: 22,
+        child: pinned!,
+      ),
       child: IgnorePointer(
         child: ValueListenableBuilder<String?>(
           valueListenable: letter,
