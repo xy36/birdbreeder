@@ -1611,5 +1611,40 @@
             "later": "One day later",
             "permission_denied": "Notifications are blocked for the app. Allow them in the system settings."
         }
+    },
+    "stats": {
+        "title": "Breeding statistics",
+        "open": "Open breeding statistics",
+        "kpi": {
+            "clutches": "Clutches",
+            "laid": "Eggs",
+            "hatched": "Hatched",
+            "fledged": "Fledged"
+        },
+        "rate": {
+            "fertility": "Fertility",
+            "hatch": "Hatching",
+            "rearing": "Rearing"
+        },
+        "pairs": "Pairs",
+        "seasons": "Seasons",
+        "per_clutch": "{{value}} young per clutch",
+        "clutches(param=count)": {
+            "one": "{{count}} clutch",
+            "other": "{{count}} clutches"
+        },
+        "eggs(param=count)": {
+            "one": "{{count}} egg",
+            "other": "{{count}} eggs"
+        },
+        "fledged(param=count)": {
+            "one": "{{count}} fledged",
+            "other": "{{count}} fledged"
+        },
+        "explainer": "Rates only count eggs whose outcome is known. Eggs still being incubated and chicks still in the nest count once it is clear how they turned out. A hatched egg counts as fertile and a chick taken into the stock as fledged, even without a date entered.",
+        "empty": {
+            "title": "No clutches yet",
+            "body": "Once broods with eggs are recorded, you can see here how successful your pairs are."
+        }
     }
 }

@@ -266,6 +266,22 @@ class BreedingPairsRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [BreedingStatsPage]
+class BreedingStatsRoute extends PageRouteInfo<void> {
+  const BreedingStatsRoute({List<PageRouteInfo>? children})
+      : super(BreedingStatsRoute.name, initialChildren: children);
+
+  static const String name = 'BreedingStatsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const BreedingStatsPage();
+    },
+  );
+}
+
+/// generated route for
 /// [CageDetailPage]
 class CageDetailRoute extends PageRouteInfo<CageDetailRouteArgs> {
   CageDetailRoute({required Cage cage, Key? key, List<PageRouteInfo>? children})

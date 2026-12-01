@@ -1611,5 +1611,40 @@
             "later": "Un día después",
             "permission_denied": "Las notificaciones están bloqueadas para la app. Permítelas en los ajustes del sistema."
         }
+    },
+    "stats": {
+        "title": "Estadística de cría",
+        "open": "Abrir estadística de cría",
+        "kpi": {
+            "clutches": "Puestas",
+            "laid": "Huevos",
+            "hatched": "Eclosionados",
+            "fledged": "Volantones"
+        },
+        "rate": {
+            "fertility": "Fertilidad",
+            "hatch": "Eclosión",
+            "rearing": "Crianza"
+        },
+        "pairs": "Parejas",
+        "seasons": "Temporadas",
+        "per_clutch": "{{value}} crías por puesta",
+        "clutches(param=count)": {
+            "one": "{{count}} puesta",
+            "other": "{{count}} puestas"
+        },
+        "eggs(param=count)": {
+            "one": "{{count}} huevo",
+            "other": "{{count}} huevos"
+        },
+        "fledged(param=count)": {
+            "one": "{{count}} volantón",
+            "other": "{{count}} volantones"
+        },
+        "explainer": "Las tasas solo cuentan huevos cuyo resultado se conoce. Los huevos aún en incubación y los pollos aún en el nido cuentan cuando se sabe cómo terminan. Un huevo eclosionado cuenta como fértil y un pollo pasado al plantel como volantón, aunque no se haya anotado la fecha.",
+        "empty": {
+            "title": "Aún no hay puestas",
+            "body": "En cuanto registres crías con huevos, verás aquí el éxito de tus parejas."
+        }
     }
 }
