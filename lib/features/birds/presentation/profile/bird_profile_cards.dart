@@ -14,8 +14,11 @@ import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/purc
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/purchase_and_sale/sale_status_section.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/status_and_life_cycle/life_stage_section.dart';
 import 'package:birdbreeder/features/birds/presentation/profile/bird_edit_sheet.dart';
+import 'package:birdbreeder/features/health/domain/bird_health.dart';
+import 'package:birdbreeder/features/health/widgets/health_record_sheet.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
+import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
@@ -51,6 +54,7 @@ class BirdProfileCards extends StatelessWidget {
         _LineageCard(bird: bird, facts: facts),
         _BreedingCard(facts: facts),
         _LifeCard(bird: bird),
+        _HealthCard(bird: bird),
         _TradeCard(bird: bird, facts: facts),
         _NotesCard(bird: bird),
         _TimelineCard(facts: facts),
@@ -68,11 +72,21 @@ void _openBird(BuildContext context, Bird bird) =>
     context.router.push(BirdRoute(bird: bird));
 
 class _InfoCard extends StatelessWidget {
-  const _InfoCard({required this.title, required this.children, this.onEdit});
+  const _InfoCard({
+    required this.title,
+    required this.children,
+    this.onEdit,
+    this.onAdd,
+    this.addTooltip,
+  });
 
   final String title;
   final List<Widget> children;
   final VoidCallback? onEdit;
+
+  /// Adds an entry to the card's topic, shown as a plus next to the title.
+  final VoidCallback? onAdd;
+  final String? addTooltip;
 
   @override
   Widget build(BuildContext context) {
@@ -98,6 +112,13 @@ class _InfoCard extends StatelessWidget {
                   ),
                 ),
               ),
+              if (onAdd != null)
+                IconButton(
+                  tooltip: addTooltip,
+                  icon: const Icon(AppIcons.add, size: 20),
+                  color: theme.colorScheme.primary,
+                  onPressed: onAdd,
+                ),
               if (onEdit != null)
                 IconButton(
                   tooltip: context.tr.bird.profile.edit,
@@ -317,6 +338,8 @@ class _LifeCard extends StatelessWidget {
         _InfoRow(tr.rows.fledged, _date(context, bird.fledgedAt)),
         if (bird.diedAt != null)
           _InfoRow(tr.rows.died, _date(context, bird.diedAt)),
+        if (bird.diedAt != null && (bird.deathCause?.isNotEmpty ?? false))
+          _InfoRow(context.tr.health.death_cause, bird.deathCause!),
       ],
     );
   }
@@ -377,6 +400,76 @@ class _TradeCard extends StatelessWidget {
               '${_date(context, booking.date)} · ${booking.title}',
               money.format(booking.amount),
             ),
+      ],
+    );
+  }
+}
+
+/// The latest weight, running treatments and last vaccination, with the
+/// way into the full history.
+class _HealthCard extends StatelessWidget {
+  const _HealthCard({required this.bird});
+
+  final Bird bird;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tr = context.tr.health;
+    final records = context.select(
+      (BirdBreederCubit c) => c.state.birdBreederResources.healthRecords,
+    );
+    final health = BirdHealth.of(bird.id, records);
+    final latest = health.latestWeight;
+    final change = health.weightChange;
+    final vaccination = health.lastVaccination;
+    final grams = NumberFormat.decimalPatternDigits(
+      locale: Localizations.localeOf(context).toLanguageTag(),
+      decimalDigits: 1,
+    );
+    return _InfoCard(
+      title: tr.title,
+      onAdd: () => showHealthRecordSheet(context, birdId: bird.id),
+      addTooltip: tr.add,
+      children: [
+        if (health.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Text(
+              tr.card.none,
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+          ),
+        if (latest != null)
+          _InfoRow(
+            tr.card.weight,
+            [
+              tr.grams(Value: grams.format(latest.grams)),
+              if (change != null && change != 0)
+                '(${change > 0 ? '+' : ''}${grams.format(change)})',
+            ].join(' '),
+          ),
+        for (final course in health.activeMedication(DateTime.now()))
+          _InfoRow(
+            tr.active_course,
+            [course.name, course.dose].nonNulls.join(' · '),
+            valueColor: theme.colorScheme.tertiary,
+          ),
+        if (vaccination != null)
+          _InfoRow(
+            tr.card.vaccination,
+            '${vaccination.name ?? ''} · ${_date(context, vaccination.date)}',
+          ),
+        if (!health.isEmpty)
+          _InfoRow(
+            tr.card.history,
+            tr.entries(
+              count: health.records.length,
+              Count: health.records.length,
+            ),
+            onTap: () => context.router.push(BirdHealthRoute(bird: bird)),
+          ),
       ],
     );
   }

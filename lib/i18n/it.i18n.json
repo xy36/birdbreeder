@@ -1646,5 +1646,57 @@
             "title": "Ancora nessuna covata",
             "body": "Appena registri covate con uova, qui vedi il successo delle tue coppie."
         }
+    },
+    "health": {
+        "title": "Salute",
+        "add": "Aggiungi voce",
+        "new_entry": "Nuova voce",
+        "edit_entry": "Modifica voce",
+        "delete_title": "Elimina voce",
+        "all": "Tutte",
+        "active_course": "Trattamento in corso",
+        "chart_title": "Andamento del peso",
+        "chart_semantics": "Andamento del peso da {{count}} pesate, da {{from}} a {{to}}",
+        "grams": "{{value}} g",
+        "change": "{{value}} g dall'ultima pesata",
+        "until": "fino al {{date}}",
+        "unit_grams": "g",
+        "entries(param=count)": {
+            "one": "{{count}} voce",
+            "other": "{{count}} voci"
+        },
+        "kind": {
+            "weight": "Peso",
+            "medication": "Farmaco",
+            "vaccination": "Vaccinazione",
+            "illness": "Malattia",
+            "care": "Cura"
+        },
+        "field": {
+            "date": "Data",
+            "weight": "Peso",
+            "weight_missing": "Inserisci un peso.",
+            "name_medication": "Farmaco",
+            "name_vaccination": "Vaccino",
+            "name_illness": "Diagnosi",
+            "name_care": "Intervento",
+            "name_missing": "Compila questo campo.",
+            "dose": "Dose",
+            "dose_hint": "es. 2 gocce nell'acqua",
+            "ends_at": "Trattamento fino al",
+            "single_dose": "Dose singola"
+        },
+        "card": {
+            "none": "Ancora nulla di registrato. Tocca + per annotare peso, farmaci, vaccinazioni, malattie o cure.",
+            "weight": "Peso",
+            "vaccination": "Ultima vaccinazione",
+            "history": "Storico"
+        },
+        "empty": {
+            "title": "Ancora nessuna voce",
+            "body": "Annota peso, farmaci, vaccinazioni, malattie e cure per seguire lo stato del tuo uccello."
+        },
+        "death_cause": "Causa del decesso",
+        "death_cause_hint": "es. ritenzione d’uovo, infezione, sconosciuta"
     }
 }

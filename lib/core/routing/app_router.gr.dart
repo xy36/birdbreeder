@@ -76,6 +76,50 @@ class BackupListRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [BirdHealthPage]
+class BirdHealthRoute extends PageRouteInfo<BirdHealthRouteArgs> {
+  BirdHealthRoute({required Bird bird, Key? key, List<PageRouteInfo>? children})
+      : super(
+          BirdHealthRoute.name,
+          args: BirdHealthRouteArgs(bird: bird, key: key),
+          initialChildren: children,
+        );
+
+  static const String name = 'BirdHealthRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<BirdHealthRouteArgs>();
+      return BirdHealthPage(bird: args.bird, key: args.key);
+    },
+  );
+}
+
+class BirdHealthRouteArgs {
+  const BirdHealthRouteArgs({required this.bird, this.key});
+
+  final Bird bird;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'BirdHealthRouteArgs{bird: $bird, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! BirdHealthRouteArgs) return false;
+    return bird == other.bird && key == other.key;
+  }
+
+  @override
+  int get hashCode => bird.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [BirdPage]
 class BirdRoute extends PageRouteInfo<BirdRouteArgs> {
   BirdRoute({required Bird? bird, Key? key, List<PageRouteInfo>? children})

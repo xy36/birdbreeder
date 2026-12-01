@@ -386,6 +386,11 @@ class _QuickActions extends StatelessWidget {
         () => context.router.push(BirdPhotosRoute(bird: bird)),
       ),
       (
+        AppIcons.health,
+        context.tr.health.title,
+        () => context.router.push(BirdHealthRoute(bird: bird)),
+      ),
+      (
         AppIcons.pedigree,
         tr.actions.pedigree,
         () => context.router.push(PedigreeRoute(bird: bird)),

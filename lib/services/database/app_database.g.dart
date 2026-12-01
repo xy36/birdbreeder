@@ -84,6 +84,12 @@ class $BirdsTable extends Birds with TableInfo<$BirdsTable, Bird> {
   late final GeneratedColumn<DateTime> diedAt = GeneratedColumn<DateTime>(
       'died_at', aliasedName, true,
       type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _deathCauseMeta =
+      const VerificationMeta('deathCause');
+  @override
+  late final GeneratedColumn<String> deathCause = GeneratedColumn<String>(
+      'death_cause', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _saleStatusMeta =
       const VerificationMeta('saleStatus');
   @override
@@ -196,6 +202,7 @@ class $BirdsTable extends Birds with TableInfo<$BirdsTable, Bird> {
         fledgedAt,
         bornAt,
         diedAt,
+        deathCause,
         saleStatus,
         listedAt,
         soldAt,
@@ -281,6 +288,12 @@ class $BirdsTable extends Birds with TableInfo<$BirdsTable, Bird> {
     if (data.containsKey('died_at')) {
       context.handle(_diedAtMeta,
           diedAt.isAcceptableOrUnknown(data['died_at']!, _diedAtMeta));
+    }
+    if (data.containsKey('death_cause')) {
+      context.handle(
+          _deathCauseMeta,
+          deathCause.isAcceptableOrUnknown(
+              data['death_cause']!, _deathCauseMeta));
     }
     if (data.containsKey('sale_status')) {
       context.handle(
@@ -395,6 +408,8 @@ class $BirdsTable extends Birds with TableInfo<$BirdsTable, Bird> {
           .read(DriftSqlType.dateTime, data['${effectivePrefix}born_at']),
       diedAt: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}died_at']),
+      deathCause: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}death_cause']),
       saleStatus: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}sale_status'])!,
       listedAt: attachedDatabase.typeMapping
@@ -451,6 +466,7 @@ class Bird extends DataClass implements Insertable<Bird> {
   final DateTime? fledgedAt;
   final DateTime? bornAt;
   final DateTime? diedAt;
+  final String? deathCause;
   final String saleStatus;
   final DateTime? listedAt;
   final DateTime? soldAt;
@@ -482,6 +498,7 @@ class Bird extends DataClass implements Insertable<Bird> {
       this.fledgedAt,
       this.bornAt,
       this.diedAt,
+      this.deathCause,
       required this.saleStatus,
       this.listedAt,
       this.soldAt,
@@ -538,6 +555,9 @@ class Bird extends DataClass implements Insertable<Bird> {
     }
     if (!nullToAbsent || diedAt != null) {
       map['died_at'] = Variable<DateTime>(diedAt);
+    }
+    if (!nullToAbsent || deathCause != null) {
+      map['death_cause'] = Variable<String>(deathCause);
     }
     map['sale_status'] = Variable<String>(saleStatus);
     if (!nullToAbsent || listedAt != null) {
@@ -619,6 +639,9 @@ class Bird extends DataClass implements Insertable<Bird> {
           bornAt == null && nullToAbsent ? const Value.absent() : Value(bornAt),
       diedAt:
           diedAt == null && nullToAbsent ? const Value.absent() : Value(diedAt),
+      deathCause: deathCause == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deathCause),
       saleStatus: Value(saleStatus),
       listedAt: listedAt == null && nullToAbsent
           ? const Value.absent()
@@ -680,6 +703,7 @@ class Bird extends DataClass implements Insertable<Bird> {
       fledgedAt: serializer.fromJson<DateTime?>(json['fledgedAt']),
       bornAt: serializer.fromJson<DateTime?>(json['bornAt']),
       diedAt: serializer.fromJson<DateTime?>(json['diedAt']),
+      deathCause: serializer.fromJson<String?>(json['deathCause']),
       saleStatus: serializer.fromJson<String>(json['saleStatus']),
       listedAt: serializer.fromJson<DateTime?>(json['listedAt']),
       soldAt: serializer.fromJson<DateTime?>(json['soldAt']),
@@ -716,6 +740,7 @@ class Bird extends DataClass implements Insertable<Bird> {
       'fledgedAt': serializer.toJson<DateTime?>(fledgedAt),
       'bornAt': serializer.toJson<DateTime?>(bornAt),
       'diedAt': serializer.toJson<DateTime?>(diedAt),
+      'deathCause': serializer.toJson<String?>(deathCause),
       'saleStatus': serializer.toJson<String>(saleStatus),
       'listedAt': serializer.toJson<DateTime?>(listedAt),
       'soldAt': serializer.toJson<DateTime?>(soldAt),
@@ -750,6 +775,7 @@ class Bird extends DataClass implements Insertable<Bird> {
           Value<DateTime?> fledgedAt = const Value.absent(),
           Value<DateTime?> bornAt = const Value.absent(),
           Value<DateTime?> diedAt = const Value.absent(),
+          Value<String?> deathCause = const Value.absent(),
           String? saleStatus,
           Value<DateTime?> listedAt = const Value.absent(),
           Value<DateTime?> soldAt = const Value.absent(),
@@ -781,6 +807,7 @@ class Bird extends DataClass implements Insertable<Bird> {
         fledgedAt: fledgedAt.present ? fledgedAt.value : this.fledgedAt,
         bornAt: bornAt.present ? bornAt.value : this.bornAt,
         diedAt: diedAt.present ? diedAt.value : this.diedAt,
+        deathCause: deathCause.present ? deathCause.value : this.deathCause,
         saleStatus: saleStatus ?? this.saleStatus,
         listedAt: listedAt.present ? listedAt.value : this.listedAt,
         soldAt: soldAt.present ? soldAt.value : this.soldAt,
@@ -817,6 +844,8 @@ class Bird extends DataClass implements Insertable<Bird> {
       fledgedAt: data.fledgedAt.present ? data.fledgedAt.value : this.fledgedAt,
       bornAt: data.bornAt.present ? data.bornAt.value : this.bornAt,
       diedAt: data.diedAt.present ? data.diedAt.value : this.diedAt,
+      deathCause:
+          data.deathCause.present ? data.deathCause.value : this.deathCause,
       saleStatus:
           data.saleStatus.present ? data.saleStatus.value : this.saleStatus,
       listedAt: data.listedAt.present ? data.listedAt.value : this.listedAt,
@@ -860,6 +889,7 @@ class Bird extends DataClass implements Insertable<Bird> {
           ..write('fledgedAt: $fledgedAt, ')
           ..write('bornAt: $bornAt, ')
           ..write('diedAt: $diedAt, ')
+          ..write('deathCause: $deathCause, ')
           ..write('saleStatus: $saleStatus, ')
           ..write('listedAt: $listedAt, ')
           ..write('soldAt: $soldAt, ')
@@ -896,6 +926,7 @@ class Bird extends DataClass implements Insertable<Bird> {
         fledgedAt,
         bornAt,
         diedAt,
+        deathCause,
         saleStatus,
         listedAt,
         soldAt,
@@ -931,6 +962,7 @@ class Bird extends DataClass implements Insertable<Bird> {
           other.fledgedAt == this.fledgedAt &&
           other.bornAt == this.bornAt &&
           other.diedAt == this.diedAt &&
+          other.deathCause == this.deathCause &&
           other.saleStatus == this.saleStatus &&
           other.listedAt == this.listedAt &&
           other.soldAt == this.soldAt &&
@@ -964,6 +996,7 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
   final Value<DateTime?> fledgedAt;
   final Value<DateTime?> bornAt;
   final Value<DateTime?> diedAt;
+  final Value<String?> deathCause;
   final Value<String> saleStatus;
   final Value<DateTime?> listedAt;
   final Value<DateTime?> soldAt;
@@ -996,6 +1029,7 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
     this.fledgedAt = const Value.absent(),
     this.bornAt = const Value.absent(),
     this.diedAt = const Value.absent(),
+    this.deathCause = const Value.absent(),
     this.saleStatus = const Value.absent(),
     this.listedAt = const Value.absent(),
     this.soldAt = const Value.absent(),
@@ -1029,6 +1063,7 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
     this.fledgedAt = const Value.absent(),
     this.bornAt = const Value.absent(),
     this.diedAt = const Value.absent(),
+    this.deathCause = const Value.absent(),
     this.saleStatus = const Value.absent(),
     this.listedAt = const Value.absent(),
     this.soldAt = const Value.absent(),
@@ -1062,6 +1097,7 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
     Expression<DateTime>? fledgedAt,
     Expression<DateTime>? bornAt,
     Expression<DateTime>? diedAt,
+    Expression<String>? deathCause,
     Expression<String>? saleStatus,
     Expression<DateTime>? listedAt,
     Expression<DateTime>? soldAt,
@@ -1095,6 +1131,7 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
       if (fledgedAt != null) 'fledged_at': fledgedAt,
       if (bornAt != null) 'born_at': bornAt,
       if (diedAt != null) 'died_at': diedAt,
+      if (deathCause != null) 'death_cause': deathCause,
       if (saleStatus != null) 'sale_status': saleStatus,
       if (listedAt != null) 'listed_at': listedAt,
       if (soldAt != null) 'sold_at': soldAt,
@@ -1130,6 +1167,7 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
       Value<DateTime?>? fledgedAt,
       Value<DateTime?>? bornAt,
       Value<DateTime?>? diedAt,
+      Value<String?>? deathCause,
       Value<String>? saleStatus,
       Value<DateTime?>? listedAt,
       Value<DateTime?>? soldAt,
@@ -1162,6 +1200,7 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
       fledgedAt: fledgedAt ?? this.fledgedAt,
       bornAt: bornAt ?? this.bornAt,
       diedAt: diedAt ?? this.diedAt,
+      deathCause: deathCause ?? this.deathCause,
       saleStatus: saleStatus ?? this.saleStatus,
       listedAt: listedAt ?? this.listedAt,
       soldAt: soldAt ?? this.soldAt,
@@ -1226,6 +1265,9 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
     }
     if (diedAt.present) {
       map['died_at'] = Variable<DateTime>(diedAt.value);
+    }
+    if (deathCause.present) {
+      map['death_cause'] = Variable<String>(deathCause.value);
     }
     if (saleStatus.present) {
       map['sale_status'] = Variable<String>(saleStatus.value);
@@ -1298,6 +1340,7 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
           ..write('fledgedAt: $fledgedAt, ')
           ..write('bornAt: $bornAt, ')
           ..write('diedAt: $diedAt, ')
+          ..write('deathCause: $deathCause, ')
           ..write('saleStatus: $saleStatus, ')
           ..write('listedAt: $listedAt, ')
           ..write('soldAt: $soldAt, ')
@@ -7678,6 +7721,546 @@ class PdfHeaderProfilesCompanion extends UpdateCompanion<PdfHeaderProfileRow> {
   }
 }
 
+class $HealthRecordsTable extends HealthRecords
+    with TableInfo<$HealthRecordsTable, HealthRecord> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HealthRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _birdMeta = const VerificationMeta('bird');
+  @override
+  late final GeneratedColumn<String> bird = GeneratedColumn<String>(
+      'bird', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+      'kind', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  static const VerificationMeta _dateMeta = const VerificationMeta('date');
+  @override
+  late final GeneratedColumn<DateTime> date = GeneratedColumn<DateTime>(
+      'date', aliasedName, false,
+      type: DriftSqlType.dateTime, requiredDuringInsert: true);
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+      'name', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _doseMeta = const VerificationMeta('dose');
+  @override
+  late final GeneratedColumn<String> dose = GeneratedColumn<String>(
+      'dose', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _weightGramsMeta =
+      const VerificationMeta('weightGrams');
+  @override
+  late final GeneratedColumn<double> weightGrams = GeneratedColumn<double>(
+      'weight_grams', aliasedName, true,
+      type: DriftSqlType.double, requiredDuringInsert: false);
+  static const VerificationMeta _endsAtMeta = const VerificationMeta('endsAt');
+  @override
+  late final GeneratedColumn<DateTime> endsAt = GeneratedColumn<DateTime>(
+      'ends_at', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+      'notes', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _createdMeta =
+      const VerificationMeta('created');
+  @override
+  late final GeneratedColumn<DateTime> created = GeneratedColumn<DateTime>(
+      'created', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _updatedMeta =
+      const VerificationMeta('updated');
+  @override
+  late final GeneratedColumn<DateTime> updated = GeneratedColumn<DateTime>(
+      'updated', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        bird,
+        kind,
+        date,
+        name,
+        dose,
+        weightGrams,
+        endsAt,
+        notes,
+        created,
+        updated
+      ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'health_records';
+  @override
+  VerificationContext validateIntegrity(Insertable<HealthRecord> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('bird')) {
+      context.handle(
+          _birdMeta, bird.isAcceptableOrUnknown(data['bird']!, _birdMeta));
+    } else if (isInserting) {
+      context.missing(_birdMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+          _kindMeta, kind.isAcceptableOrUnknown(data['kind']!, _kindMeta));
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('date')) {
+      context.handle(
+          _dateMeta, date.isAcceptableOrUnknown(data['date']!, _dateMeta));
+    } else if (isInserting) {
+      context.missing(_dateMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+          _nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
+    }
+    if (data.containsKey('dose')) {
+      context.handle(
+          _doseMeta, dose.isAcceptableOrUnknown(data['dose']!, _doseMeta));
+    }
+    if (data.containsKey('weight_grams')) {
+      context.handle(
+          _weightGramsMeta,
+          weightGrams.isAcceptableOrUnknown(
+              data['weight_grams']!, _weightGramsMeta));
+    }
+    if (data.containsKey('ends_at')) {
+      context.handle(_endsAtMeta,
+          endsAt.isAcceptableOrUnknown(data['ends_at']!, _endsAtMeta));
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+          _notesMeta, notes.isAcceptableOrUnknown(data['notes']!, _notesMeta));
+    }
+    if (data.containsKey('created')) {
+      context.handle(_createdMeta,
+          created.isAcceptableOrUnknown(data['created']!, _createdMeta));
+    }
+    if (data.containsKey('updated')) {
+      context.handle(_updatedMeta,
+          updated.isAcceptableOrUnknown(data['updated']!, _updatedMeta));
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  HealthRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HealthRecord(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+      bird: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}bird'])!,
+      kind: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}kind'])!,
+      date: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}date'])!,
+      name: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}name']),
+      dose: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}dose']),
+      weightGrams: attachedDatabase.typeMapping
+          .read(DriftSqlType.double, data['${effectivePrefix}weight_grams']),
+      endsAt: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}ends_at']),
+      notes: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}notes']),
+      created: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}created']),
+      updated: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}updated']),
+    );
+  }
+
+  @override
+  $HealthRecordsTable createAlias(String alias) {
+    return $HealthRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class HealthRecord extends DataClass implements Insertable<HealthRecord> {
+  final String id;
+  final String bird;
+  final String kind;
+  final DateTime date;
+  final String? name;
+  final String? dose;
+  final double? weightGrams;
+  final DateTime? endsAt;
+  final String? notes;
+  final DateTime? created;
+  final DateTime? updated;
+  const HealthRecord(
+      {required this.id,
+      required this.bird,
+      required this.kind,
+      required this.date,
+      this.name,
+      this.dose,
+      this.weightGrams,
+      this.endsAt,
+      this.notes,
+      this.created,
+      this.updated});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['bird'] = Variable<String>(bird);
+    map['kind'] = Variable<String>(kind);
+    map['date'] = Variable<DateTime>(date);
+    if (!nullToAbsent || name != null) {
+      map['name'] = Variable<String>(name);
+    }
+    if (!nullToAbsent || dose != null) {
+      map['dose'] = Variable<String>(dose);
+    }
+    if (!nullToAbsent || weightGrams != null) {
+      map['weight_grams'] = Variable<double>(weightGrams);
+    }
+    if (!nullToAbsent || endsAt != null) {
+      map['ends_at'] = Variable<DateTime>(endsAt);
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    if (!nullToAbsent || created != null) {
+      map['created'] = Variable<DateTime>(created);
+    }
+    if (!nullToAbsent || updated != null) {
+      map['updated'] = Variable<DateTime>(updated);
+    }
+    return map;
+  }
+
+  HealthRecordsCompanion toCompanion(bool nullToAbsent) {
+    return HealthRecordsCompanion(
+      id: Value(id),
+      bird: Value(bird),
+      kind: Value(kind),
+      date: Value(date),
+      name: name == null && nullToAbsent ? const Value.absent() : Value(name),
+      dose: dose == null && nullToAbsent ? const Value.absent() : Value(dose),
+      weightGrams: weightGrams == null && nullToAbsent
+          ? const Value.absent()
+          : Value(weightGrams),
+      endsAt:
+          endsAt == null && nullToAbsent ? const Value.absent() : Value(endsAt),
+      notes:
+          notes == null && nullToAbsent ? const Value.absent() : Value(notes),
+      created: created == null && nullToAbsent
+          ? const Value.absent()
+          : Value(created),
+      updated: updated == null && nullToAbsent
+          ? const Value.absent()
+          : Value(updated),
+    );
+  }
+
+  factory HealthRecord.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HealthRecord(
+      id: serializer.fromJson<String>(json['id']),
+      bird: serializer.fromJson<String>(json['bird']),
+      kind: serializer.fromJson<String>(json['kind']),
+      date: serializer.fromJson<DateTime>(json['date']),
+      name: serializer.fromJson<String?>(json['name']),
+      dose: serializer.fromJson<String?>(json['dose']),
+      weightGrams: serializer.fromJson<double?>(json['weightGrams']),
+      endsAt: serializer.fromJson<DateTime?>(json['endsAt']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      created: serializer.fromJson<DateTime?>(json['created']),
+      updated: serializer.fromJson<DateTime?>(json['updated']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'bird': serializer.toJson<String>(bird),
+      'kind': serializer.toJson<String>(kind),
+      'date': serializer.toJson<DateTime>(date),
+      'name': serializer.toJson<String?>(name),
+      'dose': serializer.toJson<String?>(dose),
+      'weightGrams': serializer.toJson<double?>(weightGrams),
+      'endsAt': serializer.toJson<DateTime?>(endsAt),
+      'notes': serializer.toJson<String?>(notes),
+      'created': serializer.toJson<DateTime?>(created),
+      'updated': serializer.toJson<DateTime?>(updated),
+    };
+  }
+
+  HealthRecord copyWith(
+          {String? id,
+          String? bird,
+          String? kind,
+          DateTime? date,
+          Value<String?> name = const Value.absent(),
+          Value<String?> dose = const Value.absent(),
+          Value<double?> weightGrams = const Value.absent(),
+          Value<DateTime?> endsAt = const Value.absent(),
+          Value<String?> notes = const Value.absent(),
+          Value<DateTime?> created = const Value.absent(),
+          Value<DateTime?> updated = const Value.absent()}) =>
+      HealthRecord(
+        id: id ?? this.id,
+        bird: bird ?? this.bird,
+        kind: kind ?? this.kind,
+        date: date ?? this.date,
+        name: name.present ? name.value : this.name,
+        dose: dose.present ? dose.value : this.dose,
+        weightGrams: weightGrams.present ? weightGrams.value : this.weightGrams,
+        endsAt: endsAt.present ? endsAt.value : this.endsAt,
+        notes: notes.present ? notes.value : this.notes,
+        created: created.present ? created.value : this.created,
+        updated: updated.present ? updated.value : this.updated,
+      );
+  HealthRecord copyWithCompanion(HealthRecordsCompanion data) {
+    return HealthRecord(
+      id: data.id.present ? data.id.value : this.id,
+      bird: data.bird.present ? data.bird.value : this.bird,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      date: data.date.present ? data.date.value : this.date,
+      name: data.name.present ? data.name.value : this.name,
+      dose: data.dose.present ? data.dose.value : this.dose,
+      weightGrams:
+          data.weightGrams.present ? data.weightGrams.value : this.weightGrams,
+      endsAt: data.endsAt.present ? data.endsAt.value : this.endsAt,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      created: data.created.present ? data.created.value : this.created,
+      updated: data.updated.present ? data.updated.value : this.updated,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HealthRecord(')
+          ..write('id: $id, ')
+          ..write('bird: $bird, ')
+          ..write('kind: $kind, ')
+          ..write('date: $date, ')
+          ..write('name: $name, ')
+          ..write('dose: $dose, ')
+          ..write('weightGrams: $weightGrams, ')
+          ..write('endsAt: $endsAt, ')
+          ..write('notes: $notes, ')
+          ..write('created: $created, ')
+          ..write('updated: $updated')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, bird, kind, date, name, dose, weightGrams,
+      endsAt, notes, created, updated);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HealthRecord &&
+          other.id == this.id &&
+          other.bird == this.bird &&
+          other.kind == this.kind &&
+          other.date == this.date &&
+          other.name == this.name &&
+          other.dose == this.dose &&
+          other.weightGrams == this.weightGrams &&
+          other.endsAt == this.endsAt &&
+          other.notes == this.notes &&
+          other.created == this.created &&
+          other.updated == this.updated);
+}
+
+class HealthRecordsCompanion extends UpdateCompanion<HealthRecord> {
+  final Value<String> id;
+  final Value<String> bird;
+  final Value<String> kind;
+  final Value<DateTime> date;
+  final Value<String?> name;
+  final Value<String?> dose;
+  final Value<double?> weightGrams;
+  final Value<DateTime?> endsAt;
+  final Value<String?> notes;
+  final Value<DateTime?> created;
+  final Value<DateTime?> updated;
+  final Value<int> rowid;
+  const HealthRecordsCompanion({
+    this.id = const Value.absent(),
+    this.bird = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.date = const Value.absent(),
+    this.name = const Value.absent(),
+    this.dose = const Value.absent(),
+    this.weightGrams = const Value.absent(),
+    this.endsAt = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.created = const Value.absent(),
+    this.updated = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  HealthRecordsCompanion.insert({
+    required String id,
+    required String bird,
+    required String kind,
+    required DateTime date,
+    this.name = const Value.absent(),
+    this.dose = const Value.absent(),
+    this.weightGrams = const Value.absent(),
+    this.endsAt = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.created = const Value.absent(),
+    this.updated = const Value.absent(),
+    this.rowid = const Value.absent(),
+  })  : id = Value(id),
+        bird = Value(bird),
+        kind = Value(kind),
+        date = Value(date);
+  static Insertable<HealthRecord> custom({
+    Expression<String>? id,
+    Expression<String>? bird,
+    Expression<String>? kind,
+    Expression<DateTime>? date,
+    Expression<String>? name,
+    Expression<String>? dose,
+    Expression<double>? weightGrams,
+    Expression<DateTime>? endsAt,
+    Expression<String>? notes,
+    Expression<DateTime>? created,
+    Expression<DateTime>? updated,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (bird != null) 'bird': bird,
+      if (kind != null) 'kind': kind,
+      if (date != null) 'date': date,
+      if (name != null) 'name': name,
+      if (dose != null) 'dose': dose,
+      if (weightGrams != null) 'weight_grams': weightGrams,
+      if (endsAt != null) 'ends_at': endsAt,
+      if (notes != null) 'notes': notes,
+      if (created != null) 'created': created,
+      if (updated != null) 'updated': updated,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  HealthRecordsCompanion copyWith(
+      {Value<String>? id,
+      Value<String>? bird,
+      Value<String>? kind,
+      Value<DateTime>? date,
+      Value<String?>? name,
+      Value<String?>? dose,
+      Value<double?>? weightGrams,
+      Value<DateTime?>? endsAt,
+      Value<String?>? notes,
+      Value<DateTime?>? created,
+      Value<DateTime?>? updated,
+      Value<int>? rowid}) {
+    return HealthRecordsCompanion(
+      id: id ?? this.id,
+      bird: bird ?? this.bird,
+      kind: kind ?? this.kind,
+      date: date ?? this.date,
+      name: name ?? this.name,
+      dose: dose ?? this.dose,
+      weightGrams: weightGrams ?? this.weightGrams,
+      endsAt: endsAt ?? this.endsAt,
+      notes: notes ?? this.notes,
+      created: created ?? this.created,
+      updated: updated ?? this.updated,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (bird.present) {
+      map['bird'] = Variable<String>(bird.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<DateTime>(date.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (dose.present) {
+      map['dose'] = Variable<String>(dose.value);
+    }
+    if (weightGrams.present) {
+      map['weight_grams'] = Variable<double>(weightGrams.value);
+    }
+    if (endsAt.present) {
+      map['ends_at'] = Variable<DateTime>(endsAt.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (created.present) {
+      map['created'] = Variable<DateTime>(created.value);
+    }
+    if (updated.present) {
+      map['updated'] = Variable<DateTime>(updated.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HealthRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('bird: $bird, ')
+          ..write('kind: $kind, ')
+          ..write('date: $date, ')
+          ..write('name: $name, ')
+          ..write('dose: $dose, ')
+          ..write('weightGrams: $weightGrams, ')
+          ..write('endsAt: $endsAt, ')
+          ..write('notes: $notes, ')
+          ..write('created: $created, ')
+          ..write('updated: $updated, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -7695,6 +8278,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $BirdColorsTable birdColors = $BirdColorsTable(this);
   late final $PdfHeaderProfilesTable pdfHeaderProfiles =
       $PdfHeaderProfilesTable(this);
+  late final $HealthRecordsTable healthRecords = $HealthRecordsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -7711,7 +8295,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         speciesTable,
         cages,
         birdColors,
-        pdfHeaderProfiles
+        pdfHeaderProfiles,
+        healthRecords
       ];
 }
 
@@ -7730,6 +8315,7 @@ typedef $$BirdsTableCreateCompanionBuilder = BirdsCompanion Function({
   Value<DateTime?> fledgedAt,
   Value<DateTime?> bornAt,
   Value<DateTime?> diedAt,
+  Value<String?> deathCause,
   Value<String> saleStatus,
   Value<DateTime?> listedAt,
   Value<DateTime?> soldAt,
@@ -7763,6 +8349,7 @@ typedef $$BirdsTableUpdateCompanionBuilder = BirdsCompanion Function({
   Value<DateTime?> fledgedAt,
   Value<DateTime?> bornAt,
   Value<DateTime?> diedAt,
+  Value<String?> deathCause,
   Value<String> saleStatus,
   Value<DateTime?> listedAt,
   Value<DateTime?> soldAt,
@@ -7831,6 +8418,9 @@ class $$BirdsTableFilterComposer extends Composer<_$AppDatabase, $BirdsTable> {
 
   ColumnFilters<DateTime> get diedAt => $composableBuilder(
       column: $table.diedAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get deathCause => $composableBuilder(
+      column: $table.deathCause, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<String> get saleStatus => $composableBuilder(
       column: $table.saleStatus, builder: (column) => ColumnFilters(column));
@@ -7933,6 +8523,9 @@ class $$BirdsTableOrderingComposer
   ColumnOrderings<DateTime> get diedAt => $composableBuilder(
       column: $table.diedAt, builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<String> get deathCause => $composableBuilder(
+      column: $table.deathCause, builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<String> get saleStatus => $composableBuilder(
       column: $table.saleStatus, builder: (column) => ColumnOrderings(column));
 
@@ -8034,6 +8627,9 @@ class $$BirdsTableAnnotationComposer
   GeneratedColumn<DateTime> get diedAt =>
       $composableBuilder(column: $table.diedAt, builder: (column) => column);
 
+  GeneratedColumn<String> get deathCause => $composableBuilder(
+      column: $table.deathCause, builder: (column) => column);
+
   GeneratedColumn<String> get saleStatus => $composableBuilder(
       column: $table.saleStatus, builder: (column) => column);
 
@@ -8120,6 +8716,7 @@ class $$BirdsTableTableManager extends RootTableManager<
             Value<DateTime?> fledgedAt = const Value.absent(),
             Value<DateTime?> bornAt = const Value.absent(),
             Value<DateTime?> diedAt = const Value.absent(),
+            Value<String?> deathCause = const Value.absent(),
             Value<String> saleStatus = const Value.absent(),
             Value<DateTime?> listedAt = const Value.absent(),
             Value<DateTime?> soldAt = const Value.absent(),
@@ -8153,6 +8750,7 @@ class $$BirdsTableTableManager extends RootTableManager<
             fledgedAt: fledgedAt,
             bornAt: bornAt,
             diedAt: diedAt,
+            deathCause: deathCause,
             saleStatus: saleStatus,
             listedAt: listedAt,
             soldAt: soldAt,
@@ -8186,6 +8784,7 @@ class $$BirdsTableTableManager extends RootTableManager<
             Value<DateTime?> fledgedAt = const Value.absent(),
             Value<DateTime?> bornAt = const Value.absent(),
             Value<DateTime?> diedAt = const Value.absent(),
+            Value<String?> deathCause = const Value.absent(),
             Value<String> saleStatus = const Value.absent(),
             Value<DateTime?> listedAt = const Value.absent(),
             Value<DateTime?> soldAt = const Value.absent(),
@@ -8219,6 +8818,7 @@ class $$BirdsTableTableManager extends RootTableManager<
             fledgedAt: fledgedAt,
             bornAt: bornAt,
             diedAt: diedAt,
+            deathCause: deathCause,
             saleStatus: saleStatus,
             listedAt: listedAt,
             soldAt: soldAt,
@@ -11239,6 +11839,269 @@ typedef $$PdfHeaderProfilesTableProcessedTableManager = ProcessedTableManager<
     ),
     PdfHeaderProfileRow,
     PrefetchHooks Function()>;
+typedef $$HealthRecordsTableCreateCompanionBuilder = HealthRecordsCompanion
+    Function({
+  required String id,
+  required String bird,
+  required String kind,
+  required DateTime date,
+  Value<String?> name,
+  Value<String?> dose,
+  Value<double?> weightGrams,
+  Value<DateTime?> endsAt,
+  Value<String?> notes,
+  Value<DateTime?> created,
+  Value<DateTime?> updated,
+  Value<int> rowid,
+});
+typedef $$HealthRecordsTableUpdateCompanionBuilder = HealthRecordsCompanion
+    Function({
+  Value<String> id,
+  Value<String> bird,
+  Value<String> kind,
+  Value<DateTime> date,
+  Value<String?> name,
+  Value<String?> dose,
+  Value<double?> weightGrams,
+  Value<DateTime?> endsAt,
+  Value<String?> notes,
+  Value<DateTime?> created,
+  Value<DateTime?> updated,
+  Value<int> rowid,
+});
+
+class $$HealthRecordsTableFilterComposer
+    extends Composer<_$AppDatabase, $HealthRecordsTable> {
+  $$HealthRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get bird => $composableBuilder(
+      column: $table.bird, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get kind => $composableBuilder(
+      column: $table.kind, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get date => $composableBuilder(
+      column: $table.date, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get name => $composableBuilder(
+      column: $table.name, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get dose => $composableBuilder(
+      column: $table.dose, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<double> get weightGrams => $composableBuilder(
+      column: $table.weightGrams, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get endsAt => $composableBuilder(
+      column: $table.endsAt, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get notes => $composableBuilder(
+      column: $table.notes, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get created => $composableBuilder(
+      column: $table.created, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get updated => $composableBuilder(
+      column: $table.updated, builder: (column) => ColumnFilters(column));
+}
+
+class $$HealthRecordsTableOrderingComposer
+    extends Composer<_$AppDatabase, $HealthRecordsTable> {
+  $$HealthRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get bird => $composableBuilder(
+      column: $table.bird, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+      column: $table.kind, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get date => $composableBuilder(
+      column: $table.date, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get name => $composableBuilder(
+      column: $table.name, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get dose => $composableBuilder(
+      column: $table.dose, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<double> get weightGrams => $composableBuilder(
+      column: $table.weightGrams, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get endsAt => $composableBuilder(
+      column: $table.endsAt, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+      column: $table.notes, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get created => $composableBuilder(
+      column: $table.created, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get updated => $composableBuilder(
+      column: $table.updated, builder: (column) => ColumnOrderings(column));
+}
+
+class $$HealthRecordsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $HealthRecordsTable> {
+  $$HealthRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get bird =>
+      $composableBuilder(column: $table.bird, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get dose =>
+      $composableBuilder(column: $table.dose, builder: (column) => column);
+
+  GeneratedColumn<double> get weightGrams => $composableBuilder(
+      column: $table.weightGrams, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get endsAt =>
+      $composableBuilder(column: $table.endsAt, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get created =>
+      $composableBuilder(column: $table.created, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updated =>
+      $composableBuilder(column: $table.updated, builder: (column) => column);
+}
+
+class $$HealthRecordsTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $HealthRecordsTable,
+    HealthRecord,
+    $$HealthRecordsTableFilterComposer,
+    $$HealthRecordsTableOrderingComposer,
+    $$HealthRecordsTableAnnotationComposer,
+    $$HealthRecordsTableCreateCompanionBuilder,
+    $$HealthRecordsTableUpdateCompanionBuilder,
+    (
+      HealthRecord,
+      BaseReferences<_$AppDatabase, $HealthRecordsTable, HealthRecord>
+    ),
+    HealthRecord,
+    PrefetchHooks Function()> {
+  $$HealthRecordsTableTableManager(_$AppDatabase db, $HealthRecordsTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HealthRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$HealthRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$HealthRecordsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<String> bird = const Value.absent(),
+            Value<String> kind = const Value.absent(),
+            Value<DateTime> date = const Value.absent(),
+            Value<String?> name = const Value.absent(),
+            Value<String?> dose = const Value.absent(),
+            Value<double?> weightGrams = const Value.absent(),
+            Value<DateTime?> endsAt = const Value.absent(),
+            Value<String?> notes = const Value.absent(),
+            Value<DateTime?> created = const Value.absent(),
+            Value<DateTime?> updated = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              HealthRecordsCompanion(
+            id: id,
+            bird: bird,
+            kind: kind,
+            date: date,
+            name: name,
+            dose: dose,
+            weightGrams: weightGrams,
+            endsAt: endsAt,
+            notes: notes,
+            created: created,
+            updated: updated,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            required String bird,
+            required String kind,
+            required DateTime date,
+            Value<String?> name = const Value.absent(),
+            Value<String?> dose = const Value.absent(),
+            Value<double?> weightGrams = const Value.absent(),
+            Value<DateTime?> endsAt = const Value.absent(),
+            Value<String?> notes = const Value.absent(),
+            Value<DateTime?> created = const Value.absent(),
+            Value<DateTime?> updated = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              HealthRecordsCompanion.insert(
+            id: id,
+            bird: bird,
+            kind: kind,
+            date: date,
+            name: name,
+            dose: dose,
+            weightGrams: weightGrams,
+            endsAt: endsAt,
+            notes: notes,
+            created: created,
+            updated: updated,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$HealthRecordsTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $HealthRecordsTable,
+    HealthRecord,
+    $$HealthRecordsTableFilterComposer,
+    $$HealthRecordsTableOrderingComposer,
+    $$HealthRecordsTableAnnotationComposer,
+    $$HealthRecordsTableCreateCompanionBuilder,
+    $$HealthRecordsTableUpdateCompanionBuilder,
+    (
+      HealthRecord,
+      BaseReferences<_$AppDatabase, $HealthRecordsTable, HealthRecord>
+    ),
+    HealthRecord,
+    PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -11266,4 +12129,6 @@ class $AppDatabaseManager {
       $$BirdColorsTableTableManager(_db, _db.birdColors);
   $$PdfHeaderProfilesTableTableManager get pdfHeaderProfiles =>
       $$PdfHeaderProfilesTableTableManager(_db, _db.pdfHeaderProfiles);
+  $$HealthRecordsTableTableManager get healthRecords =>
+      $$HealthRecordsTableTableManager(_db, _db.healthRecords);
 }

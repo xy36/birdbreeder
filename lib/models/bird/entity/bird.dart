@@ -82,6 +82,9 @@ abstract class Bird with _$Bird, Searchable {
     DateTime? bornAt,
     DateTime? diedAt,
 
+    /// What the bird died of, if known. Only meaningful with [diedAt].
+    String? deathCause,
+
     // Commerce
     @Default(SaleStatus.notForSale) SaleStatus saleStatus,
     DateTime? listedAt,

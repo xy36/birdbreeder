@@ -127,4 +127,5 @@ Future<void> _store(BirdBreederCubit cubit, DemoData data) async {
   await each(data.broods, cubit.addBrood, 'brood');
   await each(data.eggs, cubit.addEgg, 'egg');
   await each(data.finances, cubit.addFinances, 'booking');
+  await each(data.healthRecords, cubit.addHealthRecord, 'health');
 }

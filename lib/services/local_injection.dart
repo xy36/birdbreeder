@@ -12,6 +12,7 @@ import 'package:birdbreeder/mapper/local/local_contact_mapper.dart';
 import 'package:birdbreeder/mapper/local/local_egg_mapper.dart';
 import 'package:birdbreeder/mapper/local/local_finances_category_mapper.dart';
 import 'package:birdbreeder/mapper/local/local_finances_mapper.dart';
+import 'package:birdbreeder/mapper/local/local_health_record_mapper.dart';
 import 'package:birdbreeder/mapper/local/local_species_mapper.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird_image/entity/bird_image.dart';
@@ -21,6 +22,7 @@ import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/models/egg/entity/egg.dart';
 import 'package:birdbreeder/models/finance/entity/finance.dart';
 import 'package:birdbreeder/models/finance/entity/finance_category.dart';
+import 'package:birdbreeder/models/health/entity/health_record.dart';
 import 'package:birdbreeder/models/ressources/entity/bird_color.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/models/ressources/entity/species.dart';
@@ -178,6 +180,17 @@ void registerLocal() {
             LocalFinanceMapper().convert<Finance, local_db.Finance>(m),
       ),
     )
+    ..registerLazySingleton<ICrudRepository<HealthRecord>>(
+      () => localRepo<HealthRecord, local_db.HealthRecord>(
+        tableName: 'health_records',
+        fromJson: local_db.HealthRecord.fromJson,
+        toJson: (d) => d.toJson(),
+        fromDto: (dto) => LocalHealthRecordMapper()
+            .convert<local_db.HealthRecord, HealthRecord>(dto),
+        toDto: (m) => LocalHealthRecordMapper()
+            .convert<HealthRecord, local_db.HealthRecord>(m),
+      ),
+    )
 
     // Cubit — depends only on ICrudRepository interfaces
     ..registerLazySingleton(
@@ -193,6 +206,7 @@ void registerLocal() {
         s1<ICrudRepository<Finance>>(),
         s1<ICrudRepository<FinanceCategory>>(),
         s1<ICrudRepository<BirdImage>>(),
+        s1<ICrudRepository<HealthRecord>>(),
       )..initialLoad(),
     );
 }

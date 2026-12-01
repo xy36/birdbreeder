@@ -65,6 +65,7 @@ extension BirdBreederCubitBirdsX on BirdBreederCubit {
     _removeBirdFromState(bird.id);
     await _clearBirdIdFromEggs(bird.id);
     await _deleteImagesForBird(bird.id);
+    await _deleteHealthRecordsForBird(bird.id);
   }
 
   Future<void> _deleteImagesForBird(String birdId) async {

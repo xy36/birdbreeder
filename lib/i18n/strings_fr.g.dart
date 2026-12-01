@@ -104,6 +104,8 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsRemindersFr reminders = _TranslationsRemindersFr._(_root);
   @override
   late final _TranslationsStatsFr stats = _TranslationsStatsFr._(_root);
+  @override
+  late final _TranslationsHealthFr health = _TranslationsHealthFr._(_root);
 }
 
 // Path: app
@@ -1468,6 +1470,62 @@ class _TranslationsStatsFr extends TranslationsStatsDe {
       'Les taux ne comptent que les œufs dont l\'issue est connue. Les œufs encore en incubation et les poussins encore au nid comptent dès que l\'issue est claire. Un œuf éclos compte comme fécond et un poussin repris dans l\'effectif comme envolé, même sans date saisie.';
   @override
   late final _TranslationsStatsEmptyFr empty = _TranslationsStatsEmptyFr._(_root);
+}
+
+// Path: health
+class _TranslationsHealthFr extends TranslationsHealthDe {
+  _TranslationsHealthFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Santé';
+  @override
+  String get add => 'Ajouter une entrée';
+  @override
+  String get new_entry => 'Nouvelle entrée';
+  @override
+  String get edit_entry => 'Modifier l\'entrée';
+  @override
+  String get delete_title => 'Supprimer l\'entrée';
+  @override
+  String get all => 'Toutes';
+  @override
+  String get active_course => 'Traitement en cours';
+  @override
+  String get chart_title => 'Évolution du poids';
+  @override
+  String chart_semantics({required Object Count, required Object From, required Object To}) =>
+      'Évolution du poids sur ${Count} pesées, de ${From} à ${To}';
+  @override
+  String grams({required Object Value}) => '${Value} g';
+  @override
+  String change({required Object Value}) => '${Value} g depuis la dernière pesée';
+  @override
+  String until({required Object Date}) => 'jusqu\'au ${Date}';
+  @override
+  String get unit_grams => 'g';
+  @override
+  String entries({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(
+        count,
+        one: '${Count} entrée',
+        other: '${Count} entrées',
+      );
+  @override
+  late final _TranslationsHealthKindFr kind = _TranslationsHealthKindFr._(_root);
+  @override
+  late final _TranslationsHealthFieldFr field = _TranslationsHealthFieldFr._(_root);
+  @override
+  late final _TranslationsHealthCardFr card = _TranslationsHealthCardFr._(_root);
+  @override
+  late final _TranslationsHealthEmptyFr empty = _TranslationsHealthEmptyFr._(_root);
+  @override
+  String get death_cause => 'Cause du décès';
+  @override
+  String get death_cause_hint => 'p. ex. rétention d\'œuf, infection, inconnue';
 }
 
 // Path: finances.categories
@@ -4167,6 +4225,96 @@ class _TranslationsStatsEmptyFr extends TranslationsStatsEmptyDe {
   String get title => 'Pas encore de ponte';
   @override
   String get body => 'Dès que des nichées avec des œufs sont saisies, tu vois ici la réussite de tes couples.';
+}
+
+// Path: health.kind
+class _TranslationsHealthKindFr extends TranslationsHealthKindDe {
+  _TranslationsHealthKindFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get weight => 'Poids';
+  @override
+  String get medication => 'Médicament';
+  @override
+  String get vaccination => 'Vaccin';
+  @override
+  String get illness => 'Maladie';
+  @override
+  String get care => 'Soins';
+}
+
+// Path: health.field
+class _TranslationsHealthFieldFr extends TranslationsHealthFieldDe {
+  _TranslationsHealthFieldFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get date => 'Date';
+  @override
+  String get weight => 'Poids';
+  @override
+  String get weight_missing => 'Saisis un poids.';
+  @override
+  String get name_medication => 'Médicament';
+  @override
+  String get name_vaccination => 'Vaccin';
+  @override
+  String get name_illness => 'Diagnostic';
+  @override
+  String get name_care => 'Soin';
+  @override
+  String get name_missing => 'Champ obligatoire.';
+  @override
+  String get dose => 'Dose';
+  @override
+  String get dose_hint => 'p. ex. 2 gouttes dans l\'eau';
+  @override
+  String get ends_at => 'Traitement jusqu\'au';
+  @override
+  String get single_dose => 'Dose unique';
+}
+
+// Path: health.card
+class _TranslationsHealthCardFr extends TranslationsHealthCardDe {
+  _TranslationsHealthCardFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get none => 'Rien de saisi pour le moment. Touche + pour noter poids, médicaments, vaccins, maladies ou soins.';
+  @override
+  String get weight => 'Poids';
+  @override
+  String get vaccination => 'Dernier vaccin';
+  @override
+  String get history => 'Historique';
+}
+
+// Path: health.empty
+class _TranslationsHealthEmptyFr extends TranslationsHealthEmptyDe {
+  _TranslationsHealthEmptyFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Pas encore d’entrée';
+  @override
+  String get body => 'Note le poids, les médicaments, les vaccins, les maladies et les soins pour suivre l\'état de ton oiseau.';
 }
 
 // Path: finances.categories.filters

@@ -6,6 +6,7 @@ import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/models/egg/entity/egg.dart';
 import 'package:birdbreeder/models/finance/entity/finance.dart';
 import 'package:birdbreeder/models/finance/entity/finance_category.dart';
+import 'package:birdbreeder/models/health/entity/health_record.dart';
 import 'package:birdbreeder/models/ressources/entity/bird_color.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/models/ressources/entity/species.dart';
@@ -28,6 +29,7 @@ abstract class BirdBreederResources with _$BirdBreederResources {
     required List<Species> species,
     required List<FinanceCategory> financesCategories,
     required List<Finance> finances,
+    @Default([]) List<HealthRecord> healthRecords,
   }) = _BirdBreederResources;
   const BirdBreederResources._();
 

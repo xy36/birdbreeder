@@ -104,6 +104,8 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsRemindersNl reminders = _TranslationsRemindersNl._(_root);
   @override
   late final _TranslationsStatsNl stats = _TranslationsStatsNl._(_root);
+  @override
+  late final _TranslationsHealthNl health = _TranslationsHealthNl._(_root);
 }
 
 // Path: app
@@ -1468,6 +1470,62 @@ class _TranslationsStatsNl extends TranslationsStatsDe {
       'Percentages tellen alleen eieren waarvan de uitkomst bekend is. Eieren die nog bebroed worden en jongen in het nest tellen mee zodra duidelijk is hoe het afloopt. Een uitgekomen ei telt als bevrucht en een jong dat in het bestand is opgenomen als uitgevlogen, ook zonder ingevoerde datum.';
   @override
   late final _TranslationsStatsEmptyNl empty = _TranslationsStatsEmptyNl._(_root);
+}
+
+// Path: health
+class _TranslationsHealthNl extends TranslationsHealthDe {
+  _TranslationsHealthNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Gezondheid';
+  @override
+  String get add => 'Invoer toevoegen';
+  @override
+  String get new_entry => 'Nieuwe invoer';
+  @override
+  String get edit_entry => 'Invoer bewerken';
+  @override
+  String get delete_title => 'Invoer verwijderen';
+  @override
+  String get all => 'Alle';
+  @override
+  String get active_course => 'Behandeling loopt';
+  @override
+  String get chart_title => 'Gewichtsverloop';
+  @override
+  String chart_semantics({required Object Count, required Object From, required Object To}) =>
+      'Gewichtsverloop uit ${Count} wegingen, van ${From} naar ${To}';
+  @override
+  String grams({required Object Value}) => '${Value} g';
+  @override
+  String change({required Object Value}) => '${Value} g sinds de laatste weging';
+  @override
+  String until({required Object Date}) => 'tot ${Date}';
+  @override
+  String get unit_grams => 'g';
+  @override
+  String entries({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        count,
+        one: '${Count} invoer',
+        other: '${Count} invoeren',
+      );
+  @override
+  late final _TranslationsHealthKindNl kind = _TranslationsHealthKindNl._(_root);
+  @override
+  late final _TranslationsHealthFieldNl field = _TranslationsHealthFieldNl._(_root);
+  @override
+  late final _TranslationsHealthCardNl card = _TranslationsHealthCardNl._(_root);
+  @override
+  late final _TranslationsHealthEmptyNl empty = _TranslationsHealthEmptyNl._(_root);
+  @override
+  String get death_cause => 'Doodsoorzaak';
+  @override
+  String get death_cause_hint => 'bijv. legnood, infectie, onbekend';
 }
 
 // Path: finances.categories
@@ -4164,6 +4222,96 @@ class _TranslationsStatsEmptyNl extends TranslationsStatsEmptyDe {
   String get title => 'Nog geen legsels';
   @override
   String get body => 'Zodra broedsels met eieren zijn vastgelegd, zie je hier hoe succesvol je koppels zijn.';
+}
+
+// Path: health.kind
+class _TranslationsHealthKindNl extends TranslationsHealthKindDe {
+  _TranslationsHealthKindNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get weight => 'Gewicht';
+  @override
+  String get medication => 'Medicijn';
+  @override
+  String get vaccination => 'Vaccinatie';
+  @override
+  String get illness => 'Ziekte';
+  @override
+  String get care => 'Verzorging';
+}
+
+// Path: health.field
+class _TranslationsHealthFieldNl extends TranslationsHealthFieldDe {
+  _TranslationsHealthFieldNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get date => 'Datum';
+  @override
+  String get weight => 'Gewicht';
+  @override
+  String get weight_missing => 'Vul een gewicht in.';
+  @override
+  String get name_medication => 'Medicijn';
+  @override
+  String get name_vaccination => 'Vaccin';
+  @override
+  String get name_illness => 'Bevinding';
+  @override
+  String get name_care => 'Maatregel';
+  @override
+  String get name_missing => 'Vul dit veld in.';
+  @override
+  String get dose => 'Dosis';
+  @override
+  String get dose_hint => 'bijv. 2 druppels in het drinkwater';
+  @override
+  String get ends_at => 'Behandeling tot';
+  @override
+  String get single_dose => 'Eenmalige dosis';
+}
+
+// Path: health.card
+class _TranslationsHealthCardNl extends TranslationsHealthCardDe {
+  _TranslationsHealthCardNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get none => 'Nog niets vastgelegd. Tik op + om gewicht, medicijnen, vaccinaties, ziektes of verzorging te noteren.';
+  @override
+  String get weight => 'Gewicht';
+  @override
+  String get vaccination => 'Laatste vaccinatie';
+  @override
+  String get history => 'Verloop';
+}
+
+// Path: health.empty
+class _TranslationsHealthEmptyNl extends TranslationsHealthEmptyDe {
+  _TranslationsHealthEmptyNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Nog geen invoer';
+  @override
+  String get body => 'Leg gewicht, medicijnen, vaccinaties, ziektes en verzorging vast, zodat je het verloop ziet.';
 }
 
 // Path: finances.categories.filters

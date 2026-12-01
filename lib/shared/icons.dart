@@ -178,9 +178,16 @@ abstract final class AppIcons {
   static const IconData arrowDown = _Phosphor.arrowDown;
   static const IconData sort = _Phosphor.sortAscending;
   static const IconData history = _Phosphor.clockCounterClockwise;
+  static const IconData calendarToday = _Phosphor.calendar;
   static const IconData stats = _Phosphor.chartBar;
   static const IconData reminders = _Phosphor.bell;
   static const IconData reminderCandling = _Phosphor.flashlight;
+  static const IconData health = _Phosphor.heartbeat;
+  static const IconData healthWeight = _Phosphor.scales;
+  static const IconData healthMedication = _Phosphor.pill;
+  static const IconData healthVaccination = _Phosphor.syringe;
+  static const IconData healthIllness = _Phosphor.thermometer;
+  static const IconData healthCare = _Phosphor.sparkle;
 
   // Selected navigation destinations, see DuotoneIcon.
   static const DuotoneIconData menuHomeSelected = (
@@ -229,6 +236,7 @@ abstract final class _Phosphor {
   static const bell = IconData(0xe0ce, fontFamily: 'PhosphorRegular');
   static const bird = IconData(0xe72c, fontFamily: 'PhosphorRegular');
   static const buildings = IconData(0xe102, fontFamily: 'PhosphorRegular');
+  static const calendar = IconData(0xe108, fontFamily: 'PhosphorRegular');
   static const calendarBlank = IconData(0xe10a, fontFamily: 'PhosphorRegular');
   static const calendarCheck = IconData(0xe712, fontFamily: 'PhosphorRegular');
   static const calendarDots = IconData(0xe7b4, fontFamily: 'PhosphorRegular');
@@ -317,23 +325,28 @@ abstract final class _Phosphor {
   static const pauseCircle = IconData(0xe3a0, fontFamily: 'PhosphorRegular');
   static const pencilSimple = IconData(0xe3b4, fontFamily: 'PhosphorRegular');
   static const phone = IconData(0xe3b8, fontFamily: 'PhosphorRegular');
+  static const pill = IconData(0xe700, fontFamily: 'PhosphorRegular');
   static const play = IconData(0xe3d0, fontFamily: 'PhosphorRegular');
   static const playCircle = IconData(0xe3d2, fontFamily: 'PhosphorRegular');
   static const plus = IconData(0xe3d4, fontFamily: 'PhosphorRegular');
   static const question = IconData(0xe3e8, fontFamily: 'PhosphorRegular');
   static const radioButton = IconData(0xeb08, fontFamily: 'PhosphorRegular');
   static const receipt = IconData(0xe3ec, fontFamily: 'PhosphorRegular');
+  static const scales = IconData(0xe750, fontFamily: 'PhosphorRegular');
   static const shoppingBag = IconData(0xe416, fontFamily: 'PhosphorRegular');
   static const sidebarSimple = IconData(0xec24, fontFamily: 'PhosphorRegular');
   static const sortAscending = IconData(0xe444, fontFamily: 'PhosphorRegular');
+  static const sparkle = IconData(0xe6a2, fontFamily: 'PhosphorRegular');
   static const squaresFour = IconData(0xe464, fontFamily: 'PhosphorRegular');
   static const stack = IconData(0xe466, fontFamily: 'PhosphorRegular');
   static const stop = IconData(0xe46c, fontFamily: 'PhosphorRegular');
   static const sun = IconData(0xe472, fontFamily: 'PhosphorRegular');
+  static const syringe = IconData(0xe968, fontFamily: 'PhosphorRegular');
   static const table = IconData(0xe476, fontFamily: 'PhosphorRegular');
   static const tag = IconData(0xe478, fontFamily: 'PhosphorRegular');
   static const textAlignCenter =
       IconData(0xe480, fontFamily: 'PhosphorRegular');
+  static const thermometer = IconData(0xe5c6, fontFamily: 'PhosphorRegular');
   static const translate = IconData(0xe4a2, fontFamily: 'PhosphorRegular');
   static const trash = IconData(0xe4a6, fontFamily: 'PhosphorRegular');
   static const treeStructure = IconData(0xe67c, fontFamily: 'PhosphorRegular');
