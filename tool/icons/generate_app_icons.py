@@ -236,6 +236,8 @@ MAPPING = {
     'sort': 'sortAscending',
     'history': 'clockCounterClockwise',
     'calendarToday': 'calendar',
+    'reminders': 'bell',
+    'reminderCandling': 'flashlight',
 }
 
 # Navigation destinations get a two-layer glyph when selected.

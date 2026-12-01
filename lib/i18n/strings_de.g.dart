@@ -72,6 +72,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final TranslationsSnackbarsDe snackbars = TranslationsSnackbarsDe.internal(_root);
   late final TranslationsHomeDe home = TranslationsHomeDe.internal(_root);
   late final TranslationsCalendarDe calendar = TranslationsCalendarDe.internal(_root);
+  late final TranslationsRemindersDe reminders = TranslationsRemindersDe.internal(_root);
 }
 
 // Path: app
@@ -1539,6 +1540,41 @@ class TranslationsCalendarDe {
   String get day_empty => 'An diesem Tag steht nichts an.';
 
   late final TranslationsCalendarEmptyDe empty = TranslationsCalendarEmptyDe.internal(_root);
+}
+
+// Path: reminders
+class TranslationsRemindersDe {
+  TranslationsRemindersDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Zuchterinnerungen'
+  String get channel_name => 'Zuchterinnerungen';
+
+  /// de: 'Tägliche Hinweise zu Schieren, Schlupf, Beringen und Ausfliegen'
+  String get channel_description => 'Tägliche Hinweise zu Schieren, Schlupf, Beringen und Ausfliegen';
+
+  /// de: '(one) {Heute steht {{count}} Aufgabe am Nest an} (other) {Heute stehen {{count}} Aufgaben am Nest an}'
+  String title({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Heute steht ${Count} Aufgabe am Nest an',
+        other: 'Heute stehen ${Count} Aufgaben am Nest an',
+      );
+
+  /// de: '{{task}}: {{pair}} · {{eggs}}'
+  String line({required Object Task, required Object Pair, required Object Eggs}) => '${Task}: ${Pair} · ${Eggs}';
+
+  /// de: '(one) {Ei {{numbers}}} (other) {Eier {{numbers}}}'
+  String eggs({required num count, required Object Numbers}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Ei ${Numbers}',
+        other: 'Eier ${Numbers}',
+      );
+
+  late final TranslationsRemindersKindDe kind = TranslationsRemindersKindDe.internal(_root);
+  late final TranslationsRemindersSettingsDe settings = TranslationsRemindersSettingsDe.internal(_root);
 }
 
 // Path: finances.categories
@@ -4409,6 +4445,69 @@ class TranslationsCalendarEmptyDe {
   /// de: 'Sobald Eier erfasst sind und bei der Art Brut- und Nestlingsdauer hinterlegt sind, erscheinen hier Schlupf- und Ausfliegetermine.'
   String get body =>
       'Sobald Eier erfasst sind und bei der Art Brut- und Nestlingsdauer hinterlegt sind, erscheinen hier Schlupf- und Ausfliegetermine.';
+}
+
+// Path: reminders.kind
+class TranslationsRemindersKindDe {
+  TranslationsRemindersKindDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Schieren'
+  String get candling => 'Schieren';
+
+  /// de: 'Schlupf erwartet'
+  String get hatch => 'Schlupf erwartet';
+
+  /// de: 'Beringen'
+  String get ringing => 'Beringen';
+
+  /// de: 'Ausfliegen erwartet'
+  String get fledge => 'Ausfliegen erwartet';
+}
+
+// Path: reminders.settings
+class TranslationsRemindersSettingsDe {
+  TranslationsRemindersSettingsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Erinnerungen'
+  String get section => 'Erinnerungen';
+
+  /// de: 'Zuchterinnerungen'
+  String get enabled_title => 'Zuchterinnerungen';
+
+  /// de: 'Morgens eine Benachrichtigung, wenn am Nest etwas ansteht'
+  String get enabled_subtitle => 'Morgens eine Benachrichtigung, wenn am Nest etwas ansteht';
+
+  /// de: 'Uhrzeit'
+  String get time => 'Uhrzeit';
+
+  /// de: 'Am {{day}}. Tag nach dem Legen'
+  String candling_day({required Object Day}) => 'Am ${Day}. Tag nach dem Legen';
+
+  /// de: 'Am {{day}}. Tag nach dem Schlupf'
+  String ringing_day({required Object Day}) => 'Am ${Day}. Tag nach dem Schlupf';
+
+  /// de: 'Nach der Brutdauer der Art'
+  String get hatch_hint => 'Nach der Brutdauer der Art';
+
+  /// de: 'Nach der Nestlingsdauer der Art'
+  String get fledge_hint => 'Nach der Nestlingsdauer der Art';
+
+  /// de: 'Einen Tag früher'
+  String get earlier => 'Einen Tag früher';
+
+  /// de: 'Einen Tag später'
+  String get later => 'Einen Tag später';
+
+  /// de: 'Benachrichtigungen sind für die App blockiert. Erlaube sie in den Systemeinstellungen.'
+  String get permission_denied => 'Benachrichtigungen sind für die App blockiert. Erlaube sie in den Systemeinstellungen.';
 }
 
 // Path: finances.categories.filters

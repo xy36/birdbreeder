@@ -1578,5 +1578,37 @@
             "title": "Nessuna data",
             "body": "Quando le uova sono registrate e la specie ha i periodi di incubazione e di involo, qui compaiono le date di schiusa e di involo."
         }
+    },
+    "reminders": {
+        "channel_name": "Promemoria di allevamento",
+        "channel_description": "Avvisi giornalieri per speratura, schiusa, inanellamento e involo",
+        "title(param=count)": {
+            "one": "Oggi c'è {{count}} compito al nido",
+            "other": "Oggi ci sono {{count}} compiti al nido"
+        },
+        "line": "{{task}}: {{pair}} · {{eggs}}",
+        "eggs(param=count)": {
+            "one": "uovo {{numbers}}",
+            "other": "uova {{numbers}}"
+        },
+        "kind": {
+            "candling": "Speratura",
+            "hatch": "Schiusa prevista",
+            "ringing": "Inanellamento",
+            "fledge": "Involo previsto"
+        },
+        "settings": {
+            "section": "Promemoria",
+            "enabled_title": "Promemoria di allevamento",
+            "enabled_subtitle": "Una notifica al mattino quando c'è qualcosa da fare al nido",
+            "time": "Ora",
+            "candling_day": "Il {{day}}° giorno dopo la deposizione",
+            "ringing_day": "Il {{day}}° giorno dopo la schiusa",
+            "hatch_hint": "Secondo il periodo di incubazione della specie",
+            "fledge_hint": "Secondo la permanenza nel nido della specie",
+            "earlier": "Un giorno prima",
+            "later": "Un giorno dopo",
+            "permission_denied": "Le notifiche sono bloccate per l'app. Consentile nelle impostazioni di sistema."
+        }
     }
 }

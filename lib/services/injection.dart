@@ -1,6 +1,7 @@
 import 'package:birdbreeder/services/database/app_database.dart';
 import 'package:birdbreeder/services/local_injection.dart';
 import 'package:birdbreeder/services/logging_service.dart';
+import 'package:birdbreeder/services/notifications/notification_service.dart';
 import 'package:birdbreeder/services/snackbar_service.dart';
 import 'package:birdbreeder/services/species_lookup_service.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +21,7 @@ Future<void> initializeDependencyInjection() async {
     ..registerSingleton(LoggingService())
     ..registerSingleton(SnackbarService())
     ..registerLazySingleton<http.Client>(http.Client.new)
+    ..registerLazySingleton(NotificationService.new)
     ..registerLazySingleton<SpeciesLookupService>(
       () => SpeciesLookupService(s1<http.Client>(), s1<LoggingService>()),
     );

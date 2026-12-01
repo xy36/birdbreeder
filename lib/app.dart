@@ -7,9 +7,12 @@ import 'package:birdbreeder/features/export/presentation/cubit/export_cubit.dart
 import 'package:birdbreeder/features/export/presentation/cubit/export_listener.dart';
 import 'package:birdbreeder/features/finances/cubit/finances_filter_cubit.dart';
 import 'package:birdbreeder/features/onboarding/onboarding_screen.dart';
+import 'package:birdbreeder/features/reminders/cubit/reminder_settings_cubit.dart';
+import 'package:birdbreeder/features/reminders/widgets/reminder_scheduler.dart';
 import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/services/authentication/i_authentication_service.dart';
 import 'package:birdbreeder/services/injection.dart';
+import 'package:birdbreeder/services/notifications/notification_service.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/cubits/currency_cubit/currency_cubit.dart';
 import 'package:birdbreeder/shared/cubits/generic_search_cubit/generic_search_cubit.dart';
@@ -38,6 +41,12 @@ class App extends StatelessWidget {
         BlocProvider(create: (_) => ThemeCubit()),
         BlocProvider(create: (_) => LocaleCubit()),
         BlocProvider(create: (_) => CurrencyCubit()),
+        BlocProvider(
+          create: (_) => ReminderSettingsCubit(
+            requestPermission: () =>
+                s1<NotificationService>().requestPermission(),
+          ),
+        ),
       ],
       child: _AppShell(),
     );
@@ -194,7 +203,12 @@ class _RouterApp extends StatelessWidget {
         themeMode: themeMode,
         builder: (context, child) => PopScope(
           canPop: false,
-          child: ExportListener(child: child),
+          child: ExportListener(
+            child: ReminderScheduler(
+              appRouter: appRouter,
+              child: child ?? const SizedBox.shrink(),
+            ),
+          ),
         ),
         locale: TranslationProvider.of(context).flutterLocale,
         supportedLocales: AppLocaleUtils.supportedLocales,

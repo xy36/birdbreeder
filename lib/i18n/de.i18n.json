@@ -1578,5 +1578,37 @@
             "title": "Keine Termine",
             "body": "Sobald Eier erfasst sind und bei der Art Brut- und Nestlingsdauer hinterlegt sind, erscheinen hier Schlupf- und Ausfliegetermine."
         }
+    },
+    "reminders": {
+        "channel_name": "Zuchterinnerungen",
+        "channel_description": "Tägliche Hinweise zu Schieren, Schlupf, Beringen und Ausfliegen",
+        "title(param=count)": {
+            "one": "Heute steht {{count}} Aufgabe am Nest an",
+            "other": "Heute stehen {{count}} Aufgaben am Nest an"
+        },
+        "line": "{{task}}: {{pair}} · {{eggs}}",
+        "eggs(param=count)": {
+            "one": "Ei {{numbers}}",
+            "other": "Eier {{numbers}}"
+        },
+        "kind": {
+            "candling": "Schieren",
+            "hatch": "Schlupf erwartet",
+            "ringing": "Beringen",
+            "fledge": "Ausfliegen erwartet"
+        },
+        "settings": {
+            "section": "Erinnerungen",
+            "enabled_title": "Zuchterinnerungen",
+            "enabled_subtitle": "Morgens eine Benachrichtigung, wenn am Nest etwas ansteht",
+            "time": "Uhrzeit",
+            "candling_day": "Am {{day}}. Tag nach dem Legen",
+            "ringing_day": "Am {{day}}. Tag nach dem Schlupf",
+            "hatch_hint": "Nach der Brutdauer der Art",
+            "fledge_hint": "Nach der Nestlingsdauer der Art",
+            "earlier": "Einen Tag früher",
+            "later": "Einen Tag später",
+            "permission_denied": "Benachrichtigungen sind für die App blockiert. Erlaube sie in den Systemeinstellungen."
+        }
     }
 }
