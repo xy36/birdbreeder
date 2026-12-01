@@ -110,7 +110,11 @@ Future<void> onOpenBrood(BuildContext context, Brood brood) async {
   );
 }
 
-Future<Bird?> onPickBird(BuildContext context, {BirdFilter? birdFilter}) async {
+Future<Bird?> onPickBird(
+  BuildContext context, {
+  BirdFilter? birdFilter,
+  Bird? partner,
+}) async {
   final bird = await openSheet<Bird?>(
     context,
     DraggableScrollableSheet(
@@ -131,6 +135,7 @@ Future<Bird?> onPickBird(BuildContext context, {BirdFilter? birdFilter}) async {
           child: BirdsOverviewScreen(
             mode: BirdOverviewMode.picker,
             scrollController: scrollController,
+            partner: partner,
           ),
         );
       },

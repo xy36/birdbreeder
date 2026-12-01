@@ -13,9 +13,9 @@ import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
-import 'package:birdbreeder/shared/inbreeding_presentation.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_header.dart';
 import 'package:birdbreeder/shared/widgets/inbreeding_banner.dart';
+import 'package:birdbreeder/shared/widgets/inbreeding_details_sheet.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:flutter/rendering.dart';
@@ -389,11 +389,7 @@ class _StatsStrip extends StatelessWidget {
           if (stats.hasInbreeding)
             InbreedingBanner(
               result: result,
-              onTap: () => showModalBottomSheet<void>(
-                context: context,
-                showDragHandle: true,
-                builder: (_) => _InbreedingSheet(result: result),
-              ),
+              onTap: () => showInbreedingDetails(context, result),
             ),
         ],
       ),
@@ -444,175 +440,6 @@ class _StatChip extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Shows the inbreeding coefficient and the shared ancestors that produce it.
-class _InbreedingSheet extends StatelessWidget {
-  const _InbreedingSheet({required this.result});
-
-  final InbreedingResult result;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final p = context.tr.pedigree;
-    final tr = context.tr.inbreeding;
-    final severityColor = result.severity.colorOf(context);
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(AppIcons.warning, size: 18, color: severityColor),
-                const SizedBox(width: 8),
-                Text(
-                  '${tr.coefficient}: '
-                  '${formatInbreedingPercent(result.percent)}',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  result.severity.label(context),
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: severityColor,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            Text(
-              p.inbreeding_explainer,
-              style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
-            ),
-            const SizedBox(height: 12),
-            Column(
-              spacing: 4,
-              children: [
-                for (final path in result.paths) _InbreedingRow(path: path),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _InbreedingRow extends StatelessWidget {
-  const _InbreedingRow({required this.path});
-
-  final InbreedingPath path;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final p = context.tr.pedigree;
-    final tr = context.tr.inbreeding;
-    final bird = path.ancestor;
-    final sexColor = bird.sex.colorOf(context);
-    final color = bird.colorResolved;
-    final contributionPercent =
-        formatInbreedingPercent(path.contribution * 100);
-
-    return InkWell(
-      onTap: () => context.router.push(BirdRoute(bird: bird)),
-      borderRadius: BorderRadius.circular(10),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          vertical: 8,
-          horizontal: 4,
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              bird.sex.symbol,
-              style: TextStyle(
-                color: sexColor,
-                fontWeight: FontWeight.w700,
-                fontSize: 15,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Text(
-                        bird.ringNumber ?? '—',
-                        style: const TextStyle(
-                          fontFamily: 'monospace',
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      if (color != null) ...[
-                        const SizedBox(width: 8),
-                        Container(
-                          width: 8,
-                          height: 8,
-                          decoration: BoxDecoration(
-                            color: color.swatch ?? Colors.transparent,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: cs.outline),
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          color.name ?? '—',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: cs.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    '${p.via_father}: '
-                    '${_generationLabel(context, path.sireGenerations + 1)}',
-                    style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
-                  ),
-                  Text(
-                    '${p.via_mother}: '
-                    '${_generationLabel(context, path.damGenerations + 1)}',
-                    style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
-                  ),
-                ],
-              ),
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(
-                  contributionPercent,
-                  style: TextStyle(
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: cs.onSurface,
-                  ),
-                ),
-                Text(
-                  tr.path_contribution,
-                  style: TextStyle(fontSize: 9, color: cs.onSurfaceVariant),
-                ),
-              ],
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -806,7 +633,7 @@ class _HeaderRow extends StatelessWidget {
           SizedBox(
             width: g == depth ? _columnWidth : _columnStride,
             child: Text(
-              _generationLabel(context, g).toUpperCase(),
+              pedigreeGenerationLabel(context, g).toUpperCase(),
               style: TextStyle(
                 fontSize: 9,
                 fontWeight: FontWeight.w700,
@@ -818,19 +645,6 @@ class _HeaderRow extends StatelessWidget {
       ],
     );
   }
-}
-
-/// Column/generation label for [generation] (0 = focal, 1 = parents, …),
-/// used by the header row and the inbreeding sheet.
-String _generationLabel(BuildContext context, int generation) {
-  final p = context.tr.pedigree;
-  final labels = [
-    p.col_bird,
-    p.col_parents,
-    p.col_grandparents,
-    p.col_greatgrandparents,
-  ];
-  return generation < labels.length ? labels[generation] : p.col_ancestors;
 }
 
 /// Recursive descendant tree below the focal bird. Birds may have any number

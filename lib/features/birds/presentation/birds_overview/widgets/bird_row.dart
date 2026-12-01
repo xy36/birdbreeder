@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/birds_extension.dart';
+import 'package:birdbreeder/core/genetics/inbreeding_calculator.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/inbreeding_presentation.dart';
 import 'package:birdbreeder/shared/widgets/hash_image.dart';
 import 'package:birdbreeder/shared/widgets/image_lightbox.dart';
 
@@ -23,6 +25,7 @@ class BirdRow extends StatelessWidget {
     super.key,
     this.onTap,
     this.showCage = false,
+    this.inbreeding,
   });
 
   final Bird bird;
@@ -32,6 +35,10 @@ class BirdRow extends StatelessWidget {
   /// Whether to include the cage / aviary name in the subtitle. Used in the
   /// ungrouped (flat) view where the cage isn't shown in a group header.
   final bool showCage;
+
+  /// Inbreeding of an offspring with the partner being chosen, shown as a
+  /// colored chip while picking a mate.
+  final InbreedingResult? inbreeding;
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +62,7 @@ class BirdRow extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(child: _Main(bird: bird, showCage: showCage)),
               const SizedBox(width: 8),
-              _Trailing(bird: bird),
+              _Trailing(bird: bird, inbreeding: inbreeding),
             ],
           ),
         ),
@@ -151,9 +158,10 @@ class _Main extends StatelessWidget {
 
 /// Age on top, and below it the one sale fact worth seeing in a list.
 class _Trailing extends StatelessWidget {
-  const _Trailing({required this.bird});
+  const _Trailing({required this.bird, this.inbreeding});
 
   final Bird bird;
+  final InbreedingResult? inbreeding;
 
   @override
   Widget build(BuildContext context) {
@@ -183,7 +191,10 @@ class _Trailing extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         _AgeLabel(bird: bird),
-        if (chip != null) ...[
+        if (inbreeding case final result? when result.hasInbreeding) ...[
+          const SizedBox(height: 4),
+          _InbreedingChip(result: result),
+        ] else if (chip != null) ...[
           const SizedBox(height: 4),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
@@ -203,6 +214,41 @@ class _Trailing extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// "F 12.5 %" in the color of its severity, so a risky mate stands out in
+/// the list before it is chosen.
+class _InbreedingChip extends StatelessWidget {
+  const _InbreedingChip({required this.result});
+
+  final InbreedingResult result;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = result.severity.colorOf(context);
+    final percent = formatInbreedingPercent(result.percent);
+    return Semantics(
+      label: context.tr.inbreeding.banner_label(Percent: percent),
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.14),
+          borderRadius: BorderRadius.circular(100),
+          border: Border.all(color: color.withValues(alpha: 0.5)),
+        ),
+        child: Text(
+          '${context.tr.inbreeding.coefficient_short} $percent',
+          style: TextStyle(
+            fontFeatures: const [FontFeature.tabularFigures()],
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+            color: color,
+          ),
+        ),
+      ),
     );
   }
 }

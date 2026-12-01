@@ -716,7 +716,8 @@
         "banner_label": "Inzuchtkoeffizient: {{percent}}",
         "pair_warning_title": "Inzucht-Warnung",
         "pair_warning_body": "Die Verpaarung dieser Vögel ergibt einen Inzuchtkoeffizienten von {{percent}} ({{severity}}). Trotzdem anlegen?",
-        "proceed_anyway": "Trotzdem anlegen"
+        "proceed_anyway": "Trotzdem anlegen",
+        "picker_hint": "Farbig markiert: Inzucht der Nachzucht mit {{partner}}"
     },
     "bird": {
         "title": "Vogel",

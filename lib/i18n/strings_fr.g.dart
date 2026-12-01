@@ -745,6 +745,8 @@ class _TranslationsInbreedingFr extends TranslationsInbreedingDe {
       'L\'accouplement de ces oiseaux donne un coefficient de consanguinité de ${Percent} (${Severity}). Créer quand même ?';
   @override
   String get proceed_anyway => 'Créer quand même';
+  @override
+  String picker_hint({required Object Partner}) => 'En couleur : consanguinité des jeunes avec ${Partner}';
 }
 
 // Path: bird
