@@ -45,12 +45,16 @@ class _QuickReturnHeaderState extends State<QuickReturnHeader>
   double _snapFrom = 0;
   double _snapTo = 0;
 
-  /// Direction of the user's last drag; the bounce and fling that follow it
-  /// do not change it.
-  ScrollDirection _userDirection = ScrollDirection.idle;
+  /// Net distance the list moved since the current scroll started; its sign
+  /// decides which way a half-shown header snaps. The net, not the last
+  /// direction, because a finger often twitches back as it lifts.
+  double _gestureDelta = 0;
 
   /// How far the list is scrolled from its start, as last reported.
   double _scrolled = 0;
+
+  /// Whether the finger is still on the list in the current scroll.
+  bool _dragging = false;
 
   @override
   void dispose() {
@@ -79,17 +83,27 @@ class _QuickReturnHeaderState extends State<QuickReturnHeader>
       return false;
     }
     _scrolled = notification.metrics.extentBefore;
-    if (notification is UserScrollNotification &&
-        notification.direction != ScrollDirection.idle) {
-      _userDirection = notification.direction;
-    }
     if (notification is ScrollStartNotification) {
       _snap.stop();
+      _gestureDelta = 0;
+      _dragging = false;
     } else if (notification is ScrollUpdateNotification) {
       // The bounce at either end moves the list without the user asking;
       // reacting to it would pop the header back after every overscroll.
       if (notification.metrics.outOfRange) return false;
-      final delta = notification.scrollDelta ?? 0;
+      final raw = notification.scrollDelta ?? 0;
+      _gestureDelta += raw;
+      if (notification.dragDetails != null) {
+        _dragging = true;
+      } else if (_dragging) {
+        // The finger just lifted into a fling: settle the header now rather
+        // than after the list has coasted to a stop.
+        _dragging = false;
+        _snapToEdge();
+      }
+      // Only the finger brings the header back. The spring that settles an
+      // overscroll also moves the list up and would otherwise uncover it.
+      final delta = raw < 0 && notification.dragDetails == null ? 0.0 : raw;
       // The header never uncovers more than the list has scrolled, or the
       // top of the list would show an empty gap.
       final visible = widget.visibleHeight.value - delta;
@@ -106,8 +120,7 @@ class _QuickReturnHeaderState extends State<QuickReturnHeader>
   void _snapToEdge() {
     final visible = widget.visibleHeight.value;
     if (visible <= 0 || visible >= _height) return;
-    final hide =
-        _userDirection == ScrollDirection.reverse && _scrolled >= _height;
+    final hide = _gestureDelta > 0 && _scrolled >= _height;
     _snapFrom = visible;
     _snapTo = hide ? 0 : _height;
     _snap.forward(from: 0);

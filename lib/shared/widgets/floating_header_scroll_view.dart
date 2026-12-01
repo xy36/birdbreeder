@@ -1,3 +1,4 @@
+import 'package:birdbreeder/shared/widgets/quick_return_header.dart';
 import 'package:flutter/material.dart';
 
 /// A scroll view whose [header] slides away while the content scrolls down
@@ -12,7 +13,12 @@ import 'package:flutter/material.dart';
 ///   slivers: [SliverList.builder(itemBuilder: ..., itemCount: n)],
 /// )
 /// ```
-class FloatingHeaderScrollView extends StatelessWidget {
+///
+/// Built on [QuickReturnHeader] rather than Flutter's `SliverFloatingHeader`:
+/// the latter decides its snap from the scroll direction at the moment
+/// scrolling stops, which the overscroll bounce at either end reverses, so
+/// the header popped back after every scroll to the end of a list.
+class FloatingHeaderScrollView extends StatefulWidget {
   /// Creates a scroll view with a floating [header] above [slivers].
   const FloatingHeaderScrollView({
     required this.header,
@@ -37,6 +43,20 @@ class FloatingHeaderScrollView extends StatelessWidget {
   final ScrollPhysics physics;
 
   @override
+  State<FloatingHeaderScrollView> createState() =>
+      _FloatingHeaderScrollViewState();
+}
+
+class _FloatingHeaderScrollViewState extends State<FloatingHeaderScrollView> {
+  final _visibleHeader = ValueNotifier<double>(0);
+
+  @override
+  void dispose() {
+    _visibleHeader.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final color =
@@ -47,16 +67,17 @@ class FloatingHeaderScrollView extends StatelessWidget {
       color: color,
       child: SafeArea(
         bottom: false,
-        child: CustomScrollView(
-          controller: controller,
-          physics: physics,
-          slivers: [
-            SliverFloatingHeader(
-              snapMode: FloatingHeaderSnapMode.scroll,
-              child: Material(color: color, child: header),
-            ),
-            ...slivers,
-          ],
+        child: QuickReturnHeader(
+          visibleHeight: _visibleHeader,
+          header: Material(color: color, child: widget.header),
+          bodyBuilder: (context, headerHeight) => CustomScrollView(
+            controller: widget.controller,
+            physics: widget.physics,
+            slivers: [
+              SliverToBoxAdapter(child: SizedBox(height: headerHeight)),
+              ...widget.slivers,
+            ],
+          ),
         ),
       ),
     );
