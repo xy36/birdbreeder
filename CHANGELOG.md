@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.19.0](https://github.com/xy36/birdbreeder/compare/v1.18.0...v1.19.0) (2026-12-05)
+
+
+### Features
+
+* **birds:** show every bird with sex, color dot and ring number alike ([#58](https://github.com/xy36/birdbreeder/issues/58)) ([9366bbe](https://github.com/xy36/birdbreeder/commit/9366bbe594bca6a8fe19574cfd13c8b15b30efb9))
+* **home:** today's nest tasks and brood phases on the start page ([#56](https://github.com/xy36/birdbreeder/issues/56)) ([6fc08c6](https://github.com/xy36/birdbreeder/commit/6fc08c671f2e43952207a7a0996982b103f60dc4))
+
 ## [1.18.0](https://github.com/xy36/birdbreeder/compare/v1.17.0...v1.18.0) (2026-12-01)
 
 
