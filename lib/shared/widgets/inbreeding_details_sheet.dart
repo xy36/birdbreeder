@@ -1,11 +1,11 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
-import 'package:birdbreeder/core/extensions/bird_color_extension.dart';
 import 'package:birdbreeder/core/extensions/birds_extension.dart';
 import 'package:birdbreeder/core/genetics/inbreeding_calculator.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/inbreeding_presentation.dart';
+import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 
 /// Opens the sheet that lists the shared ancestors behind [result].
 Future<void> showInbreedingDetails(
@@ -101,7 +101,6 @@ class _InbreedingRow extends StatelessWidget {
     final p = context.tr.pedigree;
     final tr = context.tr.inbreeding;
     final bird = path.ancestor;
-    final sexColor = bird.sex.colorOf(context);
     final color = bird.colorResolved;
     final contributionPercent =
         formatInbreedingPercent(path.contribution * 100);
@@ -117,51 +116,27 @@ class _InbreedingRow extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              bird.sex.symbol,
-              style: TextStyle(
-                color: sexColor,
-                fontWeight: FontWeight.w700,
-                fontSize: 15,
-              ),
-            ),
-            const SizedBox(width: 10),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      Text(
-                        bird.ringNumber ?? '—',
-                        style: const TextStyle(
-                          fontFamily: 'monospace',
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
+                  BirdTag(
+                    bird: bird,
+                    style: TextStyle(fontSize: 13, color: cs.onSurface),
+                  ),
+                  if (color?.name case final name? when name.isNotEmpty)
+                    Padding(
+                      padding: EdgeInsets.only(
+                        left: BirdTag.ringIndent(bird, 13),
+                      ),
+                      child: Text(
+                        name,
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: cs.onSurfaceVariant,
                         ),
                       ),
-                      if (color != null) ...[
-                        const SizedBox(width: 8),
-                        Container(
-                          width: 8,
-                          height: 8,
-                          decoration: BoxDecoration(
-                            color: color.swatch ?? Colors.transparent,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: cs.outline),
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          color.name ?? '—',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: cs.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
+                    ),
                   const SizedBox(height: 3),
                   Text(
                     '${p.via_father}: '

@@ -4,7 +4,6 @@ import 'dart:ui' as ui;
 
 import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
-import 'package:birdbreeder/core/extensions/bird_color_extension.dart';
 import 'package:birdbreeder/core/extensions/birds_extension.dart';
 import 'package:birdbreeder/core/genetics/inbreeding_calculator.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
@@ -13,6 +12,7 @@ import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_header.dart';
 import 'package:birdbreeder/shared/widgets/inbreeding_banner.dart';
 import 'package:birdbreeder/shared/widgets/inbreeding_details_sheet.dart';
@@ -844,26 +844,10 @@ class _PedigreeNode extends StatelessWidget {
           children: [
             Row(
               children: [
-                Text(
-                  bird.sex.symbol,
-                  style: TextStyle(
-                    color: sexColor,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 13,
-                  ),
-                ),
-                const SizedBox(width: 5),
                 Expanded(
-                  child: Text(
-                    bird.ringNumber ?? '—',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: 'monospace',
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: fg,
-                    ),
+                  child: BirdTag(
+                    bird: bird,
+                    style: TextStyle(fontSize: 11, color: fg),
                   ),
                 ),
                 if (highlightCommon)
@@ -905,27 +889,11 @@ class _PedigreeNode extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 9, color: mutedFg),
             ),
-            Row(
-              children: [
-                Container(
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    color: color?.swatch ?? Colors.transparent,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: cs.outline),
-                  ),
-                ),
-                const SizedBox(width: 4),
-                Expanded(
-                  child: Text(
-                    color?.name ?? '—',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 9, color: mutedFg),
-                  ),
-                ),
-              ],
+            Text(
+              color?.name ?? '—',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 9, color: mutedFg),
             ),
             if (dates != null) ...[
               const SizedBox(height: 3),

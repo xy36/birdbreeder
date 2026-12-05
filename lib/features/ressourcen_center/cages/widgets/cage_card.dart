@@ -2,6 +2,7 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
 
@@ -234,25 +235,13 @@ class _BirdChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final ring = bird.ringNumber;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainer,
         borderRadius: BorderRadius.circular(100),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(bird.sex.iconData, size: 14, color: bird.sex.colorOf(context)),
-          const SizedBox(width: 4),
-          Text(
-            (ring?.isNotEmpty ?? false) ? ring! : context.tr.pedigree.unknown,
-            style: theme.textTheme.labelMedium
-                ?.copyWith(fontWeight: FontWeight.w600),
-          ),
-        ],
-      ),
+      child: BirdTag(bird: bird, style: theme.textTheme.labelMedium),
     );
   }
 }

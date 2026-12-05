@@ -908,8 +908,8 @@
         }
     },
     "pair_detail": {
-        "father_label": "♂ PADRE",
-        "mother_label": "♀ MADRE",
+        "father_label": "PADRE",
+        "mother_label": "MADRE",
         "current_brood": "Nidada actual",
         "history": "Historial",
         "history_count_one(count)": "{{count}} nidada",

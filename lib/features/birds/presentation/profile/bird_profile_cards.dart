@@ -20,7 +20,7 @@ import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
-import 'package:birdbreeder/theme/app_colors.dart';
+import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
 import 'package:intl/intl.dart';
 
@@ -142,12 +142,22 @@ class _InfoCard extends StatelessWidget {
 }
 
 class _InfoRow extends StatelessWidget {
-  const _InfoRow(this.label, this.value, {this.valueColor, this.onTap});
+  const _InfoRow(this.label, this.value, {this.valueColor, this.onTap})
+      : bird = null,
+        sex = null;
+
+  /// A row whose value is [bird] as a [BirdTag]; a tap opens the bird.
+  _InfoRow.bird(BuildContext context, this.label, Bird this.bird, {this.sex})
+      : value = '',
+        valueColor = null,
+        onTap = (() => _openBird(context, bird));
 
   final String label;
   final String value;
   final Color? valueColor;
   final VoidCallback? onTap;
+  final Bird? bird;
+  final Sex? sex;
 
   @override
   Widget build(BuildContext context) {
@@ -168,14 +178,25 @@ class _InfoRow extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           Expanded(
-            child: Text(
-              value,
-              textAlign: TextAlign.end,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w600,
-                color: valueColor ?? (onTap == null ? null : scheme.primary),
-              ),
-            ),
+            child: bird == null
+                ? Text(
+                    value,
+                    textAlign: TextAlign.end,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color:
+                          valueColor ?? (onTap == null ? null : scheme.primary),
+                    ),
+                  )
+                : Align(
+                    alignment: Alignment.centerRight,
+                    child: BirdTag(
+                      bird: bird,
+                      sex: sex,
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(color: scheme.onSurface),
+                    ),
+                  ),
           ),
           if (onTap != null)
             Icon(AppIcons.chevronRight, size: 18, color: scheme.primary),
@@ -226,7 +247,6 @@ class _LineageCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tr = context.tr.bird.profile.rows;
-    final colors = context.appColors;
     final father = facts.father;
     final mother = facts.mother;
     return _InfoCard(
@@ -237,22 +257,14 @@ class _LineageCard extends StatelessWidget {
         fields: (bird) => [ParentSection(bird), BreederSection(bird)],
       ),
       children: [
-        _InfoRow(
-          tr.father,
-          father == null
-              ? '—'
-              : '${Sex.male.symbol} ${father.ringNumber ?? '?'}',
-          valueColor: father == null ? null : colors.sexMale,
-          onTap: father == null ? null : () => _openBird(context, father),
-        ),
-        _InfoRow(
-          tr.mother,
-          mother == null
-              ? '—'
-              : '${Sex.female.symbol} ${mother.ringNumber ?? '?'}',
-          valueColor: mother == null ? null : colors.sexFemale,
-          onTap: mother == null ? null : () => _openBird(context, mother),
-        ),
+        if (father == null)
+          _InfoRow(tr.father, '—')
+        else
+          _InfoRow.bird(context, tr.father, father, sex: Sex.male),
+        if (mother == null)
+          _InfoRow(tr.mother, '—')
+        else
+          _InfoRow.bird(context, tr.mother, mother, sex: Sex.female),
         _InfoRow(
           tr.grandparents,
           tr.grandparents_known(Known: facts.knownGrandparents),
@@ -282,7 +294,8 @@ class _BreedingCard extends StatelessWidget {
     return _InfoCard(
       title: tr.cards.breeding,
       children: [
-        if (partner != null && day != null) _InfoRow(tr.rows.partner, partner),
+        if (partner != null && day != null)
+          _InfoRow.bird(context, tr.rows.partner, partner),
         _InfoRow(tr.broods, '${facts.broodCount}'),
         _InfoRow(tr.rows.offspring, '${facts.children.length}'),
         if (facts.children.isEmpty)
@@ -303,11 +316,10 @@ class _BreedingCard extends StatelessWidget {
               children: [
                 for (final child in facts.children)
                   ActionChip(
-                    avatar: Text(
-                      child.sex.symbol,
-                      style: TextStyle(color: child.sex.colorOf(context)),
+                    label: BirdTag(
+                      bird: child,
+                      style: theme.textTheme.labelMedium,
                     ),
-                    label: Text(child.ringNumber ?? '?'),
                     onPressed: () => _openBird(context, child),
                   ),
               ],

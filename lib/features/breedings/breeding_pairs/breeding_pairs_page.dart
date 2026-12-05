@@ -14,19 +14,19 @@ import 'package:birdbreeder/features/export/domain/columns/breeding_pair_export_
 import 'package:birdbreeder/features/export/domain/export_request.dart';
 import 'package:birdbreeder/features/export/presentation/cubit/export_cubit.dart';
 import 'package:birdbreeder/features/export/presentation/export_sheet.dart';
+import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/models/breeding/brood_status.dart';
 import 'package:birdbreeder/models/breeding/entity/breeding_pair.dart';
 import 'package:birdbreeder/models/breeding/entity/breeding_pair_status.dart';
 import 'package:birdbreeder/models/breeding/entity/brood.dart';
 import 'package:birdbreeder/models/egg/entity/egg.dart';
-import 'package:birdbreeder/models/ressources/entity/bird_color.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/cubits/generic_search_cubit/generic_search_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
-import 'package:birdbreeder/shared/utils.dart';
 import 'package:birdbreeder/shared/utils/natural_compare.dart';
 import 'package:birdbreeder/shared/widgets/app_filter_chip.dart';
+import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/shared/widgets/bottom_search_bar.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
 import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
@@ -1106,17 +1106,9 @@ class _PairCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 8),
-            _ParentLine(
-              sex: Sex.male,
-              ring: father?.ringNumber,
-              color: father?.colorResolved,
-            ),
+            _ParentLine(sex: Sex.male, bird: father),
             const SizedBox(height: 4),
-            _ParentLine(
-              sex: Sex.female,
-              ring: mother?.ringNumber,
-              color: mother?.colorResolved,
-            ),
+            _ParentLine(sex: Sex.female, bird: mother),
             const SizedBox(height: 10),
             MiniStats(
               laid: laid,
@@ -1169,99 +1161,38 @@ class _FinishedTag extends StatelessWidget {
   }
 }
 
-class _Swatch extends StatelessWidget {
-  const _Swatch({required this.hex});
-
-  final String hex;
-  static const double size = 8;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    Color color;
-    try {
-      color = hexToColor(hex);
-    } on FormatException {
-      color = cs.surfaceContainer;
-    }
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        color: color,
-        shape: BoxShape.circle,
-        border: Border.all(color: cs.outline, width: 0.5),
-      ),
-    );
-  }
-}
-
 class _ParentLine extends StatelessWidget {
-  const _ParentLine({
-    required this.sex,
-    required this.ring,
-    required this.color,
-  });
+  const _ParentLine({required this.sex, required this.bird});
 
   final Sex sex;
-  final String? ring;
-  final BirdColor? color;
+  final Bird? bird;
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final sexColor = sex == Sex.male
-        ? context.appColors.sexMale
-        : context.appColors.sexFemale;
-    final hasColor = color != null;
-    return Row(
-      spacing: 4,
+    final colorName = bird?.colorResolved?.name;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          sex.symbol,
-          style: TextStyle(
-            color: sexColor,
-            fontWeight: FontWeight.w700,
-            fontSize: 13,
-          ),
+        BirdTag(
+          bird: bird,
+          sex: sex,
+          style: TextStyle(fontSize: 12, color: cs.onSurface),
         ),
-        Expanded(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                ring ?? '???',
-                style: TextStyle(
-                  fontFamily: 'monospace',
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: cs.onSurface,
-                ),
-                overflow: TextOverflow.ellipsis,
+        if (colorName != null && colorName.isNotEmpty)
+          Padding(
+            padding: EdgeInsets.only(left: BirdTag.ringIndent(bird, 12)),
+            child: Text(
+              colorName,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 10,
+                color: cs.onSurfaceVariant,
+                fontWeight: FontWeight.w500,
               ),
-              Row(
-                spacing: 4,
-                children: [
-                  if (hasColor && (color!.hex?.isNotEmpty ?? false))
-                    _Swatch(hex: color!.hex!),
-                  if (hasColor && (color!.name?.isNotEmpty ?? false))
-                    Flexible(
-                      child: Text(
-                        color!.name!,
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: cs.onSurfaceVariant,
-                          fontWeight: FontWeight.w500,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                ],
-              ),
-            ],
+            ),
           ),
-        ),
       ],
     );
   }

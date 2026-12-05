@@ -4,18 +4,17 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/birds_extension.dart';
 import 'package:birdbreeder/core/genetics/inbreeding_calculator.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
-import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/inbreeding_presentation.dart';
+import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/shared/widgets/hash_image.dart';
 import 'package:birdbreeder/shared/widgets/image_lightbox.dart';
 
 /// Compact row for a bird inside a cage group.
 ///
-/// A small photo (or a neutral stand-in) with the color variety as a little
-/// box on its corner, the sex glyph and ring number, and species and color
-/// as words. Age and at most one status chip (for sale, sold) sit on the
+/// A small photo (or a neutral stand-in), the bird as a [BirdTag] with its
+/// color dot, and species and color as words. Age and at most one status chip (for sale, sold) sit on the
 /// right. Actions live in the profile, which a tap opens. Deceased birds are
 /// dimmed.
 class BirdRow extends StatelessWidget {
@@ -94,20 +93,10 @@ class _Main extends StatelessWidget {
       children: [
         Row(
           children: [
-            _SexGlyph(sex: bird.sex),
-            const SizedBox(width: 5),
             Flexible(
-              child: Text(
-                bird.ringNumber ?? '—',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: 'monospace',
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.3,
-                  color: cs.onSurface,
-                ),
+              child: BirdTag(
+                bird: bird,
+                style: TextStyle(fontSize: 14, color: cs.onSurface),
               ),
             ),
             if (bird.diedAt != null) ...[
@@ -259,43 +248,18 @@ const double _leadingSize = 36;
 
 const double _leadingRadius = 8;
 
-/// The bird's picture with its color variety as a small box on the corner.
+/// The bird's picture in a fixed square, so rows line up.
 class _Leading extends StatelessWidget {
   const _Leading({required this.bird});
 
   final Bird bird;
 
   @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final hex = bird.colorResolved?.hex;
-    final variety = hex == null || hex.isEmpty ? null : _parseHex(hex);
-    return SizedBox(
-      width: _leadingSize,
-      height: _leadingSize,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Positioned.fill(child: _Picture(bird: bird)),
-          if (variety != null)
-            Positioned(
-              right: -4,
-              bottom: -4,
-              child: Container(
-                width: 15,
-                height: 15,
-                decoration: BoxDecoration(
-                  color: variety,
-                  borderRadius: BorderRadius.circular(4),
-                  border:
-                      Border.all(color: cs.surfaceContainerLowest, width: 2),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => SizedBox(
+        width: _leadingSize,
+        height: _leadingSize,
+        child: _Picture(bird: bird),
+      );
 }
 
 /// The first photo if the bird has one, otherwise a neutral stand-in.
@@ -331,33 +295,6 @@ class _Picture extends StatelessWidget {
           width: _leadingSize,
           height: _leadingSize,
           child: HashImage(hash: images.first.hash),
-        ),
-      ),
-    );
-  }
-}
-
-/// The sex as a typographic glyph, sized to sit on the ring number's baseline.
-///
-/// A glyph rather than a Material icon: it is the narrowest option in a row
-/// whose ring number already truncates, and it shares the text baseline
-/// instead of floating beside it.
-class _SexGlyph extends StatelessWidget {
-  const _SexGlyph({required this.sex});
-
-  final Sex sex;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: sex.getDisplayName(context),
-      child: Text(
-        sex.symbol,
-        style: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w700,
-          height: 1,
-          color: sex.colorOf(context),
         ),
       ),
     );
@@ -403,11 +340,4 @@ class _AgeLabel extends StatelessWidget {
     };
     return '$prefix$text';
   }
-}
-
-Color _parseHex(String hex) {
-  var value = hex.replaceAll('#', '').trim();
-  if (value.length == 6) value = 'ff$value';
-  final parsed = int.tryParse(value, radix: 16);
-  return parsed == null ? Colors.transparent : Color(parsed);
 }

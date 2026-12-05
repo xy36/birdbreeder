@@ -3,6 +3,7 @@ import 'package:birdbreeder/models/bird/bird_filter.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 
 enum ParentType { father, mother }
@@ -64,7 +65,6 @@ class ParentPickerField extends StatelessWidget {
       builder: (field) {
         final bird = field.value;
         final hasValue = bird != null;
-        final display = hasValue ? (bird.ringNumber ?? '—') : '';
 
         return InkWell(
           borderRadius: BorderRadius.circular(12),
@@ -109,11 +109,12 @@ class ParentPickerField extends StatelessWidget {
                     )
                   : null,
             ),
-            child: Text(
-              display,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+            child: hasValue
+                ? BirdTag(
+                    bird: bird,
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  )
+                : const SizedBox.shrink(),
           ),
         );
       },

@@ -6,7 +6,7 @@ import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
-import 'package:birdbreeder/theme/app_colors.dart';
+import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 
 /// Two generations of ancestors at a glance, with the way into the full
 /// pedigree.
@@ -102,11 +102,7 @@ class _AncestorChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final colors = context.appColors;
-    final ring = bird?.ringNumber;
     final known = bird != null;
-    final label =
-        (ring?.isNotEmpty ?? false) ? ring! : context.tr.pedigree.unknown;
     return Container(
       height: 40,
       padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -115,26 +111,14 @@ class _AncestorChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: scheme.outlineVariant),
       ),
-      child: Row(
-        children: [
-          Icon(
-            sex.iconData,
-            size: 16,
-            color: sex == Sex.male ? colors.sexMale : colors.sexFemale,
-          ),
-          const SizedBox(width: 6),
-          Expanded(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.bodySmall?.copyWith(
-                fontWeight: known ? FontWeight.w600 : FontWeight.w400,
-                color: known ? scheme.onSurface : scheme.onSurfaceVariant,
-              ),
-            ),
-          ),
-        ],
+      alignment: Alignment.centerLeft,
+      child: BirdTag(
+        bird: bird,
+        sex: sex,
+        unknownLabel: context.tr.pedigree.unknown,
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: known ? scheme.onSurface : scheme.onSurfaceVariant,
+        ),
       ),
     );
   }

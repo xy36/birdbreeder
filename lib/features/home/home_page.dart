@@ -8,7 +8,6 @@ import 'package:birdbreeder/features/breedings/breeding_pair_details/egg_lifecyc
 import 'package:birdbreeder/features/finances/widgets/add_finances_sheet.dart';
 import 'package:birdbreeder/features/home/domain/breeding_calendar.dart';
 import 'package:birdbreeder/features/home/domain/home_summary.dart';
-import 'package:birdbreeder/features/home/widgets/pair_label.dart';
 import 'package:birdbreeder/features/menu/presentation/cubit/menu_cubit.dart';
 import 'package:birdbreeder/features/reminders/cubit/reminder_settings_cubit.dart';
 import 'package:birdbreeder/features/reminders/domain/breeding_reminders.dart';
@@ -17,6 +16,7 @@ import 'package:birdbreeder/models/breeding/entity/breeding_pair.dart';
 import 'package:birdbreeder/models/routing/menu_pages.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
@@ -284,10 +284,8 @@ class _TaskRow extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 2),
-                  Text(
-                    pairLabel(task.pair),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  PairTag(
+                    pair: task.pair,
                     style: theme.textTheme.bodySmall
                         ?.copyWith(color: scheme.onSurfaceVariant),
                   ),
@@ -364,7 +362,7 @@ class _EggCountdownCard extends StatelessWidget {
       label: [egg, if (motherLabel != null) motherLabel, due].join(', '),
       excludeSemantics: true,
       child: Container(
-        width: 136,
+        width: 148,
         clipBehavior: Clip.antiAlias,
         decoration: AppSurfaces.card(context),
         child: Material(
@@ -407,10 +405,9 @@ class _EggCountdownCard extends StatelessWidget {
                         ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                   if (motherLabel != null)
-                    Text(
-                      motherLabel,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    BirdTag(
+                      bird: hatch.pair?.motherResolved,
+                      sex: Sex.female,
                       style: theme.textTheme.labelSmall
                           ?.copyWith(color: scheme.onSurfaceVariant),
                     ),
@@ -544,12 +541,9 @@ class _BroodRow extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: Text(
-                    pairLabel(brood.pair),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleSmall
-                        ?.copyWith(fontWeight: FontWeight.w600),
+                  child: PairTag(
+                    pair: brood.pair,
+                    style: theme.textTheme.titleSmall,
                   ),
                 ),
                 const SizedBox(width: 8),

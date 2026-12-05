@@ -903,11 +903,11 @@ class TranslationsPairDetailDe {
 
   // Translations
 
-  /// de: '♂ VATER'
-  String get father_label => '♂ VATER';
+  /// de: 'VATER'
+  String get father_label => 'VATER';
 
-  /// de: '♀ MUTTER'
-  String get mother_label => '♀ MUTTER';
+  /// de: 'MUTTER'
+  String get mother_label => 'MUTTER';
 
   /// de: 'Aktuelle Brut'
   String get current_brood => 'Aktuelle Brut';

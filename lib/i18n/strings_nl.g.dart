@@ -814,9 +814,9 @@ class _TranslationsPairDetailNl extends TranslationsPairDetailDe {
 
   // Translations
   @override
-  String get father_label => '♂ VADER';
+  String get father_label => 'VADER';
   @override
-  String get mother_label => '♀ MOEDER';
+  String get mother_label => 'MOEDER';
   @override
   String get current_brood => 'Huidig broedsel';
   @override

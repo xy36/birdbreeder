@@ -30,7 +30,7 @@ void main() {
       expect(facts.children, hasLength(4));
       expect(facts.broodCount, 2);
       expect(facts.runningBroodDay, 13);
-      expect(facts.partner, 'DE-T123-24-007');
+      expect(facts.partner?.ringNumber, 'DE-T123-24-007');
     });
 
     test('counts known grandparents', () {

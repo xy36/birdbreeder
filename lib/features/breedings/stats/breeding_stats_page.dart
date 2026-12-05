@@ -3,10 +3,10 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/breedings/stats/domain/breeding_stats.dart';
 import 'package:birdbreeder/features/breedings/stats/widgets/tally_rates.dart';
-import 'package:birdbreeder/features/home/widgets/pair_label.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/app_filter_chip.dart';
+import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
 import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 import 'package:intl/intl.dart';
@@ -299,10 +299,8 @@ class _PairCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          pairLabel(result.pair),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
+                        PairTag(
+                          pair: result.pair,
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
