@@ -102,6 +102,8 @@ void main() {
         broodId: 'brood',
         number: 4,
         laidAt: DateTime(2026, 11, 22),
+        hatchedAt: DateTime(2026, 12, 5),
+        fledgedAt: DateTime(2026, 12, 23),
         status: EggStatus.fledged,
       ),
     ]);

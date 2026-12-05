@@ -1518,6 +1518,9 @@
     "home": {
         "greeting(name)": "Hello, {{name}}",
         "greeting_anonymous": "Hello",
+        "tasks": {
+            "title": "To do today"
+        },
         "stats": {
             "birds": "Birds in stock",
             "pairs": "Active pairs",
@@ -1551,7 +1554,18 @@
                 "one": "{{count}} egg",
                 "other": "{{count}} eggs"
             },
-            "progress(day, total)": "Day {{day}} of {{total}}"
+            "progress(day, total)": "Day {{day}} of {{total}}",
+            "hatch_overdue(param=count)": {
+                "one": "Hatch {{count}} day overdue",
+                "other": "Hatch {{count}} days overdue"
+            },
+            "rearing(day, total)": "Nestlings · day {{day}} of {{total}}",
+            "rearing_day(day)": "Nestlings · day {{day}}",
+            "finished": "All eggs settled – end the brood?",
+            "chicks(param=count)": {
+                "one": "{{count}} chick",
+                "other": "{{count}} chicks"
+            }
         },
         "empty": {
             "title": "No brood is running",
@@ -1562,6 +1576,10 @@
             "hatches_week(param=count)": {
                 "one": "{{count}} chick this week",
                 "other": "{{count}} chicks this week"
+            },
+            "tasks(param=count)": {
+                "one": "{{count}} task at the nest",
+                "other": "{{count}} tasks at the nest"
             }
         }
     },

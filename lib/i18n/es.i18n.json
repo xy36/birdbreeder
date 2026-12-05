@@ -1518,6 +1518,9 @@
     "home": {
         "greeting(name)": "Hola, {{name}}",
         "greeting_anonymous": "Hola",
+        "tasks": {
+            "title": "Para hoy"
+        },
         "stats": {
             "birds": "Aves en el plantel",
             "pairs": "Parejas activas",
@@ -1551,7 +1554,18 @@
                 "one": "{{count}} huevo",
                 "other": "{{count}} huevos"
             },
-            "progress(day, total)": "Día {{day}} de {{total}}"
+            "progress(day, total)": "Día {{day}} de {{total}}",
+            "hatch_overdue(param=count)": {
+                "one": "Eclosión con {{count}} día de retraso",
+                "other": "Eclosión con {{count}} días de retraso"
+            },
+            "rearing(day, total)": "Pichones · día {{day}} de {{total}}",
+            "rearing_day(day)": "Pichones · día {{day}}",
+            "finished": "Todos los huevos resueltos: ¿terminar la nidada?",
+            "chicks(param=count)": {
+                "one": "{{count}} polluelo",
+                "other": "{{count}} polluelos"
+            }
         },
         "empty": {
             "title": "No hay ninguna nidada en curso",
@@ -1562,6 +1576,10 @@
             "hatches_week(param=count)": {
                 "one": "{{count}} polluelo esta semana",
                 "other": "{{count}} polluelos esta semana"
+            },
+            "tasks(param=count)": {
+                "one": "{{count}} tarea en el nido",
+                "other": "{{count}} tareas en el nido"
             }
         }
     },

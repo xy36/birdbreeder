@@ -1518,6 +1518,9 @@
     "home": {
         "greeting(name)": "Ciao, {{name}}",
         "greeting_anonymous": "Ciao",
+        "tasks": {
+            "title": "Da fare oggi"
+        },
         "stats": {
             "birds": "Uccelli in allevamento",
             "pairs": "Coppie attive",
@@ -1551,7 +1554,18 @@
                 "one": "{{count}} uovo",
                 "other": "{{count}} uova"
             },
-            "progress(day, total)": "Giorno {{day}} di {{total}}"
+            "progress(day, total)": "Giorno {{day}} di {{total}}",
+            "hatch_overdue(param=count)": {
+                "one": "Schiusa in ritardo di {{count}} giorno",
+                "other": "Schiusa in ritardo di {{count}} giorni"
+            },
+            "rearing(day, total)": "Nidiacei · giorno {{day}} di {{total}}",
+            "rearing_day(day)": "Nidiacei · giorno {{day}}",
+            "finished": "Tutte le uova concluse: terminare la covata?",
+            "chicks(param=count)": {
+                "one": "{{count}} pulcino",
+                "other": "{{count}} pulcini"
+            }
         },
         "empty": {
             "title": "Nessuna covata in corso",
@@ -1562,6 +1576,10 @@
             "hatches_week(param=count)": {
                 "one": "{{count}} pulcino questa settimana",
                 "other": "{{count}} pulcini questa settimana"
+            },
+            "tasks(param=count)": {
+                "one": "{{count}} attività al nido",
+                "other": "{{count}} attività al nido"
             }
         }
     },

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/models/breeding/entity/breeding_pair.dart';
@@ -484,6 +486,9 @@ class DemoData {
         breedingPair: _id(pairKey),
       );
 
+  /// An egg in [status], with the milestone dates that status stands for:
+  /// the app derives an egg's state from its dates, so a status alone would
+  /// show as merely laid. Candling and death are put a week after laying.
   Egg _egg(
     String broodKey,
     int number,
@@ -491,16 +496,21 @@ class DemoData {
     EggStatus status, {
     int? hatchedDaysAgo,
     String? birdKey,
-  }) =>
-      Egg(
-        id: _id('$broodKey$number'),
-        broodId: _id(broodKey),
-        number: number,
-        laidAt: _ago(laidDaysAgo),
-        status: status,
-        hatchedAt: hatchedDaysAgo == null ? null : _ago(hatchedDaysAgo),
-        birdId: birdKey == null ? null : _id(birdKey),
-      );
+  }) {
+    final candled = _ago(max(laidDaysAgo - 7, 0));
+    return Egg(
+      id: _id('$broodKey$number'),
+      broodId: _id(broodKey),
+      number: number,
+      laidAt: _ago(laidDaysAgo),
+      status: status,
+      fertilizedAt: status == EggStatus.fertilized ? candled : null,
+      unfertilizedAt: status == EggStatus.unfertilized ? candled : null,
+      diedAt: status == EggStatus.dead ? candled : null,
+      hatchedAt: hatchedDaysAgo == null ? null : _ago(hatchedDaysAgo),
+      birdId: birdKey == null ? null : _id(birdKey),
+    );
+  }
 
   void _addBreeding() {
     pairs.addAll([
@@ -556,7 +566,9 @@ class DemoData {
       _egg('r1', 2, 10, EggStatus.fertilized),
       _egg('r1', 3, 9, EggStatus.fertilized),
       _egg('r1', 4, 8, EggStatus.unfertilized),
-      _egg('r2', 1, 19, EggStatus.hatched, hatchedDaysAgo: 5),
+      // Six days ago is the default ringing day, so the start page shows a
+      // task to do today.
+      _egg('r2', 1, 19, EggStatus.hatched, hatchedDaysAgo: 6),
       _egg('r2', 2, 18, EggStatus.hatched, hatchedDaysAgo: 4),
       _egg('r2', 3, 17, EggStatus.dead),
       _egg('r3', 1, 2, EggStatus.laid),

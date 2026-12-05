@@ -1518,6 +1518,9 @@
     "home": {
         "greeting(name)": "Hallo, {{name}}",
         "greeting_anonymous": "Hallo",
+        "tasks": {
+            "title": "Vandaag te doen"
+        },
         "stats": {
             "birds": "Vogels in bestand",
             "pairs": "Actieve koppels",
@@ -1551,7 +1554,18 @@
                 "one": "{{count}} ei",
                 "other": "{{count}} eieren"
             },
-            "progress(day, total)": "Dag {{day}} van {{total}}"
+            "progress(day, total)": "Dag {{day}} van {{total}}",
+            "hatch_overdue(param=count)": {
+                "one": "Uitkomen {{count}} dag te laat",
+                "other": "Uitkomen {{count}} dagen te laat"
+            },
+            "rearing(day, total)": "Nestjongen · dag {{day}} van {{total}}",
+            "rearing_day(day)": "Nestjongen · dag {{day}}",
+            "finished": "Alle eieren afgehandeld – broedsel beëindigen?",
+            "chicks(param=count)": {
+                "one": "{{count}} kuiken",
+                "other": "{{count}} kuikens"
+            }
         },
         "empty": {
             "title": "Er loopt geen broedsel",
@@ -1562,6 +1576,10 @@
             "hatches_week(param=count)": {
                 "one": "{{count}} kuiken deze week",
                 "other": "{{count}} kuikens deze week"
+            },
+            "tasks(param=count)": {
+                "one": "{{count}} taak bij het nest",
+                "other": "{{count}} taken bij het nest"
             }
         }
     },

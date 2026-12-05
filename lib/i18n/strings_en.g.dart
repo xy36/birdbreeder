@@ -1346,6 +1346,8 @@ class _TranslationsHomeEn extends TranslationsHomeDe {
   @override
   String get greeting_anonymous => 'Hello';
   @override
+  late final _TranslationsHomeTasksEn tasks = _TranslationsHomeTasksEn._(_root);
+  @override
   late final _TranslationsHomeStatsEn stats = _TranslationsHomeStatsEn._(_root);
   @override
   late final _TranslationsHomeActionsEn actions = _TranslationsHomeActionsEn._(_root);
@@ -3977,6 +3979,19 @@ class _TranslationsDocumentsReceiptEn extends TranslationsDocumentsReceiptDe {
   String get signature_buyer => 'Place, date, signature of receiving party';
 }
 
+// Path: home.tasks
+class _TranslationsHomeTasksEn extends TranslationsHomeTasksDe {
+  _TranslationsHomeTasksEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'To do today';
+}
+
 // Path: home.stats
 class _TranslationsHomeStatsEn extends TranslationsHomeStatsDe {
   _TranslationsHomeStatsEn._(TranslationsEn root)
@@ -4067,6 +4082,24 @@ class _TranslationsHomeBroodsEn extends TranslationsHomeBroodsDe {
       );
   @override
   String progress({required Object Day, required Object Total}) => 'Day ${Day} of ${Total}';
+  @override
+  String hatch_overdue({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'Hatch ${Count} day overdue',
+        other: 'Hatch ${Count} days overdue',
+      );
+  @override
+  String rearing({required Object Day, required Object Total}) => 'Nestlings · day ${Day} of ${Total}';
+  @override
+  String rearing_day({required Object Day}) => 'Nestlings · day ${Day}';
+  @override
+  String get finished => 'All eggs settled – end the brood?';
+  @override
+  String chicks({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${Count} chick',
+        other: '${Count} chicks',
+      );
 }
 
 // Path: home.empty
@@ -4100,6 +4133,12 @@ class _TranslationsHomeHeroEn extends TranslationsHomeHeroDe {
         count,
         one: '${Count} chick this week',
         other: '${Count} chicks this week',
+      );
+  @override
+  String tasks({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${Count} task at the nest',
+        other: '${Count} tasks at the nest',
       );
 }
 
