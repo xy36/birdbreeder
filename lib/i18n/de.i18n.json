@@ -908,8 +908,8 @@
         }
     },
     "pair_detail": {
-        "father_label": "♂ VATER",
-        "mother_label": "♀ MUTTER",
+        "father_label": "VATER",
+        "mother_label": "MUTTER",
         "current_brood": "Aktuelle Brut",
         "history": "Verlauf",
         "history_count_one(count)": "{{count}} Brut",

@@ -12,6 +12,7 @@ import 'package:birdbreeder/models/breeding/entity/brood.dart';
 import 'package:birdbreeder/models/egg/entity/egg.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 
 class BroodSheetContent extends StatelessWidget {
@@ -341,10 +342,11 @@ class _StockLink extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final ring = bird.ringNumber;
-    final label = ring != null && ring.isNotEmpty
-        ? '${context.tr.egg.in_stock} · $ring'
-        : context.tr.egg.in_stock;
+    final style = TextStyle(
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
+      color: cs.onPrimaryContainer,
+    );
 
     return InkWell(
       onTap: () => context.router.push(BirdRoute(bird: bird)),
@@ -361,13 +363,10 @@ class _StockLink extends StatelessWidget {
             Icon(AppIcons.birdAvatar, size: 14, color: cs.onPrimaryContainer),
             const SizedBox(width: 6),
             Text(
-              label,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: cs.onPrimaryContainer,
-              ),
+              '${context.tr.egg.in_stock} · ',
+              style: style,
             ),
+            Flexible(child: BirdTag(bird: bird, style: style)),
             const SizedBox(width: 2),
             Icon(AppIcons.chevronRight, size: 16, color: cs.onPrimaryContainer),
           ],

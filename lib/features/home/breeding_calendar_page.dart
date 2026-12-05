@@ -3,9 +3,9 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/breedings/breeding_pair_details/egg_lifecycle_sheet.dart';
 import 'package:birdbreeder/features/home/domain/breeding_calendar.dart';
-import 'package:birdbreeder/features/home/widgets/pair_label.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
 import 'package:intl/intl.dart';
@@ -292,11 +292,19 @@ class _EventCard extends StatelessWidget {
                           style: theme.textTheme.titleSmall
                               ?.copyWith(fontWeight: FontWeight.w600),
                         ),
-                        Text(
-                          '${context.tr.home.hatches.egg(Number: event.egg.number)}'
-                          ' · ${pairLabel(pair)}',
+                        DefaultTextStyle.merge(
                           style: theme.textTheme.bodySmall
                               ?.copyWith(color: scheme.onSurfaceVariant),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                context.tr.home.hatches
+                                    .egg(Number: event.egg.number),
+                              ),
+                              PairTag(pair: pair),
+                            ],
+                          ),
                         ),
                       ],
                     ),

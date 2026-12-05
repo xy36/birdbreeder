@@ -10,6 +10,7 @@ import 'package:birdbreeder/features/breedings/breeding_pair_details/broods_tab/
 import 'package:birdbreeder/features/breedings/shared/mini_stats.dart';
 import 'package:birdbreeder/features/breedings/stats/domain/breeding_stats.dart';
 import 'package:birdbreeder/features/breedings/stats/widgets/tally_rates.dart';
+import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/models/breeding/breeding_pair_actions.dart';
 import 'package:birdbreeder/models/breeding/brood_actions.dart';
@@ -18,10 +19,10 @@ import 'package:birdbreeder/models/breeding/entity/breeding_pair.dart';
 import 'package:birdbreeder/models/breeding/entity/breeding_pair_status.dart';
 import 'package:birdbreeder/models/breeding/entity/brood.dart';
 import 'package:birdbreeder/models/egg/entity/egg.dart';
-import 'package:birdbreeder/models/ressources/entity/bird_color.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/utils.dart';
+import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 import 'package:birdbreeder/shared/widgets/inbreeding_banner.dart';
 import 'package:birdbreeder/shared/widgets/inbreeding_details_sheet.dart';
@@ -234,8 +235,7 @@ class _IdentityHeader extends StatelessWidget {
                       Expanded(
                         child: _ParentBox(
                           sex: Sex.male,
-                          ring: father?.ringNumber,
-                          color: father?.colorResolved,
+                          bird: father,
                           age: _ageOf(father?.effectiveBornAt),
                           onTap: father == null
                               ? null
@@ -261,8 +261,7 @@ class _IdentityHeader extends StatelessWidget {
                       Expanded(
                         child: _ParentBox(
                           sex: Sex.female,
-                          ring: mother?.ringNumber,
-                          color: mother?.colorResolved,
+                          bird: mother,
                           age: _ageOf(mother?.effectiveBornAt),
                           onTap: mother == null
                               ? null
@@ -337,15 +336,13 @@ class _IdentityHeader extends StatelessWidget {
 class _ParentBox extends StatelessWidget {
   const _ParentBox({
     required this.sex,
-    required this.ring,
-    required this.color,
+    required this.bird,
     required this.age,
     this.onTap,
   });
 
   final Sex sex;
-  final String? ring;
-  final BirdColor? color;
+  final Bird? bird;
   final String? age;
   final VoidCallback? onTap;
 
@@ -353,6 +350,7 @@ class _ParentBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final tr = context.tr;
+    final color = bird?.colorResolved;
     final sexColor = sex == Sex.male
         ? context.appColors.sexMale
         : context.appColors.sexFemale;
@@ -383,23 +381,29 @@ class _ParentBox extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 2),
-            Text(
-              ring ?? '???',
-              style: TextStyle(
-                fontFamily: 'monospace',
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-                color: cs.onSurface,
-                letterSpacing: 0.3,
-              ),
-              overflow: TextOverflow.ellipsis,
+            BirdTag(
+              bird: bird,
+              sex: sex,
+              // A step smaller than elsewhere, so the whole ring number
+              // fits the narrow box next to its partner.
+              style: TextStyle(fontSize: 13, color: cs.onSurface),
             ),
             const SizedBox(height: 4),
             Row(
               spacing: 4,
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (color != null) Flexible(child: _ColorWidget(color!)),
+                if (color?.name case final name? when name.isNotEmpty)
+                  Flexible(
+                    child: Text(
+                      name,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 10,
+                        color: cs.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
                 if (age != null)
                   Text(
                     age!,
@@ -420,60 +424,6 @@ class _ParentBox extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _ColorWidget extends StatelessWidget {
-  const _ColorWidget(this.color);
-
-  final BirdColor color;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if ((color.hex?.isNotEmpty ?? false)) ...[
-          _ColorDot(hex: color.hex!),
-          const SizedBox(width: 4),
-        ],
-        Flexible(
-          child: Text(
-            color.name ?? '—',
-            style: TextStyle(
-              fontSize: 10,
-              color: cs.onSurfaceVariant,
-            ),
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _ColorDot extends StatelessWidget {
-  const _ColorDot({required this.hex});
-  final String hex;
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    Color c;
-    try {
-      c = hexToColor(hex);
-    } on FormatException {
-      c = cs.surfaceContainer;
-    }
-    return Container(
-      width: 8,
-      height: 8,
-      decoration: BoxDecoration(
-        color: c,
-        shape: BoxShape.circle,
-        border: Border.all(color: cs.outline, width: 0.5),
       ),
     );
   }
@@ -1108,6 +1058,30 @@ class _SeasonCard extends StatelessWidget {
             TallyRates(tally: tally),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _ColorDot extends StatelessWidget {
+  const _ColorDot({required this.hex});
+  final String hex;
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    Color c;
+    try {
+      c = hexToColor(hex);
+    } on FormatException {
+      c = cs.surfaceContainer;
+    }
+    return Container(
+      width: 8,
+      height: 8,
+      decoration: BoxDecoration(
+        color: c,
+        shape: BoxShape.circle,
+        border: Border.all(color: cs.outline, width: 0.5),
       ),
     );
   }

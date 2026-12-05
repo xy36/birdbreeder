@@ -69,10 +69,9 @@ class BirdProfileFacts {
         ? null
         : pairs.firstWhere((p) => p.id == running.first.breedingPair);
 
-    String? partnerOf(BreedingPair? pair) => pair == null
+    Bird? partnerOf(BreedingPair? pair) => pair == null
         ? null
-        : birdsById[pair.fatherId == bird.id ? pair.motherId : pair.fatherId]
-            ?.ringNumber;
+        : birdsById[pair.fatherId == bird.id ? pair.motherId : pair.fatherId];
 
     return BirdProfileFacts(
       father: father,
@@ -100,7 +99,7 @@ class BirdProfileFacts {
                 start: brood.start!,
                 partner: partnerOf(
                   pairs.firstWhere((p) => p.id == brood.breedingPair),
-                ),
+                )?.ringNumber,
               ),
         ],
       ),
@@ -122,8 +121,8 @@ class BirdProfileFacts {
   /// Day of the brood running right now, if any.
   final int? runningBroodDay;
 
-  /// Ring number of the partner in the running brood.
-  final String? partner;
+  /// The partner in the running brood.
+  final Bird? partner;
 
   /// Bookings linked to this bird, newest first.
   final List<Finance> bookings;

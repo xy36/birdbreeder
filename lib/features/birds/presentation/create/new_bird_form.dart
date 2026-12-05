@@ -8,11 +8,11 @@ import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/gene
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/general/keeping_section.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/purchase_and_sale/purchase_section.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/widgets/section_card.dart';
-import 'package:birdbreeder/features/home/widgets/pair_label.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/egg/entity/egg.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/shared/widgets/icon_segment_picker.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
 import 'package:intl/intl.dart';
@@ -253,8 +253,8 @@ class _EggPickerState extends State<_EggPicker> {
           ),
         if (groups.isEmpty) _Hint(tr.no_match),
         for (final group in groups) ...[
-          Text(
-            pairLabel(group.pair),
+          PairTag(
+            pair: group.pair,
             style: theme.textTheme.labelMedium?.copyWith(
               fontWeight: FontWeight.w700,
               color: theme.colorScheme.onSurfaceVariant,

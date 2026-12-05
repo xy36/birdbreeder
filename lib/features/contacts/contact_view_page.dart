@@ -1,8 +1,8 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:awesome_extensions/awesome_extensions.dart';
 import 'package:birdbreeder/common_imports.dart';
-import 'package:birdbreeder/core/extensions/birds_extension.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
+import 'package:birdbreeder/features/ressourcen_center/widgets/resource_bird_row.dart';
 import 'package:birdbreeder/models/contact/contact_actions.dart';
 import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
@@ -598,88 +598,10 @@ class _LinkedBirdRow extends StatelessWidget {
   final LinkedBird link;
 
   @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final bird = link.bird;
-    final sexColor = bird.sex.colorOf(context);
-    final color = bird.colorResolved;
-
-    return InkWell(
-      onTap: () => context.router.push(BirdRoute(bird: bird)),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        child: Row(
-          children: [
-            Container(
-              width: 26,
-              height: 26,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: sexColor.withValues(alpha: 0.12),
-                shape: BoxShape.circle,
-                border: Border.all(color: sexColor, width: 1.5),
-              ),
-              child: Text(
-                bird.sex.symbol,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: sexColor,
-                ),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    bird.ringNumber ?? '—',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: 'monospace',
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: cs.onSurface,
-                    ),
-                  ),
-                  if (color?.name != null) ...[
-                    const SizedBox(height: 2),
-                    Row(
-                      children: [
-                        if (color?.hex != null && color!.hex!.isNotEmpty) ...[
-                          Container(
-                            width: 8,
-                            height: 8,
-                            decoration: BoxDecoration(
-                              color: _parseHex(color.hex!),
-                              borderRadius: BorderRadius.circular(4),
-                              border: Border.all(color: cs.outline),
-                            ),
-                          ),
-                          const SizedBox(width: 4),
-                        ],
-                        Text(
-                          color?.name ?? '',
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: cs.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            _RolePill(sold: link.sold),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ResourceBirdRow(
+        bird: link.bird,
+        trailing: _RolePill(sold: link.sold),
+      );
 }
 
 class _RolePill extends StatelessWidget {
@@ -757,11 +679,4 @@ class _ActionBar extends StatelessWidget {
       ],
     );
   }
-}
-
-Color _parseHex(String hex) {
-  var value = hex.replaceAll('#', '').trim();
-  if (value.length == 6) value = 'ff$value';
-  final parsed = int.tryParse(value, radix: 16);
-  return parsed == null ? Colors.transparent : Color(parsed);
 }

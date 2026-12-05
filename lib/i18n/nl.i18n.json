@@ -908,8 +908,8 @@
         }
     },
     "pair_detail": {
-        "father_label": "♂ VADER",
-        "mother_label": "♀ MOEDER",
+        "father_label": "VADER",
+        "mother_label": "MOEDER",
         "current_brood": "Huidig broedsel",
         "history": "Verloop",
         "history_count_one(count)": "{{count}} broedsel",

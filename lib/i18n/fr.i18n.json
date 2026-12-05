@@ -908,8 +908,8 @@
         }
     },
     "pair_detail": {
-        "father_label": "♂ PÈRE",
-        "mother_label": "♀ MÈRE",
+        "father_label": "PÈRE",
+        "mother_label": "MÈRE",
         "current_brood": "Nichée en cours",
         "history": "Historique",
         "history_count_one(count)": "{{count}} nichée",
