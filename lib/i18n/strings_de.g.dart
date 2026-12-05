@@ -1501,6 +1501,7 @@ class TranslationsHomeDe {
   /// de: 'Hallo'
   String get greeting_anonymous => 'Hallo';
 
+  late final TranslationsHomeTasksDe tasks = TranslationsHomeTasksDe.internal(_root);
   late final TranslationsHomeStatsDe stats = TranslationsHomeStatsDe.internal(_root);
   late final TranslationsHomeActionsDe actions = TranslationsHomeActionsDe.internal(_root);
   late final TranslationsHomeHatchesDe hatches = TranslationsHomeHatchesDe.internal(_root);
@@ -4421,6 +4422,18 @@ class TranslationsDocumentsReceiptDe {
   String get signature_buyer => 'Ort, Datum, Unterschrift übernehmende Person';
 }
 
+// Path: home.tasks
+class TranslationsHomeTasksDe {
+  TranslationsHomeTasksDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Heute zu tun'
+  String get title => 'Heute zu tun';
+}
+
 // Path: home.stats
 class TranslationsHomeStatsDe {
   TranslationsHomeStatsDe.internal(this._root);
@@ -4521,6 +4534,29 @@ class TranslationsHomeBroodsDe {
 
   /// de: 'Tag {{day}} von {{total}}'
   String progress({required Object Day, required Object Total}) => 'Tag ${Day} von ${Total}';
+
+  /// de: '(one) {Schlupf {{count}} Tag überfällig} (other) {Schlupf {{count}} Tage überfällig}'
+  String hatch_overdue({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Schlupf ${Count} Tag überfällig',
+        other: 'Schlupf ${Count} Tage überfällig',
+      );
+
+  /// de: 'Nestlinge · Tag {{day}} von {{total}}'
+  String rearing({required Object Day, required Object Total}) => 'Nestlinge · Tag ${Day} von ${Total}';
+
+  /// de: 'Nestlinge · Tag {{day}}'
+  String rearing_day({required Object Day}) => 'Nestlinge · Tag ${Day}';
+
+  /// de: 'Alle Eier erledigt – Brut beenden?'
+  String get finished => 'Alle Eier erledigt – Brut beenden?';
+
+  /// de: '(one) {{{count}} Küken} (other) {{{count}} Küken}'
+  String chicks({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${Count} Küken',
+        other: '${Count} Küken',
+      );
 }
 
 // Path: home.empty
@@ -4554,6 +4590,13 @@ class TranslationsHomeHeroDe {
         count,
         one: '${Count} Küken diese Woche',
         other: '${Count} Küken diese Woche',
+      );
+
+  /// de: '(one) {{{count}} Aufgabe am Nest} (other) {{{count}} Aufgaben am Nest}'
+  String tasks({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${Count} Aufgabe am Nest',
+        other: '${Count} Aufgaben am Nest',
       );
 }
 

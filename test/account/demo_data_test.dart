@@ -1,5 +1,6 @@
 import 'package:birdbreeder/features/account/demo/demo_data.dart';
 import 'package:birdbreeder/features/home/domain/home_summary.dart';
+import 'package:birdbreeder/features/reminders/domain/breeding_reminders.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../export/seeded_resources.dart';
@@ -90,6 +91,10 @@ void main() {
     expect(summary.expectedHatches, hasLength(5));
     expect(summary.expectedHatches.first.date, DateTime(2026, 12, 2));
     expect(summary.runningBroods, hasLength(3));
+    expect(
+      summary.tasks.map((t) => (t.kind, t.date)),
+      [(ReminderKind.ringing, DateTime(2026, 11, 29))],
+    );
     expect(summary.activePairs, 3);
     expect(summary.birdsForSale, 2);
   });

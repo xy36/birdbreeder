@@ -46,7 +46,7 @@ abstract final class BreedingReminderPlanner {
     final today = BreedingCalendar.dateOnly(now);
     final end = today.add(Duration(days: days));
     final byDay = <DateTime, List<BreedingReminder>>{};
-    for (final reminder in _all(resources, settings)) {
+    for (final reminder in all(resources, settings)) {
       if (reminder.date.isBefore(today) || !reminder.date.isBefore(end)) {
         continue;
       }
@@ -56,7 +56,13 @@ abstract final class BreedingReminderPlanner {
     return [for (final date in dates) (date: date, reminders: byDay[date]!)];
   }
 
-  static Iterable<BreedingReminder> _all(
+  /// Every task the kinds switched on in [settings] lead to, past ones
+  /// included, ignoring whether reminders are enabled at all.
+  ///
+  /// A task only exists while its egg is still in the state that calls for
+  /// it (an egg is candled while it is merely laid, a chick ringed while it
+  /// has no ring number), so a past date means the task is still open.
+  static Iterable<BreedingReminder> all(
     BirdBreederResources resources,
     ReminderSettings settings,
   ) sync* {

@@ -1518,6 +1518,9 @@
     "home": {
         "greeting(name)": "Bonjour, {{name}}",
         "greeting_anonymous": "Bonjour",
+        "tasks": {
+            "title": "À faire aujourd'hui"
+        },
         "stats": {
             "birds": "Oiseaux au cheptel",
             "pairs": "Couples actifs",
@@ -1551,7 +1554,18 @@
                 "one": "{{count}} œuf",
                 "other": "{{count}} œufs"
             },
-            "progress(day, total)": "Jour {{day}} sur {{total}}"
+            "progress(day, total)": "Jour {{day}} sur {{total}}",
+            "hatch_overdue(param=count)": {
+                "one": "Éclosion en retard de {{count}} jour",
+                "other": "Éclosion en retard de {{count}} jours"
+            },
+            "rearing(day, total)": "Oisillons · jour {{day}} sur {{total}}",
+            "rearing_day(day)": "Oisillons · jour {{day}}",
+            "finished": "Tous les œufs sont traités – terminer la couvée ?",
+            "chicks(param=count)": {
+                "one": "{{count}} poussin",
+                "other": "{{count}} poussins"
+            }
         },
         "empty": {
             "title": "Aucune couvée en cours",
@@ -1562,6 +1576,10 @@
             "hatches_week(param=count)": {
                 "one": "{{count}} poussin cette semaine",
                 "other": "{{count}} poussins cette semaine"
+            },
+            "tasks(param=count)": {
+                "one": "{{count}} tâche au nid",
+                "other": "{{count}} tâches au nid"
             }
         }
     },

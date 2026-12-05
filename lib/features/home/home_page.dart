@@ -1,12 +1,18 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
+import 'package:birdbreeder/core/extensions/breeding_pairs_extension.dart';
 import 'package:birdbreeder/core/extensions/contact_extension.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/account/widgets/account_ui.dart';
+import 'package:birdbreeder/features/breedings/breeding_pair_details/egg_lifecycle_sheet.dart';
 import 'package:birdbreeder/features/finances/widgets/add_finances_sheet.dart';
+import 'package:birdbreeder/features/home/domain/breeding_calendar.dart';
 import 'package:birdbreeder/features/home/domain/home_summary.dart';
 import 'package:birdbreeder/features/home/widgets/pair_label.dart';
 import 'package:birdbreeder/features/menu/presentation/cubit/menu_cubit.dart';
+import 'package:birdbreeder/features/reminders/cubit/reminder_settings_cubit.dart';
+import 'package:birdbreeder/features/reminders/domain/breeding_reminders.dart';
+import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/models/breeding/entity/breeding_pair.dart';
 import 'package:birdbreeder/models/routing/menu_pages.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
@@ -30,6 +36,7 @@ class HomePage extends StatelessWidget {
       resources,
       appUserId: resources.contacts.appUser?.id,
       now: DateTime.now(),
+      reminderSettings: context.watch<ReminderSettingsCubit>().state,
     );
     final hasBroods =
         summary.expectedHatches.isNotEmpty || summary.runningBroods.isNotEmpty;
@@ -54,8 +61,17 @@ class HomePage extends StatelessWidget {
                 _Hero(
                   firstName: resources.contacts.appUser?.firstName,
                   hatchesThisWeek: summary.hatchesThisWeek,
+                  taskCount: summary.tasks.length,
                 ),
                 const SizedBox(height: 20),
+                if (summary.tasks.isNotEmpty) ...[
+                  _SectionHeader(
+                    icon: AppIcons.reminders,
+                    label: context.tr.home.tasks.title,
+                  ),
+                  _TaskList(tasks: summary.tasks),
+                  const SizedBox(height: 20),
+                ],
                 if (!hasBroods) ...[
                   const _NoBroodsCard(),
                   const SizedBox(height: 20),
@@ -99,26 +115,33 @@ void _openPair(BuildContext context, BreedingPair? pair) {
 }
 
 /// Today's date over the one headline that matters most: how many chicks
-/// are due this week, or a greeting while nothing is incubating.
+/// are due this week, else how many nest tasks are open, else a greeting.
 class _Hero extends StatelessWidget {
-  const _Hero({required this.firstName, required this.hatchesThisWeek});
+  const _Hero({
+    required this.firstName,
+    required this.hatchesThisWeek,
+    required this.taskCount,
+  });
 
   final String? firstName;
   final int hatchesThisWeek;
+  final int taskCount;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final name = firstName?.trim() ?? '';
-    final headline = hatchesThisWeek > 0
-        ? context.tr.home.hero.hatches_week(
-            count: hatchesThisWeek,
-            Count: hatchesThisWeek,
-          )
-        : name.isEmpty
-            ? context.tr.home.greeting_anonymous
-            : context.tr.home.greeting(Name: name);
+    final tr = context.tr.home;
+    final headline = switch ((hatchesThisWeek, taskCount)) {
+      (> 0, _) => tr.hero.hatches_week(
+          count: hatchesThisWeek,
+          Count: hatchesThisWeek,
+        ),
+      (_, > 0) => tr.hero.tasks(count: taskCount, Count: taskCount),
+      _ when name.isEmpty => tr.greeting_anonymous,
+      _ => tr.greeting(Name: name),
+    };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -167,6 +190,126 @@ class _SectionHeader extends StatelessWidget {
   }
 }
 
+/// Open nest tasks, one row per task, pair and due day.
+class _TaskList extends StatelessWidget {
+  const _TaskList({required this.tasks});
+
+  final List<HomeTask> tasks;
+
+  @override
+  Widget build(BuildContext context) {
+    return AccountCard(
+      child: Column(
+        children: [
+          for (final (index, task) in tasks.indexed) ...[
+            if (index > 0) const Divider(indent: 16, endIndent: 16),
+            _TaskRow(task: task),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// What to do, for which eggs of which pair, and how late it is. Tapping
+/// opens the pair; a single egg also gets a shortcut to its status sheet,
+/// where status and ring number are recorded.
+class _TaskRow extends StatelessWidget {
+  const _TaskRow({required this.task});
+
+  final HomeTask task;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final tr = context.tr;
+    final (label, icon) = switch (task.kind) {
+      ReminderKind.candling => (
+          tr.reminders.kind.candling,
+          AppIcons.reminderCandling,
+        ),
+      ReminderKind.hatch => (tr.reminders.kind.hatch, AppIcons.hatchExpected),
+      ReminderKind.ringing => (tr.reminders.kind.ringing, AppIcons.ringNumber),
+      ReminderKind.fledge => (tr.reminders.kind.fledge, AppIcons.fledged),
+    };
+    final overdue = _today().difference(task.date).inDays;
+    final due = overdue == 0
+        ? tr.home.hatches.today
+        : tr.home.hatches.overdue(count: overdue, Count: overdue);
+    final eggs = tr.reminders.eggs(
+      count: task.eggs.length,
+      Numbers: task.eggs.map((e) => e.number).join(', '),
+    );
+    final singleEgg = task.eggs.length == 1 ? task.eggs.single : null;
+    return InkWell(
+      onTap: () => _openPair(context, task.pair),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(16, 12, singleEgg == null ? 16 : 4, 12),
+        child: Row(
+          children: [
+            CircleAvatar(
+              radius: 18,
+              backgroundColor: scheme.tertiaryContainer,
+              child: Icon(icon, size: 18, color: scheme.onTertiaryContainer),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          '$label · $eggs',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleSmall
+                              ?.copyWith(fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        due,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: overdue > 0
+                              ? context.appColors.statusWarning
+                              : context.appColors.statusSuccess,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    pairLabel(task.pair),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall
+                        ?.copyWith(color: scheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
+            ),
+            if (singleEgg != null)
+              IconButton(
+                tooltip: tr.calendar.set_status,
+                visualDensity: VisualDensity.compact,
+                icon: Icon(AppIcons.edit, size: 20, color: scheme.primary),
+                onPressed: () => showEggLifecycleSheet(context, singleEgg),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+DateTime _today() => BreedingCalendar.dateOnly(DateTime.now());
+
 /// The next hatches as egg-shaped countdown cards, soonest first.
 class _HatchStrip extends StatelessWidget {
   const _HatchStrip({required this.hatches});
@@ -175,11 +318,10 @@ class _HatchStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
+    final today = _today();
     final shown = hatches.take(8).toList();
     return SizedBox(
-      height: 140,
+      height: 160,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         clipBehavior: Clip.none,
@@ -205,13 +347,8 @@ class _EggCountdownCard extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final tr = context.tr.home.hatches;
-    final colors = context.appColors;
-    final (due, dueColor) = switch (days) {
-      < 0 => (tr.overdue(count: -days, Count: -days), colors.statusWarning),
-      0 => (tr.today, colors.statusSuccess),
-      1 => (tr.tomorrow, scheme.onSurfaceVariant),
-      _ => (tr.in_days(count: days, Count: days), scheme.onSurfaceVariant),
-    };
+    // Hatches due today or overdue are listed as tasks, so days is at least 1.
+    final due = days == 1 ? tr.tomorrow : tr.in_days(count: days, Count: days);
     // Closer hatches get a fuller apricot so the eye lands on them first.
     final warmth = (1 - days.clamp(0, 10) / 10) * 0.7 + 0.3;
     final fill = Color.lerp(
@@ -220,12 +357,14 @@ class _EggCountdownCard extends StatelessWidget {
       warmth,
     )!;
     final egg = tr.egg(Number: hatch.egg.number);
+    final mother = hatch.pair?.motherResolved?.ringNumber;
+    final motherLabel = mother == null ? null : '${Sex.female.symbol} $mother';
     return Semantics(
       button: true,
-      label: '$egg, $due',
+      label: [egg, if (motherLabel != null) motherLabel, due].join(', '),
       excludeSemantics: true,
       child: Container(
-        width: 116,
+        width: 136,
         clipBehavior: Clip.antiAlias,
         decoration: AppSurfaces.card(context),
         child: Material(
@@ -244,7 +383,7 @@ class _EggCountdownCard extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.only(top: 18),
                         child: Text(
-                          '${days < 0 ? 0 : days}',
+                          '$days',
                           textAlign: TextAlign.center,
                           style: theme.textTheme.headlineSmall
                               ?.copyWith(color: scheme.onTertiaryContainer),
@@ -258,7 +397,7 @@ class _EggCountdownCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.labelSmall?.copyWith(
-                      color: dueColor,
+                      color: scheme.onSurfaceVariant,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -267,6 +406,14 @@ class _EggCountdownCard extends StatelessWidget {
                     style: theme.textTheme.labelLarge
                         ?.copyWith(fontWeight: FontWeight.w700),
                   ),
+                  if (motherLabel != null)
+                    Text(
+                      motherLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelSmall
+                          ?.copyWith(color: scheme.onSurfaceVariant),
+                    ),
                 ],
               ),
             ),
@@ -331,8 +478,8 @@ class _BroodList extends StatelessWidget {
   }
 }
 
-/// A running brood with its day count, drawn as progress through the
-/// incubation period when the species has one.
+/// A running brood with where it stands: progress through incubation, a
+/// late hatch, the chicks' days in the nest, or a hint that it is done.
 class _BroodRow extends StatelessWidget {
   const _BroodRow({required this.brood});
 
@@ -343,8 +490,50 @@ class _BroodRow extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final tr = context.tr.home.broods;
-    final total = brood.incubationDays;
-    final hasProgress = total != null && total > 0;
+    final warning = context.appColors.statusWarning;
+    final muted = scheme.onSurfaceVariant;
+    final day = brood.day;
+    final incubation = brood.incubationDays;
+    final rearingDay = brood.rearingDay;
+    final fledgeDays = brood.fledgeDays;
+    final (progress, barColor, status, statusColor) = switch (brood.phase) {
+      BroodPhase.hatchOverdue => (
+          1.0,
+          warning,
+          tr.hatch_overdue(
+            count: brood.hatchOverdueDays,
+            Count: brood.hatchOverdueDays,
+          ),
+          warning,
+        ),
+      BroodPhase.rearing
+          when rearingDay != null && fledgeDays != null && fledgeDays > 0 =>
+        (
+          rearingDay / fledgeDays,
+          scheme.secondary,
+          tr.rearing(Day: rearingDay, Total: fledgeDays),
+          muted,
+        ),
+      BroodPhase.rearing when rearingDay != null => (
+          null,
+          null,
+          tr.rearing_day(Day: rearingDay),
+          muted
+        ),
+      BroodPhase.finished => (null, null, tr.finished, muted),
+      _ when incubation != null && incubation > 0 => (
+          day / incubation,
+          scheme.primary,
+          tr.progress(Day: day, Total: incubation),
+          muted,
+        ),
+      _ => (null, null, tr.day(Day: day), muted),
+    };
+    final counts = [
+      if (brood.incubatingEggs > 0)
+        tr.eggs(count: brood.incubatingEggs, Count: brood.incubatingEggs),
+      if (brood.chicks > 0) tr.chicks(count: brood.chicks, Count: brood.chicks),
+    ].join(' · ');
     return InkWell(
       onTap: () => _openPair(context, brood.pair),
       child: Padding(
@@ -365,30 +554,31 @@ class _BroodRow extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  tr.eggs(count: brood.eggCount, Count: brood.eggCount),
+                  counts,
                   style: theme.textTheme.bodySmall
                       ?.copyWith(color: scheme.onSurfaceVariant),
                 ),
               ],
             ),
             const SizedBox(height: 8),
-            if (hasProgress) ...[
+            if (progress != null) ...[
               ClipRRect(
                 borderRadius: BorderRadius.circular(4),
                 child: LinearProgressIndicator(
-                  value: (brood.day / total).clamp(0.0, 1.0),
+                  value: progress.clamp(0.0, 1.0),
                   minHeight: 8,
+                  color: barColor,
                   backgroundColor: scheme.surfaceContainerHigh,
                 ),
               ),
               const SizedBox(height: 6),
             ],
             Text(
-              hasProgress
-                  ? tr.progress(Day: brood.day, Total: total)
-                  : tr.day(Day: brood.day),
-              style: theme.textTheme.bodySmall
-                  ?.copyWith(color: scheme.onSurfaceVariant),
+              status,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: statusColor,
+                fontWeight: statusColor == warning ? FontWeight.w600 : null,
+              ),
             ),
           ],
         ),
@@ -470,8 +660,12 @@ class _StatGrid extends StatelessWidget {
       ),
       _StatTile(
         icon: AppIcons.menuFinances,
-        value: context.money.signed(net),
-        valueColor: net < 0 ? colors.expense : colors.income,
+        value: net == 0 ? context.money.format(0) : context.money.signed(net),
+        valueColor: switch (net) {
+          < 0 => colors.expense,
+          > 0 => colors.income,
+          _ => null,
+        },
         label: tr.month_net,
         page: MenuPage.finances,
       ),

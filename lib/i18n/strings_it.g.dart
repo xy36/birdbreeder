@@ -1346,6 +1346,8 @@ class _TranslationsHomeIt extends TranslationsHomeDe {
   @override
   String get greeting_anonymous => 'Ciao';
   @override
+  late final _TranslationsHomeTasksIt tasks = _TranslationsHomeTasksIt._(_root);
+  @override
   late final _TranslationsHomeStatsIt stats = _TranslationsHomeStatsIt._(_root);
   @override
   late final _TranslationsHomeActionsIt actions = _TranslationsHomeActionsIt._(_root);
@@ -3980,6 +3982,19 @@ class _TranslationsDocumentsReceiptIt extends TranslationsDocumentsReceiptDe {
   String get signature_buyer => 'Luogo, data, firma della parte ricevente';
 }
 
+// Path: home.tasks
+class _TranslationsHomeTasksIt extends TranslationsHomeTasksDe {
+  _TranslationsHomeTasksIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Da fare oggi';
+}
+
 // Path: home.stats
 class _TranslationsHomeStatsIt extends TranslationsHomeStatsDe {
   _TranslationsHomeStatsIt._(TranslationsIt root)
@@ -4070,6 +4085,24 @@ class _TranslationsHomeBroodsIt extends TranslationsHomeBroodsDe {
       );
   @override
   String progress({required Object Day, required Object Total}) => 'Giorno ${Day} di ${Total}';
+  @override
+  String hatch_overdue({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(
+        count,
+        one: 'Schiusa in ritardo di ${Count} giorno',
+        other: 'Schiusa in ritardo di ${Count} giorni',
+      );
+  @override
+  String rearing({required Object Day, required Object Total}) => 'Nidiacei · giorno ${Day} di ${Total}';
+  @override
+  String rearing_day({required Object Day}) => 'Nidiacei · giorno ${Day}';
+  @override
+  String get finished => 'Tutte le uova concluse: terminare la covata?';
+  @override
+  String chicks({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(
+        count,
+        one: '${Count} pulcino',
+        other: '${Count} pulcini',
+      );
 }
 
 // Path: home.empty
@@ -4103,6 +4136,12 @@ class _TranslationsHomeHeroIt extends TranslationsHomeHeroDe {
         count,
         one: '${Count} pulcino questa settimana',
         other: '${Count} pulcini questa settimana',
+      );
+  @override
+  String tasks({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(
+        count,
+        one: '${Count} attività al nido',
+        other: '${Count} attività al nido',
       );
 }
 

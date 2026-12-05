@@ -1518,6 +1518,9 @@
     "home": {
         "greeting(name)": "Hallo, {{name}}",
         "greeting_anonymous": "Hallo",
+        "tasks": {
+            "title": "Heute zu tun"
+        },
         "stats": {
             "birds": "Vögel im Bestand",
             "pairs": "Aktive Paare",
@@ -1551,7 +1554,18 @@
                 "one": "{{count}} Ei",
                 "other": "{{count}} Eier"
             },
-            "progress(day, total)": "Tag {{day}} von {{total}}"
+            "progress(day, total)": "Tag {{day}} von {{total}}",
+            "hatch_overdue(param=count)": {
+                "one": "Schlupf {{count}} Tag überfällig",
+                "other": "Schlupf {{count}} Tage überfällig"
+            },
+            "rearing(day, total)": "Nestlinge · Tag {{day}} von {{total}}",
+            "rearing_day(day)": "Nestlinge · Tag {{day}}",
+            "finished": "Alle Eier erledigt – Brut beenden?",
+            "chicks(param=count)": {
+                "one": "{{count}} Küken",
+                "other": "{{count}} Küken"
+            }
         },
         "empty": {
             "title": "Gerade läuft keine Brut",
@@ -1562,6 +1576,10 @@
             "hatches_week(param=count)": {
                 "one": "{{count}} Küken diese Woche",
                 "other": "{{count}} Küken diese Woche"
+            },
+            "tasks(param=count)": {
+                "one": "{{count}} Aufgabe am Nest",
+                "other": "{{count}} Aufgaben am Nest"
             }
         }
     },

@@ -1,3 +1,4 @@
+import 'package:birdbreeder/core/extensions/egg_extension.dart';
 import 'package:birdbreeder/models/bird_breeder_resources.dart';
 import 'package:birdbreeder/models/breeding/entity/breeding_pair.dart';
 import 'package:birdbreeder/models/egg/entity/egg.dart';
@@ -77,7 +78,7 @@ class BreedingCalendar {
     required int? incubationDays,
     required int? fledgeDays,
   }) {
-    switch (egg.status) {
+    switch (egg.effectiveStatus) {
       case EggStatus.laid || EggStatus.fertilized:
         if (incubationDays == null) return null;
         return (
