@@ -4487,6 +4487,9 @@ class TranslationsHomeHatchesDe {
   /// de: 'Ei {{number}}'
   String egg({required Object Number}) => 'Ei ${Number}';
 
+  /// de: 'von {{count}}'
+  String of_clutch({required Object Count}) => 'von ${Count}';
+
   /// de: 'heute'
   String get today => 'heute';
 

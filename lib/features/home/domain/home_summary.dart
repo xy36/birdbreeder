@@ -14,7 +14,14 @@ import 'package:birdbreeder/models/finance/finance_category_kind.dart';
 import 'package:birdbreeder/models/ressources/entity/species.dart';
 
 /// An egg that is still being incubated, with its expected hatch date.
-typedef ExpectedHatch = ({Egg egg, BreedingPair? pair, DateTime date});
+/// `clutchSize` counts every egg of its brood, for "egg 1 of 4".
+/// `clutchSize` counts every egg of its brood, so a card can say "egg 1 of 4".
+typedef ExpectedHatch = ({
+  Egg egg,
+  BreedingPair? pair,
+  DateTime date,
+  int clutchSize,
+});
 
 /// Where a running brood stands.
 enum BroodPhase {
@@ -106,6 +113,7 @@ class HomeSummary {
             pair: lookup.pairOf(egg),
             date:
                 BreedingCalendar.dateOnly(egg.laidAt).add(Duration(days: days)),
+            clutchSize: lookup.eggsByBrood[egg.broodId]?.length ?? 1,
           ),
     ]..sort((a, b) => a.date.compareTo(b.date));
 

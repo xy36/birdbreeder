@@ -1535,6 +1535,7 @@
         "hatches": {
             "title": "Erwarteter Schlupf",
             "egg(number)": "Ei {{number}}",
+            "of_clutch(count)": "von {{count}}",
             "today": "heute",
             "in_days(param=count)": {
                 "one": "in {{count}} Tag",

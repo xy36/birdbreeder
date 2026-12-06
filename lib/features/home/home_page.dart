@@ -1,6 +1,5 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
-import 'package:birdbreeder/core/extensions/breeding_pairs_extension.dart';
 import 'package:birdbreeder/core/extensions/contact_extension.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/account/widgets/account_ui.dart';
@@ -11,7 +10,6 @@ import 'package:birdbreeder/features/home/domain/home_summary.dart';
 import 'package:birdbreeder/features/menu/presentation/cubit/menu_cubit.dart';
 import 'package:birdbreeder/features/reminders/cubit/reminder_settings_cubit.dart';
 import 'package:birdbreeder/features/reminders/domain/breeding_reminders.dart';
-import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/models/breeding/entity/breeding_pair.dart';
 import 'package:birdbreeder/models/routing/menu_pages.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
@@ -319,7 +317,7 @@ class _HatchStrip extends StatelessWidget {
     final today = _today();
     final shown = hatches.take(8).toList();
     return SizedBox(
-      height: 160,
+      height: 206,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         clipBehavior: Clip.none,
@@ -344,23 +342,24 @@ class _EggCountdownCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final tr = context.tr.home.hatches;
+    final tr = context.tr.home;
     // Hatches due today or overdue are listed as tasks, so days is at least 1.
-    final due = days == 1 ? tr.tomorrow : tr.in_days(count: days, Count: days);
-    // Closer hatches get a fuller apricot so the eye lands on them first.
-    final warmth = (1 - days.clamp(0, 10) / 10) * 0.7 + 0.3;
-    final fill = Color.lerp(
-      scheme.surfaceContainerLowest,
-      scheme.tertiaryContainer,
-      warmth,
-    )!;
-    final egg = tr.egg(Number: hatch.egg.number);
-    final mother = hatch.pair?.motherResolved?.ringNumber;
-    final motherLabel = mother == null ? null : '${Sex.female.symbol} $mother';
+    final due = days == 1
+        ? tr.hatches.tomorrow
+        : tr.hatches.in_days(count: days, Count: days);
+    final total = hatch.date
+        .difference(BreedingCalendar.dateOnly(hatch.egg.laidAt))
+        .inDays;
+    final day = (total - days).clamp(0, total);
+    final progress = tr.broods.progress(Day: day, Total: total);
+    final egg = tr.hatches.egg(Number: hatch.egg.number);
+    final clutch = hatch.clutchSize;
+    final ofClutch = clutch > 1 ? tr.hatches.of_clutch(Count: clutch) : null;
+    final labelStyle =
+        theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant);
     return Semantics(
       button: true,
-      label: [egg, if (motherLabel != null) motherLabel, due].join(', '),
-      excludeSemantics: true,
+      label: [egg, if (ofClutch != null) ofClutch, due, progress].join(', '),
       child: Container(
         width: 148,
         clipBehavior: Clip.antiAlias,
@@ -370,47 +369,24 @@ class _EggCountdownCard extends StatelessWidget {
           child: InkWell(
             onTap: () => _openPair(context, hatch.pair),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 14, 8, 12),
+              padding: const EdgeInsets.fromLTRB(10, 12, 10, 12),
               child: Column(
                 children: [
-                  CustomPaint(
-                    painter: _EggPainter(fill: fill, stroke: scheme.tertiary),
-                    child: SizedBox(
-                      width: 56,
-                      height: 68,
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: 18),
-                        child: Text(
-                          '$days',
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.headlineSmall
-                              ?.copyWith(color: scheme.onTertiaryContainer),
-                        ),
-                      ),
+                  ExcludeSemantics(
+                    child: _IncubationEgg(
+                      label: egg,
+                      ofClutch: ofClutch,
+                      progress: total == 0 ? 1 : day / total,
                     ),
                   ),
+                  const SizedBox(height: 10),
+                  ExcludeSemantics(child: _DueChip(label: due)),
+                  const SizedBox(height: 4),
+                  ExcludeSemantics(child: Text(progress, style: labelStyle)),
+                  const SizedBox(height: 10),
+                  Divider(height: 1, color: scheme.outlineVariant),
                   const SizedBox(height: 8),
-                  Text(
-                    due,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  Text(
-                    egg,
-                    style: theme.textTheme.labelLarge
-                        ?.copyWith(fontWeight: FontWeight.w700),
-                  ),
-                  if (motherLabel != null)
-                    BirdTag(
-                      bird: hatch.pair?.motherResolved,
-                      sex: Sex.female,
-                      style: theme.textTheme.labelSmall
-                          ?.copyWith(color: scheme.onSurfaceVariant),
-                    ),
+                  PairTag(pair: hatch.pair, style: labelStyle),
                 ],
               ),
             ),
@@ -421,12 +397,130 @@ class _EggCountdownCard extends StatelessWidget {
   }
 }
 
-/// An upright egg outline, wider at the bottom.
-class _EggPainter extends CustomPainter {
-  const _EggPainter({required this.fill, required this.stroke});
+/// When the egg should hatch, as a small tinted pill.
+class _DueChip extends StatelessWidget {
+  const _DueChip({required this.label});
 
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: scheme.tertiaryContainer,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 4,
+          children: [
+            Icon(
+              AppIcons.hatchExpected,
+              size: 14,
+              color: scheme.onTertiaryContainer,
+            ),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: scheme.onTertiaryContainer,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The egg of a countdown card, filled from the bottom as far as
+/// incubation has come, with the egg's name ("Egg 1") inside.
+class _IncubationEgg extends StatelessWidget {
+  const _IncubationEgg({
+    required this.label,
+    required this.progress,
+    this.ofClutch,
+  });
+
+  /// Spelled out, as a bare number inside an egg reads as a countdown.
+  final String label;
+
+  /// How many eggs the clutch has ("of 4"), left out for a single egg.
+  final String? ofClutch;
+
+  /// Share of the incubation period that has passed, from 0 to 1.
+  final double progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return CustomPaint(
+      painter: _EggPainter(
+        shell: scheme.surfaceContainerLowest,
+        fill: scheme.tertiaryContainer,
+        stroke: scheme.tertiary,
+        progress: progress.clamp(0, 1),
+      ),
+      child: SizedBox(
+        width: 58,
+        height: 70,
+        child: Padding(
+          // The text sits in the wide lower half, clear of the narrow tip.
+          padding: const EdgeInsets.fromLTRB(8, 30, 8, 0),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.topCenter,
+            child: Column(
+              children: [
+                Text(
+                  label,
+                  maxLines: 1,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: scheme.onTertiaryContainer,
+                    fontWeight: FontWeight.w700,
+                    height: 1.1,
+                  ),
+                ),
+                if (ofClutch case final ofClutch?)
+                  Text(
+                    ofClutch,
+                    maxLines: 1,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: scheme.onTertiaryContainer,
+                      height: 1.1,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// An upright egg outline, wider at the bottom, filled up to [progress].
+class _EggPainter extends CustomPainter {
+  const _EggPainter({
+    required this.shell,
+    required this.fill,
+    required this.stroke,
+    required this.progress,
+  });
+
+  final Color shell;
   final Color fill;
   final Color stroke;
+  final double progress;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -440,7 +534,19 @@ class _EggPainter extends CustomPainter {
       ..cubicTo(w - 2, h * 0.42, w * 0.88, 2, w / 2, 2)
       ..close();
     canvas
-      ..drawPath(path, Paint()..color = fill)
+      ..drawPath(path, Paint()..color = shell)
+      ..save()
+      ..clipPath(path)
+      ..drawRect(
+        Rect.fromLTRB(0, h * (1 - progress), w, h),
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [fill, Color.lerp(fill, stroke, 0.25)!],
+          ).createShader(Rect.fromLTWH(0, 0, w, h)),
+      )
+      ..restore()
       ..drawPath(
         path,
         Paint()
@@ -452,7 +558,10 @@ class _EggPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_EggPainter oldDelegate) =>
-      oldDelegate.fill != fill || oldDelegate.stroke != stroke;
+      oldDelegate.shell != shell ||
+      oldDelegate.fill != fill ||
+      oldDelegate.stroke != stroke ||
+      oldDelegate.progress != progress;
 }
 
 class _BroodList extends StatelessWidget {
