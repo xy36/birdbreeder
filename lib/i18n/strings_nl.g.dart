@@ -4045,6 +4045,8 @@ class _TranslationsHomeHatchesNl extends TranslationsHomeHatchesDe {
   @override
   String egg({required Object Number}) => 'Ei ${Number}';
   @override
+  String of_clutch({required Object Count}) => 'van ${Count}';
+  @override
   String get today => 'vandaag';
   @override
   String in_days({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(

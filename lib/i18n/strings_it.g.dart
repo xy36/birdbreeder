@@ -4045,6 +4045,8 @@ class _TranslationsHomeHatchesIt extends TranslationsHomeHatchesDe {
   @override
   String egg({required Object Number}) => 'Uovo ${Number}';
   @override
+  String of_clutch({required Object Count}) => 'di ${Count}';
+  @override
   String get today => 'oggi';
   @override
   String in_days({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(

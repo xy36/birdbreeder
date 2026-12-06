@@ -1535,6 +1535,7 @@
         "hatches": {
             "title": "Éclosions prévues",
             "egg(number)": "Œuf {{number}}",
+            "of_clutch(count)": "sur {{count}}",
             "today": "aujourd'hui",
             "in_days(param=count)": {
                 "one": "dans {{count}} jour",

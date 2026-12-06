@@ -1535,6 +1535,7 @@
         "hatches": {
             "title": "Schiuse previste",
             "egg(number)": "Uovo {{number}}",
+            "of_clutch(count)": "di {{count}}",
             "today": "oggi",
             "in_days(param=count)": {
                 "one": "tra {{count}} giorno",

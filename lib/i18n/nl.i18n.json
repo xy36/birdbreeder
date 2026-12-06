@@ -1535,6 +1535,7 @@
         "hatches": {
             "title": "Verwacht uitkomen",
             "egg(number)": "Ei {{number}}",
+            "of_clutch(count)": "van {{count}}",
             "today": "vandaag",
             "in_days(param=count)": {
                 "one": "over {{count}} dag",

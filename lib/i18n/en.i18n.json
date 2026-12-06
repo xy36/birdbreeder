@@ -1535,6 +1535,7 @@
         "hatches": {
             "title": "Expected hatching",
             "egg(number)": "Egg {{number}}",
+            "of_clutch(count)": "of {{count}}",
             "today": "today",
             "in_days(param=count)": {
                 "one": "in {{count}} day",
