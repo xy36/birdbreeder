@@ -5,14 +5,29 @@ allprojects {
     }
 }
 
-rootProject.buildDir = '../build'
+def newBuildDir = rootProject.layout.buildDirectory.dir('../../build').get()
+rootProject.layout.buildDirectory.value(newBuildDir)
 subprojects {
-    project.buildDir = "${rootProject.buildDir}/${project.name}"
+    project.layout.buildDirectory.value(newBuildDir.dir(project.name))
+}
+// Some plugins (e.g. file_picker 8.x) still compile against an older Android
+// SDK than their own dependencies require, which fails AGP's AAR metadata
+// check. Raise them to the app's compileSdk. Registered before
+// evaluationDependsOn so it runs ahead of AGP's own afterEvaluate hooks.
+subprojects {
+    afterEvaluate { project ->
+        def android = project.extensions.findByName('android')
+        if (project.name == 'app' || android == null) return
+        def appCompileSdk = rootProject.project(':app').android.compileSdk
+        if (android.compileSdk == null || android.compileSdk < appCompileSdk) {
+            android.compileSdk = appCompileSdk
+        }
+    }
 }
 subprojects {
     project.evaluationDependsOn(':app')
 }
 
 tasks.register("clean", Delete) {
-    delete rootProject.buildDir
+    delete rootProject.layout.buildDirectory
 }
