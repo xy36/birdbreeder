@@ -45,7 +45,9 @@ class ExportFileWriter {
 
   /// Opens the platform share sheet for an already written export.
   static Future<ShareResult> share(File file, ExportFormat format) =>
-      Share.shareXFiles([XFile(file.path, mimeType: format.mimeType)]);
+      SharePlus.instance.share(
+        ShareParams(files: [XFile(file.path, mimeType: format.mimeType)]),
+      );
 
   /// Whether [result] means the export actually left the app.
   ///

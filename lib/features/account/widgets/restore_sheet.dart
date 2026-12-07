@@ -33,6 +33,8 @@ class _RestoreItem {
   final File? file;
 
   static String _fmtSize(int bytes) {
+    // Cloud folders report -1 when their provider does not know the size.
+    if (bytes < 0) return '';
     if (bytes < 1024) return '$bytes B';
     if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(1)} KB';
     return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
