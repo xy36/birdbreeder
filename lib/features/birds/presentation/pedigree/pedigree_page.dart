@@ -344,7 +344,7 @@ Future<void> _shareTree(
   final dir = await getTemporaryDirectory();
   final file = File('${dir.path}/$filename.png');
   await file.writeAsBytes(bytes.buffer.asUint8List());
-  await Share.shareXFiles([XFile(file.path)]);
+  await SharePlus.instance.share(ShareParams(files: [XFile(file.path)]));
 }
 
 class _StatsStrip extends StatelessWidget {

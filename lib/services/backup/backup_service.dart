@@ -285,15 +285,17 @@ class BackupService {
 
   static Future<void> shareSnapshot(File file) async {
     final isBundle = file.path.toLowerCase().endsWith(_bundleExt);
-    await Share.shareXFiles(
-      [
-        XFile(
-          file.path,
-          mimeType: isBundle ? 'application/zip' : 'application/vnd.sqlite3',
-        ),
-      ],
-      subject: 'BirdBreeder Backup',
-      text: 'BirdBreeder Backup vom ${_timestamp(file.lastModifiedSync())}',
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [
+          XFile(
+            file.path,
+            mimeType: isBundle ? 'application/zip' : 'application/vnd.sqlite3',
+          ),
+        ],
+        subject: 'BirdBreeder Backup',
+        text: 'BirdBreeder Backup vom ${_timestamp(file.lastModifiedSync())}',
+      ),
     );
     await markSharedExternally();
   }
