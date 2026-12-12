@@ -1,0 +1,137 @@
+# 06 Web
+
+Der Webauftritt besteht aus zwei Teilen (B-41):
+
+| Adresse | Was | Technik |
+|---|---|---|
+| `<domain>` | Webseite: Start, Funktionen, Preise, FAQ, Impressum, Datenschutz, AGB, Kontakt, Übergabe-Vorschau `/t/<code>`, Store-Links | Astro (statisch) + eine serverseitige Funktion für `/t/<code>`, gehostet auf Cloudflare Pages (B-43) |
+| `app.<domain>` | Flutter-Web-App, nur mit Konto (B-42) | Flutter Web, gehostet auf Cloudflare Pages |
+
+## Webseite `<domain>`
+
+### Seiten
+
+- **Start:** Was die App kann, Screenshots, Store-Badges, „Im Browser öffnen“.
+- **Funktionen:** Bestand, Zucht, Genetik, Finanzen, Export, Übergabe.
+- **Preise:** dieselben Stufen wie in der App (Kapitel 01). Kauf im Web über
+  Paddle, nach Anmeldung in der Web-App.
+- **FAQ und Hilfe:** Sync, Konto löschen, Datenexport, Übergaben.
+- **Rechtliches:** Impressum, Datenschutzerklärung (App + Web), AGB,
+  Widerrufshinweise.
+- **Sprachen:** zum Start Deutsch und Englisch, die anderen 4 Sprachen später.
+
+### Übergabe-Vorschau `/t/<code>`
+
+1. Eine Cloudflare-Pages-Funktion ruft die Edge Function `transfer-public` auf und rendert die
+   Seite **auf dem Server**, mit Open-Graph-Tags (Titel, Vorschaubild). Dadurch
+   zeigen WhatsApp, Mail und Co. eine Link-Vorschau.
+2. Inhalt: Vogel (Art, Farbe, Geschlecht, Ringnummer), Vorschaubild, Anzahl der
+   Ahnen, Verkäufername (falls angegeben), Ablaufdatum.
+3. Aktionen:
+   - **In der App öffnen:** Universal Link. Ist die App installiert, öffnet sie
+     sich direkt, und die Seite erscheint gar nicht erst.
+   - **Im Browser annehmen:** `app.<domain>/transfer/<code>`, mit Anmeldung oder
+     Gratis-Konto. Die Web-App importiert in ihre lokale Datenbank, und der
+     Sync lädt die Daten hoch (B-39a).
+   - **Als Datei herunterladen:** `transfer-public` (`action=download`) liefert die
+     `.bbpass.zip`, mit kurzer Anleitung zum Import in der App.
+   - **App installieren:** Store-Badges.
+4. Abgelaufene/widerrufene Codes bekommen eine freundliche Fehlerseite.
+
+### Deep-Link-Dateien
+
+- `/.well-known/apple-app-site-association`: Pfade `/t/*`, `/auth/*`.
+- `/.well-known/assetlinks.json`: Android App Links für dieselben Pfade.
+- Beide werden mit dem richtigen Content-Type und ohne Weiterleitung
+  ausgeliefert.
+
+## Web-App `app.<domain>`
+
+### Funktionsumfang (B-46)
+
+Wie die mobile App, mit diesen Ausnahmen:
+
+| Funktion | Web |
+|---|---|
+| Lokale Nutzung ohne Konto | nein: Einstieg ist die Anmeldung |
+| iCloud-/SAF-Backups | ausgeblendet. Stattdessen Server-Backup und Datenexport als Download |
+| Lokale Benachrichtigungen | nein. Erinnerungen werden in der App angezeigt, Push ab Phase 6 |
+| Kamera | Bild-Upload über die Dateiauswahl des Browsers (auf Smartphones mit Kamera-Option) |
+| QR scannen | nein, Link-Eingabe genügt |
+| Export CSV/PDF, Drucken | ja, als Download bzw. Druckdialog des Browsers |
+| Kaufen | Paddle-Checkout über RevenueCat Web |
+| Pausierter Bestand | nur lesbar, mit Hinweis |
+
+### Layout und Bedienung (B-45)
+
+| | Smartphone | Tablet | Web |
+|---|---|---|---|
+| Navigation | unten | seitlich | seitlich |
+| Listen | eine Spalte | Liste links, Details rechts | wie Tablet, dazu breite Tabellen |
+| Bedienung | Touch, schnelle Einträge | Touch | Maus und Tastatur: Sortieren, Filtern, Tastenkürzel, Mehrfachauswahl |
+| Dateien | Dateisystem, Teilen-Menü | wie Smartphone | Download und Datei-Auswahl des Browsers |
+
+### Ausbau für große Bildschirme (B-47, Phase 6)
+
+Nach dem Start kommen Funktionen dazu, die vom Platz profitieren. Sie laufen in
+Web und Tablet; auf dem Smartphone nur, wo es sinnvoll ist.
+
+- **Interaktiver Stammbaum** über mehrere Generationen, frei zoom- und
+  scrollbar, mit Sprung zum Vogel. Baut auf der Ahnentafel auf, die es heute als
+  PDF gibt.
+- **Zuchtplanung als Tafel:** Hähne und Hennen per Drag and Drop zu Paaren
+  zusammenstellen, Inzucht-Koeffizient sofort sichtbar (vorhandene
+  Berechnung), Paare danach mit einem Klick anlegen.
+- **Dashboard:** Bruterfolg, Schlupf- und Aufzuchtquoten, Bestandsentwicklung
+  und Finanzen über die Jahre. Erweitert die vorhandene Brut-Statistik.
+- **Druckvorlagen:** Käfigkarten, Verkaufslisten, Bestandslisten, zusätzlich zu
+  den vorhandenen Vogel-Dokumenten.
+- **Vergleich:** mehrere Vögel nebeneinander (Abstammung, Farbe, Brutleistung,
+  Gesundheit).
+
+### Technik
+
+- **Flutter Web**, möglichst mit dem WebAssembly-Build (`flutter build web
+  --wasm`) und automatischem Rückfall auf den JavaScript-Build.
+- **Lokale Datenbank:** SQLite als WebAssembly mit OPFS-Speicher (Drift-Web). Die Datenbank ist nur ein Cache des Server-Bestands.
+- **Cross-Origin-Header:** Die schnellste OPFS-Variante braucht
+  `Cross-Origin-Opener-Policy`/`-Embedder-Policy`. Diese Header können
+  OAuth-Popups und den Paddle-Checkout stören. Das wird im Prototyp geklärt
+  (Phase 0, G1-Kriterium K4). Notfalls: Login per Weiterleitung statt Popup und Checkout auf einer
+  eigenen Seite ohne diese Header.
+- **URLs:** auto_route mit Pfad-URLs (ohne `#`), damit Links wie
+  `/transfer/<code>` und `/birds/<id>` funktionieren. Cloudflare leitet
+  unbekannte Pfade auf `index.html` um.
+- **Abmelden** löscht die lokale Datenbank und den Bild-Cache im Browser
+  (B-18).
+- **Installierbar als PWA:** Manifest, Icons, Service Worker cacht nur das
+  App-Gerüst, die Daten liegen in OPFS.
+- **Layout:** baut auf dem Tablet-Layout auf (Master-Detail). Ab 1200 px
+  dreispaltig (Navigation, Liste, Detail). Tastaturkürzel für Suche und Neu.
+- **Unterstützte Browser:** die jeweils letzten 2 Versionen von Chrome, Edge,
+  Safari und Firefox. Ältere bekommen einen Hinweis.
+
+### Auslieferung
+
+Details zu Umgebungen, Updates, Rollback und Sicherheit stehen in
+[10 Web-Betrieb](10-web-betrieb.md).
+
+
+- Ein GitHub-Actions-Workflow baut die Web-App (`flutter build web --wasm
+  --release`) und deployt nach Cloudflare Pages:
+  - Pull Request: Vorschau-Deployment.
+  - `main`: `dev`-Umgebung.
+  - Release-Tag: `app.<domain>`.
+- Die Webseite hat ihren eigenen Workflow (`website/`, Astro) mit demselben
+  Schema.
+- Cache: `index.html` ohne Cache, Assets mit Hash im Namen lange cachen. Nach
+  einem Deployment zeigt die App „Neue Version verfügbar, neu laden“.
+
+## Repository-Struktur
+
+```
+website/            Astro-Projekt für <domain>
+  src/pages/        Seiten inkl. t/[code].astro (serverseitig)
+  public/.well-known/
+web/                vorhandenes Flutter-Web-Verzeichnis (Manifest, Icons, Header)
+```
