@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as developer;
 import 'dart:io';
 
 import 'package:birdbreeder/features/backup/cubit/backup_list_cubit_event.dart';
@@ -19,9 +20,25 @@ class BackupListCubit extends Cubit<BackupListState>
     unawaited(refresh());
   }
 
+  /// Reloads the local snapshots.
+  ///
+  /// Runs unawaited from the constructor, so a failure must not escape: it
+  /// leaves the list empty instead. The web app has no local snapshots and
+  /// always lands here.
   Future<void> refresh() async {
-    final list = await BackupService.listSnapshots();
-    emit(BackupListState.loaded(snapshots: list));
+    try {
+      final list = await BackupService.listSnapshots();
+      emit(BackupListState.loaded(snapshots: list));
+    } on Object catch (e, s) {
+      developer.log(
+        'Listing local snapshots failed',
+        name: 'birdbreeder.backup',
+        level: 1000,
+        error: e,
+        stackTrace: s,
+      );
+      if (!isClosed) emit(const BackupListState.loaded(snapshots: []));
+    }
   }
 
   Future<void> createSnapshot() async {

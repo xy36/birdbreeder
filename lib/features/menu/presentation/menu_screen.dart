@@ -7,6 +7,7 @@ import 'package:birdbreeder/features/menu/presentation/utils/utils.dart';
 import 'package:birdbreeder/models/routing/menu_pages.dart';
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
+import 'package:birdbreeder/services/platform/app_platform.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/duotone_icon.dart';
 import 'package:flutter/material.dart';
@@ -44,7 +45,8 @@ class _MenuScreenState extends State<MenuScreen> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      if (!mounted || _reminderChecked) return;
+      // Backups are file-based and absent from the web app.
+      if (!mounted || _reminderChecked || AppPlatform.isWeb) return;
       _reminderChecked = true;
       // Cloud backup mirrors every snapshot automatically, so nagging to save an
       // external copy only makes sense when it is off (manual backups only).
