@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:birdbreeder/features/csv_import/cubit/csv_bird_import_state.dart';
 import 'package:birdbreeder/features/csv_import/models/csv_bird_row.dart';
@@ -59,7 +58,7 @@ class CsvBirdImportCubit extends Cubit<CsvBirdImportState> {
       if (file.bytes != null) {
         csvContent = utf8.decode(file.bytes!);
       } else if (file.path != null) {
-        csvContent = await File(file.path!).readAsString();
+        csvContent = await file.xFile.readAsString();
       } else {
         emit(
           CsvBirdImportState.error(

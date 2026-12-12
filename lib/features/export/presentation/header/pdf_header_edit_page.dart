@@ -74,10 +74,8 @@ class _PdfHeaderEditPageState extends State<PdfHeaderEditPage> {
   Future<void> _loadLogo() async {
     final hash = _profile.logoHash;
     if (hash == null) return;
-    final file = await ImageStore.get(hash);
-    if (file == null || !mounted) return;
-    final bytes = await file.readAsBytes();
-    if (mounted) setState(() => _logoBytes = bytes);
+    final bytes = await ImageStore.readBytes(hash);
+    if (bytes != null && mounted) setState(() => _logoBytes = bytes);
   }
 
   /// Mirrors the text fields into the profile so the preview refreshes.

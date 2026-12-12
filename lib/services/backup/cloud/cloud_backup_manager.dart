@@ -2,13 +2,13 @@ import 'dart:io';
 
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_target.dart';
-import 'package:birdbreeder/services/backup/cloud/icloud_backup_target.dart';
-import 'package:birdbreeder/services/backup/cloud/saf_backup_target.dart';
+import 'package:birdbreeder/services/backup/cloud/platform_cloud_backup_target.dart';
 import 'package:birdbreeder/services/backup/models/backup_manifest.dart';
 import 'package:birdbreeder/services/images/image_reference_resolver.dart';
 import 'package:birdbreeder/services/images/image_store.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/logging_service.dart';
+import 'package:birdbreeder/services/platform/app_platform.dart';
 import 'package:logger/logger.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -42,7 +42,7 @@ class CloudBackupManager {
   static const _prefsLastSyncKey = 'cloud_backup_last_sync_at';
 
   /// Whether this platform has a native cloud-folder backend.
-  static bool get isSupported => Platform.isIOS || Platform.isAndroid;
+  static bool get isSupported => AppPlatform.isIOS || AppPlatform.isAndroid;
 
   static Future<bool> isEnabled() async {
     final prefs = await SharedPreferences.getInstance();
@@ -68,9 +68,10 @@ class CloudBackupManager {
   }
 
   static Future<CloudBackupTarget> _target() async {
-    if (Platform.isIOS) return const ICloudBackupTarget();
     final prefs = await SharedPreferences.getInstance();
-    return SafBackupTarget(rootUri: prefs.getString(_prefsSafUriKey));
+    return platformCloudBackupTarget(
+      safRootUri: prefs.getString(_prefsSafUriKey),
+    );
   }
 
   static Future<CloudAvailability> availability() async =>
@@ -82,7 +83,7 @@ class CloudBackupManager {
     final location = await target.chooseLocation();
     if (location == null) return null;
     final prefs = await SharedPreferences.getInstance();
-    if (Platform.isAndroid) {
+    if (AppPlatform.isAndroid) {
       await prefs.setString(_prefsSafUriKey, location.id);
     }
     await prefs.setString(_prefsLocationNameKey, location.displayName);

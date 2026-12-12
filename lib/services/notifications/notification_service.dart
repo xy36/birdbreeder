@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:developer' as developer;
-import 'dart:io';
 
+import 'package:birdbreeder/services/platform/app_platform.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
@@ -31,7 +31,7 @@ class NotificationService {
   Stream<void> get calendarTaps => _calendarTaps.stream;
 
   /// Whether this platform can schedule notifications at all.
-  static bool get isSupported => Platform.isAndroid || Platform.isIOS;
+  static bool get isSupported => AppPlatform.isAndroid || AppPlatform.isIOS;
 
   Future<bool> _init() => _ready ??= _initialize();
 
@@ -82,7 +82,7 @@ class NotificationService {
   /// Asks the system for permission to notify; true when granted.
   Future<bool> requestPermission() async {
     if (!await _init()) return false;
-    if (Platform.isAndroid) {
+    if (AppPlatform.isAndroid) {
       final android = _plugin.resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin>();
       return await android?.requestNotificationsPermission() ?? false;

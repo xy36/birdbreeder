@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:birdbreeder/features/csv_import/models/csv_contact_row.dart';
 import 'package:birdbreeder/features/csv_import/models/csv_import_result.dart';
@@ -54,7 +53,7 @@ class CsvContactImportCubit extends Cubit<CsvContactImportState> {
       if (file.bytes != null) {
         csvContent = utf8.decode(file.bytes!);
       } else if (file.path != null) {
-        csvContent = await File(file.path!).readAsString();
+        csvContent = await file.xFile.readAsString();
       } else {
         emit(
           CsvContactImportState.error(
