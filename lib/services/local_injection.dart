@@ -208,5 +208,7 @@ void registerLocal() {
         s1<ICrudRepository<BirdImage>>(),
         s1<ICrudRepository<HealthRecord>>(),
       )..initialLoad(),
+      // Ends the cubit's database watches when a restore resets the locator.
+      dispose: (cubit) => cubit.close(),
     );
 }
