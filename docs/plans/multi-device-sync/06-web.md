@@ -47,7 +47,7 @@ Der Webauftritt besteht aus zwei Teilen (B-41):
 
 ## Web-App `app.<domain>`
 
-### Funktionsumfang
+### Funktionsumfang (B-46)
 
 Wie die mobile App, mit diesen Ausnahmen:
 
@@ -61,6 +61,33 @@ Wie die mobile App, mit diesen Ausnahmen:
 | Export CSV/PDF, Drucken | ja, als Download bzw. Druckdialog des Browsers |
 | Kaufen | Paddle-Checkout über RevenueCat Web |
 | Pausierter Bestand | nur lesbar, mit Hinweis |
+
+### Layout und Bedienung (B-45)
+
+| | Smartphone | Tablet | Web |
+|---|---|---|---|
+| Navigation | unten | seitlich | seitlich |
+| Listen | eine Spalte | Liste links, Details rechts | wie Tablet, dazu breite Tabellen |
+| Bedienung | Touch, schnelle Einträge | Touch | Maus und Tastatur: Sortieren, Filtern, Tastenkürzel, Mehrfachauswahl |
+| Dateien | Dateisystem, Teilen-Menü | wie Smartphone | Download und Datei-Auswahl des Browsers |
+
+### Ausbau für große Bildschirme (B-47, Phase 6)
+
+Nach dem Start kommen Funktionen dazu, die vom Platz profitieren. Sie laufen in
+Web und Tablet; auf dem Smartphone nur, wo es sinnvoll ist.
+
+- **Interaktiver Stammbaum** über mehrere Generationen, frei zoom- und
+  scrollbar, mit Sprung zum Vogel. Baut auf der Ahnentafel auf, die es heute als
+  PDF gibt.
+- **Zuchtplanung als Tafel:** Hähne und Hennen per Drag and Drop zu Paaren
+  zusammenstellen, Inzucht-Koeffizient sofort sichtbar (vorhandene
+  Berechnung), Paare danach mit einem Klick anlegen.
+- **Dashboard:** Bruterfolg, Schlupf- und Aufzuchtquoten, Bestandsentwicklung
+  und Finanzen über die Jahre. Erweitert die vorhandene Brut-Statistik.
+- **Druckvorlagen:** Käfigkarten, Verkaufslisten, Bestandslisten, zusätzlich zu
+  den vorhandenen Vogel-Dokumenten.
+- **Vergleich:** mehrere Vögel nebeneinander (Abstammung, Farbe, Brutleistung,
+  Gesundheit).
 
 ### Technik
 

@@ -98,6 +98,9 @@ auf Kontakte; „eigener Vogel“ heißt: Besitzer ist dieser Kontakt.
 | B-41 | Aufbau | `<domain>`: schlanke Webseite (Start, Preise, FAQ, Rechtliches, Übergabe-Vorschau mit Link-Vorschau). `app.<domain>`: Flutter-Web-App. | beschlossen | 12.12.2026 |
 | B-42 | Web-App-Zugang | Nur mit Konto. Im Web keine Lokal-Nutzung. | beschlossen | 08.12.2026 |
 | B-44 | Web für das Gratis-Konto | Das Gratis-Konto kann die Web-App im Rahmen seines Sync-Kontingents (10 aktive Vögel) nutzen, weil der Browser nur ein weiteres Gerät ist. | beschlossen | 12.12.2026 |
+| B-45 | Layout je Gerät | Eine Flutter-Codebasis, Layout nach Bildschirmbreite. Smartphone wie heute (eine Spalte, Navigation unten, schnelle Einträge im Vogelraum). Tablet und Web: seitliche Navigation, Liste links und Details rechts, breite Tabellen. Im Web zusätzlich Maus und Tastatur (Sortieren, Filtern, Tastenkürzel, Mehrfachauswahl). | beschlossen | 12.12.2026 |
+| B-46 | Funktionsumfang Web | Zum Start kann die Web-App alles, was die App kann, mit den technisch bedingten Ausnahmen aus Kapitel 06 (keine lokale Nutzung ohne Konto, keine lokalen Benachrichtigungen, Dateien über den Browser). | beschlossen | 12.12.2026 |
+| B-47 | Ausbau für große Bildschirme | Nach dem Start, als eigene Ausbaustufe (Phase 6), für Web und Tablet: interaktiver Stammbaum über mehrere Generationen (zoomen, scrollen), Zuchtplanung als Tafel mit Paaren per Drag and Drop und direkter Inzucht-Anzeige, Dashboard mit Auswertungen über die Jahre (Bruterfolg, Finanzen), weitere Druckvorlagen (Käfigkarten, Verkaufslisten), Vergleich mehrerer Vögel nebeneinander. Baut auf Vorhandenem auf: Ahnentafel-PDF, Inzucht-Berechnung, Brut-Statistik. | beschlossen | 12.12.2026 |
 | B-43 | Webseiten-Technik | Statische Seite (Astro) mit einer serverseitigen Funktion für die Übergabe-Vorschau. Hosting beider Teile auf Cloudflare Pages. | beschlossen | 12.12.2026 |
 
 ## Zahlungen, Recht und Betrieb

@@ -35,7 +35,7 @@ Scheitert er, wird PowerSync als Reserve geprüft.
 | 1.1 | Reaktive Repositories (`watchAll`/`watchById`), `BirdBreederCubit` auf Streams umstellen | Eine Änderung in der Datenbank erscheint ohne Neustart in der UI. Bestehende Tests sind grün. |
 | 1.2 | Repository setzt `created`/`updated` zuverlässig. Neue IDs als UUIDv7. | Unit-Tests |
 | 1.3 | `dart:io` hinter Schnittstellen (`lib/services/platform/`), 21 betroffene Dateien | `flutter build web` kompiliert. Mobile verhält sich unverändert. |
-| 1.4 | Tablet-Layout: Master-Detail für Vögel, Paare, Bruten, breite Tabellen | Bedienbar auf dem iPad im Hoch- und Querformat |
+| 1.4 | Tablet-Layout (B-45): seitliche Navigation, Master-Detail für Vögel, Paare, Bruten, breite Tabellen | Bedienbar auf dem iPad im Hoch- und Querformat |
 | 1.5 | Vorschaubilder erzeugen (neu und nachträglich im Hintergrund) | Listen laden Vorschaubilder statt Originale |
 | 1.6 | Vogelpass v1: Format, Export, Import mit Vorschau, Zuordnung von Arten/Farben und Verkäufer-Kontakt (B-38b), externe Ahnen, Wiederverwendung über `origin_bird_id`, Finanzvorschlag | Ein Vogel mit 3 Generationen kommt mit Bildern und Gesundheitsdaten von Gerät A nach B. Die Ahnentafel ist vollständig. |
 | 1.7 | Ahnentafel und Listen kennzeichnen externe Ahnen bzw. blenden sie aus | Widget-Tests |
@@ -112,7 +112,7 @@ Sync-Spezifische folgt in Phase 2.
 | 5.1 | Browser-Varianten der Plattform-Schnittstellen fertigstellen (Upload, Download, Export, Drucken) | alle Funktionen außer den bewusst ausgenommenen |
 | 5.2 | Lokale Datenbank im Web (OPFS) mit Sync, Abmelden leert alles | funktioniert in Chrome, Safari, Firefox |
 | 5.3 | Auth-Weiterleitungen, Paddle-Checkout über RevenueCat Web | Testkauf im Web gilt in der App |
-| 5.4 | Layout für große Bildschirme (dreispaltig), Tastaturkürzel, PWA-Manifest | Lighthouse-Check, manueller Test |
+| 5.4 | Web-Bedienung (B-45): breite Tabellen mit Sortieren und Filtern, Mehrfachauswahl, Tastenkürzel, PWA-Manifest | Lighthouse-Check, manueller Test |
 | 5.5 | Deployment `app.<domain>` mit Vorschau-Umgebungen, Update-Banner, Absprache zwischen Tabs, „Lokale Daten zurücksetzen“, dauerhafter Speicher, Sicherheits-Header, Sentry mit Source Maps (Kapitel 10) | Playwright-Rauchtest grün. Zwei Tabs während eines Updates verhalten sich korrekt. |
 | 5.6 | Webseite: Preisseite, FAQ, „Im Browser öffnen“, englische Version | online |
 
@@ -128,6 +128,9 @@ R5 ist der öffentliche Start: Sync + Abo + Web für alle.
 - Gemeinsame Bestände: Mitglieder und Rollen.
 - Kontakt mit einem App-Konto verknüpfen.
 - Webseite in allen 6 Sprachen.
+- Ausbau für große Bildschirme (B-47): interaktiver Stammbaum, Zuchtplanung
+  als Tafel, Dashboard, Druckvorlagen (Käfigkarten, Verkaufslisten),
+  Vergleich mehrerer Vögel.
 
 ## Releases
 
