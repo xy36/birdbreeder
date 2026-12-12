@@ -109,7 +109,7 @@ class _ColorDetailsSheetState extends State<ColorDetailsSheet> {
                   if (isEdit) {
                     await cubit.updateColor(_color);
                   } else {
-                    cubit.addColor(_color);
+                    await cubit.addColor(_color);
                   }
                   if (!context.mounted) return;
                   Navigator.pop(context);

@@ -41,9 +41,8 @@ class AlphabetScrollRail extends StatelessWidget {
 
   void _selectAt(double dy, double height) {
     if (height <= 0) return;
-    final index = (dy / height * _alphabet.length)
-        .floor()
-        .clamp(0, _alphabet.length - 1);
+    final index =
+        (dy / height * _alphabet.length).floor().clamp(0, _alphabet.length - 1);
     final resolved = _resolve(_alphabet[index]);
     if (resolved != null) onSelect(resolved);
   }

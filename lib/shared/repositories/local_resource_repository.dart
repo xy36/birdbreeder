@@ -90,8 +90,9 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
   List<Variable<Object>> _buildVariables(Map<String, dynamic> data) {
     return data.values.map((v) {
       if (v == null) return const Variable<Object>(null);
-      if (v is DateTime)
+      if (v is DateTime) {
         return Variable<Object>(v.millisecondsSinceEpoch ~/ 1000);
+      }
       if (v is bool) return Variable<Object>(v ? 1 : 0);
       return Variable<Object>(v);
     }).toList();
@@ -143,7 +144,7 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
       await database.customInsert(sql, variables: vars);
 
       // Read back the created record
-      return getById(json['id'] as String);
+      return await getById(json['id'] as String);
     } on Exception catch (e, s) {
       loggingService.logger.e('Create failed', error: e, stackTrace: s);
       return Result.error(e.toString());
@@ -163,7 +164,7 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
 
       await database.customUpdate(sql, variables: vars);
 
-      return getById(id);
+      return await getById(id);
     } on Exception catch (e, s) {
       loggingService.logger.e('Update failed', error: e, stackTrace: s);
       return Result.error(e.toString());

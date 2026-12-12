@@ -2,7 +2,6 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/models/finance/entity/finance_category.dart';
 import 'package:birdbreeder/models/finance/finance_category_kind.dart';
 import 'package:birdbreeder/shared/icons.dart';
-import 'package:birdbreeder/shared/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 
 class CategoryFilterSheet extends StatefulWidget {
