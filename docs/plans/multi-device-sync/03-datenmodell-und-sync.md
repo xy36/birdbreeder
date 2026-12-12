@@ -17,6 +17,24 @@
 - Gelöscht wird endgültig (kein Papierkorb).
 - `BirdBreederCubit.initialLoad()` lädt einmal alles in den Speicher.
 
+## Kompatibilität (B-19a)
+
+Ältester Stand im Einsatz: **v1.13.0** (Schema 5, Backup-Format 2).
+
+| Richtung | Regel | Absicherung |
+|---|---|---|
+| Alte Datenbank → neue App | Migration ab Schema 1, auch über viele Versionen in einem Schritt (`stepByStep`) | `test/migrations/migration_test.dart`: jeder Schritt einzeln und „Schema N → neueste“ für alle N |
+| Altes Backup → neue App | Backup-Format 1 und 2 bleiben dauerhaft lesbar | Test mit echten Backups aus v1.13 und v1.18 (anonymisiert) |
+| Neues Backup → alte App | Wird mit Meldung abgelehnt, statt die Datenbank zu überschreiben | Backup-Format 3 ab dem ersten Release mit Schema 9; alte Apps prüfen `format > 2` |
+| Alte App ↔ Server | Lokal geht alles weiter. Server-Funktionen verlangen eine Mindestversion (B-62) | Integrationstests mit altem Client-Vertrag |
+
+Nebenbefund: Heute (v1.18, Schema 8) schreibt die App noch Backup-Format 2.
+Spielt jemand ein solches Backup in v1.13 ein, wird die Datenbank durch eine
+mit höherem Schema ersetzt, die v1.13 voraussichtlich nicht öffnen kann. Das betrifft nur den
+Weg „neues Backup in alte App“ und wird mit Format 3 geschlossen (Paket 1.11).
+Format 3 nimmt zusätzlich die Schema-Version ins Manifest auf, damit neue
+Apps künftig selbst prüfen können.
+
 ## Zielmodell
 
 ### Spalten für alle synchronisierten Tabellen

@@ -31,7 +31,7 @@ Scheitert er, wird PowerSync als Reserve geprüft.
 
 | Nr. | Arbeitspaket | Abnahme |
 |---|---|---|
-| 1.0 | CI aufsetzen: `ci.yml` (Analyse, Format, alle bestehenden Tests), Branch-Schutz auf `main`, Secret Scanning/Push Protection, Dependabot | Jeder PR wird automatisch geprüft |
+| 1.0 | CI aufsetzen: `ci.yml` (Analyse, Format, alle bestehenden Tests inklusive Migrationstests „Schema N → neueste“ für alle N, B-19a), Branch-Schutz auf `main`, Secret Scanning/Push Protection, Dependabot | Jeder PR wird automatisch geprüft |
 | 1.1 | Reaktive Repositories (`watchAll`/`watchById`), `BirdBreederCubit` auf Streams umstellen | Eine Änderung in der Datenbank erscheint ohne Neustart in der UI. Bestehende Tests sind grün. |
 | 1.2 | Repository setzt `created`/`updated` zuverlässig. Neue IDs als UUIDv7. | Unit-Tests |
 | 1.3 | `dart:io` hinter Schnittstellen (`lib/services/platform/`), 21 betroffene Dateien | `flutter build web` kompiliert. Mobile verhält sich unverändert. |
@@ -42,6 +42,7 @@ Scheitert er, wird PowerSync als Reserve geprüft.
 | 1.8 | i18n (6 Sprachen), Migrationstest für die neuen Felder (`is_external`, Herkunft) | Tests grün |
 | 1.9 | Google Fonts als Assets, Nachladen aus (B-81). Web-Plattform anlegen (`web/`), Build ohne CDN in CI | Keine Anfragen an Google-Server, `flutter build web --wasm` in CI grün |
 | 1.10 | Fixture-Generator für große Bestände, anonymisiertes Backup als Migrations-Fixture | in Tests verfügbar |
+| 1.11 | Kompatibilität (B-19a): Backup-Format 3 mit Schema-Version im Manifest; Testdaten aus v1.13 und v1.18 (echte, anonymisierte Backups) als Fixtures; Test „altes Backup in neuer App“ | Backup aus v1.13 lässt sich wiederherstellen, alle Daten sind da |
 
 Der Teil des Datenmodells, der für Phase 1 nötig ist (Herkunftsfelder,
 `is_external`, `thumb_hash`), kommt schon hier als Drift-Migration. Alles
