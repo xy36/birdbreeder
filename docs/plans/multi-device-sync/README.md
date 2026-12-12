@@ -38,6 +38,7 @@ einem Gerät läuft. Zusätzlich kann man ein Konto anlegen und so:
 | [09 Tests und Qualität](09-tests-und-qualitaet.md) | Testebenen, Sync-Konvergenz-Test, CI, Release-Checkliste |
 | [10 Web-Betrieb](10-web-betrieb.md) | Umgebungen, Releases, Updates, Tabs, Rollback, Sicherheit, DNS |
 | [Beschlussprotokoll](beschluesse.md) | Alle Entscheidungen mit Status |
+| [To-dos für dich](todo.md) | Aufgaben, die nur der Inhaber erledigen kann (Einstellungen, Recht, DNS) |
 
 ## Zielbild
 
