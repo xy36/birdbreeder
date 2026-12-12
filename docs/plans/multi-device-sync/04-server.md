@@ -1,47 +1,65 @@
 # 04 Server
 
-Alles Serverseitige läuft auf **Supabase Cloud, Region EU (Frankfurt)** (B-14).
-Dazu kommt der Sync-Dienst aus Gate G1 und RevenueCat. Es gibt keinen eigenen
-Server.
+Alles Serverseitige läuft in **Supabase Cloud, Region EU (Frankfurt)** (B-14).
+Es gibt **keinen zusätzlichen Dienst** (B-61). Dazu kommen nur der Sync-Dienst
+aus Gate G1 (falls PowerSync) und RevenueCat.
+
+## Grundsatz: Wo läuft welcher Code?
+
+| Schicht | Sprache | Läuft | Aufgaben |
+|---|---|---|---|
+| **App** | Dart | auf dem Gerät / im Browser | **Die gesamte Fachlogik:** Vogelpass bauen und lesen, Übergaben importieren (B-39a), Ahnen abgleichen, Kontingent für die Anzeige berechnen, Status beim Verkäufer setzen (B-38a). |
+| **Postgres** | SQL / PL/pgSQL | in der Datenbank (Frankfurt) | **Regeln und Zustände:** Tabellen, Zugriffsregeln (RLS), Trigger (Zeitstempel, Kontingent), RPC-Funktionen für Statuswechsel, Zeitpläne (`pg_cron`), Rate-Limits. |
+| **Edge Functions** | TypeScript (Deno) | Supabase Edge Runtime, auf die EU festgelegt (`x-region`, sofern der Aufrufer Header setzen kann) | **Nur, was SQL nicht kann:** externe Webhooks prüfen, Mails verschicken, Auth-Nutzer löschen (Admin-API), signierte Links für Nutzer ohne Konto. |
+
+Faustregel: **Was die Daten eines Bestands betrifft, gehört in Postgres. Was
+mit der Außenwelt spricht, gehört in eine Edge Function. Was der Nutzer
+fachlich tut, gehört in die App.**
+
+Die App spricht den Server auf drei Wegen an:
+
+| Weg | Wofür | Aufruf in Dart |
+|---|---|---|
+| Direkter Tabellenzugriff (PostgREST) | Sync-Uploads, eigene Profile/Geräte lesen | `supabase.from('birds').upsert(…)`. RLS schützt. |
+| RPC | Statuswechsel, Abfragen mit Logik | `supabase.rpc('create_transfer', params: {…})` |
+| Edge Function | Integrationen | `supabase.functions.invoke('account-delete')` |
 
 ## Repository-Struktur
-
-Das Backend liegt im selben Repository, damit App und Server gemeinsam
-versioniert werden:
 
 ```
 supabase/
   config.toml                 lokale Entwicklung (supabase start)
-  migrations/                 SQL-Migrationen, fortlaufend nummeriert
-  seed.sql                    Testdaten für dev
+  migrations/                 SQL-Migrationen: Tabellen, RLS, Trigger, RPC, Cron
+  seed.sql                    Testdaten für lokal/dev
   functions/
-    _shared/                  gemeinsamer Code (Auth, Fehler, Rate-Limit)
-    transfer-create/
-    transfer-preview/
-    transfer-accept/
-    transfer-download/
+    _shared/                  CORS, Fehlerformat, Supabase-Admin-Client, Rate-Limit-Aufruf
+    transfer-public/          öffentliche Vorschau + Download für Nutzer ohne Konto
     revenuecat-webhook/
     account-delete/
-    data-export/
-    maintenance/              nächtlicher Job: Aufräumen, Fristen, Mails
-  tests/                      pgTAP-Tests für Zugriffsregeln und Trigger
+    send-mail/                intern, nur von pg_net/Cron aufrufbar
+    storage-cleanup/          intern, löscht Storage-Objekte aus der Aufräumliste
+    push-dispatch/            Phase 6
+  templates/mail/             Mailvorlagen (de, en, es, fr, it, nl)
+  tests/                      pgTAP: RLS, Trigger, RPC
+  admin/                      dokumentierte SQL-Abfragen für Support (B-59)
 powersync/                    nur falls G1 = PowerSync
   sync-rules.yaml
+tool/schema_check/            CI-Vergleich Drift ↔ Postgres (B-60)
 ```
 
 ## Umgebungen (B-53)
 
 | Umgebung | Zweck | Plan |
 |---|---|---|
-| lokal | `supabase start` (Docker) für Entwicklung und Tests | – |
+| lokal | `supabase start` (Docker), `supabase functions serve`, für Entwicklung und Tests | – |
 | `dev` | gemeinsame Entwicklung, TestFlight/interne Tests | Free |
 | `prod` | Live | Pro (tägliche Backups, kein Pausieren bei Inaktivität) |
 
-- Die App bekommt URL und öffentlichen Schlüssel über die vorhandene
-  `AppConfig`/`RuntimeAppConfig`, getrennt pro Flavor (`main_development.dart`
-  ist schon da, `main_production.dart` kommt dazu).
-- Der Service-Role-Schlüssel wird nur in Edge Functions und CI-Secrets
-  verwendet, **niemals** in der App.
+- Die App bekommt URL und öffentlichen Schlüssel (anon key) pro Flavor über
+  `AppConfig`/`RuntimeAppConfig` (`main_development.dart` gibt es schon,
+  `main_production.dart` kommt dazu).
+- Der Service-Role-Schlüssel existiert nur in Edge Functions (Supabase-Secrets)
+  und in den GitHub-Environments. **Niemals in der App.**
 
 ## Datenbankschema
 
@@ -51,214 +69,246 @@ powersync/                    nur falls G1 = PowerSync
 profiles (
   user_id      uuid primary key references auth.users on delete cascade,
   display_name text,
-  locale       text,
+  locale       text not null default 'de',     -- Sprache für Mails
   created_at   timestamptz default now()
 )
 
 workspaces (
   id                uuid primary key,          -- = lokale workspace_id
   owner_id          uuid not null references auth.users,
-  name              text,
   plan              text not null default 'free', -- free | sync_s | sync_m | sync_l
   plan_expires_at   timestamptz,
-  over_limit_since  timestamptz,               -- Start der Kulanzfrist (B-08)
+  over_limit_since  timestamptz,               -- Start der Kulanz (B-08)
   sync_paused       boolean not null default false,
   deletion_due_at   timestamptz,               -- 12 Monate nach Abo-Ende (B-05)
+  deletion_notified jsonb not null default '{}', -- welche Erinnerungen raus sind
   created_at        timestamptz default now()
 )
 
 workspace_members (
   workspace_id uuid references workspaces on delete cascade,
   user_id      uuid references auth.users on delete cascade,
-  role         text not null default 'owner',  -- owner | editor | viewer (später)
+  role         text not null default 'owner',
   primary key (workspace_id, user_id)
 )
 
-plan_limits (                                   -- Konfiguration, nicht im Code
-  plan            text primary key,
-  max_active_birds int,                         -- null = unbegrenzt
+plan_limits (
+  plan                text primary key,
+  max_active_birds    int,                     -- null = unbegrenzt
   max_images_per_bird int not null
 )
--- free: 10 / 1 · sync_s: X / 1 · sync_m: Y / 5 · sync_l: null / 10
+-- free: 10/1 · sync_s: X/1 · sync_m: Y/5 · sync_l: null/10 (B-03, B-21)
 
 devices (
-  id           uuid primary key,
-  user_id      uuid references auth.users on delete cascade,
-  platform     text,                             -- ios | android | web
-  app_version  text,
-  push_token   text,                             -- ab Phase 6
-  last_seen_at timestamptz
+  id uuid primary key, user_id uuid references auth.users on delete cascade,
+  platform text, app_version text, push_token text, last_seen_at timestamptz
 )
 
-app_config (                                    -- Mindestversion, Schalter
-  key text primary key,
-  value jsonb
-)
+app_config (key text primary key, value jsonb)  -- min_version, Schalter
 
 subscription_events (                           -- Protokoll der Webhooks
-  id           bigserial primary key,
-  user_id      uuid,
-  event_type   text,
-  payload      jsonb,
-  received_at  timestamptz default now()
+  event_id text primary key,                    -- RevenueCat-Event-ID → doppelte Events ohne Wirkung
+  user_id uuid, event_type text, payload jsonb,
+  received_at timestamptz default now()
+)
+
+rate_limits (                                   -- B-64
+  key text, window_start timestamptz, count int,
+  primary key (key, window_start)
 )
 ```
 
 ### Fachliche Tabellen
 
-Sie spiegeln die lokalen Tabellen 1:1 (Spaltennamen in `snake_case` wie in
-Drift) und haben zusätzlich:
-
-- `workspace_id uuid not null`, Primärschlüssel `(workspace_id, id)`. Das
-  schützt auch gegen Kollisionen der alten 15-stelligen IDs über Bestände
-  hinweg.
-- `created_at`, `updated_at` (per Trigger gesetzt).
-- Beim eigenen Sync zusätzlich `deleted_at`, `server_seq`, `field_ts`.
-- Indizes auf `(workspace_id, updated_at)` und auf häufige Verweise
-  (`father`, `mother`, `brood`, `bird`).
-- Keine Fremdschlüssel zwischen fachlichen Tabellen (siehe Kapitel 03).
-
-Schema-Änderungen laufen immer in dieser Reihenfolge:
-
-1. Server-Migration, abwärtskompatibel (Spalten nur hinzufügen, nullable).
-2. App-Update.
-3. Erst wenn alle aktiven Apps aktualisiert sind (Mindestversion in
-   `app_config`), dürfen alte Spalten entfernt werden.
+- Sie spiegeln die lokalen Tabellen (Spaltennamen in `snake_case` wie in
+  Drift), mit Typen nach der Zuordnungstabelle in Kapitel 03.
+- Zusätzlich: `workspace_id uuid not null`, Primärschlüssel
+  `(workspace_id, id)`. Das schützt auch gegen Kollisionen der alten
+  15-stelligen IDs über Bestände hinweg.
+- `created_at`/`updated_at` werden per Trigger gesetzt. Beim eigenen Sync
+  zusätzlich `deleted_at`, `server_seq`, `field_ts`.
+- Indizes auf `(workspace_id, updated_at)` und auf häufige Verweise.
+- Keine Fremdschlüssel zwischen fachlichen Tabellen (Kapitel 03).
 
 ### Übergaben
 
 ```sql
 transfers (
-  id               uuid primary key,
-  code             text unique not null,        -- 10 Zeichen Base32
-  from_workspace   uuid not null,
-  created_by       uuid not null references auth.users,
-  bird_id          text not null,
-  options          jsonb not null,              -- Inhalte, Generationen, Basis/vollständig
-  price            numeric,
-  currency         text,
-  preview          jsonb not null,              -- öffentlich zeigbare Teilmenge
-  status           text not null default 'open', -- open | accepted | revoked | expired
-  accepted_by      uuid references auth.users,
-  to_workspace     uuid,
-  accepted_via     text,                         -- sync | local_import | file
-  expires_at       timestamptz not null,
-  created_at       timestamptz default now(),
-  accepted_at      timestamptz
+  id             uuid primary key,
+  code           text unique not null,          -- 10 Zeichen Base32
+  from_workspace uuid not null,
+  created_by     uuid not null references auth.users,
+  bird_id        text not null,
+  options        jsonb not null,
+  price          numeric, currency text,
+  preview        jsonb not null,                -- von der Verkäufer-App berechnet
+  status         text not null default 'open',  -- open | accepted | revoked | expired
+  accepted_by    uuid references auth.users,
+  accepted_via   text,                           -- app | file
+  expires_at     timestamptz not null,
+  created_at     timestamptz default now(),
+  accepted_at    timestamptz,
+  seller_ack_at  timestamptz                     -- Verkäufer-App hat den Verkauf übernommen (B-38a)
 )
 ```
 
-Das eigentliche Paket liegt im Storage unter `transfers/<id>/` und nicht in der
-Datenbank.
+- Das Paket (`.bbpass.zip`) und das Vorschaubild liegen im Storage unter
+  `transfers/<id>/`.
+- Der Server muss das Paket **nie öffnen**. Die Vorschau berechnet die
+  Verkäufer-App beim Erstellen (B-39a).
 
-### Kontingent (Trigger)
+## RPC-Funktionen (SQL)
 
-- Die View `workspace_usage` zählt pro Bestand die aktiven Vögel (B-07) und die
-  Bilder pro Vogel.
-- Ein Trigger auf `birds` aktualisiert nach Insert/Update `over_limit_since`
-  und, nach Ablauf der 14 Tage, `sync_paused`.
-- Ein Trigger auf `bird_images` lehnt neue Bilder über dem Bild-Limit ab. Die
-  App lädt solche Bilder ohnehin nicht hoch (B-23), der Trigger ist die zweite
-  Sicherung.
-- `sync_paused = true`: Schreibrechte für synchronisierte Tabellen entfallen
-  über die Zugriffsregel. Lesen bleibt erlaubt, für das Web wichtig.
+Alle Funktionen sind `security definer` mit fest gesetztem `search_path` und
+prüfen die Rechte selbst über `auth.uid()`. Oder sie sind `security invoker`
+und verlassen sich auf RLS. Beides wird mit pgTAP getestet.
 
-## Zugriffsregeln (Row-Level-Security)
+| Funktion | Aufrufer | Aufgabe |
+|---|---|---|
+| `link_workspace(workspace_id)` | App, beim ersten Verknüpfen | Legt `workspaces` + `workspace_members` an, falls sie fehlen. Fehler, wenn die ID einem anderen Nutzer gehört. |
+| `get_my_workspace()` | App, beim Anmelden | Liefert Bestand, Plan, Limits, Nutzung, Pause-Status. |
+| `create_transfer(bird_id, options, price, currency, preview)` | Verkäufer-App | Prüft Mitgliedschaft, Rate-Limit und höchstens 50 offene Übergaben. Erzeugt `id` und `code`, Ablauf in 7 Tagen. Liefert Code und Upload-Pfad (Upload per Storage-RLS: nur der Ersteller darf `transfers/<id>/` beschreiben, solange der Status `open` ist). |
+| `revoke_transfer(id)` | Verkäufer-App | `open` → `revoked`. |
+| `accept_transfer(code)` | Käufer-App | Sperrt die Zeile (`for update`), prüft Status, Ablauf und „nicht der eigene Bestand“. Setzt `accepted`. Ab dann erlaubt Storage-RLS dem Käufer, das Paket zu lesen. Die App lädt es und importiert lokal (B-39a). |
+| `list_my_transfers()` | Verkäufer-App | Offene und angenommene Übergaben, inkl. `seller_ack_at`. |
+| `ack_transfer(id)` | Verkäufer-App | Setzt `seller_ack_at`, nachdem die App den Vogel auf „verkauft“ gesetzt hat (B-38a). |
+| `check_rate_limit(key, max, window)` | intern | B-64 |
+| `workspace_usage(workspace_id)` | intern + App | Aktive Vögel (B-07), Bilder pro Vogel |
 
-Alle Tabellen haben RLS aktiviert. Die Funktion `is_member(ws uuid)` prüft
+## Trigger (SQL)
+
+- `set_updated_at` auf allen fachlichen Tabellen.
+- `enforce_bird_quota` auf `birds`: Setzt nach Insert/Update
+  `over_limit_since` bzw. setzt es zurück. Die Pause selbst setzt der tägliche
+  Job (14 Tage Kulanz, B-08).
+- `enforce_image_quota` auf `bird_images`: Lehnt Bilder über dem Bild-Limit ab
+  (B-21, zweite Sicherung zu B-23).
+- `on_auth_user_created` auf `auth.users`: Legt `profiles` an.
+
+## Zeitpläne (`pg_cron`, B-65)
+
+| Job | Wann | Wie |
+|---|---|---|
+| Übergaben ablaufen lassen | stündlich | SQL: `open` + abgelaufen → `expired`, Pfade unter `transfers/<id>/` kommen in `storage_cleanup` |
+| Kulanz/Pause | täglich | SQL: `over_limit_since` älter als 14 Tage → `sync_paused = true` |
+| Abo-Ende | täglich | SQL: `plan_expires_at` überschritten → `plan = free`, `deletion_due_at = +12 Monate` |
+| Lösch-Erinnerungen | täglich | SQL wählt Bestände 30/7 Tage vor `deletion_due_at`, `pg_net` ruft `send-mail` auf |
+| Bestände löschen | täglich | SQL löscht fachliche Daten fälliger Bestände. Bilder kommen in `storage_cleanup`. |
+| Verwaiste Bilder | wöchentlich | SQL findet Hashes ohne `bird_images`-Verweis → `storage_cleanup` |
+| Rate-Limit-Tabelle leeren | täglich | SQL |
+| Speicher aufräumen | stündlich | `pg_net` ruft `storage-cleanup` auf. Storage-Objekte werden über die Storage-API gelöscht, nicht per SQL. |
+
+## Edge Functions (TypeScript)
+
+Jede Funktion ist klein (Richtwert < 150 Zeilen) und nutzt `_shared/`.
+
+| Funktion | Auth | Aufgabe |
+|---|---|---|
+| `transfer-public` | öffentlich, Rate-Limit über `check_rate_limit` | `GET ?code=…&action=preview`: liefert `preview` + signierte URL fürs Vorschaubild. `action=download`: liefert eine signierte URL für die `.bbpass.zip` und setzt den Status auf `accepted` (`file`, B-35). Wird von der Webseite (`/t/<code>`) genutzt. |
+| `revenuecat-webhook` | geheimer `Authorization`-Header | Prüft das Geheimnis, schreibt `subscription_events` (doppelte Event-IDs ohne Wirkung) und setzt `plan`/`plan_expires_at` am Bestand des Nutzers. |
+| `account-delete` | Nutzer-JWT | Löscht Storage-Objekte des Bestands, fachliche Daten, Übergaben, Geräte und Profil, dann den Auth-Nutzer über die Admin-API. Die Antwort enthält den Hinweis, ein Store-Abo im Store zu kündigen. |
+| `send-mail` | nur intern (Secret-Header, aufgerufen von `pg_net`) | Rendert die Vorlage in `profiles.locale` und versendet über die API des Mail-Anbieters. |
+| `storage-cleanup` | nur intern (Secret-Header, aufgerufen von `pg_net`) | Löscht die Pfade aus `storage_cleanup` über die Storage-API, in Blöcken. |
+| `push-dispatch` | intern, Phase 6 | FCM |
+
+**Nicht als Edge Function (bewusst):**
+
+- **Datenexport:** Die App erstellt ihn selbst, das Backup-Bundle gibt es schon.
+  Im Web wird er heruntergeladen.
+- **Übergabe annehmen:** Läuft über RPC und den Import in der App.
+- **Kontingent:** Läuft über Trigger.
+
+**Region:** Die App ruft Funktionen mit `region: eu-…` auf (Region aus der
+aktuellen Supabase-Liste, passend zur Datenbank). Für den RevenueCat-Webhook
+wird in Phase 0 geprüft, ob sich ein Region-Header setzen lässt. Sonst läuft
+er in der nächstgelegenen Region. Er speichert dort nichts.
+
+## Zugriffsregeln (RLS)
+
+Alle Tabellen haben RLS aktiviert. `is_member(ws uuid)` prüft
 `workspace_members` für `auth.uid()`.
 
 | Tabelle | Lesen | Schreiben |
 |---|---|---|
-| fachliche Tabellen | `is_member(workspace_id)` | `is_member(workspace_id)` und `not sync_paused` |
-| `workspaces` | Mitglieder | nur über Edge Functions/Trigger (`plan` nie direkt) |
-| `workspace_members` | eigene Zeilen | nur über Edge Functions |
-| `profiles` | eigene Zeile | eigene Zeile |
-| `transfers` | `created_by = auth.uid()` | Insert nur über `transfer-create`. Status ändern nur über Funktionen. |
-| `devices` | eigene | eigene |
-| `plan_limits`, `app_config` | alle angemeldeten | niemand (nur Migrationen) |
-| `subscription_events` | niemand | nur Webhook |
+| fachliche Tabellen | `is_member(workspace_id)` | `is_member(workspace_id)` und nicht `sync_paused` |
+| `workspaces` | Mitglieder | nur RPC/Trigger/Webhook |
+| `workspace_members` | eigene Zeilen | nur RPC |
+| `profiles`, `devices` | eigene | eigene |
+| `transfers` | Ersteller, Annehmender | nur RPC |
+| `plan_limits`, `app_config` | angemeldete Nutzer | nur Migrationen |
+| `subscription_events`, `rate_limits`, `storage_cleanup` | niemand | nur Server |
 
-Für jede Regel gibt es pgTAP-Tests mit zwei Testnutzern, die in CI laufen. Kein
-Nutzer darf Daten eines fremden Bestands sehen oder ändern.
+pgTAP-Tests mit zwei Testnutzern prüfen jede Regel. Kein Nutzer darf Daten
+eines fremden Bestands sehen oder ändern.
 
 ## Storage
 
 | Bucket | Pfad | Zugriff |
 |---|---|---|
-| `bird-images` (privat) | `<workspace_id>/<sha256>.jpg`, `<workspace_id>/thumbs/<sha256>.jpg` | Lesen/Schreiben, wenn `is_member` für das erste Pfadsegment gilt. Max. 2 MB pro Datei, nur `image/jpeg`. |
-| `transfers` (privat) | `<transfer_id>/…` | Upload über eine signierte URL von `transfer-create`. Download über eine signierte URL von `transfer-accept`/`transfer-download`. |
-| `exports` (privat) | `<user_id>/<datum>.zip` | Nur der Nutzer selbst, 7 Tage gültig. |
-
-## Edge Functions
-
-| Funktion | Auth | Aufgabe |
-|---|---|---|
-| `transfer-create` | Nutzer | Prüft die Mitgliedschaft und höchstens 50 offene Übergaben. Erzeugt Code, Vorschau und signierte Upload-URLs. Status `open`, läuft nach 7 Tagen ab. |
-| `transfer-preview` | öffentlich, Rate-Limit | Liefert für einen Code nur `preview` und ein signiertes Vorschaubild. 404 bei abgelaufenen/widerrufenen Codes. |
-| `transfer-accept` | Nutzer | Sperrt den Datensatz (`for update`) und prüft den Status. **Mit Sync:** kopiert das Paket in den Bestand des Käufers (neue IDs, Ahnen-Abgleich über `origin_bird_id`, Bilder kopieren) und setzt beim Verkäufer den Vogel auf „verkauft“, falls dieser synchronisiert (B-38). **Ohne Sync:** liefert eine signierte Download-URL, die App importiert lokal und bestätigt danach. |
-| `transfer-download` | öffentlich mit Code | Liefert das Paket als `.bbpass.zip` (B-35) und setzt den Status auf `accepted` (`file`). |
-| `transfer-revoke` | Nutzer (Ersteller) | Widerruft eine offene Übergabe. |
-| `revenuecat-webhook` | geheimer Header | Prüft das Geheimnis und protokolliert in `subscription_events`. Setzt `workspaces.plan`, `plan_expires_at`, `deletion_due_at`. Läuft bei Wiederholungen ohne Doppelwirkung (Event-ID). |
-| `account-delete` | Nutzer | Löscht Storage, fachliche Daten, Übergaben, Geräte und Profil, dann den Auth-Nutzer. Weist darauf hin, dass ein laufendes Store-Abo im Store gekündigt werden muss. |
-| `data-export` | Nutzer | Erstellt ein Zip mit allen Daten (JSON + Bilder) für die DSGVO-Auskunft und das Web. Download-Link 7 Tage. |
-| `maintenance` | Cron (täglich) | Abgelaufene Übergaben aufräumen, verwaiste Bilder löschen, Kulanzfristen prüfen, Lösch-Erinnerungen verschicken (30/7 Tage), fällige Bestände löschen. |
-| `push-dispatch` | Cron (Phase 6) | Erinnerungen per FCM. |
-
-Gemeinsame Regeln:
-
-- Eingaben werden validiert (zod), Fehler einheitlich gemeldet
-  (`{code, message}`).
-- Ein Sentry-Hook meldet Fehler.
-- Jede Funktion hat Tests mit Deno-Tests gegen die lokale Supabase-Instanz.
+| `bird-images` (privat) | `<workspace_id>/<sha256>.jpg`, `<workspace_id>/thumbs/<sha256>.jpg` | `is_member(erstes Pfadsegment)`, max. 2 MB, nur `image/jpeg` |
+| `transfers` (privat) | `<transfer_id>/package.bbpass.zip`, `<transfer_id>/preview.jpg` | Schreiben: Ersteller, solange `open`. Lesen: Ersteller und Annehmender nach `accept_transfer`. Ohne Konto nur über signierte URLs aus `transfer-public`. |
 
 ## Authentifizierung (B-12)
 
 | Methode | iOS/Android | Web |
 |---|---|---|
 | E-Mail + Passwort | Supabase Auth, Bestätigung per Mail, „Passwort vergessen“ | gleich |
-| Apple | native Anmeldung (`sign_in_with_apple`) → ID-Token → `signInWithIdToken` | OAuth-Weiterleitung |
-| Google | native Anmeldung (`google_sign_in`) → ID-Token → `signInWithIdToken` | OAuth-Weiterleitung |
+| Apple | native Anmeldung (`sign_in_with_apple`) → `signInWithIdToken` | OAuth-Weiterleitung |
+| Google | native Anmeldung (`google_sign_in`) → `signInWithIdToken` | OAuth-Weiterleitung |
 
-- **Weiterleitungen:** `https://app.<domain>/auth/callback`, dazu
-  Universal/App Links für Mail-Bestätigung und Passwort-Reset.
-- **Gleiche E-Mail, mehrere Anbieter:** werden automatisch zu einem Konto
-  verknüpft (Supabase Identity Linking). Apple-Nutzer mit „E-Mail verbergen“
-  bekommen ein eigenes Konto, das ist erwartetes Verhalten.
-- **E-Mails (B-54):** eigener SMTP-Anbieter mit EU-Sitz, Absender
-  `noreply@<domain>`, Vorlagen in allen 6 Sprachen (DE als Basis).
-- **Passwortregeln:** mindestens 10 Zeichen, Prüfung gegen geleakte Passwörter
-  (Supabase-Einstellung).
-- **Nach der ersten Anmeldung** legt ein Trigger `profiles` an. Der Bestand
-  entsteht erst beim Verknüpfen (Kapitel 03).
+- Weiterleitungen: `https://app.<domain>/auth/callback`, Universal/App Links
+  für Mail-Bestätigung und Passwort-Reset.
+- Gleiche E-Mail bei mehreren Anbietern wird verknüpft (Identity Linking).
+- Auth-Mails über eigenen SMTP mit EU-Sitz (B-54), Vorlagen in 6 Sprachen.
+- Passwort mindestens 10 Zeichen, Prüfung gegen geleakte Passwörter.
 
 ## Sync-Dienst
 
-**Falls PowerSync:**
+**Falls PowerSync:** PowerSync Cloud (EU), verbunden mit Supabase-Postgres.
 
-- PowerSync Cloud, EU-Region, mit Supabase-Postgres verbunden (logische
-  Replikation).
-- Sync-Regeln:
-  - Ein Bucket pro Bestand. Parameter-Abfrage über
-    `workspace_members where user_id = token.user_id`, Daten-Abfragen pro
-    Tabelle `where workspace_id = bucket.workspace_id`.
-  - Der Bucket liefert nur, wenn `sync_paused = false` ist oder das Gerät ein
-    Web-Client ist (nur lesend).
-- Uploads: Die App schreibt über PostgREST (Upsert/Patch/Delete) direkt nach
-  Supabase. Dort greifen RLS und Trigger. Abgelehnte Uploads (Limit, Rechte)
-  meldet die App dem Nutzer, statt sie endlos zu wiederholen.
-- Auth: Supabase-JWT wird an PowerSync weitergereicht.
+- Sync-Regeln: ein Bucket pro Bestand. Die Parameter-Abfrage läuft über
+  `workspace_members`, die Daten-Abfragen über `workspace_id`.
+- Uploads schreibt die App über PostgREST direkt in die Tabellen, dort greifen
+  RLS und Trigger. Abgelehnte Uploads (Limit, Pause) zeigt die App an und
+  verwirft sie nach Bestätigung, statt sie endlos zu wiederholen.
 
-**Falls eigener Sync:** `sync-push` und `sync-pull` als Postgres-RPC (siehe
-Kapitel 03), aufrufbar über PostgREST, mit RLS-geschützten Funktionen.
+**Falls eigener Sync:** `sync_push` und `sync_pull` als RPC-Funktionen in SQL
+(Kapitel 03). Damit braucht auch der Sync keinen Zusatzdienst.
+
+## Server-Schnittstellen in Dart
+
+- `supabase gen types` erzeugt keine Dart-Typen. Ein- und Ausgaben jeder RPC und
+  Edge Function bekommen deshalb freezed-Klassen in
+  `lib/services/server/contracts/`.
+- Integrationstests gegen die lokale Supabase-Instanz sichern ab, dass Dart und
+  SQL/TypeScript zusammenpassen.
+- Versionierung (B-62): Neue optionale Parameter und neue Felder in Antworten
+  sind erlaubt. Alles, was alte Apps brechen würde, bekommt einen neuen Namen
+  (`…_v2`). Der alte bleibt, bis die Mindestversion angehoben ist.
+
+## Support und Administration (B-59)
+
+- Supabase-Dashboard für Nutzer, Tabellen und Logs. RevenueCat-Dashboard für
+  Abos, Erstattungen und Gratis-Abos (Promotional Entitlement).
+- `supabase/admin/*.sql` mit dokumentierten Abfragen, zum Beispiel:
+  - Nutzer nach E-Mail finden: Bestand, Plan, Nutzung, letzte Geräte
+  - Warum ist der Sync pausiert?
+  - Offene Übergaben eines Nutzers
+  - Plan manuell setzen (nur als Ausnahme, sonst über RevenueCat)
+- Jede schreibende Admin-Abfrage steht in einer Transaktion und hat einen
+  Kommentar „wann verwenden“.
 
 ## CI/CD für den Server
 
-- **Pull Request:** `supabase db lint`, Migrationen auf einer frischen lokalen
-  Instanz anwenden, pgTAP-Tests, Deno-Tests der Funktionen, Check der
-  Sync-Regeln.
-- **Merge auf `main`:** automatisches Deployment nach `dev`.
-- **Release-Tag:** Deployment nach `prod` (Migrationen + Funktionen), mit
-  manueller Freigabe in GitHub Environments.
-- Secrets (Service-Role-Schlüssel, Webhook-Geheimnisse, SMTP) liegen nur in
-  GitHub Environments und Supabase.
+- **Pull Request:**
+  - `supabase start` in GitHub Actions (Docker), dann Migrationen auf einer
+    frischen Instanz anwenden
+  - `supabase db lint`
+  - pgTAP-Tests
+  - Deno-Tests der Funktionen
+  - Schema-Vergleich Drift ↔ Postgres (B-60)
+  - Check der Sync-Regeln
+- **Merge auf `main`:** `supabase db push` + `supabase functions deploy` nach
+  `dev`.
+- **Release-Tag:** dasselbe nach `prod`, mit manueller Freigabe (GitHub
+  Environments).

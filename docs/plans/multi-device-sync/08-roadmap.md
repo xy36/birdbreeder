@@ -20,6 +20,7 @@ Phase 1  Vorbereitung (ohne Server) ─────┤──► Phase 2 Datenmod
 | 0.2 | Prototyp PowerSync mit `birds` + `bird_images`, Lokal-only ohne `connect()`, Migration einer Schema-8-Datenbank, Drift-Streams, Web mit OPFS | Messergebnisse zu G1-Kriterien K1–K5 |
 | 0.3 | Prototyp eigener Sync (Push/Pull, Zeitstempel pro Feld) für `birds` | Vergleich, Aufwandsschätzung K7 |
 | 0.4 | Web-Test: Cross-Origin-Header zusammen mit OAuth-Weiterleitung und Paddle-Checkout | Befund zu K4 |
+| 0.4a | Edge Functions: Region festlegen (Liste der gültigen Regionen), prüfen, ob RevenueCat-Webhooks eigene Header erlauben | Befund für Kapitel 04 |
 | 0.5 | Kostenmodell für 1.000 / 10.000 Nutzer | K6 |
 | 0.6 | Rahmen: Rechtstext-Dienst auswählen, Verträge zur Auftragsverarbeitung sichten, Store-Regeln zusammenfassen | Checkliste für G2 |
 
@@ -55,11 +56,11 @@ Sync-Spezifische folgt in Phase 2.
 
 | Nr. | Arbeitspaket | Abnahme |
 |---|---|---|
-| 3.1 | Supabase `prod` (Pro), Migrationen für Verwaltungs- und Fachtabellen, RLS, pgTAP-Tests, CI/CD (Kapitel 04) | Tests in CI grün, `dev`/`prod` deployen automatisch |
+| 3.1 | Supabase `prod` (Pro), Migrationen für Verwaltungs- und Fachtabellen, RLS, Trigger, `link_workspace`/`get_my_workspace`, pgTAP-Tests, Schema-Vergleich Drift ↔ Postgres, CI/CD (Kapitel 04) | Tests in CI grün, `dev`/`prod` deployen automatisch |
 | 3.2 | Auth: E-Mail/Passwort, Apple, Google. SMTP mit eigener Domain, Mailvorlagen in 6 Sprachen | Anmelden auf iOS, Android und im Web-Prototyp |
-| 3.3 | App: Onboarding-Wahl, Anmelden/Registrieren, Konto-Bereich, Abmelden mit Auswahl, Konto löschen, Datenexport | Store-Anforderungen erfüllt (Konto löschen) |
-| 3.4 | Edge Functions `transfer-create/-preview/-accept/-download/-revoke`, Storage-Bucket `transfers` | Deno-Tests |
-| 3.5 | App: Übergabe per Link/QR, „Meine Übergaben“, Annahme mit lokalem Import, Status beim Verkäufer | Zwei Testkonten ohne Sync übergeben einen Vogel samt Ahnen und Bildern. |
+| 3.3 | App: Onboarding-Wahl, Anmelden/Registrieren, Konto-Bereich, Abmelden mit Auswahl, Konto löschen (Edge Function `account-delete`), Datenexport, freezed-Klassen für die Server-Schnittstellen | Store-Anforderungen erfüllt (Konto löschen) |
+| 3.4 | Übergaben serverseitig: RPC `create/accept/revoke/list/ack_transfer`, Storage-Bucket `transfers` mit RLS, Edge Function `transfer-public`, Rate-Limits | pgTAP- und Deno-Tests |
+| 3.5 | App: Übergabe per Link/QR, „Meine Übergaben“, Annahme mit lokalem Import (derselbe Import wie beim Vogelpass), Status beim Verkäufer (B-38a) | Zwei Testkonten ohne Sync übergeben einen Vogel samt Ahnen und Bildern. |
 | 3.6 | Webseite (Astro): Start, Rechtliches, `/t/<code>` mit Link-Vorschau, `.well-known`-Dateien, Deployment | WhatsApp zeigt die Vorschau. Universal Link öffnet die App. |
 | 3.7 | Deep Links in der App (`app_links`, Associated Domains, App Links) | iOS und Android öffnen `/t/<code>` in der App |
 | 3.8 | Rechtstexte online, Datenschutz-Angaben in den Stores aktualisiert | vor dem Release |
@@ -82,8 +83,8 @@ Sync-Spezifische folgt in Phase 2.
 | 4.3 | Bilder: Upload-Warteschlange, Bild-Limit, Vorschaubilder/Originale bei Bedarf, Aufräumjob | 500 Bilder synchronisieren ohne Duplikate |
 | 4.4 | Kontingent: View, Trigger, Kulanz, Pause. Anzeige in der App | pgTAP- und Widget-Tests |
 | 4.5 | RevenueCat: Produkte in beiden Stores, Offerings, Paywall, Käufe wiederherstellen, Webhook-Funktion | Testkäufe (Sandbox) setzen den Plan korrekt |
-| 4.6 | `transfer-accept` mit Server-Kopie für Käufer mit Sync | Übergabe landet sofort auf allen Geräten des Käufers |
-| 4.7 | `maintenance`-Job: Fristen, Erinnerungsmails, Löschung nach 12 Monaten | Tests mit verschobener Zeit |
+| 4.6 | Übergabe mit Sync: Import in der App, danach Upload über den Sync inklusive Bilder | Die angenommene Übergabe ist wenige Sekunden später auf allen Geräten des Käufers |
+| 4.7 | Zeitpläne (`pg_cron`): Kulanz/Pause, Abo-Ende, Lösch-Erinnerungen über `send-mail`, Löschung nach 12 Monaten, `storage-cleanup` | pgTAP-Tests mit verschobener Zeit |
 | 4.8 | Mindestversion, Backups (wöchentlicher Export), Alarme, Runbook | Wiederherstellungstest in `dev` |
 | 4.9 | Geschlossene Beta (TestFlight / Play Testing) mit 10–30 Züchtern und echten Beständen | Exit-Kriterien G3 |
 

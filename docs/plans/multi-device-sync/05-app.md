@@ -11,7 +11,8 @@
 | `lib/services/authentication/` | `SupabaseAuthenticationService` implementiert `IAuthenticationService`, mit Apple und Google. Bekommt `signInWithApple()`, `signInWithGoogle()`, `resetPassword()`, `deleteAccount()`. |
 | `lib/services/sync/` | `ISyncService` (start, stop, status stream) mit der Implementierung aus G1, `SyncStatusCubit`, Bild-Upload-Warteschlange. |
 | `lib/services/entitlements/` | `EntitlementService` (RevenueCat), `PlanCubit` (aktuelle Stufe, Limits, Nutzung), Zählung aktiver Vögel. |
-| `lib/services/transfer/` | Vogelpass bauen/lesen, Supabase-Aufrufe für Übergaben. |
+| `lib/services/transfer/` | Vogelpass bauen/lesen, **ein** Import für Datei, Link, mit und ohne Sync (B-39a), Supabase-Aufrufe für Übergaben, Verkäufer-Abgleich angenommener Übergaben (B-38a). |
+| `lib/services/server/` | Dünne Clients für RPCs und Edge Functions. `contracts/` enthält freezed-Klassen für jede Ein- und Ausgabe (Kapitel 04). Fehler werden auf eigene Exceptions abgebildet (`QuotaExceededException`, `TransferExpiredException`, …). |
 | `lib/features/transfer/` | Übergabe-Optionen, QR-Bildschirm, „Meine Übergaben“, Import-Vorschau. |
 | `lib/features/account/` | Anmelden/Registrieren, Konto-Bereich, Sync-Status-Karte, Paywall, Konto löschen, Abmelden mit Auswahl (B-18). |
 | `lib/services/injection.dart` | `registerLocal()` bleibt. `registerCloud()` kommt dazu und registriert Auth, Sync und Berechtigungen (additiv, nicht als Alternative). |

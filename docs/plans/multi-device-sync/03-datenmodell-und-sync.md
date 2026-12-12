@@ -62,6 +62,47 @@ nur Indizes. Beim Sync kommen Datensätze nicht zwingend in der richtigen
 Reihenfolge an, z. B. ein Ei vor seiner Brut. Die App zeigt fehlende Verweise
 wie heute an.
 
+## Typ-Zuordnung App ↔ Server (B-63)
+
+| Drift (heute) | Gespeichert in SQLite | Postgres | Bemerkung |
+|---|---|---|---|
+| `TextColumn` | TEXT | `text` | |
+| `IntColumn` | INTEGER | `integer` | |
+| `RealColumn` | REAL | `double precision` | Beträge bleiben wie heute Zahlen, ohne Währung |
+| `BoolColumn` | INTEGER 0/1 | `boolean` | Umwandlung im Repository (`boolColumns`) bzw. im Sync-Mapping |
+| `DateTimeColumn` | INTEGER, **Unix-Sekunden** | `timestamptz` | siehe unten |
+
+**Zeitstempel:**
+
+- Für fachliche Datumswerte (gelegt, geschlüpft, gekauft, …) reichen Sekunden.
+- Für „letzte Änderung gewinnt“ reichen Sekunden **nicht**: Zwei Änderungen in
+  derselben Sekunde wären nicht unterscheidbar. Deshalb werden `created`,
+  `updated` und `deleted` in Millisekunden geführt.
+- Empfehlung für Phase 2: Drift auf ISO-8601-Text umstellen (Build-Option
+  `store_date_time_values_as_text`). Das ist millisekundengenau, passt direkt zu
+  `timestamptz` und zu PowerSync, das Datumswerte ohnehin als Text ablegt. Die
+  Umstellung ist eine einmalige Migration aller Datumsspalten. Ob es so
+  umgesetzt wird, entscheidet sich mit G1.
+- Alle Zeitpunkte werden als UTC gespeichert (`UtcDateTimeConverter` gibt es
+  schon) und erst in der UI in Ortszeit angezeigt.
+
+## Schema-Vergleich Drift ↔ Postgres (B-60)
+
+Das Schema existiert zweimal: als Drift-Tabellen in der App und als
+SQL-Migrationen auf dem Server. Damit beide nicht auseinanderlaufen:
+
+- Ein Dart-Skript `tool/schema_check/` liest die neueste Drift-Schema-Datei
+  (`drift_schemas/drift_schema_vN.json`, wird schon für die Migrationstests
+  erzeugt).
+- Es liest das Server-Schema aus der lokalen Supabase-Instanz
+  (`information_schema.columns`).
+- Es vergleicht Tabellen, Spalten und Typen nach der Zuordnungstabelle oben.
+- Spalten, die es bewusst nur auf einer Seite gibt, stehen in einer Ausnahmeliste
+  (`workspace_id` ist lokal Text, auf dem Server `uuid`; `server_seq`,
+  `field_ts` nur auf dem Server; gerätelokale Tabellen nur in der App).
+- In CI schlägt der Lauf bei jeder Abweichung fehl. Eine neue Spalte in Drift
+  ohne Server-Migration (oder umgekehrt) fällt also im Pull Request auf.
+
 ## Sync-Abläufe
 
 ### Zustände eines Geräts

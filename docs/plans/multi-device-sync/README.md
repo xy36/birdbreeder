@@ -49,10 +49,12 @@ einem Gerät läuft. Zusätzlich kann man ein Konto anlegen und so:
                │                      │
      Sync-Dienst (PowerSync     Supabase Cloud (EU)
      oder eigener, Gate G1)     ├ Postgres + Zugriffsregeln pro Bestand
+               │                ├ SQL: RLS, Trigger, RPC, pg_cron
                │                ├ Auth: E-Mail, Apple, Google
                └──────────────► ├ Storage: Bilder, Übergabe-Pakete
-                                └ Edge Functions: Übergabe, Webhooks,
-                                  Kontingent, Konto löschen, Aufräumen
+                                └ Edge Functions (TypeScript, klein):
+                                  öffentl. Übergabe, Webhook, Mails,
+                                  Konto löschen, Speicher aufräumen
 RevenueCat ◄─ App Store / Play Store / Paddle (Web)  ──Webhook──► Supabase
 Cloudflare Pages: <domain> (Webseite, Übergabe-Vorschau) · app.<domain>
 ```
@@ -69,5 +71,8 @@ Cloudflare Pages: <domain> (Webseite, Übergabe-Vorschau) · app.<domain>
    und Rechte werden auf dem Server durchgesetzt. Die App zeigt sie vorher an.
 4. **Ein Format für Übergaben.** Vogelpass-Datei und Übergabe per Link nutzen
    dasselbe Datenpaket.
-5. **Erst entscheiden, wo es unsicher ist.** Die Sync-Engine wird erst nach
+5. **Dünner Server.** Die Fachlogik ist in Dart in der App. Supabase prüft und
+   speichert (SQL) und spricht über wenige kleine Edge Functions mit der
+   Außenwelt. Es gibt keinen zusätzlichen Dienst (B-61).
+6. **Erst entscheiden, wo es unsicher ist.** Die Sync-Engine wird erst nach
    einem Prototyp gewählt (Gate G1).

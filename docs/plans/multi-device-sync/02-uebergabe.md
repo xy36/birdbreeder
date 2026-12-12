@@ -67,28 +67,35 @@ thumbs/<sha256>.jpg
 ## Ablauf: Übergabe per Link/QR (Phase 3)
 
 ```
-Verkäufer-App            Supabase                         Käufer
-──────────────           ────────                         ──────
-Paket bauen ──► transfer-create ──► transfers (open)
-Paket+Bilder hochladen ──► Storage transfers/<id>/
-◄── Code + Link https://<domain>/t/<code>
-QR zeigen / Link teilen ─────────────────────────────────► Link öffnen
-                                                           │
-             ┌─────────────────────────────────────────────┤
-             │ App installiert: Universal Link → App       │
-             │ sonst: Webseite /t/<code> (Vorschau)        │
-             ▼                                             │
-       transfer-preview (öffentlich, nur Vorschau-Daten) ◄─┘
-                                                           │
-   Annehmen mit Konto ──► transfer-accept ─┬─► Sync aktiv: Server kopiert
-                                           │   in den Bestand des Käufers
-                                           └─► kein Sync: App lädt das
-                                               Paket und importiert lokal
-   Ohne Konto: „Als Datei herunterladen“ ──► transfer-download (Datei)
-                                                           │
-transfers.status = accepted ◄──────────────────────────────┘
-Verkäufer: Vogel → verkauft (B-38), Einnahme vorschlagen (B-36)
+Verkäufer-App                 Supabase                          Käufer
+─────────────                 ────────                          ──────
+Paket + Vorschau bauen (Dart)
+  ──► rpc create_transfer ──► transfers (open), Code
+  ──► Upload Paket + preview.jpg ──► Storage transfers/<id>/
+◄── Link https://<domain>/t/<code>
+QR zeigen / Link teilen ──────────────────────────────────────► Link öffnen
+                                                                │
+              ┌─────────────────────────────────────────────────┤
+              │ App installiert: Universal Link → App            │
+              │ sonst: Webseite /t/<code> → transfer-public      │
+              │        (Vorschau, öffentlich, Rate-Limit)        │
+              ▼                                                  │
+  Annehmen in App oder Web-App (mit Konto):                      │
+     rpc accept_transfer(code) → status accepted                 │
+     App lädt Paket aus Storage, importiert lokal (Dart, B-39a)  │
+     mit Sync: Sync lädt Vogel, Ahnen, Bilder hoch               │
+  Ohne Konto: „Als Datei herunterladen“                          │
+     transfer-public?action=download → signierte URL,            │
+     status accepted (file) → Import später in der App           │
+                                                                │
+Verkäufer-App sieht „angenommen“ (rpc list_my_transfers) ◄───────┘
+  → Vogel auf verkauft, Einnahme vorschlagen, rpc ack_transfer (B-38a)
 ```
+
+Der Server öffnet das Paket nie. Er verwaltet nur Code, Status, Zugriff und
+Speicher. Die gesamte Fachlogik (Paket bauen, importieren, Ahnen abgleichen)
+gibt es genau einmal, in Dart. Sie wird für Datei, Link, mit und ohne Sync
+gleich genutzt.
 
 ### Regeln
 
@@ -102,18 +109,21 @@ Verkäufer: Vogel → verkauft (B-38), Einnahme vorschlagen (B-36)
 - **Vorschau ohne Konto:** zeigt Vogel (Art, Farbe, Geschlecht, Ringnummer), ein
   Vorschaubild, die Anzahl der Ahnen und den Verkäufernamen, falls angegeben.
   Keine Gesundheitsdaten.
-- **Annahme mit Download:** Die Datei hält 7 Tage nach Erstellung bzw. bis zur
-  Annahme. Danach werden das Paket und die Bilder in `transfers/<id>/`
-  gelöscht.
-- **Doppelte Annahme:** `transfer-accept` setzt den Status in einer Transaktion.
-  Ein zweiter Versuch bekommt „bereits angenommen“.
+- **Aufbewahrung:** Paket und Bilder in `transfers/<id>/` bleiben bis 7 Tage
+  nach Erstellung. Nach der Annahme bleiben sie noch 24 Stunden, damit ein
+  abgebrochener Import wiederholt werden kann. Danach werden sie gelöscht.
+- **Doppelte Annahme:** `accept_transfer` setzt den Status in einer
+  Transaktion. Ein zweiter Versuch eines **anderen** Nutzers bekommt „bereits
+  angenommen“. Derselbe Käufer darf innerhalb der 24 Stunden erneut laden.
 - **Eigene Übergabe:** Verkäufer und Käufer dürfen nicht derselbe Bestand sein.
 - **Limit des Käufers:**
   - Mit Sync und voll ausgeschöpftem Kontingent wird trotzdem angenommen,
     danach gelten die Limit-Regeln aus Kapitel 01. Wir blockieren keine Käufe.
   - Bilder über dem Bild-Limit bleiben lokal (B-23).
-- **Missbrauch:** Rate-Limit auf `transfer-preview` und `transfer-accept`. Ein
-  Konto darf höchstens 50 offene Übergaben haben.
+- **Missbrauch:** Rate-Limit auf `transfer-public` und `accept_transfer`
+  (B-64). Ein Konto darf höchstens 50 offene Übergaben haben.
+- **Import in der App:** läuft in einer lokalen Transaktion. Schlägt er fehl,
+  bleibt nichts halb importiert, und der Käufer kann es erneut versuchen.
 
 ## Datenmodell (Auszug)
 

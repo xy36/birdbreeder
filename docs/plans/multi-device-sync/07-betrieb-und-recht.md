@@ -51,7 +51,7 @@ mehrsprachig, mindestens DE/EN.
   - Kein Tracking in der App (B-56).
   - Sentry ohne IP-Adressen und ohne Inhalte, nur technische Daten.
 - **Betroffenenrechte:**
-  - Datenexport in App und Web (`data-export`).
+  - Datenexport in App und Web, erstellt von der App selbst (Backup-Bundle bzw. Download im Web).
   - Konto löschen in App und Web (`account-delete`).
   - Berichtigung direkt in der App.
 - **Kontakte des Züchters** (Käufer, Verkäufer) sind Daten Dritter. Der Nutzer

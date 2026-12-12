@@ -22,7 +22,7 @@ Der Webauftritt besteht aus zwei Teilen (B-41):
 
 ### Übergabe-Vorschau `/t/<code>`
 
-1. Eine Cloudflare-Pages-Funktion ruft `transfer-preview` auf und rendert die
+1. Eine Cloudflare-Pages-Funktion ruft die Edge Function `transfer-public` auf und rendert die
    Seite **auf dem Server**, mit Open-Graph-Tags (Titel, Vorschaubild). Dadurch
    zeigen WhatsApp, Mail und Co. eine Link-Vorschau.
 2. Inhalt: Vogel (Art, Farbe, Geschlecht, Ringnummer), Vorschaubild, Anzahl der
@@ -31,8 +31,9 @@ Der Webauftritt besteht aus zwei Teilen (B-41):
    - **In der App öffnen:** Universal Link. Ist die App installiert, öffnet sie
      sich direkt, und die Seite erscheint gar nicht erst.
    - **Im Browser annehmen:** `app.<domain>/transfer/<code>`, mit Anmeldung oder
-     Gratis-Konto.
-   - **Als Datei herunterladen:** `transfer-download` liefert die
+     Gratis-Konto. Die Web-App importiert in ihre lokale Datenbank, und der
+     Sync lädt die Daten hoch (B-39a).
+   - **Als Datei herunterladen:** `transfer-public` (`action=download`) liefert die
      `.bbpass.zip`, mit kurzer Anleitung zum Import in der App.
    - **App installieren:** Store-Badges.
 4. Abgelaufene/widerrufene Codes bekommen eine freundliche Fehlerseite.

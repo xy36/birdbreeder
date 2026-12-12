@@ -9,6 +9,8 @@ Status:
   Wird vor der betroffenen Phase bestätigt.
 - **offen**: Muss noch entschieden werden, mit Frist.
 
+Alle bis zum 12.12.2026 vorgeschlagenen Punkte wurden am 12.12.2026 bestätigt.
+
 Änderungen an beschlossenen Punkten bekommen einen neuen Eintrag, der den alten
 ersetzt („ersetzt B-xx“). Alte Einträge werden nicht gelöscht.
 
@@ -22,8 +24,8 @@ ersetzt („ersetzt B-xx“). Alte Einträge werden nicht gelöscht.
 | B-04 | Bildmenge | Die Bildmenge wird pro Stufe begrenzt, um die Datenmenge im Rahmen zu halten (siehe B-21). | beschlossen | 12.12.2026 |
 | B-05 | Kündigung | Lokale Daten bleiben auf allen Geräten. Der Server-Bestand bleibt 12 Monate erhalten und wird nach Ankündigung gelöscht. | beschlossen | 12.12.2026 |
 | B-06 | Über dem Gratis-Limit | Wer mehr als 10 aktive Vögel hat, bekommt mit dem Gratis-Konto keinen Sync, sondern einen Hinweis auf das Abo. Kein Teil-Sync. Konto und Übergaben funktionieren trotzdem. | beschlossen | 12.12.2026 |
-| B-07 | Aktive Vögel | Gezählt werden Vögel des eigenen Bestands, die weder verstorben noch verkauft/abgegeben sind. Externe Ahnen (B-31) zählen nicht. | vorgeschlagen | 12.12.2026 |
-| B-08 | Über dem Abo-Limit | Weiche Grenze: zuerst ein Hinweis, dann 14 Tage Kulanz, danach pausiert der Sync. Lokal arbeiten geht immer weiter. | vorgeschlagen | 12.12.2026 |
+| B-07 | Aktive Vögel | Gezählt werden Vögel des eigenen Bestands, die weder verstorben noch verkauft/abgegeben sind. Externe Ahnen (B-31) zählen nicht. | beschlossen | 12.12.2026 |
+| B-08 | Über dem Abo-Limit | Weiche Grenze: zuerst ein Hinweis, dann 14 Tage Kulanz, danach pausiert der Sync. Lokal arbeiten geht immer weiter. | beschlossen | 12.12.2026 |
 | B-09 | Preise und Grenzen S/M/L | Noch festzulegen. Frist: vor Phase 4. | offen | – |
 
 ## Architektur und Sync
@@ -33,22 +35,22 @@ ersetzt („ersetzt B-xx“). Alte Einträge werden nicht gelöscht.
 | B-10 | Betrieb | Zum Start fertige Dienste statt Selbstbetrieb. | beschlossen | 08.12.2026 |
 | B-11 | Plattformen | Smartphone, Tablet und Web. | beschlossen | 08.12.2026 |
 | B-12 | Anmeldung | E-Mail + Passwort, Sign in with Apple, Google. | beschlossen | 12.12.2026 |
-| B-13 | Architektur | Local-first: Die lokale Datenbank ist immer die Quelle, der Sync ist ein optionales Modul. | vorgeschlagen | 08.12.2026 |
-| B-14 | Backend | Supabase Cloud, Region EU (Frankfurt). | vorgeschlagen | 08.12.2026 |
+| B-13 | Architektur | Local-first: Die lokale Datenbank ist immer die Quelle, der Sync ist ein optionales Modul. | beschlossen | 08.12.2026 |
+| B-14 | Backend | Supabase Cloud, Region EU (Frankfurt). | beschlossen | 08.12.2026 |
 | B-15 | Sync-Engine | Ein Prototyp in Phase 0 vergleicht PowerSync und einen eigenen Sync anhand fester Kriterien (Gate G1). Erst danach wird entschieden. | beschlossen (Verfahren) | 12.12.2026 |
 | B-16 | Konflikte | Pro Feld: Die letzte Änderung gewinnt. Ändern zwei Geräte unterschiedliche Felder desselben Datensatzes, bleiben beide Änderungen erhalten. | beschlossen | 12.12.2026 |
 | B-17 | Zweites Gerät mit eigenen Daten | Die lokalen Daten werden automatisch als Backup gesichert, dann wird der Server-Bestand übernommen. Zusammenführen kommt später (Phase 6). | beschlossen | 12.12.2026 |
 | B-18 | Abmelden | Die App fragt: Daten als lokalen Bestand behalten (vom Konto getrennt) oder vom Gerät entfernen. Im Web wird immer entfernt. | beschlossen | 12.12.2026 |
-| B-19 | Bestand (Workspace) | Alle fachlichen Daten bekommen eine `workspace_id`. Anfangs gibt es genau einen Bestand pro Nutzer, gemeinsame Bestände sind später möglich. | vorgeschlagen | 08.12.2026 |
+| B-19 | Bestand (Workspace) | Alle fachlichen Daten bekommen eine `workspace_id`. Anfangs gibt es genau einen Bestand pro Nutzer, gemeinsame Bestände sind später möglich. | beschlossen | 08.12.2026 |
 
 ## Bilder
 
 | Nr. | Thema | Beschluss | Status | Datum |
 |---|---|---|---|---|
-| B-20 | Bildgröße | Bleibt wie heute: lange Kante max. 1600 px, JPEG-Qualität 85 (`BirdImagePicker`), meist 200–400 KB. | vorgeschlagen | 12.12.2026 |
+| B-20 | Bildgröße | Bleibt wie heute: lange Kante max. 1600 px, JPEG-Qualität 85 (`BirdImagePicker`), meist 200–400 KB. | beschlossen | 12.12.2026 |
 | B-21 | Bilder pro Vogel (Sync) | Gratis-Konto 1 · Abo S 1 · Abo M 5 · Abo L 10. Lokal unbegrenzt. | beschlossen | 12.12.2026 |
-| B-22 | Vorschaubilder | Das Gerät erzeugt ein Vorschaubild (ca. 320 px, ~20 KB), das mitsynchronisiert wird. Originale werden erst beim Öffnen geladen. | vorgeschlagen | 12.12.2026 |
-| B-23 | Bilder über dem Limit | Lokal vorhandene Bilder über dem Stufen-Limit bleiben lokal und werden nicht hochgeladen. In der App ist das gekennzeichnet („nur auf diesem Gerät“). | vorgeschlagen | 12.12.2026 |
+| B-22 | Vorschaubilder | Das Gerät erzeugt ein Vorschaubild (ca. 320 px, ~20 KB), das mitsynchronisiert wird. Originale werden erst beim Öffnen geladen. | beschlossen | 12.12.2026 |
+| B-23 | Bilder über dem Limit | Lokal vorhandene Bilder über dem Stufen-Limit bleiben lokal und werden nicht hochgeladen. In der App ist das gekennzeichnet („nur auf diesem Gerät“). | beschlossen | 12.12.2026 |
 
 ## Übergabe
 
@@ -61,8 +63,11 @@ ersetzt („ersetzt B-xx“). Alte Einträge werden nicht gelöscht.
 | B-34 | Weg zum Käufer | QR-Code und Link (einmal gültig, 7 Tage gültig, widerrufbar). Keine Nutzersuche nach E-Mail. | beschlossen | 12.12.2026 |
 | B-35 | Käufer ohne Konto/App | Der Link öffnet eine Vorschau im Browser. Der Käufer nimmt an, indem er ein Gratis-Konto anlegt, **oder** lädt den Vogel als Vogelpass-Datei herunter und importiert ihn lokal. | beschlossen | 12.12.2026 |
 | B-36 | Finanzen | Optionaler Preis. Beim Verkäufer wird eine Einnahme, beim Käufer eine Ausgabe vorgeschlagen, beide bestätigen selbst. | beschlossen | 12.12.2026 |
-| B-37 | Verkäufer ohne Sync | Auch Verkäufer mit Gratis-Konto ohne Sync können per Link übergeben. Die App lädt dazu eine Momentaufnahme hoch, im selben Format wie der Vogelpass. | vorgeschlagen | 12.12.2026 |
-| B-38 | Status beim Verkäufer | Nach der Annahme wird der Vogel beim Verkäufer automatisch auf „verkauft/abgegeben“ gesetzt, mit Datum und Käufername, sofern er nicht schon so markiert ist. | vorgeschlagen | 12.12.2026 |
+| B-37 | Verkäufer ohne Sync | Auch Verkäufer mit Gratis-Konto ohne Sync können per Link übergeben. Die App lädt dazu eine Momentaufnahme hoch, im selben Format wie der Vogelpass. | beschlossen | 12.12.2026 |
+| B-38 | Status beim Verkäufer | Nach der Annahme wird der Vogel beim Verkäufer automatisch auf „verkauft/abgegeben“ gesetzt, mit Datum und Käufername, sofern er nicht schon so markiert ist. | beschlossen | 12.12.2026 |
+| B-39 | Annahme mit Sync | ~~Hat der Käufer Sync, kopiert der Server die Übergabe direkt in seinen Bestand.~~ Ersetzt durch B-39a. | ersetzt | 12.12.2026 |
+| B-39a | Annahme (ersetzt B-39) | Die App des Käufers importiert die Übergabe **immer selbst**, mit und ohne Sync, auch im Web. Mit Sync lädt der Sync die importierten Daten und Bilder danach hoch, andere Geräte haben sie wenige Sekunden später. Die Import-Logik gibt es nur einmal, in Dart. | beschlossen | 12.12.2026 |
+| B-38a | Status beim Verkäufer (präzisiert B-38) | Die App des Verkäufers erkennt angenommene Übergaben (beim Start, beim Sync und beim Öffnen von „Meine Übergaben“) und setzt den Vogel auf „verkauft/abgegeben“. Die Einnahme wird vorgeschlagen. Der Server schreibt nie in den Bestand des Verkäufers. | vorgeschlagen | 12.12.2026 |
 
 ## Web
 
@@ -70,23 +75,30 @@ ersetzt („ersetzt B-xx“). Alte Einträge werden nicht gelöscht.
 |---|---|---|---|---|
 | B-40 | Domain | Ist vorhanden, im Plan als `<domain>` geführt. | beschlossen | 12.12.2026 |
 | B-41 | Aufbau | `<domain>`: schlanke Webseite (Start, Preise, FAQ, Rechtliches, Übergabe-Vorschau mit Link-Vorschau). `app.<domain>`: Flutter-Web-App. | beschlossen | 12.12.2026 |
-| B-42 | Web-App-Zugang | Nur mit Konto. Im Web keine Lokal-Nutzung. | vorgeschlagen | 08.12.2026 |
-| B-44 | Web für das Gratis-Konto | Das Gratis-Konto kann die Web-App im Rahmen seines Sync-Kontingents (10 aktive Vögel) nutzen, weil der Browser nur ein weiteres Gerät ist. | vorgeschlagen | 12.12.2026 |
-| B-43 | Webseiten-Technik | Statische Seite (Astro) mit einer serverseitigen Funktion für die Übergabe-Vorschau. Hosting beider Teile auf Cloudflare Pages. | vorgeschlagen | 12.12.2026 |
+| B-42 | Web-App-Zugang | Nur mit Konto. Im Web keine Lokal-Nutzung. | beschlossen | 08.12.2026 |
+| B-44 | Web für das Gratis-Konto | Das Gratis-Konto kann die Web-App im Rahmen seines Sync-Kontingents (10 aktive Vögel) nutzen, weil der Browser nur ein weiteres Gerät ist. | beschlossen | 12.12.2026 |
+| B-43 | Webseiten-Technik | Statische Seite (Astro) mit einer serverseitigen Funktion für die Übergabe-Vorschau. Hosting beider Teile auf Cloudflare Pages. | beschlossen | 12.12.2026 |
 
 ## Zahlungen, Recht und Betrieb
 
 | Nr. | Thema | Beschluss | Status | Datum |
 |---|---|---|---|---|
-| B-50 | Zahlungen | RevenueCat für App Store, Play Store und Web. | vorgeschlagen | 08.12.2026 |
+| B-50 | Zahlungen | RevenueCat für App Store, Play Store und Web. | beschlossen | 08.12.2026 |
 | B-51 | Web-Zahlung | Paddle als Verkäufer (Merchant of Record): kümmert sich um Umsatzsteuer, Rechnungen und Erstattungen. | beschlossen | 12.12.2026 |
 | B-52 | Betreiber | Privat, ein Gewerbe wird vor dem Abo-Start angemeldet. | beschlossen | 12.12.2026 |
-| B-53 | Umgebungen | Zwei Supabase-Projekte: `dev` und `prod`. Staging erst bei Bedarf. | vorgeschlagen | 12.12.2026 |
-| B-54 | E-Mail-Versand | Eigener SMTP-Anbieter mit EU-Sitz, Absender `noreply@<domain>`. | vorgeschlagen | 12.12.2026 |
-| B-55 | Fehlerberichte | Sentry (EU-Region) für App, Web und Edge Functions. | vorgeschlagen | 12.12.2026 |
-| B-56 | Analytics | Kein Tracking in der App. Auf der Webseite höchstens eine cookielose, aggregierte Statistik. | vorgeschlagen | 12.12.2026 |
-| B-57 | Datenbank-Backups | Tägliche Supabase-Backups (Pro-Plan) plus wöchentlicher eigener Export in einen getrennten EU-Speicher. Wiederherstellung einmal pro Quartal testen. | vorgeschlagen | 12.12.2026 |
-| B-58 | Push | Firebase Cloud Messaging für Android und iOS, ab Phase 6. | vorgeschlagen | 12.12.2026 |
+| B-53 | Umgebungen | Zwei Supabase-Projekte: `dev` und `prod`. Staging erst bei Bedarf. | beschlossen | 12.12.2026 |
+| B-54 | E-Mail-Versand | Eigener SMTP-Anbieter mit EU-Sitz, Absender `noreply@<domain>`. | beschlossen | 12.12.2026 |
+| B-55 | Fehlerberichte | Sentry (EU-Region) für App, Web und Edge Functions. | beschlossen | 12.12.2026 |
+| B-56 | Analytics | Kein Tracking in der App. Auf der Webseite höchstens eine cookielose, aggregierte Statistik. | beschlossen | 12.12.2026 |
+| B-57 | Datenbank-Backups | Tägliche Supabase-Backups (Pro-Plan) plus wöchentlicher eigener Export in einen getrennten EU-Speicher. Wiederherstellung einmal pro Quartal testen. | beschlossen | 12.12.2026 |
+| B-58 | Push | Firebase Cloud Messaging für Android und iOS, ab Phase 6. | beschlossen | 12.12.2026 |
+| B-59 | Support und Administration | Zum Start kein eigenes Admin-Tool: Supabase-Dashboard, RevenueCat-Dashboard (Gratis-Abos als Promotional Entitlement) und dokumentierte SQL-Abfragen im Repository. | beschlossen | 12.12.2026 |
+| B-60 | Schema doppelt | Drift bleibt das Schema der App, die Server-Tabellen entstehen als handgeschriebene SQL-Migrationen. Ein CI-Test vergleicht Tabellen, Spalten und Typen beider Seiten und schlägt bei Abweichungen fehl. | beschlossen | 12.12.2026 |
+| B-61 | Sprache und Ort der Server-Logik | Alles läuft in Supabase, ohne Zusatzdienst: Regeln, Trigger, Statuswechsel und Zeitpläne als SQL in Postgres; wenige kleine Edge Functions in TypeScript nur für Dinge, die SQL nicht kann (Webhook, Mails, Konto löschen, öffentliche Übergabe-Vorschau/Download). Fachlogik bleibt in Dart in der App. Kein .NET-Dienst: Er würde einen zweiten Anbieter und eine eigene Pipeline bedeuten, und das Kriterium „einfach, ohne Zusatzkosten“ ist entscheidend. | beschlossen | 12.12.2026 |
+| B-62 | Versionierung der Server-Schnittstellen | Abwärtskompatible Änderungen sind erlaubt. Brechende Änderungen bekommen einen neuen Namen (`accept_transfer_v2`). Der alte bleibt, bis die Mindestversion angehoben ist. | vorgeschlagen | 12.12.2026 |
+| B-63 | Zeitstempel für den Sync | Sync-relevante Zeitstempel (`updated`, `created`, `deleted`) werden in Millisekunden gespeichert, nicht wie heute in Sekunden. Feste Typ-Zuordnung zwischen Drift und Postgres (Kapitel 03). | vorgeschlagen | 12.12.2026 |
+| B-64 | Rate-Limits | Eigener Zähler in Postgres (Tabelle `rate_limits` + Funktion `check_rate_limit`) für öffentliche und teure Aufrufe. | vorgeschlagen | 12.12.2026 |
+| B-65 | Zeitpläne und Mails | `pg_cron` plant die Jobs. Reine Datenjobs laufen als SQL, für Mails ruft `pg_net` die Edge Function `send-mail` auf, die über die API des Mail-Anbieters verschickt. Mailvorlagen in 6 Sprachen. | vorgeschlagen | 12.12.2026 |
 
 ## Offene Punkte mit Frist
 
