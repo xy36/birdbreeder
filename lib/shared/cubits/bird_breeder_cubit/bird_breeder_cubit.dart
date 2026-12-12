@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as developer;
 import 'dart:typed_data';
 
 import 'package:birdbreeder/common_imports.dart';
@@ -84,6 +85,9 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
   final ICrudRepository<Finance> _financesRepository;
   final ICrudRepository<FinanceCategory> _financesCategoriesRepository;
 
+  /// Live subscriptions to the repositories, see [_watchResources].
+  final List<StreamSubscription<void>> _watches = [];
+
   void push(BirdBreederState newState) => emit(newState);
 
   BirdBreederState loading() =>
@@ -101,7 +105,64 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
       emitPresentation(const BirdBreederCubitEvent.duplicateFailed());
 
   Future<void> reset() async {
+    await _cancelWatches();
     emit(initialState());
+  }
+
+  @override
+  Future<void> close() async {
+    await _cancelWatches();
+    return super.close();
+  }
+
+  /// Keeps the state in step with the database from now on.
+  ///
+  /// Every repository reports each change to its table, so a write from
+  /// anywhere (another cubit, a restore, later the sync) reaches the UI
+  /// without a reload. A stream's first event repeats what [initialLoad]
+  /// just read; it changes nothing because equal states are not emitted.
+  Future<void> _watchResources() async {
+    await _cancelWatches();
+    _watches.addAll([
+      _watch(_birdsRepository, (v) => emitLoaded(birds: v)),
+      _watch(_birdImagesRepository, (v) => emitLoaded(birdImages: v)),
+      _watch(_breedingsRepository, (v) => emitLoaded(breedingPairs: v)),
+      _watch(_broodsRepository, (v) => emitLoaded(broods: v)),
+      _watch(_cagesRepository, (v) => emitLoaded(cages: v)),
+      _watch(_birdColorsRepository, (v) => emitLoaded(colors: v)),
+      _watch(_contactsRepository, (v) => emitLoaded(contacts: v)),
+      _watch(_speciesRepository, (v) => emitLoaded(species: v)),
+      _watch(_eggsRepository, (v) => emitLoaded(eggs: v)),
+      _watch(_financesRepository, (v) => emitLoaded(finances: v)),
+      _watch(
+        _financesCategoriesRepository,
+        (v) => emitLoaded(financesCategories: v),
+      ),
+      _watch(_healthRecordsRepository, (v) => emitLoaded(healthRecords: v)),
+    ]);
+  }
+
+  StreamSubscription<void> _watch<T>(
+    ICrudRepository<T> repository,
+    void Function(List<T> records) onRecords,
+  ) =>
+      repository.watchAll().listen(
+        (records) {
+          if (!isClosed) onRecords(records);
+        },
+        onError: (Object error, StackTrace stackTrace) => developer.log(
+          'Watching $T failed',
+          name: 'birdbreeder.data',
+          level: 1000,
+          error: error,
+          stackTrace: stackTrace,
+        ),
+      );
+
+  Future<void> _cancelWatches() async {
+    final watches = [..._watches];
+    _watches.clear();
+    await Future.wait(watches.map((w) => w.cancel()));
   }
 
   Future<void> initialLoad() async {
@@ -170,6 +231,8 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
       birdImages: birdImages,
       healthRecords: healthRecords,
     );
+
+    await _watchResources();
   }
 
   void emitLoaded({

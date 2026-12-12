@@ -32,6 +32,14 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
   /// Snake_case column names that store booleans (SQLite uses 0/1).
   final Set<String> boolColumns;
 
+  /// The Drift table behind [tableName].
+  ///
+  /// The raw SQL below bypasses Drift's query builder, so writes must name
+  /// the table they touch and watches the table they read; otherwise Drift
+  /// cannot tell a stream that its data changed.
+  late final TableInfo<Table, dynamic> _table = database.allTables
+      .firstWhere((table) => table.actualTableName == tableName);
+
   // --------------------------
   // Helpers
   // --------------------------
@@ -74,6 +82,9 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
     }
     return cleaned;
   }
+
+  TModel _toModel(QueryRow row) =>
+      fromDto(fromJson(_snakeToCamelJson(row.data)));
 
   String _buildInsertSql(Map<String, dynamic> data) {
     final columns = data.keys.join(', ');
@@ -141,7 +152,7 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
       final sql = _buildInsertSql(json);
       final vars = _buildVariables(json);
 
-      await database.customInsert(sql, variables: vars);
+      await database.customInsert(sql, variables: vars, updates: {_table});
 
       // Read back the created record
       return await getById(json['id'] as String);
@@ -162,7 +173,12 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
       final sql = _buildUpdateSql(json, id);
       final vars = _buildUpdateVariables(json);
 
-      await database.customUpdate(sql, variables: vars);
+      await database.customUpdate(
+        sql,
+        variables: vars,
+        updates: {_table},
+        updateKind: UpdateKind.update,
+      );
 
       return await getById(id);
     } on Exception catch (e, s) {
@@ -177,6 +193,8 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
       await database.customUpdate(
         'DELETE FROM $tableName WHERE id = ?',
         variables: [Variable<String>(id)],
+        updates: {_table},
+        updateKind: UpdateKind.delete,
       );
       return Result.value(null);
     } on Exception catch (e, s) {
@@ -197,10 +215,7 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
         return Result.error('Not found');
       }
 
-      final row = rows.first;
-      final map = _snakeToCamelJson(row.data);
-      final model = fromDto(fromJson(map));
-      return Result.value(model);
+      return Result.value(_toModel(rows.first));
     } on Exception catch (e, s) {
       loggingService.logger.e('GetById failed', error: e, stackTrace: s);
       return Result.error(e.toString());
@@ -216,14 +231,26 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
           )
           .get();
 
-      final list = rows.map((QueryRow row) {
-        return fromDto(fromJson(_snakeToCamelJson(row.data)));
-      }).toList();
-
-      return Result.value(list);
+      return Result.value(rows.map(_toModel).toList());
     } on Exception catch (e, s) {
       loggingService.logger.e('GetAll failed', error: e, stackTrace: s);
       return Result.error(e.toString());
     }
   }
+
+  @override
+  Stream<List<TModel>> watchAll() => database
+      .customSelect('SELECT * FROM $tableName', readsFrom: {_table})
+      .watch()
+      .map((rows) => rows.map(_toModel).toList());
+
+  @override
+  Stream<TModel?> watchById(String id) => database
+      .customSelect(
+        'SELECT * FROM $tableName WHERE id = ?',
+        variables: [Variable<String>(id)],
+        readsFrom: {_table},
+      )
+      .watch()
+      .map((rows) => rows.isEmpty ? null : _toModel(rows.first));
 }
