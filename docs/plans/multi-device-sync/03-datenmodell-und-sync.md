@@ -88,18 +88,26 @@ wie heute an.
 | `IntColumn` | INTEGER | `integer` | |
 | `RealColumn` | REAL | `double precision` | Beträge bleiben wie heute Zahlen, ohne Währung |
 | `BoolColumn` | INTEGER 0/1 | `boolean` | Umwandlung im Repository (`boolColumns`) bzw. im Sync-Mapping |
-| `DateTimeColumn` | INTEGER, **Unix-Sekunden** | `timestamptz` | siehe unten |
+| `DateTimeColumn` | gemischt, siehe unten | `timestamptz` | siehe unten |
 
 **Zeitstempel:**
 
+- Ist-Stand (geprüft bei Paket 1.2): Drift würde Datumswerte als Unix-Sekunden
+  speichern. Die App schreibt aber über `LocalResourceRepository` mit eigenem
+  SQL. Fachliche Datumswerte landen dabei als Epoch-**Millisekunden** (Zahl),
+  `created` und `updated` seit Paket 1.2 als UTC-ISO-Text mit Millisekunden
+  (vorher teils Text mit Mikrosekunden, teils Zahl). Drifts typisierte Abfragen
+  können diese Spalten deshalb heute nicht lesen; alles läuft über das
+  Repository.
 - Für fachliche Datumswerte (gelegt, geschlüpft, gekauft, …) reichen Sekunden.
 - Für „letzte Änderung gewinnt“ reichen Sekunden **nicht**: Zwei Änderungen in
   derselben Sekunde wären nicht unterscheidbar. Deshalb werden `created`,
   `updated` und `deleted` in Millisekunden geführt.
 - Empfehlung für Phase 2: Drift auf ISO-8601-Text umstellen (Build-Option
   `store_date_time_values_as_text`). Das ist millisekundengenau, passt direkt zu
-  `timestamptz`. Die Umstellung ist eine einmalige Migration aller
-  Datumsspalten in Phase 2.
+  `timestamptz` und zu dem, was das Repository für `created`/`updated` schon
+  schreibt. Die Umstellung ist eine einmalige Migration aller Datumsspalten in
+  Phase 2 (Paket 2.2), die Zahlen und Text in ISO-Text vereinheitlicht.
 - Alle Zeitpunkte werden als UTC gespeichert (`UtcDateTimeConverter` gibt es
   schon) und erst in der UI in Ortszeit angezeigt.
 
