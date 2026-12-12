@@ -34,7 +34,9 @@ class LanguageSection extends StatelessWidget {
           badge: const AccountIconBadge(icon: AppIcons.language),
           title: tr.title,
           subtitle: Text(
-            pinned == null ? tr.system : _endonyms[pinned] ?? pinned.languageTag,
+            pinned == null
+                ? tr.system
+                : _endonyms[pinned] ?? pinned.languageTag,
           ),
           trailing: const Icon(AppIcons.chevronRight),
           onTap: () => _openPicker(context, pinned),

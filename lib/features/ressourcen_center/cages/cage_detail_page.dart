@@ -248,7 +248,7 @@ class CageDetailPage extends StatelessWidget {
                   ),
                   NotesCard(text: current.notes ?? current.description),
                   DetailActionRow(
-                    onEdit: () => openSheet(
+                    onEdit: () => openSheet<void>(
                       context,
                       CageDetailsSheet(initialCage: current),
                     ),

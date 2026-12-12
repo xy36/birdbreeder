@@ -223,7 +223,7 @@ class _AddBreedingPairSheetState extends State<AddBreedingPairSheet> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: DropdownButtonFormField<BreedingPairStatus>(
-                              value: _status,
+                              initialValue: _status,
                               decoration: InputDecoration(
                                 labelText:
                                     context.tr.breeding_pairs.status.name,

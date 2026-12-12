@@ -20,7 +20,6 @@ import 'package:birdbreeder/models/breeding/brood_status.dart';
 import 'package:birdbreeder/models/breeding/entity/breeding_pair.dart';
 import 'package:birdbreeder/models/breeding/entity/breeding_pair_status.dart';
 import 'package:birdbreeder/models/breeding/entity/brood.dart';
-import 'package:birdbreeder/models/egg/entity/egg.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/cubits/generic_search_cubit/generic_search_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
@@ -32,7 +31,6 @@ import 'package:birdbreeder/shared/widgets/empty_state.dart';
 import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 import 'package:birdbreeder/shared/widgets/sort_chip.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
-import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
 
 enum BreedingPairSortField { cage, updated, created }
@@ -643,42 +641,6 @@ class _YearChip extends StatelessWidget {
   }
 }
 
-class _HistoryBadge extends StatelessWidget {
-  const _HistoryBadge({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bg = isDark ? const Color(0xFF3A3325) : const Color(0xFFFBF3D8);
-    final fg = isDark ? const Color(0xFFE0C476) : const Color(0xFF7A6418);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(100),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(AppIcons.history, size: 11, color: fg),
-          const SizedBox(width: 4),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 10,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.5,
-              color: fg,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _PairStatusRow extends StatelessWidget {
   const _PairStatusRow({
     required this.total,
@@ -909,112 +871,6 @@ class _GroupCard extends StatelessWidget {
             ),
         ],
       ),
-    );
-  }
-}
-
-class _CageFunnel extends StatelessWidget {
-  const _CageFunnel({
-    required this.laid,
-    required this.fertilized,
-    required this.hatched,
-    required this.fledged,
-  });
-
-  final int laid;
-  final int fertilized;
-  final int hatched;
-  final int fledged;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final abbr = context.tr.breeding_pairs.stats.abbr;
-    Widget cell(String label, int v, Color color) {
-      final isZero = v == 0;
-      return Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 9,
-              fontWeight: FontWeight.w700,
-              color: cs.onSurfaceVariant,
-              letterSpacing: 0.5,
-            ),
-          ),
-          const SizedBox(width: 4),
-          Text(
-            '$v',
-            style: TextStyle(
-              fontFeatures: const [FontFeature.tabularFigures()],
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: isZero ? cs.outline : color,
-            ),
-          ),
-        ],
-      );
-    }
-
-    Widget arrow() => Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6),
-          child: Icon(
-            AppIcons.arrowForward,
-            size: 10,
-            color: cs.outline,
-          ),
-        );
-
-    return Row(
-      children: [
-        cell(abbr.laid, laid, stageColor(context, EggStatus.laid)),
-        arrow(),
-        cell(
-          abbr.fertilized,
-          fertilized,
-          stageColor(context, EggStatus.fertilized),
-        ),
-        arrow(),
-        cell(abbr.hatched, hatched, stageColor(context, EggStatus.hatched)),
-        arrow(),
-        cell(abbr.fledged, fledged, stageColor(context, EggStatus.fledged)),
-      ],
-    );
-  }
-}
-
-class _MiniFunnel extends StatelessWidget {
-  const _MiniFunnel({
-    required this.laid,
-    required this.hatched,
-    required this.fledged,
-  });
-
-  final int laid;
-  final int hatched;
-  final int fledged;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    TextStyle style(Color c, bool isZero) => TextStyle(
-          fontFeatures: const [FontFeature.tabularFigures()],
-          fontSize: 11,
-          fontWeight: FontWeight.w600,
-          color: isZero ? cs.outline : c,
-        );
-    final sep = TextStyle(color: cs.outline, fontSize: 11);
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text('$laid', style: style(context.appColors.sexFemale, laid == 0)),
-        Text(' → ', style: sep),
-        Text('$hatched', style: style(cs.tertiary, hatched == 0)),
-        Text(' → ', style: sep),
-        Text('$fledged', style: style(cs.primary, fledged == 0)),
-      ],
     );
   }
 }

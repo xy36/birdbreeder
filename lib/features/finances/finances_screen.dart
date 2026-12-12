@@ -1027,9 +1027,7 @@ class _TxRow extends StatelessWidget {
         isIncome ? context.appColors.income : context.appColors.expense;
     final amountText =
         context.money.withSign(isIncome ? '+' : '−', finance.amount);
-    final label = (finance.title.isNotEmpty ?? false)
-        ? finance.title
-        : (cat?.name ?? '—');
+    final label = finance.title.isNotEmpty ? finance.title : (cat?.name ?? '—');
     return InkWell(
       onTap: () => FinancesActions.edit.execute(context, finance),
       child: Container(
