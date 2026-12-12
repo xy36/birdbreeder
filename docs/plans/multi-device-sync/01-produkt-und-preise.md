@@ -7,21 +7,29 @@
 | Konto nötig | nein | ja | ja | ja | ja |
 | Alle Funktionen der App | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Vögel übergeben/empfangen (Link, QR) | nur per Datei | ✓ | ✓ | ✓ | ✓ |
-| Sync über mehrere Geräte | – | bis 10 aktive Vögel | bis X | bis Y | unbegrenzt |
+| Sync über mehrere Geräte | – | bis 10 aktive Vögel | bis 50 | bis 200 | unbegrenzt |
 | Web-App | – | ✓ (im Rahmen des Kontingents) | ✓ | ✓ | ✓ |
 | Bilder pro Vogel im Sync | lokal unbegrenzt | 1 | 1 | 5 | 10 |
 | Server-Backup | – | ✓ | ✓ | ✓ | ✓ |
 | Push-Erinnerungen (Phase 6) | – | – | ✓ | ✓ | ✓ |
-| Preis | gratis | gratis | offen | offen | offen |
+| Preis pro Monat | gratis | gratis | 2,99 € | 4,99 € | 8,99 € |
+| Preis pro Jahr | gratis | gratis | 29,99 € | 49,99 € | 89,99 € |
 
-X, Y und die Preise sind noch offen (B-09, Frist vor Phase 4). Für die Planung
-nehmen wir an: S = 50, M = 200, L = unbegrenzt, jeweils monatlich und jährlich
-(Jahresabo mit Rabatt).
+Preise inklusive Mehrwertsteuer (B-09). Das Jahresabo kostet ungefähr zehn
+Monatsbeiträge. Jede Stufe lässt sich einmal 14 Tage kostenlos testen (B-09a).
+
+Rechnung pro Abo S im App Store: 2,99 € − 19 % MwSt. ≈ 2,51 € − 15 % Store-Anteil
+≈ **2,14 €** netto. Die Kosten pro Nutzer (Speicher, Traffic) liegen selbst bei
+einem L-Bestand mit 3 GB Bildern bei wenigen Cent; entscheidend sind die
+Fixkosten (Kapitel 07). Die Store-Preise werden für andere Länder aus dem
+Euro-Preis abgeleitet und gerundet.
 
 ## Regeln
 
 - **Aktive Vögel (B-07):** Vögel des eigenen Bestands, die weder verstorben noch
   verkauft/abgegeben sind. Externe Ahnen zählen nicht.
+  Verstorbene und abgegebene Vögel werden trotzdem synchronisiert, damit
+  Ahnentafeln, Statistiken und Finanzen vollständig bleiben (B-09b).
 - **Über dem Limit (B-06, B-08):**
   - Gratis-Konto mit mehr als 10 aktiven Vögeln: Der Sync startet gar nicht
     erst. Die App zeigt einen Hinweis auf das Abo.

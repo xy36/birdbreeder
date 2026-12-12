@@ -26,7 +26,9 @@ ersetzt („ersetzt B-xx“). Alte Einträge werden nicht gelöscht.
 | B-06 | Über dem Gratis-Limit | Wer mehr als 10 aktive Vögel hat, bekommt mit dem Gratis-Konto keinen Sync, sondern einen Hinweis auf das Abo. Kein Teil-Sync. Konto und Übergaben funktionieren trotzdem. | beschlossen | 12.12.2026 |
 | B-07 | Aktive Vögel | Gezählt werden Vögel des eigenen Bestands, die weder verstorben noch verkauft/abgegeben sind. Externe Ahnen (B-31) zählen nicht. | beschlossen | 12.12.2026 |
 | B-08 | Über dem Abo-Limit | Weiche Grenze: zuerst ein Hinweis, dann 14 Tage Kulanz, danach pausiert der Sync. Lokal arbeiten geht immer weiter. | beschlossen | 12.12.2026 |
-| B-09 | Preise und Grenzen S/M/L | Noch festzulegen. Frist: vor Phase 4. | offen | – |
+| B-09 | Preise und Grenzen S/M/L | S bis 50 aktive Vögel, 2,99 €/Monat oder 29,99 €/Jahr · M bis 200, 4,99 €/Monat oder 49,99 €/Jahr · L unbegrenzt, 8,99 €/Monat oder 89,99 €/Jahr. Preise inkl. MwSt.; Jahresabo ≈ 2 Monate gratis. | beschlossen | 12.12.2026 |
+| B-09a | Testphase | 14 Tage kostenlos für jede Stufe, einmal pro Nutzer (Store-Einführungsangebot bzw. Paddle-Trial). Gilt auch für Nutzer über dem Gratis-Limit. | beschlossen | 12.12.2026 |
+| B-09b | Verstorbene und abgegebene Vögel | Zählen nicht zum Kontingent (B-07), werden aber mitsynchronisiert, samt Bildern im Rahmen von B-21. | beschlossen | 12.12.2026 |
 
 ## Architektur und Sync
 
@@ -128,7 +130,6 @@ ersetzt („ersetzt B-xx“). Alte Einträge werden nicht gelöscht.
 
 | Punkt | Frist |
 |---|---|
-| B-09 Preise und Grenzen S/M/L | vor Phase 4 |
 | B-15 Sync-Engine (G1) | Ende Phase 0 |
 | Gewerbeanmeldung, steuerliche Einordnung (Kleinunternehmer?) | vor Phase 4 (Gate G2) |
 | Rechtstexte (Impressum, Datenschutz, AGB) | vor Phase 3 (erste Server-Daten) |

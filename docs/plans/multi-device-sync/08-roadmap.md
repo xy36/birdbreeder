@@ -75,7 +75,7 @@ Sync-Spezifische folgt in Phase 2.
 ## Gate G2: Bereit zum Verkaufen (vor Phase 4)
 
 - Gewerbe angemeldet, steuerliche Einordnung geklärt.
-- Preise und Grenzen S/M/L beschlossen (B-09).
+- Preise und Grenzen S/M/L beschlossen (B-09) ✓ 12.12.2026; Produkte und Testphase in App Store, Play und Paddle angelegt.
 - Verträge mit App Store (Paid Apps), Play Console (Merchant), Paddle,
   RevenueCat.
 - AGB inklusive Abo-Bedingungen online.

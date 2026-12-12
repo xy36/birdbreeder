@@ -105,6 +105,6 @@ mehrsprachig, mindestens DE/EN.
 | Rechtstexte | ca. 5–15 €/Monat | Rechtstext-Dienst |
 | Domain | vorhanden | |
 
-Fixkosten zum Start: grob **30–110 $/Monat**. Bei einem Abo-Preis im Bereich
-weniger Euro pro Monat sind die Fixkosten nach etwa 15–40 zahlenden Nutzern
-gedeckt.
+Fixkosten zum Start: grob **30–110 $/Monat**. Ein Abo S bringt netto ca.
+2,14 €, ein Abo M ca. 3,57 € (B-09). Bei gemischten Stufen sind die Fixkosten
+nach etwa 15–40 zahlenden Nutzern gedeckt.
