@@ -1,9 +1,10 @@
 import 'dart:io';
 
+import 'package:path/path.dart' as p;
+
 extension FileExtensions on File {
   /// The backup's file name as shown in lists, see [backupDisplayName].
-  String get displayName =>
-      backupDisplayName(path.split(Platform.pathSeparator).last);
+  String get displayName => backupDisplayName(p.basename(path));
 
   String get sizeString {
     final bytes = lengthSync();

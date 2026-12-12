@@ -97,8 +97,7 @@ class BirdDocumentBuilder {
   static Future<Uint8List?> _photoBytes(Bird bird) async {
     final hash = bird.imagesResolved.firstOrNull?.hash;
     if (hash == null) return null;
-    final file = await ImageStore.get(hash);
-    return file?.readAsBytes();
+    return ImageStore.readBytes(hash);
   }
 
   // --- Steckbrief ---

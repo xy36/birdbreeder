@@ -7,6 +7,7 @@ import 'package:birdbreeder/features/backup/extensions/file_extensions.dart';
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_target.dart';
+import 'package:birdbreeder/services/platform/app_platform.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 
@@ -109,7 +110,7 @@ class _RestoreSheetState extends State<RestoreSheet> {
       );
     }
     // Only Android's SAF target reports noLocation; iOS lists with zero setup.
-    final canChooseFolder = Platform.isAndroid &&
+    final canChooseFolder = AppPlatform.isAndroid &&
         (await CloudBackupManager.availability()).reason ==
             CloudUnavailableReason.noLocation;
     return (

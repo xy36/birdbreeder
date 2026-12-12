@@ -57,6 +57,14 @@ void main() {
       expect(await ImageStore.get(hash), isNotNull);
     });
 
+    test('readBytes returns the stored bytes, or null for unknown hashes',
+        () async {
+      final hash = await ImageStore.put(bytes('content'));
+
+      expect(await ImageStore.readBytes(hash), bytes('content'));
+      expect(await ImageStore.readBytes('missing'), isNull);
+    });
+
     test('gc keeps referenced blobs and deletes orphans past the grace window',
         () async {
       final keep = await ImageStore.put(bytes('keep'));

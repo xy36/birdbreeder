@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -10,6 +9,7 @@ import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/models/bird/bird_filter.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
+import 'package:birdbreeder/services/platform/files/shareable_file.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/bird_tag.dart';
@@ -19,7 +19,6 @@ import 'package:birdbreeder/shared/widgets/inbreeding_details_sheet.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:flutter/rendering.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 /// Ancestor pedigree ("Stammbaum") of a focal bird.
@@ -341,10 +340,12 @@ Future<void> _shareTree(
   final image = await boundary.toImage(pixelRatio: 2.5);
   final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
   if (bytes == null) return;
-  final dir = await getTemporaryDirectory();
-  final file = File('${dir.path}/$filename.png');
-  await file.writeAsBytes(bytes.buffer.asUint8List());
-  await SharePlus.instance.share(ShareParams(files: [XFile(file.path)]));
+  final file = await createShareableFile(
+    bytes.buffer.asUint8List(),
+    name: '$filename.png',
+    mimeType: 'image/png',
+  );
+  await SharePlus.instance.share(ShareParams(files: [file]));
 }
 
 class _StatsStrip extends StatelessWidget {

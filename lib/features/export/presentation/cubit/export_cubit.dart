@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:birdbreeder/features/export/data/csv_exporter.dart';
@@ -19,6 +18,7 @@ import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.
 import 'package:bloc/bloc.dart';
 import 'package:bloc_presentation/bloc_presentation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:share_plus/share_plus.dart' show XFile;
 
 part 'export_cubit.freezed.dart';
 part 'export_state.dart';
@@ -55,10 +55,10 @@ class ExportCubit extends Cubit<ExportState>
         ExportFormat.pdf =>
           await _writePdf(request, preset, fileName, t, profile),
       };
-      final result = await ExportFileWriter.share(file, format);
+      final result = await ExportFileWriter.share(file);
       if (!ExportFileWriter.wasShared(result)) return;
 
-      emitPresentation(ExportCubitEvent.succeeded(file.uri.pathSegments.last));
+      emitPresentation(ExportCubitEvent.succeeded(file.name));
     } on Exception catch (e) {
       emitPresentation(ExportCubitEvent.failed(e.toString()));
     } finally {
@@ -82,10 +82,10 @@ class ExportCubit extends Cubit<ExportState>
         fileName: fileName,
         format: ExportFormat.pdf,
       );
-      final result = await ExportFileWriter.share(file, ExportFormat.pdf);
+      final result = await ExportFileWriter.share(file);
       if (!ExportFileWriter.wasShared(result)) return;
 
-      emitPresentation(ExportCubitEvent.succeeded(file.uri.pathSegments.last));
+      emitPresentation(ExportCubitEvent.succeeded(file.name));
     } on Exception catch (e) {
       emitPresentation(ExportCubitEvent.failed(e.toString()));
     } finally {
@@ -93,7 +93,7 @@ class ExportCubit extends Cubit<ExportState>
     }
   }
 
-  Future<File> _writeCsv<T>(
+  Future<XFile> _writeCsv<T>(
     ExportPreset<T> preset,
     ExportRequest<T> request,
     String fileName,
@@ -109,7 +109,7 @@ class ExportCubit extends Cubit<ExportState>
         format: ExportFormat.csv,
       );
 
-  Future<File> _writePdf<T>(
+  Future<XFile> _writePdf<T>(
     ExportRequest<T> request,
     ExportPreset<T> preset,
     String fileName,
@@ -150,8 +150,7 @@ class ExportCubit extends Cubit<ExportState>
     final hash = profile.logoHash;
     if (hash == null || hash.isEmpty) return null;
 
-    final file = await ImageStore.get(hash);
-    return file?.readAsBytes();
+    return ImageStore.readBytes(hash);
   }
 
   /// The contact flagged as the app user, source of the PDF letterhead.

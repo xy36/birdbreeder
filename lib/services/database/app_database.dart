@@ -1,10 +1,6 @@
-import 'dart:io';
-
 import 'package:birdbreeder/services/database/schema_versions.dart';
+import 'package:birdbreeder/services/platform/database/database_connection.dart';
 import 'package:drift/drift.dart';
-import 'package:drift/native.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 
 part 'app_database.g.dart';
 
@@ -305,7 +301,7 @@ class BirdColors extends Table {
   ],
 )
 class AppDatabase extends _$AppDatabase {
-  AppDatabase() : super(_openConnection());
+  AppDatabase() : super(openDatabaseConnection());
 
   /// Connects to an explicit executor. Used by migration tests.
   AppDatabase.forTesting(super.e);
@@ -363,11 +359,3 @@ class AppDatabase extends _$AppDatabase {
 //   7. fvm dart run drift_dev schema generate \
 //        drift_schemas/ test/migrations/generated/
 //   8. Add migrations test for N→M, fvm flutter test test/migrations.
-
-LazyDatabase _openConnection() {
-  return LazyDatabase(() async {
-    final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'birdbreeder.sqlite'));
-    return NativeDatabase.createInBackground(file);
-  });
-}

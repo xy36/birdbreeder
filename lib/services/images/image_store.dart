@@ -56,6 +56,15 @@ class ImageStore {
     return file.existsSync() ? file : null;
   }
 
+  /// The bytes of the blob for [hash], or null if it is not stored locally.
+  ///
+  /// Prefer this over [get] outside the backup: bytes work on every
+  /// platform, a [File] only natively.
+  static Future<Uint8List?> readBytes(String hash) async {
+    final file = await get(hash);
+    return file?.readAsBytes();
+  }
+
   static Future<bool> exists(String hash) async {
     final file = await _fileFor(hash);
     return file.existsSync();
