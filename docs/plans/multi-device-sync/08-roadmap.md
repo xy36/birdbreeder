@@ -60,7 +60,7 @@ Sync-Spezifische folgt in Phase 2.
 
 | Nr. | Arbeitspaket | Abnahme |
 |---|---|---|
-| 3.1 | Supabase `prod` (Pro), Migrationen für Verwaltungs- und Fachtabellen, RLS, Trigger, `link_workspace`/`get_my_workspace`, pgTAP-Tests, Schema-Vergleich Drift ↔ Postgres, CI/CD (Kapitel 04) | Tests in CI grün, `dev`/`prod` deployen automatisch |
+| 3.1 | Supabase `prod` (Free-Plan, B-66), Migrationen für Verwaltungs- und Fachtabellen, RLS, Trigger, `link_workspace`/`get_my_workspace`, pgTAP-Tests, Schema-Vergleich Drift ↔ Postgres, CI/CD (Kapitel 04) | Tests in CI grün, `dev`/`prod` deployen automatisch |
 | 3.2 | Auth: E-Mail/Passwort, Apple, Google. SMTP mit eigener Domain, Mailvorlagen in 6 Sprachen | Anmelden auf iOS, Android und im Web-Prototyp |
 | 3.3 | App: Onboarding-Wahl, Anmelden/Registrieren, Konto-Bereich, Abmelden mit Auswahl, Konto löschen (Edge Function `account-delete`), Datenexport, freezed-Klassen für die Server-Schnittstellen | Store-Anforderungen erfüllt (Konto löschen) |
 | 3.4 | Übergaben serverseitig: RPC `create/accept/revoke/list/ack_transfer`, Storage-Bucket `transfers` mit RLS, Edge Function `transfer-public`, Rate-Limits | pgTAP- und Deno-Tests |
@@ -71,6 +71,7 @@ Sync-Spezifische folgt in Phase 2.
 | 3.9 | Sentry für App und Funktionen | Fehler kommen an |
 | 3.10 | DNS geklärt (B-80), Cloudflare Pages für Webseite, Mail-DNS (SPF/DKIM/DMARC) | Mails kommen nicht im Spam an |
 | 3.11 | `server.yml` und `deploy.yml` (Kapitel 09/10), Codemagic-Flavors mit Server-Schlüsseln | Release-Tag deployt Server, Web und startet Codemagic |
+| 3.12 | Eigener Backup-Export (B-57, B-66): nächtlicher `pg_dump` + Storage-Kopie per GitHub Action in einen getrennten EU-Speicher, verschlüsselt, nie als Actions-Artefakt (das Repository ist öffentlich); Wiederherstellung dokumentiert | Wiederherstellungstest in `dev` vor R3 |
 
 ## Gate G2: Bereit zum Verkaufen (vor Phase 4)
 
@@ -91,7 +92,7 @@ Sync-Spezifische folgt in Phase 2.
 | 4.5 | RevenueCat: Produkte in beiden Stores, Offerings, Paywall, Käufe wiederherstellen, Webhook-Funktion | Testkäufe (Sandbox) setzen den Plan korrekt |
 | 4.6 | Übergabe mit Sync: Import in der App, danach Upload über den Sync inklusive Bilder | Die angenommene Übergabe ist wenige Sekunden später auf allen Geräten des Käufers |
 | 4.7 | Zeitpläne (`pg_cron`): Kulanz/Pause, Abo-Ende, Lösch-Erinnerungen über `send-mail`, Löschung nach 12 Monaten, `storage-cleanup` | pgTAP-Tests mit verschobener Zeit |
-| 4.8 | Mindestversion, Backups (eigener Export: nächtlich bis zum Pro-Wechsel, danach wöchentlich, B-66), Alarme, Runbook | Wiederherstellungstest in `dev` |
+| 4.8 | Mindestversion, Alarme, Runbook; Backup-Export (aus 3.12) auf Bilder der Beta prüfen | Wiederherstellungstest in `dev` |
 | 4.9 | Geschlossene Beta (TestFlight / Play Testing) mit 10–30 Züchtern und echten Beständen | Exit-Kriterien G3 |
 
 ## Gate G3: Beta-Ende
@@ -101,7 +102,7 @@ Sync-Spezifische folgt in Phase 2.
   nach Offline-Bearbeitung auf zwei Geräten. Danach sind die Daten gleich.
 - Kauf, Kündigung, Downgrade, Wiederherstellen auf iOS und Android getestet.
 - Supportaufkommen ist handhabbar.
-- `prod` auf Supabase Pro umgestellt, tägliche Backups aktiv (B-66).
+- `prod` auf Supabase Pro umgestellt, tägliche Backups aktiv, eigener Export auf wöchentlich umgestellt (B-66).
 
 ## Phase 5: Web-App (≈ 15–20 PT) → Release R5
 

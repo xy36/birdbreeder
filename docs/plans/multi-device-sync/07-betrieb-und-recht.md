@@ -82,7 +82,7 @@ mehrsprachig, mindestens DE/EN.
 | Fehlerberichte | Sentry (EU) für App, Web-App, Edge Functions (B-55) |
 | Überwachung | Supabase-Dashboard und -Logs, PowerSync-Dashboard, externer Uptime-Check für `<domain>`, `app.<domain>` und eine Health-Funktion |
 | Alarme | Mail bei Fehlerspitzen, fehlgeschlagenen Webhooks, Speicher > 80 % des Plans |
-| Backups | Tägliche Supabase-Backups (Pro) und ein wöchentlicher `pg_dump` + Storage-Kopie in einen getrennten EU-Speicher per GitHub Action. Wiederherstellung einmal pro Quartal in `dev` testen (B-57). |
+| Backups | Ab R3 ein eigener `pg_dump` + Storage-Kopie in einen getrennten EU-Speicher per GitHub Action, verschlüsselt: nächtlich, solange `prod` im Free-Plan ist, danach wöchentlich zusätzlich zu den täglichen Supabase-Backups (Pro). Wiederherstellung einmal pro Quartal in `dev` testen (B-57). |
 | Mindestversion | `app_config.min_version` pro Plattform, um alte Apps vom Sync auszuschließen, wenn das Schema es erfordert |
 | Notfall-Runbook | Kurze Anleitungen: Supabase down, Sync-Fehler, Webhook-Ausfall, Wiederherstellung, Schlüssel austauschen |
 | Support | `support@<domain>`, FAQ, in der App „Problem melden“ mit App-Version, Gerät und Sync-Status (ohne Inhalte) |
