@@ -88,7 +88,7 @@ auf Kontakte; „eigener Vogel“ heißt: Besitzer ist dieser Kontakt.
 | B-39a | Annahme (ersetzt B-39) | Die App des Käufers importiert die Übergabe **immer selbst**, mit und ohne Sync, auch im Web. Mit Sync lädt der Sync die importierten Daten und Bilder danach hoch, andere Geräte haben sie wenige Sekunden später. Die Import-Logik gibt es nur einmal, in Dart. | beschlossen | 12.12.2026 |
 | B-38b | Verkäufer beim Käufer | Das Paket enthält Name und Züchternummer aus dem Profil des Verkäufers. In der Import-Vorschau wird daraus ein neuer Kontakt oder ein vorhandener zugeordnet (Vorschlag über Züchternummer, dann Name). Am Vogel: `owner` = eigener Kontakt, `bought_from` = Verkäufer, `bought_at`/`bought_price` aus der Übergabe, `breeder` = Verkäufer, wenn er der Züchter ist, sonst Züchtername nur als Text (`origin_breeder`). Züchter der Ahnen nur als Text, keine Kontakte. | beschlossen | 12.12.2026 |
 | B-38c | Käufer beim Verkäufer | Beim Annehmen ist „Meinen Namen und meine Züchternummer an den Verkäufer senden“ vorausgewählt und abwählbar. Die Verkäufer-App legt daraus einen Kontakt an bzw. ordnet zu und setzt `sold_to`, `sold_at`, `final_price`. Ohne Freigabe bleibt `sold_to` leer. | beschlossen | 12.12.2026 |
-| B-38a | Status beim Verkäufer (präzisiert B-38) | Die App des Verkäufers erkennt angenommene Übergaben (beim Start, beim Sync und beim Öffnen von „Meine Übergaben“) und setzt den Vogel auf „verkauft/abgegeben“. Die Einnahme wird vorgeschlagen. Der Server schreibt nie in den Bestand des Verkäufers. | vorgeschlagen | 12.12.2026 |
+| B-38a | Status beim Verkäufer (präzisiert B-38) | Die App des Verkäufers erkennt angenommene Übergaben (beim Start, beim Sync und beim Öffnen von „Meine Übergaben“) und setzt den Vogel auf „verkauft/abgegeben“. Die Einnahme wird vorgeschlagen. Der Server schreibt nie in den Bestand des Verkäufers. | beschlossen | 12.12.2026 |
 
 ## Web
 
@@ -120,10 +120,10 @@ auf Kontakte; „eigener Vogel“ heißt: Besitzer ist dieser Kontakt.
 | B-59 | Support und Administration | Zum Start kein eigenes Admin-Tool: Supabase-Dashboard, RevenueCat-Dashboard (Gratis-Abos als Promotional Entitlement) und dokumentierte SQL-Abfragen im Repository. | beschlossen | 12.12.2026 |
 | B-60 | Schema doppelt | Drift bleibt das Schema der App, die Server-Tabellen entstehen als handgeschriebene SQL-Migrationen. Ein CI-Test vergleicht Tabellen, Spalten und Typen beider Seiten und schlägt bei Abweichungen fehl. | beschlossen | 12.12.2026 |
 | B-61 | Sprache und Ort der Server-Logik | Alles läuft in Supabase, ohne Zusatzdienst: Regeln, Trigger, Statuswechsel und Zeitpläne als SQL in Postgres; wenige kleine Edge Functions in TypeScript nur für Dinge, die SQL nicht kann (Webhook, Mails, Konto löschen, öffentliche Übergabe-Vorschau/Download). Fachlogik bleibt in Dart in der App. Kein .NET-Dienst: Er würde einen zweiten Anbieter und eine eigene Pipeline bedeuten, und das Kriterium „einfach, ohne Zusatzkosten“ ist entscheidend. | beschlossen | 12.12.2026 |
-| B-62 | Versionierung der Server-Schnittstellen | Abwärtskompatible Änderungen sind erlaubt. Brechende Änderungen bekommen einen neuen Namen (`accept_transfer_v2`). Der alte bleibt, bis die Mindestversion angehoben ist. | vorgeschlagen | 12.12.2026 |
-| B-63 | Zeitstempel für den Sync | Sync-relevante Zeitstempel (`updated`, `created`, `deleted`) werden in Millisekunden gespeichert, nicht wie heute in Sekunden. Feste Typ-Zuordnung zwischen Drift und Postgres (Kapitel 03). | vorgeschlagen | 12.12.2026 |
-| B-64 | Rate-Limits | Eigener Zähler in Postgres (Tabelle `rate_limits` + Funktion `check_rate_limit`) für öffentliche und teure Aufrufe. | vorgeschlagen | 12.12.2026 |
-| B-65 | Zeitpläne und Mails | `pg_cron` plant die Jobs. Reine Datenjobs laufen als SQL, für Mails ruft `pg_net` die Edge Function `send-mail` auf, die über die API des Mail-Anbieters verschickt. Mailvorlagen in 6 Sprachen. | vorgeschlagen | 12.12.2026 |
+| B-62 | Versionierung der Server-Schnittstellen | Abwärtskompatible Änderungen sind erlaubt. Brechende Änderungen bekommen einen neuen Namen (`accept_transfer_v2`). Der alte bleibt, bis die Mindestversion angehoben ist. | beschlossen | 12.12.2026 |
+| B-63 | Zeitstempel für den Sync | Sync-relevante Zeitstempel (`updated`, `created`, `deleted`) werden in Millisekunden gespeichert, nicht wie heute in Sekunden. Feste Typ-Zuordnung zwischen Drift und Postgres (Kapitel 03). | beschlossen | 12.12.2026 |
+| B-64 | Rate-Limits | Eigener Zähler in Postgres (Tabelle `rate_limits` + Funktion `check_rate_limit`) für öffentliche und teure Aufrufe. | beschlossen | 12.12.2026 |
+| B-65 | Zeitpläne und Mails | `pg_cron` plant die Jobs. Reine Datenjobs laufen als SQL, für Mails ruft `pg_net` die Edge Function `send-mail` auf, die über die API des Mail-Anbieters verschickt. Mailvorlagen in 6 Sprachen. | beschlossen | 12.12.2026 |
 
 ## Tests und Auslieferung
 
@@ -133,21 +133,21 @@ auf Kontakte; „eigener Vogel“ heißt: Besitzer ist dieser Kontakt.
 | B-71 | Öffentliches Repository | Das Repository bleibt öffentlich, auch mit Server-Code. Keine Secrets im Repo, Secret Scanning und Push Protection sind aktiv. Die Sicherheit kommt aus RLS und Server-Prüfungen. | beschlossen | 12.12.2026 |
 | B-72 | CI und Builds | GitHub Actions prüft jeden Pull Request (Tests, Server, Web) und deployt Server und Web. Codemagic baut weiterhin die iOS- und Android-Releases, neu mit Flavors und Server-Schlüsseln als Umgebungsvariablen. | beschlossen | 12.12.2026 |
 | B-73 | Release-Kopplung | Ein Release-Tag mit gleicher Versionsnummer für Server, Web und Apps. Reihenfolge: Server → Web → Apps (nach Store-Prüfung). Hotfixes nur fürs Web sind erlaubt. | beschlossen | 12.12.2026 |
-| B-74 | Testebenen | Testebenen und PR-Pflichtprüfungen wie in Kapitel 09. Mindestens 80 % Abdeckung in Sync, Übergabe, Berechtigungen, Repositories und Migrationen. Branch-Schutz auf `main`. | vorgeschlagen | 12.12.2026 |
-| B-75 | Sync-Konvergenz-Test | Simulierte Geräte mit zufälligen, reproduzierbaren Abfolgen gegen die lokale Supabase-Instanz: 50 Läufe pro PR, 5.000 nachts. | vorgeschlagen | 12.12.2026 |
-| B-76 | Beta-Umgebung | Die Beta läuft gegen `prod`. Sandbox-Käufe gelten während der Beta, danach werden sie per Schalter ignoriert. | vorgeschlagen | 12.12.2026 |
+| B-74 | Testebenen | Testebenen und PR-Pflichtprüfungen wie in Kapitel 09. Mindestens 80 % Abdeckung in Sync, Übergabe, Berechtigungen, Repositories und Migrationen. Branch-Schutz auf `main`. | beschlossen | 12.12.2026 |
+| B-75 | Sync-Konvergenz-Test | Simulierte Geräte mit zufälligen, reproduzierbaren Abfolgen gegen die lokale Supabase-Instanz: 50 Läufe pro PR, 5.000 nachts. | beschlossen | 12.12.2026 |
+| B-76 | Beta-Umgebung | Die Beta läuft gegen `prod`. Sandbox-Käufe gelten während der Beta, danach werden sie per Schalter ignoriert. | beschlossen | 12.12.2026 |
 
 ## Web-Betrieb
 
 | Nr. | Thema | Beschluss | Status | Datum |
 |---|---|---|---|---|
-| B-80 | DNS der Domain | Noch offen, wo die DNS verwaltet wird. Empfehlung: Nameserver zu Cloudflare. Frist: vor Phase 3. | offen | – |
-| B-81 | Schriften und Render-Engine lokal | Google Fonts kommen als Assets in die App, das Nachladen ist aus (App und Web). Flutter Web wird ohne Google-CDN gebaut. | vorgeschlagen | 12.12.2026 |
-| B-82 | Updates im Browser | Banner „Neue Version verfügbar“. Unter der Mindestversion ist Neu laden Pflicht, vorher werden ausstehende Uploads übertragen. Kein Offline-Service-Worker. | vorgeschlagen | 12.12.2026 |
-| B-83 | Mehrere Tabs | Absprache über `BroadcastChannel`: Eine neuere Version lässt ältere Tabs neu laden, bevor das lokale Schema migriert. | vorgeschlagen | 12.12.2026 |
-| B-84 | Rollback | Web über Cloudflare-Deployments. Lokale Daten im Browser werden bei Schema-Konflikt zurückgesetzt und neu synchronisiert. Server-Migrationen sind nur additiv, Fehler werden vorwärts korrigiert. | vorgeschlagen | 12.12.2026 |
-| B-85 | Sicherheits-Header | Strenge CSP ohne fremde Quellen, HSTS und weitere Header wie in Kapitel 10. Kein Cookie-Banner nötig. | vorgeschlagen | 12.12.2026 |
-| B-86 | Web-Umgebungen | Vorschau pro PR und `dev` gegen Supabase `dev`, `prod` nur per Release-Tag. | vorgeschlagen | 12.12.2026 |
+| B-80 | DNS der Domain | Die Domain bleibt bei checkdomain registriert. Die Nameserver werden dort auf Cloudflare (Free-Plan) umgestellt; die DNS wird danach nur noch bei Cloudflare gepflegt. Die Domain ist heute ungenutzt (keine Mails, keine Webseite), der Umzug ist daher ohne Risiko. | beschlossen | 12.12.2026 |
+| B-81 | Schriften und Render-Engine lokal | Google Fonts kommen als Assets in die App, das Nachladen ist aus (App und Web). Flutter Web wird ohne Google-CDN gebaut. | beschlossen | 12.12.2026 |
+| B-82 | Updates im Browser | Banner „Neue Version verfügbar“. Unter der Mindestversion ist Neu laden Pflicht, vorher werden ausstehende Uploads übertragen. Kein Offline-Service-Worker. | beschlossen | 12.12.2026 |
+| B-83 | Mehrere Tabs | Absprache über `BroadcastChannel`: Eine neuere Version lässt ältere Tabs neu laden, bevor das lokale Schema migriert. | beschlossen | 12.12.2026 |
+| B-84 | Rollback | Web über Cloudflare-Deployments. Lokale Daten im Browser werden bei Schema-Konflikt zurückgesetzt und neu synchronisiert. Server-Migrationen sind nur additiv, Fehler werden vorwärts korrigiert. | beschlossen | 12.12.2026 |
+| B-85 | Sicherheits-Header | Strenge CSP ohne fremde Quellen, HSTS und weitere Header wie in Kapitel 10. Kein Cookie-Banner nötig. | beschlossen | 12.12.2026 |
+| B-86 | Web-Umgebungen | Vorschau pro PR und `dev` gegen Supabase `dev`, `prod` nur per Release-Tag. | beschlossen | 12.12.2026 |
 
 ## Offene Punkte mit Frist
 
@@ -156,4 +156,3 @@ auf Kontakte; „eigener Vogel“ heißt: Besitzer ist dieser Kontakt.
 | G1: Go/No-Go eigener Sync (B-15a) | Ende Phase 0 |
 | Gewerbeanmeldung, steuerliche Einordnung (Kleinunternehmer?) | vor Phase 4 (Gate G2) |
 | Rechtstexte (Impressum, Datenschutz, AGB) | vor Phase 3 (erste Server-Daten) |
-| B-80 DNS der Domain | vor Phase 3 |

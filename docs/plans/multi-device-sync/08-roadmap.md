@@ -69,7 +69,7 @@ Sync-Spezifische folgt in Phase 2.
 | 3.7 | Deep Links in der App (`app_links`, Associated Domains, App Links) | iOS und Android öffnen `/t/<code>` in der App |
 | 3.8 | Rechtstexte online, Datenschutz-Angaben in den Stores aktualisiert | vor dem Release |
 | 3.9 | Sentry für App und Funktionen | Fehler kommen an |
-| 3.10 | DNS geklärt (B-80), Cloudflare Pages für Webseite, Mail-DNS (SPF/DKIM/DMARC) | Mails kommen nicht im Spam an |
+| 3.10 | DNS zu Cloudflare (B-80, Schritte in Kapitel 10), Cloudflare Pages für Webseite, Mail-DNS (SPF/DKIM/DMARC) | Mails kommen nicht im Spam an |
 | 3.11 | `server.yml` und `deploy.yml` (Kapitel 09/10), Codemagic-Flavors mit Server-Schlüsseln | Release-Tag deployt Server, Web und startet Codemagic |
 | 3.12 | Eigener Backup-Export (B-57, B-66): nächtlicher `pg_dump` + Storage-Kopie per GitHub Action in einen getrennten EU-Speicher, verschlüsselt, nie als Actions-Artefakt (das Repository ist öffentlich); Wiederherstellung dokumentiert | Wiederherstellungstest in `dev` vor R3 |
 

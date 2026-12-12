@@ -133,16 +133,27 @@ Header für `app.<domain>` (in `_headers` bei Cloudflare Pages):
   - Server nicht erreichbar: Die App bleibt lesbar mit dem lokalen Stand,
     Banner „offline“.
 
-## DNS und Domain (B-80, offen)
+## DNS und Domain (B-80)
 
-Wo die DNS der Domain verwaltet wird, ist noch offen. Frist: vor Phase 3.
+Die Domain ist bei **checkdomain** registriert und bleibt dort. Die DNS zieht zu
+**Cloudflare** (Free-Plan). Weil die Domain heute ungenutzt ist, gibt es keine
+Einträge, die übernommen werden müssen.
 
-| Variante | Folge |
-|---|---|
-| DNS zu Cloudflare (Nameserver umstellen, Domain bleibt beim Registrar) | Webseite auf `<domain>` und `www`, Web-App auf `app.<domain>`, alles an einem Ort, kostenlos |
-| DNS bleibt beim jetzigen Anbieter | Webseite auf `www.<domain>` (CNAME), `<domain>` leitet beim Anbieter auf `www` um. `app.<domain>` per CNAME. Universal Links dann auf `www.<domain>/t/…`. |
+1. Bei Cloudflare die Domain hinzufügen (Free-Plan). Cloudflare nennt zwei
+   Nameserver.
+2. Bei checkdomain im Kundenbereich unter der Domain „Externe Nameserver“
+   eintragen. Falls DNSSEC aktiv ist, vorher dort abschalten.
+3. Warten, bis Cloudflare die Domain als aktiv meldet (meist wenige Stunden,
+   höchstens 48).
+4. Bei Cloudflare DNSSEC einschalten und den DS-Eintrag bei checkdomain
+   hinterlegen.
+5. Einträge anlegen: `<domain>` und `www` → Cloudflare Pages (Webseite),
+   `app` → Cloudflare Pages (Web-App), Mail-Einträge (unten).
 
-Zusätzlich nötig, egal welche Variante:
+Ergebnis: Webseite auf `<domain>` (mit `www` als Weiterleitung), Web-App auf
+`app.<domain>`, alles an einem Ort.
+
+Zusätzlich nötig:
 
 - DNS-Einträge für den Mailversand (SPF, DKIM, DMARC) für `noreply@<domain>`.
 - Der Supabase-Auth-Absender wird verifiziert.
