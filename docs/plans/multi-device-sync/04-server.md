@@ -296,6 +296,9 @@ eines fremden Bestands sehen oder ändern.
   - Warum ist der Sync pausiert?
   - Offene Übergaben eines Nutzers
   - Plan manuell setzen (nur als Ausnahme, sonst über RevenueCat)
+  - `fremdbesitz.sql` (B-28): Bestände mit auffällig vielen lebenden Vögeln
+    bei fremden Besitzern, die trotzdem Bruten oder Gesundheitseinträge
+    bekommen. Nur lesend, keine Sperre; monatlich ansehen.
 - Jede schreibende Admin-Abfrage steht in einer Transaktion und hat einen
   Kommentar „wann verwenden“.
 
