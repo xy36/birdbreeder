@@ -90,9 +90,15 @@ mehrsprachig, mindestens DE/EN.
 
 ## Laufende Kosten (Größenordnung, vor dem Start prüfen)
 
+Free-Plan von Supabase (Stand Dezember 2026, vor Nutzung prüfen): 500 MB
+Datenbank, 1 GB Dateispeicher, 5 GB Traffic, keine Backups, Pausierung nach
+einer Woche ohne Zugriffe. Für Entwicklung, R3 und eine kleine Beta reicht das;
+die Pausierung betrifft ein Projekt mit echten Nutzern praktisch nicht, `dev`
+wird bei Bedarf im Dashboard wieder gestartet.
+
 | Posten | Start | Bemerkung |
 |---|---|---|
-| Supabase Pro (`prod`) | ca. 25 $/Monat | inkl. Kontingent für Datenbank, Speicher, Traffic |
+| Supabase `prod` | 0, ab R5 ca. 25 $/Monat | Free-Plan bis zum öffentlichen Abo-Start, dann Pro (B-66). Pro enthält u. a. 8 GB Datenbank, 100 GB Dateispeicher, tägliche Backups |
 | Supabase `dev` | 0 | Free-Plan |
 | PowerSync | 0 bis ca. 49 $/Monat | Gratisstufe, danach Pro. Nur falls G1 = PowerSync |
 | RevenueCat | 0 bis zu einem Umsatz-Freibetrag, danach ca. 1 % | |
@@ -105,6 +111,6 @@ mehrsprachig, mindestens DE/EN.
 | Rechtstexte | ca. 5–15 €/Monat | Rechtstext-Dienst |
 | Domain | vorhanden | |
 
-Fixkosten zum Start: grob **30–110 $/Monat**. Ein Abo S bringt netto ca.
+Bis R4 (Beta) liegen die Fixkosten fast bei null. Ab dem öffentlichen Start (R5) grob **30–110 $/Monat**. Ein Abo S bringt netto ca.
 2,14 €, ein Abo M ca. 3,57 € (B-09). Bei gemischten Stufen sind die Fixkosten
 nach etwa 15–40 zahlenden Nutzern gedeckt.

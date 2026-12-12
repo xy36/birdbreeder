@@ -53,7 +53,7 @@ tool/schema_check/            CI-Vergleich Drift ↔ Postgres (B-60)
 |---|---|---|
 | lokal | `supabase start` (Docker), `supabase functions serve`, für Entwicklung und Tests | – |
 | `dev` | gemeinsame Entwicklung, TestFlight/interne Tests | Free |
-| `prod` | Live | Pro (tägliche Backups, kein Pausieren bei Inaktivität) |
+| `prod` | Live | Free bis R4, Pro ab R5 (tägliche Backups, kein Pausieren bei Inaktivität), B-66 |
 
 - Die App bekommt URL und öffentlichen Schlüssel (anon key) pro Flavor über
   `AppConfig`/`RuntimeAppConfig` (`main_development.dart` gibt es schon,

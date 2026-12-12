@@ -91,7 +91,7 @@ Sync-Spezifische folgt in Phase 2.
 | 4.5 | RevenueCat: Produkte in beiden Stores, Offerings, Paywall, Käufe wiederherstellen, Webhook-Funktion | Testkäufe (Sandbox) setzen den Plan korrekt |
 | 4.6 | Übergabe mit Sync: Import in der App, danach Upload über den Sync inklusive Bilder | Die angenommene Übergabe ist wenige Sekunden später auf allen Geräten des Käufers |
 | 4.7 | Zeitpläne (`pg_cron`): Kulanz/Pause, Abo-Ende, Lösch-Erinnerungen über `send-mail`, Löschung nach 12 Monaten, `storage-cleanup` | pgTAP-Tests mit verschobener Zeit |
-| 4.8 | Mindestversion, Backups (wöchentlicher Export), Alarme, Runbook | Wiederherstellungstest in `dev` |
+| 4.8 | Mindestversion, Backups (eigener Export: nächtlich bis zum Pro-Wechsel, danach wöchentlich, B-66), Alarme, Runbook | Wiederherstellungstest in `dev` |
 | 4.9 | Geschlossene Beta (TestFlight / Play Testing) mit 10–30 Züchtern und echten Beständen | Exit-Kriterien G3 |
 
 ## Gate G3: Beta-Ende
@@ -101,6 +101,7 @@ Sync-Spezifische folgt in Phase 2.
   nach Offline-Bearbeitung auf zwei Geräten. Danach sind die Daten gleich.
 - Kauf, Kündigung, Downgrade, Wiederherstellen auf iOS und Android getestet.
 - Supportaufkommen ist handhabbar.
+- `prod` auf Supabase Pro umgestellt, tägliche Backups aktiv (B-66).
 
 ## Phase 5: Web-App (≈ 15–20 PT) → Release R5
 

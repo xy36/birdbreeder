@@ -93,6 +93,7 @@ ersetzt („ersetzt B-xx“). Alte Einträge werden nicht gelöscht.
 | B-55 | Fehlerberichte | Sentry (EU-Region) für App, Web und Edge Functions. | beschlossen | 12.12.2026 |
 | B-56 | Analytics | Kein Tracking in der App. Auf der Webseite höchstens eine cookielose, aggregierte Statistik. | beschlossen | 12.12.2026 |
 | B-57 | Datenbank-Backups | Tägliche Supabase-Backups (Pro-Plan) plus wöchentlicher eigener Export in einen getrennten EU-Speicher. Wiederherstellung einmal pro Quartal testen. | beschlossen | 12.12.2026 |
+| B-66 | Supabase-Tarif | `dev` bleibt dauerhaft im Free-Plan. `prod` startet ebenfalls im Free-Plan (R3 Konto/Übergaben, R4 Beta) und wechselt vor dem öffentlichen Abo-Start (R5, Gate G3) auf Pro (ca. 25 $/Monat). Bis dahin ersetzt ein nächtlicher eigener Export die fehlenden Supabase-Backups (B-57). Bilder bleiben in Supabase Storage, kein externer S3-Speicher. | beschlossen | 12.12.2026 |
 | B-58 | Push | Firebase Cloud Messaging für Android und iOS, ab Phase 6. | beschlossen | 12.12.2026 |
 | B-59 | Support und Administration | Zum Start kein eigenes Admin-Tool: Supabase-Dashboard, RevenueCat-Dashboard (Gratis-Abos als Promotional Entitlement) und dokumentierte SQL-Abfragen im Repository. | beschlossen | 12.12.2026 |
 | B-60 | Schema doppelt | Drift bleibt das Schema der App, die Server-Tabellen entstehen als handgeschriebene SQL-Migrationen. Ein CI-Test vergleicht Tabellen, Spalten und Typen beider Seiten und schlägt bei Abweichungen fehl. | beschlossen | 12.12.2026 |
