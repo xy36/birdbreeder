@@ -1,0 +1,110 @@
+# 07 Betrieb und Recht
+
+> Dieses Kapitel ist eine Planungs-Checkliste, keine Rechtsberatung. Steuer-
+> und Rechtsfragen vor dem Abo-Start mit einer Steuerberatung bzw. einem
+> Rechtstext-Dienst klären.
+
+## Gewerbe und Steuern (B-52)
+
+- Vor dem Abo-Start (Gate G2): Gewerbe anmelden, steuerliche Einordnung klären
+  (Kleinunternehmerregelung ja/nein), Fragebogen zur steuerlichen Erfassung.
+- **Verkäufer sind Apple, Google und Paddle** (B-51). Sie führen die
+  Umsatzsteuer gegenüber den Kunden ab und zahlen netto aus. Das vereinfacht die
+  Buchhaltung deutlich.
+- Apple Small Business Program und Google-Regelung für 15 % beantragen.
+- Bankkonto bzw. Auszahlungsdaten in App Store Connect, Play Console, Paddle.
+
+## Rechtstexte
+
+Vor Phase 3 (erste personenbezogene Daten auf dem Server) braucht es:
+
+| Text | Wo |
+|---|---|
+| Impressum | Webseite, App (Konto-Bereich) |
+| Datenschutzerklärung | Webseite, App, Store-Einträge |
+| AGB / Nutzungsbedingungen | Webseite, App, Paywall |
+| Widerrufshinweise | Webseite. Für Käufe gelten die Regeln von Apple/Google/Paddle als Verkäufer. |
+
+Am einfachsten über einen Rechtstext-Dienst mit Update-Service. Die Texte sind
+mehrsprachig, mindestens DE/EN.
+
+## Datenschutz (DSGVO)
+
+- **Anbieter und Verträge zur Auftragsverarbeitung:**
+
+  | Anbieter | Zweck | Region |
+  |---|---|---|
+  | Supabase | Datenbank, Auth, Storage, Funktionen | EU (Frankfurt) |
+  | PowerSync (falls G1) | Sync | EU-Region wählen |
+  | RevenueCat | Abo-Verwaltung | USA (DPF/SCC) |
+  | Paddle | Zahlung im Web (eigener Verantwortlicher als Verkäufer) | UK/EU |
+  | Sentry | Fehlerberichte | EU-Region |
+  | Cloudflare | Hosting Webseite/Web-App | weltweit (DPF/SCC) |
+  | SMTP-Anbieter | Auth-Mails | EU |
+  | Google (FCM, Phase 6) | Push | USA (DPF/SCC) |
+
+- **Verzeichnis der Verarbeitungstätigkeiten** und technische und
+  organisatorische Maßnahmen (TOMs) dokumentieren, als kurzes Dokument im
+  privaten Bereich.
+- **Datensparsamkeit:**
+  - Profil nur mit Anzeigename und E-Mail.
+  - Kein Tracking in der App (B-56).
+  - Sentry ohne IP-Adressen und ohne Inhalte, nur technische Daten.
+- **Betroffenenrechte:**
+  - Datenexport in App und Web (`data-export`).
+  - Konto löschen in App und Web (`account-delete`).
+  - Berichtigung direkt in der App.
+- **Kontakte des Züchters** (Käufer, Verkäufer) sind Daten Dritter. Der Nutzer
+  ist dafür verantwortlich, wir verarbeiten sie im Auftrag. Das gehört in die
+  AGB/Datenschutzerklärung.
+- **Fristen:** Server-Bestand 12 Monate nach Abo-Ende (B-05). Übergabe-Pakete
+  7 Tage. Logs und Fehlerberichte 30–90 Tage.
+
+## Store-Regeln
+
+- **Apple:**
+  - Sign in with Apple, weil Google-Login angeboten wird.
+  - Konto löschen in der App.
+  - Käufe wiederherstellen.
+  - Pflichtangaben in der Paywall (Preis, Laufzeit, automatische Verlängerung,
+    AGB-/Datenschutz-Link).
+  - Datenschutz-Angaben (Privacy Nutrition Label), Privacy Manifest.
+  - Keine Hinweise auf günstigere Web-Käufe in der App, sofern das für den
+    jeweiligen Markt nicht ausdrücklich erlaubt ist.
+- **Google:** Formular zur Datensicherheit, Konto löschen per In-App-Funktion
+  **und** Web-Link, Play Billing für digitale Abos.
+- **Associated Domains / App Links** für `<domain>`.
+
+## Betrieb
+
+| Thema | Umsetzung |
+|---|---|
+| Fehlerberichte | Sentry (EU) für App, Web-App, Edge Functions (B-55) |
+| Überwachung | Supabase-Dashboard und -Logs, PowerSync-Dashboard, externer Uptime-Check für `<domain>`, `app.<domain>` und eine Health-Funktion |
+| Alarme | Mail bei Fehlerspitzen, fehlgeschlagenen Webhooks, Speicher > 80 % des Plans |
+| Backups | Tägliche Supabase-Backups (Pro) und ein wöchentlicher `pg_dump` + Storage-Kopie in einen getrennten EU-Speicher per GitHub Action. Wiederherstellung einmal pro Quartal in `dev` testen (B-57). |
+| Mindestversion | `app_config.min_version` pro Plattform, um alte Apps vom Sync auszuschließen, wenn das Schema es erfordert |
+| Notfall-Runbook | Kurze Anleitungen: Supabase down, Sync-Fehler, Webhook-Ausfall, Wiederherstellung, Schlüssel austauschen |
+| Support | `support@<domain>`, FAQ, in der App „Problem melden“ mit App-Version, Gerät und Sync-Status (ohne Inhalte) |
+| Sicherheit | Service-Role-Schlüssel nur serverseitig, Secrets in GitHub Environments, RLS-Tests in CI, Rate-Limits auf öffentlichen Funktionen, Abhängigkeiten aktualisieren (Dependabot) |
+
+## Laufende Kosten (Größenordnung, vor dem Start prüfen)
+
+| Posten | Start | Bemerkung |
+|---|---|---|
+| Supabase Pro (`prod`) | ca. 25 $/Monat | inkl. Kontingent für Datenbank, Speicher, Traffic |
+| Supabase `dev` | 0 | Free-Plan |
+| PowerSync | 0 bis ca. 49 $/Monat | Gratisstufe, danach Pro. Nur falls G1 = PowerSync |
+| RevenueCat | 0 bis zu einem Umsatz-Freibetrag, danach ca. 1 % | |
+| Paddle | ca. 5 % + 0,50 $ pro Web-Transaktion | |
+| Apple / Google Store-Anteil | 15 % (Small Business / Abos) | |
+| Apple Developer | 99 $/Jahr | entfällt, falls schon vorhanden |
+| Cloudflare Pages | 0 | |
+| Sentry | 0 (Developer-Plan) | |
+| SMTP | 0–15 €/Monat | je nach Volumen |
+| Rechtstexte | ca. 5–15 €/Monat | Rechtstext-Dienst |
+| Domain | vorhanden | |
+
+Fixkosten zum Start: grob **30–110 $/Monat**. Bei einem Abo-Preis im Bereich
+weniger Euro pro Monat sind die Fixkosten nach etwa 15–40 zahlenden Nutzern
+gedeckt.

@@ -1,0 +1,98 @@
+# Beschlussprotokoll
+
+Gehört zum [Plan Mehrgeräte-Nutzung, Server-Sync und Web](README.md).
+
+Status:
+
+- **beschlossen**: Mit dem Product Owner abgestimmt.
+- **vorgeschlagen**: Empfehlung aus der Planung, gilt bis zum Widerspruch.
+  Wird vor der betroffenen Phase bestätigt.
+- **offen**: Muss noch entschieden werden, mit Frist.
+
+Änderungen an beschlossenen Punkten bekommen einen neuen Eintrag, der den alten
+ersetzt („ersetzt B-xx“). Alte Einträge werden nicht gelöscht.
+
+## Produkt und Preise
+
+| Nr. | Thema | Beschluss | Status | Datum |
+|---|---|---|---|---|
+| B-01 | Lokale Nutzung | Bleibt kostenlos und unbegrenzt, ohne Konto, mit allen heutigen Funktionen. | beschlossen | 08.12.2026 |
+| B-02 | Bezahlmodell | Server-Funktionen (Sync, Web, Server-Backup, Push) kosten. Abo mit Stufen S/M/L nach aktiven Vögeln. | beschlossen | 08.12.2026 |
+| B-03 | Kostenloses Konto | Konto gratis, inklusive Übergaben **und** einem kleinen Sync-Kontingent: bis 10 aktive Vögel, 1 Bild pro Vogel. | beschlossen | 12.12.2026 |
+| B-04 | Bildmenge | Die Bildmenge wird pro Stufe begrenzt, um die Datenmenge im Rahmen zu halten (siehe B-21). | beschlossen | 12.12.2026 |
+| B-05 | Kündigung | Lokale Daten bleiben auf allen Geräten. Der Server-Bestand bleibt 12 Monate erhalten und wird nach Ankündigung gelöscht. | beschlossen | 12.12.2026 |
+| B-06 | Über dem Gratis-Limit | Wer mehr als 10 aktive Vögel hat, bekommt mit dem Gratis-Konto keinen Sync, sondern einen Hinweis auf das Abo. Kein Teil-Sync. Konto und Übergaben funktionieren trotzdem. | beschlossen | 12.12.2026 |
+| B-07 | Aktive Vögel | Gezählt werden Vögel des eigenen Bestands, die weder verstorben noch verkauft/abgegeben sind. Externe Ahnen (B-31) zählen nicht. | vorgeschlagen | 12.12.2026 |
+| B-08 | Über dem Abo-Limit | Weiche Grenze: zuerst ein Hinweis, dann 14 Tage Kulanz, danach pausiert der Sync. Lokal arbeiten geht immer weiter. | vorgeschlagen | 12.12.2026 |
+| B-09 | Preise und Grenzen S/M/L | Noch festzulegen. Frist: vor Phase 4. | offen | – |
+
+## Architektur und Sync
+
+| Nr. | Thema | Beschluss | Status | Datum |
+|---|---|---|---|---|
+| B-10 | Betrieb | Zum Start fertige Dienste statt Selbstbetrieb. | beschlossen | 08.12.2026 |
+| B-11 | Plattformen | Smartphone, Tablet und Web. | beschlossen | 08.12.2026 |
+| B-12 | Anmeldung | E-Mail + Passwort, Sign in with Apple, Google. | beschlossen | 12.12.2026 |
+| B-13 | Architektur | Local-first: Die lokale Datenbank ist immer die Quelle, der Sync ist ein optionales Modul. | vorgeschlagen | 08.12.2026 |
+| B-14 | Backend | Supabase Cloud, Region EU (Frankfurt). | vorgeschlagen | 08.12.2026 |
+| B-15 | Sync-Engine | Ein Prototyp in Phase 0 vergleicht PowerSync und einen eigenen Sync anhand fester Kriterien (Gate G1). Erst danach wird entschieden. | beschlossen (Verfahren) | 12.12.2026 |
+| B-16 | Konflikte | Pro Feld: Die letzte Änderung gewinnt. Ändern zwei Geräte unterschiedliche Felder desselben Datensatzes, bleiben beide Änderungen erhalten. | beschlossen | 12.12.2026 |
+| B-17 | Zweites Gerät mit eigenen Daten | Die lokalen Daten werden automatisch als Backup gesichert, dann wird der Server-Bestand übernommen. Zusammenführen kommt später (Phase 6). | beschlossen | 12.12.2026 |
+| B-18 | Abmelden | Die App fragt: Daten als lokalen Bestand behalten (vom Konto getrennt) oder vom Gerät entfernen. Im Web wird immer entfernt. | beschlossen | 12.12.2026 |
+| B-19 | Bestand (Workspace) | Alle fachlichen Daten bekommen eine `workspace_id`. Anfangs gibt es genau einen Bestand pro Nutzer, gemeinsame Bestände sind später möglich. | vorgeschlagen | 08.12.2026 |
+
+## Bilder
+
+| Nr. | Thema | Beschluss | Status | Datum |
+|---|---|---|---|---|
+| B-20 | Bildgröße | Bleibt wie heute: lange Kante max. 1600 px, JPEG-Qualität 85 (`BirdImagePicker`), meist 200–400 KB. | vorgeschlagen | 12.12.2026 |
+| B-21 | Bilder pro Vogel (Sync) | Gratis-Konto 1 · Abo S 1 · Abo M 5 · Abo L 10. Lokal unbegrenzt. | beschlossen | 12.12.2026 |
+| B-22 | Vorschaubilder | Das Gerät erzeugt ein Vorschaubild (ca. 320 px, ~20 KB), das mitsynchronisiert wird. Originale werden erst beim Öffnen geladen. | vorgeschlagen | 12.12.2026 |
+| B-23 | Bilder über dem Limit | Lokal vorhandene Bilder über dem Stufen-Limit bleiben lokal und werden nicht hochgeladen. In der App ist das gekennzeichnet („nur auf diesem Gerät“). | vorgeschlagen | 12.12.2026 |
+
+## Übergabe
+
+| Nr. | Thema | Beschluss | Status | Datum |
+|---|---|---|---|---|
+| B-30 | Grundprinzip | Übergabe kopiert, statt zu verschieben. Beide behalten ihre eigene Historie. | beschlossen | 12.12.2026 |
+| B-31 | Ahnen | Kommen als eigene, nur lesbare Kopie (Momentaufnahme) mit Basisdaten: Ringnummer, Art, Farbe/Mutation, Geschlecht, Schlupfjahr, Züchter. Standard: 3 Generationen. Zählen nicht ins Kontingent. Der Verkäufer kann pro Übergabe „vollständig“ wählen. Spätere Änderungen beim Verkäufer wirken nicht beim Käufer. Gleiche Ahnen aus mehreren Übergaben werden wiederverwendet. | beschlossen | 12.12.2026 |
+| B-32 | Bilder | Werden in den Bestand des Käufers kopiert, kein Verweis. Löscht der Verkäufer sie, bleiben sie beim Käufer erhalten. | beschlossen | 12.12.2026 |
+| B-33 | Weitere Inhalte | Standardmäßig gehen mit: Gesundheitsdaten, Brutdaten (Herkunft aus Brut/Paar), Lebenslaufdaten (gelegt/geschlüpft/ausgeflogen). Notizen gehen standardmäßig nicht mit. Der Verkäufer kann alles pro Übergabe ändern. | beschlossen | 12.12.2026 |
+| B-34 | Weg zum Käufer | QR-Code und Link (einmal gültig, 7 Tage gültig, widerrufbar). Keine Nutzersuche nach E-Mail. | beschlossen | 12.12.2026 |
+| B-35 | Käufer ohne Konto/App | Der Link öffnet eine Vorschau im Browser. Der Käufer nimmt an, indem er ein Gratis-Konto anlegt, **oder** lädt den Vogel als Vogelpass-Datei herunter und importiert ihn lokal. | beschlossen | 12.12.2026 |
+| B-36 | Finanzen | Optionaler Preis. Beim Verkäufer wird eine Einnahme, beim Käufer eine Ausgabe vorgeschlagen, beide bestätigen selbst. | beschlossen | 12.12.2026 |
+| B-37 | Verkäufer ohne Sync | Auch Verkäufer mit Gratis-Konto ohne Sync können per Link übergeben. Die App lädt dazu eine Momentaufnahme hoch, im selben Format wie der Vogelpass. | vorgeschlagen | 12.12.2026 |
+| B-38 | Status beim Verkäufer | Nach der Annahme wird der Vogel beim Verkäufer automatisch auf „verkauft/abgegeben“ gesetzt, mit Datum und Käufername, sofern er nicht schon so markiert ist. | vorgeschlagen | 12.12.2026 |
+
+## Web
+
+| Nr. | Thema | Beschluss | Status | Datum |
+|---|---|---|---|---|
+| B-40 | Domain | Ist vorhanden, im Plan als `<domain>` geführt. | beschlossen | 12.12.2026 |
+| B-41 | Aufbau | `<domain>`: schlanke Webseite (Start, Preise, FAQ, Rechtliches, Übergabe-Vorschau mit Link-Vorschau). `app.<domain>`: Flutter-Web-App. | beschlossen | 12.12.2026 |
+| B-42 | Web-App-Zugang | Nur mit Konto. Im Web keine Lokal-Nutzung. | vorgeschlagen | 08.12.2026 |
+| B-44 | Web für das Gratis-Konto | Das Gratis-Konto kann die Web-App im Rahmen seines Sync-Kontingents (10 aktive Vögel) nutzen, weil der Browser nur ein weiteres Gerät ist. | vorgeschlagen | 12.12.2026 |
+| B-43 | Webseiten-Technik | Statische Seite (Astro) mit einer serverseitigen Funktion für die Übergabe-Vorschau. Hosting beider Teile auf Cloudflare Pages. | vorgeschlagen | 12.12.2026 |
+
+## Zahlungen, Recht und Betrieb
+
+| Nr. | Thema | Beschluss | Status | Datum |
+|---|---|---|---|---|
+| B-50 | Zahlungen | RevenueCat für App Store, Play Store und Web. | vorgeschlagen | 08.12.2026 |
+| B-51 | Web-Zahlung | Paddle als Verkäufer (Merchant of Record): kümmert sich um Umsatzsteuer, Rechnungen und Erstattungen. | beschlossen | 12.12.2026 |
+| B-52 | Betreiber | Privat, ein Gewerbe wird vor dem Abo-Start angemeldet. | beschlossen | 12.12.2026 |
+| B-53 | Umgebungen | Zwei Supabase-Projekte: `dev` und `prod`. Staging erst bei Bedarf. | vorgeschlagen | 12.12.2026 |
+| B-54 | E-Mail-Versand | Eigener SMTP-Anbieter mit EU-Sitz, Absender `noreply@<domain>`. | vorgeschlagen | 12.12.2026 |
+| B-55 | Fehlerberichte | Sentry (EU-Region) für App, Web und Edge Functions. | vorgeschlagen | 12.12.2026 |
+| B-56 | Analytics | Kein Tracking in der App. Auf der Webseite höchstens eine cookielose, aggregierte Statistik. | vorgeschlagen | 12.12.2026 |
+| B-57 | Datenbank-Backups | Tägliche Supabase-Backups (Pro-Plan) plus wöchentlicher eigener Export in einen getrennten EU-Speicher. Wiederherstellung einmal pro Quartal testen. | vorgeschlagen | 12.12.2026 |
+| B-58 | Push | Firebase Cloud Messaging für Android und iOS, ab Phase 6. | vorgeschlagen | 12.12.2026 |
+
+## Offene Punkte mit Frist
+
+| Punkt | Frist |
+|---|---|
+| B-09 Preise und Grenzen S/M/L | vor Phase 4 |
+| B-15 Sync-Engine (G1) | Ende Phase 0 |
+| Gewerbeanmeldung, steuerliche Einordnung (Kleinunternehmer?) | vor Phase 4 (Gate G2) |
+| Rechtstexte (Impressum, Datenschutz, AGB) | vor Phase 3 (erste Server-Daten) |

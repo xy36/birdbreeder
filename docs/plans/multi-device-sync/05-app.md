@@ -1,0 +1,83 @@
+# 05 App
+
+## Neue und geänderte Module
+
+| Pfad | Inhalt |
+|---|---|
+| `lib/shared/repositories/` | `ICrudRepository` bekommt `watchAll()` und `watchById()`, umgesetzt in `LocalResourceRepository`. Zentrales Setzen von `updated`, `workspace_id` und UUIDv7. |
+| `lib/shared/cubits/bird_breeder_cubit/` | Abonniert die Streams statt `initialLoad()`. |
+| `lib/services/platform/` | Schnittstellen für alles, was heute `dart:io` braucht: `FileStore`, `ExportSink`, `ImageBlobStore`, `BackupTarget`. Je eine Variante für mobile Geräte und für den Browser (bedingte Imports). |
+| `lib/services/workspace/` | `WorkspaceService`: lokale `workspace_id`, Wechsel beim Verknüpfen/Abmelden. |
+| `lib/services/authentication/` | `SupabaseAuthenticationService` implementiert `IAuthenticationService`, mit Apple und Google. Bekommt `signInWithApple()`, `signInWithGoogle()`, `resetPassword()`, `deleteAccount()`. |
+| `lib/services/sync/` | `ISyncService` (start, stop, status stream) mit der Implementierung aus G1, `SyncStatusCubit`, Bild-Upload-Warteschlange. |
+| `lib/services/entitlements/` | `EntitlementService` (RevenueCat), `PlanCubit` (aktuelle Stufe, Limits, Nutzung), Zählung aktiver Vögel. |
+| `lib/services/transfer/` | Vogelpass bauen/lesen, Supabase-Aufrufe für Übergaben. |
+| `lib/features/transfer/` | Übergabe-Optionen, QR-Bildschirm, „Meine Übergaben“, Import-Vorschau. |
+| `lib/features/account/` | Anmelden/Registrieren, Konto-Bereich, Sync-Status-Karte, Paywall, Konto löschen, Abmelden mit Auswahl (B-18). |
+| `lib/services/injection.dart` | `registerLocal()` bleibt. `registerCloud()` kommt dazu und registriert Auth, Sync und Berechtigungen (additiv, nicht als Alternative). |
+| `lib/core/routing/` | Routen für Übergaben (`/t/:code`), Auth-Callback, Paywall. Deep Links über `app_links`. |
+
+## Neue Pakete
+
+| Paket | Wofür | Warum dieses |
+|---|---|---|
+| `supabase_flutter` | Auth, Datenbankzugriff, Funktionen, Storage | Offizielles SDK, läuft auf allen Plattformen inklusive Web |
+| `powersync` + `drift_sqlite_async` | Sync (nur falls G1 = PowerSync) | Offizielles SDK mit Drift-Anbindung |
+| `purchases_flutter` | Käufe über RevenueCat | Ein SDK für App Store, Play Store und Web |
+| `sign_in_with_apple` | native Apple-Anmeldung | Standardpaket, liefert das ID-Token für Supabase |
+| `google_sign_in` | native Google-Anmeldung | Offizielles Paket |
+| `app_links` | Universal/App Links | Verbreitet, unterstützt alle Plattformen |
+| `qr_flutter` | QR-Code anzeigen | Reines Dart, leichtgewichtig |
+| `mobile_scanner` | QR-Code scannen (in der App) | Aktiv gepflegt, nutzt die nativen Scanner-APIs |
+| `uuid` (vorhanden) | UUIDv7 | schon im Projekt |
+| `sentry_flutter` | Fehlerberichte (B-55) | EU-Region verfügbar |
+| `firebase_messaging` | Push (Phase 6) | Standard für FCM |
+
+Jedes Paket kommt erst in der Phase dazu, die es braucht.
+
+## Bildschirme und Abläufe
+
+- **Onboarding (vorhanden):** neue Wahl „Lokal starten“ oder „Mit Konto
+  anmelden“. Lokal bleibt der hervorgehobene Standard.
+- **Konto-Bereich:**
+  - Profil-Karte (angemeldet/lokal) und Sync-Karte (Status, letzter Sync,
+    ausstehende Änderungen, „Jetzt synchronisieren“).
+  - Abo-Karte (Stufe, Nutzung „37 / 50 aktive Vögel“, verwalten).
+  - „Meine Übergaben“, Abmelden, Konto löschen, Datenexport.
+- **Anmelden:** E-Mail/Passwort, „Mit Apple anmelden“, „Mit Google anmelden“.
+  Registrieren, Passwort vergessen, Bestätigungsmail erneut senden.
+- **Verknüpfen-Dialog** nach dem ersten Login (Kapitel 03), mit Fortschritt für
+  den ersten Upload.
+- **Paywall:** Stufen mit Preisen aus RevenueCat-Offerings, aktueller Nutzung,
+  Pflichtangaben, Käufe wiederherstellen.
+- **Hinweise:**
+  - Ein Banner bei Limit/Kulanz/Pause, das sich ausblenden lässt, aber im
+    Konto-Bereich sichtbar bleibt.
+  - Das Symbol „nur auf diesem Gerät“ an Bildern über dem Limit.
+- **Mindestversion:** Liegt die App unter der Mindestversion aus `app_config`,
+  pausiert der Sync. Ein Dialog führt zum Store.
+
+## Migration der App-Daten
+
+- **Drift-Schema 9** (oder Übergang ins PowerSync-Schema, je nach G1):
+  - `workspace_id`, `created`/`updated` nicht null, Herkunftsfelder,
+    `thumb_hash`.
+  - Vorschaubilder für bestehende Bilder entstehen im Hintergrund, nicht in der
+    Migration.
+- **Tests:** Migrationstest in `test/migrations` mit einer Schema-8-Datenbank,
+  dazu ein echtes anonymisiertes Backup als Testdaten.
+- **Backups:** `BackupService` liest alte Backups (Schema ≤ 8) weiter ein und
+  migriert sie beim Wiederherstellen.
+
+## Qualität
+
+- **i18n:** Alle neuen Texte in allen 6 Sprachen (`context.tr.*`),
+  Plural-Fälle in `test/i18n/locales_test.dart`.
+- **Icons:** ausschließlich über `AppIcons`.
+- **Beträge:** über `context.money` (Preise in der Paywall kommen formatiert aus
+  den Stores).
+- **Tests:**
+  - Unit-Tests für Repositories (Streams), Vogelpass (bauen/lesen/abgleichen),
+    Kontingent-Berechnung, Zustandsautomat des Syncs.
+  - Widget-Tests für Paywall, Sync-Karte und Import-Vorschau.
+  - Integrationstest gegen die lokale Supabase-Instanz für Übergabe und Sync.

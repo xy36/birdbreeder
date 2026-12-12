@@ -1,0 +1,150 @@
+# 08 Roadmap
+
+Aufwand grob in Personentagen (PT) für eine Person mit Projektkenntnis. Bei
+Teilzeit verlängern sich die Phasen entsprechend. Phase 0 und Phase 1 können
+parallel laufen.
+
+```
+Phase 0  Prototyp + Entscheidungen ──G1──┐
+Phase 1  Vorbereitung (ohne Server) ─────┤──► Phase 2 Datenmodell ──► Phase 3 Konto + Übergabe
+                                         │                                  │
+                                         │          G2 (Recht/Gewerbe) ──►  ▼
+                                         └───────────────────────────► Phase 4 Sync + Abo (Beta) ──G3──► Phase 5 Web ──► Phase 6 Ausbau
+```
+
+## Phase 0: Prototyp und Entscheidungen (≈ 10–14 PT)
+
+| Nr. | Arbeitspaket | Ergebnis |
+|---|---|---|
+| 0.1 | Supabase `dev` anlegen (EU), lokale Supabase-Umgebung im Repository (`supabase/`) | lauffähiges Backend für den Prototyp |
+| 0.2 | Prototyp PowerSync mit `birds` + `bird_images`, Lokal-only ohne `connect()`, Migration einer Schema-8-Datenbank, Drift-Streams, Web mit OPFS | Messergebnisse zu G1-Kriterien K1–K5 |
+| 0.3 | Prototyp eigener Sync (Push/Pull, Zeitstempel pro Feld) für `birds` | Vergleich, Aufwandsschätzung K7 |
+| 0.4 | Web-Test: Cross-Origin-Header zusammen mit OAuth-Weiterleitung und Paddle-Checkout | Befund zu K4 |
+| 0.5 | Kostenmodell für 1.000 / 10.000 Nutzer | K6 |
+| 0.6 | Rahmen: Rechtstext-Dienst auswählen, Verträge zur Auftragsverarbeitung sichten, Store-Regeln zusammenfassen | Checkliste für G2 |
+
+**Gate G1:** Die Sync-Engine wird anhand von K1–K7 entschieden und im
+Beschlussprotokoll festgehalten.
+
+## Phase 1: Vorbereitung ohne Server (≈ 20–30 PT) → Release R1
+
+| Nr. | Arbeitspaket | Abnahme |
+|---|---|---|
+| 1.1 | Reaktive Repositories (`watchAll`/`watchById`), `BirdBreederCubit` auf Streams umstellen | Eine Änderung in der Datenbank erscheint ohne Neustart in der UI. Bestehende Tests sind grün. |
+| 1.2 | Repository setzt `created`/`updated` zuverlässig. Neue IDs als UUIDv7. | Unit-Tests |
+| 1.3 | `dart:io` hinter Schnittstellen (`lib/services/platform/`), 21 betroffene Dateien | `flutter build web` kompiliert. Mobile verhält sich unverändert. |
+| 1.4 | Tablet-Layout: Master-Detail für Vögel, Paare, Bruten, breite Tabellen | Bedienbar auf dem iPad im Hoch- und Querformat |
+| 1.5 | Vorschaubilder erzeugen (neu und nachträglich im Hintergrund) | Listen laden Vorschaubilder statt Originale |
+| 1.6 | Vogelpass v1: Format, Export, Import mit Vorschau, Zuordnung von Arten/Farben, externe Ahnen, Wiederverwendung über `origin_bird_id`, Finanzvorschlag | Ein Vogel mit 3 Generationen kommt mit Bildern und Gesundheitsdaten von Gerät A nach B. Die Ahnentafel ist vollständig. |
+| 1.7 | Ahnentafel und Listen kennzeichnen externe Ahnen bzw. blenden sie aus | Widget-Tests |
+| 1.8 | i18n (6 Sprachen), Migrationstest für die neuen Felder (`is_external`, Herkunft) | Tests grün |
+
+Der Teil des Datenmodells, der für Phase 1 nötig ist (Herkunftsfelder,
+`is_external`, `thumb_hash`), kommt schon hier als Drift-Migration. Alles
+Sync-Spezifische folgt in Phase 2.
+
+## Phase 2: Datenmodell für den Sync (≈ 5–10 PT, nach G1) → Release R2
+
+| Nr. | Arbeitspaket | Abnahme |
+|---|---|---|
+| 2.1 | `workspace_id` lokal einführen (`WorkspaceService`), `created`/`updated` nicht null, ggf. `deleted` | Migrationstest mit echtem Backup |
+| 2.2 | Je nach G1: Übergang in das PowerSync-Schema oder Outbox-Tabellen | Bestehende Nutzer merken nichts |
+| 2.3 | Backup/Wiederherstellen kompatibel mit alt und neu | Alte Backups lassen sich einspielen |
+
+## Phase 3: Backend, kostenloses Konto, Übergabe per Link (≈ 25–35 PT) → Release R3
+
+| Nr. | Arbeitspaket | Abnahme |
+|---|---|---|
+| 3.1 | Supabase `prod` (Pro), Migrationen für Verwaltungs- und Fachtabellen, RLS, pgTAP-Tests, CI/CD (Kapitel 04) | Tests in CI grün, `dev`/`prod` deployen automatisch |
+| 3.2 | Auth: E-Mail/Passwort, Apple, Google. SMTP mit eigener Domain, Mailvorlagen in 6 Sprachen | Anmelden auf iOS, Android und im Web-Prototyp |
+| 3.3 | App: Onboarding-Wahl, Anmelden/Registrieren, Konto-Bereich, Abmelden mit Auswahl, Konto löschen, Datenexport | Store-Anforderungen erfüllt (Konto löschen) |
+| 3.4 | Edge Functions `transfer-create/-preview/-accept/-download/-revoke`, Storage-Bucket `transfers` | Deno-Tests |
+| 3.5 | App: Übergabe per Link/QR, „Meine Übergaben“, Annahme mit lokalem Import, Status beim Verkäufer | Zwei Testkonten ohne Sync übergeben einen Vogel samt Ahnen und Bildern. |
+| 3.6 | Webseite (Astro): Start, Rechtliches, `/t/<code>` mit Link-Vorschau, `.well-known`-Dateien, Deployment | WhatsApp zeigt die Vorschau. Universal Link öffnet die App. |
+| 3.7 | Deep Links in der App (`app_links`, Associated Domains, App Links) | iOS und Android öffnen `/t/<code>` in der App |
+| 3.8 | Rechtstexte online, Datenschutz-Angaben in den Stores aktualisiert | vor dem Release |
+| 3.9 | Sentry für App und Funktionen | Fehler kommen an |
+
+## Gate G2: Bereit zum Verkaufen (vor Phase 4)
+
+- Gewerbe angemeldet, steuerliche Einordnung geklärt.
+- Preise und Grenzen S/M/L beschlossen (B-09).
+- Verträge mit App Store (Paid Apps), Play Console (Merchant), Paddle,
+  RevenueCat.
+- AGB inklusive Abo-Bedingungen online.
+
+## Phase 4: Sync und Abo, Beta (≈ 30–45 PT) → Release R4 (Beta) / R5
+
+| Nr. | Arbeitspaket | Abnahme |
+|---|---|---|
+| 4.1 | Sync-Modul nach G1, Zustände und Sync-Status-UI | Zustandsautomat mit Unit-Tests |
+| 4.2 | Erstes Gerät verknüpfen (Backup, Upload mit Fortschritt), weiteres Gerät (Backup, Übernahme), Abmelden | Integrationstests gegen die lokale Supabase-Instanz |
+| 4.3 | Bilder: Upload-Warteschlange, Bild-Limit, Vorschaubilder/Originale bei Bedarf, Aufräumjob | 500 Bilder synchronisieren ohne Duplikate |
+| 4.4 | Kontingent: View, Trigger, Kulanz, Pause. Anzeige in der App | pgTAP- und Widget-Tests |
+| 4.5 | RevenueCat: Produkte in beiden Stores, Offerings, Paywall, Käufe wiederherstellen, Webhook-Funktion | Testkäufe (Sandbox) setzen den Plan korrekt |
+| 4.6 | `transfer-accept` mit Server-Kopie für Käufer mit Sync | Übergabe landet sofort auf allen Geräten des Käufers |
+| 4.7 | `maintenance`-Job: Fristen, Erinnerungsmails, Löschung nach 12 Monaten | Tests mit verschobener Zeit |
+| 4.8 | Mindestversion, Backups (wöchentlicher Export), Alarme, Runbook | Wiederherstellungstest in `dev` |
+| 4.9 | Geschlossene Beta (TestFlight / Play Testing) mit 10–30 Züchtern und echten Beständen | Exit-Kriterien G3 |
+
+## Gate G3: Beta-Ende
+
+- 4 Wochen ohne Datenverlust und ohne ungeklärte Sync-Fehler.
+- Ein Bestand mit mehr als 500 Vögeln synchronisiert in beide Richtungen, auch
+  nach Offline-Bearbeitung auf zwei Geräten. Danach sind die Daten gleich.
+- Kauf, Kündigung, Downgrade, Wiederherstellen auf iOS und Android getestet.
+- Supportaufkommen ist handhabbar.
+
+## Phase 5: Web-App (≈ 15–20 PT) → Release R5
+
+| Nr. | Arbeitspaket | Abnahme |
+|---|---|---|
+| 5.1 | Browser-Varianten der Plattform-Schnittstellen fertigstellen (Upload, Download, Export, Drucken) | alle Funktionen außer den bewusst ausgenommenen |
+| 5.2 | Lokale Datenbank im Web (OPFS) mit Sync, Abmelden leert alles | funktioniert in Chrome, Safari, Firefox |
+| 5.3 | Auth-Weiterleitungen, Paddle-Checkout über RevenueCat Web | Testkauf im Web gilt in der App |
+| 5.4 | Layout für große Bildschirme (dreispaltig), Tastaturkürzel, PWA-Manifest | Lighthouse-Check, manueller Test |
+| 5.5 | Deployment `app.<domain>`, Hinweis „neue Version verfügbar“ | Workflow grün |
+| 5.6 | Webseite: Preisseite, FAQ, „Im Browser öffnen“, englische Version | online |
+
+R5 ist der öffentliche Start: Sync + Abo + Web für alle.
+
+## Phase 6: Ausbau (nach Bedarf)
+
+- Push-Erinnerungen über FCM (`devices.push_token`, `push-dispatch`), eine pro
+  Nutzer statt pro Gerät.
+- Server-Backups mit Wiederherstellung eines Zeitpunkts aus der App.
+- Zusammenführen lokaler Daten beim Verknüpfen eines zweiten Geräts, mit
+  Dubletten-Bereinigung für Arten, Farben und Kontakte.
+- Gemeinsame Bestände: Mitglieder und Rollen.
+- Kontakt mit einem App-Konto verknüpfen.
+- Webseite in allen 6 Sprachen.
+
+## Releases
+
+| Release | Inhalt | Für Nutzer sichtbar |
+|---|---|---|
+| R1 | Phase 1 | Tablet-Layout, Vogelpass, schnellere Listen |
+| R2 | Phase 2 | nichts (Datenmodell) |
+| R3 | Phase 3 | Konto (optional), Übergabe per Link/QR, Webseite |
+| R4 | Phase 4 Beta | Sync + Abo für Beta-Tester |
+| R5 | Phase 4 + 5 | Sync + Abo + Web für alle |
+
+## Gesamtaufwand
+
+Ungefähr **105–155 PT** bis R5, ohne Phase 6. Am unsichersten ist Phase 4. Sie
+fällt mit PowerSync eher in den unteren, mit dem eigenen Sync eher in den oberen
+Bereich.
+
+## Risiken
+
+| Risiko | Wahrscheinlichkeit | Gegenmaßnahme |
+|---|---|---|
+| Die Sync-Engine passt nicht zu Drift bzw. zur Lokal-Nutzung | mittel | Prototyp in Phase 0, G1, eigener Sync als Ausweichplan |
+| Datenverlust beim Verknüpfen/Migrieren | niedrig, aber kritisch | automatische Backups, Migrationstests mit echten Daten, Beta |
+| Web: Cross-Origin-Header kollidieren mit Login/Checkout | mittel | in Phase 0 testen, Weiterleitung statt Popup |
+| Kosten wachsen schneller als Einnahmen | niedrig | Kontingente, Bild-Limits, Kostenmodell in Phase 0 |
+| Ablehnung im App Store | mittel | Checkliste aus Kapitel 07, frühzeitig TestFlight-Review |
+| DSGVO-Mängel | niedrig | EU-Regionen, Verträge, Rechtstext-Dienst, Datenexport/-löschung |
+| Doppelte Stammdaten nach Übergaben | mittel | Zuordnung beim Import, Bereinigung in Phase 6 |
+| Mehrfache Erinnerungen (pro Gerät) | hoch, harmlos | bis Phase 6 hingenommen |
+| Ein Einzelentwickler als Engpass (Support, Betrieb) | hoch | Runbook, Alarme, FAQ, gute Fehlermeldungen in der App |

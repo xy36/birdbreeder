@@ -1,0 +1,73 @@
+# Plan: Mehrgeräte-Nutzung, Server-Sync und Web
+
+Stand: 12.12.2026 · Status: abgestimmter Entwurf. Alle Beschlüsse stehen im
+[Beschlussprotokoll](beschluesse.md).
+
+## Ziel
+
+Birdbreeder bleibt eine vollwertige, kostenlose App, die ohne Konto lokal auf
+einem Gerät läuft. Zusätzlich kann man ein Konto anlegen und so:
+
+- Vögel an andere Züchter übergeben (kostenlos),
+- einen kleinen Bestand gratis auf mehreren Geräten nutzen (bis 10 aktive
+  Vögel),
+- mit einem Abo den ganzen Bestand auf Smartphone, Tablet und im Browser nutzen,
+  dazu Server-Backup und später Push-Erinnerungen.
+
+### Nicht-Ziele (vorerst)
+
+- Mehrere Personen bearbeiten denselben Bestand. Das Datenmodell hält diese
+  Möglichkeit aber offen (B-19).
+- Eigener Serverbetrieb (B-10).
+- Fachlogik auf dem Server. Genetik, Ahnentafel und Statistiken bleiben auf dem
+  Gerät, damit sie offline funktionieren.
+- Lokale Nutzung im Browser ohne Konto (B-42).
+
+## Kapitel
+
+| Kapitel | Inhalt |
+|---|---|
+| [01 Produkt und Preise](01-produkt-und-preise.md) | Stufen, Kontingente, Grenzen, Kündigung, Bezahlwege |
+| [02 Übergabe](02-uebergabe.md) | Vogelpass, Übergabe per Link/QR, Inhalt, Abläufe |
+| [03 Datenmodell und Sync](03-datenmodell-und-sync.md) | Tabellen, IDs, Bestand, Sync-Abläufe, Konflikte, Gate G1 |
+| [04 Server](04-server.md) | Supabase-Schema, Zugriffsregeln, Server-Funktionen, Speicher, Auth, Umgebungen |
+| [05 App](05-app.md) | Neue Module, Pakete, Bildschirme, Migration |
+| [06 Web](06-web.md) | Webseite, Web-App, Hosting, Deep Links |
+| [07 Betrieb und Recht](07-betrieb-und-recht.md) | Gewerbe, Datenschutz, Store-Regeln, Überwachung, Backups, Kosten |
+| [08 Roadmap](08-roadmap.md) | Phasen, Arbeitspakete, Gates, Releases, Risiken |
+| [Beschlussprotokoll](beschluesse.md) | Alle Entscheidungen mit Status |
+
+## Zielbild
+
+```
+┌──────── App (iOS / Android / Tablet / Web) ─────────┐
+│ UI ─ Cubits ─ Repositories (reaktiv) ─ lokale SQLite│
+│                                         │           │
+│                       Sync-Modul (Konto + Kontingent)│
+│ Supabase SDK (Auth, Funktionen) · RevenueCat SDK     │
+└──────────────┬──────────────────────┬───────────────┘
+               │                      │
+     Sync-Dienst (PowerSync     Supabase Cloud (EU)
+     oder eigener, Gate G1)     ├ Postgres + Zugriffsregeln pro Bestand
+               │                ├ Auth: E-Mail, Apple, Google
+               └──────────────► ├ Storage: Bilder, Übergabe-Pakete
+                                └ Edge Functions: Übergabe, Webhooks,
+                                  Kontingent, Konto löschen, Aufräumen
+RevenueCat ◄─ App Store / Play Store / Paddle (Web)  ──Webhook──► Supabase
+Cloudflare Pages: <domain> (Webseite, Übergabe-Vorschau) · app.<domain>
+```
+
+## Leitgedanken
+
+1. **Ein Codepfad.** Die App liest immer aus der lokalen Datenbank. Lokal-only
+   heißt einfach: kein Sync.
+2. **Nie Daten verlieren.** Vor jedem riskanten Schritt (Konto verknüpfen,
+   anderen Bestand übernehmen, Migration) wird automatisch ein Backup erstellt.
+   Abo-Ende oder Kontingent-Überschreitung stoppen nur den Sync, niemals die
+   lokale Arbeit.
+3. **Der Server prüft verbindlich, die App zeigt freundlich an.** Kontingente
+   und Rechte werden auf dem Server durchgesetzt. Die App zeigt sie vorher an.
+4. **Ein Format für Übergaben.** Vogelpass-Datei und Übergabe per Link nutzen
+   dasselbe Datenpaket.
+5. **Erst entscheiden, wo es unsicher ist.** Die Sync-Engine wird erst nach
+   einem Prototyp gewählt (Gate G1).
