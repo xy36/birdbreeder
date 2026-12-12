@@ -19,3 +19,6 @@ analyzer:
     - '**.gr.dart'
     - '**/generated_plugin_registrant.dart'
     - 'test/migrations/generated/**'
+    - build/**
+    - android/**
+    - ios/**
