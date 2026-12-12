@@ -33,6 +33,12 @@ class _UnusedRepository<T> implements ICrudRepository<T> {
 
   @override
   Future<Result<T>> update(String id, T obj) => throw UnimplementedError();
+
+  @override
+  Stream<List<T>> watchAll() => throw UnimplementedError();
+
+  @override
+  Stream<T?> watchById(String id) => throw UnimplementedError();
 }
 
 class _SeededBirdBreederCubit extends BirdBreederCubit {
