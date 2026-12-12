@@ -12,6 +12,10 @@ Phase 1  Vorbereitung (ohne Server) ─────┤──► Phase 2 Datenmod
                                          └───────────────────────────► Phase 4 Sync + Abo (Beta) ──G3──► Phase 5 Web ──► Phase 6 Ausbau
 ```
 
+Die Pakete stehen als GitHub-Issues mit dem Label
+[`roadmap`](https://github.com/xy36/birdbreeder/issues?q=label%3Aroadmap) im
+Repository, je Phase ein Milestone; die Gates haben das Label `gate`.
+
 ## Phase 0: Prototyp eigener Sync und Entscheidungen (≈ 10–14 PT)
 
 | Nr. | Arbeitspaket | Ergebnis |

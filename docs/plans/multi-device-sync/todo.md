@@ -1,7 +1,9 @@
 # To-dos für dich (Inhaber des Repositorys)
 
 Aufgaben, die nur du erledigen kannst. Stand: 12.12.2026. Erledigtes abhaken
-(`- [x]`).
+(`- [x]`). Jede Aufgabe gibt es auch als GitHub-Issue mit dem Label
+[`inhaber`](https://github.com/xy36/birdbreeder/issues?q=label%3Ainhaber)
+(xy36/birdbreeder#68 bis xy36/birdbreeder#75).
 
 ## Sofort
 
