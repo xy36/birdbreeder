@@ -48,13 +48,14 @@ Der Teil des Datenmodells, der für Phase 1 nötig ist (Herkunftsfelder,
 `is_external`, `thumb_hash`), kommt schon hier als Drift-Migration. Alles
 Sync-Spezifische folgt in Phase 2.
 
-## Phase 2: Datenmodell für den Sync (≈ 5–10 PT, nach G1) → Release R2
+## Phase 2: Datenmodell für den Sync und Papierkorb (≈ 8–15 PT, nach G1) → Release R2
 
 | Nr. | Arbeitspaket | Abnahme |
 |---|---|---|
-| 2.1 | `workspace_id` lokal einführen (`WorkspaceService`), `created`/`updated` nicht null, ggf. `deleted` | Migrationstest mit echtem Backup |
+| 2.1 | `workspace_id` lokal einführen (`WorkspaceService`), `created`/`updated` nicht null, `deleted` in allen Tabellen (B-16b) | Migrationstest mit echtem Backup |
 | 2.2 | Je nach G1: Übergang in das PowerSync-Schema oder Outbox-Tabellen | Bestehende Nutzer merken nichts |
 | 2.3 | Backup/Wiederherstellen kompatibel mit alt und neu | Alte Backups lassen sich einspielen |
+| 2.4 | Papierkorb (B-16b): Löschen markiert statt löscht, inklusive abhängiger Einträge; Bildschirm „Papierkorb“ mit Wiederherstellen; endgültiges Löschen nach 30 Tagen | Gelöschter Vogel kommt mit Bildern und Gesundheitseinträgen zurück |
 
 ## Phase 3: Backend, kostenloses Konto, Übergabe per Link (≈ 25–35 PT) → Release R3
 
@@ -81,7 +82,7 @@ Sync-Spezifische folgt in Phase 2.
   RevenueCat.
 - AGB inklusive Abo-Bedingungen online.
 
-## Phase 4: Sync und Abo, Beta (≈ 30–45 PT) → Release R4 (Beta) / R5
+## Phase 4: Sync und Abo, Beta (≈ 33–50 PT) → Release R4 (Beta) / R5
 
 | Nr. | Arbeitspaket | Abnahme |
 |---|---|---|
@@ -94,6 +95,7 @@ Sync-Spezifische folgt in Phase 2.
 | 4.7 | Zeitpläne (`pg_cron`): Kulanz/Pause, Abo-Ende, Lösch-Erinnerungen über `send-mail`, Löschung nach 12 Monaten, `storage-cleanup` | pgTAP-Tests mit verschobener Zeit |
 | 4.8 | Mindestversion, Alarme, Runbook; Backup-Export (aus 3.12) auf Bilder der Beta prüfen | Wiederherstellungstest in `dev` |
 | 4.9 | Geschlossene Beta (TestFlight / Play Testing) mit 10–30 Züchtern und echten Beständen | Exit-Kriterien G3 |
+| 4.10 | Nach dem Sync: Aufräumen verwaister Einträge (B-16a), Dubletten-Hinweis und „Zusammenführen“ (B-16c) | Konvergenz-Test mit Löschen und Offline-Anlage; Zusammenführen hängt alle Verweise um |
 
 ## Gate G3: Beta-Ende
 
@@ -133,14 +135,14 @@ R5 ist der öffentliche Start: Sync + Abo + Web für alle.
 | Release | Inhalt | Für Nutzer sichtbar |
 |---|---|---|
 | R1 | Phase 1 | Tablet-Layout, Vogelpass, schnellere Listen |
-| R2 | Phase 2 | nichts (Datenmodell) |
+| R2 | Phase 2 | Papierkorb |
 | R3 | Phase 3 | Konto (optional), Übergabe per Link/QR, Webseite |
 | R4 | Phase 4 Beta | Sync + Abo für Beta-Tester |
 | R5 | Phase 4 + 5 | Sync + Abo + Web für alle |
 
 ## Gesamtaufwand
 
-Ungefähr **115–170 PT** bis R5 (inklusive CI, Tests und Web-Betrieb), ohne Phase 6. Am unsichersten ist Phase 4. Sie
+Ungefähr **120–180 PT** bis R5 (inklusive CI, Tests und Web-Betrieb), ohne Phase 6. Am unsichersten ist Phase 4. Sie
 fällt mit PowerSync eher in den unteren, mit dem eigenen Sync eher in den oberen
 Bereich.
 

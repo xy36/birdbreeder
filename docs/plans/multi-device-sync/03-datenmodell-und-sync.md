@@ -14,7 +14,7 @@
 - Verweise (`birds.father`, `eggs.brood`, …) sind Text-IDs ohne Fremdschlüssel.
 - Bilder sind content-addressed (`bird_images.hash`, Blob unter
   `<docs>/images/<sha256>`).
-- Gelöscht wird endgültig.
+- Gelöscht wird endgültig (kein Papierkorb).
 - `BirdBreederCubit.initialLoad()` lädt einmal alles in den Speicher.
 
 ## Zielmodell
@@ -27,7 +27,7 @@
 | `workspace_id` | Text | Bestand (B-19). Ersetzt `user`. |
 | `created` | DateTime, nicht null | Wird bei der Migration aus `updated` bzw. jetzt befüllt. |
 | `updated` | DateTime, nicht null | Wird bei **jedem** Schreiben im Repository gesetzt. |
-| `deleted` | DateTime, null | **Nur beim eigenen Sync:** Löschmarkierung. Mit PowerSync nicht nötig. |
+| `deleted` | DateTime, null | Löschmarkierung für den Papierkorb (B-16b), in allen Varianten. Abfragen blenden markierte Zeilen aus. |
 
 Zusätzlich in `birds`: `origin_bird_id`, `origin_workspace_id`,
 `origin_breeder`, `is_external`, `transfer_id` (siehe Kapitel 02).
@@ -158,7 +158,23 @@ lokal ──Konto anlegen/anmelden──► verbunden_ohne_sync
   (Zeitstempel pro Feld). Bei einem Bestand mit einem Nutzer ist der
   Unterschied in der Praxis klein. Ob „letzte Ankunft“ reicht, ist Teil von G1.
 - **Löschen gewinnt gegen Bearbeiten.** Ein gelöschter Datensatz bleibt gelöscht,
-  auch wenn ein anderes Gerät ihn offline noch geändert hat.
+  auch wenn ein anderes Gerät ihn offline noch geändert hat. Wiederherstellen
+  aus dem Papierkorb ist eine neue Änderung (`deleted = null`) und wirkt dann
+  auf allen Geräten.
+- **Verwaiste Einträge (B-16a):** Nach jedem Sync läuft dieselbe Aufräumlogik
+  wie beim Löschen heute. Abhängige Einträge eines gelöschten Vogels (Bilder,
+  Gesundheit) werden mitmarkiert, Verweise in Eiern geleert.
+- **Papierkorb (B-16b):** 30 Tage sichtbar und wiederherstellbar. Danach löscht
+  die App lokal endgültig, der Server per `pg_cron`. Löschmarkierungen bleiben
+  auf dem Server 90 Tage, damit auch lange offline gewesene Geräte davon
+  erfahren. Ein Gerät, das länger als 90 Tage nicht synchronisiert hat, lädt
+  den Bestand neu.
+- **Dubletten (B-16c):** Nach dem Sync prüft die App neu hereingekommene
+  Datensätze auf Dubletten (Vogel: Ringnummer + Art; Kontakt: Name oder
+  Züchternummer; Art/Farbe: Name) und zeigt einen Hinweis mit
+  „Zusammenführen“. Das hängt alle Verweise um (`father`, `mother`, `owner`,
+  `breeder`, `bought_from`, `sold_to`, Eier, Bilder, Gesundheit, Paare,
+  Finanzen) und markiert den anderen Datensatz als gelöscht.
 
 ### Bilder
 
@@ -205,4 +221,4 @@ Beschlussprotokoll.
   - Eine `outbox`-Tabelle, die von den Repositories befüllt wird.
   - Ein Hintergrund-Worker mit Backoff bei Fehlern.
   - Hybrid-Zeitstempel (Hybrid Logical Clock) gegen Uhrzeit-Abweichungen.
-- **Löschen:** über `deleted`. Endgültig entfernt wird nach 90 Tagen.
+- **Löschen:** über `deleted` (B-16b). Papierkorb 30 Tage, Löschmarkierung auf dem Server 90 Tage.
