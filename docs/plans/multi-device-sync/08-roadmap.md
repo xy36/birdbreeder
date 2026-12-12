@@ -38,7 +38,7 @@ Beschlussprotokoll festgehalten.
 | 1.3 | `dart:io` hinter Schnittstellen (`lib/services/platform/`), 21 betroffene Dateien | `flutter build web` kompiliert. Mobile verhält sich unverändert. |
 | 1.4 | Tablet-Layout: Master-Detail für Vögel, Paare, Bruten, breite Tabellen | Bedienbar auf dem iPad im Hoch- und Querformat |
 | 1.5 | Vorschaubilder erzeugen (neu und nachträglich im Hintergrund) | Listen laden Vorschaubilder statt Originale |
-| 1.6 | Vogelpass v1: Format, Export, Import mit Vorschau, Zuordnung von Arten/Farben, externe Ahnen, Wiederverwendung über `origin_bird_id`, Finanzvorschlag | Ein Vogel mit 3 Generationen kommt mit Bildern und Gesundheitsdaten von Gerät A nach B. Die Ahnentafel ist vollständig. |
+| 1.6 | Vogelpass v1: Format, Export, Import mit Vorschau, Zuordnung von Arten/Farben und Verkäufer-Kontakt (B-38b), externe Ahnen, Wiederverwendung über `origin_bird_id`, Finanzvorschlag | Ein Vogel mit 3 Generationen kommt mit Bildern und Gesundheitsdaten von Gerät A nach B. Die Ahnentafel ist vollständig. |
 | 1.7 | Ahnentafel und Listen kennzeichnen externe Ahnen bzw. blenden sie aus | Widget-Tests |
 | 1.8 | i18n (6 Sprachen), Migrationstest für die neuen Felder (`is_external`, Herkunft) | Tests grün |
 | 1.9 | Google Fonts als Assets, Nachladen aus (B-81). Web-Plattform anlegen (`web/`), Build ohne CDN in CI | Keine Anfragen an Google-Server, `flutter build web --wasm` in CI grün |

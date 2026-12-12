@@ -54,6 +54,19 @@ ersetzt („ersetzt B-xx“). Alte Einträge werden nicht gelöscht.
 | B-22 | Vorschaubilder | Das Gerät erzeugt ein Vorschaubild (ca. 320 px, ~20 KB), das mitsynchronisiert wird. Originale werden erst beim Öffnen geladen. | beschlossen | 12.12.2026 |
 | B-23 | Bilder über dem Limit | Lokal vorhandene Bilder über dem Stufen-Limit bleiben lokal und werden nicht hochgeladen. In der App ist das gekennzeichnet („nur auf diesem Gerät“). | beschlossen | 12.12.2026 |
 
+## Eigener Züchter (Profil)
+
+Heute legt das Onboarding einen eigenen Kontakt an (`contacts.is_app_user =
+true`). Vögel verweisen über `owner`, `breeder`, `bought_from` und `sold_to`
+auf Kontakte; „eigener Vogel“ heißt: Besitzer ist dieser Kontakt.
+
+| Nr. | Thema | Beschluss | Status | Datum |
+|---|---|---|---|---|
+| B-25 | Profil und Konto | Der eigene Kontakt (`is_app_user`) bleibt das Züchterprofil (Name, Züchternummer), auch mit Konto. Das Konto ist nur der Login. Der Kontakt wird wie alle Kontakte synchronisiert. Ohne Konto bleibt alles wie heute. | beschlossen | 12.12.2026 |
+| B-26 | Onboarding | Drei Wege: „Lokal starten“ (eigenen Züchter anlegen, wie heute, hervorgehoben), „Backup wiederherstellen“ (wie heute), „Mit Konto anmelden“. Hat das Konto schon einen Bestand, kommen Profil und Bestand vom Server, es wird kein neuer Kontakt angelegt. Hat es noch keinen, wird zuerst der eigene Züchter angelegt und dann verknüpft. | beschlossen | 12.12.2026 |
+| B-27 | Genau ein eigener Kontakt | Pro Bestand gibt es genau einen Kontakt mit `is_app_user`. Markieren zwei Geräte offline verschiedene Kontakte, behält die App nach dem Sync den zuletzt geänderten und nimmt die Markierung bei den anderen zurück (wie heute beim Bearbeiten). Der Server erzwingt das nicht per eindeutigem Index, damit Uploads nicht scheitern. | vorgeschlagen | 12.12.2026 |
+| B-28 | Aktive Vögel technisch | B-07 entspricht dem heutigen `isOwnAndAlive`: Besitzer ist der eigene Kontakt, nicht verstorben, nicht verkauft, nicht extern. `workspace_usage` auf dem Server zählt genauso (Verknüpfung mit `contacts.is_app_user`). Dass ein Nutzer Vögel einem anderen Kontakt zuordnen kann, um das Limit zu umgehen, nehmen wir in Kauf. | vorgeschlagen | 12.12.2026 |
+
 ## Übergabe
 
 | Nr. | Thema | Beschluss | Status | Datum |
@@ -69,6 +82,8 @@ ersetzt („ersetzt B-xx“). Alte Einträge werden nicht gelöscht.
 | B-38 | Status beim Verkäufer | Nach der Annahme wird der Vogel beim Verkäufer automatisch auf „verkauft/abgegeben“ gesetzt, mit Datum und Käufername, sofern er nicht schon so markiert ist. | beschlossen | 12.12.2026 |
 | B-39 | Annahme mit Sync | ~~Hat der Käufer Sync, kopiert der Server die Übergabe direkt in seinen Bestand.~~ Ersetzt durch B-39a. | ersetzt | 12.12.2026 |
 | B-39a | Annahme (ersetzt B-39) | Die App des Käufers importiert die Übergabe **immer selbst**, mit und ohne Sync, auch im Web. Mit Sync lädt der Sync die importierten Daten und Bilder danach hoch, andere Geräte haben sie wenige Sekunden später. Die Import-Logik gibt es nur einmal, in Dart. | beschlossen | 12.12.2026 |
+| B-38b | Verkäufer beim Käufer | Das Paket enthält Name und Züchternummer aus dem Profil des Verkäufers. In der Import-Vorschau wird daraus ein neuer Kontakt oder ein vorhandener zugeordnet (Vorschlag über Züchternummer, dann Name). Am Vogel: `owner` = eigener Kontakt, `bought_from` = Verkäufer, `bought_at`/`bought_price` aus der Übergabe, `breeder` = Verkäufer, wenn er der Züchter ist, sonst Züchtername nur als Text (`origin_breeder`). Züchter der Ahnen nur als Text, keine Kontakte. | beschlossen | 12.12.2026 |
+| B-38c | Käufer beim Verkäufer | Beim Annehmen ist „Meinen Namen und meine Züchternummer an den Verkäufer senden“ vorausgewählt und abwählbar. Die Verkäufer-App legt daraus einen Kontakt an bzw. ordnet zu und setzt `sold_to`, `sold_at`, `final_price`. Ohne Freigabe bleibt `sold_to` leer. | beschlossen | 12.12.2026 |
 | B-38a | Status beim Verkäufer (präzisiert B-38) | Die App des Verkäufers erkennt angenommene Übergaben (beim Start, beim Sync und beim Öffnen von „Meine Übergaben“) und setzt den Vogel auf „verkauft/abgegeben“. Die Einnahme wird vorgeschlagen. Der Server schreibt nie in den Bestand des Verkäufers. | vorgeschlagen | 12.12.2026 |
 
 ## Web

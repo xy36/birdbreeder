@@ -38,8 +38,18 @@ Jedes Paket kommt erst in der Phase dazu, die es braucht.
 
 ## Bildschirme und Abläufe
 
-- **Onboarding (vorhanden):** neue Wahl „Lokal starten“ oder „Mit Konto
-  anmelden“. Lokal bleibt der hervorgehobene Standard.
+- **Onboarding (vorhanden, B-26):** Heute legt es den eigenen Züchter
+  (Kontakt mit `isAppUser`) an oder stellt ein Backup wieder her. Neu ist der
+  dritte Weg „Mit Konto anmelden“:
+  - Konto mit Bestand: Profil und Bestand kommen vom Server, kein neuer Kontakt.
+  - Konto ohne Bestand: zuerst den eigenen Züchter anlegen, dann verknüpfen.
+  - „Lokal starten“ bleibt der hervorgehobene Standard.
+  - Das App-Gate (`isAppUser` vorhanden → Router) bleibt; nach „Mit Konto
+    anmelden“ wartet es, bis der erste Sync den eigenen Kontakt geliefert hat.
+- **Eigener Kontakt nach dem Sync (B-27):** Gibt es nach einem Sync mehr als
+  einen Kontakt mit `isAppUser`, behält die App den zuletzt geänderten und
+  nimmt die Markierung bei den anderen zurück (bestehende Logik in
+  `bird_breeder_cubit.contacts.dart`).
 - **Konto-Bereich:**
   - Profil-Karte (angemeldet/lokal) und Sync-Karte (Status, letzter Sync,
     ausstehende Änderungen, „Jetzt synchronisieren“).

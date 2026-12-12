@@ -145,6 +145,7 @@ transfers (
   status         text not null default 'open',  -- open | accepted | revoked | expired
   accepted_by    uuid references auth.users,
   accepted_via   text,                           -- app | file
+  buyer_profile  jsonb,                          -- Name + Züchternummer, nur wenn der Käufer zustimmt (B-38c)
   expires_at     timestamptz not null,
   created_at     timestamptz default now(),
   accepted_at    timestamptz,
@@ -169,11 +170,11 @@ und verlassen sich auf RLS. Beides wird mit pgTAP getestet.
 | `get_my_workspace()` | App, beim Anmelden | Liefert Bestand, Plan, Limits, Nutzung, Pause-Status. |
 | `create_transfer(bird_id, options, price, currency, preview)` | Verkäufer-App | Prüft Mitgliedschaft, Rate-Limit und höchstens 50 offene Übergaben. Erzeugt `id` und `code`, Ablauf in 7 Tagen. Liefert Code und Upload-Pfad (Upload per Storage-RLS: nur der Ersteller darf `transfers/<id>/` beschreiben, solange der Status `open` ist). |
 | `revoke_transfer(id)` | Verkäufer-App | `open` → `revoked`. |
-| `accept_transfer(code)` | Käufer-App | Sperrt die Zeile (`for update`), prüft Status, Ablauf und „nicht der eigene Bestand“. Setzt `accepted`. Ab dann erlaubt Storage-RLS dem Käufer, das Paket zu lesen. Die App lädt es und importiert lokal (B-39a). |
-| `list_my_transfers()` | Verkäufer-App | Offene und angenommene Übergaben, inkl. `seller_ack_at`. |
+| `accept_transfer(code, buyer_profile)` | Käufer-App | Sperrt die Zeile (`for update`), prüft Status, Ablauf und „nicht der eigene Bestand“. Setzt `accepted` und speichert `buyer_profile`, falls der Käufer der Weitergabe zugestimmt hat (B-38c, sonst `null`). Ab dann erlaubt Storage-RLS dem Käufer, das Paket zu lesen. Die App lädt es und importiert lokal (B-39a). |
+| `list_my_transfers()` | Verkäufer-App | Offene und angenommene Übergaben, inkl. `seller_ack_at` und `buyer_profile`. |
 | `ack_transfer(id)` | Verkäufer-App | Setzt `seller_ack_at`, nachdem die App den Vogel auf „verkauft“ gesetzt hat (B-38a). |
 | `check_rate_limit(key, max, window)` | intern | B-64 |
-| `workspace_usage(workspace_id)` | intern + App | Aktive Vögel (B-07), Bilder pro Vogel |
+| `workspace_usage(workspace_id)` | intern + App | Aktive Vögel (B-07, B-28: Besitzer ist der Kontakt mit `is_app_user`, nicht verstorben, nicht verkauft, nicht extern), Bilder pro Vogel |
 
 ## Trigger (SQL)
 

@@ -60,7 +60,8 @@ thumbs/<sha256>.jpg
 4. Käufer: Datei öffnen (Dateizuordnung `.bbpass.zip`) oder in der App
    importieren.
 5. Vorschau: Vogel, Ahnen, Bilder, Preis. Dazu gefundene Übereinstimmungen
-   („Vater 1234-22 ist schon in deinem Bestand, verknüpfen?“).
+   („Vater 1234-22 ist schon in deinem Bestand, verknüpfen?“) und der
+   Verkäufer: neuer Kontakt oder Zuordnung zu einem vorhandenen (B-38b).
 6. Import in einem Schritt (Transaktion): neue IDs, Ahnen als `is_external`,
    Zuordnung von Arten und Farben, optional eine Ausgabe buchen.
 
@@ -81,7 +82,7 @@ QR zeigen / Link teilen ──────────────────�
               │        (Vorschau, öffentlich, Rate-Limit)        │
               ▼                                                  │
   Annehmen in App oder Web-App (mit Konto):                      │
-     rpc accept_transfer(code) → status accepted                 │
+     rpc accept_transfer(code, Profil?) → status accepted        │
      App lädt Paket aus Storage, importiert lokal (Dart, B-39a)  │
      mit Sync: Sync lädt Vogel, Ahnen, Bilder hoch               │
   Ohne Konto: „Als Datei herunterladen“                          │
@@ -89,7 +90,8 @@ QR zeigen / Link teilen ──────────────────�
      status accepted (file) → Import später in der App           │
                                                                 │
 Verkäufer-App sieht „angenommen“ (rpc list_my_transfers) ◄───────┘
-  → Vogel auf verkauft, Einnahme vorschlagen, rpc ack_transfer (B-38a)
+  → Vogel auf verkauft, Käufer als Kontakt (falls freigegeben, B-38c),
+    Einnahme vorschlagen, rpc ack_transfer (B-38a)
 ```
 
 Der Server öffnet das Paket nie. Er verwaltet nur Code, Status, Zugriff und
@@ -136,6 +138,19 @@ Lokal, in `birds`:
 | `origin_breeder` | Name des Verkäufers/Züchters als Text |
 | `is_external` | `true` für mitgelieferte Ahnen: nur lesbar, zählt nicht, standardmäßig aus Listen ausgeblendet |
 | `transfer_id` | Übergabe, aus der der Vogel stammt |
+
+Kontakte am übergebenen Vogel (B-38b, B-38c):
+
+| Feld | Beim Käufer | Beim Verkäufer |
+|---|---|---|
+| `owner` | eigener Kontakt (`is_app_user`) | bleibt |
+| `bought_from` / `bought_at` / `bought_price` | Verkäufer-Kontakt, Annahmedatum, Preis | – |
+| `breeder` | Verkäufer-Kontakt, wenn er der Züchter ist; sonst leer und Name in `origin_breeder` | bleibt |
+| `sold_to` / `sold_at` / `final_price` | – | Käufer-Kontakt (nur mit Freigabe), Annahmedatum, Preis |
+| Ahnen | Züchter nur als Text in `origin_breeder` | – |
+
+Das Paket enthält dafür einen Block `seller` mit Name und Züchternummer aus dem
+eigenen Kontakt des Verkäufers, keine Adresse, Telefonnummer oder E-Mail.
 
 Externe Ahnen kann der Käufer später „übernehmen“, z. B. wenn er den Vater auch
 kauft. Dann wird aus dem externen Vogel ein normaler.
