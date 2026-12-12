@@ -20,6 +20,7 @@ Phase 1  Vorbereitung (ohne Server) ─────┤──► Phase 2 Datenmod
 | 0.2 | Prototyp PowerSync mit `birds` + `bird_images`, Lokal-only ohne `connect()`, Migration einer Schema-8-Datenbank, Drift-Streams, Web mit OPFS | Messergebnisse zu G1-Kriterien K1–K5 |
 | 0.3 | Prototyp eigener Sync (Push/Pull, Zeitstempel pro Feld) für `birds` | Vergleich, Aufwandsschätzung K7 |
 | 0.4 | Web-Test: Cross-Origin-Header zusammen mit OAuth-Weiterleitung und Paddle-Checkout | Befund zu K4 |
+| 0.3a | Sync-Konvergenz-Testtreiber (B-75) für beide Prototypen | Entscheidungsgrundlage K5 |
 | 0.4a | Edge Functions: Region festlegen (Liste der gültigen Regionen), prüfen, ob RevenueCat-Webhooks eigene Header erlauben | Befund für Kapitel 04 |
 | 0.5 | Kostenmodell für 1.000 / 10.000 Nutzer | K6 |
 | 0.6 | Rahmen: Rechtstext-Dienst auswählen, Verträge zur Auftragsverarbeitung sichten, Store-Regeln zusammenfassen | Checkliste für G2 |
@@ -31,6 +32,7 @@ Beschlussprotokoll festgehalten.
 
 | Nr. | Arbeitspaket | Abnahme |
 |---|---|---|
+| 1.0 | CI aufsetzen: `ci.yml` (Analyse, Format, alle bestehenden Tests), Branch-Schutz auf `main`, Secret Scanning/Push Protection, Dependabot | Jeder PR wird automatisch geprüft |
 | 1.1 | Reaktive Repositories (`watchAll`/`watchById`), `BirdBreederCubit` auf Streams umstellen | Eine Änderung in der Datenbank erscheint ohne Neustart in der UI. Bestehende Tests sind grün. |
 | 1.2 | Repository setzt `created`/`updated` zuverlässig. Neue IDs als UUIDv7. | Unit-Tests |
 | 1.3 | `dart:io` hinter Schnittstellen (`lib/services/platform/`), 21 betroffene Dateien | `flutter build web` kompiliert. Mobile verhält sich unverändert. |
@@ -39,6 +41,8 @@ Beschlussprotokoll festgehalten.
 | 1.6 | Vogelpass v1: Format, Export, Import mit Vorschau, Zuordnung von Arten/Farben, externe Ahnen, Wiederverwendung über `origin_bird_id`, Finanzvorschlag | Ein Vogel mit 3 Generationen kommt mit Bildern und Gesundheitsdaten von Gerät A nach B. Die Ahnentafel ist vollständig. |
 | 1.7 | Ahnentafel und Listen kennzeichnen externe Ahnen bzw. blenden sie aus | Widget-Tests |
 | 1.8 | i18n (6 Sprachen), Migrationstest für die neuen Felder (`is_external`, Herkunft) | Tests grün |
+| 1.9 | Google Fonts als Assets, Nachladen aus (B-81). Web-Plattform anlegen (`web/`), Build ohne CDN in CI | Keine Anfragen an Google-Server, `flutter build web --wasm` in CI grün |
+| 1.10 | Fixture-Generator für große Bestände, anonymisiertes Backup als Migrations-Fixture | in Tests verfügbar |
 
 Der Teil des Datenmodells, der für Phase 1 nötig ist (Herkunftsfelder,
 `is_external`, `thumb_hash`), kommt schon hier als Drift-Migration. Alles
@@ -65,6 +69,8 @@ Sync-Spezifische folgt in Phase 2.
 | 3.7 | Deep Links in der App (`app_links`, Associated Domains, App Links) | iOS und Android öffnen `/t/<code>` in der App |
 | 3.8 | Rechtstexte online, Datenschutz-Angaben in den Stores aktualisiert | vor dem Release |
 | 3.9 | Sentry für App und Funktionen | Fehler kommen an |
+| 3.10 | DNS geklärt (B-80), Cloudflare Pages für Webseite, Mail-DNS (SPF/DKIM/DMARC) | Mails kommen nicht im Spam an |
+| 3.11 | `server.yml` und `deploy.yml` (Kapitel 09/10), Codemagic-Flavors mit Server-Schlüsseln | Release-Tag deployt Server, Web und startet Codemagic |
 
 ## Gate G2: Bereit zum Verkaufen (vor Phase 4)
 
@@ -104,7 +110,7 @@ Sync-Spezifische folgt in Phase 2.
 | 5.2 | Lokale Datenbank im Web (OPFS) mit Sync, Abmelden leert alles | funktioniert in Chrome, Safari, Firefox |
 | 5.3 | Auth-Weiterleitungen, Paddle-Checkout über RevenueCat Web | Testkauf im Web gilt in der App |
 | 5.4 | Layout für große Bildschirme (dreispaltig), Tastaturkürzel, PWA-Manifest | Lighthouse-Check, manueller Test |
-| 5.5 | Deployment `app.<domain>`, Hinweis „neue Version verfügbar“ | Workflow grün |
+| 5.5 | Deployment `app.<domain>` mit Vorschau-Umgebungen, Update-Banner, Absprache zwischen Tabs, „Lokale Daten zurücksetzen“, dauerhafter Speicher, Sicherheits-Header, Sentry mit Source Maps (Kapitel 10) | Playwright-Rauchtest grün. Zwei Tabs während eines Updates verhalten sich korrekt. |
 | 5.6 | Webseite: Preisseite, FAQ, „Im Browser öffnen“, englische Version | online |
 
 R5 ist der öffentliche Start: Sync + Abo + Web für alle.
@@ -132,7 +138,7 @@ R5 ist der öffentliche Start: Sync + Abo + Web für alle.
 
 ## Gesamtaufwand
 
-Ungefähr **105–155 PT** bis R5, ohne Phase 6. Am unsichersten ist Phase 4. Sie
+Ungefähr **115–170 PT** bis R5 (inklusive CI, Tests und Web-Betrieb), ohne Phase 6. Am unsichersten ist Phase 4. Sie
 fällt mit PowerSync eher in den unteren, mit dem eigenen Sync eher in den oberen
 Bereich.
 

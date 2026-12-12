@@ -87,6 +87,10 @@ Wie die mobile App, mit diesen Ausnahmen:
 
 ### Auslieferung
 
+Details zu Umgebungen, Updates, Rollback und Sicherheit stehen in
+[10 Web-Betrieb](10-web-betrieb.md).
+
+
 - Ein GitHub-Actions-Workflow baut die Web-App (`flutter build web --wasm
   --release`) und deployt nach Cloudflare Pages:
   - Pull Request: Vorschau-Deployment.

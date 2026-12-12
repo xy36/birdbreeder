@@ -35,6 +35,8 @@ einem Gerät läuft. Zusätzlich kann man ein Konto anlegen und so:
 | [06 Web](06-web.md) | Webseite, Web-App, Hosting, Deep Links |
 | [07 Betrieb und Recht](07-betrieb-und-recht.md) | Gewerbe, Datenschutz, Store-Regeln, Überwachung, Backups, Kosten |
 | [08 Roadmap](08-roadmap.md) | Phasen, Arbeitspakete, Gates, Releases, Risiken |
+| [09 Tests und Qualität](09-tests-und-qualitaet.md) | Testebenen, Sync-Konvergenz-Test, CI, Release-Checkliste |
+| [10 Web-Betrieb](10-web-betrieb.md) | Umgebungen, Releases, Updates, Tabs, Rollback, Sicherheit, DNS |
 | [Beschlussprotokoll](beschluesse.md) | Alle Entscheidungen mit Status |
 
 ## Zielbild

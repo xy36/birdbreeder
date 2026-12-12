@@ -100,6 +100,30 @@ ersetzt („ersetzt B-xx“). Alte Einträge werden nicht gelöscht.
 | B-64 | Rate-Limits | Eigener Zähler in Postgres (Tabelle `rate_limits` + Funktion `check_rate_limit`) für öffentliche und teure Aufrufe. | vorgeschlagen | 12.12.2026 |
 | B-65 | Zeitpläne und Mails | `pg_cron` plant die Jobs. Reine Datenjobs laufen als SQL, für Mails ruft `pg_net` die Edge Function `send-mail` auf, die über die API des Mail-Anbieters verschickt. Mailvorlagen in 6 Sprachen. | vorgeschlagen | 12.12.2026 |
 
+## Tests und Auslieferung
+
+| Nr. | Thema | Beschluss | Status | Datum |
+|---|---|---|---|---|
+| B-70 | UI-Tests auf Geräten | Keine automatisierten Geräte-Tests. Vor jedem Release gibt es eine manuelle Checkliste (~30 Min.) auf iPhone, Android und iPad. Automatisiert ist nur ein Rauchtest der Web-App mit Playwright. | beschlossen | 12.12.2026 |
+| B-71 | Öffentliches Repository | Das Repository bleibt öffentlich, auch mit Server-Code. Keine Secrets im Repo, Secret Scanning und Push Protection sind aktiv. Die Sicherheit kommt aus RLS und Server-Prüfungen. | beschlossen | 12.12.2026 |
+| B-72 | CI und Builds | GitHub Actions prüft jeden Pull Request (Tests, Server, Web) und deployt Server und Web. Codemagic baut weiterhin die iOS- und Android-Releases, neu mit Flavors und Server-Schlüsseln als Umgebungsvariablen. | beschlossen | 12.12.2026 |
+| B-73 | Release-Kopplung | Ein Release-Tag mit gleicher Versionsnummer für Server, Web und Apps. Reihenfolge: Server → Web → Apps (nach Store-Prüfung). Hotfixes nur fürs Web sind erlaubt. | beschlossen | 12.12.2026 |
+| B-74 | Testebenen | Testebenen und PR-Pflichtprüfungen wie in Kapitel 09. Mindestens 80 % Abdeckung in Sync, Übergabe, Berechtigungen, Repositories und Migrationen. Branch-Schutz auf `main`. | vorgeschlagen | 12.12.2026 |
+| B-75 | Sync-Konvergenz-Test | Simulierte Geräte mit zufälligen, reproduzierbaren Abfolgen gegen die lokale Supabase-Instanz: 50 Läufe pro PR, 5.000 nachts. | vorgeschlagen | 12.12.2026 |
+| B-76 | Beta-Umgebung | Die Beta läuft gegen `prod`. Sandbox-Käufe gelten während der Beta, danach werden sie per Schalter ignoriert. | vorgeschlagen | 12.12.2026 |
+
+## Web-Betrieb
+
+| Nr. | Thema | Beschluss | Status | Datum |
+|---|---|---|---|---|
+| B-80 | DNS der Domain | Noch offen, wo die DNS verwaltet wird. Empfehlung: Nameserver zu Cloudflare. Frist: vor Phase 3. | offen | – |
+| B-81 | Schriften und Render-Engine lokal | Google Fonts kommen als Assets in die App, das Nachladen ist aus (App und Web). Flutter Web wird ohne Google-CDN gebaut. | vorgeschlagen | 12.12.2026 |
+| B-82 | Updates im Browser | Banner „Neue Version verfügbar“. Unter der Mindestversion ist Neu laden Pflicht, vorher werden ausstehende Uploads übertragen. Kein Offline-Service-Worker. | vorgeschlagen | 12.12.2026 |
+| B-83 | Mehrere Tabs | Absprache über `BroadcastChannel`: Eine neuere Version lässt ältere Tabs neu laden, bevor das lokale Schema migriert. | vorgeschlagen | 12.12.2026 |
+| B-84 | Rollback | Web über Cloudflare-Deployments. Lokale Daten im Browser werden bei Schema-Konflikt zurückgesetzt und neu synchronisiert. Server-Migrationen sind nur additiv, Fehler werden vorwärts korrigiert. | vorgeschlagen | 12.12.2026 |
+| B-85 | Sicherheits-Header | Strenge CSP ohne fremde Quellen, HSTS und weitere Header wie in Kapitel 10. Kein Cookie-Banner nötig. | vorgeschlagen | 12.12.2026 |
+| B-86 | Web-Umgebungen | Vorschau pro PR und `dev` gegen Supabase `dev`, `prod` nur per Release-Tag. | vorgeschlagen | 12.12.2026 |
+
 ## Offene Punkte mit Frist
 
 | Punkt | Frist |
@@ -108,3 +132,4 @@ ersetzt („ersetzt B-xx“). Alte Einträge werden nicht gelöscht.
 | B-15 Sync-Engine (G1) | Ende Phase 0 |
 | Gewerbeanmeldung, steuerliche Einordnung (Kleinunternehmer?) | vor Phase 4 (Gate G2) |
 | Rechtstexte (Impressum, Datenschutz, AGB) | vor Phase 3 (erste Server-Daten) |
+| B-80 DNS der Domain | vor Phase 3 |

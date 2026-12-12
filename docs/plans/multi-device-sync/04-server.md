@@ -300,6 +300,10 @@ eines fremden Bestands sehen oder ändern.
 
 ## CI/CD für den Server
 
+Die Teststrategie für alle Ebenen steht in
+[09 Tests und Qualität](09-tests-und-qualitaet.md).
+
+
 - **Pull Request:**
   - `supabase start` in GitHub Actions (Docker), dann Migrationen auf einer
     frischen Instanz anwenden
