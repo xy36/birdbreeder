@@ -9,7 +9,7 @@
 | Vögel übergeben/empfangen (Link, QR) | nur per Datei | ✓ | ✓ | ✓ | ✓ |
 | Sync über mehrere Geräte | – | bis 10 aktive Vögel | bis 50 | bis 200 | unbegrenzt |
 | Web-App | – | ✓ (im Rahmen des Kontingents) | ✓ | ✓ | ✓ |
-| Bilder pro Vogel im Sync | lokal unbegrenzt | 1 | 1 | 5 | 10 |
+| Bilder pro Vogel im Sync | lokal unbegrenzt | 1 | 3 | 5 | 10 |
 | Server-Backup | – | ✓ | ✓ | ✓ | ✓ |
 | Push-Erinnerungen (Phase 6) | – | – | ✓ | ✓ | ✓ |
 | Preis pro Monat | gratis | gratis | 2,99 € | 4,99 € | 8,99 € |

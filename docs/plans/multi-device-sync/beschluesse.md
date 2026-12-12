@@ -50,7 +50,7 @@ ersetzt („ersetzt B-xx“). Alte Einträge werden nicht gelöscht.
 | Nr. | Thema | Beschluss | Status | Datum |
 |---|---|---|---|---|
 | B-20 | Bildgröße | Bleibt wie heute: lange Kante max. 1600 px, JPEG-Qualität 85 (`BirdImagePicker`), meist 200–400 KB. | beschlossen | 12.12.2026 |
-| B-21 | Bilder pro Vogel (Sync) | Gratis-Konto 1 · Abo S 1 · Abo M 5 · Abo L 10. Lokal unbegrenzt. | beschlossen | 12.12.2026 |
+| B-21 | Bilder pro Vogel (Sync) | Gratis-Konto 1 · Abo S 3 · Abo M 5 · Abo L 10. Lokal unbegrenzt. (S am 12.12.2026 von 1 auf 3 erhöht, damit S sich auch bei Bildern vom Gratis-Konto abhebt.) | beschlossen | 12.12.2026 |
 | B-22 | Vorschaubilder | Das Gerät erzeugt ein Vorschaubild (ca. 320 px, ~20 KB), das mitsynchronisiert wird. Originale werden erst beim Öffnen geladen. | beschlossen | 12.12.2026 |
 | B-23 | Bilder über dem Limit | Lokal vorhandene Bilder über dem Stufen-Limit bleiben lokal und werden nicht hochgeladen. In der App ist das gekennzeichnet („nur auf diesem Gerät“). | beschlossen | 12.12.2026 |
 
