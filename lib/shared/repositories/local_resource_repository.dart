@@ -17,7 +17,8 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
     required this.toDto,
     required this.fromDto,
     this.boolColumns = const {},
-  });
+    DateTime Function()? clock,
+  }) : _clock = clock ?? DateTime.now;
 
   final AppDatabase database;
   final String tableName;
@@ -31,6 +32,10 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
 
   /// Snake_case column names that store booleans (SQLite uses 0/1).
   final Set<String> boolColumns;
+
+  /// Source of the current time for `created` and `updated`; injectable so
+  /// tests can pin it.
+  final DateTime Function() _clock;
 
   /// The Drift table behind [tableName].
   ///
@@ -83,6 +88,39 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
     return cleaned;
   }
 
+  /// The current time as UTC ISO-8601 with millisecond precision.
+  ///
+  /// Sync resolves conflicts by the latest change, so `created` and
+  /// `updated` need milliseconds (B-63); finer digits would differ between
+  /// platforms and the server.
+  String _timestamp() => _formatTimestamp(_clock());
+
+  String _formatTimestamp(DateTime time) {
+    final utc = time.toUtc();
+    return DateTime.utc(
+      utc.year,
+      utc.month,
+      utc.day,
+      utc.hour,
+      utc.minute,
+      utc.second,
+      utc.millisecond,
+    ).toIso8601String();
+  }
+
+  /// Brings a `created` handed in by the caller into the same format.
+  ///
+  /// Drift's JSON serializer turns dates into epoch milliseconds.
+  String? _normalizeTimestamp(Object? value) {
+    final time = switch (value) {
+      final int milliseconds =>
+        DateTime.fromMillisecondsSinceEpoch(milliseconds, isUtc: true),
+      final String text => DateTime.tryParse(text),
+      _ => null,
+    };
+    return time == null ? null : _formatTimestamp(time);
+  }
+
   TModel _toModel(QueryRow row) =>
       fromDto(fromJson(_snakeToCamelJson(row.data)));
 
@@ -92,9 +130,14 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
     return 'INSERT INTO $tableName ($columns) VALUES ($placeholders)';
   }
 
-  String _buildUpdateSql(Map<String, dynamic> data, String id) {
-    final sets =
-        data.keys.where((k) => k != 'id').map((k) => '$k = ?').join(', ');
+  /// Updates every given column and fills `created` only where it is missing,
+  /// so an edit never moves or erases the creation time.
+  String _buildUpdateSql(Map<String, dynamic> data) {
+    final sets = [
+      for (final key in data.keys)
+        if (key != 'id') '$key = ?',
+      'created = COALESCE(created, ?)',
+    ].join(', ');
     return 'UPDATE $tableName SET $sets WHERE id = ?';
   }
 
@@ -124,8 +167,10 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
         vars.add(Variable<Object>(v));
       }
     }
-    // Add the id for the WHERE clause
-    vars.add(Variable<Object>(data['id']));
+    // Fallback for `created`, then the id for the WHERE clause.
+    vars
+      ..add(Variable<Object>(data['updated']))
+      ..add(Variable<Object>(data['id']));
     return vars;
   }
 
@@ -139,15 +184,17 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
       final dto = toDto(obj);
       final json = _cleanJson(toJson(dto));
 
-      // Generate UUID if id is empty
+      // New records get a time-ordered UUIDv7. Existing 15-character ids
+      // from the PocketBase era stay as they are.
       if (json['id'] == null || json['id'] == '') {
-        json['id'] = _uuid.v4().replaceAll('-', '').substring(0, 15);
+        json['id'] = _uuid.v7();
       }
 
-      // Set timestamps only if not already present
-      final now = DateTime.now().toUtc().toIso8601String();
-      json['created'] ??= now;
-      json['updated'] ??= now;
+      // A given `created` survives, e.g. from an import; `updated` always
+      // marks this write.
+      final now = _timestamp();
+      json['created'] = _normalizeTimestamp(json['created']) ?? now;
+      json['updated'] = now;
 
       final sql = _buildInsertSql(json);
       final vars = _buildVariables(json);
@@ -165,12 +212,12 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
   @override
   Future<Result<TModel>> update(String id, TModel obj) async {
     try {
-      final dto = toDto(obj);
-      final json = _cleanJson(toJson(dto));
-      json['id'] = id;
-      json['updated'] = DateTime.now().toUtc().toIso8601String();
+      final json = _cleanJson(toJson(toDto(obj)))
+        ..['id'] = id
+        ..remove('created')
+        ..['updated'] = _timestamp();
 
-      final sql = _buildUpdateSql(json, id);
+      final sql = _buildUpdateSql(json);
       final vars = _buildUpdateVariables(json);
 
       await database.customUpdate(
