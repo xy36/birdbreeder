@@ -1,8 +1,8 @@
 # 04 Server
 
 Alles Serverseitige läuft in **Supabase Cloud, Region EU (Frankfurt)** (B-14).
-Es gibt **keinen zusätzlichen Dienst** (B-61). Dazu kommen nur der Sync-Dienst
-aus Gate G1 (falls PowerSync) und RevenueCat.
+Es gibt **keinen zusätzlichen Dienst** (B-61), auch nicht für den Sync
+(B-15a). Dazu kommt nur RevenueCat.
 
 ## Grundsatz: Wo läuft welcher Code?
 
@@ -42,7 +42,6 @@ supabase/
   templates/mail/             Mailvorlagen (de, en, es, fr, it, nl)
   tests/                      pgTAP: RLS, Trigger, RPC
   admin/                      dokumentierte SQL-Abfragen für Support (B-59)
-powersync/                    nur falls G1 = PowerSync
   sync-rules.yaml
 tool/schema_check/            CI-Vergleich Drift ↔ Postgres (B-60)
 ```
@@ -265,16 +264,16 @@ eines fremden Bestands sehen oder ändern.
 
 ## Sync-Dienst
 
-**Falls PowerSync:** PowerSync Cloud (EU), verbunden mit Supabase-Postgres.
-
-- Sync-Regeln: ein Bucket pro Bestand. Die Parameter-Abfrage läuft über
-  `workspace_members`, die Daten-Abfragen über `workspace_id`.
-- Uploads schreibt die App über PostgREST direkt in die Tabellen, dort greifen
-  RLS und Trigger. Abgelehnte Uploads (Limit, Pause) zeigt die App an und
-  verwirft sie nach Bestätigung, statt sie endlos zu wiederholen.
-
-**Falls eigener Sync:** `sync_push` und `sync_pull` als RPC-Funktionen in SQL
+Eigener Sync (B-15a): `sync_push` und `sync_pull` als RPC-Funktionen in SQL
 (Kapitel 03). Damit braucht auch der Sync keinen Zusatzdienst.
+
+- `sync_push` prüft Mitgliedschaft und Kontingent (Pause, B-08), übernimmt pro
+  Feld nur neuere Zeitstempel und setzt `server_seq`.
+- `sync_pull(cursor)` liefert alle Zeilen des Bestands mit `server_seq >
+  cursor` in Blöcken, inklusive Löschmarkierungen.
+- Abgelehnte Änderungen (Limit, Pause) zeigt die App an; sie bleiben lokal und
+  werden erst nach Upgrade oder unter dem Limit erneut gesendet.
+- **Reserve:** PowerSync, nur falls Gate G1 scheitert.
 
 ## Server-Schnittstellen in Dart
 

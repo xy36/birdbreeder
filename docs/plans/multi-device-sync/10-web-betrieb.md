@@ -64,8 +64,8 @@ Updates, Fehlerfälle und Sicherheit.
 
 ## Mehrere Tabs (B-83)
 
-- Mehrere offene Tabs teilen sich dieselbe lokale Datenbank. Drift-Web und
-  PowerSync-Web koordinieren das über einen gemeinsamen Worker. Das wird in
+- Mehrere offene Tabs teilen sich dieselbe lokale Datenbank. Drift-Web
+  koordiniert das über einen gemeinsamen Worker. Das wird in
   Phase 0 mitgeprüft (K4).
 - **Problem:** Nach einem Update läuft in einem alten Tab noch die alte Version,
   während der neue Tab das lokale Schema migriert.
@@ -106,7 +106,7 @@ Header für `app.<domain>` (in `_headers` bei Cloudflare Pages):
 | Header | Wert (Richtung) |
 |---|---|
 | `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` |
-| `Content-Security-Policy` | `default-src 'self'`. Skripte: `'self' 'wasm-unsafe-eval'`. `connect-src`: Supabase-Projekt, PowerSync-Endpunkt, RevenueCat, Sentry. `frame-src`: Paddle-Checkout. Keine fremden Schrift- oder Skriptquellen (B-81). |
+| `Content-Security-Policy` | `default-src 'self'`. Skripte: `'self' 'wasm-unsafe-eval'`. `connect-src`: Supabase-Projekt, RevenueCat, Sentry. `frame-src`: Paddle-Checkout. Keine fremden Schrift- oder Skriptquellen (B-81). |
 | `X-Content-Type-Options` | `nosniff` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
 | `Permissions-Policy` | Kamera nur für eigene Herkunft, Rest aus |

@@ -59,7 +59,7 @@ Kombinationen. Deshalb gibt es einen Test, der mehrere Geräte simuliert:
 4. Im PR laufen 50 kurze Abfolgen, nachts 5.000 lange. Ein Fehlschlag gibt den
    Seed aus, damit sich der Fall exakt wiederholen lässt.
 
-Derselbe Test entscheidet in Phase 0 mit über G1 (Kriterium K5).
+Derselbe Test ist in Phase 0 das wichtigste Kriterium für G1 (K1).
 
 ## Testdaten
 
@@ -84,7 +84,7 @@ RPC-Funktion hat mindestens einen Positiv- und einen Negativtest.
 | Workflow | Auslöser | Schritte |
 |---|---|---|
 | `ci.yml` | jeder PR, Push auf `main` | Analyse, Format, Unit/Cubit/Widget, Migrationen, i18n |
-| `server.yml` | PR mit Änderungen unter `supabase/`, `powersync/`, `lib/services/` | `supabase start`, Migrationen, `db lint`, pgTAP, `deno test`, Schema-Vergleich, Integration App ↔ Server, kurzer Sync-Konvergenz-Test |
+| `server.yml` | PR mit Änderungen unter `supabase/`, `lib/services/` | `supabase start`, Migrationen, `db lint`, pgTAP, `deno test`, Schema-Vergleich, Integration App ↔ Server, kurzer Sync-Konvergenz-Test |
 | `web.yml` | PR mit Änderungen an App/Web | `flutter build web --wasm`, Vorschau-Deployment auf Cloudflare Pages, Playwright-Rauchtest |
 | `nightly.yml` | nachts | langer Sync-Konvergenz-Test, Abhängigkeits-Check |
 | `deploy.yml` | Merge auf `main` / Release-Tag | Server und Web nach `dev` bzw. `prod` (Kapitel 10) |

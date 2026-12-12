@@ -39,7 +39,8 @@ ersetzt („ersetzt B-xx“). Alte Einträge werden nicht gelöscht.
 | B-12 | Anmeldung | E-Mail + Passwort, Sign in with Apple, Google. | beschlossen | 12.12.2026 |
 | B-13 | Architektur | Local-first: Die lokale Datenbank ist immer die Quelle, der Sync ist ein optionales Modul. | beschlossen | 08.12.2026 |
 | B-14 | Backend | Supabase Cloud, Region EU (Frankfurt). | beschlossen | 08.12.2026 |
-| B-15 | Sync-Engine | Ein Prototyp in Phase 0 vergleicht PowerSync und einen eigenen Sync anhand fester Kriterien (Gate G1). Erst danach wird entschieden. | beschlossen (Verfahren) | 12.12.2026 |
+| B-15 | Sync-Engine | Ein Prototyp in Phase 0 vergleicht PowerSync und einen eigenen Sync anhand fester Kriterien (Gate G1). Erst danach wird entschieden. | ersetzt durch B-15a | 12.12.2026 |
+| B-15a | Sync-Engine (ersetzt B-15) | **Eigener Sync** auf Drift und Supabase (Push/Pull per SQL-RPC, Zeitstempel pro Feld, Hybrid Logical Clock, Outbox). Drift bleibt die lokale Datenbank, kein weiterer Dienst, keine Zusatzkosten. PowerSync (ab ca. 49 $/Monat zusätzlich zu Supabase) ist nur noch Reserve, falls der Prototyp scheitert. Brick und ElectricSQL wurden betrachtet und nicht gewählt. Phase 0 baut einen Prototyp des eigenen Syncs; Gate G1 ist ein Go/No-Go anhand des Konvergenz-Tests. | beschlossen | 12.12.2026 |
 | B-16 | Konflikte | Pro Feld: Die letzte Änderung gewinnt. Ändern zwei Geräte unterschiedliche Felder desselben Datensatzes, bleiben beide Änderungen erhalten. | beschlossen | 12.12.2026 |
 | B-16a | Verwaiste Einträge | Wird ein Vogel gelöscht, während ein anderes Gerät offline noch Gesundheitseinträge oder Bilder für ihn anlegt, wendet die App nach dem Sync dieselbe Aufräumlogik an wie heute beim Löschen (`deleteBird`): Gesundheitseinträge und Bilder weg, Verweis im Ei geleert. Gilt sinngemäß für Paare, Bruten und Kontakte. | beschlossen | 12.12.2026 |
 | B-16b | Papierkorb | Gelöschte Vögel, Paare, Bruten und Kontakte landen 30 Tage im Papierkorb, zusammen mit ihren abhängigen Einträgen (Bilder, Gesundheit, Eier). Auch lokal ohne Konto. Wiederherstellen wirkt auf allen Geräten. Danach wird endgültig gelöscht. Dafür bekommen alle Tabellen eine Löschmarkierung `deleted`, unabhängig von der Sync-Engine. | beschlossen | 12.12.2026 |
@@ -149,7 +150,7 @@ auf Kontakte; „eigener Vogel“ heißt: Besitzer ist dieser Kontakt.
 
 | Punkt | Frist |
 |---|---|
-| B-15 Sync-Engine (G1) | Ende Phase 0 |
+| G1: Go/No-Go eigener Sync (B-15a) | Ende Phase 0 |
 | Gewerbeanmeldung, steuerliche Einordnung (Kleinunternehmer?) | vor Phase 4 (Gate G2) |
 | Rechtstexte (Impressum, Datenschutz, AGB) | vor Phase 3 (erste Server-Daten) |
 | B-80 DNS der Domain | vor Phase 3 |

@@ -66,12 +66,11 @@ Wie die mobile App, mit diesen Ausnahmen:
 
 - **Flutter Web**, möglichst mit dem WebAssembly-Build (`flutter build web
   --wasm`) und automatischem Rückfall auf den JavaScript-Build.
-- **Lokale Datenbank:** SQLite als WebAssembly mit OPFS-Speicher (Drift-Web bzw.
-  PowerSync-Web). Die Datenbank ist nur ein Cache des Server-Bestands.
+- **Lokale Datenbank:** SQLite als WebAssembly mit OPFS-Speicher (Drift-Web). Die Datenbank ist nur ein Cache des Server-Bestands.
 - **Cross-Origin-Header:** Die schnellste OPFS-Variante braucht
   `Cross-Origin-Opener-Policy`/`-Embedder-Policy`. Diese Header können
   OAuth-Popups und den Paddle-Checkout stören. Das wird im Prototyp geklärt
-  (G1, K4). Notfalls: Login per Weiterleitung statt Popup und Checkout auf einer
+  (Phase 0, G1-Kriterium K4). Notfalls: Login per Weiterleitung statt Popup und Checkout auf einer
   eigenen Seite ohne diese Header.
 - **URLs:** auto_route mit Pfad-URLs (ohne `#`), damit Links wie
   `/transfer/<code>` und `/birds/<id>` funktionieren. Cloudflare leitet

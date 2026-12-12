@@ -80,9 +80,8 @@ wie heute an.
   `updated` und `deleted` in Millisekunden geführt.
 - Empfehlung für Phase 2: Drift auf ISO-8601-Text umstellen (Build-Option
   `store_date_time_values_as_text`). Das ist millisekundengenau, passt direkt zu
-  `timestamptz` und zu PowerSync, das Datumswerte ohnehin als Text ablegt. Die
-  Umstellung ist eine einmalige Migration aller Datumsspalten. Ob es so
-  umgesetzt wird, entscheidet sich mit G1.
+  `timestamptz`. Die Umstellung ist eine einmalige Migration aller
+  Datumsspalten in Phase 2.
 - Alle Zeitpunkte werden als UTC gespeichert (`UtcDateTimeConverter` gibt es
   schon) und erst in der UI in Ortszeit angezeigt.
 
@@ -153,10 +152,9 @@ lokal ──Konto anlegen/anmelden──► verbunden_ohne_sync
 
 - Das Gerät lädt **nur geänderte Felder** hoch (Patch), nicht den ganzen
   Datensatz.
-- **Reihenfolge:** Mit PowerSync gewinnt pro Feld die Änderung, die zuletzt
-  beim Server *ankommt*. Mit dem eigenen Sync die, die zuletzt *gemacht* wurde
-  (Zeitstempel pro Feld). Bei einem Bestand mit einem Nutzer ist der
-  Unterschied in der Praxis klein. Ob „letzte Ankunft“ reicht, ist Teil von G1.
+- **Reihenfolge:** Pro Feld gewinnt die Änderung, die zuletzt *gemacht* wurde
+  (Zeitstempel pro Feld als Hybrid Logical Clock, B-15a). Abweichende
+  Geräte-Uhren verfälschen das nicht.
 - **Löschen gewinnt gegen Bearbeiten.** Ein gelöschter Datensatz bleibt gelöscht,
   auch wenn ein anderes Gerät ihn offline noch geändert hat. Wiederherstellen
   aus dem Papierkorb ist eine neue Änderung (`deleted = null`) und wirkt dann
@@ -188,25 +186,23 @@ lokal ──Konto anlegen/anmelden──► verbunden_ohne_sync
 - Ein Bild wird auf dem Server gelöscht, wenn kein `bird_images`-Datensatz des
   Bestands mehr auf den Hash zeigt. Das erledigt ein nächtlicher Aufräumjob.
 
-## Gate G1: Wahl der Sync-Engine
+## Gate G1: Go/No-Go für den eigenen Sync
 
-Phase 0 baut beide Varianten als Prototyp für `birds` und `bird_images`.
+Phase 0 baut den eigenen Sync als Prototyp für `birds` und `bird_images`.
 
 | Kriterium | Muss |
 |---|---|
-| K1 Lokal-only | Eine PowerSync-Datenbank ohne `connect()` ist über Jahre stabil, und die Upload-Warteschlange wächst dabei nicht unbegrenzt. Sonst gibt es einen sauberen Übergang von lokalen auf synchronisierte Daten. |
-| K2 Migration | Eine bestehende Drift-Datenbank (Schema 8) lässt sich ohne Verlust übernehmen, getestet mit einem echten Backup. |
-| K3 Reaktivität | Drift-`watch`-Streams melden Änderungen, die über den Sync hereinkommen (bekanntes Problem bei `viewName` in `drift_sqlite_async` prüfen). |
-| K4 Web | Läuft in Chrome, Safari und Firefox mit dauerhaftem Speicher (OPFS), und zwar zusammen mit OAuth-Login und Paddle-Checkout (Cross-Origin-Header!). |
-| K5 Konflikte | Die Regel pro Feld (B-16) ist umsetzbar. |
-| K6 Kosten | Schätzung für 1.000 und 10.000 Nutzer. |
-| K7 Aufwand | Schätzung für den eigenen Sync bis zur Beta-Reife. |
+| K1 Konvergenz | Der Konvergenz-Test (B-75) mit 3 simulierten Geräten, Offline-Phasen, Löschen und Wiederherstellen endet in 5.000 Durchgängen immer im selben Stand. |
+| K2 Migration | Eine bestehende Drift-Datenbank (Schema 8) bekommt die Sync-Spalten ohne Verlust, getestet mit einem echten Backup. |
+| K3 Reaktivität | Drift-`watch`-Streams melden Änderungen, die per Pull hereinkommen. |
+| K4 Web | Drift im Browser (WASM, OPFS) läuft in Chrome, Safari und Firefox, zusammen mit OAuth-Login und Paddle-Checkout (Cross-Origin-Header!). |
+| K5 Leistung | Erster Upload und Download eines Bestands mit 1.000 Vögeln und 3.000 Bildern in vertretbarer Zeit; laufender Sync belastet den Akku nicht spürbar. |
 
-**Entscheidungsregel:** PowerSync, wenn K1–K5 erfüllt sind und die Kosten
-tragbar sind. Sonst der eigene Sync. Das Ergebnis kommt als neuer Eintrag ins
-Beschlussprotokoll.
+**Entscheidungsregel:** Sind K1–K5 erfüllt, wird der eigene Sync gebaut. Fällt
+K1 oder K3 durch und ist nicht absehbar lösbar, wird PowerSync als Reserve
+geprüft (dann neuer Eintrag im Beschlussprotokoll).
 
-## Skizze: eigener Sync (Ausweichvariante)
+## Eigener Sync (B-15a)
 
 - **Server:** Jede Tabelle bekommt `server_seq bigint` (globale Sequenz, per
   Trigger bei jedem Schreiben gesetzt) und `field_ts jsonb` (Zeitstempel pro

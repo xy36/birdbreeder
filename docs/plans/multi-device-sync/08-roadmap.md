@@ -5,28 +5,27 @@ Teilzeit verlängern sich die Phasen entsprechend. Phase 0 und Phase 1 können
 parallel laufen.
 
 ```
-Phase 0  Prototyp + Entscheidungen ──G1──┐
+Phase 0  Prototyp eigener Sync ──G1──────┐
 Phase 1  Vorbereitung (ohne Server) ─────┤──► Phase 2 Datenmodell ──► Phase 3 Konto + Übergabe
                                          │                                  │
                                          │          G2 (Recht/Gewerbe) ──►  ▼
                                          └───────────────────────────► Phase 4 Sync + Abo (Beta) ──G3──► Phase 5 Web ──► Phase 6 Ausbau
 ```
 
-## Phase 0: Prototyp und Entscheidungen (≈ 10–14 PT)
+## Phase 0: Prototyp eigener Sync und Entscheidungen (≈ 10–14 PT)
 
 | Nr. | Arbeitspaket | Ergebnis |
 |---|---|---|
 | 0.1 | Supabase `dev` anlegen (EU), lokale Supabase-Umgebung im Repository (`supabase/`) | lauffähiges Backend für den Prototyp |
-| 0.2 | Prototyp PowerSync mit `birds` + `bird_images`, Lokal-only ohne `connect()`, Migration einer Schema-8-Datenbank, Drift-Streams, Web mit OPFS | Messergebnisse zu G1-Kriterien K1–K5 |
-| 0.3 | Prototyp eigener Sync (Push/Pull, Zeitstempel pro Feld) für `birds` | Vergleich, Aufwandsschätzung K7 |
+| 0.2 | Prototyp eigener Sync (B-15a) für `birds` + `bird_images`: `sync_push`/`sync_pull` in SQL, Outbox, Hybrid Logical Clock, Zeitstempel pro Feld, Löschmarkierung; Migration einer Schema-8-Datenbank; Drift-Streams | Messergebnisse zu K2, K3, K5 |
+| 0.3 | Sync-Konvergenz-Testtreiber (B-75) | Entscheidungsgrundlage K1 |
 | 0.4 | Web-Test: Cross-Origin-Header zusammen mit OAuth-Weiterleitung und Paddle-Checkout | Befund zu K4 |
-| 0.3a | Sync-Konvergenz-Testtreiber (B-75) für beide Prototypen | Entscheidungsgrundlage K5 |
 | 0.4a | Edge Functions: Region festlegen (Liste der gültigen Regionen), prüfen, ob RevenueCat-Webhooks eigene Header erlauben | Befund für Kapitel 04 |
-| 0.5 | Kostenmodell für 1.000 / 10.000 Nutzer | K6 |
+| 0.5 | Kostenmodell für 1.000 / 10.000 Nutzer (Supabase-Kontingente: Datenbank, Speicher, Traffic, Funktionsaufrufe) | Grundlage für B-66 |
 | 0.6 | Rahmen: Rechtstext-Dienst auswählen, Verträge zur Auftragsverarbeitung sichten, Store-Regeln zusammenfassen | Checkliste für G2 |
 
-**Gate G1:** Die Sync-Engine wird anhand von K1–K7 entschieden und im
-Beschlussprotokoll festgehalten.
+**Gate G1:** Go/No-Go für den eigenen Sync anhand von K1–K5 (Kapitel 03).
+Scheitert er, wird PowerSync als Reserve geprüft.
 
 ## Phase 1: Vorbereitung ohne Server (≈ 20–30 PT) → Release R1
 
@@ -53,7 +52,7 @@ Sync-Spezifische folgt in Phase 2.
 | Nr. | Arbeitspaket | Abnahme |
 |---|---|---|
 | 2.1 | `workspace_id` lokal einführen (`WorkspaceService`), `created`/`updated` nicht null, `deleted` in allen Tabellen (B-16b) | Migrationstest mit echtem Backup |
-| 2.2 | Je nach G1: Übergang in das PowerSync-Schema oder Outbox-Tabellen | Bestehende Nutzer merken nichts |
+| 2.2 | Sync-Grundlagen lokal: Outbox-Tabelle, Hybrid Logical Clock, Zeitstempel pro Feld, Datumswerte als ISO-Text | Bestehende Nutzer merken nichts |
 | 2.3 | Backup/Wiederherstellen kompatibel mit alt und neu | Alte Backups lassen sich einspielen |
 | 2.4 | Papierkorb (B-16b): Löschen markiert statt löscht, inklusive abhängiger Einträge; Bildschirm „Papierkorb“ mit Wiederherstellen; endgültiges Löschen nach 30 Tagen | Gelöschter Vogel kommt mit Bildern und Gesundheitseinträgen zurück |
 
@@ -86,7 +85,7 @@ Sync-Spezifische folgt in Phase 2.
 
 | Nr. | Arbeitspaket | Abnahme |
 |---|---|---|
-| 4.1 | Sync-Modul nach G1, Zustände und Sync-Status-UI | Zustandsautomat mit Unit-Tests |
+| 4.1 | Sync-Modul (eigener Sync, B-15a): Push/Pull-Worker mit Backoff, Zustände und Sync-Status-UI | Zustandsautomat mit Unit-Tests |
 | 4.2 | Erstes Gerät verknüpfen (Backup, Upload mit Fortschritt), weiteres Gerät (Backup, Übernahme), Abmelden | Integrationstests gegen die lokale Supabase-Instanz |
 | 4.3 | Bilder: Upload-Warteschlange, Bild-Limit, Vorschaubilder/Originale bei Bedarf, Aufräumjob | 500 Bilder synchronisieren ohne Duplikate |
 | 4.4 | Kontingent: View, Trigger, Kulanz, Pause. Anzeige in der App | pgTAP- und Widget-Tests |
@@ -142,15 +141,14 @@ R5 ist der öffentliche Start: Sync + Abo + Web für alle.
 
 ## Gesamtaufwand
 
-Ungefähr **120–180 PT** bis R5 (inklusive CI, Tests und Web-Betrieb), ohne Phase 6. Am unsichersten ist Phase 4. Sie
-fällt mit PowerSync eher in den unteren, mit dem eigenen Sync eher in den oberen
-Bereich.
+Ungefähr **120–180 PT** bis R5 (inklusive CI, Tests und Web-Betrieb), ohne Phase 6. Am unsichersten ist Phase 4, weil
+der eigene Sync (B-15a) dort fertig gebaut wird.
 
 ## Risiken
 
 | Risiko | Wahrscheinlichkeit | Gegenmaßnahme |
 |---|---|---|
-| Die Sync-Engine passt nicht zu Drift bzw. zur Lokal-Nutzung | mittel | Prototyp in Phase 0, G1, eigener Sync als Ausweichplan |
+| Der eigene Sync hat Fehler, die Daten kosten | mittel, aber kritisch | Prototyp und Konvergenz-Test in Phase 0 (G1), Konvergenz-Test bei jedem PR und nachts, Backups vor riskanten Schritten, Beta; PowerSync als Reserve |
 | Datenverlust beim Verknüpfen/Migrieren | niedrig, aber kritisch | automatische Backups, Migrationstests mit echten Daten, Beta |
 | Web: Cross-Origin-Header kollidieren mit Login/Checkout | mittel | in Phase 0 testen, Weiterleitung statt Popup |
 | Kosten wachsen schneller als Einnahmen | niedrig | Kontingente, Bild-Limits, Kostenmodell in Phase 0 |

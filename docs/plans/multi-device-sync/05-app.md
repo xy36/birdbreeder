@@ -9,7 +9,7 @@
 | `lib/services/platform/` | Schnittstellen für alles, was heute `dart:io` braucht: `FileStore`, `ExportSink`, `ImageBlobStore`, `BackupTarget`. Je eine Variante für mobile Geräte und für den Browser (bedingte Imports). |
 | `lib/services/workspace/` | `WorkspaceService`: lokale `workspace_id`, Wechsel beim Verknüpfen/Abmelden. |
 | `lib/services/authentication/` | `SupabaseAuthenticationService` implementiert `IAuthenticationService`, mit Apple und Google. Bekommt `signInWithApple()`, `signInWithGoogle()`, `resetPassword()`, `deleteAccount()`. |
-| `lib/services/sync/` | `ISyncService` (start, stop, status stream) mit der Implementierung aus G1, `SyncStatusCubit`, Bild-Upload-Warteschlange. |
+| `lib/services/sync/` | `ISyncService` (start, stop, status stream) (eigener Sync, B-15a: Outbox, Push/Pull-Worker, Hybrid Logical Clock), `SyncStatusCubit`, Bild-Upload-Warteschlange. |
 | `lib/services/entitlements/` | `EntitlementService` (RevenueCat), `PlanCubit` (aktuelle Stufe, Limits, Nutzung), Zählung aktiver Vögel. |
 | `lib/services/transfer/` | Vogelpass bauen/lesen, **ein** Import für Datei, Link, mit und ohne Sync (B-39a), Supabase-Aufrufe für Übergaben, Verkäufer-Abgleich angenommener Übergaben (B-38a). |
 | `lib/services/server/` | Dünne Clients für RPCs und Edge Functions. `contracts/` enthält freezed-Klassen für jede Ein- und Ausgabe (Kapitel 04). Fehler werden auf eigene Exceptions abgebildet (`QuotaExceededException`, `TransferExpiredException`, …). |
@@ -23,7 +23,6 @@
 | Paket | Wofür | Warum dieses |
 |---|---|---|
 | `supabase_flutter` | Auth, Datenbankzugriff, Funktionen, Storage | Offizielles SDK, läuft auf allen Plattformen inklusive Web |
-| `powersync` + `drift_sqlite_async` | Sync (nur falls G1 = PowerSync) | Offizielles SDK mit Drift-Anbindung |
 | `purchases_flutter` | Käufe über RevenueCat | Ein SDK für App Store, Play Store und Web |
 | `sign_in_with_apple` | native Apple-Anmeldung | Standardpaket, liefert das ID-Token für Supabase |
 | `google_sign_in` | native Google-Anmeldung | Offizielles Paket |
@@ -70,7 +69,7 @@ Jedes Paket kommt erst in der Phase dazu, die es braucht.
 
 ## Migration der App-Daten
 
-- **Drift-Schema 9** (oder Übergang ins PowerSync-Schema, je nach G1):
+- **Drift-Schema 9:**
   - `workspace_id`, `created`/`updated` nicht null, Herkunftsfelder,
     `thumb_hash`.
   - Vorschaubilder für bestehende Bilder entstehen im Hintergrund, nicht in der

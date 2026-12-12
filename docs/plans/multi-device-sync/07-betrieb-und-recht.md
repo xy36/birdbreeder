@@ -35,7 +35,6 @@ mehrsprachig, mindestens DE/EN.
   | Anbieter | Zweck | Region |
   |---|---|---|
   | Supabase | Datenbank, Auth, Storage, Funktionen | EU (Frankfurt) |
-  | PowerSync (falls G1) | Sync | EU-Region wählen |
   | RevenueCat | Abo-Verwaltung | USA (DPF/SCC) |
   | Paddle | Zahlung im Web (eigener Verantwortlicher als Verkäufer) | UK/EU |
   | Sentry | Fehlerberichte | EU-Region |
@@ -80,7 +79,7 @@ mehrsprachig, mindestens DE/EN.
 | Thema | Umsetzung |
 |---|---|
 | Fehlerberichte | Sentry (EU) für App, Web-App, Edge Functions (B-55) |
-| Überwachung | Supabase-Dashboard und -Logs, PowerSync-Dashboard, externer Uptime-Check für `<domain>`, `app.<domain>` und eine Health-Funktion |
+| Überwachung | Supabase-Dashboard und -Logs, externer Uptime-Check für `<domain>`, `app.<domain>` und eine Health-Funktion |
 | Alarme | Mail bei Fehlerspitzen, fehlgeschlagenen Webhooks, Speicher > 80 % des Plans |
 | Backups | Ab R3 ein eigener `pg_dump` + Storage-Kopie in einen getrennten EU-Speicher per GitHub Action, verschlüsselt: nächtlich, solange `prod` im Free-Plan ist, danach wöchentlich zusätzlich zu den täglichen Supabase-Backups (Pro). Wiederherstellung einmal pro Quartal in `dev` testen (B-57). |
 | Mindestversion | `app_config.min_version` pro Plattform, um alte Apps vom Sync auszuschließen, wenn das Schema es erfordert |
@@ -100,7 +99,6 @@ wird bei Bedarf im Dashboard wieder gestartet.
 |---|---|---|
 | Supabase `prod` | 0, ab R5 ca. 25 $/Monat | Free-Plan bis zum öffentlichen Abo-Start, dann Pro (B-66). Pro enthält u. a. 8 GB Datenbank, 100 GB Dateispeicher, tägliche Backups |
 | Supabase `dev` | 0 | Free-Plan |
-| PowerSync | 0 bis ca. 49 $/Monat | Gratisstufe, danach Pro. Nur falls G1 = PowerSync |
 | RevenueCat | 0 bis zu einem Umsatz-Freibetrag, danach ca. 1 % | |
 | Paddle | ca. 5 % + 0,50 $ pro Web-Transaktion | |
 | Apple / Google Store-Anteil | 15 % (Small Business / Abos) | |
