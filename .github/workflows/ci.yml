@@ -57,3 +57,72 @@ jobs:
       # itself instead of loading it from Google's CDN.
       - name: Build web
         run: flutter build web --wasm --no-web-resources-cdn -t lib/main_development.dart --no-pub
+
+  # Deploys the web app to Cloudflare Pages once the checks pass (B-86):
+  # a merge to main updates `dev`, a pull request gets its own preview.
+  # Skipped until the repository has the Cloudflare secrets, and for forks and
+  # Dependabot, which get no secrets.
+  deploy-web:
+    name: Deploy web (dev)
+    needs: analyze-and-test
+    if: >-
+      github.event_name != 'pull_request'
+      || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PAGES_PROJECT: birdbreeder-app
+    steps:
+      - name: Check for Cloudflare secrets
+        id: secrets
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Cloudflare secrets missing, web deploy skipped."
+          fi
+
+      - name: Checkout
+        if: steps.secrets.outputs.present
+        uses: actions/checkout@v7
+
+      - name: Read Flutter version from .fvmrc
+        if: steps.secrets.outputs.present
+        id: fvm
+        run: echo "flutter=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Flutter
+        if: steps.secrets.outputs.present
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ steps.fvm.outputs.flutter }}
+          channel: stable
+          cache: true
+
+      - name: Build web
+        if: steps.secrets.outputs.present
+        run: |
+          flutter pub get
+          flutter build web --wasm --no-web-resources-cdn \
+            -t lib/main_development.dart --no-pub \
+            --dart-define=BIRDBREEDER_ENV=dev
+          # Test deployments stay out of search engines.
+          printf '  X-Robots-Tag: noindex\n' >> build/web/_headers
+
+      - name: Deploy to Cloudflare Pages
+        if: steps.secrets.outputs.present
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          if ! npx --yes wrangler@4 pages project list | grep -q "$PAGES_PROJECT"; then
+            npx --yes wrangler@4 pages project create "$PAGES_PROJECT" \
+              --production-branch=main
+          fi
+          npx --yes wrangler@4 pages deploy build/web \
+            --project-name="$PAGES_PROJECT" \
+            --branch="$BRANCH" \
+            --commit-hash="$GITHUB_SHA" | tee deploy.log
+          url=$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' deploy.log | tail -1)
+          echo "Web app deployed: $url" >> "$GITHUB_STEP_SUMMARY"
