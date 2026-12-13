@@ -1,17 +1,22 @@
 # Supabase
 
-Server side of Birdbreeder's optional sync (plan: `docs/plans/multi-device-sync/`,
-chapter 04). Today it holds the prototype of the own sync from Phase 0
-(package 0.2, B-15a): Bestände, their members, `birds` and `bird_images`, and
-the RPCs `link_workspace`, `sync_push` and `sync_pull`.
+Server side of Birdbreeder's optional account and sync (plan:
+`docs/plans/multi-device-sync/`, chapter 04):
+
+- `migrations/`: Bestände, all synced tables with `sync_push`/`sync_pull`,
+  profiles, plans and usage (package 3.1), transfers with their storage
+  bucket (package 3.4).
+- `tests/`: pgTAP tests of the database.
+- `functions/`: Edge Functions in TypeScript (Deno). `transfer-public`
+  serves the public page `/t/<code>` and is deployed with `--no-verify-jwt`.
 
 ## Local development
 
-The Supabase CLI and Docker are needed. Only the database, auth and the API
-are started; the sync needs nothing else:
+The Supabase CLI, Docker and, for the Edge Functions, Deno are needed. The
+database, auth, storage and the API are started:
 
 ```bash
-supabase start -x realtime,studio,imgproxy,vector,logflare,supavisor,edge-runtime,mailpit,storage-api,postgres-meta
+supabase start -x realtime,studio,imgproxy,vector,logflare,supavisor,edge-runtime,mailpit,postgres-meta
 ```
 
 ```bash
@@ -26,8 +31,16 @@ supabase db lint --level warning --fail-on warning
 supabase test db
 ```
 
+```bash
+deno test --allow-net --allow-env supabase/functions
+```
+
 `db reset` applies `migrations/` to a fresh database; `test db` runs the
-pgTAP tests in `tests/`. CI runs lint and tests on every pull request.
+pgTAP tests in `tests/`. The Deno tests of the Edge Functions run against the
+local stack when `SUPABASE_URL`, `SUPABASE_ANON_KEY` and
+`SUPABASE_SERVICE_ROLE_KEY` are set (`supabase status -o env` prints them);
+without them only the unit tests run. CI runs all of it on every pull
+request.
 
 ## Rules for migrations
 
