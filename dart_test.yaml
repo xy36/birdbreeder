@@ -1,0 +1,4 @@
+tags:
+  # Needs a running local Supabase (`supabase start`) and the environment
+  # variables SUPABASE_URL and SUPABASE_ANON_KEY; skipped otherwise.
+  supabase:
