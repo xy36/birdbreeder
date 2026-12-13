@@ -221,7 +221,7 @@ class _ProfilePhoto extends StatelessWidget {
                   size: 30,
                   color: scheme.onPrimaryContainer,
                 )
-              : HashImage(hash: photos.first.hash),
+              : HashImage(hash: photos.first.hash, thumbnail: true),
         ),
       ),
     );

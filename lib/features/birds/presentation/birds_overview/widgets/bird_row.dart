@@ -294,7 +294,7 @@ class _Picture extends StatelessWidget {
         child: SizedBox(
           width: _leadingSize,
           height: _leadingSize,
-          child: HashImage(hash: images.first.hash),
+          child: HashImage(hash: images.first.hash, thumbnail: true),
         ),
       ),
     );

@@ -373,7 +373,7 @@ class _DraggablePhotoTile extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(12),
-                child: HashImage(hash: image.hash),
+                child: HashImage(hash: image.hash, thumbnail: true),
               ),
             ),
           ),
@@ -412,7 +412,7 @@ class _PhotoTile extends StatelessWidget {
             onTap: onOpen,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child: HashImage(hash: image.hash),
+              child: HashImage(hash: image.hash, thumbnail: true),
             ),
           ),
         ),
