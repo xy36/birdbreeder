@@ -1274,6 +1274,10 @@
         "detail_pane": {
             "title": "Nada seleccionado",
             "message": "Selecciona una entrada a la izquierda para ver sus detalles."
+        },
+        "passport_import": {
+            "title": "Importar pasaporte de ave",
+            "description": "Recibir un ave de otro criador"
         }
     },
     "error": {
@@ -1298,7 +1302,8 @@
         "set_color": "Establecer color",
         "add_to_stock": "Incorporar al plantel",
         "duplicate": "Duplicar",
-        "delete": "Eliminar"
+        "delete": "Eliminar",
+        "hand_over": "Entregar"
     },
     "export": {
         "title": "Exportar",
@@ -1721,5 +1726,64 @@
         },
         "death_cause": "Causa de la muerte",
         "death_cause_hint": "p. ej. retención de huevo, infección, desconocida"
+    },
+    "passport": {
+        "sheet": {
+            "title": "Entregar ave",
+            "subtitle": "Crea un archivo de pasaporte del ave para enviarlo por mensajería, correo o AirDrop.",
+            "contents": "Contenido",
+            "lifecycle": "Historial (eclosión, salida del nido, muerte)",
+            "brood": "Fecha de puesta",
+            "health": "Datos de salud",
+            "images": "Fotos",
+            "notes": "Notas",
+            "notes_hint": "Suelen ser privadas, por eso desactivadas por defecto.",
+            "ancestors": "Antepasados",
+            "generations": "Generaciones",
+            "detail_basic": "Datos básicos",
+            "detail_full": "Completo",
+            "detail_hint": "Datos básicos: anilla, especie, color, sexo, año de eclosión, criador.",
+            "sale": "Venta",
+            "price": "Precio (opcional)",
+            "mark_sold": "Marcar como vendido",
+            "book_income": "Registrar como ingreso",
+            "category": "Categoría",
+            "action": "Crear pasaporte"
+        },
+        "export": {
+            "shared": "Pasaporte compartido",
+            "failed": "No se pudo crear el pasaporte.",
+            "income_title": "Venta {{ring}}"
+        },
+        "import": {
+            "title": "Importar pasaporte de ave",
+            "intro": "Elige un archivo de pasaporte (.bbpass.zip) que hayas recibido de otro criador. Antes de importar verás qué se incorporará.",
+            "pick": "Elegir archivo",
+            "not_a_passport": "Este archivo no es un pasaporte de ave.",
+            "newer_format": "Este pasaporte viene de una versión más reciente de la app. Actualiza la app.",
+            "damaged": "El pasaporte está dañado.",
+            "failed": "La importación falló. No se incorporó nada.",
+            "already_imported": "Esta ave ya está en tus registros.",
+            "takes_over": "Esta ave estaba guardada como antepasado y ahora pasa a tu plantel.",
+            "from": "De {{name}}",
+            "contents": "Contenido",
+            "ancestors": "Antepasados: {{count}}",
+            "images": "Fotos: {{count}}",
+            "health": "Registros de salud: {{count}}",
+            "known": "Ya existentes y reutilizados: {{count}} antepasados",
+            "matches": "Posibles coincidencias",
+            "match": "{{ring}} ya está en tus registros. ¿Vincular?",
+            "new_species": "Especie nueva: {{name}}",
+            "new_color": "Color nuevo: {{name}}",
+            "seller": "Vendedor",
+            "seller_new": "Crear como contacto nuevo",
+            "seller_none": "No guardar",
+            "price": "Precio",
+            "book_expense": "Registrar como gasto",
+            "expense_title": "Compra {{ring}}",
+            "no_category": "Crea primero una categoría de gastos para registrar la compra.",
+            "confirm": "Importar",
+            "done": "{{ring}} se ha incorporado."
+        }
     }
 }

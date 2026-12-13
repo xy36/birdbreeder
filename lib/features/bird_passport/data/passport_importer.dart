@@ -13,8 +13,9 @@ import 'package:birdbreeder/models/ressources/entity/species.dart';
 import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
 import 'package:uuid/uuid.dart';
 
-/// Stores a photo and its preview; returns the content hash.
-typedef PhotoStore = Future<String> Function(
+/// Stores a photo and its preview; returns the content hash, or null where
+/// photos cannot be stored, such as on the web.
+typedef PhotoStore = Future<String?> Function(
   Uint8List original,
   Uint8List? preview,
 );
@@ -259,16 +260,18 @@ class PassportImporter {
     }
   }
 
-  Future<Map<String, String>> _storePhotos(BirdPassport passport) async => {
-        for (final MapEntry(key: hash, value: bytes) in passport.images.entries)
-          hash: await storePhoto(
-            Uint8List.fromList(bytes),
-            switch (passport.thumbnails[hash]) {
-              final preview? => Uint8List.fromList(preview),
-              null => null,
-            },
-          ),
-      };
+  Future<Map<String, String>> _storePhotos(BirdPassport passport) async {
+    final stored = <String, String>{};
+    for (final MapEntry(key: hash, value: bytes) in passport.images.entries) {
+      final preview = passport.thumbnails[hash];
+      final local = await storePhoto(
+        Uint8List.fromList(bytes),
+        preview == null ? null : Uint8List.fromList(preview),
+      );
+      if (local != null) stored[hash] = local;
+    }
+    return stored;
+  }
 
   /// Ids for every name: matched ones as they are, the rest created.
   static Future<Map<String, String>> _ensureNames(

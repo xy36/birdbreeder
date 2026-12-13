@@ -106,6 +106,8 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsStatsFr stats = _TranslationsStatsFr._(_root);
   @override
   late final _TranslationsHealthFr health = _TranslationsHealthFr._(_root);
+  @override
+  late final _TranslationsPassportFr passport = _TranslationsPassportFr._(_root);
 }
 
 // Path: app
@@ -1185,6 +1187,8 @@ class _TranslationsMenuFr extends TranslationsMenuDe {
   late final _TranslationsMenuMoreFr more = _TranslationsMenuMoreFr._(_root);
   @override
   late final _TranslationsMenuDetailPaneFr detail_pane = _TranslationsMenuDetailPaneFr._(_root);
+  @override
+  late final _TranslationsMenuPassportImportFr passport_import = _TranslationsMenuPassportImportFr._(_root);
 }
 
 // Path: error
@@ -1244,6 +1248,8 @@ class _TranslationsPopUpMenuFr extends TranslationsPopUpMenuDe {
   String get duplicate => 'Dupliquer';
   @override
   String get delete => 'Supprimer';
+  @override
+  String get hand_over => 'Céder';
 }
 
 // Path: export
@@ -1530,6 +1536,23 @@ class _TranslationsHealthFr extends TranslationsHealthDe {
   String get death_cause => 'Cause du décès';
   @override
   String get death_cause_hint => 'p. ex. rétention d\'œuf, infection, inconnue';
+}
+
+// Path: passport
+class _TranslationsPassportFr extends TranslationsPassportDe {
+  _TranslationsPassportFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  late final _TranslationsPassportSheetFr sheet = _TranslationsPassportSheetFr._(_root);
+  @override
+  late final _TranslationsPassportExportFr export = _TranslationsPassportExportFr._(_root);
+  @override
+  late final _TranslationsPassportImportFr import = _TranslationsPassportImportFr._(_root);
 }
 
 // Path: finances.categories
@@ -3645,6 +3668,21 @@ class _TranslationsMenuDetailPaneFr extends TranslationsMenuDetailPaneDe {
   String get message => 'Sélectionnez une entrée à gauche pour voir ses détails.';
 }
 
+// Path: menu.passport_import
+class _TranslationsMenuPassportImportFr extends TranslationsMenuPassportImportDe {
+  _TranslationsMenuPassportImportFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Importer un passeport d’oiseau';
+  @override
+  String get description => 'Reprendre un oiseau d’un autre éleveur';
+}
+
 // Path: dialog.discard_changes
 class _TranslationsDialogDiscardChangesFr extends TranslationsDialogDiscardChangesDe {
   _TranslationsDialogDiscardChangesFr._(TranslationsFr root)
@@ -4373,6 +4411,141 @@ class _TranslationsHealthEmptyFr extends TranslationsHealthEmptyDe {
   String get title => 'Pas encore d’entrée';
   @override
   String get body => 'Note le poids, les médicaments, les vaccins, les maladies et les soins pour suivre l\'état de ton oiseau.';
+}
+
+// Path: passport.sheet
+class _TranslationsPassportSheetFr extends TranslationsPassportSheetDe {
+  _TranslationsPassportSheetFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Céder l’oiseau';
+  @override
+  String get subtitle => 'Crée un fichier passeport à transmettre par messagerie, e-mail ou AirDrop.';
+  @override
+  String get contents => 'Contenu';
+  @override
+  String get lifecycle => 'Historique (éclosion, envol, décès)';
+  @override
+  String get brood => 'Date de ponte';
+  @override
+  String get health => 'Données de santé';
+  @override
+  String get images => 'Photos';
+  @override
+  String get notes => 'Notes';
+  @override
+  String get notes_hint => 'Souvent privées, donc désactivées par défaut.';
+  @override
+  String get ancestors => 'Ancêtres';
+  @override
+  String get generations => 'Générations';
+  @override
+  String get detail_basic => 'Données de base';
+  @override
+  String get detail_full => 'Complet';
+  @override
+  String get detail_hint => 'Données de base : bague, espèce, couleur, sexe, année d’éclosion, éleveur.';
+  @override
+  String get sale => 'Vente';
+  @override
+  String get price => 'Prix (facultatif)';
+  @override
+  String get mark_sold => 'Marquer comme vendu';
+  @override
+  String get book_income => 'Enregistrer comme recette';
+  @override
+  String get category => 'Catégorie';
+  @override
+  String get action => 'Créer le passeport';
+}
+
+// Path: passport.export
+class _TranslationsPassportExportFr extends TranslationsPassportExportDe {
+  _TranslationsPassportExportFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get shared => 'Passeport partagé';
+  @override
+  String get failed => 'Le passeport n’a pas pu être créé.';
+  @override
+  String income_title({required Object Ring}) => 'Vente ${Ring}';
+}
+
+// Path: passport.import
+class _TranslationsPassportImportFr extends TranslationsPassportImportDe {
+  _TranslationsPassportImportFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Importer un passeport d’oiseau';
+  @override
+  String get intro => 'Choisissez un fichier passeport (.bbpass.zip) reçu d’un autre éleveur. Avant l’import, vous voyez ce qui sera repris.';
+  @override
+  String get pick => 'Choisir un fichier';
+  @override
+  String get not_a_passport => 'Ce fichier n’est pas un passeport d’oiseau.';
+  @override
+  String get newer_format => 'Ce passeport provient d’une version plus récente de l’app. Veuillez mettre l’app à jour.';
+  @override
+  String get damaged => 'Le passeport est endommagé.';
+  @override
+  String get failed => 'L’import a échoué. Rien n’a été repris.';
+  @override
+  String get already_imported => 'Cet oiseau est déjà dans vos données.';
+  @override
+  String get takes_over => 'Cet oiseau était enregistré comme ancêtre et rejoint maintenant votre élevage.';
+  @override
+  String from({required Object Name}) => 'De ${Name}';
+  @override
+  String get contents => 'Contenu';
+  @override
+  String ancestors({required Object Count}) => 'Ancêtres : ${Count}';
+  @override
+  String images({required Object Count}) => 'Photos : ${Count}';
+  @override
+  String health({required Object Count}) => 'Entrées de santé : ${Count}';
+  @override
+  String known({required Object Count}) => 'Déjà présents et réutilisés : ${Count} ancêtres';
+  @override
+  String get matches => 'Correspondances possibles';
+  @override
+  String match({required Object Ring}) => '${Ring} existe déjà dans vos données. Relier ?';
+  @override
+  String new_species({required Object Name}) => 'Nouvelle espèce : ${Name}';
+  @override
+  String new_color({required Object Name}) => 'Nouvelle couleur : ${Name}';
+  @override
+  String get seller => 'Vendeur';
+  @override
+  String get seller_new => 'Créer un nouveau contact';
+  @override
+  String get seller_none => 'Ne pas enregistrer';
+  @override
+  String get price => 'Prix';
+  @override
+  String get book_expense => 'Enregistrer comme dépense';
+  @override
+  String expense_title({required Object Ring}) => 'Achat ${Ring}';
+  @override
+  String get no_category => 'Créez d’abord une catégorie de dépenses pour enregistrer l’achat.';
+  @override
+  String get confirm => 'Importer';
+  @override
+  String done({required Object Ring}) => '${Ring} a été repris.';
 }
 
 // Path: finances.categories.filters

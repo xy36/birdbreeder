@@ -1274,6 +1274,10 @@
         "detail_pane": {
             "title": "Nessuna selezione",
             "message": "Seleziona una voce a sinistra per vederne i dettagli."
+        },
+        "passport_import": {
+            "title": "Importa passaporto uccello",
+            "description": "Ricevi un uccello da un altro allevatore"
         }
     },
     "error": {
@@ -1298,7 +1302,8 @@
         "set_color": "Imposta colore",
         "add_to_stock": "Aggiungi all'allevamento",
         "duplicate": "Duplica",
-        "delete": "Elimina"
+        "delete": "Elimina",
+        "hand_over": "Cedi"
     },
     "export": {
         "title": "Esporta",
@@ -1721,5 +1726,64 @@
         },
         "death_cause": "Causa del decesso",
         "death_cause_hint": "es. ritenzione d’uovo, infezione, sconosciuta"
+    },
+    "passport": {
+        "sheet": {
+            "title": "Cedi uccello",
+            "subtitle": "Crea un file passaporto da inviare tramite messaggistica, e-mail o AirDrop.",
+            "contents": "Contenuto",
+            "lifecycle": "Storia (schiusa, involo, morte)",
+            "brood": "Data di deposizione",
+            "health": "Dati sanitari",
+            "images": "Foto",
+            "notes": "Note",
+            "notes_hint": "Spesso private, quindi disattivate per impostazione predefinita.",
+            "ancestors": "Antenati",
+            "generations": "Generazioni",
+            "detail_basic": "Dati di base",
+            "detail_full": "Completo",
+            "detail_hint": "Dati di base: anello, specie, colore, sesso, anno di schiusa, allevatore.",
+            "sale": "Vendita",
+            "price": "Prezzo (facoltativo)",
+            "mark_sold": "Segna come venduto",
+            "book_income": "Registra come entrata",
+            "category": "Categoria",
+            "action": "Crea passaporto"
+        },
+        "export": {
+            "shared": "Passaporto condiviso",
+            "failed": "Impossibile creare il passaporto.",
+            "income_title": "Vendita {{ring}}"
+        },
+        "import": {
+            "title": "Importa passaporto uccello",
+            "intro": "Scegli un file passaporto (.bbpass.zip) ricevuto da un altro allevatore. Prima dell’importazione vedi cosa verrà ripreso.",
+            "pick": "Scegli file",
+            "not_a_passport": "Questo file non è un passaporto di uccello.",
+            "newer_format": "Questo passaporto proviene da una versione più recente dell’app. Aggiorna l’app.",
+            "damaged": "Il passaporto è danneggiato.",
+            "failed": "Importazione non riuscita. Non è stato ripreso nulla.",
+            "already_imported": "Questo uccello è già nei tuoi dati.",
+            "takes_over": "Questo uccello era salvato come antenato e ora entra nel tuo allevamento.",
+            "from": "Da {{name}}",
+            "contents": "Contenuto",
+            "ancestors": "Antenati: {{count}}",
+            "images": "Foto: {{count}}",
+            "health": "Voci sanitarie: {{count}}",
+            "known": "Già presenti e riutilizzati: {{count}} antenati",
+            "matches": "Possibili corrispondenze",
+            "match": "{{ring}} è già nei tuoi dati. Collegare?",
+            "new_species": "Nuova specie: {{name}}",
+            "new_color": "Nuovo colore: {{name}}",
+            "seller": "Venditore",
+            "seller_new": "Crea nuovo contatto",
+            "seller_none": "Non salvare",
+            "price": "Prezzo",
+            "book_expense": "Registra come spesa",
+            "expense_title": "Acquisto {{ring}}",
+            "no_category": "Crea prima una categoria di spesa per registrare l’acquisto.",
+            "confirm": "Importa",
+            "done": "{{ring}} è stato ripreso."
+        }
     }
 }

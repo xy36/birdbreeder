@@ -14,6 +14,7 @@ enum MenuPage {
   colors(),
   financesCategories(),
   csvImport(),
+  passportImport(),
   account(),
   more();
 
@@ -48,6 +49,7 @@ enum MenuPage {
         MenuPage.colors => AppIcons.color,
         MenuPage.financesCategories => AppIcons.menuCategories,
         MenuPage.csvImport => AppIcons.menuCsvImport,
+        MenuPage.passportImport => AppIcons.menuPassportImport,
         MenuPage.account => AppIcons.menuAccount,
         MenuPage.more => AppIcons.menuMore,
       };
@@ -74,6 +76,7 @@ enum MenuPage {
       MenuPage.colors => context.tr.menu.colors.title,
       MenuPage.financesCategories => context.tr.menu.finance_categories.title,
       MenuPage.csvImport => context.tr.menu.csv_import.title,
+      MenuPage.passportImport => context.tr.menu.passport_import.title,
       MenuPage.account => context.tr.menu.account.title,
       MenuPage.more => context.tr.menu.more.title,
     };
@@ -99,6 +102,7 @@ enum MenuPage {
       MenuPage.financesCategories =>
         context.tr.menu.finance_categories.description,
       MenuPage.csvImport => context.tr.menu.csv_import.description,
+      MenuPage.passportImport => context.tr.menu.passport_import.description,
       MenuPage.account => context.tr.menu.account.description,
       MenuPage.more => context.tr.menu.more.description,
     };
@@ -118,6 +122,7 @@ enum MenuPage {
       MenuPage.colors => const ColorsTabRoute(),
       MenuPage.financesCategories => const CategoriesTabRoute(),
       MenuPage.csvImport => const CsvImportRoute(),
+      MenuPage.passportImport => const PassportImportRoute(),
       MenuPage.more => const MoreRoute(),
     };
   }

@@ -6,6 +6,7 @@ import 'package:birdbreeder/features/account/account_page.dart';
 // add imports for types it only sees through a page's constructor.
 import 'package:birdbreeder/features/account/account_section.dart';
 import 'package:birdbreeder/features/backup/backup_list_page.dart';
+import 'package:birdbreeder/features/bird_passport/presentation/passport_import_page.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/bird_page.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/birds_overview_page.dart';
 import 'package:birdbreeder/features/birds/presentation/pedigree/pedigree_page.dart';
@@ -85,6 +86,10 @@ class AppRouter extends RootStackRouter {
               path: 'account/pdf-header/edit',
             ),
             AutoRoute(page: CsvImportRoute.page, path: 'csv-import'),
+            AutoRoute(
+              page: PassportImportRoute.page,
+              path: 'passport-import',
+            ),
             AutoRoute(page: CagesTabRoute.page, path: 'resources/cages'),
             AutoRoute(page: ColorsTabRoute.page, path: 'resources/colors'),
             AutoRoute(page: SpeciesTabRoute.page, path: 'resources/species'),

@@ -31,8 +31,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'passport_fixtures.dart';
 
 /// The buyer's device: a real database behind the app's repositories.
-class _Buyer {
-  _Buyer() : database = db.AppDatabase.forTesting(NativeDatabase.memory());
+class PassportTestBuyer {
+  PassportTestBuyer()
+      : database = db.AppDatabase.forTesting(NativeDatabase.memory());
 
   final db.AppDatabase database;
   final photos = <String, List<int>>{};
@@ -188,9 +189,9 @@ Future<Uint8List> sellerFile({
 }
 
 void main() {
-  late _Buyer buyer;
+  late PassportTestBuyer buyer;
 
-  setUp(() => buyer = _Buyer());
+  setUp(() => buyer = PassportTestBuyer());
   tearDown(() => buyer.database.close());
 
   test(

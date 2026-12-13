@@ -75,6 +75,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final TranslationsRemindersDe reminders = TranslationsRemindersDe.internal(_root);
   late final TranslationsStatsDe stats = TranslationsStatsDe.internal(_root);
   late final TranslationsHealthDe health = TranslationsHealthDe.internal(_root);
+  late final TranslationsPassportDe passport = TranslationsPassportDe.internal(_root);
 }
 
 // Path: app
@@ -1337,6 +1338,7 @@ class TranslationsMenuDe {
   late final TranslationsMenuHomeDe home = TranslationsMenuHomeDe.internal(_root);
   late final TranslationsMenuMoreDe more = TranslationsMenuMoreDe.internal(_root);
   late final TranslationsMenuDetailPaneDe detail_pane = TranslationsMenuDetailPaneDe.internal(_root);
+  late final TranslationsMenuPassportImportDe passport_import = TranslationsMenuPassportImportDe.internal(_root);
 }
 
 // Path: error
@@ -1399,6 +1401,9 @@ class TranslationsPopUpMenuDe {
 
   /// de: 'Löschen'
   String get delete => 'Löschen';
+
+  /// de: 'Übergeben'
+  String get hand_over => 'Übergeben';
 }
 
 // Path: export
@@ -1703,6 +1708,18 @@ class TranslationsHealthDe {
 
   /// de: 'z. B. Legenot, Infektion, unbekannt'
   String get death_cause_hint => 'z. B. Legenot, Infektion, unbekannt';
+}
+
+// Path: passport
+class TranslationsPassportDe {
+  TranslationsPassportDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+  late final TranslationsPassportSheetDe sheet = TranslationsPassportSheetDe.internal(_root);
+  late final TranslationsPassportExportDe export = TranslationsPassportExportDe.internal(_root);
+  late final TranslationsPassportImportDe import = TranslationsPassportImportDe.internal(_root);
 }
 
 // Path: finances.categories
@@ -4050,6 +4067,21 @@ class TranslationsMenuDetailPaneDe {
   String get message => 'Wähle links einen Eintrag aus, um die Details zu sehen.';
 }
 
+// Path: menu.passport_import
+class TranslationsMenuPassportImportDe {
+  TranslationsMenuPassportImportDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Vogelpass importieren'
+  String get title => 'Vogelpass importieren';
+
+  /// de: 'Einen Vogel von einem anderen Züchter übernehmen'
+  String get description => 'Einen Vogel von einem anderen Züchter übernehmen';
+}
+
 // Path: dialog.discard_changes
 class TranslationsDialogDiscardChangesDe {
   TranslationsDialogDiscardChangesDe.internal(this._root);
@@ -4855,6 +4887,187 @@ class TranslationsHealthEmptyDe {
 
   /// de: 'Halte Gewicht, Medikamente, Impfungen, Krankheiten und Pflege fest, damit du den Verlauf im Blick hast.'
   String get body => 'Halte Gewicht, Medikamente, Impfungen, Krankheiten und Pflege fest, damit du den Verlauf im Blick hast.';
+}
+
+// Path: passport.sheet
+class TranslationsPassportSheetDe {
+  TranslationsPassportSheetDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Vogel übergeben'
+  String get title => 'Vogel übergeben';
+
+  /// de: 'Erstellt einen Vogelpass als Datei, den du per Messenger, Mail oder AirDrop weitergibst.'
+  String get subtitle => 'Erstellt einen Vogelpass als Datei, den du per Messenger, Mail oder AirDrop weitergibst.';
+
+  /// de: 'Inhalt'
+  String get contents => 'Inhalt';
+
+  /// de: 'Lebenslauf (Schlupf, Ausfliegen, Tod)'
+  String get lifecycle => 'Lebenslauf (Schlupf, Ausfliegen, Tod)';
+
+  /// de: 'Legedatum'
+  String get brood => 'Legedatum';
+
+  /// de: 'Gesundheitsdaten'
+  String get health => 'Gesundheitsdaten';
+
+  /// de: 'Bilder'
+  String get images => 'Bilder';
+
+  /// de: 'Notizen'
+  String get notes => 'Notizen';
+
+  /// de: 'Oft privat, deshalb standardmäßig aus.'
+  String get notes_hint => 'Oft privat, deshalb standardmäßig aus.';
+
+  /// de: 'Ahnen'
+  String get ancestors => 'Ahnen';
+
+  /// de: 'Generationen'
+  String get generations => 'Generationen';
+
+  /// de: 'Basisdaten'
+  String get detail_basic => 'Basisdaten';
+
+  /// de: 'Vollständig'
+  String get detail_full => 'Vollständig';
+
+  /// de: 'Basisdaten: Ringnummer, Art, Farbe, Geschlecht, Schlupfjahr, Züchter.'
+  String get detail_hint => 'Basisdaten: Ringnummer, Art, Farbe, Geschlecht, Schlupfjahr, Züchter.';
+
+  /// de: 'Verkauf'
+  String get sale => 'Verkauf';
+
+  /// de: 'Preis (optional)'
+  String get price => 'Preis (optional)';
+
+  /// de: 'Als verkauft markieren'
+  String get mark_sold => 'Als verkauft markieren';
+
+  /// de: 'Als Einnahme buchen'
+  String get book_income => 'Als Einnahme buchen';
+
+  /// de: 'Kategorie'
+  String get category => 'Kategorie';
+
+  /// de: 'Vogelpass erstellen'
+  String get action => 'Vogelpass erstellen';
+}
+
+// Path: passport.export
+class TranslationsPassportExportDe {
+  TranslationsPassportExportDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Vogelpass geteilt'
+  String get shared => 'Vogelpass geteilt';
+
+  /// de: 'Der Vogelpass konnte nicht erstellt werden.'
+  String get failed => 'Der Vogelpass konnte nicht erstellt werden.';
+
+  /// de: 'Verkauf {{ring}}'
+  String income_title({required Object Ring}) => 'Verkauf ${Ring}';
+}
+
+// Path: passport.import
+class TranslationsPassportImportDe {
+  TranslationsPassportImportDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Vogelpass importieren'
+  String get title => 'Vogelpass importieren';
+
+  /// de: 'Wähle eine Vogelpass-Datei (.bbpass.zip), die du von einem anderen Züchter bekommen hast. Vor dem Import siehst du, was übernommen wird.'
+  String get intro =>
+      'Wähle eine Vogelpass-Datei (.bbpass.zip), die du von einem anderen Züchter bekommen hast. Vor dem Import siehst du, was übernommen wird.';
+
+  /// de: 'Datei auswählen'
+  String get pick => 'Datei auswählen';
+
+  /// de: 'Diese Datei ist kein Vogelpass.'
+  String get not_a_passport => 'Diese Datei ist kein Vogelpass.';
+
+  /// de: 'Dieser Vogelpass stammt aus einer neueren App-Version. Bitte aktualisiere die App.'
+  String get newer_format => 'Dieser Vogelpass stammt aus einer neueren App-Version. Bitte aktualisiere die App.';
+
+  /// de: 'Der Vogelpass ist beschädigt.'
+  String get damaged => 'Der Vogelpass ist beschädigt.';
+
+  /// de: 'Der Import ist fehlgeschlagen. Es wurde nichts übernommen.'
+  String get failed => 'Der Import ist fehlgeschlagen. Es wurde nichts übernommen.';
+
+  /// de: 'Dieser Vogel ist schon in deinem Bestand.'
+  String get already_imported => 'Dieser Vogel ist schon in deinem Bestand.';
+
+  /// de: 'Der Vogel ist bisher als Ahne bei dir gespeichert und wird jetzt in deinen Bestand übernommen.'
+  String get takes_over => 'Der Vogel ist bisher als Ahne bei dir gespeichert und wird jetzt in deinen Bestand übernommen.';
+
+  /// de: 'Von {{name}}'
+  String from({required Object Name}) => 'Von ${Name}';
+
+  /// de: 'Inhalt'
+  String get contents => 'Inhalt';
+
+  /// de: 'Ahnen: {{count}}'
+  String ancestors({required Object Count}) => 'Ahnen: ${Count}';
+
+  /// de: 'Bilder: {{count}}'
+  String images({required Object Count}) => 'Bilder: ${Count}';
+
+  /// de: 'Gesundheitseinträge: {{count}}'
+  String health({required Object Count}) => 'Gesundheitseinträge: ${Count}';
+
+  /// de: 'Schon vorhanden und wiederverwendet: {{count}} Ahnen'
+  String known({required Object Count}) => 'Schon vorhanden und wiederverwendet: ${Count} Ahnen';
+
+  /// de: 'Mögliche Übereinstimmungen'
+  String get matches => 'Mögliche Übereinstimmungen';
+
+  /// de: '{{ring}} gibt es schon in deinem Bestand. Verknüpfen?'
+  String match({required Object Ring}) => '${Ring} gibt es schon in deinem Bestand. Verknüpfen?';
+
+  /// de: 'Neue Art: {{name}}'
+  String new_species({required Object Name}) => 'Neue Art: ${Name}';
+
+  /// de: 'Neue Farbe: {{name}}'
+  String new_color({required Object Name}) => 'Neue Farbe: ${Name}';
+
+  /// de: 'Verkäufer'
+  String get seller => 'Verkäufer';
+
+  /// de: 'Als neuen Kontakt anlegen'
+  String get seller_new => 'Als neuen Kontakt anlegen';
+
+  /// de: 'Nicht speichern'
+  String get seller_none => 'Nicht speichern';
+
+  /// de: 'Preis'
+  String get price => 'Preis';
+
+  /// de: 'Als Ausgabe buchen'
+  String get book_expense => 'Als Ausgabe buchen';
+
+  /// de: 'Kauf {{ring}}'
+  String expense_title({required Object Ring}) => 'Kauf ${Ring}';
+
+  /// de: 'Lege zuerst eine Ausgaben-Kategorie an, um den Kauf zu buchen.'
+  String get no_category => 'Lege zuerst eine Ausgaben-Kategorie an, um den Kauf zu buchen.';
+
+  /// de: 'Importieren'
+  String get confirm => 'Importieren';
+
+  /// de: '{{ring}} wurde übernommen.'
+  String done({required Object Ring}) => '${Ring} wurde übernommen.';
 }
 
 // Path: finances.categories.filters
