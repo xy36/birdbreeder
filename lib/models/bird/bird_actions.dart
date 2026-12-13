@@ -3,6 +3,7 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/bird_documents/data/bird_document_builder.dart';
 import 'package:birdbreeder/features/bird_documents/presentation/bird_document_sheet.dart';
+import 'package:birdbreeder/features/bird_passport/presentation/hand_over_bird.dart';
 import 'package:birdbreeder/features/export/presentation/cubit/export_cubit.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/item_action.dart';
@@ -18,6 +19,7 @@ enum BirdActions implements ItemAction<Bird> {
   edit,
   pedigree,
   documents,
+  handOver,
   duplicate,
   delete;
 
@@ -47,6 +49,7 @@ enum BirdActions implements ItemAction<Bird> {
       edit => const Icon(AppIcons.edit),
       pedigree => const Icon(AppIcons.pedigree),
       documents => const Icon(AppIcons.description),
+      handOver => const Icon(AppIcons.passportHandOver),
       delete => const Icon(AppIcons.delete, color: AppColors.destructive),
       duplicate => const Icon(AppIcons.duplicate),
     };
@@ -58,6 +61,7 @@ enum BirdActions implements ItemAction<Bird> {
       edit => context.tr.pop_up_menu.edit,
       pedigree => context.tr.pop_up_menu.pedigree,
       documents => context.tr.pop_up_menu.documents,
+      handOver => context.tr.pop_up_menu.hand_over,
       delete => context.tr.pop_up_menu.delete,
       duplicate => context.tr.pop_up_menu.duplicate,
     };
@@ -95,6 +99,8 @@ enum BirdActions implements ItemAction<Bird> {
           ),
           fileName: choice.fileName,
         );
+      case handOver:
+        await handOverBird(context, bird);
       case delete:
         if (context.mounted) {
           await DeleteDialog.show(

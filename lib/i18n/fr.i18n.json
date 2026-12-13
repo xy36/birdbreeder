@@ -1274,6 +1274,10 @@
         "detail_pane": {
             "title": "Aucune sélection",
             "message": "Sélectionnez une entrée à gauche pour voir ses détails."
+        },
+        "passport_import": {
+            "title": "Importer un passeport d’oiseau",
+            "description": "Reprendre un oiseau d’un autre éleveur"
         }
     },
     "error": {
@@ -1298,7 +1302,8 @@
         "set_color": "Définir la couleur",
         "add_to_stock": "Intégrer au cheptel",
         "duplicate": "Dupliquer",
-        "delete": "Supprimer"
+        "delete": "Supprimer",
+        "hand_over": "Céder"
     },
     "export": {
         "title": "Exporter",
@@ -1721,5 +1726,64 @@
         },
         "death_cause": "Cause du décès",
         "death_cause_hint": "p. ex. rétention d'œuf, infection, inconnue"
+    },
+    "passport": {
+        "sheet": {
+            "title": "Céder l’oiseau",
+            "subtitle": "Crée un fichier passeport à transmettre par messagerie, e-mail ou AirDrop.",
+            "contents": "Contenu",
+            "lifecycle": "Historique (éclosion, envol, décès)",
+            "brood": "Date de ponte",
+            "health": "Données de santé",
+            "images": "Photos",
+            "notes": "Notes",
+            "notes_hint": "Souvent privées, donc désactivées par défaut.",
+            "ancestors": "Ancêtres",
+            "generations": "Générations",
+            "detail_basic": "Données de base",
+            "detail_full": "Complet",
+            "detail_hint": "Données de base : bague, espèce, couleur, sexe, année d’éclosion, éleveur.",
+            "sale": "Vente",
+            "price": "Prix (facultatif)",
+            "mark_sold": "Marquer comme vendu",
+            "book_income": "Enregistrer comme recette",
+            "category": "Catégorie",
+            "action": "Créer le passeport"
+        },
+        "export": {
+            "shared": "Passeport partagé",
+            "failed": "Le passeport n’a pas pu être créé.",
+            "income_title": "Vente {{ring}}"
+        },
+        "import": {
+            "title": "Importer un passeport d’oiseau",
+            "intro": "Choisissez un fichier passeport (.bbpass.zip) reçu d’un autre éleveur. Avant l’import, vous voyez ce qui sera repris.",
+            "pick": "Choisir un fichier",
+            "not_a_passport": "Ce fichier n’est pas un passeport d’oiseau.",
+            "newer_format": "Ce passeport provient d’une version plus récente de l’app. Veuillez mettre l’app à jour.",
+            "damaged": "Le passeport est endommagé.",
+            "failed": "L’import a échoué. Rien n’a été repris.",
+            "already_imported": "Cet oiseau est déjà dans vos données.",
+            "takes_over": "Cet oiseau était enregistré comme ancêtre et rejoint maintenant votre élevage.",
+            "from": "De {{name}}",
+            "contents": "Contenu",
+            "ancestors": "Ancêtres : {{count}}",
+            "images": "Photos : {{count}}",
+            "health": "Entrées de santé : {{count}}",
+            "known": "Déjà présents et réutilisés : {{count}} ancêtres",
+            "matches": "Correspondances possibles",
+            "match": "{{ring}} existe déjà dans vos données. Relier ?",
+            "new_species": "Nouvelle espèce : {{name}}",
+            "new_color": "Nouvelle couleur : {{name}}",
+            "seller": "Vendeur",
+            "seller_new": "Créer un nouveau contact",
+            "seller_none": "Ne pas enregistrer",
+            "price": "Prix",
+            "book_expense": "Enregistrer comme dépense",
+            "expense_title": "Achat {{ring}}",
+            "no_category": "Créez d’abord une catégorie de dépenses pour enregistrer l’achat.",
+            "confirm": "Importer",
+            "done": "{{ring}} a été repris."
+        }
     }
 }

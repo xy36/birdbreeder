@@ -38,6 +38,10 @@ class Birds extends Table {
   TextColumn get owner => text().nullable()();
   TextColumn get breeder => text().nullable()();
   BoolColumn get unknownLifecycle => boolean().nullable()();
+  TextColumn get originBirdId => text().nullable()();
+  TextColumn get originWorkspaceId => text().nullable()();
+  TextColumn get originBreeder => text().nullable()();
+  BoolColumn get isExternal => boolean().withDefault(const Constant(false))();
   TextColumn get user => text().nullable()();
   DateTimeColumn get created => dateTime().nullable()();
   DateTimeColumn get updated => dateTime().nullable()();
@@ -306,8 +310,12 @@ class AppDatabase extends _$AppDatabase {
   /// Connects to an explicit executor. Used by migration tests.
   AppDatabase.forTesting(super.e);
 
+  /// Schema this app writes; backups record it so older apps can refuse
+  /// a database they could not open.
+  static const int latestSchemaVersion = 9;
+
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => latestSchemaVersion;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -334,6 +342,12 @@ class AppDatabase extends _$AppDatabase {
           from7To8: (m, schema) async {
             await m.createTable(schema.healthRecords);
             await m.addColumn(schema.birds, schema.birds.deathCause);
+          },
+          from8To9: (m, schema) async {
+            await m.addColumn(schema.birds, schema.birds.originBirdId);
+            await m.addColumn(schema.birds, schema.birds.originWorkspaceId);
+            await m.addColumn(schema.birds, schema.birds.originBreeder);
+            await m.addColumn(schema.birds, schema.birds.isExternal);
           },
         ),
       );

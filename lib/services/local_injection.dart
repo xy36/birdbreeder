@@ -70,7 +70,7 @@ void registerLocal() {
         toJson: (d) => d.toJson(),
         fromDto: (dto) => LocalBirdMapper().convert<local_db.Bird, Bird>(dto),
         toDto: (m) => LocalBirdMapper().convert<Bird, local_db.Bird>(m),
-        boolColumns: {'unknown_lifecycle'},
+        boolColumns: {'unknown_lifecycle', 'is_external'},
       ),
     )
     ..registerLazySingleton<ICrudRepository<BreedingPair>>(

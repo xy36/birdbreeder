@@ -28,6 +28,7 @@ class BackupManifest {
     required this.hasImages,
     this.imageHashes = const [],
     this.imageMode = ImageMode.none,
+    this.schemaVersion,
   });
 
   factory BackupManifest.fromJson(Map<String, dynamic> json) {
@@ -39,6 +40,7 @@ class BackupManifest {
       imageHashes:
           (json['imageHashes'] as List?)?.cast<String>() ?? const <String>[],
       imageMode: ImageMode.fromName(json['imageMode'] as String?),
+      schemaVersion: (json['schemaVersion'] as num?)?.toInt(),
     );
   }
 
@@ -52,11 +54,15 @@ class BackupManifest {
   /// Where the referenced image blobs live for this bundle.
   final ImageMode imageMode;
 
+  /// Database schema of the bundled database; null before format 3.
+  final int? schemaVersion;
+
   Map<String, dynamic> toJson() => {
         'format': format,
         'createdAt': createdAt.toIso8601String(),
         'hasImages': hasImages,
         'imageHashes': imageHashes,
         'imageMode': imageMode.name,
+        if (schemaVersion != null) 'schemaVersion': schemaVersion,
       };
 }

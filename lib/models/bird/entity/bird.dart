@@ -99,6 +99,27 @@ abstract class Bird with _$Bird, Searchable {
     // Lifecycle
     bool? unknownLifecycle,
 
+    // Origin of a bird taken over through a bird passport.
+
+    /// Id the bird has in the seller's records.
+    ///
+    /// Lets a later import recognise an ancestor that is already here.
+    String? originBirdId,
+
+    /// Records of the seller, when the passport came from an account.
+    String? originWorkspaceId,
+
+    /// Name of the breeder as the passport gave it.
+    ///
+    /// Used where the breeder is not one of the user's contacts, such as for
+    /// ancestors.
+    String? originBreeder,
+
+    /// Whether this is a read-only ancestor brought in by a passport.
+    ///
+    /// External birds never count as the user's own and stay out of lists.
+    @Default(false) bool isExternal,
+
     // Notes
     String? notes,
   }) = _Bird;

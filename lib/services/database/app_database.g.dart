@@ -169,6 +169,34 @@ class $BirdsTable extends Birds with TableInfo<$BirdsTable, Bird> {
       requiredDuringInsert: false,
       defaultConstraints: GeneratedColumn.constraintIsAlways(
           'CHECK ("unknown_lifecycle" IN (0, 1))'));
+  static const VerificationMeta _originBirdIdMeta =
+      const VerificationMeta('originBirdId');
+  @override
+  late final GeneratedColumn<String> originBirdId = GeneratedColumn<String>(
+      'origin_bird_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _originWorkspaceIdMeta =
+      const VerificationMeta('originWorkspaceId');
+  @override
+  late final GeneratedColumn<String> originWorkspaceId =
+      GeneratedColumn<String>('origin_workspace_id', aliasedName, true,
+          type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _originBreederMeta =
+      const VerificationMeta('originBreeder');
+  @override
+  late final GeneratedColumn<String> originBreeder = GeneratedColumn<String>(
+      'origin_breeder', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _isExternalMeta =
+      const VerificationMeta('isExternal');
+  @override
+  late final GeneratedColumn<bool> isExternal = GeneratedColumn<bool>(
+      'is_external', aliasedName, false,
+      type: DriftSqlType.bool,
+      requiredDuringInsert: false,
+      defaultConstraints:
+          GeneratedColumn.constraintIsAlways('CHECK ("is_external" IN (0, 1))'),
+      defaultValue: const Constant(false));
   static const VerificationMeta _userMeta = const VerificationMeta('user');
   @override
   late final GeneratedColumn<String> user = GeneratedColumn<String>(
@@ -216,6 +244,10 @@ class $BirdsTable extends Birds with TableInfo<$BirdsTable, Bird> {
         owner,
         breeder,
         unknownLifecycle,
+        originBirdId,
+        originWorkspaceId,
+        originBreeder,
+        isExternal,
         user,
         created,
         updated
@@ -359,6 +391,30 @@ class $BirdsTable extends Birds with TableInfo<$BirdsTable, Bird> {
           unknownLifecycle.isAcceptableOrUnknown(
               data['unknown_lifecycle']!, _unknownLifecycleMeta));
     }
+    if (data.containsKey('origin_bird_id')) {
+      context.handle(
+          _originBirdIdMeta,
+          originBirdId.isAcceptableOrUnknown(
+              data['origin_bird_id']!, _originBirdIdMeta));
+    }
+    if (data.containsKey('origin_workspace_id')) {
+      context.handle(
+          _originWorkspaceIdMeta,
+          originWorkspaceId.isAcceptableOrUnknown(
+              data['origin_workspace_id']!, _originWorkspaceIdMeta));
+    }
+    if (data.containsKey('origin_breeder')) {
+      context.handle(
+          _originBreederMeta,
+          originBreeder.isAcceptableOrUnknown(
+              data['origin_breeder']!, _originBreederMeta));
+    }
+    if (data.containsKey('is_external')) {
+      context.handle(
+          _isExternalMeta,
+          isExternal.isAcceptableOrUnknown(
+              data['is_external']!, _isExternalMeta));
+    }
     if (data.containsKey('user')) {
       context.handle(
           _userMeta, user.isAcceptableOrUnknown(data['user']!, _userMeta));
@@ -436,6 +492,14 @@ class $BirdsTable extends Birds with TableInfo<$BirdsTable, Bird> {
           .read(DriftSqlType.string, data['${effectivePrefix}breeder']),
       unknownLifecycle: attachedDatabase.typeMapping
           .read(DriftSqlType.bool, data['${effectivePrefix}unknown_lifecycle']),
+      originBirdId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}origin_bird_id']),
+      originWorkspaceId: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}origin_workspace_id']),
+      originBreeder: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}origin_breeder']),
+      isExternal: attachedDatabase.typeMapping
+          .read(DriftSqlType.bool, data['${effectivePrefix}is_external'])!,
       user: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}user']),
       created: attachedDatabase.typeMapping
@@ -480,6 +544,10 @@ class Bird extends DataClass implements Insertable<Bird> {
   final String? owner;
   final String? breeder;
   final bool? unknownLifecycle;
+  final String? originBirdId;
+  final String? originWorkspaceId;
+  final String? originBreeder;
+  final bool isExternal;
   final String? user;
   final DateTime? created;
   final DateTime? updated;
@@ -512,6 +580,10 @@ class Bird extends DataClass implements Insertable<Bird> {
       this.owner,
       this.breeder,
       this.unknownLifecycle,
+      this.originBirdId,
+      this.originWorkspaceId,
+      this.originBreeder,
+      required this.isExternal,
       this.user,
       this.created,
       this.updated});
@@ -596,6 +668,16 @@ class Bird extends DataClass implements Insertable<Bird> {
     if (!nullToAbsent || unknownLifecycle != null) {
       map['unknown_lifecycle'] = Variable<bool>(unknownLifecycle);
     }
+    if (!nullToAbsent || originBirdId != null) {
+      map['origin_bird_id'] = Variable<String>(originBirdId);
+    }
+    if (!nullToAbsent || originWorkspaceId != null) {
+      map['origin_workspace_id'] = Variable<String>(originWorkspaceId);
+    }
+    if (!nullToAbsent || originBreeder != null) {
+      map['origin_breeder'] = Variable<String>(originBreeder);
+    }
+    map['is_external'] = Variable<bool>(isExternal);
     if (!nullToAbsent || user != null) {
       map['user'] = Variable<String>(user);
     }
@@ -675,6 +757,16 @@ class Bird extends DataClass implements Insertable<Bird> {
       unknownLifecycle: unknownLifecycle == null && nullToAbsent
           ? const Value.absent()
           : Value(unknownLifecycle),
+      originBirdId: originBirdId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(originBirdId),
+      originWorkspaceId: originWorkspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(originWorkspaceId),
+      originBreeder: originBreeder == null && nullToAbsent
+          ? const Value.absent()
+          : Value(originBreeder),
+      isExternal: Value(isExternal),
       user: user == null && nullToAbsent ? const Value.absent() : Value(user),
       created: created == null && nullToAbsent
           ? const Value.absent()
@@ -717,6 +809,11 @@ class Bird extends DataClass implements Insertable<Bird> {
       owner: serializer.fromJson<String?>(json['owner']),
       breeder: serializer.fromJson<String?>(json['breeder']),
       unknownLifecycle: serializer.fromJson<bool?>(json['unknownLifecycle']),
+      originBirdId: serializer.fromJson<String?>(json['originBirdId']),
+      originWorkspaceId:
+          serializer.fromJson<String?>(json['originWorkspaceId']),
+      originBreeder: serializer.fromJson<String?>(json['originBreeder']),
+      isExternal: serializer.fromJson<bool>(json['isExternal']),
       user: serializer.fromJson<String?>(json['user']),
       created: serializer.fromJson<DateTime?>(json['created']),
       updated: serializer.fromJson<DateTime?>(json['updated']),
@@ -754,6 +851,10 @@ class Bird extends DataClass implements Insertable<Bird> {
       'owner': serializer.toJson<String?>(owner),
       'breeder': serializer.toJson<String?>(breeder),
       'unknownLifecycle': serializer.toJson<bool?>(unknownLifecycle),
+      'originBirdId': serializer.toJson<String?>(originBirdId),
+      'originWorkspaceId': serializer.toJson<String?>(originWorkspaceId),
+      'originBreeder': serializer.toJson<String?>(originBreeder),
+      'isExternal': serializer.toJson<bool>(isExternal),
       'user': serializer.toJson<String?>(user),
       'created': serializer.toJson<DateTime?>(created),
       'updated': serializer.toJson<DateTime?>(updated),
@@ -789,6 +890,10 @@ class Bird extends DataClass implements Insertable<Bird> {
           Value<String?> owner = const Value.absent(),
           Value<String?> breeder = const Value.absent(),
           Value<bool?> unknownLifecycle = const Value.absent(),
+          Value<String?> originBirdId = const Value.absent(),
+          Value<String?> originWorkspaceId = const Value.absent(),
+          Value<String?> originBreeder = const Value.absent(),
+          bool? isExternal,
           Value<String?> user = const Value.absent(),
           Value<DateTime?> created = const Value.absent(),
           Value<DateTime?> updated = const Value.absent()}) =>
@@ -823,6 +928,14 @@ class Bird extends DataClass implements Insertable<Bird> {
         unknownLifecycle: unknownLifecycle.present
             ? unknownLifecycle.value
             : this.unknownLifecycle,
+        originBirdId:
+            originBirdId.present ? originBirdId.value : this.originBirdId,
+        originWorkspaceId: originWorkspaceId.present
+            ? originWorkspaceId.value
+            : this.originWorkspaceId,
+        originBreeder:
+            originBreeder.present ? originBreeder.value : this.originBreeder,
+        isExternal: isExternal ?? this.isExternal,
         user: user.present ? user.value : this.user,
         created: created.present ? created.value : this.created,
         updated: updated.present ? updated.value : this.updated,
@@ -866,6 +979,17 @@ class Bird extends DataClass implements Insertable<Bird> {
       unknownLifecycle: data.unknownLifecycle.present
           ? data.unknownLifecycle.value
           : this.unknownLifecycle,
+      originBirdId: data.originBirdId.present
+          ? data.originBirdId.value
+          : this.originBirdId,
+      originWorkspaceId: data.originWorkspaceId.present
+          ? data.originWorkspaceId.value
+          : this.originWorkspaceId,
+      originBreeder: data.originBreeder.present
+          ? data.originBreeder.value
+          : this.originBreeder,
+      isExternal:
+          data.isExternal.present ? data.isExternal.value : this.isExternal,
       user: data.user.present ? data.user.value : this.user,
       created: data.created.present ? data.created.value : this.created,
       updated: data.updated.present ? data.updated.value : this.updated,
@@ -903,6 +1027,10 @@ class Bird extends DataClass implements Insertable<Bird> {
           ..write('owner: $owner, ')
           ..write('breeder: $breeder, ')
           ..write('unknownLifecycle: $unknownLifecycle, ')
+          ..write('originBirdId: $originBirdId, ')
+          ..write('originWorkspaceId: $originWorkspaceId, ')
+          ..write('originBreeder: $originBreeder, ')
+          ..write('isExternal: $isExternal, ')
           ..write('user: $user, ')
           ..write('created: $created, ')
           ..write('updated: $updated')
@@ -940,6 +1068,10 @@ class Bird extends DataClass implements Insertable<Bird> {
         owner,
         breeder,
         unknownLifecycle,
+        originBirdId,
+        originWorkspaceId,
+        originBreeder,
+        isExternal,
         user,
         created,
         updated
@@ -976,6 +1108,10 @@ class Bird extends DataClass implements Insertable<Bird> {
           other.owner == this.owner &&
           other.breeder == this.breeder &&
           other.unknownLifecycle == this.unknownLifecycle &&
+          other.originBirdId == this.originBirdId &&
+          other.originWorkspaceId == this.originWorkspaceId &&
+          other.originBreeder == this.originBreeder &&
+          other.isExternal == this.isExternal &&
           other.user == this.user &&
           other.created == this.created &&
           other.updated == this.updated);
@@ -1010,6 +1146,10 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
   final Value<String?> owner;
   final Value<String?> breeder;
   final Value<bool?> unknownLifecycle;
+  final Value<String?> originBirdId;
+  final Value<String?> originWorkspaceId;
+  final Value<String?> originBreeder;
+  final Value<bool> isExternal;
   final Value<String?> user;
   final Value<DateTime?> created;
   final Value<DateTime?> updated;
@@ -1043,6 +1183,10 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
     this.owner = const Value.absent(),
     this.breeder = const Value.absent(),
     this.unknownLifecycle = const Value.absent(),
+    this.originBirdId = const Value.absent(),
+    this.originWorkspaceId = const Value.absent(),
+    this.originBreeder = const Value.absent(),
+    this.isExternal = const Value.absent(),
     this.user = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
@@ -1077,6 +1221,10 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
     this.owner = const Value.absent(),
     this.breeder = const Value.absent(),
     this.unknownLifecycle = const Value.absent(),
+    this.originBirdId = const Value.absent(),
+    this.originWorkspaceId = const Value.absent(),
+    this.originBreeder = const Value.absent(),
+    this.isExternal = const Value.absent(),
     this.user = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
@@ -1111,6 +1259,10 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
     Expression<String>? owner,
     Expression<String>? breeder,
     Expression<bool>? unknownLifecycle,
+    Expression<String>? originBirdId,
+    Expression<String>? originWorkspaceId,
+    Expression<String>? originBreeder,
+    Expression<bool>? isExternal,
     Expression<String>? user,
     Expression<DateTime>? created,
     Expression<DateTime>? updated,
@@ -1145,6 +1297,10 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
       if (owner != null) 'owner': owner,
       if (breeder != null) 'breeder': breeder,
       if (unknownLifecycle != null) 'unknown_lifecycle': unknownLifecycle,
+      if (originBirdId != null) 'origin_bird_id': originBirdId,
+      if (originWorkspaceId != null) 'origin_workspace_id': originWorkspaceId,
+      if (originBreeder != null) 'origin_breeder': originBreeder,
+      if (isExternal != null) 'is_external': isExternal,
       if (user != null) 'user': user,
       if (created != null) 'created': created,
       if (updated != null) 'updated': updated,
@@ -1181,6 +1337,10 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
       Value<String?>? owner,
       Value<String?>? breeder,
       Value<bool?>? unknownLifecycle,
+      Value<String?>? originBirdId,
+      Value<String?>? originWorkspaceId,
+      Value<String?>? originBreeder,
+      Value<bool>? isExternal,
       Value<String?>? user,
       Value<DateTime?>? created,
       Value<DateTime?>? updated,
@@ -1214,6 +1374,10 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
       owner: owner ?? this.owner,
       breeder: breeder ?? this.breeder,
       unknownLifecycle: unknownLifecycle ?? this.unknownLifecycle,
+      originBirdId: originBirdId ?? this.originBirdId,
+      originWorkspaceId: originWorkspaceId ?? this.originWorkspaceId,
+      originBreeder: originBreeder ?? this.originBreeder,
+      isExternal: isExternal ?? this.isExternal,
       user: user ?? this.user,
       created: created ?? this.created,
       updated: updated ?? this.updated,
@@ -1308,6 +1472,18 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
     if (unknownLifecycle.present) {
       map['unknown_lifecycle'] = Variable<bool>(unknownLifecycle.value);
     }
+    if (originBirdId.present) {
+      map['origin_bird_id'] = Variable<String>(originBirdId.value);
+    }
+    if (originWorkspaceId.present) {
+      map['origin_workspace_id'] = Variable<String>(originWorkspaceId.value);
+    }
+    if (originBreeder.present) {
+      map['origin_breeder'] = Variable<String>(originBreeder.value);
+    }
+    if (isExternal.present) {
+      map['is_external'] = Variable<bool>(isExternal.value);
+    }
     if (user.present) {
       map['user'] = Variable<String>(user.value);
     }
@@ -1354,6 +1530,10 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
           ..write('owner: $owner, ')
           ..write('breeder: $breeder, ')
           ..write('unknownLifecycle: $unknownLifecycle, ')
+          ..write('originBirdId: $originBirdId, ')
+          ..write('originWorkspaceId: $originWorkspaceId, ')
+          ..write('originBreeder: $originBreeder, ')
+          ..write('isExternal: $isExternal, ')
           ..write('user: $user, ')
           ..write('created: $created, ')
           ..write('updated: $updated, ')
@@ -8329,6 +8509,10 @@ typedef $$BirdsTableCreateCompanionBuilder = BirdsCompanion Function({
   Value<String?> owner,
   Value<String?> breeder,
   Value<bool?> unknownLifecycle,
+  Value<String?> originBirdId,
+  Value<String?> originWorkspaceId,
+  Value<String?> originBreeder,
+  Value<bool> isExternal,
   Value<String?> user,
   Value<DateTime?> created,
   Value<DateTime?> updated,
@@ -8363,6 +8547,10 @@ typedef $$BirdsTableUpdateCompanionBuilder = BirdsCompanion Function({
   Value<String?> owner,
   Value<String?> breeder,
   Value<bool?> unknownLifecycle,
+  Value<String?> originBirdId,
+  Value<String?> originWorkspaceId,
+  Value<String?> originBreeder,
+  Value<bool> isExternal,
   Value<String?> user,
   Value<DateTime?> created,
   Value<DateTime?> updated,
@@ -8461,6 +8649,19 @@ class $$BirdsTableFilterComposer extends Composer<_$AppDatabase, $BirdsTable> {
   ColumnFilters<bool> get unknownLifecycle => $composableBuilder(
       column: $table.unknownLifecycle,
       builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get originBirdId => $composableBuilder(
+      column: $table.originBirdId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get originWorkspaceId => $composableBuilder(
+      column: $table.originWorkspaceId,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get originBreeder => $composableBuilder(
+      column: $table.originBreeder, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get isExternal => $composableBuilder(
+      column: $table.isExternal, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<String> get user => $composableBuilder(
       column: $table.user, builder: (column) => ColumnFilters(column));
@@ -8566,6 +8767,21 @@ class $$BirdsTableOrderingComposer
       column: $table.unknownLifecycle,
       builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<String> get originBirdId => $composableBuilder(
+      column: $table.originBirdId,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get originWorkspaceId => $composableBuilder(
+      column: $table.originWorkspaceId,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get originBreeder => $composableBuilder(
+      column: $table.originBreeder,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get isExternal => $composableBuilder(
+      column: $table.isExternal, builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<String> get user => $composableBuilder(
       column: $table.user, builder: (column) => ColumnOrderings(column));
 
@@ -8669,6 +8885,18 @@ class $$BirdsTableAnnotationComposer
   GeneratedColumn<bool> get unknownLifecycle => $composableBuilder(
       column: $table.unknownLifecycle, builder: (column) => column);
 
+  GeneratedColumn<String> get originBirdId => $composableBuilder(
+      column: $table.originBirdId, builder: (column) => column);
+
+  GeneratedColumn<String> get originWorkspaceId => $composableBuilder(
+      column: $table.originWorkspaceId, builder: (column) => column);
+
+  GeneratedColumn<String> get originBreeder => $composableBuilder(
+      column: $table.originBreeder, builder: (column) => column);
+
+  GeneratedColumn<bool> get isExternal => $composableBuilder(
+      column: $table.isExternal, builder: (column) => column);
+
   GeneratedColumn<String> get user =>
       $composableBuilder(column: $table.user, builder: (column) => column);
 
@@ -8730,6 +8958,10 @@ class $$BirdsTableTableManager extends RootTableManager<
             Value<String?> owner = const Value.absent(),
             Value<String?> breeder = const Value.absent(),
             Value<bool?> unknownLifecycle = const Value.absent(),
+            Value<String?> originBirdId = const Value.absent(),
+            Value<String?> originWorkspaceId = const Value.absent(),
+            Value<String?> originBreeder = const Value.absent(),
+            Value<bool> isExternal = const Value.absent(),
             Value<String?> user = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
@@ -8764,6 +8996,10 @@ class $$BirdsTableTableManager extends RootTableManager<
             owner: owner,
             breeder: breeder,
             unknownLifecycle: unknownLifecycle,
+            originBirdId: originBirdId,
+            originWorkspaceId: originWorkspaceId,
+            originBreeder: originBreeder,
+            isExternal: isExternal,
             user: user,
             created: created,
             updated: updated,
@@ -8798,6 +9034,10 @@ class $$BirdsTableTableManager extends RootTableManager<
             Value<String?> owner = const Value.absent(),
             Value<String?> breeder = const Value.absent(),
             Value<bool?> unknownLifecycle = const Value.absent(),
+            Value<String?> originBirdId = const Value.absent(),
+            Value<String?> originWorkspaceId = const Value.absent(),
+            Value<String?> originBreeder = const Value.absent(),
+            Value<bool> isExternal = const Value.absent(),
             Value<String?> user = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
@@ -8832,6 +9072,10 @@ class $$BirdsTableTableManager extends RootTableManager<
             owner: owner,
             breeder: breeder,
             unknownLifecycle: unknownLifecycle,
+            originBirdId: originBirdId,
+            originWorkspaceId: originWorkspaceId,
+            originBreeder: originBreeder,
+            isExternal: isExternal,
             user: user,
             created: created,
             updated: updated,

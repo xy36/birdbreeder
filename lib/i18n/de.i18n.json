@@ -1274,6 +1274,10 @@
         "detail_pane": {
             "title": "Nichts ausgewählt",
             "message": "Wähle links einen Eintrag aus, um die Details zu sehen."
+        },
+        "passport_import": {
+            "title": "Vogelpass importieren",
+            "description": "Einen Vogel von einem anderen Züchter übernehmen"
         }
     },
     "error": {
@@ -1298,7 +1302,8 @@
         "set_color": "Farbe setzen",
         "add_to_stock": "In Bestand aufnehmen",
         "duplicate": "Duplizieren",
-        "delete": "Löschen"
+        "delete": "Löschen",
+        "hand_over": "Übergeben"
     },
     "export": {
         "title": "Exportieren",
@@ -1721,5 +1726,64 @@
         },
         "death_cause": "Todesursache",
         "death_cause_hint": "z. B. Legenot, Infektion, unbekannt"
+    },
+    "passport": {
+        "sheet": {
+            "title": "Vogel übergeben",
+            "subtitle": "Erstellt einen Vogelpass als Datei, den du per Messenger, Mail oder AirDrop weitergibst.",
+            "contents": "Inhalt",
+            "lifecycle": "Lebenslauf (Schlupf, Ausfliegen, Tod)",
+            "brood": "Legedatum",
+            "health": "Gesundheitsdaten",
+            "images": "Bilder",
+            "notes": "Notizen",
+            "notes_hint": "Oft privat, deshalb standardmäßig aus.",
+            "ancestors": "Ahnen",
+            "generations": "Generationen",
+            "detail_basic": "Basisdaten",
+            "detail_full": "Vollständig",
+            "detail_hint": "Basisdaten: Ringnummer, Art, Farbe, Geschlecht, Schlupfjahr, Züchter.",
+            "sale": "Verkauf",
+            "price": "Preis (optional)",
+            "mark_sold": "Als verkauft markieren",
+            "book_income": "Als Einnahme buchen",
+            "category": "Kategorie",
+            "action": "Vogelpass erstellen"
+        },
+        "export": {
+            "shared": "Vogelpass geteilt",
+            "failed": "Der Vogelpass konnte nicht erstellt werden.",
+            "income_title": "Verkauf {{ring}}"
+        },
+        "import": {
+            "title": "Vogelpass importieren",
+            "intro": "Wähle eine Vogelpass-Datei (.bbpass.zip), die du von einem anderen Züchter bekommen hast. Vor dem Import siehst du, was übernommen wird.",
+            "pick": "Datei auswählen",
+            "not_a_passport": "Diese Datei ist kein Vogelpass.",
+            "newer_format": "Dieser Vogelpass stammt aus einer neueren App-Version. Bitte aktualisiere die App.",
+            "damaged": "Der Vogelpass ist beschädigt.",
+            "failed": "Der Import ist fehlgeschlagen. Es wurde nichts übernommen.",
+            "already_imported": "Dieser Vogel ist schon in deinem Bestand.",
+            "takes_over": "Der Vogel ist bisher als Ahne bei dir gespeichert und wird jetzt in deinen Bestand übernommen.",
+            "from": "Von {{name}}",
+            "contents": "Inhalt",
+            "ancestors": "Ahnen: {{count}}",
+            "images": "Bilder: {{count}}",
+            "health": "Gesundheitseinträge: {{count}}",
+            "known": "Schon vorhanden und wiederverwendet: {{count}} Ahnen",
+            "matches": "Mögliche Übereinstimmungen",
+            "match": "{{ring}} gibt es schon in deinem Bestand. Verknüpfen?",
+            "new_species": "Neue Art: {{name}}",
+            "new_color": "Neue Farbe: {{name}}",
+            "seller": "Verkäufer",
+            "seller_new": "Als neuen Kontakt anlegen",
+            "seller_none": "Nicht speichern",
+            "price": "Preis",
+            "book_expense": "Als Ausgabe buchen",
+            "expense_title": "Kauf {{ring}}",
+            "no_category": "Lege zuerst eine Ausgaben-Kategorie an, um den Kauf zu buchen.",
+            "confirm": "Importieren",
+            "done": "{{ring}} wurde übernommen."
+        }
     }
 }

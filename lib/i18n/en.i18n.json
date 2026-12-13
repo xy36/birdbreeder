@@ -1274,6 +1274,10 @@
         "detail_pane": {
             "title": "Nothing selected",
             "message": "Select an entry on the left to see its details."
+        },
+        "passport_import": {
+            "title": "Import bird passport",
+            "description": "Take over a bird from another breeder"
         }
     },
     "error": {
@@ -1298,7 +1302,8 @@
         "set_color": "Set color",
         "add_to_stock": "Add to stock",
         "duplicate": "Duplicate",
-        "delete": "Delete"
+        "delete": "Delete",
+        "hand_over": "Hand over"
     },
     "export": {
         "title": "Export",
@@ -1721,5 +1726,64 @@
         },
         "death_cause": "Cause of death",
         "death_cause_hint": "e.g. egg binding, infection, unknown"
+    },
+    "passport": {
+        "sheet": {
+            "title": "Hand over bird",
+            "subtitle": "Creates a bird passport file to pass on by messenger, email or AirDrop.",
+            "contents": "Contents",
+            "lifecycle": "Life history (hatching, fledging, death)",
+            "brood": "Laying date",
+            "health": "Health records",
+            "images": "Photos",
+            "notes": "Notes",
+            "notes_hint": "Often private, so off by default.",
+            "ancestors": "Ancestors",
+            "generations": "Generations",
+            "detail_basic": "Basic data",
+            "detail_full": "Complete",
+            "detail_hint": "Basic data: ring number, species, colour, sex, hatch year, breeder.",
+            "sale": "Sale",
+            "price": "Price (optional)",
+            "mark_sold": "Mark as sold",
+            "book_income": "Book as income",
+            "category": "Category",
+            "action": "Create bird passport"
+        },
+        "export": {
+            "shared": "Bird passport shared",
+            "failed": "The bird passport could not be created.",
+            "income_title": "Sale {{ring}}"
+        },
+        "import": {
+            "title": "Import bird passport",
+            "intro": "Choose a bird passport file (.bbpass.zip) you received from another breeder. Before importing you see what will be taken over.",
+            "pick": "Choose file",
+            "not_a_passport": "This file is not a bird passport.",
+            "newer_format": "This bird passport comes from a newer app version. Please update the app.",
+            "damaged": "The bird passport is damaged.",
+            "failed": "The import failed. Nothing was taken over.",
+            "already_imported": "This bird is already in your records.",
+            "takes_over": "This bird is stored as an ancestor so far and is now taken into your stock.",
+            "from": "From {{name}}",
+            "contents": "Contents",
+            "ancestors": "Ancestors: {{count}}",
+            "images": "Photos: {{count}}",
+            "health": "Health records: {{count}}",
+            "known": "Already here and reused: {{count}} ancestors",
+            "matches": "Possible matches",
+            "match": "{{ring}} is already in your records. Link it?",
+            "new_species": "New species: {{name}}",
+            "new_color": "New colour: {{name}}",
+            "seller": "Seller",
+            "seller_new": "Add as new contact",
+            "seller_none": "Do not save",
+            "price": "Price",
+            "book_expense": "Book as expense",
+            "expense_title": "Purchase {{ring}}",
+            "no_category": "Add an expense category first to book the purchase.",
+            "confirm": "Import",
+            "done": "{{ring}} was taken over."
+        }
     }
 }

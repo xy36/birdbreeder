@@ -57,7 +57,11 @@ class BackupService {
   /// v2 adds `imageHashes` + `imageMode` to the manifest and an optional
   /// embedded `images/<hash>` directory. v1 bundles (no such keys) still
   /// restore unchanged via the tolerant [BackupManifest.fromJson] defaults.
-  static const int currentFormatVersion = 2;
+  ///
+  /// v3 records the database schema. It was raised with schema 9 so that
+  /// apps that only know v2 (such as v1.13) refuse a database they could not
+  /// open instead of overwriting their own with it.
+  static const int currentFormatVersion = 3;
 
   static const int keepDaily = 7;
   static const int keepWeekly = 4;
@@ -186,6 +190,7 @@ class BackupService {
       hasImages: hasImages,
       imageHashes: hashes,
       imageMode: mode,
+      schemaVersion: AppDatabase.latestSchemaVersion,
     );
 
     final encoder = ZipFileEncoder()..create(target.path);
@@ -466,6 +471,13 @@ class BackupService {
     if (manifest.format > currentFormatVersion) {
       throw FormatException(
         'Backup-Format ${manifest.format} wird nicht unterstützt. '
+        'Bitte App aktualisieren.',
+      );
+    }
+    final schema = manifest.schemaVersion;
+    if (schema != null && schema > AppDatabase.latestSchemaVersion) {
+      throw FormatException(
+        'Datenbank-Schema $schema wird nicht unterstützt. '
         'Bitte App aktualisieren.',
       );
     }

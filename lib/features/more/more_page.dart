@@ -39,6 +39,7 @@ class MorePage extends StatelessWidget {
                     MenuPage.cages,
                     MenuPage.colors,
                     MenuPage.financesCategories,
+                    MenuPage.passportImport,
                   ],
                 ),
                 _Section(

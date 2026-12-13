@@ -41,7 +41,12 @@ class BirdProfileView extends StatelessWidget {
           BirdActions.buildMenu(
             context,
             bird,
-            [BirdActions.documents, BirdActions.duplicate, BirdActions.delete],
+            [
+              BirdActions.documents,
+              BirdActions.handOver,
+              BirdActions.duplicate,
+              BirdActions.delete,
+            ],
           ),
         ],
       ),

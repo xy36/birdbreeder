@@ -106,6 +106,8 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsStatsNl stats = _TranslationsStatsNl._(_root);
   @override
   late final _TranslationsHealthNl health = _TranslationsHealthNl._(_root);
+  @override
+  late final _TranslationsPassportNl passport = _TranslationsPassportNl._(_root);
 }
 
 // Path: app
@@ -1185,6 +1187,8 @@ class _TranslationsMenuNl extends TranslationsMenuDe {
   late final _TranslationsMenuMoreNl more = _TranslationsMenuMoreNl._(_root);
   @override
   late final _TranslationsMenuDetailPaneNl detail_pane = _TranslationsMenuDetailPaneNl._(_root);
+  @override
+  late final _TranslationsMenuPassportImportNl passport_import = _TranslationsMenuPassportImportNl._(_root);
 }
 
 // Path: error
@@ -1244,6 +1248,8 @@ class _TranslationsPopUpMenuNl extends TranslationsPopUpMenuDe {
   String get duplicate => 'Dupliceren';
   @override
   String get delete => 'Verwijderen';
+  @override
+  String get hand_over => 'Overdragen';
 }
 
 // Path: export
@@ -1530,6 +1536,23 @@ class _TranslationsHealthNl extends TranslationsHealthDe {
   String get death_cause => 'Doodsoorzaak';
   @override
   String get death_cause_hint => 'bijv. legnood, infectie, onbekend';
+}
+
+// Path: passport
+class _TranslationsPassportNl extends TranslationsPassportDe {
+  _TranslationsPassportNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  late final _TranslationsPassportSheetNl sheet = _TranslationsPassportSheetNl._(_root);
+  @override
+  late final _TranslationsPassportExportNl export = _TranslationsPassportExportNl._(_root);
+  @override
+  late final _TranslationsPassportImportNl import = _TranslationsPassportImportNl._(_root);
 }
 
 // Path: finances.categories
@@ -3644,6 +3667,21 @@ class _TranslationsMenuDetailPaneNl extends TranslationsMenuDetailPaneDe {
   String get message => 'Selecteer links een item om de details te zien.';
 }
 
+// Path: menu.passport_import
+class _TranslationsMenuPassportImportNl extends TranslationsMenuPassportImportDe {
+  _TranslationsMenuPassportImportNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Vogelpaspoort importeren';
+  @override
+  String get description => 'Een vogel van een andere kweker overnemen';
+}
+
 // Path: dialog.discard_changes
 class _TranslationsDialogDiscardChangesNl extends TranslationsDialogDiscardChangesDe {
   _TranslationsDialogDiscardChangesNl._(TranslationsNl root)
@@ -4370,6 +4408,142 @@ class _TranslationsHealthEmptyNl extends TranslationsHealthEmptyDe {
   String get title => 'Nog geen invoer';
   @override
   String get body => 'Leg gewicht, medicijnen, vaccinaties, ziektes en verzorging vast, zodat je het verloop ziet.';
+}
+
+// Path: passport.sheet
+class _TranslationsPassportSheetNl extends TranslationsPassportSheetDe {
+  _TranslationsPassportSheetNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Vogel overdragen';
+  @override
+  String get subtitle => 'Maakt een vogelpaspoort-bestand om te delen via messenger, e-mail of AirDrop.';
+  @override
+  String get contents => 'Inhoud';
+  @override
+  String get lifecycle => 'Levensloop (uitkomen, uitvliegen, overlijden)';
+  @override
+  String get brood => 'Legdatum';
+  @override
+  String get health => 'Gezondheidsgegevens';
+  @override
+  String get images => 'Foto’s';
+  @override
+  String get notes => 'Notities';
+  @override
+  String get notes_hint => 'Vaak privé, daarom standaard uit.';
+  @override
+  String get ancestors => 'Voorouders';
+  @override
+  String get generations => 'Generaties';
+  @override
+  String get detail_basic => 'Basisgegevens';
+  @override
+  String get detail_full => 'Volledig';
+  @override
+  String get detail_hint => 'Basisgegevens: ringnummer, soort, kleur, geslacht, uitkomstjaar, kweker.';
+  @override
+  String get sale => 'Verkoop';
+  @override
+  String get price => 'Prijs (optioneel)';
+  @override
+  String get mark_sold => 'Als verkocht markeren';
+  @override
+  String get book_income => 'Als inkomst boeken';
+  @override
+  String get category => 'Categorie';
+  @override
+  String get action => 'Vogelpaspoort maken';
+}
+
+// Path: passport.export
+class _TranslationsPassportExportNl extends TranslationsPassportExportDe {
+  _TranslationsPassportExportNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get shared => 'Vogelpaspoort gedeeld';
+  @override
+  String get failed => 'Het vogelpaspoort kon niet worden gemaakt.';
+  @override
+  String income_title({required Object Ring}) => 'Verkoop ${Ring}';
+}
+
+// Path: passport.import
+class _TranslationsPassportImportNl extends TranslationsPassportImportDe {
+  _TranslationsPassportImportNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Vogelpaspoort importeren';
+  @override
+  String get intro =>
+      'Kies een vogelpaspoort-bestand (.bbpass.zip) dat je van een andere kweker hebt gekregen. Voor het importeren zie je wat wordt overgenomen.';
+  @override
+  String get pick => 'Bestand kiezen';
+  @override
+  String get not_a_passport => 'Dit bestand is geen vogelpaspoort.';
+  @override
+  String get newer_format => 'Dit vogelpaspoort komt uit een nieuwere app-versie. Werk de app bij.';
+  @override
+  String get damaged => 'Het vogelpaspoort is beschadigd.';
+  @override
+  String get failed => 'Het importeren is mislukt. Er is niets overgenomen.';
+  @override
+  String get already_imported => 'Deze vogel staat al in je gegevens.';
+  @override
+  String get takes_over => 'Deze vogel was tot nu toe als voorouder opgeslagen en wordt nu in je bestand opgenomen.';
+  @override
+  String from({required Object Name}) => 'Van ${Name}';
+  @override
+  String get contents => 'Inhoud';
+  @override
+  String ancestors({required Object Count}) => 'Voorouders: ${Count}';
+  @override
+  String images({required Object Count}) => 'Foto’s: ${Count}';
+  @override
+  String health({required Object Count}) => 'Gezondheidsitems: ${Count}';
+  @override
+  String known({required Object Count}) => 'Al aanwezig en hergebruikt: ${Count} voorouders';
+  @override
+  String get matches => 'Mogelijke overeenkomsten';
+  @override
+  String match({required Object Ring}) => '${Ring} staat al in je gegevens. Koppelen?';
+  @override
+  String new_species({required Object Name}) => 'Nieuwe soort: ${Name}';
+  @override
+  String new_color({required Object Name}) => 'Nieuwe kleur: ${Name}';
+  @override
+  String get seller => 'Verkoper';
+  @override
+  String get seller_new => 'Als nieuw contact toevoegen';
+  @override
+  String get seller_none => 'Niet opslaan';
+  @override
+  String get price => 'Prijs';
+  @override
+  String get book_expense => 'Als uitgave boeken';
+  @override
+  String expense_title({required Object Ring}) => 'Aankoop ${Ring}';
+  @override
+  String get no_category => 'Maak eerst een uitgavencategorie aan om de aankoop te boeken.';
+  @override
+  String get confirm => 'Importeren';
+  @override
+  String done({required Object Ring}) => '${Ring} is overgenomen.';
 }
 
 // Path: finances.categories.filters

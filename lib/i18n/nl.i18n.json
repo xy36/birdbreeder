@@ -1274,6 +1274,10 @@
         "detail_pane": {
             "title": "Niets geselecteerd",
             "message": "Selecteer links een item om de details te zien."
+        },
+        "passport_import": {
+            "title": "Vogelpaspoort importeren",
+            "description": "Een vogel van een andere kweker overnemen"
         }
     },
     "error": {
@@ -1298,7 +1302,8 @@
         "set_color": "Kleur instellen",
         "add_to_stock": "In bestand opnemen",
         "duplicate": "Dupliceren",
-        "delete": "Verwijderen"
+        "delete": "Verwijderen",
+        "hand_over": "Overdragen"
     },
     "export": {
         "title": "Exporteren",
@@ -1721,5 +1726,64 @@
         },
         "death_cause": "Doodsoorzaak",
         "death_cause_hint": "bijv. legnood, infectie, onbekend"
+    },
+    "passport": {
+        "sheet": {
+            "title": "Vogel overdragen",
+            "subtitle": "Maakt een vogelpaspoort-bestand om te delen via messenger, e-mail of AirDrop.",
+            "contents": "Inhoud",
+            "lifecycle": "Levensloop (uitkomen, uitvliegen, overlijden)",
+            "brood": "Legdatum",
+            "health": "Gezondheidsgegevens",
+            "images": "Foto’s",
+            "notes": "Notities",
+            "notes_hint": "Vaak privé, daarom standaard uit.",
+            "ancestors": "Voorouders",
+            "generations": "Generaties",
+            "detail_basic": "Basisgegevens",
+            "detail_full": "Volledig",
+            "detail_hint": "Basisgegevens: ringnummer, soort, kleur, geslacht, uitkomstjaar, kweker.",
+            "sale": "Verkoop",
+            "price": "Prijs (optioneel)",
+            "mark_sold": "Als verkocht markeren",
+            "book_income": "Als inkomst boeken",
+            "category": "Categorie",
+            "action": "Vogelpaspoort maken"
+        },
+        "export": {
+            "shared": "Vogelpaspoort gedeeld",
+            "failed": "Het vogelpaspoort kon niet worden gemaakt.",
+            "income_title": "Verkoop {{ring}}"
+        },
+        "import": {
+            "title": "Vogelpaspoort importeren",
+            "intro": "Kies een vogelpaspoort-bestand (.bbpass.zip) dat je van een andere kweker hebt gekregen. Voor het importeren zie je wat wordt overgenomen.",
+            "pick": "Bestand kiezen",
+            "not_a_passport": "Dit bestand is geen vogelpaspoort.",
+            "newer_format": "Dit vogelpaspoort komt uit een nieuwere app-versie. Werk de app bij.",
+            "damaged": "Het vogelpaspoort is beschadigd.",
+            "failed": "Het importeren is mislukt. Er is niets overgenomen.",
+            "already_imported": "Deze vogel staat al in je gegevens.",
+            "takes_over": "Deze vogel was tot nu toe als voorouder opgeslagen en wordt nu in je bestand opgenomen.",
+            "from": "Van {{name}}",
+            "contents": "Inhoud",
+            "ancestors": "Voorouders: {{count}}",
+            "images": "Foto’s: {{count}}",
+            "health": "Gezondheidsitems: {{count}}",
+            "known": "Al aanwezig en hergebruikt: {{count}} voorouders",
+            "matches": "Mogelijke overeenkomsten",
+            "match": "{{ring}} staat al in je gegevens. Koppelen?",
+            "new_species": "Nieuwe soort: {{name}}",
+            "new_color": "Nieuwe kleur: {{name}}",
+            "seller": "Verkoper",
+            "seller_new": "Als nieuw contact toevoegen",
+            "seller_none": "Niet opslaan",
+            "price": "Prijs",
+            "book_expense": "Als uitgave boeken",
+            "expense_title": "Aankoop {{ring}}",
+            "no_category": "Maak eerst een uitgavencategorie aan om de aankoop te boeken.",
+            "confirm": "Importeren",
+            "done": "{{ring}} is overgenomen."
+        }
     }
 }

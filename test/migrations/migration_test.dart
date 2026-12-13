@@ -3,6 +3,7 @@ import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'generated/schema.dart';
+import 'generated/schema_v5.dart' as v5;
 
 /// Verifies that the Drift schema migrations produce the expected schema and
 /// keep existing data intact.
@@ -81,16 +82,43 @@ void main() {
     await verifier.migrateAndValidate(db, 8);
   });
 
+  test('migrating from v8 to v9 yields the expected schema', () async {
+    final connection = await verifier.startAt(8);
+    final db = AppDatabase.forTesting(connection);
+    addTearDown(db.close);
+
+    await verifier.migrateAndValidate(db, 9);
+  });
+
+  test('birds from v5 keep their data and are not external in v9', () async {
+    final schema = await verifier.schemaAt(5);
+    final old = v5.DatabaseAtV5(schema.newConnection());
+    await old.customStatement(
+      "INSERT INTO birds (id, ringnumber) VALUES ('bird00000000001', "
+      "'DE-123-24')",
+    );
+    await old.close();
+
+    final db = AppDatabase.forTesting(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 9);
+
+    final bird = await db.select(db.birds).getSingle();
+    expect(bird.ringnumber, 'DE-123-24');
+    expect(bird.isExternal, isFalse);
+    expect(bird.originBirdId, isNull);
+  });
+
   // Restoring a backup writes its raw SQLite file over the live database, so
   // the next launch opens a file that may be several versions behind. These
   // cover the multi-step jumps `stepByStep` then has to make in one go.
-  for (final from in const [1, 2, 3, 4, 5, 6]) {
-    test('restoring a v$from backup migrates all the way to v8', () async {
+  for (final from in const [1, 2, 3, 4, 5, 6, 7]) {
+    test('restoring a v$from backup migrates all the way to v9', () async {
       final connection = await verifier.startAt(from);
       final db = AppDatabase.forTesting(connection);
       addTearDown(db.close);
 
-      await verifier.migrateAndValidate(db, 8);
+      await verifier.migrateAndValidate(db, 9);
     });
   }
 }

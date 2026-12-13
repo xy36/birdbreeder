@@ -726,6 +726,22 @@ class MoreRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [PassportImportPage]
+class PassportImportRoute extends PageRouteInfo<void> {
+  const PassportImportRoute({List<PageRouteInfo>? children})
+      : super(PassportImportRoute.name, initialChildren: children);
+
+  static const String name = 'PassportImportRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const PassportImportPage();
+    },
+  );
+}
+
+/// generated route for
 /// [PdfHeaderEditPage]
 class PdfHeaderEditRoute extends PageRouteInfo<PdfHeaderEditRouteArgs> {
   PdfHeaderEditRoute({
