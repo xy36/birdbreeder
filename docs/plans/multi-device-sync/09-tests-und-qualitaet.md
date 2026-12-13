@@ -75,7 +75,14 @@ Derselbe Test ist in Phase 0 das wichtigste Kriterium für G1 (K1).
   anonymisiert, bevor sie als Migrations-Fixture eingecheckt werden. Namen,
   Kontaktdaten, Ringnummern, Notizen und Fotos werden ersetzt; IDs, Verweise,
   Daten und Zahlen bleiben. Das Werkzeug kommt mit allen Schema-Versionen ab 1
-  zurecht. Das echte Backup aus v1.13 fehlt noch (Paket 1.11).
+  zurecht.
+- Backups früherer Versionen (Paket 1.11): `test/fixtures/backups/` enthält
+  je ein Backup aus v1.13 (Format 2, Schema 5) und v1.18 (Format 2, Schema 8),
+  geschrieben vom Original-Code der jeweiligen Version mit ausgedachten Daten.
+  `test/backup/legacy_backups_test.dart` stellt sie wieder her und prüft, dass
+  jeder Datensatz ankommt. Wie sie entstehen, steht in
+  `tool/legacy_backups/README.md`. Ein echtes, anonymisiertes Nutzer-Backup
+  kommt dazu, sobald eines vorliegt.
 
 ## Abdeckung
 

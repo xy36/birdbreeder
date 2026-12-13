@@ -19,6 +19,7 @@ analyzer:
     - '**.gr.dart'
     - '**/generated_plugin_registrant.dart'
     - 'test/migrations/generated/**'
+    - 'tool/legacy_backups/**'
     - build/**
     - android/**
     - ios/**
