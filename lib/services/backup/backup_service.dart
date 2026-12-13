@@ -428,6 +428,27 @@ class BackupService {
     return true;
   }
 
+  /// Refuses database bytes this app cannot open (B-19a).
+  ///
+  /// Backups up to format 2 and raw SQLite files name no schema version, so
+  /// the database header is read instead: SQLite keeps the schema version
+  /// Drift writes in its `user_version` field at byte 60. Without this, a
+  /// backup from a newer app would replace the live database with one this
+  /// app cannot open.
+  static void _checkDatabase(List<int> bytes) {
+    if (!_isSqliteBytes(bytes) || bytes.length < 64) {
+      throw const FormatException('Das Backup ist beschädigt.');
+    }
+    final schema =
+        (bytes[60] << 24) | (bytes[61] << 16) | (bytes[62] << 8) | bytes[63];
+    if (schema > AppDatabase.latestSchemaVersion) {
+      throw FormatException(
+        'Datenbank-Schema $schema wird nicht unterstützt. '
+        'Bitte App aktualisieren.',
+      );
+    }
+  }
+
   /// Checks that [source] is a restorable backup without touching the live
   /// database.
   ///
@@ -445,6 +466,7 @@ class BackupService {
   static ({List<int> database, Archive? archive, BackupManifest? manifest})
       _decodeBackup(List<int> bytes) {
     if (_isSqliteBytes(bytes)) {
+      _checkDatabase(bytes);
       return (database: bytes, archive: null, manifest: null);
     }
     if (!_isZipBytes(bytes)) {
@@ -487,8 +509,10 @@ class BackupService {
     if (dbArchiveFile == null) {
       throw const FormatException('Backup enthält keine Datenbank-Datei.');
     }
+    final database = dbArchiveFile.content as List<int>;
+    _checkDatabase(database);
     return (
-      database: dbArchiveFile.content as List<int>,
+      database: database,
       archive: archive,
       manifest: manifest,
     );

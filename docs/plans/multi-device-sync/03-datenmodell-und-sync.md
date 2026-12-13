@@ -25,8 +25,10 @@
 | Richtung | Regel | Absicherung |
 |---|---|---|
 | Alte Datenbank → neue App | Migration ab Schema 1, auch über viele Versionen in einem Schritt (`stepByStep`) | `test/migrations/migration_test.dart`: jeder Schritt einzeln und „Schema N → neueste“ für alle N |
-| Altes Backup → neue App | Backup-Format 1 und 2 bleiben dauerhaft lesbar | Test mit echten Backups aus v1.13 und v1.18 (anonymisiert) |
-| Neues Backup → alte App | Wird mit Meldung abgelehnt, statt die Datenbank zu überschreiben | Backup-Format 3 ab dem ersten Release mit Schema 9; alte Apps prüfen `format > 2` |
+| Altes Backup → neue App | Backup-Format 1 und 2 und reine SQLite-Dateien bleiben dauerhaft lesbar | Tests mit echten Backups aus v1.13 und v1.18 (`legacy_backups_test.dart`) und mit Format 1, ohne Manifest und als SQLite-Datei (`backup_format_test.dart`) |
+| Neues Backup → gleiche App | Bestand, Datensätze und Papierkorb kommen unverändert zurück | `current_backup_roundtrip_test.dart` |
+| Backup aus neuerer App → diese App | Wird abgelehnt, bevor die Datenbank ersetzt wird. Geprüft wird die Schema-Version im Manifest und, weil Format 1 und 2 und SQLite-Dateien keine nennen, zusätzlich im Kopf der Datenbank (`user_version`, Paket 2.3) | `backup_format_test.dart` |
+| Neues Backup → alte App | Wird mit Meldung abgelehnt, statt die Datenbank zu überschreiben | Backup-Format 3 ab dem ersten Release mit Schema 9; alte Apps prüfen `format > 2`. Am 13.12.2026 einmalig mit dem Code von v1.13.0 nachgeprüft: Meldung „Backup-Format 3 wird nicht unterstützt“, Datenbank unverändert |
 | Alte App ↔ Server | Lokal geht alles weiter. Server-Funktionen verlangen eine Mindestversion (B-62) | Integrationstests mit altem Client-Vertrag |
 
 Nebenbefund: Heute (v1.18, Schema 8) schreibt die App noch Backup-Format 2.
