@@ -91,6 +91,7 @@ class BirdsFilterCubit extends Cubit<BirdFilter> {
       if (saleSet != null && !saleSet.contains(b.saleStatus)) return false;
 
       if (!f.showDeceased && b.diedAt != null) return false;
+      if (!f.showExternal && b.isExternal) return false;
 
       // Species flags. A bird without a species matches neither, which is
       // the honest answer: nothing states that it is protected.

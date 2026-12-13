@@ -856,7 +856,21 @@ class _PedigreeNode extends StatelessWidget {
                     message: context.tr.pedigree.common_ancestor,
                     child: Icon(AppIcons.warning, size: 13, color: warn),
                   ),
-                if (!isOwn) ...[
+                if (bird.isExternal) ...[
+                  const SizedBox(width: 3),
+                  Tooltip(
+                    message: bird.originBreeder == null
+                        ? context.tr.pedigree.external
+                        : context.tr.pedigree.external_from(
+                            Breeder: bird.originBreeder!,
+                          ),
+                    child: Icon(
+                      AppIcons.birdExternal,
+                      size: 13,
+                      color: cs.onSurfaceVariant,
+                    ),
+                  ),
+                ] else if (!isOwn) ...[
                   const SizedBox(width: 3),
                   Tooltip(
                     message: context.tr.pedigree.not_own,
@@ -937,6 +951,7 @@ class _UnknownNode extends StatelessWidget {
         speciesIds: child.speciesId == null ? const [] : [child.speciesId!],
         saleStatus: SaleStatus.values,
         showDeceased: true,
+        showExternal: true,
       ),
     );
     if (picked == null) return;

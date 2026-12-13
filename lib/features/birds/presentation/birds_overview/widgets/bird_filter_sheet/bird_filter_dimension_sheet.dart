@@ -70,6 +70,7 @@ class _BirdFilterDimensionSheetState extends State<BirdFilterDimensionSheet> {
         BirdFilterDimension.more => f.copyWith(
             saleStatus: widget.defaultFilter.saleStatus,
             showDeceased: widget.defaultFilter.showDeceased,
+            showExternal: widget.defaultFilter.showExternal,
             endangeredOnly: widget.defaultFilter.endangeredOnly,
             reportableOnly: widget.defaultFilter.reportableOnly,
           ),
@@ -211,6 +212,12 @@ class _BirdFilterDimensionSheetState extends State<BirdFilterDimensionSheet> {
             secondary:
                 Icon(AppIcons.lifeStageDeceased, size: 20, color: cs.error),
             onChanged: (v) => f = f.copyWith(showDeceased: v),
+          ),
+          _FilterRow(
+            label: context.tr.birds.filter.show_external,
+            selected: f.showExternal,
+            secondary: const Icon(AppIcons.birdExternal, size: 20),
+            onChanged: (v) => f = f.copyWith(showExternal: v),
           ),
           _FilterRow(
             label: context.tr.birds.filter.endangered_only,

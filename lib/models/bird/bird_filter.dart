@@ -37,6 +37,10 @@ abstract class BirdFilter with _$BirdFilter {
     List<SaleStatus> saleStatus,
     @Default(false) bool showDeceased,
 
+    /// Shows ancestors that arrived with a bird passport. They are kept for
+    /// pedigrees only, so lists hide them unless asked.
+    @Default(false) bool showExternal,
+
     /// Narrow to birds whose species carries the corresponding flag. Both
     /// live on the species, not the bird, so they resolve through
     /// `speciesResolved`.

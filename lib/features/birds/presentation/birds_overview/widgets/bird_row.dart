@@ -99,6 +99,17 @@ class _Main extends StatelessWidget {
                 style: TextStyle(fontSize: 14, color: cs.onSurface),
               ),
             ),
+            if (bird.isExternal) ...[
+              const SizedBox(width: 6),
+              Tooltip(
+                message: context.tr.pedigree.external,
+                child: Icon(
+                  AppIcons.birdExternal,
+                  size: 14,
+                  color: cs.onSurfaceVariant,
+                ),
+              ),
+            ],
             if (bird.diedAt != null) ...[
               const SizedBox(width: 6),
               Text(
