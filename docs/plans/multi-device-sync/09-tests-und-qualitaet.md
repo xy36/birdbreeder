@@ -66,10 +66,16 @@ Derselbe Test ist in Phase 0 das wichtigste Kriterium für G1 (K1).
 - `supabase/seed.sql`: zwei Testnutzer mit je einem Bestand, Pläne `free` und
   `sync_m`.
 - Für die App gibt es Demodaten (`lib/features/account/demo/demo_data.dart`).
-  Daraus wird ein Fixture-Generator für Tests mit großen Beständen (500+ Vögel,
-  1.000+ Bilder als kleine Platzhalter).
-- Ein anonymisiertes echtes Backup als Migrations-Fixture. Namen, Kontakte und
-  Notizen werden ersetzt, die Struktur bleibt.
+  Für große Bestände gibt es `LargeFlock` (`test/fixtures/large_flock.dart`):
+  reproduzierbar über einen Startwert, standardmäßig 500 Vögel über mehrere
+  Generationen und 1.000 kleine Platzhalter-Bilder. `TestRepositories`
+  (`test/fixtures/test_repositories.dart`) schreibt ihn über die echten
+  Repositories in eine Datenbank.
+- Echte Backups werden mit `dart run tool/anonymize_backup.dart IN OUT`
+  anonymisiert, bevor sie als Migrations-Fixture eingecheckt werden. Namen,
+  Kontaktdaten, Ringnummern, Notizen und Fotos werden ersetzt; IDs, Verweise,
+  Daten und Zahlen bleiben. Das Werkzeug kommt mit allen Schema-Versionen ab 1
+  zurecht. Das echte Backup aus v1.13 fehlt noch (Paket 1.11).
 
 ## Abdeckung
 
