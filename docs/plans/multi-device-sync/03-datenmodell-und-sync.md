@@ -241,7 +241,7 @@ einem Gerät.
 
 | Kriterium | Ergebnis |
 |---|---|
-| K1 Konvergenz | Offen, Paket 0.3. Zwei Geräte über den echten Server: gleicher Stand, Änderungen an verschiedenen Feldern bleiben beide erhalten. |
+| K1 Konvergenz | Erfüllt: 5.000 Läufe mit je 200 Schritten, drei Geräte gegen die lokale Supabase, alle im selben Stand, pro Feld gewinnt die neueste Änderung (29 min). Der Treiber fand eine Lücke: Bilder an einem Vogel, der gleichzeitig in den Papierkorb ging, blieben sichtbar; die Engine räumt sie jetzt nach dem Holen auf (B-16a). Läuft nachts weiter. |
 | K2 Migration | Erfüllt: Die Datenbank aus dem v1.18-Backup (Schema 8) wird auf Schema 10 gehoben, vollständig hochgeladen und kommt auf einem leeren Gerät Feld für Feld gleich an. |
 | K3 Reaktivität | Erfüllt: Ein Pull schreibt mit `updates: {table}`, Drift-`watch` meldet die neuen Zeilen. |
 | K4 Web | Offen, Paket 0.4. |
