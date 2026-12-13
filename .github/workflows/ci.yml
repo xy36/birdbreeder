@@ -62,6 +62,30 @@ jobs:
   # a merge to main updates `dev`, a pull request gets its own preview.
   # Skipped until the repository has the Cloudflare secrets, and for forks and
   # Dependabot, which get no secrets.
+  supabase:
+    name: Supabase database
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: 3.6.0
+
+      # Only the database, auth and the API: the sync RPCs need nothing else.
+      - name: Start local Supabase
+        run: >-
+          supabase start -x realtime,studio,imgproxy,vector,logflare,supavisor,edge-runtime,mailpit,storage-api,postgres-meta
+
+      - name: Lint database
+        run: supabase db lint --level warning --fail-on warning
+
+      - name: Database tests (pgTAP)
+        run: supabase test db
+
   deploy-web:
     name: Deploy web (dev)
     needs: analyze-and-test
