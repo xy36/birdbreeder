@@ -7,6 +7,7 @@ import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/database/app_database.dart'
     show AppDatabase;
 import 'package:birdbreeder/services/images/image_store.dart';
+import 'package:drift/drift.dart' show Variable;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
@@ -126,6 +127,19 @@ void main() {
       final schema =
           await database.customSelect('PRAGMA user_version').getSingle();
       expect(schema.read<int>('user_version'), AppDatabase.latestSchemaVersion);
+
+      final workspaces =
+          await database.customSelect('SELECT id FROM workspaces').get();
+      expect(workspaces, hasLength(1));
+      final workspace = workspaces.single.read<String>('id');
+      for (final table in _tables) {
+        final misfiled = await database.customSelect(
+          'SELECT COUNT(*) AS n FROM $table WHERE workspace_id IS NOT ? '
+          'OR created IS NULL OR updated IS NULL OR deleted IS NOT NULL',
+          variables: [Variable<String>(workspace)],
+        ).getSingle();
+        expect(misfiled.read<int>('n'), 0, reason: table);
+      }
 
       expect(resources.contacts.appUser, isNotNull);
       expect(resources.birds.where((b) => b.isExternal), isEmpty);

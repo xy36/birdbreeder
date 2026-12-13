@@ -1,6 +1,7 @@
 import 'package:async/async.dart';
 import 'package:birdbreeder/services/database/app_database.dart';
 import 'package:birdbreeder/services/logging_service.dart';
+import 'package:birdbreeder/services/workspace/workspace_service.dart';
 import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
@@ -18,7 +19,9 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
     required this.fromDto,
     this.boolColumns = const {},
     DateTime Function()? clock,
-  }) : _clock = clock ?? DateTime.now;
+    WorkspaceService? workspace,
+  })  : _clock = clock ?? DateTime.now,
+        _workspace = workspace ?? WorkspaceService(database);
 
   final AppDatabase database;
   final String tableName;
@@ -36,6 +39,13 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
   /// Source of the current time for `created` and `updated`; injectable so
   /// tests can pin it.
   final DateTime Function() _clock;
+
+  /// The Bestand new records are filed under (B-19).
+  final WorkspaceService _workspace;
+
+  /// Records marked as deleted wait in the trash (B-16b) and stay out of
+  /// every read.
+  static const _live = 'deleted IS NULL';
 
   /// The Drift table behind [tableName].
   ///
@@ -195,6 +205,8 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
       final now = _timestamp();
       json['created'] = _normalizeTimestamp(json['created']) ?? now;
       json['updated'] = now;
+      json['workspace_id'] = await _workspace.id();
+      json['deleted'] = null;
 
       final sql = _buildInsertSql(json);
       final vars = _buildVariables(json);
@@ -215,6 +227,9 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
       final json = _cleanJson(toJson(toDto(obj)))
         ..['id'] = id
         ..remove('created')
+        // The Bestand and the trash mark are not the form's to change.
+        ..remove('workspace_id')
+        ..remove('deleted')
         ..['updated'] = _timestamp();
 
       final sql = _buildUpdateSql(json);
@@ -254,7 +269,7 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
   Future<Result<TModel>> getById(String id) async {
     try {
       final rows = await database.customSelect(
-        'SELECT * FROM $tableName WHERE id = ?',
+        'SELECT * FROM $tableName WHERE id = ? AND $_live',
         variables: [Variable<String>(id)],
       ).get();
 
@@ -274,7 +289,7 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
     try {
       final rows = await database
           .customSelect(
-            'SELECT * FROM $tableName',
+            'SELECT * FROM $tableName WHERE $_live',
           )
           .get();
 
@@ -287,14 +302,17 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
 
   @override
   Stream<List<TModel>> watchAll() => database
-      .customSelect('SELECT * FROM $tableName', readsFrom: {_table})
+      .customSelect(
+        'SELECT * FROM $tableName WHERE $_live',
+        readsFrom: {_table},
+      )
       .watch()
       .map((rows) => rows.map(_toModel).toList());
 
   @override
   Stream<TModel?> watchById(String id) => database
       .customSelect(
-        'SELECT * FROM $tableName WHERE id = ?',
+        'SELECT * FROM $tableName WHERE id = ? AND $_live',
         variables: [Variable<String>(id)],
         readsFrom: {_table},
       )

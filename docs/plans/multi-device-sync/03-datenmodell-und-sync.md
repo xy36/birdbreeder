@@ -64,9 +64,10 @@ Zusätzlich in `birds`: `origin_bird_id`, `origin_workspace_id`,
 
 ### Bestand lokal
 
-- Beim Update auf das neue Schema bekommt jede Installation einen lokalen
-  Bestand mit einer zufälligen UUID, gespeichert in den Einstellungen
-  (`workspace_id`). Alle vorhandenen Datensätze bekommen diese ID.
+- Beim Update auf Schema 10 bekommt jede Installation einen lokalen Bestand
+  mit einer UUIDv7, gespeichert in der Tabelle `workspaces` der Datenbank
+  (B-19b). Alle vorhandenen Datensätze bekommen diese ID; fehlende `created`
+  und `updated` werden dabei aufgefüllt.
 - Beim ersten Verknüpfen mit einem Konto (erstes Gerät) wird **dieser** Bestand
   auf dem Server angelegt, mit derselben ID. Es muss nichts umgeschrieben
   werden.

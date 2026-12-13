@@ -30,14 +30,17 @@ import 'package:birdbreeder/services/authentication/i_authentication_service.dar
 import 'package:birdbreeder/services/authentication/local_authentication_service.dart';
 import 'package:birdbreeder/services/database/app_database.dart' as local_db;
 import 'package:birdbreeder/services/injection.dart';
+import 'package:birdbreeder/services/workspace/workspace_service.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
 import 'package:birdbreeder/shared/repositories/local_resource_repository.dart';
 
 void registerLocal() {
   final db = local_db.AppDatabase();
+  final workspace = WorkspaceService(db);
   s1
     ..registerSingleton(db)
+    ..registerSingleton(workspace)
     ..registerLazySingleton<IAuthenticationService>(
       LocalAuthenticationService.new,
     );
@@ -59,6 +62,7 @@ void registerLocal() {
       fromDto: fromDto,
       toDto: toDto,
       boolColumns: boolColumns,
+      workspace: workspace,
     );
   }
 

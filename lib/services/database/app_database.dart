@@ -1,6 +1,7 @@
 import 'package:birdbreeder/services/database/schema_versions.dart';
 import 'package:birdbreeder/services/platform/database/database_connection.dart';
 import 'package:drift/drift.dart';
+import 'package:uuid/uuid.dart';
 
 part 'app_database.g.dart';
 
@@ -45,6 +46,8 @@ class Birds extends Table {
   TextColumn get user => text().nullable()();
   DateTimeColumn get created => dateTime().nullable()();
   DateTimeColumn get updated => dateTime().nullable()();
+  TextColumn get workspaceId => text().nullable()();
+  DateTimeColumn get deleted => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -62,6 +65,8 @@ class BreedingPairs extends Table {
   TextColumn get user => text().nullable()();
   DateTimeColumn get created => dateTime().nullable()();
   DateTimeColumn get updated => dateTime().nullable()();
+  TextColumn get workspaceId => text().nullable()();
+  DateTimeColumn get deleted => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -77,6 +82,8 @@ class Broods extends Table {
   TextColumn get user => text().nullable()();
   DateTimeColumn get created => dateTime().nullable()();
   DateTimeColumn get updated => dateTime().nullable()();
+  TextColumn get workspaceId => text().nullable()();
+  DateTimeColumn get deleted => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -101,6 +108,8 @@ class Eggs extends Table {
   TextColumn get notes => text().nullable()();
   DateTimeColumn get created => dateTime().nullable()();
   DateTimeColumn get updated => dateTime().nullable()();
+  TextColumn get workspaceId => text().nullable()();
+  DateTimeColumn get deleted => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -115,6 +124,8 @@ class BirdImages extends Table {
   IntColumn get position => integer().withDefault(const Constant(0))();
   DateTimeColumn get created => dateTime().nullable()();
   DateTimeColumn get updated => dateTime().nullable()();
+  TextColumn get workspaceId => text().nullable()();
+  DateTimeColumn get deleted => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -173,6 +184,8 @@ class HealthRecords extends Table {
   TextColumn get notes => text().nullable()();
   DateTimeColumn get created => dateTime().nullable()();
   DateTimeColumn get updated => dateTime().nullable()();
+  TextColumn get workspaceId => text().nullable()();
+  DateTimeColumn get deleted => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -196,6 +209,8 @@ class Contacts extends Table {
   TextColumn get user => text().nullable()();
   DateTimeColumn get created => dateTime().nullable()();
   DateTimeColumn get updated => dateTime().nullable()();
+  TextColumn get workspaceId => text().nullable()();
+  DateTimeColumn get deleted => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -211,6 +226,8 @@ class Finances extends Table {
   DateTimeColumn get date => dateTime().nullable()();
   DateTimeColumn get created => dateTime().nullable()();
   DateTimeColumn get updated => dateTime().nullable()();
+  TextColumn get workspaceId => text().nullable()();
+  DateTimeColumn get deleted => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -224,6 +241,8 @@ class FinanceCategories extends Table {
   TextColumn get notes => text().nullable()();
   DateTimeColumn get created => dateTime().nullable()();
   DateTimeColumn get updated => dateTime().nullable()();
+  TextColumn get workspaceId => text().nullable()();
+  DateTimeColumn get deleted => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -245,6 +264,8 @@ class SpeciesTable extends Table {
   TextColumn get user => text().nullable()();
   DateTimeColumn get created => dateTime().nullable()();
   DateTimeColumn get updated => dateTime().nullable()();
+  TextColumn get workspaceId => text().nullable()();
+  DateTimeColumn get deleted => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -264,6 +285,8 @@ class Cages extends Table {
   TextColumn get user => text().nullable()();
   DateTimeColumn get created => dateTime().nullable()();
   DateTimeColumn get updated => dateTime().nullable()();
+  TextColumn get workspaceId => text().nullable()();
+  DateTimeColumn get deleted => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -278,6 +301,21 @@ class BirdColors extends Table {
   TextColumn get user => text().nullable()();
   DateTimeColumn get created => dateTime().nullable()();
   DateTimeColumn get updated => dateTime().nullable()();
+  TextColumn get workspaceId => text().nullable()();
+  DateTimeColumn get deleted => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// The local Bestand: exactly one row, written when the database is created
+/// or upgraded to schema 10 (B-19).
+///
+/// Every synced record carries its id in `workspace_id`. Linking the first
+/// device to an account creates the Bestand on the server with this id, so
+/// nothing has to be rewritten.
+class Workspaces extends Table {
+  TextColumn get id => text()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -302,6 +340,7 @@ class BirdColors extends Table {
     BirdColors,
     PdfHeaderProfiles,
     HealthRecords,
+    Workspaces,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -312,14 +351,17 @@ class AppDatabase extends _$AppDatabase {
 
   /// Schema this app writes; backups record it so older apps can refuse
   /// a database they could not open.
-  static const int latestSchemaVersion = 9;
+  static const int latestSchemaVersion = 10;
 
   @override
   int get schemaVersion => latestSchemaVersion;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        onCreate: (m) => m.createAll(),
+        onCreate: (m) async {
+          await m.createAll();
+          await _createWorkspace();
+        },
         onUpgrade: stepByStep(
           from1To2: (m, schema) async {
             await m.addColumn(schema.eggs, schema.eggs.unfertilizedAt);
@@ -349,8 +391,84 @@ class AppDatabase extends _$AppDatabase {
             await m.addColumn(schema.birds, schema.birds.originBreeder);
             await m.addColumn(schema.birds, schema.birds.isExternal);
           },
+          from9To10: (m, schema) async {
+            await m.createTable(schema.workspaces);
+            final workspaceId = await _createWorkspace();
+            final tables = [
+              (schema.birds, schema.birds.workspaceId, schema.birds.deleted),
+              (
+                schema.breedingPairs,
+                schema.breedingPairs.workspaceId,
+                schema.breedingPairs.deleted,
+              ),
+              (schema.broods, schema.broods.workspaceId, schema.broods.deleted),
+              (schema.eggs, schema.eggs.workspaceId, schema.eggs.deleted),
+              (
+                schema.birdImages,
+                schema.birdImages.workspaceId,
+                schema.birdImages.deleted,
+              ),
+              (
+                schema.healthRecords,
+                schema.healthRecords.workspaceId,
+                schema.healthRecords.deleted,
+              ),
+              (
+                schema.contacts,
+                schema.contacts.workspaceId,
+                schema.contacts.deleted,
+              ),
+              (
+                schema.finances,
+                schema.finances.workspaceId,
+                schema.finances.deleted,
+              ),
+              (
+                schema.financeCategories,
+                schema.financeCategories.workspaceId,
+                schema.financeCategories.deleted,
+              ),
+              (
+                schema.species,
+                schema.species.workspaceId,
+                schema.species.deleted,
+              ),
+              (schema.cages, schema.cages.workspaceId, schema.cages.deleted),
+              (
+                schema.birdColors,
+                schema.birdColors.workspaceId,
+                schema.birdColors.deleted,
+              ),
+            ];
+            for (final (table, workspace, deleted) in tables) {
+              await m.addColumn(table, workspace);
+              await m.addColumn(table, deleted);
+              await _backfill(table.actualTableName, workspaceId);
+            }
+          },
         ),
       );
+
+  /// Writes the one row of `workspaces` with a new id and returns it.
+  Future<String> _createWorkspace() async {
+    final id = const Uuid().v7();
+    await customStatement('INSERT INTO workspaces (id) VALUES (?)', [id]);
+    return id;
+  }
+
+  /// Puts every record of [table] into the Bestand [workspaceId] and fills
+  /// a missing `created` or `updated`, which records from before the
+  /// repository set both may lack (B-63).
+  Future<void> _backfill(String table, String workspaceId) => customStatement(
+        'UPDATE $table SET workspace_id = ?, '
+        'created = COALESCE(created, updated, ?), '
+        'updated = COALESCE(updated, created, ?)',
+        [workspaceId, _migrationTime, _migrationTime],
+      );
+
+  /// When the upgrade ran, in the text form the repository writes.
+  static final String _migrationTime =
+      DateTime.now().toUtc().copyWith(microsecond: 0).toIso8601String();
 }
 
 // ──────────────────────────────────────────
