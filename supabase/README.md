@@ -5,7 +5,8 @@ Server side of Birdbreeder's optional account and sync (plan:
 
 - `migrations/`: Bestände, all synced tables with `sync_push`/`sync_pull`,
   profiles, plans and usage (package 3.1), transfers with their storage
-  bucket (package 3.4), account deletion (package 3.3).
+  bucket (package 3.4), account deletion (package 3.3), transfers by link
+  without sync (`ensure_my_workspace`, `list_received_transfers`, package 3.5).
 - `tests/`: pgTAP tests of the database.
 - `functions/`: Edge Functions in TypeScript (Deno).
   - `transfer-public` serves the public page `/t/<code>` and is deployed with
@@ -58,6 +59,8 @@ flutter run -d chrome -t lib/main_development.dart --dart-define=SUPABASE_URL=ht
 ```
 
 Locally, email confirmations are off, so a new account is signed in at once.
+Transfer links need the website (package 3.6); until then pass no
+`BIRDBREEDER_WEB_URL` and the app shares the code only.
 
 ## Rules for migrations
 

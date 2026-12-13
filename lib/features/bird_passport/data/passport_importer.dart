@@ -293,14 +293,15 @@ class PassportImporter {
         NewSellerContact() when seller == null => null,
         NewSellerContact() => (await _create(
             repositories.contacts,
-            _contactFor(seller!),
+            contactFor(seller!),
             'seller',
           ))
               .id,
       };
 
-  /// A contact for the seller; the last word of the name is the last name.
-  static Contact _contactFor(PassportSeller seller) {
+  /// A contact for a breeder who shared [seller]'s details; the last word of
+  /// the name is the last name.
+  static Contact contactFor(PassportSeller seller) {
     final parts = seller.name.trim().split(RegExp(r'\s+'))
       ..removeWhere((part) => part.isEmpty);
     final last = parts.isEmpty ? null : parts.removeLast();

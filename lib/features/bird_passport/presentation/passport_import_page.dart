@@ -25,12 +25,21 @@ import 'package:file_picker/file_picker.dart';
 /// Imports a bird passport another breeder handed over.
 @RoutePage()
 class PassportImportPage extends StatelessWidget {
-  /// Creates the page.
-  const PassportImportPage({super.key});
+  /// Creates the page; with [package] the preview opens right away, as
+  /// after accepting a transfer by link.
+  const PassportImportPage({this.package, super.key});
+
+  /// A package that is already downloaded.
+  final Uint8List? package;
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-        create: (_) => _createCubit(),
+        create: (_) {
+          final cubit = _createCubit();
+          final bytes = package;
+          if (bytes != null) cubit.open(bytes);
+          return cubit;
+        },
         child: const PassportImportView(),
       );
 

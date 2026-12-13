@@ -126,7 +126,7 @@ enum MenuPage {
       MenuPage.colors => const ColorsTabRoute(),
       MenuPage.financesCategories => const CategoriesTabRoute(),
       MenuPage.csvImport => const CsvImportRoute(),
-      MenuPage.passportImport => const PassportImportRoute(),
+      MenuPage.passportImport => PassportImportRoute(),
       MenuPage.trash => const TrashRoute(),
       MenuPage.more => const MoreRoute(),
     };

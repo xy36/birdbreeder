@@ -3,6 +3,9 @@ import 'dart:developer' as developer;
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/account/supabase_account_service.dart';
 import 'package:birdbreeder/services/server/server_config.dart';
+import 'package:birdbreeder/services/transfer/supabase_transfer_service.dart';
+import 'package:birdbreeder/services/transfer/transfer_service.dart';
+import 'package:birdbreeder/services/workspace/workspace_service.dart';
 import 'package:get_it/get_it.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -25,9 +28,15 @@ Future<void> registerCloud(GetIt locator, ServerConfig config) async {
       );
       _supabaseInitialized = true;
     }
-    locator.registerSingleton<AccountService>(
-      SupabaseAccountService(Supabase.instance.client),
-    );
+    final client = Supabase.instance.client;
+    locator
+      ..registerSingleton<AccountService>(SupabaseAccountService(client))
+      ..registerSingleton<TransferService>(
+        SupabaseTransferService(
+          client,
+          () => locator<WorkspaceService>().id(),
+        ),
+      );
   } on Object catch (error, stackTrace) {
     developer.log(
       'Server unavailable, staying local-only',

@@ -11,6 +11,22 @@
 part of 'app_router.dart';
 
 /// generated route for
+/// [AcceptTransferPage]
+class AcceptTransferRoute extends PageRouteInfo<void> {
+  const AcceptTransferRoute({List<PageRouteInfo>? children})
+      : super(AcceptTransferRoute.name, initialChildren: children);
+
+  static const String name = 'AcceptTransferRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const AcceptTransferPage();
+    },
+  );
+}
+
+/// generated route for
 /// [AccountPage]
 class AccountRoute extends PageRouteInfo<AccountRouteArgs> {
   AccountRoute({
@@ -726,6 +742,22 @@ class MoreRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [MyTransfersPage]
+class MyTransfersRoute extends PageRouteInfo<void> {
+  const MyTransfersRoute({List<PageRouteInfo>? children})
+      : super(MyTransfersRoute.name, initialChildren: children);
+
+  static const String name = 'MyTransfersRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const MyTransfersPage();
+    },
+  );
+}
+
+/// generated route for
 /// [OnlineSignInPage]
 class OnlineSignInRoute extends PageRouteInfo<void> {
   const OnlineSignInRoute({List<PageRouteInfo>? children})
@@ -743,18 +775,51 @@ class OnlineSignInRoute extends PageRouteInfo<void> {
 
 /// generated route for
 /// [PassportImportPage]
-class PassportImportRoute extends PageRouteInfo<void> {
-  const PassportImportRoute({List<PageRouteInfo>? children})
-      : super(PassportImportRoute.name, initialChildren: children);
+class PassportImportRoute extends PageRouteInfo<PassportImportRouteArgs> {
+  PassportImportRoute({
+    Uint8List? package,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+          PassportImportRoute.name,
+          args: PassportImportRouteArgs(package: package, key: key),
+          initialChildren: children,
+        );
 
   static const String name = 'PassportImportRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const PassportImportPage();
+      final args = data.argsAs<PassportImportRouteArgs>(
+        orElse: () => const PassportImportRouteArgs(),
+      );
+      return PassportImportPage(package: args.package, key: args.key);
     },
   );
+}
+
+class PassportImportRouteArgs {
+  const PassportImportRouteArgs({this.package, this.key});
+
+  final Uint8List? package;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'PassportImportRouteArgs{package: $package, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! PassportImportRouteArgs) return false;
+    return package == other.package && key == other.key;
+  }
+
+  @override
+  int get hashCode => package.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -927,6 +992,53 @@ class SpeciesTabRoute extends PageRouteInfo<void> {
       return const SpeciesPage();
     },
   );
+}
+
+/// generated route for
+/// [TransferSharePage]
+class TransferShareRoute extends PageRouteInfo<TransferShareRouteArgs> {
+  TransferShareRoute({
+    required ServerTransfer transfer,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+          TransferShareRoute.name,
+          args: TransferShareRouteArgs(transfer: transfer, key: key),
+          initialChildren: children,
+        );
+
+  static const String name = 'TransferShareRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<TransferShareRouteArgs>();
+      return TransferSharePage(transfer: args.transfer, key: args.key);
+    },
+  );
+}
+
+class TransferShareRouteArgs {
+  const TransferShareRouteArgs({required this.transfer, this.key});
+
+  final ServerTransfer transfer;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'TransferShareRouteArgs{transfer: $transfer, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! TransferShareRouteArgs) return false;
+    return transfer == other.transfer && key == other.key;
+  }
+
+  @override
+  int get hashCode => transfer.hashCode ^ key.hashCode;
 }
 
 /// generated route for

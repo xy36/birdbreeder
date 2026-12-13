@@ -15,27 +15,41 @@ typedef PassportExportChoice = ({
 
   /// Income category to book the price in, or null to book nothing.
   String? incomeCategoryId,
+
+  /// Hand over by link and QR code instead of a file (package 3.5).
+  bool byLink,
 });
 
 /// Asks what a passport for [bird] carries; null if the seller backs out.
+///
+/// With [linkAvailable] the seller may hand over by link instead of a file.
 Future<PassportExportChoice?> showPassportExportSheet(
   BuildContext context,
-  Bird bird,
-) =>
+  Bird bird, {
+  bool linkAvailable = false,
+}) =>
     showModalBottomSheet<PassportExportChoice>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
-      builder: (_) => PassportExportSheet(bird: bird),
+      builder: (_) =>
+          PassportExportSheet(bird: bird, linkAvailable: linkAvailable),
     );
 
 /// Options of a bird passport: contents, ancestors and sale.
 class PassportExportSheet extends StatefulWidget {
   /// Creates the sheet for [bird].
-  const PassportExportSheet({required this.bird, super.key});
+  const PassportExportSheet({
+    required this.bird,
+    this.linkAvailable = false,
+    super.key,
+  });
 
   /// The bird to hand over.
   final Bird bird;
+
+  /// Whether a signed-in account can hand over by link.
+  final bool linkAvailable;
 
   @override
   State<PassportExportSheet> createState() => _PassportExportSheetState();
@@ -46,6 +60,7 @@ class _PassportExportSheetState extends State<PassportExportSheet> {
   final _price = TextEditingController();
   bool _markSold = true;
   bool _bookIncome = false;
+  bool _byLink = false;
   String? _category;
 
   @override
@@ -98,10 +113,29 @@ class _PassportExportSheetState extends State<PassportExportSheet> {
                 shrinkWrap: true,
                 padding: const EdgeInsets.only(bottom: 12),
                 children: [
+                  if (widget.linkAvailable)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                      child: SegmentedButton<bool>(
+                        segments: [
+                          ButtonSegment(
+                            value: false,
+                            label: Text(tr.delivery_file),
+                          ),
+                          ButtonSegment(
+                            value: true,
+                            label: Text(tr.delivery_link),
+                          ),
+                        ],
+                        selected: {_byLink},
+                        onSelectionChanged: (selection) =>
+                            setState(() => _byLink = selection.first),
+                      ),
+                    ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                     child: Text(
-                      tr.subtitle,
+                      _byLink ? tr.link_hint : tr.subtitle,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -186,13 +220,14 @@ class _PassportExportSheetState extends State<PassportExportSheet> {
               ),
             ),
             BottomSheetFooter(
-              primaryButtonLabel: tr.action,
+              primaryButtonLabel: _byLink ? tr.action_link : tr.action,
               onPrimaryButton: () => Navigator.of(context).pop(
                 (
                   options: _options,
                   price: _priceValue,
                   markSold: _markSold,
                   incomeCategoryId: hasPrice && _bookIncome ? _category : null,
+                  byLink: _byLink,
                 ),
               ),
             ),
