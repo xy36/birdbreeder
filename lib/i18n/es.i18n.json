@@ -645,10 +645,14 @@
             "empty": "No se han encontrado pájaros",
             "view_grouped": "Agrupar por pajarera",
             "view_list": "Mostrar como lista",
+            "view_table": "Mostrar como tabla",
             "empty_none_title": "Aún no hay aves",
             "empty_none_message": "Añade tu primera ave. Fotos, padres y venta se pueden completar en cualquier momento.",
             "empty_filtered_message": "Ningún ave coincide con el filtro o la búsqueda.",
             "reset_filter": "Restablecer filtro"
+        },
+        "table": {
+            "status": "Estado"
         },
         "filter": {
             "show_results(count)": "Mostrar {{count}} pájaros",

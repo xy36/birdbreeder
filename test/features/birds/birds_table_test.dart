@@ -1,0 +1,86 @@
+import 'package:birdbreeder/features/birds/presentation/birds_overview/widgets/birds_table.dart';
+import 'package:birdbreeder/i18n/strings.g.dart';
+import 'package:birdbreeder/models/bird/entity/bird.dart';
+import 'package:birdbreeder/shared/icons.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+const _father = Bird(id: 'f', ownerId: 'me', ringNumber: 'DE-10');
+const _child = Bird(
+  id: 'c',
+  ownerId: 'me',
+  ringNumber: 'DE-2',
+  fatherId: 'f',
+);
+const _ancestor = Bird(id: 'a', ringNumber: 'NL-5', isExternal: true);
+
+Future<void> _pump(
+  WidgetTester tester,
+  List<Bird> birds, {
+  ValueChanged<Bird>? onTap,
+}) {
+  tester.view
+    ..physicalSize = const Size(1400, 900)
+    ..devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  return tester.pumpWidget(
+    TranslationProvider(
+      child: MaterialApp(
+        home: Scaffold(
+          body: CustomScrollView(
+            slivers: [BirdsTable(birds: birds, onTap: onTap ?? (_) {})],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+List<String> _rings(WidgetTester tester) => [
+      for (final text in tester.widgetList<Text>(find.byType(Text)))
+        if (text.data case final data? when data.contains('-')) data,
+    ];
+
+void main() {
+  testWidgets('keeps the given order until a header is tapped', (tester) async {
+    await _pump(tester, const [_father, _child, _ancestor]);
+    expect(_rings(tester).where((r) => r != 'DE-10').first, 'DE-2');
+    final ringHeader = find.text(t.common.ringnumber);
+
+    await tester.tap(ringHeader);
+    await tester.pump();
+    final ascending = _rings(tester);
+    expect(
+      ascending.indexOf('DE-2'),
+      lessThan(ascending.lastIndexOf('DE-10')),
+    );
+    expect(find.byIcon(AppIcons.arrowUp), findsOneWidget);
+
+    await tester.tap(ringHeader);
+    await tester.pump();
+    expect(_rings(tester).first, 'NL-5');
+    expect(find.byIcon(AppIcons.arrowDown), findsOneWidget);
+  });
+
+  testWidgets('shows the father by ring number', (tester) async {
+    await _pump(tester, const [_father, _child]);
+
+    expect(find.text('DE-10'), findsNWidgets(2));
+  });
+
+  testWidgets('marks an external ancestor', (tester) async {
+    await _pump(tester, const [_father, _child]);
+    expect(find.byIcon(AppIcons.birdExternal), findsNothing);
+
+    await _pump(tester, const [_ancestor]);
+    expect(find.byIcon(AppIcons.birdExternal), findsOneWidget);
+  });
+
+  testWidgets('reports the tapped bird', (tester) async {
+    Bird? tapped;
+    await _pump(tester, const [_father, _ancestor], onTap: (b) => tapped = b);
+
+    await tester.tap(find.text('NL-5'));
+    expect(tapped, _ancestor);
+  });
+}

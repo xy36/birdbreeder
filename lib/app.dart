@@ -2,6 +2,7 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/contact_extension.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/cubit/birds_filter_cubit.dart';
+import 'package:birdbreeder/features/birds/presentation/birds_overview/cubit/birds_table_view_cubit.dart';
 import 'package:birdbreeder/features/breedings/breeding_pairs/cubit/breeding_pairs_filter_cubit.dart';
 import 'package:birdbreeder/features/export/presentation/cubit/export_cubit.dart';
 import 'package:birdbreeder/features/export/presentation/cubit/export_listener.dart';
@@ -174,6 +175,7 @@ class _RouterApp extends StatelessWidget {
       providers: [
         BlocProvider(create: (context) => ContactSearchCubit()),
         BlocProvider(create: (context) => BirdSearchCubit()),
+        BlocProvider(create: (context) => BirdsTableViewCubit()),
         BlocProvider(create: (context) => FinanceSearchCubit()),
         BlocProvider(create: (context) => FinancesFilterCubit()),
         BlocProvider(create: (context) => BreedingPairSearchCubit()),

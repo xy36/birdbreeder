@@ -785,6 +785,8 @@ class TranslationsBirdsDe {
 
   late final TranslationsBirdsOverviewDe overview =
       TranslationsBirdsOverviewDe.internal(_root);
+  late final TranslationsBirdsTableDe table =
+      TranslationsBirdsTableDe.internal(_root);
   late final TranslationsBirdsFilterDe filter =
       TranslationsBirdsFilterDe.internal(_root);
   late final TranslationsBirdsAgeDe age =
@@ -3261,6 +3263,9 @@ class TranslationsBirdsOverviewDe {
   /// de: 'Als Liste anzeigen'
   String get view_list => 'Als Liste anzeigen';
 
+  /// de: 'Als Tabelle anzeigen'
+  String get view_table => 'Als Tabelle anzeigen';
+
   /// de: 'Noch keine Vögel'
   String get empty_none_title => 'Noch keine Vögel';
 
@@ -3273,6 +3278,18 @@ class TranslationsBirdsOverviewDe {
 
   /// de: 'Filter zurücksetzen'
   String get reset_filter => 'Filter zurücksetzen';
+}
+
+// Path: birds.table
+class TranslationsBirdsTableDe {
+  TranslationsBirdsTableDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Status'
+  String get status => 'Status';
 }
 
 // Path: birds.filter

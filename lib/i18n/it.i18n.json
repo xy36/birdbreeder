@@ -645,10 +645,14 @@
             "empty": "Nessun uccello trovato",
             "view_grouped": "Raggruppa per voliera",
             "view_list": "Mostra come elenco",
+            "view_table": "Mostra come tabella",
             "empty_none_title": "Ancora nessun uccello",
             "empty_none_message": "Aggiungi il tuo primo uccello. Foto, genitori e vendita si possono completare in qualsiasi momento.",
             "empty_filtered_message": "Nessun uccello corrisponde al filtro o alla ricerca.",
             "reset_filter": "Reimposta filtro"
+        },
+        "table": {
+            "status": "Stato"
         },
         "filter": {
             "show_results(count)": "Mostra {{count}} uccelli",

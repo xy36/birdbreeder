@@ -645,10 +645,14 @@
             "empty": "Aucun oiseau trouvé",
             "view_grouped": "Grouper par volière",
             "view_list": "Afficher en liste",
+            "view_table": "Afficher en tableau",
             "empty_none_title": "Aucun oiseau pour l'instant",
             "empty_none_message": "Ajoutez votre premier oiseau. Photos, parents et vente peuvent être complétés à tout moment.",
             "empty_filtered_message": "Aucun oiseau ne correspond au filtre ou à la recherche.",
             "reset_filter": "Réinitialiser le filtre"
+        },
+        "table": {
+            "status": "Statut"
         },
         "filter": {
             "show_results(count)": "Afficher {{count}} oiseaux",

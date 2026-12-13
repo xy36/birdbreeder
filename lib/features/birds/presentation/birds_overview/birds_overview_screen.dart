@@ -8,14 +8,17 @@ import 'package:birdbreeder/core/extensions/widget_extensions.dart';
 import 'package:birdbreeder/core/genetics/inbreeding_calculator.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/cubit/birds_filter_cubit.dart';
+import 'package:birdbreeder/features/birds/presentation/birds_overview/cubit/birds_table_view_cubit.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/widgets/bird_cage_group.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/widgets/bird_filter_bar.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/widgets/bird_row.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/widgets/birds_roster_summary.dart';
+import 'package:birdbreeder/features/birds/presentation/birds_overview/widgets/birds_table.dart';
 import 'package:birdbreeder/features/export/domain/columns/bird_export_columns.dart';
 import 'package:birdbreeder/features/export/domain/export_request.dart';
 import 'package:birdbreeder/features/export/presentation/cubit/export_cubit.dart';
 import 'package:birdbreeder/features/export/presentation/export_sheet.dart';
+import 'package:birdbreeder/features/menu/presentation/master_detail/master_detail_frame.dart';
 import 'package:birdbreeder/features/menu/presentation/master_detail/master_pane.dart';
 import 'package:birdbreeder/models/bird/bird_filter.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
@@ -60,6 +63,12 @@ class BirdsOverviewScreen extends StatefulWidget {
 class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
   /// Whether birds are grouped into cage cards (true) or shown as a flat list.
   bool _grouped = true;
+
+  /// Whether the screen is wide enough to offer the table (B-45): either the
+  /// list sits beside a detail, or the overview spans a wide screen.
+  bool _tableAvailable(double width) =>
+      widget.mode == BirdOverviewMode.viewer &&
+      (MasterPane.contains(context) || width >= MasterDetailFrame.minWidth);
 
   void openBird(Bird bird) {
     openDetail<void>(context, BirdRoute(bird: bird));
@@ -128,7 +137,17 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, constraints) {
+          final available = _tableAvailable(constraints.maxWidth);
+          final table = available &&
+              !MasterPane.contains(context) &&
+              context.watch<BirdsTableViewCubit>().state;
+          return _scaffold(tableAvailable: available, showTable: table);
+        },
+      );
+
+  Widget _scaffold({required bool tableAvailable, required bool showTable}) {
     return Scaffold(
       body: BlocListener<BirdBreederCubit, BirdBreederState>(
         listener: (context, state) {
@@ -154,10 +173,24 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
                       final groups = _groupByCage(searchedBirds);
                       return FloatingHeaderScrollView(
                         controller: widget.scrollController,
-                        header: _header(filter, searchedBirds, groups),
+                        header: _header(
+                          filter,
+                          searchedBirds,
+                          groups,
+                          tableAvailable: tableAvailable,
+                          showTable: showTable,
+                        ),
                         slivers: [
                           if (searchedBirds.isEmpty)
                             _emptyList()
+                          else if (showTable)
+                            SliverPadding(
+                              padding: _listPadding,
+                              sliver: BirdsTable(
+                                birds: searchedBirds,
+                                onTap: onTapBird,
+                              ),
+                            )
                           // A single "no cage" group adds a card around
                           // everything without grouping anything, so it
                           // falls back to the list.
@@ -196,8 +229,10 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
   Widget _header(
     BirdFilter filter,
     List<Bird> searchedBirds,
-    List<_CageGroup> groups,
-  ) {
+    List<_CageGroup> groups, {
+    required bool tableAvailable,
+    required bool showTable,
+  }) {
     final forSale = searchedBirds
         .where(
           (b) => b.saleStatus == SaleStatus.listed && b.askingPrice != null,
@@ -210,13 +245,22 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
           title: context.tr.birds.title,
           hideMenuButton: widget.mode == BirdOverviewMode.picker,
           actions: [
-            IconButton(
-              icon: Icon(_grouped ? AppIcons.list : AppIcons.cageAviary),
-              tooltip: _grouped
-                  ? context.tr.birds.overview.view_list
-                  : context.tr.birds.overview.view_grouped,
-              onPressed: () => setState(() => _grouped = !_grouped),
-            ),
+            if (tableAvailable)
+              IconButton(
+                icon: Icon(showTable ? AppIcons.list : AppIcons.viewTable),
+                tooltip: showTable
+                    ? context.tr.birds.overview.view_list
+                    : context.tr.birds.overview.view_table,
+                onPressed: context.read<BirdsTableViewCubit>().toggle,
+              ),
+            if (!showTable)
+              IconButton(
+                icon: Icon(_grouped ? AppIcons.list : AppIcons.cageAviary),
+                tooltip: _grouped
+                    ? context.tr.birds.overview.view_list
+                    : context.tr.birds.overview.view_grouped,
+                onPressed: () => setState(() => _grouped = !_grouped),
+              ),
             if (widget.mode == BirdOverviewMode.viewer)
               IconButton(
                 icon: const Icon(AppIcons.export),

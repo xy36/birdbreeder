@@ -157,6 +157,7 @@ abstract final class AppIcons {
   static const IconData infoOutline = _Phosphor.info;
   static const IconData iosShare = _Phosphor.export;
   static const IconData list = _Phosphor.list;
+  static const IconData viewTable = _Phosphor.table;
   static const IconData currency = _Phosphor.money;
   static const IconData language = _Phosphor.translate;
   static const IconData locationOnOutlined = _Phosphor.mapPin;

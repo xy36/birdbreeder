@@ -740,6 +740,9 @@ class _TranslationsBirdsIt extends TranslationsBirdsDe {
   late final _TranslationsBirdsOverviewIt overview =
       _TranslationsBirdsOverviewIt._(_root);
   @override
+  late final _TranslationsBirdsTableIt table =
+      _TranslationsBirdsTableIt._(_root);
+  @override
   late final _TranslationsBirdsFilterIt filter =
       _TranslationsBirdsFilterIt._(_root);
   @override
@@ -2952,6 +2955,8 @@ class _TranslationsBirdsOverviewIt extends TranslationsBirdsOverviewDe {
   @override
   String get view_list => 'Mostra come elenco';
   @override
+  String get view_table => 'Mostra come tabella';
+  @override
   String get empty_none_title => 'Ancora nessun uccello';
   @override
   String get empty_none_message =>
@@ -2961,6 +2966,19 @@ class _TranslationsBirdsOverviewIt extends TranslationsBirdsOverviewDe {
       'Nessun uccello corrisponde al filtro o alla ricerca.';
   @override
   String get reset_filter => 'Reimposta filtro';
+}
+
+// Path: birds.table
+class _TranslationsBirdsTableIt extends TranslationsBirdsTableDe {
+  _TranslationsBirdsTableIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get status => 'Stato';
 }
 
 // Path: birds.filter
