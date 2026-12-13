@@ -58,6 +58,10 @@ _Bird _$BirdFromJson(Map<String, dynamic> json) => _Bird(
       boughtFromId: json['boughtFromId'] as String?,
       soldToId: json['soldToId'] as String?,
       unknownLifecycle: json['unknownLifecycle'] as bool?,
+      originBirdId: json['originBirdId'] as String?,
+      originWorkspaceId: json['originWorkspaceId'] as String?,
+      originBreeder: json['originBreeder'] as String?,
+      isExternal: json['isExternal'] as bool? ?? false,
       notes: json['notes'] as String?,
     );
 
@@ -91,6 +95,10 @@ Map<String, dynamic> _$BirdToJson(_Bird instance) => <String, dynamic>{
       'boughtFromId': instance.boughtFromId,
       'soldToId': instance.soldToId,
       'unknownLifecycle': instance.unknownLifecycle,
+      'originBirdId': instance.originBirdId,
+      'originWorkspaceId': instance.originWorkspaceId,
+      'originBreeder': instance.originBreeder,
+      'isExternal': instance.isExternal,
       'notes': instance.notes,
     };
 

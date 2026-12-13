@@ -44,7 +44,26 @@ mixin _$Bird {
   double? get boughtPrice;
   ContactId? get boughtFromId;
   ContactId? get soldToId; // Lifecycle
-  bool? get unknownLifecycle; // Notes
+  bool?
+      get unknownLifecycle; // Origin of a bird taken over through a bird passport.
+  /// Id the bird has in the seller's records.
+  ///
+  /// Lets a later import recognise an ancestor that is already here.
+  String? get originBirdId;
+
+  /// Records of the seller, when the passport came from an account.
+  String? get originWorkspaceId;
+
+  /// Name of the breeder as the passport gave it.
+  ///
+  /// Used where the breeder is not one of the user's contacts, such as for
+  /// ancestors.
+  String? get originBreeder;
+
+  /// Whether this is a read-only ancestor brought in by a passport.
+  ///
+  /// External birds never count as the user's own and stay out of lists.
+  bool get isExternal; // Notes
   String? get notes;
 
   /// Create a copy of Bird
@@ -108,6 +127,14 @@ mixin _$Bird {
                 other.soldToId == soldToId) &&
             (identical(other.unknownLifecycle, unknownLifecycle) ||
                 other.unknownLifecycle == unknownLifecycle) &&
+            (identical(other.originBirdId, originBirdId) ||
+                other.originBirdId == originBirdId) &&
+            (identical(other.originWorkspaceId, originWorkspaceId) ||
+                other.originWorkspaceId == originWorkspaceId) &&
+            (identical(other.originBreeder, originBreeder) ||
+                other.originBreeder == originBreeder) &&
+            (identical(other.isExternal, isExternal) ||
+                other.isExternal == isExternal) &&
             (identical(other.notes, notes) || other.notes == notes));
   }
 
@@ -144,12 +171,16 @@ mixin _$Bird {
         boughtFromId,
         soldToId,
         unknownLifecycle,
+        originBirdId,
+        originWorkspaceId,
+        originBreeder,
+        isExternal,
         notes
       ]);
 
   @override
   String toString() {
-    return 'Bird(id: $id, created: $created, updated: $updated, ringNumber: $ringNumber, speciesId: $speciesId, colorId: $colorId, ownerId: $ownerId, breederId: $breederId, sex: $sex, fatherId: $fatherId, motherId: $motherId, cageId: $cageId, broodId: $broodId, laidAt: $laidAt, hatchedAt: $hatchedAt, fledgedAt: $fledgedAt, bornAt: $bornAt, diedAt: $diedAt, deathCause: $deathCause, saleStatus: $saleStatus, listedAt: $listedAt, soldAt: $soldAt, askingPrice: $askingPrice, finalPrice: $finalPrice, boughtAt: $boughtAt, boughtPrice: $boughtPrice, boughtFromId: $boughtFromId, soldToId: $soldToId, unknownLifecycle: $unknownLifecycle, notes: $notes)';
+    return 'Bird(id: $id, created: $created, updated: $updated, ringNumber: $ringNumber, speciesId: $speciesId, colorId: $colorId, ownerId: $ownerId, breederId: $breederId, sex: $sex, fatherId: $fatherId, motherId: $motherId, cageId: $cageId, broodId: $broodId, laidAt: $laidAt, hatchedAt: $hatchedAt, fledgedAt: $fledgedAt, bornAt: $bornAt, diedAt: $diedAt, deathCause: $deathCause, saleStatus: $saleStatus, listedAt: $listedAt, soldAt: $soldAt, askingPrice: $askingPrice, finalPrice: $finalPrice, boughtAt: $boughtAt, boughtPrice: $boughtPrice, boughtFromId: $boughtFromId, soldToId: $soldToId, unknownLifecycle: $unknownLifecycle, originBirdId: $originBirdId, originWorkspaceId: $originWorkspaceId, originBreeder: $originBreeder, isExternal: $isExternal, notes: $notes)';
   }
 }
 
@@ -188,6 +219,10 @@ abstract mixin class $BirdCopyWith<$Res> {
       ContactId? boughtFromId,
       ContactId? soldToId,
       bool? unknownLifecycle,
+      String? originBirdId,
+      String? originWorkspaceId,
+      String? originBreeder,
+      bool isExternal,
       String? notes});
 }
 
@@ -232,6 +267,10 @@ class _$BirdCopyWithImpl<$Res> implements $BirdCopyWith<$Res> {
     Object? boughtFromId = freezed,
     Object? soldToId = freezed,
     Object? unknownLifecycle = freezed,
+    Object? originBirdId = freezed,
+    Object? originWorkspaceId = freezed,
+    Object? originBreeder = freezed,
+    Object? isExternal = null,
     Object? notes = freezed,
   }) {
     return _then(_self.copyWith(
@@ -351,6 +390,22 @@ class _$BirdCopyWithImpl<$Res> implements $BirdCopyWith<$Res> {
           ? _self.unknownLifecycle
           : unknownLifecycle // ignore: cast_nullable_to_non_nullable
               as bool?,
+      originBirdId: freezed == originBirdId
+          ? _self.originBirdId
+          : originBirdId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      originWorkspaceId: freezed == originWorkspaceId
+          ? _self.originWorkspaceId
+          : originWorkspaceId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      originBreeder: freezed == originBreeder
+          ? _self.originBreeder
+          : originBreeder // ignore: cast_nullable_to_non_nullable
+              as String?,
+      isExternal: null == isExternal
+          ? _self.isExternal
+          : isExternal // ignore: cast_nullable_to_non_nullable
+              as bool,
       notes: freezed == notes
           ? _self.notes
           : notes // ignore: cast_nullable_to_non_nullable
@@ -482,6 +537,10 @@ extension BirdPatterns on Bird {
             ContactId? boughtFromId,
             ContactId? soldToId,
             bool? unknownLifecycle,
+            String? originBirdId,
+            String? originWorkspaceId,
+            String? originBreeder,
+            bool isExternal,
             String? notes)?
         $default, {
     required TResult orElse(),
@@ -519,6 +578,10 @@ extension BirdPatterns on Bird {
             _that.boughtFromId,
             _that.soldToId,
             _that.unknownLifecycle,
+            _that.originBirdId,
+            _that.originWorkspaceId,
+            _that.originBreeder,
+            _that.isExternal,
             _that.notes);
       case _:
         return orElse();
@@ -570,6 +633,10 @@ extension BirdPatterns on Bird {
             ContactId? boughtFromId,
             ContactId? soldToId,
             bool? unknownLifecycle,
+            String? originBirdId,
+            String? originWorkspaceId,
+            String? originBreeder,
+            bool isExternal,
             String? notes)
         $default,
   ) {
@@ -606,6 +673,10 @@ extension BirdPatterns on Bird {
             _that.boughtFromId,
             _that.soldToId,
             _that.unknownLifecycle,
+            _that.originBirdId,
+            _that.originWorkspaceId,
+            _that.originBreeder,
+            _that.isExternal,
             _that.notes);
       case _:
         throw StateError('Unexpected subclass');
@@ -656,6 +727,10 @@ extension BirdPatterns on Bird {
             ContactId? boughtFromId,
             ContactId? soldToId,
             bool? unknownLifecycle,
+            String? originBirdId,
+            String? originWorkspaceId,
+            String? originBreeder,
+            bool isExternal,
             String? notes)?
         $default,
   ) {
@@ -692,6 +767,10 @@ extension BirdPatterns on Bird {
             _that.boughtFromId,
             _that.soldToId,
             _that.unknownLifecycle,
+            _that.originBirdId,
+            _that.originWorkspaceId,
+            _that.originBreeder,
+            _that.isExternal,
             _that.notes);
       case _:
         return null;
@@ -733,6 +812,10 @@ class _Bird extends Bird {
       this.boughtFromId,
       this.soldToId,
       this.unknownLifecycle,
+      this.originBirdId,
+      this.originWorkspaceId,
+      this.originBreeder,
+      this.isExternal = false,
       this.notes})
       : super._();
   factory _Bird.fromJson(Map<String, dynamic> json) => _$BirdFromJson(json);
@@ -806,6 +889,30 @@ class _Bird extends Bird {
 // Lifecycle
   @override
   final bool? unknownLifecycle;
+// Origin of a bird taken over through a bird passport.
+  /// Id the bird has in the seller's records.
+  ///
+  /// Lets a later import recognise an ancestor that is already here.
+  @override
+  final String? originBirdId;
+
+  /// Records of the seller, when the passport came from an account.
+  @override
+  final String? originWorkspaceId;
+
+  /// Name of the breeder as the passport gave it.
+  ///
+  /// Used where the breeder is not one of the user's contacts, such as for
+  /// ancestors.
+  @override
+  final String? originBreeder;
+
+  /// Whether this is a read-only ancestor brought in by a passport.
+  ///
+  /// External birds never count as the user's own and stay out of lists.
+  @override
+  @JsonKey()
+  final bool isExternal;
 // Notes
   @override
   final String? notes;
@@ -876,6 +983,14 @@ class _Bird extends Bird {
                 other.soldToId == soldToId) &&
             (identical(other.unknownLifecycle, unknownLifecycle) ||
                 other.unknownLifecycle == unknownLifecycle) &&
+            (identical(other.originBirdId, originBirdId) ||
+                other.originBirdId == originBirdId) &&
+            (identical(other.originWorkspaceId, originWorkspaceId) ||
+                other.originWorkspaceId == originWorkspaceId) &&
+            (identical(other.originBreeder, originBreeder) ||
+                other.originBreeder == originBreeder) &&
+            (identical(other.isExternal, isExternal) ||
+                other.isExternal == isExternal) &&
             (identical(other.notes, notes) || other.notes == notes));
   }
 
@@ -912,12 +1027,16 @@ class _Bird extends Bird {
         boughtFromId,
         soldToId,
         unknownLifecycle,
+        originBirdId,
+        originWorkspaceId,
+        originBreeder,
+        isExternal,
         notes
       ]);
 
   @override
   String toString() {
-    return 'Bird(id: $id, created: $created, updated: $updated, ringNumber: $ringNumber, speciesId: $speciesId, colorId: $colorId, ownerId: $ownerId, breederId: $breederId, sex: $sex, fatherId: $fatherId, motherId: $motherId, cageId: $cageId, broodId: $broodId, laidAt: $laidAt, hatchedAt: $hatchedAt, fledgedAt: $fledgedAt, bornAt: $bornAt, diedAt: $diedAt, deathCause: $deathCause, saleStatus: $saleStatus, listedAt: $listedAt, soldAt: $soldAt, askingPrice: $askingPrice, finalPrice: $finalPrice, boughtAt: $boughtAt, boughtPrice: $boughtPrice, boughtFromId: $boughtFromId, soldToId: $soldToId, unknownLifecycle: $unknownLifecycle, notes: $notes)';
+    return 'Bird(id: $id, created: $created, updated: $updated, ringNumber: $ringNumber, speciesId: $speciesId, colorId: $colorId, ownerId: $ownerId, breederId: $breederId, sex: $sex, fatherId: $fatherId, motherId: $motherId, cageId: $cageId, broodId: $broodId, laidAt: $laidAt, hatchedAt: $hatchedAt, fledgedAt: $fledgedAt, bornAt: $bornAt, diedAt: $diedAt, deathCause: $deathCause, saleStatus: $saleStatus, listedAt: $listedAt, soldAt: $soldAt, askingPrice: $askingPrice, finalPrice: $finalPrice, boughtAt: $boughtAt, boughtPrice: $boughtPrice, boughtFromId: $boughtFromId, soldToId: $soldToId, unknownLifecycle: $unknownLifecycle, originBirdId: $originBirdId, originWorkspaceId: $originWorkspaceId, originBreeder: $originBreeder, isExternal: $isExternal, notes: $notes)';
   }
 }
 
@@ -957,6 +1076,10 @@ abstract mixin class _$BirdCopyWith<$Res> implements $BirdCopyWith<$Res> {
       ContactId? boughtFromId,
       ContactId? soldToId,
       bool? unknownLifecycle,
+      String? originBirdId,
+      String? originWorkspaceId,
+      String? originBreeder,
+      bool isExternal,
       String? notes});
 }
 
@@ -1001,6 +1124,10 @@ class __$BirdCopyWithImpl<$Res> implements _$BirdCopyWith<$Res> {
     Object? boughtFromId = freezed,
     Object? soldToId = freezed,
     Object? unknownLifecycle = freezed,
+    Object? originBirdId = freezed,
+    Object? originWorkspaceId = freezed,
+    Object? originBreeder = freezed,
+    Object? isExternal = null,
     Object? notes = freezed,
   }) {
     return _then(_Bird(
@@ -1120,6 +1247,22 @@ class __$BirdCopyWithImpl<$Res> implements _$BirdCopyWith<$Res> {
           ? _self.unknownLifecycle
           : unknownLifecycle // ignore: cast_nullable_to_non_nullable
               as bool?,
+      originBirdId: freezed == originBirdId
+          ? _self.originBirdId
+          : originBirdId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      originWorkspaceId: freezed == originWorkspaceId
+          ? _self.originWorkspaceId
+          : originWorkspaceId // ignore: cast_nullable_to_non_nullable
+              as String?,
+      originBreeder: freezed == originBreeder
+          ? _self.originBreeder
+          : originBreeder // ignore: cast_nullable_to_non_nullable
+              as String?,
+      isExternal: null == isExternal
+          ? _self.isExternal
+          : isExternal // ignore: cast_nullable_to_non_nullable
+              as bool,
       notes: freezed == notes
           ? _self.notes
           : notes // ignore: cast_nullable_to_non_nullable

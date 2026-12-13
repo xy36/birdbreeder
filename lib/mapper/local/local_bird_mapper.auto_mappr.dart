@@ -320,6 +320,10 @@ class $LocalBirdMapper implements _i1.AutoMapprInterface {
       owner: model.ownerId,
       breeder: model.breederId,
       unknownLifecycle: model.unknownLifecycle,
+      originBirdId: model.originBirdId,
+      originWorkspaceId: model.originWorkspaceId,
+      originBreeder: model.originBreeder,
+      isExternal: model.isExternal,
       created: model.created,
       updated: model.updated,
     );
@@ -362,6 +366,10 @@ class $LocalBirdMapper implements _i1.AutoMapprInterface {
       boughtFromId: model.boughtFrom,
       soldToId: model.soldTo,
       unknownLifecycle: model.unknownLifecycle,
+      originBirdId: model.originBirdId,
+      originWorkspaceId: model.originWorkspaceId,
+      originBreeder: model.originBreeder,
+      isExternal: model.isExternal,
       notes: model.notes,
     );
   }

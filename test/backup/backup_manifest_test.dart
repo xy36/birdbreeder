@@ -21,6 +21,31 @@ void main() {
       expect(decoded.imageMode, ImageMode.external);
     });
 
+    test('v3 round-trips the schema version', () {
+      final manifest = BackupManifest(
+        format: 3,
+        createdAt: DateTime.utc(2026, 12, 13),
+        hasImages: false,
+        schemaVersion: 9,
+      );
+
+      final decoded = BackupManifest.fromJson(manifest.toJson());
+
+      expect(decoded.format, 3);
+      expect(decoded.schemaVersion, 9);
+    });
+
+    test('a v2 manifest has no schema version', () {
+      final decoded = BackupManifest.fromJson({
+        'format': 2,
+        'createdAt': '2025-01-01T00:00:00.000Z',
+        'hasImages': false,
+      });
+
+      expect(decoded.schemaVersion, isNull);
+      expect(decoded.toJson().containsKey('schemaVersion'), isFalse);
+    });
+
     test('decodes a v1 manifest with image defaults (backward compat)', () {
       final decoded = BackupManifest.fromJson({
         'format': 1,
