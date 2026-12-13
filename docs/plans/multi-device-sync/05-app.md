@@ -70,8 +70,8 @@ Jedes Paket kommt erst in der Phase dazu, die es braucht.
 ## Migration der App-Daten
 
 - **Drift-Schema 9:**
-  - `workspace_id`, `created`/`updated` nicht null, Herkunftsfelder,
-    `thumb_hash`.
+  - `workspace_id`, `created`/`updated` nicht null, Herkunftsfelder.
+    Vorschaubilder brauchen keine Spalte, sie tragen den Hash des Originals.
   - Vorschaubilder für bestehende Bilder entstehen im Hintergrund, nicht in der
     Migration.
 - **Tests:** Migrationstest in `test/migrations` mit einer Schema-8-Datenbank,
