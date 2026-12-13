@@ -28,7 +28,7 @@ Die App spricht den Server auf drei Wegen an:
 
 ```
 supabase/
-  config.toml                 lokale Entwicklung (supabase start)
+  config.jsonc                lokale Entwicklung (supabase start, CLI 3.x)
   migrations/                 SQL-Migrationen: Tabellen, RLS, Trigger, RPC, Cron
   seed.sql                    Testdaten für lokal/dev
   functions/

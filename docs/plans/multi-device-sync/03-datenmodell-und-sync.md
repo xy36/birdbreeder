@@ -232,6 +232,25 @@ Phase 0 baut den eigenen Sync als Prototyp für `birds` und `bird_images`.
 K1 oder K3 durch und ist nicht absehbar lösbar, wird PowerSync als Reserve
 geprüft (dann neuer Eintrag im Beschlussprotokoll).
 
+### Messergebnisse Phase 0 (Stand 13.12.2026)
+
+Gemessen mit `lib/services/sync/` gegen die lokale Supabase
+(`test/services/sync/supabase_sync_test.dart`, läuft im CI-Job
+„Supabase database“). Die Zeiten stammen aus der Cloud-Testumgebung, nicht von
+einem Gerät.
+
+| Kriterium | Ergebnis |
+|---|---|
+| K1 Konvergenz | Offen, Paket 0.3. Zwei Geräte über den echten Server: gleicher Stand, Änderungen an verschiedenen Feldern bleiben beide erhalten. |
+| K2 Migration | Erfüllt: Die Datenbank aus dem v1.18-Backup (Schema 8) wird auf Schema 10 gehoben, vollständig hochgeladen und kommt auf einem leeren Gerät Feld für Feld gleich an. |
+| K3 Reaktivität | Erfüllt: Ein Pull schreibt mit `updates: {table}`, Drift-`watch` meldet die neuen Zeilen. |
+| K4 Web | Offen, Paket 0.4. |
+| K5 Leistung | 1.000 Vögel und 3.000 Bilddatensätze (4.000 Zeilen): Upload 3–5 s, Download etwa 1 s. Die Bilddateien selbst sind nicht enthalten (Storage, Phase 4). Akku offen. |
+
+Festgestellt beim Bau: Ohne den Vergleich der lokalen Zeitstempel beim Pull
+würde eine neuere, noch nicht gesendete Änderung überschrieben; ein Test hält
+das fest.
+
 ## Eigener Sync (B-15a)
 
 - **Server:** Jede Tabelle bekommt `server_seq bigint` (globale Sequenz, per
