@@ -66,8 +66,11 @@ Umgesetzt in `supabase/migrations/` (Paket 3.1, Stand 13.12.2026): alle zwölf
 fachlichen Tabellen, `profiles`, `plan_limits`, `devices`, `app_config`,
 `subscription_events`, `rate_limits`, `storage_cleanup`, dazu
 `get_my_workspace`, `workspace_usage`, `check_rate_limit` und
-`enforce_bird_quota`. Noch offen: `enforce_image_quota` (siehe unten), die
-Übergaben (3.4) und die Zeitpläne. Der Test
+`enforce_bird_quota`. Seit Paket 3.4 auch `transfers` mit
+`create/accept/revoke/list/ack_transfer`, `public_transfer`, dem Bucket
+`transfers` samt Speicherregeln, dem stündlichen `expire_transfers` per
+`pg_cron` und der Edge Function `transfer-public`. Noch offen:
+`enforce_image_quota` (siehe unten) und die übrigen Zeitpläne. Der Test
 `test/services/sync/schema_parity_test.dart` vergleicht Drift und Server bei
 jedem Pull Request (B-60).
 

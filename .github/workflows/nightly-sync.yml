@@ -35,7 +35,7 @@ jobs:
 
       - name: Start local Supabase
         run: >-
-          supabase start -x realtime,studio,imgproxy,vector,logflare,supavisor,edge-runtime,mailpit,storage-api,postgres-meta
+          supabase start -x realtime,studio,imgproxy,vector,logflare,supavisor,edge-runtime,mailpit,postgres-meta
 
       - name: Read Flutter version from .fvmrc
         id: fvm

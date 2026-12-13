@@ -71,16 +71,34 @@ jobs:
         with:
           version: 3.6.0
 
-      # Only the database, auth and the API: the sync RPCs need nothing else.
+      # The database, auth, storage and the API: the sync and transfer RPCs
+      # need nothing else.
       - name: Start local Supabase
         run: >-
-          supabase start -x realtime,studio,imgproxy,vector,logflare,supavisor,edge-runtime,mailpit,storage-api,postgres-meta
+          supabase start -x realtime,studio,imgproxy,vector,logflare,supavisor,edge-runtime,mailpit,postgres-meta
 
       - name: Lint database
         run: supabase db lint --level warning --fail-on warning
 
       - name: Database tests (pgTAP)
         run: supabase test db
+
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      # Edge Functions: format, lint, types, and their tests against the
+      # running server.
+      - name: Edge Functions
+        run: |
+          deno fmt --check supabase/functions
+          deno lint supabase/functions
+          eval "$(supabase status -o env \
+            | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=')"
+          SUPABASE_URL="$API_URL" SUPABASE_ANON_KEY="$ANON_KEY" \
+            SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY" \
+            deno test --allow-net --allow-env supabase/functions
 
       - name: Read Flutter version from .fvmrc
         id: fvm
