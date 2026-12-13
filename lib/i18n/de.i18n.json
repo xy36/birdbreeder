@@ -232,7 +232,9 @@
                 "network": "Der Server ist nicht erreichbar. Bitte prüfe deine Internetverbindung",
                 "not_signed_in": "Bitte melde dich erneut an",
                 "unknown": "Das hat nicht geklappt. Bitte versuche es noch einmal"
-            }
+            },
+            "my_transfers": "Meine Übergaben",
+            "accept_transfer": "Übergabe annehmen"
         }
     },
     "backup": {
@@ -1808,7 +1810,11 @@
             "mark_sold": "Als verkauft markieren",
             "book_income": "Als Einnahme buchen",
             "category": "Kategorie",
-            "action": "Vogelpass erstellen"
+            "action": "Vogelpass erstellen",
+            "delivery_file": "Als Datei",
+            "delivery_link": "Per Link & QR-Code",
+            "link_hint": "Der Käufer braucht ein kostenloses Konto. Als verkauft markiert und gebucht wird erst, wenn er die Übergabe annimmt.",
+            "action_link": "Link erstellen"
         },
         "export": {
             "shared": "Vogelpass geteilt",
@@ -1872,5 +1878,58 @@
             "contact": "Kontakt"
         },
         "delete_hint": "Der Eintrag kommt in den Papierkorb und lässt sich 30 Tage lang wiederherstellen."
+    },
+    "transfer": {
+        "share": {
+            "title": "Übergabe bereit",
+            "code_label": "Übergabe-Code",
+            "valid_until": "Gültig bis {{date}}",
+            "instructions": "Der Käufer öffnet in Birdbreeder „Übergabe annehmen“ und gibt den Code ein.",
+            "copy": "Code kopieren",
+            "copied": "Kopiert",
+            "share": "Teilen",
+            "share_text": "Ich übergebe dir einen Vogel in Birdbreeder. Öffne „Übergabe annehmen“ und gib diesen Code ein: {{code}}",
+            "share_text_link": "Ich übergebe dir einen Vogel in Birdbreeder: {{link}} (Code {{code}})",
+            "done": "Fertig"
+        },
+        "list": {
+            "title": "Meine Übergaben",
+            "tab_outgoing": "Übergeben",
+            "tab_received": "Erhalten",
+            "empty_outgoing": "Keine offenen Übergaben",
+            "empty_received": "Noch keine angenommenen Übergaben",
+            "status_open": "Offen bis {{date}}",
+            "status_accepted": "Angenommen am {{date}}",
+            "show_code": "Code zeigen",
+            "revoke": "Zurückziehen",
+            "revoke_title": "Übergabe zurückziehen?",
+            "revoke_body": "Der Code funktioniert danach nicht mehr.",
+            "revoked": "Übergabe zurückgezogen",
+            "import_again": "Importieren",
+            "reconciled": "Angenommene Übergaben übernommen: {{count}}",
+            "unknown_bird": "Vogel"
+        },
+        "accept": {
+            "title": "Übergabe annehmen",
+            "code": "Übergabe-Code",
+            "code_hint": "z. B. ABCDE-FGHJK",
+            "code_invalid": "Der Code hat 10 Zeichen",
+            "share_profile": "Meinen Namen und meine Züchternummer an den Verkäufer senden",
+            "action": "Annehmen und importieren"
+        },
+        "events": {
+            "created": "Übergabe erstellt",
+            "failed": "Die Übergabe konnte nicht erstellt werden"
+        },
+        "errors": {
+            "rate_limited": "Zu viele Versuche. Bitte versuche es später noch einmal",
+            "too_many_open": "Du hast schon 50 offene Übergaben. Ziehe zuerst eine zurück",
+            "unknown_code": "Diesen Code gibt es nicht",
+            "own_transfer": "Das ist deine eigene Übergabe",
+            "not_open": "Diese Übergabe ist abgelaufen, zurückgezogen oder schon angenommen",
+            "not_signed_in": "Bitte melde dich erneut an",
+            "network": "Der Server ist nicht erreichbar. Bitte prüfe deine Internetverbindung",
+            "unknown": "Das hat nicht geklappt. Bitte versuche es noch einmal"
+        }
     }
 }

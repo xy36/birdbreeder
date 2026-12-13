@@ -232,7 +232,9 @@
                 "network": "No se puede acceder al servidor. Comprueba tu conexión a internet",
                 "not_signed_in": "Vuelve a iniciar sesión",
                 "unknown": "No ha funcionado. Inténtalo de nuevo"
-            }
+            },
+            "my_transfers": "Mis transferencias",
+            "accept_transfer": "Aceptar transferencia"
         }
     },
     "backup": {
@@ -1808,7 +1810,11 @@
             "mark_sold": "Marcar como vendido",
             "book_income": "Registrar como ingreso",
             "category": "Categoría",
-            "action": "Crear pasaporte"
+            "action": "Crear pasaporte",
+            "delivery_file": "Como archivo",
+            "delivery_link": "Por enlace y código QR",
+            "link_hint": "El comprador necesita una cuenta gratuita. El ave se marca como vendida y se registra solo cuando acepte.",
+            "action_link": "Crear enlace"
         },
         "export": {
             "shared": "Pasaporte compartido",
@@ -1872,5 +1878,58 @@
             "contact": "Contacto"
         },
         "delete_hint": "La entrada pasa a la papelera y se puede restaurar durante 30 días."
+    },
+    "transfer": {
+        "share": {
+            "title": "Transferencia lista",
+            "code_label": "Código de transferencia",
+            "valid_until": "Válido hasta {{date}}",
+            "instructions": "El comprador abre «Aceptar transferencia» en Birdbreeder e introduce el código.",
+            "copy": "Copiar código",
+            "copied": "Copiado",
+            "share": "Compartir",
+            "share_text": "Te transfiero un ave en Birdbreeder. Abre «Aceptar transferencia» e introduce este código: {{code}}",
+            "share_text_link": "Te transfiero un ave en Birdbreeder: {{link}} (código {{code}})",
+            "done": "Listo"
+        },
+        "list": {
+            "title": "Mis transferencias",
+            "tab_outgoing": "Entregadas",
+            "tab_received": "Recibidas",
+            "empty_outgoing": "No hay transferencias abiertas",
+            "empty_received": "Aún no hay transferencias aceptadas",
+            "status_open": "Abierta hasta {{date}}",
+            "status_accepted": "Aceptada el {{date}}",
+            "show_code": "Mostrar código",
+            "revoke": "Retirar",
+            "revoke_title": "¿Retirar la transferencia?",
+            "revoke_body": "El código dejará de funcionar.",
+            "revoked": "Transferencia retirada",
+            "import_again": "Importar",
+            "reconciled": "Transferencias aceptadas aplicadas: {{count}}",
+            "unknown_bird": "Ave"
+        },
+        "accept": {
+            "title": "Aceptar transferencia",
+            "code": "Código de transferencia",
+            "code_hint": "p. ej. ABCDE-FGHJK",
+            "code_invalid": "El código tiene 10 caracteres",
+            "share_profile": "Enviar mi nombre y número de criador al vendedor",
+            "action": "Aceptar e importar"
+        },
+        "events": {
+            "created": "Transferencia creada",
+            "failed": "No se pudo crear la transferencia"
+        },
+        "errors": {
+            "rate_limited": "Demasiados intentos. Inténtalo más tarde",
+            "too_many_open": "Ya tienes 50 transferencias abiertas. Retira una primero",
+            "unknown_code": "Este código no existe",
+            "own_transfer": "Es tu propia transferencia",
+            "not_open": "Esta transferencia ha caducado, se ha retirado o ya se ha aceptado",
+            "not_signed_in": "Vuelve a iniciar sesión",
+            "network": "No se puede acceder al servidor. Comprueba tu conexión a internet",
+            "unknown": "No ha funcionado. Inténtalo de nuevo"
+        }
     }
 }

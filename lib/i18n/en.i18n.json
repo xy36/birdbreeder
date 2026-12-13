@@ -232,7 +232,9 @@
                 "network": "The server cannot be reached. Please check your internet connection",
                 "not_signed_in": "Please sign in again",
                 "unknown": "That did not work. Please try again"
-            }
+            },
+            "my_transfers": "My transfers",
+            "accept_transfer": "Accept a transfer"
         }
     },
     "backup": {
@@ -1808,7 +1810,11 @@
             "mark_sold": "Mark as sold",
             "book_income": "Book as income",
             "category": "Category",
-            "action": "Create bird passport"
+            "action": "Create bird passport",
+            "delivery_file": "As a file",
+            "delivery_link": "By link & QR code",
+            "link_hint": "The buyer needs a free account. The bird is marked sold and booked only once they accept.",
+            "action_link": "Create link"
         },
         "export": {
             "shared": "Bird passport shared",
@@ -1872,5 +1878,58 @@
             "contact": "Contact"
         },
         "delete_hint": "The entry goes to the trash and can be restored for 30 days."
+    },
+    "transfer": {
+        "share": {
+            "title": "Transfer ready",
+            "code_label": "Transfer code",
+            "valid_until": "Valid until {{date}}",
+            "instructions": "The buyer opens “Accept a transfer” in Birdbreeder and enters the code.",
+            "copy": "Copy code",
+            "copied": "Copied",
+            "share": "Share",
+            "share_text": "I'm handing you a bird in Birdbreeder. Open “Accept a transfer” and enter this code: {{code}}",
+            "share_text_link": "I'm handing you a bird in Birdbreeder: {{link}} (code {{code}})",
+            "done": "Done"
+        },
+        "list": {
+            "title": "My transfers",
+            "tab_outgoing": "Handed over",
+            "tab_received": "Received",
+            "empty_outgoing": "No open transfers",
+            "empty_received": "No accepted transfers yet",
+            "status_open": "Open until {{date}}",
+            "status_accepted": "Accepted on {{date}}",
+            "show_code": "Show code",
+            "revoke": "Withdraw",
+            "revoke_title": "Withdraw transfer?",
+            "revoke_body": "The code stops working.",
+            "revoked": "Transfer withdrawn",
+            "import_again": "Import",
+            "reconciled": "Accepted transfers applied: {{count}}",
+            "unknown_bird": "Bird"
+        },
+        "accept": {
+            "title": "Accept a transfer",
+            "code": "Transfer code",
+            "code_hint": "e.g. ABCDE-FGHJK",
+            "code_invalid": "The code has 10 characters",
+            "share_profile": "Send my name and breeder number to the seller",
+            "action": "Accept and import"
+        },
+        "events": {
+            "created": "Transfer created",
+            "failed": "The transfer could not be created"
+        },
+        "errors": {
+            "rate_limited": "Too many attempts. Please try again later",
+            "too_many_open": "You already have 50 open transfers. Withdraw one first",
+            "unknown_code": "This code does not exist",
+            "own_transfer": "This is your own transfer",
+            "not_open": "This transfer expired, was withdrawn or was already accepted",
+            "not_signed_in": "Please sign in again",
+            "network": "The server cannot be reached. Please check your internet connection",
+            "unknown": "That did not work. Please try again"
+        }
     }
 }

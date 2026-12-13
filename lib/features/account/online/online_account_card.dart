@@ -94,6 +94,20 @@ class OnlineAccountCard extends StatelessWidget {
               showDivider: true,
             ),
           AccountRow(
+            badge: const AccountIconBadge(icon: AppIcons.transfers),
+            title: tr.my_transfers,
+            trailing: const Icon(AppIcons.chevronRight),
+            onTap: () => context.router.push(const MyTransfersRoute()),
+            showDivider: true,
+          ),
+          AccountRow(
+            badge: const AccountIconBadge(icon: AppIcons.transferAccept),
+            title: tr.accept_transfer,
+            trailing: const Icon(AppIcons.chevronRight),
+            onTap: () => context.router.push(const AcceptTransferRoute()),
+            showDivider: true,
+          ),
+          AccountRow(
             badge: const AccountIconBadge(icon: AppIcons.signOut),
             title: tr.sign_out,
             onTap: state.busy ? null : () => _confirmSignOut(context),

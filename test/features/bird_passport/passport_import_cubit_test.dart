@@ -4,7 +4,7 @@ import 'package:birdbreeder/features/bird_passport/presentation/cubit/passport_i
 import 'package:birdbreeder/models/bird_breeder_resources.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'passport_import_test.dart' show PassportTestBuyer, sellerFile;
+import 'passport_test_buyer.dart';
 
 void main() {
   late PassportTestBuyer buyer;

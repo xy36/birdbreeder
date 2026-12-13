@@ -232,7 +232,9 @@
                 "network": "Il server non è raggiungibile. Controlla la connessione a internet",
                 "not_signed_in": "Accedi di nuovo",
                 "unknown": "Non ha funzionato. Riprova"
-            }
+            },
+            "my_transfers": "I miei trasferimenti",
+            "accept_transfer": "Accetta un trasferimento"
         }
     },
     "backup": {
@@ -1808,7 +1810,11 @@
             "mark_sold": "Segna come venduto",
             "book_income": "Registra come entrata",
             "category": "Categoria",
-            "action": "Crea passaporto"
+            "action": "Crea passaporto",
+            "delivery_file": "Come file",
+            "delivery_link": "Tramite link e codice QR",
+            "link_hint": "L’acquirente ha bisogno di un account gratuito. L’uccello viene segnato come venduto e registrato solo quando accetta.",
+            "action_link": "Crea link"
         },
         "export": {
             "shared": "Passaporto condiviso",
@@ -1872,5 +1878,58 @@
             "contact": "Contatto"
         },
         "delete_hint": "La voce finisce nel cestino e può essere ripristinata per 30 giorni."
+    },
+    "transfer": {
+        "share": {
+            "title": "Trasferimento pronto",
+            "code_label": "Codice di trasferimento",
+            "valid_until": "Valido fino al {{date}}",
+            "instructions": "L’acquirente apre «Accetta un trasferimento» in Birdbreeder e inserisce il codice.",
+            "copy": "Copia codice",
+            "copied": "Copiato",
+            "share": "Condividi",
+            "share_text": "Ti trasferisco un uccello in Birdbreeder. Apri «Accetta un trasferimento» e inserisci questo codice: {{code}}",
+            "share_text_link": "Ti trasferisco un uccello in Birdbreeder: {{link}} (codice {{code}})",
+            "done": "Fatto"
+        },
+        "list": {
+            "title": "I miei trasferimenti",
+            "tab_outgoing": "Ceduti",
+            "tab_received": "Ricevuti",
+            "empty_outgoing": "Nessun trasferimento aperto",
+            "empty_received": "Ancora nessun trasferimento accettato",
+            "status_open": "Aperto fino al {{date}}",
+            "status_accepted": "Accettato il {{date}}",
+            "show_code": "Mostra codice",
+            "revoke": "Ritira",
+            "revoke_title": "Ritirare il trasferimento?",
+            "revoke_body": "Il codice smetterà di funzionare.",
+            "revoked": "Trasferimento ritirato",
+            "import_again": "Importa",
+            "reconciled": "Trasferimenti accettati applicati: {{count}}",
+            "unknown_bird": "Uccello"
+        },
+        "accept": {
+            "title": "Accetta un trasferimento",
+            "code": "Codice di trasferimento",
+            "code_hint": "ad es. ABCDE-FGHJK",
+            "code_invalid": "Il codice ha 10 caratteri",
+            "share_profile": "Invia il mio nome e il mio numero di allevatore al venditore",
+            "action": "Accetta e importa"
+        },
+        "events": {
+            "created": "Trasferimento creato",
+            "failed": "Impossibile creare il trasferimento"
+        },
+        "errors": {
+            "rate_limited": "Troppi tentativi. Riprova più tardi",
+            "too_many_open": "Hai già 50 trasferimenti aperti. Ritirane prima uno",
+            "unknown_code": "Questo codice non esiste",
+            "own_transfer": "È il tuo trasferimento",
+            "not_open": "Questo trasferimento è scaduto, ritirato o già accettato",
+            "not_signed_in": "Accedi di nuovo",
+            "network": "Il server non è raggiungibile. Controlla la connessione a internet",
+            "unknown": "Non ha funzionato. Riprova"
+        }
     }
 }

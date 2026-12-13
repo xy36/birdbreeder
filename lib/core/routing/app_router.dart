@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/routing/empty_router_page.dart';
@@ -35,6 +37,9 @@ import 'package:birdbreeder/features/ressourcen_center/colors/color_detail_page.
 import 'package:birdbreeder/features/ressourcen_center/colors/colors_page.dart';
 import 'package:birdbreeder/features/ressourcen_center/species/species_detail_page.dart';
 import 'package:birdbreeder/features/ressourcen_center/species/species_page.dart';
+import 'package:birdbreeder/features/transfer/accept_transfer_page.dart';
+import 'package:birdbreeder/features/transfer/my_transfers_page.dart';
+import 'package:birdbreeder/features/transfer/transfer_share_page.dart';
 import 'package:birdbreeder/features/trash/trash_page.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/contact/entity/contact.dart';
@@ -43,6 +48,7 @@ import 'package:birdbreeder/models/pdf_header/entity/pdf_header_profile.dart';
 import 'package:birdbreeder/models/ressources/entity/bird_color.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/models/ressources/entity/species.dart';
+import 'package:birdbreeder/services/server/contracts/server_transfer.dart';
 
 part 'app_router.gr.dart';
 
@@ -80,6 +86,9 @@ class AppRouter extends RootStackRouter {
             AutoRoute(page: AccountRoute.page, path: 'account'),
             AutoRoute(page: BackupListRoute.page, path: 'account/backups'),
             AutoRoute(page: OnlineSignInRoute.page, path: 'account/sign-in'),
+            AutoRoute(page: MyTransfersRoute.page, path: 'transfers'),
+            AutoRoute(page: AcceptTransferRoute.page, path: 'transfers/accept'),
+            AutoRoute(page: TransferShareRoute.page, path: 'transfers/share'),
             AutoRoute(
               page: PdfHeaderListRoute.page,
               path: 'account/pdf-header',

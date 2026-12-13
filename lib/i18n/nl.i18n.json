@@ -232,7 +232,9 @@
                 "network": "De server is niet bereikbaar. Controleer je internetverbinding",
                 "not_signed_in": "Log opnieuw in",
                 "unknown": "Dat is niet gelukt. Probeer het opnieuw"
-            }
+            },
+            "my_transfers": "Mijn overdrachten",
+            "accept_transfer": "Overdracht accepteren"
         }
     },
     "backup": {
@@ -1808,7 +1810,11 @@
             "mark_sold": "Als verkocht markeren",
             "book_income": "Als inkomst boeken",
             "category": "Categorie",
-            "action": "Vogelpaspoort maken"
+            "action": "Vogelpaspoort maken",
+            "delivery_file": "Als bestand",
+            "delivery_link": "Via link en QR-code",
+            "link_hint": "De koper heeft een gratis account nodig. De vogel wordt pas als verkocht gemarkeerd en geboekt als hij de overdracht accepteert.",
+            "action_link": "Link maken"
         },
         "export": {
             "shared": "Vogelpaspoort gedeeld",
@@ -1872,5 +1878,58 @@
             "contact": "Contact"
         },
         "delete_hint": "Het item gaat naar de prullenbak en kan 30 dagen worden hersteld."
+    },
+    "transfer": {
+        "share": {
+            "title": "Overdracht klaar",
+            "code_label": "Overdrachtscode",
+            "valid_until": "Geldig tot {{date}}",
+            "instructions": "De koper opent ‘Overdracht accepteren’ in Birdbreeder en voert de code in.",
+            "copy": "Code kopiëren",
+            "copied": "Gekopieerd",
+            "share": "Delen",
+            "share_text": "Ik draag een vogel aan je over in Birdbreeder. Open ‘Overdracht accepteren’ en voer deze code in: {{code}}",
+            "share_text_link": "Ik draag een vogel aan je over in Birdbreeder: {{link}} (code {{code}})",
+            "done": "Klaar"
+        },
+        "list": {
+            "title": "Mijn overdrachten",
+            "tab_outgoing": "Overgedragen",
+            "tab_received": "Ontvangen",
+            "empty_outgoing": "Geen open overdrachten",
+            "empty_received": "Nog geen geaccepteerde overdrachten",
+            "status_open": "Open tot {{date}}",
+            "status_accepted": "Geaccepteerd op {{date}}",
+            "show_code": "Code tonen",
+            "revoke": "Intrekken",
+            "revoke_title": "Overdracht intrekken?",
+            "revoke_body": "De code werkt daarna niet meer.",
+            "revoked": "Overdracht ingetrokken",
+            "import_again": "Importeren",
+            "reconciled": "Geaccepteerde overdrachten verwerkt: {{count}}",
+            "unknown_bird": "Vogel"
+        },
+        "accept": {
+            "title": "Overdracht accepteren",
+            "code": "Overdrachtscode",
+            "code_hint": "bijv. ABCDE-FGHJK",
+            "code_invalid": "De code heeft 10 tekens",
+            "share_profile": "Mijn naam en kwekersnummer naar de verkoper sturen",
+            "action": "Accepteren en importeren"
+        },
+        "events": {
+            "created": "Overdracht gemaakt",
+            "failed": "De overdracht kon niet worden gemaakt"
+        },
+        "errors": {
+            "rate_limited": "Te veel pogingen. Probeer het later opnieuw",
+            "too_many_open": "Je hebt al 50 open overdrachten. Trek er eerst een in",
+            "unknown_code": "Deze code bestaat niet",
+            "own_transfer": "Dit is je eigen overdracht",
+            "not_open": "Deze overdracht is verlopen, ingetrokken of al geaccepteerd",
+            "not_signed_in": "Log opnieuw in",
+            "network": "De server is niet bereikbaar. Controleer je internetverbinding",
+            "unknown": "Dat is niet gelukt. Probeer het opnieuw"
+        }
     }
 }

@@ -94,6 +94,15 @@ Verkäufer-App sieht „angenommen“ (rpc list_my_transfers) ◄─────
     Einnahme vorschlagen, rpc ack_transfer (B-38a)
 ```
 
+Stand 13.12.2026 (Paket 3.5): umgesetzt in der App. Ohne Sync verknüpft
+`ensure_my_workspace` beim ersten Übergeben den lokalen Bestand mit dem Konto,
+wie es der erste Sync täte; hat das Konto schon einen Bestand, bleibt es dabei.
+Annehmen geht über „Übergabe annehmen“ mit dem Code; „Meine Übergaben“ zeigt
+offene und erhaltene Übergaben und übernimmt angenommene beim Verkäufer
+(B-38a). Der Link `https://<domain>/t/<code>` erscheint, sobald die Webseite
+steht (`BIRDBREEDER_WEB_URL`, Paket 3.6); bis dahin wird nur der Code geteilt.
+QR-Scannen in der App folgt mit den Deep Links (Paket 3.7).
+
 Der Server öffnet das Paket nie. Er verwaltet nur Code, Status, Zugriff und
 Speicher. Die gesamte Fachlogik (Paket bauen, importieren, Ahnen abgleichen)
 gibt es genau einmal, in Dart. Sie wird für Datei, Link, mit und ohne Sync

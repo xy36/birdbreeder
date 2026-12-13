@@ -40,7 +40,7 @@ class PassportImportPlan {
         passport.allBirds.map((b) => b.colorName),
         {for (final c in resources.colors) c.name: c.id},
       ),
-      seller: _sellerMatch(passport.manifest.seller, resources.contacts),
+      seller: matchBreeder(passport.manifest.seller, resources.contacts),
     );
   }
 
@@ -124,7 +124,9 @@ class PassportImportPlan {
     };
   }
 
-  static Contact? _sellerMatch(PassportSeller? seller, List<Contact> contacts) {
+  /// The contact that most likely is [seller]: same breeder number first,
+  /// then same name. The own contact never matches.
+  static Contact? matchBreeder(PassportSeller? seller, List<Contact> contacts) {
     if (seller == null) return null;
     final number = _key(seller.breederNumber);
     final name = _key(seller.name);
