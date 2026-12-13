@@ -1270,6 +1270,10 @@
         "more": {
             "title": "Mehr",
             "description": "Kontakte, Stammdaten und Einstellungen"
+        },
+        "detail_pane": {
+            "title": "Nichts ausgewählt",
+            "message": "Wähle links einen Eintrag aus, um die Details zu sehen."
         }
     },
     "error": {

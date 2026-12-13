@@ -16,6 +16,7 @@ import 'package:birdbreeder/features/export/domain/columns/bird_export_columns.d
 import 'package:birdbreeder/features/export/domain/export_request.dart';
 import 'package:birdbreeder/features/export/presentation/cubit/export_cubit.dart';
 import 'package:birdbreeder/features/export/presentation/export_sheet.dart';
+import 'package:birdbreeder/features/menu/presentation/master_detail/master_pane.dart';
 import 'package:birdbreeder/models/bird/bird_filter.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
@@ -61,7 +62,7 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
   bool _grouped = true;
 
   void openBird(Bird bird) {
-    context.router.push(BirdRoute(bird: bird));
+    openDetail<void>(context, BirdRoute(bird: bird));
   }
 
   void pickBird(Bird bird) {
@@ -185,7 +186,7 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
           context.read<BirdSearchCubit>().setSearch(query);
         },
         onAdd: () async {
-          await context.router.push(BirdRoute(bird: null));
+          await openDetail<void>(context, BirdRoute(bird: null));
         },
       ),
     );
@@ -295,7 +296,7 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
               title: tr.empty_none_title,
               message: tr.empty_none_message,
               actionLabel: context.tr.home.actions.add_bird,
-              onAction: () => context.router.push(BirdRoute(bird: null)),
+              onAction: () => openDetail<void>(context, BirdRoute(bird: null)),
             ),
     );
   }

@@ -1270,6 +1270,10 @@
         "more": {
             "title": "More",
             "description": "Contacts, master data and settings"
+        },
+        "detail_pane": {
+            "title": "Nothing selected",
+            "message": "Select an entry on the left to see its details."
         }
     },
     "error": {

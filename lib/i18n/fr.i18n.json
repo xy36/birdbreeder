@@ -1270,6 +1270,10 @@
         "more": {
             "title": "Plus",
             "description": "Contacts, données de base et réglages"
+        },
+        "detail_pane": {
+            "title": "Aucune sélection",
+            "message": "Sélectionnez une entrée à gauche pour voir ses détails."
         }
     },
     "error": {

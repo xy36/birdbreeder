@@ -1183,6 +1183,8 @@ class _TranslationsMenuFr extends TranslationsMenuDe {
   late final _TranslationsMenuHomeFr home = _TranslationsMenuHomeFr._(_root);
   @override
   late final _TranslationsMenuMoreFr more = _TranslationsMenuMoreFr._(_root);
+  @override
+  late final _TranslationsMenuDetailPaneFr detail_pane = _TranslationsMenuDetailPaneFr._(_root);
 }
 
 // Path: error
@@ -3626,6 +3628,21 @@ class _TranslationsMenuMoreFr extends TranslationsMenuMoreDe {
   String get title => 'Plus';
   @override
   String get description => 'Contacts, données de base et réglages';
+}
+
+// Path: menu.detail_pane
+class _TranslationsMenuDetailPaneFr extends TranslationsMenuDetailPaneDe {
+  _TranslationsMenuDetailPaneFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Aucune sélection';
+  @override
+  String get message => 'Sélectionnez une entrée à gauche pour voir ses détails.';
 }
 
 // Path: dialog.discard_changes

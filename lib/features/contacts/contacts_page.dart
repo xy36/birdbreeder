@@ -8,6 +8,7 @@ import 'package:birdbreeder/features/contacts/widgets/contact_section_header.dar
 import 'package:birdbreeder/features/contacts/widgets/contact_v3_card.dart';
 import 'package:birdbreeder/features/contacts/widgets/contacts_summary.dart';
 import 'package:birdbreeder/features/contacts/widgets/empy_contact_list.dart';
+import 'package:birdbreeder/features/menu/presentation/master_detail/master_pane.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/cubits/generic_search_cubit/generic_search_cubit.dart';
 import 'package:birdbreeder/shared/widgets/bird_breeder_wrapper.dart';
@@ -152,7 +153,7 @@ class _ContactsPageState extends State<ContactsPage> {
           context.read<ContactSearchCubit>().setSearch(query);
         },
         onAdd: () async {
-          await context.router.push(ContactDetailsRoute());
+          await openDetail<void>(context, ContactDetailsRoute());
         },
       ),
     );
@@ -280,7 +281,8 @@ class _GroupedList extends StatelessWidget {
                     ContactEntryItem(:final contact) => ContactV3Card(
                         contact: contact,
                         onTap: () async {
-                          await context.router.push(
+                          await openDetail<void>(
+                            context,
                             ContactViewRoute(contact: contact),
                           );
                         },

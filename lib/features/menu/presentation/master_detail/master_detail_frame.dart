@@ -1,0 +1,165 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:birdbreeder/common_imports.dart';
+import 'package:birdbreeder/core/routing/app_router.dart';
+import 'package:birdbreeder/features/birds/presentation/birds_overview/birds_overview_screen.dart';
+import 'package:birdbreeder/features/breedings/breeding_pairs/breeding_pairs_page.dart';
+import 'package:birdbreeder/features/contacts/contacts_page.dart';
+import 'package:birdbreeder/features/menu/presentation/master_detail/master_pane.dart';
+import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/empty_state.dart';
+
+/// A list page that keeps its list beside the detail on wide screens, and
+/// the icon of its "nothing selected" hint.
+typedef MasterList = ({Widget list, IconData icon});
+
+/// Lays out the shell's nested router (B-45).
+///
+/// On wide screens the birds, breeding pairs and contacts keep their list on
+/// the left while the routed detail fills the right; until a detail is open,
+/// the right side says to pick one. Every other page, and every page on
+/// narrower screens, gets a single centred column.
+///
+/// Details stay ordinary routes on the same stack, so saving, deleting and
+/// the back button behave as on the phone: popping a detail just empties the
+/// right side again.
+class MasterDetailFrame extends StatelessWidget {
+  /// Frames [navigator], the nested router's navigator.
+  const MasterDetailFrame({required this.navigator, super.key});
+
+  /// The nested router's navigator.
+  final Widget navigator;
+
+  /// Narrowest content width that shows list and detail side by side.
+  ///
+  /// An iPad in landscape gets both; in portrait the single column stays,
+  /// because the detail would be squeezed below a readable width.
+  static const minWidth = 900.0;
+
+  /// Width of the list on the left.
+  static const listWidth = 380.0;
+
+  /// Widest a single-column page may grow, so forms do not stretch.
+  static const maxColumnWidth = 840.0;
+
+  /// Widest both panes together may grow on very large screens.
+  static const maxFrameWidth = 1440.0;
+
+  static MasterList? _masterFor(String rootRoute) => switch (rootRoute) {
+        BirdsOverviewRoute.name => (
+            list: const BirdsOverviewScreen(),
+            icon: AppIcons.menuBirds,
+          ),
+        BreedingPairsRoute.name => (
+            list: const BreedingPairsPage(),
+            icon: AppIcons.menuBreedings,
+          ),
+        ContactsRoute.name => (
+            list: const ContactsPage(),
+            icon: AppIcons.menuContacts,
+          ),
+        _ => null,
+      };
+
+  @override
+  Widget build(BuildContext context) => MasterDetailLayout(
+        routes: [for (final route in context.watchRouter.stackData) route.name],
+        masterFor: _masterFor,
+        navigator: navigator,
+      );
+}
+
+/// The layout of [MasterDetailFrame], given the names of the routes on the
+/// stack, root first.
+@visibleForTesting
+class MasterDetailLayout extends StatelessWidget {
+  /// Lays out [navigator] for [routes].
+  const MasterDetailLayout({
+    required this.routes,
+    required this.masterFor,
+    required this.navigator,
+    super.key,
+  });
+
+  /// Names of the routes on the stack, root first.
+  final List<String> routes;
+
+  /// The list shown beside the detail when [routes] starts with its page.
+  final MasterList? Function(String rootRoute) masterFor;
+
+  /// The nested router's navigator.
+  final Widget navigator;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, constraints) {
+          final master = routes.isEmpty ||
+                  constraints.maxWidth < MasterDetailFrame.minWidth
+              ? null
+              : masterFor(routes.first);
+          if (master == null) {
+            return _Centered(
+              maxWidth: MasterDetailFrame.maxColumnWidth,
+              child: navigator,
+            );
+          }
+          return _Centered(
+            maxWidth: MasterDetailFrame.maxFrameWidth,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  width: MasterDetailFrame.listWidth,
+                  child: MasterPane(child: master.list),
+                ),
+                const VerticalDivider(width: 1),
+                Expanded(
+                  child: Stack(
+                    children: [
+                      // Stays mounted under the hint so the router keeps its
+                      // state; its root page is the list, shown on the left.
+                      navigator,
+                      if (routes.length == 1)
+                        _NothingSelected(icon: master.icon),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      );
+}
+
+class _Centered extends StatelessWidget {
+  const _Centered({required this.maxWidth, required this.child});
+
+  final double maxWidth;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: maxWidth),
+          child: child,
+        ),
+      );
+}
+
+class _NothingSelected extends StatelessWidget {
+  const _NothingSelected({required this.icon});
+
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        child: Center(
+          child: EmptyState(
+            icon: icon,
+            title: context.tr.menu.detail_pane.title,
+            message: context.tr.menu.detail_pane.message,
+          ),
+        ),
+      );
+}

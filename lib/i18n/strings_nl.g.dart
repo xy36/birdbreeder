@@ -1183,6 +1183,8 @@ class _TranslationsMenuNl extends TranslationsMenuDe {
   late final _TranslationsMenuHomeNl home = _TranslationsMenuHomeNl._(_root);
   @override
   late final _TranslationsMenuMoreNl more = _TranslationsMenuMoreNl._(_root);
+  @override
+  late final _TranslationsMenuDetailPaneNl detail_pane = _TranslationsMenuDetailPaneNl._(_root);
 }
 
 // Path: error
@@ -3625,6 +3627,21 @@ class _TranslationsMenuMoreNl extends TranslationsMenuMoreDe {
   String get title => 'Meer';
   @override
   String get description => 'Contacten, stamgegevens en instellingen';
+}
+
+// Path: menu.detail_pane
+class _TranslationsMenuDetailPaneNl extends TranslationsMenuDetailPaneDe {
+  _TranslationsMenuDetailPaneNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Niets geselecteerd';
+  @override
+  String get message => 'Selecteer links een item om de details te zien.';
 }
 
 // Path: dialog.discard_changes

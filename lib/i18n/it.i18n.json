@@ -1270,6 +1270,10 @@
         "more": {
             "title": "Altro",
             "description": "Contatti, dati di base e impostazioni"
+        },
+        "detail_pane": {
+            "title": "Nessuna selezione",
+            "message": "Seleziona una voce a sinistra per vederne i dettagli."
         }
     },
     "error": {
