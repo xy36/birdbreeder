@@ -645,10 +645,14 @@
             "empty": "Keine Vögel gefunden",
             "view_grouped": "Nach Voliere gruppieren",
             "view_list": "Als Liste anzeigen",
+            "view_table": "Als Tabelle anzeigen",
             "empty_none_title": "Noch keine Vögel",
             "empty_none_message": "Lege deinen ersten Vogel an. Fotos, Eltern und Verkauf kannst du jederzeit ergänzen.",
             "empty_filtered_message": "Kein Vogel passt zu Filter oder Suche.",
             "reset_filter": "Filter zurücksetzen"
+        },
+        "table": {
+            "status": "Status"
         },
         "filter": {
             "show_results(count)": "{{count}} Vögel anzeigen",

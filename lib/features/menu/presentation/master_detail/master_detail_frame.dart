@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/birds_overview_screen.dart';
+import 'package:birdbreeder/features/birds/presentation/birds_overview/cubit/birds_table_view_cubit.dart';
 import 'package:birdbreeder/features/breedings/breeding_pairs/breeding_pairs_page.dart';
 import 'package:birdbreeder/features/contacts/contacts_page.dart';
 import 'package:birdbreeder/features/menu/presentation/master_detail/master_pane.dart';
@@ -18,6 +19,9 @@ typedef MasterList = ({Widget list, IconData icon});
 /// the left while the routed detail fills the right; until a detail is open,
 /// the right side says to pick one. Every other page, and every page on
 /// narrower screens, gets a single centred column.
+///
+/// When the birds are shown as a table, their page takes the full width
+/// instead, and a bird opens as a single column above it.
 ///
 /// Details stay ordinary routes on the same stack, so saving, deleting and
 /// the back button behave as on the phone: popping a detail just empties the
@@ -61,11 +65,17 @@ class MasterDetailFrame extends StatelessWidget {
       };
 
   @override
-  Widget build(BuildContext context) => MasterDetailLayout(
-        routes: [for (final route in context.watchRouter.stackData) route.name],
-        masterFor: _masterFor,
-        navigator: navigator,
-      );
+  Widget build(BuildContext context) {
+    final birdsAsTable = context.watch<BirdsTableViewCubit>().state;
+    return MasterDetailLayout(
+      routes: [for (final route in context.watchRouter.stackData) route.name],
+      masterFor: (root) => birdsAsTable && root == BirdsOverviewRoute.name
+          ? null
+          : _masterFor(root),
+      fullWidthRoots: {if (birdsAsTable) BirdsOverviewRoute.name},
+      navigator: navigator,
+    );
+  }
 }
 
 /// The layout of [MasterDetailFrame], given the names of the routes on the
@@ -77,6 +87,7 @@ class MasterDetailLayout extends StatelessWidget {
     required this.routes,
     required this.masterFor,
     required this.navigator,
+    this.fullWidthRoots = const {},
     super.key,
   });
 
@@ -89,6 +100,10 @@ class MasterDetailLayout extends StatelessWidget {
   /// The nested router's navigator.
   final Widget navigator;
 
+  /// Root pages that use the whole frame width while nothing is open above
+  /// them, such as the birds table.
+  final Set<String> fullWidthRoots;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
         builder: (context, constraints) {
@@ -97,8 +112,12 @@ class MasterDetailLayout extends StatelessWidget {
               ? null
               : masterFor(routes.first);
           if (master == null) {
+            final fullWidth =
+                routes.length == 1 && fullWidthRoots.contains(routes.first);
             return _Centered(
-              maxWidth: MasterDetailFrame.maxColumnWidth,
+              maxWidth: fullWidth
+                  ? MasterDetailFrame.maxFrameWidth
+                  : MasterDetailFrame.maxColumnWidth,
               child: navigator,
             );
           }

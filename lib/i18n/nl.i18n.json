@@ -645,10 +645,14 @@
             "empty": "Geen vogels gevonden",
             "view_grouped": "Op volière groeperen",
             "view_list": "Als lijst tonen",
+            "view_table": "Als tabel tonen",
             "empty_none_title": "Nog geen vogels",
             "empty_none_message": "Voeg je eerste vogel toe. Foto's, ouders en verkoop kun je altijd later aanvullen.",
             "empty_filtered_message": "Geen vogel past bij filter of zoekopdracht.",
             "reset_filter": "Filter resetten"
+        },
+        "table": {
+            "status": "Status"
         },
         "filter": {
             "show_results(count)": "{{count}} vogels tonen",

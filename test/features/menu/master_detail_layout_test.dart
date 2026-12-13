@@ -10,7 +10,12 @@ const _navigator = Text('navigator');
 MasterList? _masters(String root) =>
     root == 'Birds' ? (list: _list, icon: Icons.pets) : null;
 
-Future<void> _pump(WidgetTester tester, double width, List<String> routes) {
+Future<void> _pump(
+  WidgetTester tester,
+  double width,
+  List<String> routes, {
+  Set<String> fullWidthRoots = const {},
+}) {
   tester.view
     ..physicalSize = Size(width, 800)
     ..devicePixelRatio = 1;
@@ -22,6 +27,7 @@ Future<void> _pump(WidgetTester tester, double width, List<String> routes) {
           body: MasterDetailLayout(
             routes: routes,
             masterFor: _masters,
+            fullWidthRoots: fullWidthRoots,
             navigator: _navigator,
           ),
         ),
@@ -66,5 +72,30 @@ void main() {
 
     expect(find.text('list'), findsOneWidget);
     expect(find.byIcon(Icons.pets), findsOneWidget);
+  });
+
+  double frameWidth(WidgetTester tester) => tester
+      .widget<ConstrainedBox>(
+        find
+            .ancestor(
+              of: find.text('navigator'),
+              matching: find.byType(ConstrainedBox),
+            )
+            .first,
+      )
+      .constraints
+      .maxWidth;
+
+  testWidgets('a full-width root uses the whole frame', (tester) async {
+    await _pump(tester, 1600, ['Table'], fullWidthRoots: {'Table'});
+
+    expect(frameWidth(tester), MasterDetailFrame.maxFrameWidth);
+  });
+
+  testWidgets('a detail above a full-width root is a single column',
+      (tester) async {
+    await _pump(tester, 1600, ['Table', 'Bird'], fullWidthRoots: {'Table'});
+
+    expect(frameWidth(tester), MasterDetailFrame.maxColumnWidth);
   });
 }

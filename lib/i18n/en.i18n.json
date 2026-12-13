@@ -645,10 +645,14 @@
             "empty": "No birds found",
             "view_grouped": "Group by aviary",
             "view_list": "Show as list",
+            "view_table": "Show as table",
             "empty_none_title": "No birds yet",
             "empty_none_message": "Add your first bird. Photos, parents and sales can be added any time.",
             "empty_filtered_message": "No bird matches the filter or search.",
             "reset_filter": "Reset filter"
+        },
+        "table": {
+            "status": "Status"
         },
         "filter": {
             "show_results(count)": "Show {{count}} birds",
