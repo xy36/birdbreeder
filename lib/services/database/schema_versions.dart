@@ -3582,6 +3582,831 @@ i1.GeneratedColumn<int> _column_106(String aliasedName) =>
         type: i1.DriftSqlType.int,
         $customConstraints: 'NOT NULL DEFAULT 0 CHECK (is_external IN (0, 1))',
         defaultValue: const i1.CustomExpression('0'));
+
+final class Schema10 extends i0.VersionedSchema {
+  Schema10({required super.database}) : super(version: 10);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    birds,
+    breedingPairs,
+    broods,
+    eggs,
+    birdImages,
+    contacts,
+    finances,
+    financeCategories,
+    species,
+    cages,
+    birdColors,
+    pdfHeaderProfiles,
+    healthRecords,
+    workspaces,
+  ];
+  late final Shape18 birds = Shape18(
+      source: i0.VersionedTable(
+        entityName: 'birds',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_1,
+          _column_2,
+          _column_3,
+          _column_4,
+          _column_5,
+          _column_6,
+          _column_7,
+          _column_8,
+          _column_9,
+          _column_10,
+          _column_11,
+          _column_12,
+          _column_13,
+          _column_98,
+          _column_14,
+          _column_15,
+          _column_16,
+          _column_17,
+          _column_18,
+          _column_19,
+          _column_20,
+          _column_21,
+          _column_22,
+          _column_23,
+          _column_24,
+          _column_25,
+          _column_26,
+          _column_103,
+          _column_104,
+          _column_105,
+          _column_106,
+          _column_27,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape19 breedingPairs = Shape19(
+      source: i0.VersionedTable(
+        entityName: 'breeding_pairs',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_30,
+          _column_31,
+          _column_32,
+          _column_7,
+          _column_33,
+          _column_34,
+          _column_21,
+          _column_27,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape20 broods = Shape20(
+      source: i0.VersionedTable(
+        entityName: 'broods',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_35,
+          _column_7,
+          _column_33,
+          _column_34,
+          _column_21,
+          _column_27,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape21 eggs = Shape21(
+      source: i0.VersionedTable(
+        entityName: 'eggs',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_36,
+          _column_37,
+          _column_38,
+          _column_10,
+          _column_39,
+          _column_40,
+          _column_11,
+          _column_13,
+          _column_41,
+          _column_1,
+          _column_3,
+          _column_7,
+          _column_2,
+          _column_42,
+          _column_21,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape22 birdImages = Shape22(
+      source: i0.VersionedTable(
+        entityName: 'bird_images',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_78,
+          _column_79,
+          _column_80,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape23 contacts = Shape23(
+      source: i0.VersionedTable(
+        entityName: 'contacts',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_43,
+          _column_44,
+          _column_45,
+          _column_46,
+          _column_47,
+          _column_48,
+          _column_49,
+          _column_50,
+          _column_51,
+          _column_52,
+          _column_53,
+          _column_54,
+          _column_55,
+          _column_27,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape24 finances = Shape24(
+      source: i0.VersionedTable(
+        entityName: 'finances',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_56,
+          _column_57,
+          _column_58,
+          _column_21,
+          _column_59,
+          _column_60,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape25 financeCategories = Shape25(
+      source: i0.VersionedTable(
+        entityName: 'finance_categories',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_61,
+          _column_62,
+          _column_63,
+          _column_21,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape26 species = Shape26(
+      source: i0.VersionedTable(
+        entityName: 'species',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_64,
+          _column_65,
+          _column_66,
+          _column_67,
+          _column_68,
+          _column_96,
+          _column_97,
+          _column_21,
+          _column_27,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape27 cages = Shape27(
+      source: i0.VersionedTable(
+        entityName: 'cages',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_64,
+          _column_69,
+          _column_70,
+          _column_71,
+          _column_72,
+          _column_73,
+          _column_74,
+          _column_75,
+          _column_21,
+          _column_27,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape28 birdColors = Shape28(
+      source: i0.VersionedTable(
+        entityName: 'bird_colors',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_64,
+          _column_76,
+          _column_77,
+          _column_21,
+          _column_27,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape12 pdfHeaderProfiles = Shape12(
+      source: i0.VersionedTable(
+        entityName: 'pdf_header_profiles',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_61,
+          _column_81,
+          _column_82,
+          _column_83,
+          _column_84,
+          _column_85,
+          _column_86,
+          _column_87,
+          _column_88,
+          _column_89,
+          _column_90,
+          _column_91,
+          _column_92,
+          _column_93,
+          _column_94,
+          _column_95,
+          _column_28,
+          _column_29,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape29 healthRecords = Shape29(
+      source: i0.VersionedTable(
+        entityName: 'health_records',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_78,
+          _column_63,
+          _column_99,
+          _column_64,
+          _column_100,
+          _column_101,
+          _column_102,
+          _column_21,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape30 workspaces = Shape30(
+      source: i0.VersionedTable(
+        entityName: 'workspaces',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+}
+
+class Shape18 extends i0.VersionedTable {
+  Shape18({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get ringnumber =>
+      columnsByName['ringnumber']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get species =>
+      columnsByName['species']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get color =>
+      columnsByName['color']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get sex =>
+      columnsByName['sex']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get father =>
+      columnsByName['father']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get mother =>
+      columnsByName['mother']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get cage =>
+      columnsByName['cage']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get brood =>
+      columnsByName['brood']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get laidAt =>
+      columnsByName['laid_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get hatchedAt =>
+      columnsByName['hatched_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get fledgedAt =>
+      columnsByName['fledged_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get bornAt =>
+      columnsByName['born_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get diedAt =>
+      columnsByName['died_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get deathCause =>
+      columnsByName['death_cause']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get saleStatus =>
+      columnsByName['sale_status']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get listedAt =>
+      columnsByName['listed_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get soldAt =>
+      columnsByName['sold_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<double> get askingPrice =>
+      columnsByName['asking_price']! as i1.GeneratedColumn<double>;
+  i1.GeneratedColumn<double> get finalPrice =>
+      columnsByName['final_price']! as i1.GeneratedColumn<double>;
+  i1.GeneratedColumn<int> get boughtAt =>
+      columnsByName['bought_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<double> get boughtPrice =>
+      columnsByName['bought_price']! as i1.GeneratedColumn<double>;
+  i1.GeneratedColumn<String> get notes =>
+      columnsByName['notes']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get boughtFrom =>
+      columnsByName['bought_from']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get soldTo =>
+      columnsByName['sold_to']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get owner =>
+      columnsByName['owner']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get breeder =>
+      columnsByName['breeder']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get unknownLifecycle =>
+      columnsByName['unknown_lifecycle']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get originBirdId =>
+      columnsByName['origin_bird_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get originWorkspaceId =>
+      columnsByName['origin_workspace_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get originBreeder =>
+      columnsByName['origin_breeder']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get isExternal =>
+      columnsByName['is_external']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get user =>
+      columnsByName['user']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get created =>
+      columnsByName['created']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updated =>
+      columnsByName['updated']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get workspaceId =>
+      columnsByName['workspace_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get deleted =>
+      columnsByName['deleted']! as i1.GeneratedColumn<int>;
+}
+
+i1.GeneratedColumn<String> _column_107(String aliasedName) =>
+    i1.GeneratedColumn<String>('workspace_id', aliasedName, true,
+        type: i1.DriftSqlType.string, $customConstraints: 'NULL');
+i1.GeneratedColumn<int> _column_108(String aliasedName) =>
+    i1.GeneratedColumn<int>('deleted', aliasedName, true,
+        type: i1.DriftSqlType.int, $customConstraints: 'NULL');
+
+class Shape19 extends i0.VersionedTable {
+  Shape19({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get father =>
+      columnsByName['father']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get mother =>
+      columnsByName['mother']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get status =>
+      columnsByName['status']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get cage =>
+      columnsByName['cage']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get start =>
+      columnsByName['start']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get end =>
+      columnsByName['end']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get notes =>
+      columnsByName['notes']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get user =>
+      columnsByName['user']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get created =>
+      columnsByName['created']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updated =>
+      columnsByName['updated']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get workspaceId =>
+      columnsByName['workspace_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get deleted =>
+      columnsByName['deleted']! as i1.GeneratedColumn<int>;
+}
+
+class Shape20 extends i0.VersionedTable {
+  Shape20({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get breedingPair =>
+      columnsByName['breeding_pair']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get cage =>
+      columnsByName['cage']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get start =>
+      columnsByName['start']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get end =>
+      columnsByName['end']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get notes =>
+      columnsByName['notes']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get user =>
+      columnsByName['user']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get created =>
+      columnsByName['created']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updated =>
+      columnsByName['updated']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get workspaceId =>
+      columnsByName['workspace_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get deleted =>
+      columnsByName['deleted']! as i1.GeneratedColumn<int>;
+}
+
+class Shape21 extends i0.VersionedTable {
+  Shape21({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get brood =>
+      columnsByName['brood']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get number =>
+      columnsByName['number']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get laidAt =>
+      columnsByName['laid_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get hatchedAt =>
+      columnsByName['hatched_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get fertilizedAt =>
+      columnsByName['fertilized_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get unfertilizedAt =>
+      columnsByName['unfertilized_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get fledgedAt =>
+      columnsByName['fledged_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get diedAt =>
+      columnsByName['died_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get status =>
+      columnsByName['status']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get ringnumber =>
+      columnsByName['ringnumber']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get color =>
+      columnsByName['color']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get cage =>
+      columnsByName['cage']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get species =>
+      columnsByName['species']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get birdId =>
+      columnsByName['bird_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get notes =>
+      columnsByName['notes']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get created =>
+      columnsByName['created']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updated =>
+      columnsByName['updated']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get workspaceId =>
+      columnsByName['workspace_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get deleted =>
+      columnsByName['deleted']! as i1.GeneratedColumn<int>;
+}
+
+class Shape22 extends i0.VersionedTable {
+  Shape22({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get bird =>
+      columnsByName['bird']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get hash =>
+      columnsByName['hash']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get position =>
+      columnsByName['position']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get created =>
+      columnsByName['created']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updated =>
+      columnsByName['updated']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get workspaceId =>
+      columnsByName['workspace_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get deleted =>
+      columnsByName['deleted']! as i1.GeneratedColumn<int>;
+}
+
+class Shape23 extends i0.VersionedTable {
+  Shape23({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get number =>
+      columnsByName['number']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get phone =>
+      columnsByName['phone']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get cellPhoneNumber =>
+      columnsByName['cell_phone_number']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get title =>
+      columnsByName['title']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get firstName =>
+      columnsByName['first_name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get lastName =>
+      columnsByName['last_name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get email =>
+      columnsByName['email']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get address =>
+      columnsByName['address']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get city =>
+      columnsByName['city']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get country =>
+      columnsByName['country']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get postalCode =>
+      columnsByName['postal_code']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get website =>
+      columnsByName['website']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get isAppUser =>
+      columnsByName['is_app_user']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get user =>
+      columnsByName['user']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get created =>
+      columnsByName['created']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updated =>
+      columnsByName['updated']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get workspaceId =>
+      columnsByName['workspace_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get deleted =>
+      columnsByName['deleted']! as i1.GeneratedColumn<int>;
+}
+
+class Shape24 extends i0.VersionedTable {
+  Shape24({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get category =>
+      columnsByName['category']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get title =>
+      columnsByName['title']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<double> get amount =>
+      columnsByName['amount']! as i1.GeneratedColumn<double>;
+  i1.GeneratedColumn<String> get notes =>
+      columnsByName['notes']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get bird =>
+      columnsByName['bird']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get date =>
+      columnsByName['date']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get created =>
+      columnsByName['created']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updated =>
+      columnsByName['updated']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get workspaceId =>
+      columnsByName['workspace_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get deleted =>
+      columnsByName['deleted']! as i1.GeneratedColumn<int>;
+}
+
+class Shape25 extends i0.VersionedTable {
+  Shape25({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get name =>
+      columnsByName['name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get color =>
+      columnsByName['color']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get kind =>
+      columnsByName['kind']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get notes =>
+      columnsByName['notes']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get created =>
+      columnsByName['created']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updated =>
+      columnsByName['updated']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get workspaceId =>
+      columnsByName['workspace_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get deleted =>
+      columnsByName['deleted']! as i1.GeneratedColumn<int>;
+}
+
+class Shape26 extends i0.VersionedTable {
+  Shape26({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get name =>
+      columnsByName['name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get latName =>
+      columnsByName['lat_name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get imageUrl =>
+      columnsByName['image_url']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get incubationDays =>
+      columnsByName['incubation_days']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get fledgeDays =>
+      columnsByName['fledge_days']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get endangered =>
+      columnsByName['endangered']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get reportable =>
+      columnsByName['reportable']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get notes =>
+      columnsByName['notes']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get user =>
+      columnsByName['user']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get created =>
+      columnsByName['created']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updated =>
+      columnsByName['updated']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get workspaceId =>
+      columnsByName['workspace_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get deleted =>
+      columnsByName['deleted']! as i1.GeneratedColumn<int>;
+}
+
+class Shape27 extends i0.VersionedTable {
+  Shape27({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get name =>
+      columnsByName['name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get description =>
+      columnsByName['description']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get width =>
+      columnsByName['width']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get height =>
+      columnsByName['height']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get depth =>
+      columnsByName['depth']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get type =>
+      columnsByName['type']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get location =>
+      columnsByName['location']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get capacity =>
+      columnsByName['capacity']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get notes =>
+      columnsByName['notes']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get user =>
+      columnsByName['user']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get created =>
+      columnsByName['created']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updated =>
+      columnsByName['updated']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get workspaceId =>
+      columnsByName['workspace_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get deleted =>
+      columnsByName['deleted']! as i1.GeneratedColumn<int>;
+}
+
+class Shape28 extends i0.VersionedTable {
+  Shape28({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get name =>
+      columnsByName['name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get hex =>
+      columnsByName['hex']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get inheritance =>
+      columnsByName['inheritance']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get notes =>
+      columnsByName['notes']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get user =>
+      columnsByName['user']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get created =>
+      columnsByName['created']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updated =>
+      columnsByName['updated']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get workspaceId =>
+      columnsByName['workspace_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get deleted =>
+      columnsByName['deleted']! as i1.GeneratedColumn<int>;
+}
+
+class Shape29 extends i0.VersionedTable {
+  Shape29({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get bird =>
+      columnsByName['bird']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get kind =>
+      columnsByName['kind']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get date =>
+      columnsByName['date']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get name =>
+      columnsByName['name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get dose =>
+      columnsByName['dose']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<double> get weightGrams =>
+      columnsByName['weight_grams']! as i1.GeneratedColumn<double>;
+  i1.GeneratedColumn<int> get endsAt =>
+      columnsByName['ends_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get notes =>
+      columnsByName['notes']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get created =>
+      columnsByName['created']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updated =>
+      columnsByName['updated']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get workspaceId =>
+      columnsByName['workspace_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get deleted =>
+      columnsByName['deleted']! as i1.GeneratedColumn<int>;
+}
+
+class Shape30 extends i0.VersionedTable {
+  Shape30({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+}
+
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
   required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
@@ -3591,6 +4416,7 @@ i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema7 schema) from6To7,
   required Future<void> Function(i1.Migrator m, Schema8 schema) from7To8,
   required Future<void> Function(i1.Migrator m, Schema9 schema) from8To9,
+  required Future<void> Function(i1.Migrator m, Schema10 schema) from9To10,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -3634,6 +4460,11 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from8To9(migrator, schema);
         return 9;
+      case 9:
+        final schema = Schema10(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from9To10(migrator, schema);
+        return 10;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -3649,6 +4480,7 @@ i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema7 schema) from6To7,
   required Future<void> Function(i1.Migrator m, Schema8 schema) from7To8,
   required Future<void> Function(i1.Migrator m, Schema9 schema) from8To9,
+  required Future<void> Function(i1.Migrator m, Schema10 schema) from9To10,
 }) =>
     i0.VersionedSchema.stepByStepHelper(
         step: migrationSteps(
@@ -3660,4 +4492,5 @@ i1.OnUpgrade stepByStep({
       from6To7: from6To7,
       from7To8: from7To8,
       from8To9: from8To9,
+      from9To10: from9To10,
     ));

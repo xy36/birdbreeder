@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'generated/schema.dart';
 import 'generated/schema_v5.dart' as v5;
 import 'generated/schema_v8.dart' as v8;
+import 'generated/schema_v9.dart' as v9;
 
 /// Verifies that the Drift schema migrations produce the expected schema and
 /// keep existing data intact.
@@ -149,16 +150,66 @@ void main() {
     expect(father.originBreeder, 'Erika Muster');
   });
 
+  test('migrating from v9 to v10 yields the expected schema', () async {
+    final connection = await verifier.startAt(9);
+    final db = AppDatabase.forTesting(connection);
+    addTearDown(db.close);
+
+    await verifier.migrateAndValidate(db, 10);
+  });
+
+  test('v10 files every record under one Bestand and fills missing times',
+      () async {
+    final schema = await verifier.schemaAt(9);
+    final old = v9.DatabaseAtV9(schema.newConnection());
+    await old.customStatement(
+      'INSERT INTO birds (id, ringnumber, created, updated) VALUES '
+      "('bird00000000001', 'DE-1-26', NULL, '2026-01-02T03:04:05.000Z'), "
+      "('bird00000000002', 'DE-2-26', '2025-01-01T00:00:00.000Z', NULL)",
+    );
+    await old.customStatement(
+      "INSERT INTO contacts (id, first_name) VALUES ('contact00000001', 'A')",
+    );
+    await old.close();
+
+    final db = AppDatabase.forTesting(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 10);
+
+    final workspaces = await db.customSelect('SELECT id FROM workspaces').get();
+    expect(workspaces, hasLength(1));
+    final workspace = workspaces.single.read<String>('id');
+    Future<Map<String, Object?>> row(String table, String id) async =>
+        (await db.customSelect(
+          'SELECT workspace_id, created, updated, deleted FROM $table '
+          'WHERE id = ?',
+          variables: [Variable<String>(id)],
+        ).getSingle())
+            .data;
+
+    final first = await row('birds', 'bird00000000001');
+    expect(first['workspace_id'], workspace);
+    expect(first['created'], '2026-01-02T03:04:05.000Z');
+    expect(first['updated'], '2026-01-02T03:04:05.000Z');
+    expect(first['deleted'], isNull);
+    final second = await row('birds', 'bird00000000002');
+    expect(second['updated'], '2025-01-01T00:00:00.000Z');
+    final contact = await row('contacts', 'contact00000001');
+    expect(contact['workspace_id'], workspace);
+    expect(contact['created'], isA<String>());
+    expect(contact['updated'], contact['created']);
+  });
+
   // Restoring a backup writes its raw SQLite file over the live database, so
   // the next launch opens a file that may be several versions behind. These
   // cover the multi-step jumps `stepByStep` then has to make in one go.
-  for (final from in const [1, 2, 3, 4, 5, 6, 7]) {
-    test('restoring a v$from backup migrates all the way to v9', () async {
+  for (final from in const [1, 2, 3, 4, 5, 6, 7, 8]) {
+    test('restoring a v$from backup migrates all the way to v10', () async {
       final connection = await verifier.startAt(from);
       final db = AppDatabase.forTesting(connection);
       addTearDown(db.close);
 
-      await verifier.migrateAndValidate(db, 9);
+      await verifier.migrateAndValidate(db, 10);
     });
   }
 }

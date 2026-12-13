@@ -194,12 +194,18 @@ void main() {
     final database = await _open(anonymized, 'v5after');
     addTearDown(database.close);
 
-    final bird = await database.select(database.birds).getSingle();
-    expect(bird.ringnumber, 'RING-00001');
-    expect(bird.notes, 'Notiz');
-    expect(bird.owner, 'contact00000001');
-    final contact = await database.select(database.contacts).getSingle();
-    expect(contact.firstName, isNot('Hans'));
-    expect(contact.email, isNot(contains('private')));
+    // Read like the app does: the repository keeps dates as text, which
+    // Drift's typed reads do not parse yet (package 2.2).
+    final bird = await database
+        .customSelect('SELECT ringnumber, notes, owner FROM birds')
+        .getSingle();
+    expect(bird.read<String>('ringnumber'), 'RING-00001');
+    expect(bird.read<String>('notes'), 'Notiz');
+    expect(bird.read<String>('owner'), 'contact00000001');
+    final contact = await database
+        .customSelect('SELECT first_name, email FROM contacts')
+        .getSingle();
+    expect(contact.read<String?>('first_name'), isNot('Hans'));
+    expect(contact.read<String?>('email'), isNot(contains('private')));
   });
 }

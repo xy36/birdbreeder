@@ -214,6 +214,18 @@ class $BirdsTable extends Birds with TableInfo<$BirdsTable, Bird> {
   late final GeneratedColumn<DateTime> updated = GeneratedColumn<DateTime>(
       'updated', aliasedName, true,
       type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _workspaceIdMeta =
+      const VerificationMeta('workspaceId');
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+      'workspace_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _deletedMeta =
+      const VerificationMeta('deleted');
+  @override
+  late final GeneratedColumn<DateTime> deleted = GeneratedColumn<DateTime>(
+      'deleted', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -250,7 +262,9 @@ class $BirdsTable extends Birds with TableInfo<$BirdsTable, Bird> {
         isExternal,
         user,
         created,
-        updated
+        updated,
+        workspaceId,
+        deleted
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -427,6 +441,16 @@ class $BirdsTable extends Birds with TableInfo<$BirdsTable, Bird> {
       context.handle(_updatedMeta,
           updated.isAcceptableOrUnknown(data['updated']!, _updatedMeta));
     }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+          _workspaceIdMeta,
+          workspaceId.isAcceptableOrUnknown(
+              data['workspace_id']!, _workspaceIdMeta));
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(_deletedMeta,
+          deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta));
+    }
     return context;
   }
 
@@ -506,6 +530,10 @@ class $BirdsTable extends Birds with TableInfo<$BirdsTable, Bird> {
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created']),
       updated: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}updated']),
+      workspaceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}workspace_id']),
+      deleted: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted']),
     );
   }
 
@@ -551,6 +579,8 @@ class Bird extends DataClass implements Insertable<Bird> {
   final String? user;
   final DateTime? created;
   final DateTime? updated;
+  final String? workspaceId;
+  final DateTime? deleted;
   const Bird(
       {required this.id,
       this.ringnumber,
@@ -586,7 +616,9 @@ class Bird extends DataClass implements Insertable<Bird> {
       required this.isExternal,
       this.user,
       this.created,
-      this.updated});
+      this.updated,
+      this.workspaceId,
+      this.deleted});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -687,6 +719,12 @@ class Bird extends DataClass implements Insertable<Bird> {
     if (!nullToAbsent || updated != null) {
       map['updated'] = Variable<DateTime>(updated);
     }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    if (!nullToAbsent || deleted != null) {
+      map['deleted'] = Variable<DateTime>(deleted);
+    }
     return map;
   }
 
@@ -774,6 +812,12 @@ class Bird extends DataClass implements Insertable<Bird> {
       updated: updated == null && nullToAbsent
           ? const Value.absent()
           : Value(updated),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      deleted: deleted == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deleted),
     );
   }
 
@@ -817,6 +861,8 @@ class Bird extends DataClass implements Insertable<Bird> {
       user: serializer.fromJson<String?>(json['user']),
       created: serializer.fromJson<DateTime?>(json['created']),
       updated: serializer.fromJson<DateTime?>(json['updated']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      deleted: serializer.fromJson<DateTime?>(json['deleted']),
     );
   }
   @override
@@ -858,6 +904,8 @@ class Bird extends DataClass implements Insertable<Bird> {
       'user': serializer.toJson<String?>(user),
       'created': serializer.toJson<DateTime?>(created),
       'updated': serializer.toJson<DateTime?>(updated),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'deleted': serializer.toJson<DateTime?>(deleted),
     };
   }
 
@@ -896,7 +944,9 @@ class Bird extends DataClass implements Insertable<Bird> {
           bool? isExternal,
           Value<String?> user = const Value.absent(),
           Value<DateTime?> created = const Value.absent(),
-          Value<DateTime?> updated = const Value.absent()}) =>
+          Value<DateTime?> updated = const Value.absent(),
+          Value<String?> workspaceId = const Value.absent(),
+          Value<DateTime?> deleted = const Value.absent()}) =>
       Bird(
         id: id ?? this.id,
         ringnumber: ringnumber.present ? ringnumber.value : this.ringnumber,
@@ -939,6 +989,8 @@ class Bird extends DataClass implements Insertable<Bird> {
         user: user.present ? user.value : this.user,
         created: created.present ? created.value : this.created,
         updated: updated.present ? updated.value : this.updated,
+        workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+        deleted: deleted.present ? deleted.value : this.deleted,
       );
   Bird copyWithCompanion(BirdsCompanion data) {
     return Bird(
@@ -993,6 +1045,9 @@ class Bird extends DataClass implements Insertable<Bird> {
       user: data.user.present ? data.user.value : this.user,
       created: data.created.present ? data.created.value : this.created,
       updated: data.updated.present ? data.updated.value : this.updated,
+      workspaceId:
+          data.workspaceId.present ? data.workspaceId.value : this.workspaceId,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
     );
   }
 
@@ -1033,7 +1088,9 @@ class Bird extends DataClass implements Insertable<Bird> {
           ..write('isExternal: $isExternal, ')
           ..write('user: $user, ')
           ..write('created: $created, ')
-          ..write('updated: $updated')
+          ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted')
           ..write(')'))
         .toString();
   }
@@ -1074,7 +1131,9 @@ class Bird extends DataClass implements Insertable<Bird> {
         isExternal,
         user,
         created,
-        updated
+        updated,
+        workspaceId,
+        deleted
       ]);
   @override
   bool operator ==(Object other) =>
@@ -1114,7 +1173,9 @@ class Bird extends DataClass implements Insertable<Bird> {
           other.isExternal == this.isExternal &&
           other.user == this.user &&
           other.created == this.created &&
-          other.updated == this.updated);
+          other.updated == this.updated &&
+          other.workspaceId == this.workspaceId &&
+          other.deleted == this.deleted);
 }
 
 class BirdsCompanion extends UpdateCompanion<Bird> {
@@ -1153,6 +1214,8 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
   final Value<String?> user;
   final Value<DateTime?> created;
   final Value<DateTime?> updated;
+  final Value<String?> workspaceId;
+  final Value<DateTime?> deleted;
   final Value<int> rowid;
   const BirdsCompanion({
     this.id = const Value.absent(),
@@ -1190,6 +1253,8 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
     this.user = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   BirdsCompanion.insert({
@@ -1228,6 +1293,8 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
     this.user = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id);
   static Insertable<Bird> custom({
@@ -1266,6 +1333,8 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
     Expression<String>? user,
     Expression<DateTime>? created,
     Expression<DateTime>? updated,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? deleted,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1304,6 +1373,8 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
       if (user != null) 'user': user,
       if (created != null) 'created': created,
       if (updated != null) 'updated': updated,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (deleted != null) 'deleted': deleted,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1344,6 +1415,8 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
       Value<String?>? user,
       Value<DateTime?>? created,
       Value<DateTime?>? updated,
+      Value<String?>? workspaceId,
+      Value<DateTime?>? deleted,
       Value<int>? rowid}) {
     return BirdsCompanion(
       id: id ?? this.id,
@@ -1381,6 +1454,8 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
       user: user ?? this.user,
       created: created ?? this.created,
       updated: updated ?? this.updated,
+      workspaceId: workspaceId ?? this.workspaceId,
+      deleted: deleted ?? this.deleted,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1493,6 +1568,12 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
     if (updated.present) {
       map['updated'] = Variable<DateTime>(updated.value);
     }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<DateTime>(deleted.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1537,6 +1618,8 @@ class BirdsCompanion extends UpdateCompanion<Bird> {
           ..write('user: $user, ')
           ..write('created: $created, ')
           ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1606,6 +1689,18 @@ class $BreedingPairsTable extends BreedingPairs
   late final GeneratedColumn<DateTime> updated = GeneratedColumn<DateTime>(
       'updated', aliasedName, true,
       type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _workspaceIdMeta =
+      const VerificationMeta('workspaceId');
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+      'workspace_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _deletedMeta =
+      const VerificationMeta('deleted');
+  @override
+  late final GeneratedColumn<DateTime> deleted = GeneratedColumn<DateTime>(
+      'deleted', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -1618,7 +1713,9 @@ class $BreedingPairsTable extends BreedingPairs
         notes,
         user,
         created,
-        updated
+        updated,
+        workspaceId,
+        deleted
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1681,6 +1778,16 @@ class $BreedingPairsTable extends BreedingPairs
       context.handle(_updatedMeta,
           updated.isAcceptableOrUnknown(data['updated']!, _updatedMeta));
     }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+          _workspaceIdMeta,
+          workspaceId.isAcceptableOrUnknown(
+              data['workspace_id']!, _workspaceIdMeta));
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(_deletedMeta,
+          deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta));
+    }
     return context;
   }
 
@@ -1712,6 +1819,10 @@ class $BreedingPairsTable extends BreedingPairs
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created']),
       updated: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}updated']),
+      workspaceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}workspace_id']),
+      deleted: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted']),
     );
   }
 
@@ -1733,6 +1844,8 @@ class BreedingPair extends DataClass implements Insertable<BreedingPair> {
   final String? user;
   final DateTime? created;
   final DateTime? updated;
+  final String? workspaceId;
+  final DateTime? deleted;
   const BreedingPair(
       {required this.id,
       required this.father,
@@ -1744,7 +1857,9 @@ class BreedingPair extends DataClass implements Insertable<BreedingPair> {
       this.notes,
       this.user,
       this.created,
-      this.updated});
+      this.updated,
+      this.workspaceId,
+      this.deleted});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -1773,6 +1888,12 @@ class BreedingPair extends DataClass implements Insertable<BreedingPair> {
     if (!nullToAbsent || updated != null) {
       map['updated'] = Variable<DateTime>(updated);
     }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    if (!nullToAbsent || deleted != null) {
+      map['deleted'] = Variable<DateTime>(deleted);
+    }
     return map;
   }
 
@@ -1795,6 +1916,12 @@ class BreedingPair extends DataClass implements Insertable<BreedingPair> {
       updated: updated == null && nullToAbsent
           ? const Value.absent()
           : Value(updated),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      deleted: deleted == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deleted),
     );
   }
 
@@ -1813,6 +1940,8 @@ class BreedingPair extends DataClass implements Insertable<BreedingPair> {
       user: serializer.fromJson<String?>(json['user']),
       created: serializer.fromJson<DateTime?>(json['created']),
       updated: serializer.fromJson<DateTime?>(json['updated']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      deleted: serializer.fromJson<DateTime?>(json['deleted']),
     );
   }
   @override
@@ -1830,6 +1959,8 @@ class BreedingPair extends DataClass implements Insertable<BreedingPair> {
       'user': serializer.toJson<String?>(user),
       'created': serializer.toJson<DateTime?>(created),
       'updated': serializer.toJson<DateTime?>(updated),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'deleted': serializer.toJson<DateTime?>(deleted),
     };
   }
 
@@ -1844,7 +1975,9 @@ class BreedingPair extends DataClass implements Insertable<BreedingPair> {
           Value<String?> notes = const Value.absent(),
           Value<String?> user = const Value.absent(),
           Value<DateTime?> created = const Value.absent(),
-          Value<DateTime?> updated = const Value.absent()}) =>
+          Value<DateTime?> updated = const Value.absent(),
+          Value<String?> workspaceId = const Value.absent(),
+          Value<DateTime?> deleted = const Value.absent()}) =>
       BreedingPair(
         id: id ?? this.id,
         father: father ?? this.father,
@@ -1857,6 +1990,8 @@ class BreedingPair extends DataClass implements Insertable<BreedingPair> {
         user: user.present ? user.value : this.user,
         created: created.present ? created.value : this.created,
         updated: updated.present ? updated.value : this.updated,
+        workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+        deleted: deleted.present ? deleted.value : this.deleted,
       );
   BreedingPair copyWithCompanion(BreedingPairsCompanion data) {
     return BreedingPair(
@@ -1871,6 +2006,9 @@ class BreedingPair extends DataClass implements Insertable<BreedingPair> {
       user: data.user.present ? data.user.value : this.user,
       created: data.created.present ? data.created.value : this.created,
       updated: data.updated.present ? data.updated.value : this.updated,
+      workspaceId:
+          data.workspaceId.present ? data.workspaceId.value : this.workspaceId,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
     );
   }
 
@@ -1887,14 +2025,16 @@ class BreedingPair extends DataClass implements Insertable<BreedingPair> {
           ..write('notes: $notes, ')
           ..write('user: $user, ')
           ..write('created: $created, ')
-          ..write('updated: $updated')
+          ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted')
           ..write(')'))
         .toString();
   }
 
   @override
   int get hashCode => Object.hash(id, father, mother, status, cage, start, end,
-      notes, user, created, updated);
+      notes, user, created, updated, workspaceId, deleted);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1909,7 +2049,9 @@ class BreedingPair extends DataClass implements Insertable<BreedingPair> {
           other.notes == this.notes &&
           other.user == this.user &&
           other.created == this.created &&
-          other.updated == this.updated);
+          other.updated == this.updated &&
+          other.workspaceId == this.workspaceId &&
+          other.deleted == this.deleted);
 }
 
 class BreedingPairsCompanion extends UpdateCompanion<BreedingPair> {
@@ -1924,6 +2066,8 @@ class BreedingPairsCompanion extends UpdateCompanion<BreedingPair> {
   final Value<String?> user;
   final Value<DateTime?> created;
   final Value<DateTime?> updated;
+  final Value<String?> workspaceId;
+  final Value<DateTime?> deleted;
   final Value<int> rowid;
   const BreedingPairsCompanion({
     this.id = const Value.absent(),
@@ -1937,6 +2081,8 @@ class BreedingPairsCompanion extends UpdateCompanion<BreedingPair> {
     this.user = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   BreedingPairsCompanion.insert({
@@ -1951,6 +2097,8 @@ class BreedingPairsCompanion extends UpdateCompanion<BreedingPair> {
     this.user = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         father = Value(father),
@@ -1968,6 +2116,8 @@ class BreedingPairsCompanion extends UpdateCompanion<BreedingPair> {
     Expression<String>? user,
     Expression<DateTime>? created,
     Expression<DateTime>? updated,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? deleted,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1982,6 +2132,8 @@ class BreedingPairsCompanion extends UpdateCompanion<BreedingPair> {
       if (user != null) 'user': user,
       if (created != null) 'created': created,
       if (updated != null) 'updated': updated,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (deleted != null) 'deleted': deleted,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1998,6 +2150,8 @@ class BreedingPairsCompanion extends UpdateCompanion<BreedingPair> {
       Value<String?>? user,
       Value<DateTime?>? created,
       Value<DateTime?>? updated,
+      Value<String?>? workspaceId,
+      Value<DateTime?>? deleted,
       Value<int>? rowid}) {
     return BreedingPairsCompanion(
       id: id ?? this.id,
@@ -2011,6 +2165,8 @@ class BreedingPairsCompanion extends UpdateCompanion<BreedingPair> {
       user: user ?? this.user,
       created: created ?? this.created,
       updated: updated ?? this.updated,
+      workspaceId: workspaceId ?? this.workspaceId,
+      deleted: deleted ?? this.deleted,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2051,6 +2207,12 @@ class BreedingPairsCompanion extends UpdateCompanion<BreedingPair> {
     if (updated.present) {
       map['updated'] = Variable<DateTime>(updated.value);
     }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<DateTime>(deleted.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2071,6 +2233,8 @@ class BreedingPairsCompanion extends UpdateCompanion<BreedingPair> {
           ..write('user: $user, ')
           ..write('created: $created, ')
           ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2130,9 +2294,32 @@ class $BroodsTable extends Broods with TableInfo<$BroodsTable, Brood> {
   late final GeneratedColumn<DateTime> updated = GeneratedColumn<DateTime>(
       'updated', aliasedName, true,
       type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _workspaceIdMeta =
+      const VerificationMeta('workspaceId');
   @override
-  List<GeneratedColumn> get $columns =>
-      [id, breedingPair, cage, start, end, notes, user, created, updated];
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+      'workspace_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _deletedMeta =
+      const VerificationMeta('deleted');
+  @override
+  late final GeneratedColumn<DateTime> deleted = GeneratedColumn<DateTime>(
+      'deleted', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        breedingPair,
+        cage,
+        start,
+        end,
+        notes,
+        user,
+        created,
+        updated,
+        workspaceId,
+        deleted
+      ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -2182,6 +2369,16 @@ class $BroodsTable extends Broods with TableInfo<$BroodsTable, Brood> {
       context.handle(_updatedMeta,
           updated.isAcceptableOrUnknown(data['updated']!, _updatedMeta));
     }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+          _workspaceIdMeta,
+          workspaceId.isAcceptableOrUnknown(
+              data['workspace_id']!, _workspaceIdMeta));
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(_deletedMeta,
+          deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta));
+    }
     return context;
   }
 
@@ -2209,6 +2406,10 @@ class $BroodsTable extends Broods with TableInfo<$BroodsTable, Brood> {
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created']),
       updated: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}updated']),
+      workspaceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}workspace_id']),
+      deleted: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted']),
     );
   }
 
@@ -2228,6 +2429,8 @@ class Brood extends DataClass implements Insertable<Brood> {
   final String? user;
   final DateTime? created;
   final DateTime? updated;
+  final String? workspaceId;
+  final DateTime? deleted;
   const Brood(
       {required this.id,
       this.breedingPair,
@@ -2237,7 +2440,9 @@ class Brood extends DataClass implements Insertable<Brood> {
       this.notes,
       this.user,
       this.created,
-      this.updated});
+      this.updated,
+      this.workspaceId,
+      this.deleted});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -2266,6 +2471,12 @@ class Brood extends DataClass implements Insertable<Brood> {
     if (!nullToAbsent || updated != null) {
       map['updated'] = Variable<DateTime>(updated);
     }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    if (!nullToAbsent || deleted != null) {
+      map['deleted'] = Variable<DateTime>(deleted);
+    }
     return map;
   }
 
@@ -2288,6 +2499,12 @@ class Brood extends DataClass implements Insertable<Brood> {
       updated: updated == null && nullToAbsent
           ? const Value.absent()
           : Value(updated),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      deleted: deleted == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deleted),
     );
   }
 
@@ -2304,6 +2521,8 @@ class Brood extends DataClass implements Insertable<Brood> {
       user: serializer.fromJson<String?>(json['user']),
       created: serializer.fromJson<DateTime?>(json['created']),
       updated: serializer.fromJson<DateTime?>(json['updated']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      deleted: serializer.fromJson<DateTime?>(json['deleted']),
     );
   }
   @override
@@ -2319,6 +2538,8 @@ class Brood extends DataClass implements Insertable<Brood> {
       'user': serializer.toJson<String?>(user),
       'created': serializer.toJson<DateTime?>(created),
       'updated': serializer.toJson<DateTime?>(updated),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'deleted': serializer.toJson<DateTime?>(deleted),
     };
   }
 
@@ -2331,7 +2552,9 @@ class Brood extends DataClass implements Insertable<Brood> {
           Value<String?> notes = const Value.absent(),
           Value<String?> user = const Value.absent(),
           Value<DateTime?> created = const Value.absent(),
-          Value<DateTime?> updated = const Value.absent()}) =>
+          Value<DateTime?> updated = const Value.absent(),
+          Value<String?> workspaceId = const Value.absent(),
+          Value<DateTime?> deleted = const Value.absent()}) =>
       Brood(
         id: id ?? this.id,
         breedingPair:
@@ -2343,6 +2566,8 @@ class Brood extends DataClass implements Insertable<Brood> {
         user: user.present ? user.value : this.user,
         created: created.present ? created.value : this.created,
         updated: updated.present ? updated.value : this.updated,
+        workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+        deleted: deleted.present ? deleted.value : this.deleted,
       );
   Brood copyWithCompanion(BroodsCompanion data) {
     return Brood(
@@ -2357,6 +2582,9 @@ class Brood extends DataClass implements Insertable<Brood> {
       user: data.user.present ? data.user.value : this.user,
       created: data.created.present ? data.created.value : this.created,
       updated: data.updated.present ? data.updated.value : this.updated,
+      workspaceId:
+          data.workspaceId.present ? data.workspaceId.value : this.workspaceId,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
     );
   }
 
@@ -2371,14 +2599,16 @@ class Brood extends DataClass implements Insertable<Brood> {
           ..write('notes: $notes, ')
           ..write('user: $user, ')
           ..write('created: $created, ')
-          ..write('updated: $updated')
+          ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
-      id, breedingPair, cage, start, end, notes, user, created, updated);
+  int get hashCode => Object.hash(id, breedingPair, cage, start, end, notes,
+      user, created, updated, workspaceId, deleted);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -2391,7 +2621,9 @@ class Brood extends DataClass implements Insertable<Brood> {
           other.notes == this.notes &&
           other.user == this.user &&
           other.created == this.created &&
-          other.updated == this.updated);
+          other.updated == this.updated &&
+          other.workspaceId == this.workspaceId &&
+          other.deleted == this.deleted);
 }
 
 class BroodsCompanion extends UpdateCompanion<Brood> {
@@ -2404,6 +2636,8 @@ class BroodsCompanion extends UpdateCompanion<Brood> {
   final Value<String?> user;
   final Value<DateTime?> created;
   final Value<DateTime?> updated;
+  final Value<String?> workspaceId;
+  final Value<DateTime?> deleted;
   final Value<int> rowid;
   const BroodsCompanion({
     this.id = const Value.absent(),
@@ -2415,6 +2649,8 @@ class BroodsCompanion extends UpdateCompanion<Brood> {
     this.user = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   BroodsCompanion.insert({
@@ -2427,6 +2663,8 @@ class BroodsCompanion extends UpdateCompanion<Brood> {
     this.user = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id);
   static Insertable<Brood> custom({
@@ -2439,6 +2677,8 @@ class BroodsCompanion extends UpdateCompanion<Brood> {
     Expression<String>? user,
     Expression<DateTime>? created,
     Expression<DateTime>? updated,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? deleted,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -2451,6 +2691,8 @@ class BroodsCompanion extends UpdateCompanion<Brood> {
       if (user != null) 'user': user,
       if (created != null) 'created': created,
       if (updated != null) 'updated': updated,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (deleted != null) 'deleted': deleted,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -2465,6 +2707,8 @@ class BroodsCompanion extends UpdateCompanion<Brood> {
       Value<String?>? user,
       Value<DateTime?>? created,
       Value<DateTime?>? updated,
+      Value<String?>? workspaceId,
+      Value<DateTime?>? deleted,
       Value<int>? rowid}) {
     return BroodsCompanion(
       id: id ?? this.id,
@@ -2476,6 +2720,8 @@ class BroodsCompanion extends UpdateCompanion<Brood> {
       user: user ?? this.user,
       created: created ?? this.created,
       updated: updated ?? this.updated,
+      workspaceId: workspaceId ?? this.workspaceId,
+      deleted: deleted ?? this.deleted,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -2510,6 +2756,12 @@ class BroodsCompanion extends UpdateCompanion<Brood> {
     if (updated.present) {
       map['updated'] = Variable<DateTime>(updated.value);
     }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<DateTime>(deleted.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -2528,6 +2780,8 @@ class BroodsCompanion extends UpdateCompanion<Brood> {
           ..write('user: $user, ')
           ..write('created: $created, ')
           ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -2639,6 +2893,18 @@ class $EggsTable extends Eggs with TableInfo<$EggsTable, Egg> {
   late final GeneratedColumn<DateTime> updated = GeneratedColumn<DateTime>(
       'updated', aliasedName, true,
       type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _workspaceIdMeta =
+      const VerificationMeta('workspaceId');
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+      'workspace_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _deletedMeta =
+      const VerificationMeta('deleted');
+  @override
+  late final GeneratedColumn<DateTime> deleted = GeneratedColumn<DateTime>(
+      'deleted', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -2658,7 +2924,9 @@ class $EggsTable extends Eggs with TableInfo<$EggsTable, Egg> {
         birdId,
         notes,
         created,
-        updated
+        updated,
+        workspaceId,
+        deleted
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2755,6 +3023,16 @@ class $EggsTable extends Eggs with TableInfo<$EggsTable, Egg> {
       context.handle(_updatedMeta,
           updated.isAcceptableOrUnknown(data['updated']!, _updatedMeta));
     }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+          _workspaceIdMeta,
+          workspaceId.isAcceptableOrUnknown(
+              data['workspace_id']!, _workspaceIdMeta));
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(_deletedMeta,
+          deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta));
+    }
     return context;
   }
 
@@ -2800,6 +3078,10 @@ class $EggsTable extends Eggs with TableInfo<$EggsTable, Egg> {
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created']),
       updated: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}updated']),
+      workspaceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}workspace_id']),
+      deleted: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted']),
     );
   }
 
@@ -2828,6 +3110,8 @@ class Egg extends DataClass implements Insertable<Egg> {
   final String? notes;
   final DateTime? created;
   final DateTime? updated;
+  final String? workspaceId;
+  final DateTime? deleted;
   const Egg(
       {required this.id,
       required this.brood,
@@ -2846,7 +3130,9 @@ class Egg extends DataClass implements Insertable<Egg> {
       this.birdId,
       this.notes,
       this.created,
-      this.updated});
+      this.updated,
+      this.workspaceId,
+      this.deleted});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -2894,6 +3180,12 @@ class Egg extends DataClass implements Insertable<Egg> {
     if (!nullToAbsent || updated != null) {
       map['updated'] = Variable<DateTime>(updated);
     }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    if (!nullToAbsent || deleted != null) {
+      map['deleted'] = Variable<DateTime>(deleted);
+    }
     return map;
   }
 
@@ -2937,6 +3229,12 @@ class Egg extends DataClass implements Insertable<Egg> {
       updated: updated == null && nullToAbsent
           ? const Value.absent()
           : Value(updated),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      deleted: deleted == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deleted),
     );
   }
 
@@ -2962,6 +3260,8 @@ class Egg extends DataClass implements Insertable<Egg> {
       notes: serializer.fromJson<String?>(json['notes']),
       created: serializer.fromJson<DateTime?>(json['created']),
       updated: serializer.fromJson<DateTime?>(json['updated']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      deleted: serializer.fromJson<DateTime?>(json['deleted']),
     );
   }
   @override
@@ -2986,6 +3286,8 @@ class Egg extends DataClass implements Insertable<Egg> {
       'notes': serializer.toJson<String?>(notes),
       'created': serializer.toJson<DateTime?>(created),
       'updated': serializer.toJson<DateTime?>(updated),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'deleted': serializer.toJson<DateTime?>(deleted),
     };
   }
 
@@ -3007,7 +3309,9 @@ class Egg extends DataClass implements Insertable<Egg> {
           Value<String?> birdId = const Value.absent(),
           Value<String?> notes = const Value.absent(),
           Value<DateTime?> created = const Value.absent(),
-          Value<DateTime?> updated = const Value.absent()}) =>
+          Value<DateTime?> updated = const Value.absent(),
+          Value<String?> workspaceId = const Value.absent(),
+          Value<DateTime?> deleted = const Value.absent()}) =>
       Egg(
         id: id ?? this.id,
         brood: brood ?? this.brood,
@@ -3029,6 +3333,8 @@ class Egg extends DataClass implements Insertable<Egg> {
         notes: notes.present ? notes.value : this.notes,
         created: created.present ? created.value : this.created,
         updated: updated.present ? updated.value : this.updated,
+        workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+        deleted: deleted.present ? deleted.value : this.deleted,
       );
   Egg copyWithCompanion(EggsCompanion data) {
     return Egg(
@@ -3055,6 +3361,9 @@ class Egg extends DataClass implements Insertable<Egg> {
       notes: data.notes.present ? data.notes.value : this.notes,
       created: data.created.present ? data.created.value : this.created,
       updated: data.updated.present ? data.updated.value : this.updated,
+      workspaceId:
+          data.workspaceId.present ? data.workspaceId.value : this.workspaceId,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
     );
   }
 
@@ -3078,7 +3387,9 @@ class Egg extends DataClass implements Insertable<Egg> {
           ..write('birdId: $birdId, ')
           ..write('notes: $notes, ')
           ..write('created: $created, ')
-          ..write('updated: $updated')
+          ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted')
           ..write(')'))
         .toString();
   }
@@ -3102,7 +3413,9 @@ class Egg extends DataClass implements Insertable<Egg> {
       birdId,
       notes,
       created,
-      updated);
+      updated,
+      workspaceId,
+      deleted);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -3124,7 +3437,9 @@ class Egg extends DataClass implements Insertable<Egg> {
           other.birdId == this.birdId &&
           other.notes == this.notes &&
           other.created == this.created &&
-          other.updated == this.updated);
+          other.updated == this.updated &&
+          other.workspaceId == this.workspaceId &&
+          other.deleted == this.deleted);
 }
 
 class EggsCompanion extends UpdateCompanion<Egg> {
@@ -3146,6 +3461,8 @@ class EggsCompanion extends UpdateCompanion<Egg> {
   final Value<String?> notes;
   final Value<DateTime?> created;
   final Value<DateTime?> updated;
+  final Value<String?> workspaceId;
+  final Value<DateTime?> deleted;
   final Value<int> rowid;
   const EggsCompanion({
     this.id = const Value.absent(),
@@ -3166,6 +3483,8 @@ class EggsCompanion extends UpdateCompanion<Egg> {
     this.notes = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   EggsCompanion.insert({
@@ -3187,6 +3506,8 @@ class EggsCompanion extends UpdateCompanion<Egg> {
     this.notes = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         brood = Value(brood),
@@ -3211,6 +3532,8 @@ class EggsCompanion extends UpdateCompanion<Egg> {
     Expression<String>? notes,
     Expression<DateTime>? created,
     Expression<DateTime>? updated,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? deleted,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -3232,6 +3555,8 @@ class EggsCompanion extends UpdateCompanion<Egg> {
       if (notes != null) 'notes': notes,
       if (created != null) 'created': created,
       if (updated != null) 'updated': updated,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (deleted != null) 'deleted': deleted,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -3255,6 +3580,8 @@ class EggsCompanion extends UpdateCompanion<Egg> {
       Value<String?>? notes,
       Value<DateTime?>? created,
       Value<DateTime?>? updated,
+      Value<String?>? workspaceId,
+      Value<DateTime?>? deleted,
       Value<int>? rowid}) {
     return EggsCompanion(
       id: id ?? this.id,
@@ -3275,6 +3602,8 @@ class EggsCompanion extends UpdateCompanion<Egg> {
       notes: notes ?? this.notes,
       created: created ?? this.created,
       updated: updated ?? this.updated,
+      workspaceId: workspaceId ?? this.workspaceId,
+      deleted: deleted ?? this.deleted,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3336,6 +3665,12 @@ class EggsCompanion extends UpdateCompanion<Egg> {
     if (updated.present) {
       map['updated'] = Variable<DateTime>(updated.value);
     }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<DateTime>(deleted.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -3363,6 +3698,8 @@ class EggsCompanion extends UpdateCompanion<Egg> {
           ..write('notes: $notes, ')
           ..write('created: $created, ')
           ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3410,9 +3747,21 @@ class $BirdImagesTable extends BirdImages
   late final GeneratedColumn<DateTime> updated = GeneratedColumn<DateTime>(
       'updated', aliasedName, true,
       type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _workspaceIdMeta =
+      const VerificationMeta('workspaceId');
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+      'workspace_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _deletedMeta =
+      const VerificationMeta('deleted');
+  @override
+  late final GeneratedColumn<DateTime> deleted = GeneratedColumn<DateTime>(
+      'deleted', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns =>
-      [id, bird, hash, position, created, updated];
+      [id, bird, hash, position, created, updated, workspaceId, deleted];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -3452,6 +3801,16 @@ class $BirdImagesTable extends BirdImages
       context.handle(_updatedMeta,
           updated.isAcceptableOrUnknown(data['updated']!, _updatedMeta));
     }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+          _workspaceIdMeta,
+          workspaceId.isAcceptableOrUnknown(
+              data['workspace_id']!, _workspaceIdMeta));
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(_deletedMeta,
+          deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta));
+    }
     return context;
   }
 
@@ -3473,6 +3832,10 @@ class $BirdImagesTable extends BirdImages
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created']),
       updated: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}updated']),
+      workspaceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}workspace_id']),
+      deleted: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted']),
     );
   }
 
@@ -3489,13 +3852,17 @@ class BirdImage extends DataClass implements Insertable<BirdImage> {
   final int position;
   final DateTime? created;
   final DateTime? updated;
+  final String? workspaceId;
+  final DateTime? deleted;
   const BirdImage(
       {required this.id,
       required this.bird,
       required this.hash,
       required this.position,
       this.created,
-      this.updated});
+      this.updated,
+      this.workspaceId,
+      this.deleted});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -3508,6 +3875,12 @@ class BirdImage extends DataClass implements Insertable<BirdImage> {
     }
     if (!nullToAbsent || updated != null) {
       map['updated'] = Variable<DateTime>(updated);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    if (!nullToAbsent || deleted != null) {
+      map['deleted'] = Variable<DateTime>(deleted);
     }
     return map;
   }
@@ -3524,6 +3897,12 @@ class BirdImage extends DataClass implements Insertable<BirdImage> {
       updated: updated == null && nullToAbsent
           ? const Value.absent()
           : Value(updated),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      deleted: deleted == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deleted),
     );
   }
 
@@ -3537,6 +3916,8 @@ class BirdImage extends DataClass implements Insertable<BirdImage> {
       position: serializer.fromJson<int>(json['position']),
       created: serializer.fromJson<DateTime?>(json['created']),
       updated: serializer.fromJson<DateTime?>(json['updated']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      deleted: serializer.fromJson<DateTime?>(json['deleted']),
     );
   }
   @override
@@ -3549,6 +3930,8 @@ class BirdImage extends DataClass implements Insertable<BirdImage> {
       'position': serializer.toJson<int>(position),
       'created': serializer.toJson<DateTime?>(created),
       'updated': serializer.toJson<DateTime?>(updated),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'deleted': serializer.toJson<DateTime?>(deleted),
     };
   }
 
@@ -3558,7 +3941,9 @@ class BirdImage extends DataClass implements Insertable<BirdImage> {
           String? hash,
           int? position,
           Value<DateTime?> created = const Value.absent(),
-          Value<DateTime?> updated = const Value.absent()}) =>
+          Value<DateTime?> updated = const Value.absent(),
+          Value<String?> workspaceId = const Value.absent(),
+          Value<DateTime?> deleted = const Value.absent()}) =>
       BirdImage(
         id: id ?? this.id,
         bird: bird ?? this.bird,
@@ -3566,6 +3951,8 @@ class BirdImage extends DataClass implements Insertable<BirdImage> {
         position: position ?? this.position,
         created: created.present ? created.value : this.created,
         updated: updated.present ? updated.value : this.updated,
+        workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+        deleted: deleted.present ? deleted.value : this.deleted,
       );
   BirdImage copyWithCompanion(BirdImagesCompanion data) {
     return BirdImage(
@@ -3575,6 +3962,9 @@ class BirdImage extends DataClass implements Insertable<BirdImage> {
       position: data.position.present ? data.position.value : this.position,
       created: data.created.present ? data.created.value : this.created,
       updated: data.updated.present ? data.updated.value : this.updated,
+      workspaceId:
+          data.workspaceId.present ? data.workspaceId.value : this.workspaceId,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
     );
   }
 
@@ -3586,13 +3976,16 @@ class BirdImage extends DataClass implements Insertable<BirdImage> {
           ..write('hash: $hash, ')
           ..write('position: $position, ')
           ..write('created: $created, ')
-          ..write('updated: $updated')
+          ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, bird, hash, position, created, updated);
+  int get hashCode => Object.hash(
+      id, bird, hash, position, created, updated, workspaceId, deleted);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -3602,7 +3995,9 @@ class BirdImage extends DataClass implements Insertable<BirdImage> {
           other.hash == this.hash &&
           other.position == this.position &&
           other.created == this.created &&
-          other.updated == this.updated);
+          other.updated == this.updated &&
+          other.workspaceId == this.workspaceId &&
+          other.deleted == this.deleted);
 }
 
 class BirdImagesCompanion extends UpdateCompanion<BirdImage> {
@@ -3612,6 +4007,8 @@ class BirdImagesCompanion extends UpdateCompanion<BirdImage> {
   final Value<int> position;
   final Value<DateTime?> created;
   final Value<DateTime?> updated;
+  final Value<String?> workspaceId;
+  final Value<DateTime?> deleted;
   final Value<int> rowid;
   const BirdImagesCompanion({
     this.id = const Value.absent(),
@@ -3620,6 +4017,8 @@ class BirdImagesCompanion extends UpdateCompanion<BirdImage> {
     this.position = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   BirdImagesCompanion.insert({
@@ -3629,6 +4028,8 @@ class BirdImagesCompanion extends UpdateCompanion<BirdImage> {
     this.position = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         bird = Value(bird),
@@ -3640,6 +4041,8 @@ class BirdImagesCompanion extends UpdateCompanion<BirdImage> {
     Expression<int>? position,
     Expression<DateTime>? created,
     Expression<DateTime>? updated,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? deleted,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -3649,6 +4052,8 @@ class BirdImagesCompanion extends UpdateCompanion<BirdImage> {
       if (position != null) 'position': position,
       if (created != null) 'created': created,
       if (updated != null) 'updated': updated,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (deleted != null) 'deleted': deleted,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -3660,6 +4065,8 @@ class BirdImagesCompanion extends UpdateCompanion<BirdImage> {
       Value<int>? position,
       Value<DateTime?>? created,
       Value<DateTime?>? updated,
+      Value<String?>? workspaceId,
+      Value<DateTime?>? deleted,
       Value<int>? rowid}) {
     return BirdImagesCompanion(
       id: id ?? this.id,
@@ -3668,6 +4075,8 @@ class BirdImagesCompanion extends UpdateCompanion<BirdImage> {
       position: position ?? this.position,
       created: created ?? this.created,
       updated: updated ?? this.updated,
+      workspaceId: workspaceId ?? this.workspaceId,
+      deleted: deleted ?? this.deleted,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3693,6 +4102,12 @@ class BirdImagesCompanion extends UpdateCompanion<BirdImage> {
     if (updated.present) {
       map['updated'] = Variable<DateTime>(updated.value);
     }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<DateTime>(deleted.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -3708,6 +4123,8 @@ class BirdImagesCompanion extends UpdateCompanion<BirdImage> {
           ..write('position: $position, ')
           ..write('created: $created, ')
           ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3818,6 +4235,18 @@ class $ContactsTable extends Contacts with TableInfo<$ContactsTable, Contact> {
   late final GeneratedColumn<DateTime> updated = GeneratedColumn<DateTime>(
       'updated', aliasedName, true,
       type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _workspaceIdMeta =
+      const VerificationMeta('workspaceId');
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+      'workspace_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _deletedMeta =
+      const VerificationMeta('deleted');
+  @override
+  late final GeneratedColumn<DateTime> deleted = GeneratedColumn<DateTime>(
+      'deleted', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -3836,7 +4265,9 @@ class $ContactsTable extends Contacts with TableInfo<$ContactsTable, Contact> {
         isAppUser,
         user,
         created,
-        updated
+        updated,
+        workspaceId,
+        deleted
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3923,6 +4354,16 @@ class $ContactsTable extends Contacts with TableInfo<$ContactsTable, Contact> {
       context.handle(_updatedMeta,
           updated.isAcceptableOrUnknown(data['updated']!, _updatedMeta));
     }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+          _workspaceIdMeta,
+          workspaceId.isAcceptableOrUnknown(
+              data['workspace_id']!, _workspaceIdMeta));
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(_deletedMeta,
+          deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta));
+    }
     return context;
   }
 
@@ -3966,6 +4407,10 @@ class $ContactsTable extends Contacts with TableInfo<$ContactsTable, Contact> {
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created']),
       updated: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}updated']),
+      workspaceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}workspace_id']),
+      deleted: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted']),
     );
   }
 
@@ -3993,6 +4438,8 @@ class Contact extends DataClass implements Insertable<Contact> {
   final String? user;
   final DateTime? created;
   final DateTime? updated;
+  final String? workspaceId;
+  final DateTime? deleted;
   const Contact(
       {required this.id,
       this.number,
@@ -4010,7 +4457,9 @@ class Contact extends DataClass implements Insertable<Contact> {
       required this.isAppUser,
       this.user,
       this.created,
-      this.updated});
+      this.updated,
+      this.workspaceId,
+      this.deleted});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -4061,6 +4510,12 @@ class Contact extends DataClass implements Insertable<Contact> {
     if (!nullToAbsent || updated != null) {
       map['updated'] = Variable<DateTime>(updated);
     }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    if (!nullToAbsent || deleted != null) {
+      map['deleted'] = Variable<DateTime>(deleted);
+    }
     return map;
   }
 
@@ -4105,6 +4560,12 @@ class Contact extends DataClass implements Insertable<Contact> {
       updated: updated == null && nullToAbsent
           ? const Value.absent()
           : Value(updated),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      deleted: deleted == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deleted),
     );
   }
 
@@ -4129,6 +4590,8 @@ class Contact extends DataClass implements Insertable<Contact> {
       user: serializer.fromJson<String?>(json['user']),
       created: serializer.fromJson<DateTime?>(json['created']),
       updated: serializer.fromJson<DateTime?>(json['updated']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      deleted: serializer.fromJson<DateTime?>(json['deleted']),
     );
   }
   @override
@@ -4152,6 +4615,8 @@ class Contact extends DataClass implements Insertable<Contact> {
       'user': serializer.toJson<String?>(user),
       'created': serializer.toJson<DateTime?>(created),
       'updated': serializer.toJson<DateTime?>(updated),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'deleted': serializer.toJson<DateTime?>(deleted),
     };
   }
 
@@ -4172,7 +4637,9 @@ class Contact extends DataClass implements Insertable<Contact> {
           bool? isAppUser,
           Value<String?> user = const Value.absent(),
           Value<DateTime?> created = const Value.absent(),
-          Value<DateTime?> updated = const Value.absent()}) =>
+          Value<DateTime?> updated = const Value.absent(),
+          Value<String?> workspaceId = const Value.absent(),
+          Value<DateTime?> deleted = const Value.absent()}) =>
       Contact(
         id: id ?? this.id,
         number: number.present ? number.value : this.number,
@@ -4193,6 +4660,8 @@ class Contact extends DataClass implements Insertable<Contact> {
         user: user.present ? user.value : this.user,
         created: created.present ? created.value : this.created,
         updated: updated.present ? updated.value : this.updated,
+        workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+        deleted: deleted.present ? deleted.value : this.deleted,
       );
   Contact copyWithCompanion(ContactsCompanion data) {
     return Contact(
@@ -4216,6 +4685,9 @@ class Contact extends DataClass implements Insertable<Contact> {
       user: data.user.present ? data.user.value : this.user,
       created: data.created.present ? data.created.value : this.created,
       updated: data.updated.present ? data.updated.value : this.updated,
+      workspaceId:
+          data.workspaceId.present ? data.workspaceId.value : this.workspaceId,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
     );
   }
 
@@ -4238,7 +4710,9 @@ class Contact extends DataClass implements Insertable<Contact> {
           ..write('isAppUser: $isAppUser, ')
           ..write('user: $user, ')
           ..write('created: $created, ')
-          ..write('updated: $updated')
+          ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted')
           ..write(')'))
         .toString();
   }
@@ -4261,7 +4735,9 @@ class Contact extends DataClass implements Insertable<Contact> {
       isAppUser,
       user,
       created,
-      updated);
+      updated,
+      workspaceId,
+      deleted);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -4282,7 +4758,9 @@ class Contact extends DataClass implements Insertable<Contact> {
           other.isAppUser == this.isAppUser &&
           other.user == this.user &&
           other.created == this.created &&
-          other.updated == this.updated);
+          other.updated == this.updated &&
+          other.workspaceId == this.workspaceId &&
+          other.deleted == this.deleted);
 }
 
 class ContactsCompanion extends UpdateCompanion<Contact> {
@@ -4303,6 +4781,8 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
   final Value<String?> user;
   final Value<DateTime?> created;
   final Value<DateTime?> updated;
+  final Value<String?> workspaceId;
+  final Value<DateTime?> deleted;
   final Value<int> rowid;
   const ContactsCompanion({
     this.id = const Value.absent(),
@@ -4322,6 +4802,8 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
     this.user = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ContactsCompanion.insert({
@@ -4342,6 +4824,8 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
     this.user = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id);
   static Insertable<Contact> custom({
@@ -4362,6 +4846,8 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
     Expression<String>? user,
     Expression<DateTime>? created,
     Expression<DateTime>? updated,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? deleted,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -4382,6 +4868,8 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
       if (user != null) 'user': user,
       if (created != null) 'created': created,
       if (updated != null) 'updated': updated,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (deleted != null) 'deleted': deleted,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -4404,6 +4892,8 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
       Value<String?>? user,
       Value<DateTime?>? created,
       Value<DateTime?>? updated,
+      Value<String?>? workspaceId,
+      Value<DateTime?>? deleted,
       Value<int>? rowid}) {
     return ContactsCompanion(
       id: id ?? this.id,
@@ -4423,6 +4913,8 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
       user: user ?? this.user,
       created: created ?? this.created,
       updated: updated ?? this.updated,
+      workspaceId: workspaceId ?? this.workspaceId,
+      deleted: deleted ?? this.deleted,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -4481,6 +4973,12 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
     if (updated.present) {
       map['updated'] = Variable<DateTime>(updated.value);
     }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<DateTime>(deleted.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -4507,6 +5005,8 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
           ..write('user: $user, ')
           ..write('created: $created, ')
           ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -4566,9 +5066,32 @@ class $FinancesTable extends Finances with TableInfo<$FinancesTable, Finance> {
   late final GeneratedColumn<DateTime> updated = GeneratedColumn<DateTime>(
       'updated', aliasedName, true,
       type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _workspaceIdMeta =
+      const VerificationMeta('workspaceId');
   @override
-  List<GeneratedColumn> get $columns =>
-      [id, category, title, amount, notes, bird, date, created, updated];
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+      'workspace_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _deletedMeta =
+      const VerificationMeta('deleted');
+  @override
+  late final GeneratedColumn<DateTime> deleted = GeneratedColumn<DateTime>(
+      'deleted', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        category,
+        title,
+        amount,
+        notes,
+        bird,
+        date,
+        created,
+        updated,
+        workspaceId,
+        deleted
+      ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -4622,6 +5145,16 @@ class $FinancesTable extends Finances with TableInfo<$FinancesTable, Finance> {
       context.handle(_updatedMeta,
           updated.isAcceptableOrUnknown(data['updated']!, _updatedMeta));
     }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+          _workspaceIdMeta,
+          workspaceId.isAcceptableOrUnknown(
+              data['workspace_id']!, _workspaceIdMeta));
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(_deletedMeta,
+          deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta));
+    }
     return context;
   }
 
@@ -4649,6 +5182,10 @@ class $FinancesTable extends Finances with TableInfo<$FinancesTable, Finance> {
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created']),
       updated: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}updated']),
+      workspaceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}workspace_id']),
+      deleted: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted']),
     );
   }
 
@@ -4668,6 +5205,8 @@ class Finance extends DataClass implements Insertable<Finance> {
   final DateTime? date;
   final DateTime? created;
   final DateTime? updated;
+  final String? workspaceId;
+  final DateTime? deleted;
   const Finance(
       {required this.id,
       required this.category,
@@ -4677,7 +5216,9 @@ class Finance extends DataClass implements Insertable<Finance> {
       this.bird,
       this.date,
       this.created,
-      this.updated});
+      this.updated,
+      this.workspaceId,
+      this.deleted});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -4700,6 +5241,12 @@ class Finance extends DataClass implements Insertable<Finance> {
     if (!nullToAbsent || updated != null) {
       map['updated'] = Variable<DateTime>(updated);
     }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    if (!nullToAbsent || deleted != null) {
+      map['deleted'] = Variable<DateTime>(deleted);
+    }
     return map;
   }
 
@@ -4719,6 +5266,12 @@ class Finance extends DataClass implements Insertable<Finance> {
       updated: updated == null && nullToAbsent
           ? const Value.absent()
           : Value(updated),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      deleted: deleted == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deleted),
     );
   }
 
@@ -4735,6 +5288,8 @@ class Finance extends DataClass implements Insertable<Finance> {
       date: serializer.fromJson<DateTime?>(json['date']),
       created: serializer.fromJson<DateTime?>(json['created']),
       updated: serializer.fromJson<DateTime?>(json['updated']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      deleted: serializer.fromJson<DateTime?>(json['deleted']),
     );
   }
   @override
@@ -4750,6 +5305,8 @@ class Finance extends DataClass implements Insertable<Finance> {
       'date': serializer.toJson<DateTime?>(date),
       'created': serializer.toJson<DateTime?>(created),
       'updated': serializer.toJson<DateTime?>(updated),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'deleted': serializer.toJson<DateTime?>(deleted),
     };
   }
 
@@ -4762,7 +5319,9 @@ class Finance extends DataClass implements Insertable<Finance> {
           Value<String?> bird = const Value.absent(),
           Value<DateTime?> date = const Value.absent(),
           Value<DateTime?> created = const Value.absent(),
-          Value<DateTime?> updated = const Value.absent()}) =>
+          Value<DateTime?> updated = const Value.absent(),
+          Value<String?> workspaceId = const Value.absent(),
+          Value<DateTime?> deleted = const Value.absent()}) =>
       Finance(
         id: id ?? this.id,
         category: category ?? this.category,
@@ -4773,6 +5332,8 @@ class Finance extends DataClass implements Insertable<Finance> {
         date: date.present ? date.value : this.date,
         created: created.present ? created.value : this.created,
         updated: updated.present ? updated.value : this.updated,
+        workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+        deleted: deleted.present ? deleted.value : this.deleted,
       );
   Finance copyWithCompanion(FinancesCompanion data) {
     return Finance(
@@ -4785,6 +5346,9 @@ class Finance extends DataClass implements Insertable<Finance> {
       date: data.date.present ? data.date.value : this.date,
       created: data.created.present ? data.created.value : this.created,
       updated: data.updated.present ? data.updated.value : this.updated,
+      workspaceId:
+          data.workspaceId.present ? data.workspaceId.value : this.workspaceId,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
     );
   }
 
@@ -4799,14 +5363,16 @@ class Finance extends DataClass implements Insertable<Finance> {
           ..write('bird: $bird, ')
           ..write('date: $date, ')
           ..write('created: $created, ')
-          ..write('updated: $updated')
+          ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
-      id, category, title, amount, notes, bird, date, created, updated);
+  int get hashCode => Object.hash(id, category, title, amount, notes, bird,
+      date, created, updated, workspaceId, deleted);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -4819,7 +5385,9 @@ class Finance extends DataClass implements Insertable<Finance> {
           other.bird == this.bird &&
           other.date == this.date &&
           other.created == this.created &&
-          other.updated == this.updated);
+          other.updated == this.updated &&
+          other.workspaceId == this.workspaceId &&
+          other.deleted == this.deleted);
 }
 
 class FinancesCompanion extends UpdateCompanion<Finance> {
@@ -4832,6 +5400,8 @@ class FinancesCompanion extends UpdateCompanion<Finance> {
   final Value<DateTime?> date;
   final Value<DateTime?> created;
   final Value<DateTime?> updated;
+  final Value<String?> workspaceId;
+  final Value<DateTime?> deleted;
   final Value<int> rowid;
   const FinancesCompanion({
     this.id = const Value.absent(),
@@ -4843,6 +5413,8 @@ class FinancesCompanion extends UpdateCompanion<Finance> {
     this.date = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   FinancesCompanion.insert({
@@ -4855,6 +5427,8 @@ class FinancesCompanion extends UpdateCompanion<Finance> {
     this.date = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         category = Value(category),
@@ -4870,6 +5444,8 @@ class FinancesCompanion extends UpdateCompanion<Finance> {
     Expression<DateTime>? date,
     Expression<DateTime>? created,
     Expression<DateTime>? updated,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? deleted,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -4882,6 +5458,8 @@ class FinancesCompanion extends UpdateCompanion<Finance> {
       if (date != null) 'date': date,
       if (created != null) 'created': created,
       if (updated != null) 'updated': updated,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (deleted != null) 'deleted': deleted,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -4896,6 +5474,8 @@ class FinancesCompanion extends UpdateCompanion<Finance> {
       Value<DateTime?>? date,
       Value<DateTime?>? created,
       Value<DateTime?>? updated,
+      Value<String?>? workspaceId,
+      Value<DateTime?>? deleted,
       Value<int>? rowid}) {
     return FinancesCompanion(
       id: id ?? this.id,
@@ -4907,6 +5487,8 @@ class FinancesCompanion extends UpdateCompanion<Finance> {
       date: date ?? this.date,
       created: created ?? this.created,
       updated: updated ?? this.updated,
+      workspaceId: workspaceId ?? this.workspaceId,
+      deleted: deleted ?? this.deleted,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -4941,6 +5523,12 @@ class FinancesCompanion extends UpdateCompanion<Finance> {
     if (updated.present) {
       map['updated'] = Variable<DateTime>(updated.value);
     }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<DateTime>(deleted.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -4959,6 +5547,8 @@ class FinancesCompanion extends UpdateCompanion<Finance> {
           ..write('date: $date, ')
           ..write('created: $created, ')
           ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -5008,9 +5598,21 @@ class $FinanceCategoriesTable extends FinanceCategories
   late final GeneratedColumn<DateTime> updated = GeneratedColumn<DateTime>(
       'updated', aliasedName, true,
       type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _workspaceIdMeta =
+      const VerificationMeta('workspaceId');
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+      'workspace_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _deletedMeta =
+      const VerificationMeta('deleted');
+  @override
+  late final GeneratedColumn<DateTime> deleted = GeneratedColumn<DateTime>(
+      'deleted', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns =>
-      [id, name, color, kind, notes, created, updated];
+      [id, name, color, kind, notes, created, updated, workspaceId, deleted];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -5056,6 +5658,16 @@ class $FinanceCategoriesTable extends FinanceCategories
       context.handle(_updatedMeta,
           updated.isAcceptableOrUnknown(data['updated']!, _updatedMeta));
     }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+          _workspaceIdMeta,
+          workspaceId.isAcceptableOrUnknown(
+              data['workspace_id']!, _workspaceIdMeta));
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(_deletedMeta,
+          deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta));
+    }
     return context;
   }
 
@@ -5079,6 +5691,10 @@ class $FinanceCategoriesTable extends FinanceCategories
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created']),
       updated: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}updated']),
+      workspaceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}workspace_id']),
+      deleted: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted']),
     );
   }
 
@@ -5096,6 +5712,8 @@ class FinanceCategory extends DataClass implements Insertable<FinanceCategory> {
   final String? notes;
   final DateTime? created;
   final DateTime? updated;
+  final String? workspaceId;
+  final DateTime? deleted;
   const FinanceCategory(
       {required this.id,
       required this.name,
@@ -5103,7 +5721,9 @@ class FinanceCategory extends DataClass implements Insertable<FinanceCategory> {
       required this.kind,
       this.notes,
       this.created,
-      this.updated});
+      this.updated,
+      this.workspaceId,
+      this.deleted});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -5119,6 +5739,12 @@ class FinanceCategory extends DataClass implements Insertable<FinanceCategory> {
     }
     if (!nullToAbsent || updated != null) {
       map['updated'] = Variable<DateTime>(updated);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    if (!nullToAbsent || deleted != null) {
+      map['deleted'] = Variable<DateTime>(deleted);
     }
     return map;
   }
@@ -5137,6 +5763,12 @@ class FinanceCategory extends DataClass implements Insertable<FinanceCategory> {
       updated: updated == null && nullToAbsent
           ? const Value.absent()
           : Value(updated),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      deleted: deleted == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deleted),
     );
   }
 
@@ -5151,6 +5783,8 @@ class FinanceCategory extends DataClass implements Insertable<FinanceCategory> {
       notes: serializer.fromJson<String?>(json['notes']),
       created: serializer.fromJson<DateTime?>(json['created']),
       updated: serializer.fromJson<DateTime?>(json['updated']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      deleted: serializer.fromJson<DateTime?>(json['deleted']),
     );
   }
   @override
@@ -5164,6 +5798,8 @@ class FinanceCategory extends DataClass implements Insertable<FinanceCategory> {
       'notes': serializer.toJson<String?>(notes),
       'created': serializer.toJson<DateTime?>(created),
       'updated': serializer.toJson<DateTime?>(updated),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'deleted': serializer.toJson<DateTime?>(deleted),
     };
   }
 
@@ -5174,7 +5810,9 @@ class FinanceCategory extends DataClass implements Insertable<FinanceCategory> {
           String? kind,
           Value<String?> notes = const Value.absent(),
           Value<DateTime?> created = const Value.absent(),
-          Value<DateTime?> updated = const Value.absent()}) =>
+          Value<DateTime?> updated = const Value.absent(),
+          Value<String?> workspaceId = const Value.absent(),
+          Value<DateTime?> deleted = const Value.absent()}) =>
       FinanceCategory(
         id: id ?? this.id,
         name: name ?? this.name,
@@ -5183,6 +5821,8 @@ class FinanceCategory extends DataClass implements Insertable<FinanceCategory> {
         notes: notes.present ? notes.value : this.notes,
         created: created.present ? created.value : this.created,
         updated: updated.present ? updated.value : this.updated,
+        workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+        deleted: deleted.present ? deleted.value : this.deleted,
       );
   FinanceCategory copyWithCompanion(FinanceCategoriesCompanion data) {
     return FinanceCategory(
@@ -5193,6 +5833,9 @@ class FinanceCategory extends DataClass implements Insertable<FinanceCategory> {
       notes: data.notes.present ? data.notes.value : this.notes,
       created: data.created.present ? data.created.value : this.created,
       updated: data.updated.present ? data.updated.value : this.updated,
+      workspaceId:
+          data.workspaceId.present ? data.workspaceId.value : this.workspaceId,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
     );
   }
 
@@ -5205,14 +5848,16 @@ class FinanceCategory extends DataClass implements Insertable<FinanceCategory> {
           ..write('kind: $kind, ')
           ..write('notes: $notes, ')
           ..write('created: $created, ')
-          ..write('updated: $updated')
+          ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, name, color, kind, notes, created, updated);
+  int get hashCode => Object.hash(
+      id, name, color, kind, notes, created, updated, workspaceId, deleted);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -5223,7 +5868,9 @@ class FinanceCategory extends DataClass implements Insertable<FinanceCategory> {
           other.kind == this.kind &&
           other.notes == this.notes &&
           other.created == this.created &&
-          other.updated == this.updated);
+          other.updated == this.updated &&
+          other.workspaceId == this.workspaceId &&
+          other.deleted == this.deleted);
 }
 
 class FinanceCategoriesCompanion extends UpdateCompanion<FinanceCategory> {
@@ -5234,6 +5881,8 @@ class FinanceCategoriesCompanion extends UpdateCompanion<FinanceCategory> {
   final Value<String?> notes;
   final Value<DateTime?> created;
   final Value<DateTime?> updated;
+  final Value<String?> workspaceId;
+  final Value<DateTime?> deleted;
   final Value<int> rowid;
   const FinanceCategoriesCompanion({
     this.id = const Value.absent(),
@@ -5243,6 +5892,8 @@ class FinanceCategoriesCompanion extends UpdateCompanion<FinanceCategory> {
     this.notes = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   FinanceCategoriesCompanion.insert({
@@ -5253,6 +5904,8 @@ class FinanceCategoriesCompanion extends UpdateCompanion<FinanceCategory> {
     this.notes = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         name = Value(name),
@@ -5266,6 +5919,8 @@ class FinanceCategoriesCompanion extends UpdateCompanion<FinanceCategory> {
     Expression<String>? notes,
     Expression<DateTime>? created,
     Expression<DateTime>? updated,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? deleted,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -5276,6 +5931,8 @@ class FinanceCategoriesCompanion extends UpdateCompanion<FinanceCategory> {
       if (notes != null) 'notes': notes,
       if (created != null) 'created': created,
       if (updated != null) 'updated': updated,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (deleted != null) 'deleted': deleted,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -5288,6 +5945,8 @@ class FinanceCategoriesCompanion extends UpdateCompanion<FinanceCategory> {
       Value<String?>? notes,
       Value<DateTime?>? created,
       Value<DateTime?>? updated,
+      Value<String?>? workspaceId,
+      Value<DateTime?>? deleted,
       Value<int>? rowid}) {
     return FinanceCategoriesCompanion(
       id: id ?? this.id,
@@ -5297,6 +5956,8 @@ class FinanceCategoriesCompanion extends UpdateCompanion<FinanceCategory> {
       notes: notes ?? this.notes,
       created: created ?? this.created,
       updated: updated ?? this.updated,
+      workspaceId: workspaceId ?? this.workspaceId,
+      deleted: deleted ?? this.deleted,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -5325,6 +5986,12 @@ class FinanceCategoriesCompanion extends UpdateCompanion<FinanceCategory> {
     if (updated.present) {
       map['updated'] = Variable<DateTime>(updated.value);
     }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<DateTime>(deleted.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -5341,6 +6008,8 @@ class FinanceCategoriesCompanion extends UpdateCompanion<FinanceCategory> {
           ..write('notes: $notes, ')
           ..write('created: $created, ')
           ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -5429,6 +6098,18 @@ class $SpeciesTableTable extends SpeciesTable
   late final GeneratedColumn<DateTime> updated = GeneratedColumn<DateTime>(
       'updated', aliasedName, true,
       type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _workspaceIdMeta =
+      const VerificationMeta('workspaceId');
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+      'workspace_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _deletedMeta =
+      const VerificationMeta('deleted');
+  @override
+  late final GeneratedColumn<DateTime> deleted = GeneratedColumn<DateTime>(
+      'deleted', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -5442,7 +6123,9 @@ class $SpeciesTableTable extends SpeciesTable
         notes,
         user,
         created,
-        updated
+        updated,
+        workspaceId,
+        deleted
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -5511,6 +6194,16 @@ class $SpeciesTableTable extends SpeciesTable
       context.handle(_updatedMeta,
           updated.isAcceptableOrUnknown(data['updated']!, _updatedMeta));
     }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+          _workspaceIdMeta,
+          workspaceId.isAcceptableOrUnknown(
+              data['workspace_id']!, _workspaceIdMeta));
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(_deletedMeta,
+          deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta));
+    }
     return context;
   }
 
@@ -5544,6 +6237,10 @@ class $SpeciesTableTable extends SpeciesTable
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created']),
       updated: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}updated']),
+      workspaceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}workspace_id']),
+      deleted: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted']),
     );
   }
 
@@ -5567,6 +6264,8 @@ class SpeciesTableData extends DataClass
   final String? user;
   final DateTime? created;
   final DateTime? updated;
+  final String? workspaceId;
+  final DateTime? deleted;
   const SpeciesTableData(
       {required this.id,
       this.name,
@@ -5579,7 +6278,9 @@ class SpeciesTableData extends DataClass
       this.notes,
       this.user,
       this.created,
-      this.updated});
+      this.updated,
+      this.workspaceId,
+      this.deleted});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -5613,6 +6314,12 @@ class SpeciesTableData extends DataClass
     if (!nullToAbsent || updated != null) {
       map['updated'] = Variable<DateTime>(updated);
     }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    if (!nullToAbsent || deleted != null) {
+      map['deleted'] = Variable<DateTime>(deleted);
+    }
     return map;
   }
 
@@ -5643,6 +6350,12 @@ class SpeciesTableData extends DataClass
       updated: updated == null && nullToAbsent
           ? const Value.absent()
           : Value(updated),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      deleted: deleted == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deleted),
     );
   }
 
@@ -5662,6 +6375,8 @@ class SpeciesTableData extends DataClass
       user: serializer.fromJson<String?>(json['user']),
       created: serializer.fromJson<DateTime?>(json['created']),
       updated: serializer.fromJson<DateTime?>(json['updated']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      deleted: serializer.fromJson<DateTime?>(json['deleted']),
     );
   }
   @override
@@ -5680,6 +6395,8 @@ class SpeciesTableData extends DataClass
       'user': serializer.toJson<String?>(user),
       'created': serializer.toJson<DateTime?>(created),
       'updated': serializer.toJson<DateTime?>(updated),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'deleted': serializer.toJson<DateTime?>(deleted),
     };
   }
 
@@ -5695,7 +6412,9 @@ class SpeciesTableData extends DataClass
           Value<String?> notes = const Value.absent(),
           Value<String?> user = const Value.absent(),
           Value<DateTime?> created = const Value.absent(),
-          Value<DateTime?> updated = const Value.absent()}) =>
+          Value<DateTime?> updated = const Value.absent(),
+          Value<String?> workspaceId = const Value.absent(),
+          Value<DateTime?> deleted = const Value.absent()}) =>
       SpeciesTableData(
         id: id ?? this.id,
         name: name.present ? name.value : this.name,
@@ -5710,6 +6429,8 @@ class SpeciesTableData extends DataClass
         user: user.present ? user.value : this.user,
         created: created.present ? created.value : this.created,
         updated: updated.present ? updated.value : this.updated,
+        workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+        deleted: deleted.present ? deleted.value : this.deleted,
       );
   SpeciesTableData copyWithCompanion(SpeciesTableCompanion data) {
     return SpeciesTableData(
@@ -5730,6 +6451,9 @@ class SpeciesTableData extends DataClass
       user: data.user.present ? data.user.value : this.user,
       created: data.created.present ? data.created.value : this.created,
       updated: data.updated.present ? data.updated.value : this.updated,
+      workspaceId:
+          data.workspaceId.present ? data.workspaceId.value : this.workspaceId,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
     );
   }
 
@@ -5747,14 +6471,29 @@ class SpeciesTableData extends DataClass
           ..write('notes: $notes, ')
           ..write('user: $user, ')
           ..write('created: $created, ')
-          ..write('updated: $updated')
+          ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, name, latName, imageUrl, incubationDays,
-      fledgeDays, endangered, reportable, notes, user, created, updated);
+  int get hashCode => Object.hash(
+      id,
+      name,
+      latName,
+      imageUrl,
+      incubationDays,
+      fledgeDays,
+      endangered,
+      reportable,
+      notes,
+      user,
+      created,
+      updated,
+      workspaceId,
+      deleted);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -5770,7 +6509,9 @@ class SpeciesTableData extends DataClass
           other.notes == this.notes &&
           other.user == this.user &&
           other.created == this.created &&
-          other.updated == this.updated);
+          other.updated == this.updated &&
+          other.workspaceId == this.workspaceId &&
+          other.deleted == this.deleted);
 }
 
 class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
@@ -5786,6 +6527,8 @@ class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
   final Value<String?> user;
   final Value<DateTime?> created;
   final Value<DateTime?> updated;
+  final Value<String?> workspaceId;
+  final Value<DateTime?> deleted;
   final Value<int> rowid;
   const SpeciesTableCompanion({
     this.id = const Value.absent(),
@@ -5800,6 +6543,8 @@ class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
     this.user = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   SpeciesTableCompanion.insert({
@@ -5815,6 +6560,8 @@ class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
     this.user = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id);
   static Insertable<SpeciesTableData> custom({
@@ -5830,6 +6577,8 @@ class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
     Expression<String>? user,
     Expression<DateTime>? created,
     Expression<DateTime>? updated,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? deleted,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -5845,6 +6594,8 @@ class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
       if (user != null) 'user': user,
       if (created != null) 'created': created,
       if (updated != null) 'updated': updated,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (deleted != null) 'deleted': deleted,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -5862,6 +6613,8 @@ class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
       Value<String?>? user,
       Value<DateTime?>? created,
       Value<DateTime?>? updated,
+      Value<String?>? workspaceId,
+      Value<DateTime?>? deleted,
       Value<int>? rowid}) {
     return SpeciesTableCompanion(
       id: id ?? this.id,
@@ -5876,6 +6629,8 @@ class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
       user: user ?? this.user,
       created: created ?? this.created,
       updated: updated ?? this.updated,
+      workspaceId: workspaceId ?? this.workspaceId,
+      deleted: deleted ?? this.deleted,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -5919,6 +6674,12 @@ class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
     if (updated.present) {
       map['updated'] = Variable<DateTime>(updated.value);
     }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<DateTime>(deleted.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -5940,6 +6701,8 @@ class SpeciesTableCompanion extends UpdateCompanion<SpeciesTableData> {
           ..write('user: $user, ')
           ..write('created: $created, ')
           ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -6021,6 +6784,18 @@ class $CagesTable extends Cages with TableInfo<$CagesTable, Cage> {
   late final GeneratedColumn<DateTime> updated = GeneratedColumn<DateTime>(
       'updated', aliasedName, true,
       type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _workspaceIdMeta =
+      const VerificationMeta('workspaceId');
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+      'workspace_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _deletedMeta =
+      const VerificationMeta('deleted');
+  @override
+  late final GeneratedColumn<DateTime> deleted = GeneratedColumn<DateTime>(
+      'deleted', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -6035,7 +6810,9 @@ class $CagesTable extends Cages with TableInfo<$CagesTable, Cage> {
         notes,
         user,
         created,
-        updated
+        updated,
+        workspaceId,
+        deleted
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -6102,6 +6879,16 @@ class $CagesTable extends Cages with TableInfo<$CagesTable, Cage> {
       context.handle(_updatedMeta,
           updated.isAcceptableOrUnknown(data['updated']!, _updatedMeta));
     }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+          _workspaceIdMeta,
+          workspaceId.isAcceptableOrUnknown(
+              data['workspace_id']!, _workspaceIdMeta));
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(_deletedMeta,
+          deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta));
+    }
     return context;
   }
 
@@ -6137,6 +6924,10 @@ class $CagesTable extends Cages with TableInfo<$CagesTable, Cage> {
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created']),
       updated: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}updated']),
+      workspaceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}workspace_id']),
+      deleted: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted']),
     );
   }
 
@@ -6160,6 +6951,8 @@ class Cage extends DataClass implements Insertable<Cage> {
   final String? user;
   final DateTime? created;
   final DateTime? updated;
+  final String? workspaceId;
+  final DateTime? deleted;
   const Cage(
       {required this.id,
       this.name,
@@ -6173,7 +6966,9 @@ class Cage extends DataClass implements Insertable<Cage> {
       this.notes,
       this.user,
       this.created,
-      this.updated});
+      this.updated,
+      this.workspaceId,
+      this.deleted});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -6214,6 +7009,12 @@ class Cage extends DataClass implements Insertable<Cage> {
     if (!nullToAbsent || updated != null) {
       map['updated'] = Variable<DateTime>(updated);
     }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    if (!nullToAbsent || deleted != null) {
+      map['deleted'] = Variable<DateTime>(deleted);
+    }
     return map;
   }
 
@@ -6246,6 +7047,12 @@ class Cage extends DataClass implements Insertable<Cage> {
       updated: updated == null && nullToAbsent
           ? const Value.absent()
           : Value(updated),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      deleted: deleted == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deleted),
     );
   }
 
@@ -6266,6 +7073,8 @@ class Cage extends DataClass implements Insertable<Cage> {
       user: serializer.fromJson<String?>(json['user']),
       created: serializer.fromJson<DateTime?>(json['created']),
       updated: serializer.fromJson<DateTime?>(json['updated']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      deleted: serializer.fromJson<DateTime?>(json['deleted']),
     );
   }
   @override
@@ -6285,6 +7094,8 @@ class Cage extends DataClass implements Insertable<Cage> {
       'user': serializer.toJson<String?>(user),
       'created': serializer.toJson<DateTime?>(created),
       'updated': serializer.toJson<DateTime?>(updated),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'deleted': serializer.toJson<DateTime?>(deleted),
     };
   }
 
@@ -6301,7 +7112,9 @@ class Cage extends DataClass implements Insertable<Cage> {
           Value<String?> notes = const Value.absent(),
           Value<String?> user = const Value.absent(),
           Value<DateTime?> created = const Value.absent(),
-          Value<DateTime?> updated = const Value.absent()}) =>
+          Value<DateTime?> updated = const Value.absent(),
+          Value<String?> workspaceId = const Value.absent(),
+          Value<DateTime?> deleted = const Value.absent()}) =>
       Cage(
         id: id ?? this.id,
         name: name.present ? name.value : this.name,
@@ -6316,6 +7129,8 @@ class Cage extends DataClass implements Insertable<Cage> {
         user: user.present ? user.value : this.user,
         created: created.present ? created.value : this.created,
         updated: updated.present ? updated.value : this.updated,
+        workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+        deleted: deleted.present ? deleted.value : this.deleted,
       );
   Cage copyWithCompanion(CagesCompanion data) {
     return Cage(
@@ -6333,6 +7148,9 @@ class Cage extends DataClass implements Insertable<Cage> {
       user: data.user.present ? data.user.value : this.user,
       created: data.created.present ? data.created.value : this.created,
       updated: data.updated.present ? data.updated.value : this.updated,
+      workspaceId:
+          data.workspaceId.present ? data.workspaceId.value : this.workspaceId,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
     );
   }
 
@@ -6351,14 +7169,30 @@ class Cage extends DataClass implements Insertable<Cage> {
           ..write('notes: $notes, ')
           ..write('user: $user, ')
           ..write('created: $created, ')
-          ..write('updated: $updated')
+          ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, name, description, width, height, depth,
-      type, location, capacity, notes, user, created, updated);
+  int get hashCode => Object.hash(
+      id,
+      name,
+      description,
+      width,
+      height,
+      depth,
+      type,
+      location,
+      capacity,
+      notes,
+      user,
+      created,
+      updated,
+      workspaceId,
+      deleted);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -6375,7 +7209,9 @@ class Cage extends DataClass implements Insertable<Cage> {
           other.notes == this.notes &&
           other.user == this.user &&
           other.created == this.created &&
-          other.updated == this.updated);
+          other.updated == this.updated &&
+          other.workspaceId == this.workspaceId &&
+          other.deleted == this.deleted);
 }
 
 class CagesCompanion extends UpdateCompanion<Cage> {
@@ -6392,6 +7228,8 @@ class CagesCompanion extends UpdateCompanion<Cage> {
   final Value<String?> user;
   final Value<DateTime?> created;
   final Value<DateTime?> updated;
+  final Value<String?> workspaceId;
+  final Value<DateTime?> deleted;
   final Value<int> rowid;
   const CagesCompanion({
     this.id = const Value.absent(),
@@ -6407,6 +7245,8 @@ class CagesCompanion extends UpdateCompanion<Cage> {
     this.user = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   CagesCompanion.insert({
@@ -6423,6 +7263,8 @@ class CagesCompanion extends UpdateCompanion<Cage> {
     this.user = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id);
   static Insertable<Cage> custom({
@@ -6439,6 +7281,8 @@ class CagesCompanion extends UpdateCompanion<Cage> {
     Expression<String>? user,
     Expression<DateTime>? created,
     Expression<DateTime>? updated,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? deleted,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -6455,6 +7299,8 @@ class CagesCompanion extends UpdateCompanion<Cage> {
       if (user != null) 'user': user,
       if (created != null) 'created': created,
       if (updated != null) 'updated': updated,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (deleted != null) 'deleted': deleted,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -6473,6 +7319,8 @@ class CagesCompanion extends UpdateCompanion<Cage> {
       Value<String?>? user,
       Value<DateTime?>? created,
       Value<DateTime?>? updated,
+      Value<String?>? workspaceId,
+      Value<DateTime?>? deleted,
       Value<int>? rowid}) {
     return CagesCompanion(
       id: id ?? this.id,
@@ -6488,6 +7336,8 @@ class CagesCompanion extends UpdateCompanion<Cage> {
       user: user ?? this.user,
       created: created ?? this.created,
       updated: updated ?? this.updated,
+      workspaceId: workspaceId ?? this.workspaceId,
+      deleted: deleted ?? this.deleted,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -6534,6 +7384,12 @@ class CagesCompanion extends UpdateCompanion<Cage> {
     if (updated.present) {
       map['updated'] = Variable<DateTime>(updated.value);
     }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<DateTime>(deleted.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -6556,6 +7412,8 @@ class CagesCompanion extends UpdateCompanion<Cage> {
           ..write('user: $user, ')
           ..write('created: $created, ')
           ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -6611,9 +7469,31 @@ class $BirdColorsTable extends BirdColors
   late final GeneratedColumn<DateTime> updated = GeneratedColumn<DateTime>(
       'updated', aliasedName, true,
       type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _workspaceIdMeta =
+      const VerificationMeta('workspaceId');
   @override
-  List<GeneratedColumn> get $columns =>
-      [id, name, hex, inheritance, notes, user, created, updated];
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+      'workspace_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _deletedMeta =
+      const VerificationMeta('deleted');
+  @override
+  late final GeneratedColumn<DateTime> deleted = GeneratedColumn<DateTime>(
+      'deleted', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  @override
+  List<GeneratedColumn> get $columns => [
+        id,
+        name,
+        hex,
+        inheritance,
+        notes,
+        user,
+        created,
+        updated,
+        workspaceId,
+        deleted
+      ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -6659,6 +7539,16 @@ class $BirdColorsTable extends BirdColors
       context.handle(_updatedMeta,
           updated.isAcceptableOrUnknown(data['updated']!, _updatedMeta));
     }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+          _workspaceIdMeta,
+          workspaceId.isAcceptableOrUnknown(
+              data['workspace_id']!, _workspaceIdMeta));
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(_deletedMeta,
+          deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta));
+    }
     return context;
   }
 
@@ -6684,6 +7574,10 @@ class $BirdColorsTable extends BirdColors
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created']),
       updated: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}updated']),
+      workspaceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}workspace_id']),
+      deleted: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted']),
     );
   }
 
@@ -6702,6 +7596,8 @@ class BirdColor extends DataClass implements Insertable<BirdColor> {
   final String? user;
   final DateTime? created;
   final DateTime? updated;
+  final String? workspaceId;
+  final DateTime? deleted;
   const BirdColor(
       {required this.id,
       this.name,
@@ -6710,7 +7606,9 @@ class BirdColor extends DataClass implements Insertable<BirdColor> {
       this.notes,
       this.user,
       this.created,
-      this.updated});
+      this.updated,
+      this.workspaceId,
+      this.deleted});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -6736,6 +7634,12 @@ class BirdColor extends DataClass implements Insertable<BirdColor> {
     if (!nullToAbsent || updated != null) {
       map['updated'] = Variable<DateTime>(updated);
     }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    if (!nullToAbsent || deleted != null) {
+      map['deleted'] = Variable<DateTime>(deleted);
+    }
     return map;
   }
 
@@ -6756,6 +7660,12 @@ class BirdColor extends DataClass implements Insertable<BirdColor> {
       updated: updated == null && nullToAbsent
           ? const Value.absent()
           : Value(updated),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      deleted: deleted == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deleted),
     );
   }
 
@@ -6771,6 +7681,8 @@ class BirdColor extends DataClass implements Insertable<BirdColor> {
       user: serializer.fromJson<String?>(json['user']),
       created: serializer.fromJson<DateTime?>(json['created']),
       updated: serializer.fromJson<DateTime?>(json['updated']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      deleted: serializer.fromJson<DateTime?>(json['deleted']),
     );
   }
   @override
@@ -6785,6 +7697,8 @@ class BirdColor extends DataClass implements Insertable<BirdColor> {
       'user': serializer.toJson<String?>(user),
       'created': serializer.toJson<DateTime?>(created),
       'updated': serializer.toJson<DateTime?>(updated),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'deleted': serializer.toJson<DateTime?>(deleted),
     };
   }
 
@@ -6796,7 +7710,9 @@ class BirdColor extends DataClass implements Insertable<BirdColor> {
           Value<String?> notes = const Value.absent(),
           Value<String?> user = const Value.absent(),
           Value<DateTime?> created = const Value.absent(),
-          Value<DateTime?> updated = const Value.absent()}) =>
+          Value<DateTime?> updated = const Value.absent(),
+          Value<String?> workspaceId = const Value.absent(),
+          Value<DateTime?> deleted = const Value.absent()}) =>
       BirdColor(
         id: id ?? this.id,
         name: name.present ? name.value : this.name,
@@ -6806,6 +7722,8 @@ class BirdColor extends DataClass implements Insertable<BirdColor> {
         user: user.present ? user.value : this.user,
         created: created.present ? created.value : this.created,
         updated: updated.present ? updated.value : this.updated,
+        workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+        deleted: deleted.present ? deleted.value : this.deleted,
       );
   BirdColor copyWithCompanion(BirdColorsCompanion data) {
     return BirdColor(
@@ -6818,6 +7736,9 @@ class BirdColor extends DataClass implements Insertable<BirdColor> {
       user: data.user.present ? data.user.value : this.user,
       created: data.created.present ? data.created.value : this.created,
       updated: data.updated.present ? data.updated.value : this.updated,
+      workspaceId:
+          data.workspaceId.present ? data.workspaceId.value : this.workspaceId,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
     );
   }
 
@@ -6831,14 +7752,16 @@ class BirdColor extends DataClass implements Insertable<BirdColor> {
           ..write('notes: $notes, ')
           ..write('user: $user, ')
           ..write('created: $created, ')
-          ..write('updated: $updated')
+          ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, name, hex, inheritance, notes, user, created, updated);
+  int get hashCode => Object.hash(id, name, hex, inheritance, notes, user,
+      created, updated, workspaceId, deleted);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -6850,7 +7773,9 @@ class BirdColor extends DataClass implements Insertable<BirdColor> {
           other.notes == this.notes &&
           other.user == this.user &&
           other.created == this.created &&
-          other.updated == this.updated);
+          other.updated == this.updated &&
+          other.workspaceId == this.workspaceId &&
+          other.deleted == this.deleted);
 }
 
 class BirdColorsCompanion extends UpdateCompanion<BirdColor> {
@@ -6862,6 +7787,8 @@ class BirdColorsCompanion extends UpdateCompanion<BirdColor> {
   final Value<String?> user;
   final Value<DateTime?> created;
   final Value<DateTime?> updated;
+  final Value<String?> workspaceId;
+  final Value<DateTime?> deleted;
   final Value<int> rowid;
   const BirdColorsCompanion({
     this.id = const Value.absent(),
@@ -6872,6 +7799,8 @@ class BirdColorsCompanion extends UpdateCompanion<BirdColor> {
     this.user = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   BirdColorsCompanion.insert({
@@ -6883,6 +7812,8 @@ class BirdColorsCompanion extends UpdateCompanion<BirdColor> {
     this.user = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id);
   static Insertable<BirdColor> custom({
@@ -6894,6 +7825,8 @@ class BirdColorsCompanion extends UpdateCompanion<BirdColor> {
     Expression<String>? user,
     Expression<DateTime>? created,
     Expression<DateTime>? updated,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? deleted,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -6905,6 +7838,8 @@ class BirdColorsCompanion extends UpdateCompanion<BirdColor> {
       if (user != null) 'user': user,
       if (created != null) 'created': created,
       if (updated != null) 'updated': updated,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (deleted != null) 'deleted': deleted,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -6918,6 +7853,8 @@ class BirdColorsCompanion extends UpdateCompanion<BirdColor> {
       Value<String?>? user,
       Value<DateTime?>? created,
       Value<DateTime?>? updated,
+      Value<String?>? workspaceId,
+      Value<DateTime?>? deleted,
       Value<int>? rowid}) {
     return BirdColorsCompanion(
       id: id ?? this.id,
@@ -6928,6 +7865,8 @@ class BirdColorsCompanion extends UpdateCompanion<BirdColor> {
       user: user ?? this.user,
       created: created ?? this.created,
       updated: updated ?? this.updated,
+      workspaceId: workspaceId ?? this.workspaceId,
+      deleted: deleted ?? this.deleted,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -6959,6 +7898,12 @@ class BirdColorsCompanion extends UpdateCompanion<BirdColor> {
     if (updated.present) {
       map['updated'] = Variable<DateTime>(updated.value);
     }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<DateTime>(deleted.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -6976,6 +7921,8 @@ class BirdColorsCompanion extends UpdateCompanion<BirdColor> {
           ..write('user: $user, ')
           ..write('created: $created, ')
           ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -7965,6 +8912,18 @@ class $HealthRecordsTable extends HealthRecords
   late final GeneratedColumn<DateTime> updated = GeneratedColumn<DateTime>(
       'updated', aliasedName, true,
       type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _workspaceIdMeta =
+      const VerificationMeta('workspaceId');
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+      'workspace_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _deletedMeta =
+      const VerificationMeta('deleted');
+  @override
+  late final GeneratedColumn<DateTime> deleted = GeneratedColumn<DateTime>(
+      'deleted', aliasedName, true,
+      type: DriftSqlType.dateTime, requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -7977,7 +8936,9 @@ class $HealthRecordsTable extends HealthRecords
         endsAt,
         notes,
         created,
-        updated
+        updated,
+        workspaceId,
+        deleted
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -8042,6 +9003,16 @@ class $HealthRecordsTable extends HealthRecords
       context.handle(_updatedMeta,
           updated.isAcceptableOrUnknown(data['updated']!, _updatedMeta));
     }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+          _workspaceIdMeta,
+          workspaceId.isAcceptableOrUnknown(
+              data['workspace_id']!, _workspaceIdMeta));
+    }
+    if (data.containsKey('deleted')) {
+      context.handle(_deletedMeta,
+          deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta));
+    }
     return context;
   }
 
@@ -8073,6 +9044,10 @@ class $HealthRecordsTable extends HealthRecords
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created']),
       updated: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}updated']),
+      workspaceId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}workspace_id']),
+      deleted: attachedDatabase.typeMapping
+          .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted']),
     );
   }
 
@@ -8094,6 +9069,8 @@ class HealthRecord extends DataClass implements Insertable<HealthRecord> {
   final String? notes;
   final DateTime? created;
   final DateTime? updated;
+  final String? workspaceId;
+  final DateTime? deleted;
   const HealthRecord(
       {required this.id,
       required this.bird,
@@ -8105,7 +9082,9 @@ class HealthRecord extends DataClass implements Insertable<HealthRecord> {
       this.endsAt,
       this.notes,
       this.created,
-      this.updated});
+      this.updated,
+      this.workspaceId,
+      this.deleted});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -8134,6 +9113,12 @@ class HealthRecord extends DataClass implements Insertable<HealthRecord> {
     if (!nullToAbsent || updated != null) {
       map['updated'] = Variable<DateTime>(updated);
     }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    if (!nullToAbsent || deleted != null) {
+      map['deleted'] = Variable<DateTime>(deleted);
+    }
     return map;
   }
 
@@ -8158,6 +9143,12 @@ class HealthRecord extends DataClass implements Insertable<HealthRecord> {
       updated: updated == null && nullToAbsent
           ? const Value.absent()
           : Value(updated),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      deleted: deleted == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deleted),
     );
   }
 
@@ -8176,6 +9167,8 @@ class HealthRecord extends DataClass implements Insertable<HealthRecord> {
       notes: serializer.fromJson<String?>(json['notes']),
       created: serializer.fromJson<DateTime?>(json['created']),
       updated: serializer.fromJson<DateTime?>(json['updated']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      deleted: serializer.fromJson<DateTime?>(json['deleted']),
     );
   }
   @override
@@ -8193,6 +9186,8 @@ class HealthRecord extends DataClass implements Insertable<HealthRecord> {
       'notes': serializer.toJson<String?>(notes),
       'created': serializer.toJson<DateTime?>(created),
       'updated': serializer.toJson<DateTime?>(updated),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'deleted': serializer.toJson<DateTime?>(deleted),
     };
   }
 
@@ -8207,7 +9202,9 @@ class HealthRecord extends DataClass implements Insertable<HealthRecord> {
           Value<DateTime?> endsAt = const Value.absent(),
           Value<String?> notes = const Value.absent(),
           Value<DateTime?> created = const Value.absent(),
-          Value<DateTime?> updated = const Value.absent()}) =>
+          Value<DateTime?> updated = const Value.absent(),
+          Value<String?> workspaceId = const Value.absent(),
+          Value<DateTime?> deleted = const Value.absent()}) =>
       HealthRecord(
         id: id ?? this.id,
         bird: bird ?? this.bird,
@@ -8220,6 +9217,8 @@ class HealthRecord extends DataClass implements Insertable<HealthRecord> {
         notes: notes.present ? notes.value : this.notes,
         created: created.present ? created.value : this.created,
         updated: updated.present ? updated.value : this.updated,
+        workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+        deleted: deleted.present ? deleted.value : this.deleted,
       );
   HealthRecord copyWithCompanion(HealthRecordsCompanion data) {
     return HealthRecord(
@@ -8235,6 +9234,9 @@ class HealthRecord extends DataClass implements Insertable<HealthRecord> {
       notes: data.notes.present ? data.notes.value : this.notes,
       created: data.created.present ? data.created.value : this.created,
       updated: data.updated.present ? data.updated.value : this.updated,
+      workspaceId:
+          data.workspaceId.present ? data.workspaceId.value : this.workspaceId,
+      deleted: data.deleted.present ? data.deleted.value : this.deleted,
     );
   }
 
@@ -8251,14 +9253,16 @@ class HealthRecord extends DataClass implements Insertable<HealthRecord> {
           ..write('endsAt: $endsAt, ')
           ..write('notes: $notes, ')
           ..write('created: $created, ')
-          ..write('updated: $updated')
+          ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted')
           ..write(')'))
         .toString();
   }
 
   @override
   int get hashCode => Object.hash(id, bird, kind, date, name, dose, weightGrams,
-      endsAt, notes, created, updated);
+      endsAt, notes, created, updated, workspaceId, deleted);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -8273,7 +9277,9 @@ class HealthRecord extends DataClass implements Insertable<HealthRecord> {
           other.endsAt == this.endsAt &&
           other.notes == this.notes &&
           other.created == this.created &&
-          other.updated == this.updated);
+          other.updated == this.updated &&
+          other.workspaceId == this.workspaceId &&
+          other.deleted == this.deleted);
 }
 
 class HealthRecordsCompanion extends UpdateCompanion<HealthRecord> {
@@ -8288,6 +9294,8 @@ class HealthRecordsCompanion extends UpdateCompanion<HealthRecord> {
   final Value<String?> notes;
   final Value<DateTime?> created;
   final Value<DateTime?> updated;
+  final Value<String?> workspaceId;
+  final Value<DateTime?> deleted;
   final Value<int> rowid;
   const HealthRecordsCompanion({
     this.id = const Value.absent(),
@@ -8301,6 +9309,8 @@ class HealthRecordsCompanion extends UpdateCompanion<HealthRecord> {
     this.notes = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   HealthRecordsCompanion.insert({
@@ -8315,6 +9325,8 @@ class HealthRecordsCompanion extends UpdateCompanion<HealthRecord> {
     this.notes = const Value.absent(),
     this.created = const Value.absent(),
     this.updated = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.deleted = const Value.absent(),
     this.rowid = const Value.absent(),
   })  : id = Value(id),
         bird = Value(bird),
@@ -8332,6 +9344,8 @@ class HealthRecordsCompanion extends UpdateCompanion<HealthRecord> {
     Expression<String>? notes,
     Expression<DateTime>? created,
     Expression<DateTime>? updated,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? deleted,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -8346,6 +9360,8 @@ class HealthRecordsCompanion extends UpdateCompanion<HealthRecord> {
       if (notes != null) 'notes': notes,
       if (created != null) 'created': created,
       if (updated != null) 'updated': updated,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (deleted != null) 'deleted': deleted,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -8362,6 +9378,8 @@ class HealthRecordsCompanion extends UpdateCompanion<HealthRecord> {
       Value<String?>? notes,
       Value<DateTime?>? created,
       Value<DateTime?>? updated,
+      Value<String?>? workspaceId,
+      Value<DateTime?>? deleted,
       Value<int>? rowid}) {
     return HealthRecordsCompanion(
       id: id ?? this.id,
@@ -8375,6 +9393,8 @@ class HealthRecordsCompanion extends UpdateCompanion<HealthRecord> {
       notes: notes ?? this.notes,
       created: created ?? this.created,
       updated: updated ?? this.updated,
+      workspaceId: workspaceId ?? this.workspaceId,
+      deleted: deleted ?? this.deleted,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -8415,6 +9435,12 @@ class HealthRecordsCompanion extends UpdateCompanion<HealthRecord> {
     if (updated.present) {
       map['updated'] = Variable<DateTime>(updated.value);
     }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (deleted.present) {
+      map['deleted'] = Variable<DateTime>(deleted.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -8435,6 +9461,161 @@ class HealthRecordsCompanion extends UpdateCompanion<HealthRecord> {
           ..write('notes: $notes, ')
           ..write('created: $created, ')
           ..write('updated: $updated, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('deleted: $deleted, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $WorkspacesTable extends Workspaces
+    with TableInfo<$WorkspacesTable, Workspace> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WorkspacesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+      'id', aliasedName, false,
+      type: DriftSqlType.string, requiredDuringInsert: true);
+  @override
+  List<GeneratedColumn> get $columns => [id];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'workspaces';
+  @override
+  VerificationContext validateIntegrity(Insertable<Workspace> instance,
+      {bool isInserting = false}) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Workspace map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Workspace(
+      id: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}id'])!,
+    );
+  }
+
+  @override
+  $WorkspacesTable createAlias(String alias) {
+    return $WorkspacesTable(attachedDatabase, alias);
+  }
+}
+
+class Workspace extends DataClass implements Insertable<Workspace> {
+  final String id;
+  const Workspace({required this.id});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    return map;
+  }
+
+  WorkspacesCompanion toCompanion(bool nullToAbsent) {
+    return WorkspacesCompanion(
+      id: Value(id),
+    );
+  }
+
+  factory Workspace.fromJson(Map<String, dynamic> json,
+      {ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Workspace(
+      id: serializer.fromJson<String>(json['id']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+    };
+  }
+
+  Workspace copyWith({String? id}) => Workspace(
+        id: id ?? this.id,
+      );
+  Workspace copyWithCompanion(WorkspacesCompanion data) {
+    return Workspace(
+      id: data.id.present ? data.id.value : this.id,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Workspace(')
+          ..write('id: $id')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => id.hashCode;
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) || (other is Workspace && other.id == this.id);
+}
+
+class WorkspacesCompanion extends UpdateCompanion<Workspace> {
+  final Value<String> id;
+  final Value<int> rowid;
+  const WorkspacesCompanion({
+    this.id = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  WorkspacesCompanion.insert({
+    required String id,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id);
+  static Insertable<Workspace> custom({
+    Expression<String>? id,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  WorkspacesCompanion copyWith({Value<String>? id, Value<int>? rowid}) {
+    return WorkspacesCompanion(
+      id: id ?? this.id,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WorkspacesCompanion(')
+          ..write('id: $id, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -8459,6 +9640,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $PdfHeaderProfilesTable pdfHeaderProfiles =
       $PdfHeaderProfilesTable(this);
   late final $HealthRecordsTable healthRecords = $HealthRecordsTable(this);
+  late final $WorkspacesTable workspaces = $WorkspacesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -8476,7 +9658,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         cages,
         birdColors,
         pdfHeaderProfiles,
-        healthRecords
+        healthRecords,
+        workspaces
       ];
 }
 
@@ -8516,6 +9699,8 @@ typedef $$BirdsTableCreateCompanionBuilder = BirdsCompanion Function({
   Value<String?> user,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 typedef $$BirdsTableUpdateCompanionBuilder = BirdsCompanion Function({
@@ -8554,6 +9739,8 @@ typedef $$BirdsTableUpdateCompanionBuilder = BirdsCompanion Function({
   Value<String?> user,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 
@@ -8671,6 +9858,12 @@ class $$BirdsTableFilterComposer extends Composer<_$AppDatabase, $BirdsTable> {
 
   ColumnFilters<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnFilters(column));
 }
 
 class $$BirdsTableOrderingComposer
@@ -8790,6 +9983,12 @@ class $$BirdsTableOrderingComposer
 
   ColumnOrderings<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnOrderings(column));
 }
 
 class $$BirdsTableAnnotationComposer
@@ -8905,6 +10104,12 @@ class $$BirdsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updated =>
       $composableBuilder(column: $table.updated, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
 }
 
 class $$BirdsTableTableManager extends RootTableManager<
@@ -8965,6 +10170,8 @@ class $$BirdsTableTableManager extends RootTableManager<
             Value<String?> user = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               BirdsCompanion(
@@ -9003,6 +10210,8 @@ class $$BirdsTableTableManager extends RootTableManager<
             user: user,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -9041,6 +10250,8 @@ class $$BirdsTableTableManager extends RootTableManager<
             Value<String?> user = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               BirdsCompanion.insert(
@@ -9079,6 +10290,8 @@ class $$BirdsTableTableManager extends RootTableManager<
             user: user,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -9113,6 +10326,8 @@ typedef $$BreedingPairsTableCreateCompanionBuilder = BreedingPairsCompanion
   Value<String?> user,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 typedef $$BreedingPairsTableUpdateCompanionBuilder = BreedingPairsCompanion
@@ -9128,6 +10343,8 @@ typedef $$BreedingPairsTableUpdateCompanionBuilder = BreedingPairsCompanion
   Value<String?> user,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 
@@ -9172,6 +10389,12 @@ class $$BreedingPairsTableFilterComposer
 
   ColumnFilters<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnFilters(column));
 }
 
 class $$BreedingPairsTableOrderingComposer
@@ -9215,6 +10438,12 @@ class $$BreedingPairsTableOrderingComposer
 
   ColumnOrderings<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnOrderings(column));
 }
 
 class $$BreedingPairsTableAnnotationComposer
@@ -9258,6 +10487,12 @@ class $$BreedingPairsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updated =>
       $composableBuilder(column: $table.updated, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
 }
 
 class $$BreedingPairsTableTableManager extends RootTableManager<
@@ -9297,6 +10532,8 @@ class $$BreedingPairsTableTableManager extends RootTableManager<
             Value<String?> user = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               BreedingPairsCompanion(
@@ -9311,6 +10548,8 @@ class $$BreedingPairsTableTableManager extends RootTableManager<
             user: user,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -9325,6 +10564,8 @@ class $$BreedingPairsTableTableManager extends RootTableManager<
             Value<String?> user = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               BreedingPairsCompanion.insert(
@@ -9339,6 +10580,8 @@ class $$BreedingPairsTableTableManager extends RootTableManager<
             user: user,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -9373,6 +10616,8 @@ typedef $$BroodsTableCreateCompanionBuilder = BroodsCompanion Function({
   Value<String?> user,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 typedef $$BroodsTableUpdateCompanionBuilder = BroodsCompanion Function({
@@ -9385,6 +10630,8 @@ typedef $$BroodsTableUpdateCompanionBuilder = BroodsCompanion Function({
   Value<String?> user,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 
@@ -9423,6 +10670,12 @@ class $$BroodsTableFilterComposer
 
   ColumnFilters<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnFilters(column));
 }
 
 class $$BroodsTableOrderingComposer
@@ -9461,6 +10714,12 @@ class $$BroodsTableOrderingComposer
 
   ColumnOrderings<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnOrderings(column));
 }
 
 class $$BroodsTableAnnotationComposer
@@ -9498,6 +10757,12 @@ class $$BroodsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updated =>
       $composableBuilder(column: $table.updated, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
 }
 
 class $$BroodsTableTableManager extends RootTableManager<
@@ -9532,6 +10797,8 @@ class $$BroodsTableTableManager extends RootTableManager<
             Value<String?> user = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               BroodsCompanion(
@@ -9544,6 +10811,8 @@ class $$BroodsTableTableManager extends RootTableManager<
             user: user,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -9556,6 +10825,8 @@ class $$BroodsTableTableManager extends RootTableManager<
             Value<String?> user = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               BroodsCompanion.insert(
@@ -9568,6 +10839,8 @@ class $$BroodsTableTableManager extends RootTableManager<
             user: user,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -9608,6 +10881,8 @@ typedef $$EggsTableCreateCompanionBuilder = EggsCompanion Function({
   Value<String?> notes,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 typedef $$EggsTableUpdateCompanionBuilder = EggsCompanion Function({
@@ -9629,6 +10904,8 @@ typedef $$EggsTableUpdateCompanionBuilder = EggsCompanion Function({
   Value<String?> notes,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 
@@ -9694,6 +10971,12 @@ class $$EggsTableFilterComposer extends Composer<_$AppDatabase, $EggsTable> {
 
   ColumnFilters<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnFilters(column));
 }
 
 class $$EggsTableOrderingComposer extends Composer<_$AppDatabase, $EggsTable> {
@@ -9759,6 +11042,12 @@ class $$EggsTableOrderingComposer extends Composer<_$AppDatabase, $EggsTable> {
 
   ColumnOrderings<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnOrderings(column));
 }
 
 class $$EggsTableAnnotationComposer
@@ -9823,6 +11112,12 @@ class $$EggsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updated =>
       $composableBuilder(column: $table.updated, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
 }
 
 class $$EggsTableTableManager extends RootTableManager<
@@ -9866,6 +11161,8 @@ class $$EggsTableTableManager extends RootTableManager<
             Value<String?> notes = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               EggsCompanion(
@@ -9887,6 +11184,8 @@ class $$EggsTableTableManager extends RootTableManager<
             notes: notes,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -9908,6 +11207,8 @@ class $$EggsTableTableManager extends RootTableManager<
             Value<String?> notes = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               EggsCompanion.insert(
@@ -9929,6 +11230,8 @@ class $$EggsTableTableManager extends RootTableManager<
             notes: notes,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -9957,6 +11260,8 @@ typedef $$BirdImagesTableCreateCompanionBuilder = BirdImagesCompanion Function({
   Value<int> position,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 typedef $$BirdImagesTableUpdateCompanionBuilder = BirdImagesCompanion Function({
@@ -9966,6 +11271,8 @@ typedef $$BirdImagesTableUpdateCompanionBuilder = BirdImagesCompanion Function({
   Value<int> position,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 
@@ -9995,6 +11302,12 @@ class $$BirdImagesTableFilterComposer
 
   ColumnFilters<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnFilters(column));
 }
 
 class $$BirdImagesTableOrderingComposer
@@ -10023,6 +11336,12 @@ class $$BirdImagesTableOrderingComposer
 
   ColumnOrderings<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnOrderings(column));
 }
 
 class $$BirdImagesTableAnnotationComposer
@@ -10051,6 +11370,12 @@ class $$BirdImagesTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updated =>
       $composableBuilder(column: $table.updated, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
 }
 
 class $$BirdImagesTableTableManager extends RootTableManager<
@@ -10082,6 +11407,8 @@ class $$BirdImagesTableTableManager extends RootTableManager<
             Value<int> position = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               BirdImagesCompanion(
@@ -10091,6 +11418,8 @@ class $$BirdImagesTableTableManager extends RootTableManager<
             position: position,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -10100,6 +11429,8 @@ class $$BirdImagesTableTableManager extends RootTableManager<
             Value<int> position = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               BirdImagesCompanion.insert(
@@ -10109,6 +11440,8 @@ class $$BirdImagesTableTableManager extends RootTableManager<
             position: position,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -10148,6 +11481,8 @@ typedef $$ContactsTableCreateCompanionBuilder = ContactsCompanion Function({
   Value<String?> user,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 typedef $$ContactsTableUpdateCompanionBuilder = ContactsCompanion Function({
@@ -10168,6 +11503,8 @@ typedef $$ContactsTableUpdateCompanionBuilder = ContactsCompanion Function({
   Value<String?> user,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 
@@ -10231,6 +11568,12 @@ class $$ContactsTableFilterComposer
 
   ColumnFilters<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnFilters(column));
 }
 
 class $$ContactsTableOrderingComposer
@@ -10293,6 +11636,12 @@ class $$ContactsTableOrderingComposer
 
   ColumnOrderings<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnOrderings(column));
 }
 
 class $$ContactsTableAnnotationComposer
@@ -10354,6 +11703,12 @@ class $$ContactsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updated =>
       $composableBuilder(column: $table.updated, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
 }
 
 class $$ContactsTableTableManager extends RootTableManager<
@@ -10396,6 +11751,8 @@ class $$ContactsTableTableManager extends RootTableManager<
             Value<String?> user = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               ContactsCompanion(
@@ -10416,6 +11773,8 @@ class $$ContactsTableTableManager extends RootTableManager<
             user: user,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -10436,6 +11795,8 @@ class $$ContactsTableTableManager extends RootTableManager<
             Value<String?> user = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               ContactsCompanion.insert(
@@ -10456,6 +11817,8 @@ class $$ContactsTableTableManager extends RootTableManager<
             user: user,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -10487,6 +11850,8 @@ typedef $$FinancesTableCreateCompanionBuilder = FinancesCompanion Function({
   Value<DateTime?> date,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 typedef $$FinancesTableUpdateCompanionBuilder = FinancesCompanion Function({
@@ -10499,6 +11864,8 @@ typedef $$FinancesTableUpdateCompanionBuilder = FinancesCompanion Function({
   Value<DateTime?> date,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 
@@ -10537,6 +11904,12 @@ class $$FinancesTableFilterComposer
 
   ColumnFilters<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnFilters(column));
 }
 
 class $$FinancesTableOrderingComposer
@@ -10574,6 +11947,12 @@ class $$FinancesTableOrderingComposer
 
   ColumnOrderings<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnOrderings(column));
 }
 
 class $$FinancesTableAnnotationComposer
@@ -10611,6 +11990,12 @@ class $$FinancesTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updated =>
       $composableBuilder(column: $table.updated, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
 }
 
 class $$FinancesTableTableManager extends RootTableManager<
@@ -10645,6 +12030,8 @@ class $$FinancesTableTableManager extends RootTableManager<
             Value<DateTime?> date = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               FinancesCompanion(
@@ -10657,6 +12044,8 @@ class $$FinancesTableTableManager extends RootTableManager<
             date: date,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -10669,6 +12058,8 @@ class $$FinancesTableTableManager extends RootTableManager<
             Value<DateTime?> date = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               FinancesCompanion.insert(
@@ -10681,6 +12072,8 @@ class $$FinancesTableTableManager extends RootTableManager<
             date: date,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -10711,6 +12104,8 @@ typedef $$FinanceCategoriesTableCreateCompanionBuilder
   Value<String?> notes,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 typedef $$FinanceCategoriesTableUpdateCompanionBuilder
@@ -10722,6 +12117,8 @@ typedef $$FinanceCategoriesTableUpdateCompanionBuilder
   Value<String?> notes,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 
@@ -10754,6 +12151,12 @@ class $$FinanceCategoriesTableFilterComposer
 
   ColumnFilters<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnFilters(column));
 }
 
 class $$FinanceCategoriesTableOrderingComposer
@@ -10785,6 +12188,12 @@ class $$FinanceCategoriesTableOrderingComposer
 
   ColumnOrderings<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnOrderings(column));
 }
 
 class $$FinanceCategoriesTableAnnotationComposer
@@ -10816,6 +12225,12 @@ class $$FinanceCategoriesTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updated =>
       $composableBuilder(column: $table.updated, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
 }
 
 class $$FinanceCategoriesTableTableManager extends RootTableManager<
@@ -10853,6 +12268,8 @@ class $$FinanceCategoriesTableTableManager extends RootTableManager<
             Value<String?> notes = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               FinanceCategoriesCompanion(
@@ -10863,6 +12280,8 @@ class $$FinanceCategoriesTableTableManager extends RootTableManager<
             notes: notes,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -10873,6 +12292,8 @@ class $$FinanceCategoriesTableTableManager extends RootTableManager<
             Value<String?> notes = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               FinanceCategoriesCompanion.insert(
@@ -10883,6 +12304,8 @@ class $$FinanceCategoriesTableTableManager extends RootTableManager<
             notes: notes,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -10921,6 +12344,8 @@ typedef $$SpeciesTableTableCreateCompanionBuilder = SpeciesTableCompanion
   Value<String?> user,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 typedef $$SpeciesTableTableUpdateCompanionBuilder = SpeciesTableCompanion
@@ -10937,6 +12362,8 @@ typedef $$SpeciesTableTableUpdateCompanionBuilder = SpeciesTableCompanion
   Value<String?> user,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 
@@ -10985,6 +12412,12 @@ class $$SpeciesTableTableFilterComposer
 
   ColumnFilters<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnFilters(column));
 }
 
 class $$SpeciesTableTableOrderingComposer
@@ -11032,6 +12465,12 @@ class $$SpeciesTableTableOrderingComposer
 
   ColumnOrderings<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnOrderings(column));
 }
 
 class $$SpeciesTableTableAnnotationComposer
@@ -11078,6 +12517,12 @@ class $$SpeciesTableTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updated =>
       $composableBuilder(column: $table.updated, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
 }
 
 class $$SpeciesTableTableTableManager extends RootTableManager<
@@ -11118,6 +12563,8 @@ class $$SpeciesTableTableTableManager extends RootTableManager<
             Value<String?> user = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               SpeciesTableCompanion(
@@ -11133,6 +12580,8 @@ class $$SpeciesTableTableTableManager extends RootTableManager<
             user: user,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -11148,6 +12597,8 @@ class $$SpeciesTableTableTableManager extends RootTableManager<
             Value<String?> user = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               SpeciesTableCompanion.insert(
@@ -11163,6 +12614,8 @@ class $$SpeciesTableTableTableManager extends RootTableManager<
             user: user,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -11201,6 +12654,8 @@ typedef $$CagesTableCreateCompanionBuilder = CagesCompanion Function({
   Value<String?> user,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 typedef $$CagesTableUpdateCompanionBuilder = CagesCompanion Function({
@@ -11217,6 +12672,8 @@ typedef $$CagesTableUpdateCompanionBuilder = CagesCompanion Function({
   Value<String?> user,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 
@@ -11266,6 +12723,12 @@ class $$CagesTableFilterComposer extends Composer<_$AppDatabase, $CagesTable> {
 
   ColumnFilters<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnFilters(column));
 }
 
 class $$CagesTableOrderingComposer
@@ -11315,6 +12778,12 @@ class $$CagesTableOrderingComposer
 
   ColumnOrderings<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnOrderings(column));
 }
 
 class $$CagesTableAnnotationComposer
@@ -11364,6 +12833,12 @@ class $$CagesTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updated =>
       $composableBuilder(column: $table.updated, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
 }
 
 class $$CagesTableTableManager extends RootTableManager<
@@ -11402,6 +12877,8 @@ class $$CagesTableTableManager extends RootTableManager<
             Value<String?> user = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               CagesCompanion(
@@ -11418,6 +12895,8 @@ class $$CagesTableTableManager extends RootTableManager<
             user: user,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -11434,6 +12913,8 @@ class $$CagesTableTableManager extends RootTableManager<
             Value<String?> user = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               CagesCompanion.insert(
@@ -11450,6 +12931,8 @@ class $$CagesTableTableManager extends RootTableManager<
             user: user,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -11480,6 +12963,8 @@ typedef $$BirdColorsTableCreateCompanionBuilder = BirdColorsCompanion Function({
   Value<String?> user,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 typedef $$BirdColorsTableUpdateCompanionBuilder = BirdColorsCompanion Function({
@@ -11491,6 +12976,8 @@ typedef $$BirdColorsTableUpdateCompanionBuilder = BirdColorsCompanion Function({
   Value<String?> user,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 
@@ -11526,6 +13013,12 @@ class $$BirdColorsTableFilterComposer
 
   ColumnFilters<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnFilters(column));
 }
 
 class $$BirdColorsTableOrderingComposer
@@ -11560,6 +13053,12 @@ class $$BirdColorsTableOrderingComposer
 
   ColumnOrderings<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnOrderings(column));
 }
 
 class $$BirdColorsTableAnnotationComposer
@@ -11594,6 +13093,12 @@ class $$BirdColorsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updated =>
       $composableBuilder(column: $table.updated, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
 }
 
 class $$BirdColorsTableTableManager extends RootTableManager<
@@ -11627,6 +13132,8 @@ class $$BirdColorsTableTableManager extends RootTableManager<
             Value<String?> user = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               BirdColorsCompanion(
@@ -11638,6 +13145,8 @@ class $$BirdColorsTableTableManager extends RootTableManager<
             user: user,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -11649,6 +13158,8 @@ class $$BirdColorsTableTableManager extends RootTableManager<
             Value<String?> user = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               BirdColorsCompanion.insert(
@@ -11660,6 +13171,8 @@ class $$BirdColorsTableTableManager extends RootTableManager<
             user: user,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -12096,6 +13609,8 @@ typedef $$HealthRecordsTableCreateCompanionBuilder = HealthRecordsCompanion
   Value<String?> notes,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 typedef $$HealthRecordsTableUpdateCompanionBuilder = HealthRecordsCompanion
@@ -12111,6 +13626,8 @@ typedef $$HealthRecordsTableUpdateCompanionBuilder = HealthRecordsCompanion
   Value<String?> notes,
   Value<DateTime?> created,
   Value<DateTime?> updated,
+  Value<String?> workspaceId,
+  Value<DateTime?> deleted,
   Value<int> rowid,
 });
 
@@ -12155,6 +13672,12 @@ class $$HealthRecordsTableFilterComposer
 
   ColumnFilters<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnFilters(column));
 }
 
 class $$HealthRecordsTableOrderingComposer
@@ -12198,6 +13721,12 @@ class $$HealthRecordsTableOrderingComposer
 
   ColumnOrderings<DateTime> get updated => $composableBuilder(
       column: $table.updated, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<DateTime> get deleted => $composableBuilder(
+      column: $table.deleted, builder: (column) => ColumnOrderings(column));
 }
 
 class $$HealthRecordsTableAnnotationComposer
@@ -12241,6 +13770,12 @@ class $$HealthRecordsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updated =>
       $composableBuilder(column: $table.updated, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+      column: $table.workspaceId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deleted =>
+      $composableBuilder(column: $table.deleted, builder: (column) => column);
 }
 
 class $$HealthRecordsTableTableManager extends RootTableManager<
@@ -12280,6 +13815,8 @@ class $$HealthRecordsTableTableManager extends RootTableManager<
             Value<String?> notes = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               HealthRecordsCompanion(
@@ -12294,6 +13831,8 @@ class $$HealthRecordsTableTableManager extends RootTableManager<
             notes: notes,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -12308,6 +13847,8 @@ class $$HealthRecordsTableTableManager extends RootTableManager<
             Value<String?> notes = const Value.absent(),
             Value<DateTime?> created = const Value.absent(),
             Value<DateTime?> updated = const Value.absent(),
+            Value<String?> workspaceId = const Value.absent(),
+            Value<DateTime?> deleted = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               HealthRecordsCompanion.insert(
@@ -12322,6 +13863,8 @@ class $$HealthRecordsTableTableManager extends RootTableManager<
             notes: notes,
             created: created,
             updated: updated,
+            workspaceId: workspaceId,
+            deleted: deleted,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0
@@ -12345,6 +13888,111 @@ typedef $$HealthRecordsTableProcessedTableManager = ProcessedTableManager<
       BaseReferences<_$AppDatabase, $HealthRecordsTable, HealthRecord>
     ),
     HealthRecord,
+    PrefetchHooks Function()>;
+typedef $$WorkspacesTableCreateCompanionBuilder = WorkspacesCompanion Function({
+  required String id,
+  Value<int> rowid,
+});
+typedef $$WorkspacesTableUpdateCompanionBuilder = WorkspacesCompanion Function({
+  Value<String> id,
+  Value<int> rowid,
+});
+
+class $$WorkspacesTableFilterComposer
+    extends Composer<_$AppDatabase, $WorkspacesTable> {
+  $$WorkspacesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnFilters(column));
+}
+
+class $$WorkspacesTableOrderingComposer
+    extends Composer<_$AppDatabase, $WorkspacesTable> {
+  $$WorkspacesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+      column: $table.id, builder: (column) => ColumnOrderings(column));
+}
+
+class $$WorkspacesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WorkspacesTable> {
+  $$WorkspacesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+}
+
+class $$WorkspacesTableTableManager extends RootTableManager<
+    _$AppDatabase,
+    $WorkspacesTable,
+    Workspace,
+    $$WorkspacesTableFilterComposer,
+    $$WorkspacesTableOrderingComposer,
+    $$WorkspacesTableAnnotationComposer,
+    $$WorkspacesTableCreateCompanionBuilder,
+    $$WorkspacesTableUpdateCompanionBuilder,
+    (Workspace, BaseReferences<_$AppDatabase, $WorkspacesTable, Workspace>),
+    Workspace,
+    PrefetchHooks Function()> {
+  $$WorkspacesTableTableManager(_$AppDatabase db, $WorkspacesTable table)
+      : super(TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WorkspacesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WorkspacesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WorkspacesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> id = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              WorkspacesCompanion(
+            id: id,
+            rowid: rowid,
+          ),
+          createCompanionCallback: ({
+            required String id,
+            Value<int> rowid = const Value.absent(),
+          }) =>
+              WorkspacesCompanion.insert(
+            id: id,
+            rowid: rowid,
+          ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ));
+}
+
+typedef $$WorkspacesTableProcessedTableManager = ProcessedTableManager<
+    _$AppDatabase,
+    $WorkspacesTable,
+    Workspace,
+    $$WorkspacesTableFilterComposer,
+    $$WorkspacesTableOrderingComposer,
+    $$WorkspacesTableAnnotationComposer,
+    $$WorkspacesTableCreateCompanionBuilder,
+    $$WorkspacesTableUpdateCompanionBuilder,
+    (Workspace, BaseReferences<_$AppDatabase, $WorkspacesTable, Workspace>),
+    Workspace,
     PrefetchHooks Function()>;
 
 class $AppDatabaseManager {
@@ -12375,4 +14023,6 @@ class $AppDatabaseManager {
       $$PdfHeaderProfilesTableTableManager(_db, _db.pdfHeaderProfiles);
   $$HealthRecordsTableTableManager get healthRecords =>
       $$HealthRecordsTableTableManager(_db, _db.healthRecords);
+  $$WorkspacesTableTableManager get workspaces =>
+      $$WorkspacesTableTableManager(_db, _db.workspaces);
 }
