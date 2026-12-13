@@ -137,7 +137,7 @@ extension BirdsExtension on Bird {
   // getter for birds that are alive and owned by me
   bool get isOwnAndAlive {
     // only true if owner is me and bird is not sold and not deceased
-    if (!isOwn) return false;
+    if (!isOwn || isExternal) return false;
     final isAlive = diedAt == null;
     return !isSold && isAlive;
   }

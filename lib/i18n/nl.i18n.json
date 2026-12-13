@@ -656,7 +656,8 @@
             "more_title": "Meer",
             "show_deceased": "Overleden tonen",
             "endangered_only": "Alleen bedreigde soorten",
-            "reportable_only": "Alleen meldingsplichtige soorten"
+            "reportable_only": "Alleen meldingsplichtige soorten",
+            "show_external": "Externe voorouders tonen"
         },
         "age": {
             "days(param=count)": {
@@ -701,7 +702,9 @@
             "inbreeding": "Inteelt",
             "no_inbreeding": "Geen inteelt"
         },
-        "swipe_hint": "Veeg voor meer overzicht"
+        "swipe_hint": "Veeg voor meer overzicht",
+        "external": "Externe voorouder",
+        "external_from": "Externe voorouder · fokker {{breeder}}"
     },
     "inbreeding": {
         "coefficient": "Inteeltcoëfficiënt",
@@ -882,7 +885,9 @@
                 "brood": "Broedsel gestart",
                 "brood_with(partner)": "Broedsel met {{partner}} gestart",
                 "died": "Overleden"
-            }
+            },
+            "external": "Voorouder uit een vogelpaspoort",
+            "external_from": "Voorouder uit een vogelpaspoort · fokker {{breeder}}"
         },
         "create": {
             "origin_question": "Waar komt de vogel vandaan?",

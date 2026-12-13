@@ -656,7 +656,8 @@
             "more_title": "More",
             "show_deceased": "Show deceased",
             "endangered_only": "Endangered species only",
-            "reportable_only": "Reportable species only"
+            "reportable_only": "Reportable species only",
+            "show_external": "Show external ancestors"
         },
         "age": {
             "days(param=count)": {
@@ -701,7 +702,9 @@
             "inbreeding": "Inbreeding",
             "no_inbreeding": "No inbreeding"
         },
-        "swipe_hint": "Swipe for a better overview"
+        "swipe_hint": "Swipe for a better overview",
+        "external": "External ancestor",
+        "external_from": "External ancestor · breeder {{breeder}}"
     },
     "inbreeding": {
         "coefficient": "Inbreeding coefficient",
@@ -882,7 +885,9 @@
                 "brood": "Brood started",
                 "brood_with(partner)": "Brood with {{partner}} started",
                 "died": "Died"
-            }
+            },
+            "external": "Ancestor from a bird passport",
+            "external_from": "Ancestor from a bird passport · breeder {{breeder}}"
         },
         "create": {
             "origin_question": "Where does the bird come from?",

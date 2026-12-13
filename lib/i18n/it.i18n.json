@@ -656,7 +656,8 @@
             "more_title": "Altro",
             "show_deceased": "Mostra deceduti",
             "endangered_only": "Solo specie minacciate",
-            "reportable_only": "Solo specie da denunciare"
+            "reportable_only": "Solo specie da denunciare",
+            "show_external": "Mostra antenati esterni"
         },
         "age": {
             "days(param=count)": {
@@ -701,7 +702,9 @@
             "inbreeding": "Consanguineità",
             "no_inbreeding": "Nessuna consanguineità"
         },
-        "swipe_hint": "Scorri per una visione d'insieme"
+        "swipe_hint": "Scorri per una visione d'insieme",
+        "external": "Antenato esterno",
+        "external_from": "Antenato esterno · allevatore {{breeder}}"
     },
     "inbreeding": {
         "coefficient": "Coefficiente di consanguineità",
@@ -882,7 +885,9 @@
                 "brood": "Covata iniziata",
                 "brood_with(partner)": "Covata con {{partner}} iniziata",
                 "died": "Deceduto"
-            }
+            },
+            "external": "Antenato da un passaporto",
+            "external_from": "Antenato da un passaporto · allevatore {{breeder}}"
         },
         "create": {
             "origin_question": "Da dove viene l'uccello?",

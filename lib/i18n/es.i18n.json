@@ -656,7 +656,8 @@
             "more_title": "Más",
             "show_deceased": "Mostrar fallecidos",
             "endangered_only": "Solo especies amenazadas",
-            "reportable_only": "Solo especies declarables"
+            "reportable_only": "Solo especies declarables",
+            "show_external": "Mostrar antepasados externos"
         },
         "age": {
             "days(param=count)": {
@@ -701,7 +702,9 @@
             "inbreeding": "Consanguinidad",
             "no_inbreeding": "Sin consanguinidad"
         },
-        "swipe_hint": "Desliza para ver mejor"
+        "swipe_hint": "Desliza para ver mejor",
+        "external": "Antepasado externo",
+        "external_from": "Antepasado externo · criador {{breeder}}"
     },
     "inbreeding": {
         "coefficient": "Coeficiente de consanguinidad",
@@ -882,7 +885,9 @@
                 "brood": "Cría iniciada",
                 "brood_with(partner)": "Cría con {{partner}} iniciada",
                 "died": "Fallecido"
-            }
+            },
+            "external": "Antepasado de un pasaporte",
+            "external_from": "Antepasado de un pasaporte · criador {{breeder}}"
         },
         "create": {
             "origin_question": "¿De dónde viene el ave?",

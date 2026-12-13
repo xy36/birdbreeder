@@ -83,6 +83,7 @@ class ParentPickerField extends StatelessWidget {
                         Sex.unknown,
                       ],
                       speciesIds: speciesId == null ? const [] : [speciesId!],
+                      showExternal: true,
                     ),
                     partner: partner,
                   );

@@ -656,7 +656,8 @@
             "more_title": "Weitere",
             "show_deceased": "Verstorbene anzeigen",
             "endangered_only": "Nur gefährdete Arten",
-            "reportable_only": "Nur meldepflichtige Arten"
+            "reportable_only": "Nur meldepflichtige Arten",
+            "show_external": "Externe Ahnen zeigen"
         },
         "age": {
             "days(param=count)": {
@@ -701,7 +702,9 @@
             "inbreeding": "Inzucht",
             "no_inbreeding": "Keine Inzucht"
         },
-        "swipe_hint": "Wischen für mehr Übersicht"
+        "swipe_hint": "Wischen für mehr Übersicht",
+        "external": "Externer Ahne",
+        "external_from": "Externer Ahne · Züchter {{breeder}}"
     },
     "inbreeding": {
         "coefficient": "Inzuchtkoeffizient",
@@ -882,7 +885,9 @@
                 "brood": "Brut gestartet",
                 "brood_with(partner)": "Brut mit {{partner}} gestartet",
                 "died": "Verstorben"
-            }
+            },
+            "external": "Ahne aus Vogelpass",
+            "external_from": "Ahne aus Vogelpass · Züchter {{breeder}}"
         },
         "create": {
             "origin_question": "Woher kommt der Vogel?",

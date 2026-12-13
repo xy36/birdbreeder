@@ -656,7 +656,8 @@
             "more_title": "Plus",
             "show_deceased": "Afficher les décédés",
             "endangered_only": "Espèces menacées uniquement",
-            "reportable_only": "Espèces à déclarer uniquement"
+            "reportable_only": "Espèces à déclarer uniquement",
+            "show_external": "Afficher les ancêtres externes"
         },
         "age": {
             "days(param=count)": {
@@ -701,7 +702,9 @@
             "inbreeding": "Consanguinité",
             "no_inbreeding": "Aucune consanguinité"
         },
-        "swipe_hint": "Balayez pour une meilleure vue d'ensemble"
+        "swipe_hint": "Balayez pour une meilleure vue d'ensemble",
+        "external": "Ancêtre externe",
+        "external_from": "Ancêtre externe · éleveur {{breeder}}"
     },
     "inbreeding": {
         "coefficient": "Coefficient de consanguinité",
@@ -882,7 +885,9 @@
                 "brood": "Couvée démarrée",
                 "brood_with(partner)": "Couvée avec {{partner}} démarrée",
                 "died": "Décédé"
-            }
+            },
+            "external": "Ancêtre issu d’un passeport",
+            "external_from": "Ancêtre issu d’un passeport · éleveur {{breeder}}"
         },
         "create": {
             "origin_question": "D'où vient l'oiseau ?",

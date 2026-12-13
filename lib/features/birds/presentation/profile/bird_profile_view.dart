@@ -266,6 +266,14 @@ class _StatusChips extends StatelessWidget {
       spacing: 6,
       runSpacing: 6,
       children: [
+        if (bird.isExternal)
+          _Chip(
+            bird.originBreeder == null
+                ? tr.external
+                : tr.external_from(Breeder: bird.originBreeder!),
+            scheme.surfaceContainerHighest,
+            scheme.onSurfaceVariant,
+          ),
         if (bird.diedAt != null)
           _Chip(tr.deceased, scheme.errorContainer, scheme.onErrorContainer),
         if (day != null)

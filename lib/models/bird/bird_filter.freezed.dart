@@ -25,6 +25,10 @@ mixin _$BirdFilter {
   List<SaleStatus> get saleStatus;
   bool get showDeceased;
 
+  /// Shows ancestors that arrived with a bird passport. They are kept for
+  /// pedigrees only, so lists hide them unless asked.
+  bool get showExternal;
+
   /// Narrow to birds whose species carries the corresponding flag. Both
   /// live on the species, not the bird, so they resolve through
   /// `speciesResolved`.
@@ -61,6 +65,8 @@ mixin _$BirdFilter {
                 .equals(other.saleStatus, saleStatus) &&
             (identical(other.showDeceased, showDeceased) ||
                 other.showDeceased == showDeceased) &&
+            (identical(other.showExternal, showExternal) ||
+                other.showExternal == showExternal) &&
             (identical(other.endangeredOnly, endangeredOnly) ||
                 other.endangeredOnly == endangeredOnly) &&
             (identical(other.reportableOnly, reportableOnly) ||
@@ -83,6 +89,7 @@ mixin _$BirdFilter {
       const DeepCollectionEquality().hash(sexes),
       const DeepCollectionEquality().hash(saleStatus),
       showDeceased,
+      showExternal,
       endangeredOnly,
       reportableOnly,
       sort,
@@ -90,7 +97,7 @@ mixin _$BirdFilter {
 
   @override
   String toString() {
-    return 'BirdFilter(speciesIds: $speciesIds, speciesName: $speciesName, cageIds: $cageIds, cageName: $cageName, colorIds: $colorIds, colorName: $colorName, ownerIds: $ownerIds, sexes: $sexes, saleStatus: $saleStatus, showDeceased: $showDeceased, endangeredOnly: $endangeredOnly, reportableOnly: $reportableOnly, sort: $sort, sortAscending: $sortAscending)';
+    return 'BirdFilter(speciesIds: $speciesIds, speciesName: $speciesName, cageIds: $cageIds, cageName: $cageName, colorIds: $colorIds, colorName: $colorName, ownerIds: $ownerIds, sexes: $sexes, saleStatus: $saleStatus, showDeceased: $showDeceased, showExternal: $showExternal, endangeredOnly: $endangeredOnly, reportableOnly: $reportableOnly, sort: $sort, sortAscending: $sortAscending)';
   }
 }
 
@@ -111,6 +118,7 @@ abstract mixin class $BirdFilterCopyWith<$Res> {
       List<Sex> sexes,
       List<SaleStatus> saleStatus,
       bool showDeceased,
+      bool showExternal,
       bool endangeredOnly,
       bool reportableOnly,
       BirdSort? sort,
@@ -139,6 +147,7 @@ class _$BirdFilterCopyWithImpl<$Res> implements $BirdFilterCopyWith<$Res> {
     Object? sexes = null,
     Object? saleStatus = null,
     Object? showDeceased = null,
+    Object? showExternal = null,
     Object? endangeredOnly = null,
     Object? reportableOnly = null,
     Object? sort = freezed,
@@ -184,6 +193,10 @@ class _$BirdFilterCopyWithImpl<$Res> implements $BirdFilterCopyWith<$Res> {
       showDeceased: null == showDeceased
           ? _self.showDeceased
           : showDeceased // ignore: cast_nullable_to_non_nullable
+              as bool,
+      showExternal: null == showExternal
+          ? _self.showExternal
+          : showExternal // ignore: cast_nullable_to_non_nullable
               as bool,
       endangeredOnly: null == endangeredOnly
           ? _self.endangeredOnly
@@ -309,6 +322,7 @@ extension BirdFilterPatterns on BirdFilter {
             List<Sex> sexes,
             List<SaleStatus> saleStatus,
             bool showDeceased,
+            bool showExternal,
             bool endangeredOnly,
             bool reportableOnly,
             BirdSort? sort,
@@ -330,6 +344,7 @@ extension BirdFilterPatterns on BirdFilter {
             _that.sexes,
             _that.saleStatus,
             _that.showDeceased,
+            _that.showExternal,
             _that.endangeredOnly,
             _that.reportableOnly,
             _that.sort,
@@ -365,6 +380,7 @@ extension BirdFilterPatterns on BirdFilter {
             List<Sex> sexes,
             List<SaleStatus> saleStatus,
             bool showDeceased,
+            bool showExternal,
             bool endangeredOnly,
             bool reportableOnly,
             BirdSort? sort,
@@ -385,6 +401,7 @@ extension BirdFilterPatterns on BirdFilter {
             _that.sexes,
             _that.saleStatus,
             _that.showDeceased,
+            _that.showExternal,
             _that.endangeredOnly,
             _that.reportableOnly,
             _that.sort,
@@ -419,6 +436,7 @@ extension BirdFilterPatterns on BirdFilter {
             List<Sex> sexes,
             List<SaleStatus> saleStatus,
             bool showDeceased,
+            bool showExternal,
             bool endangeredOnly,
             bool reportableOnly,
             BirdSort? sort,
@@ -439,6 +457,7 @@ extension BirdFilterPatterns on BirdFilter {
             _that.sexes,
             _that.saleStatus,
             _that.showDeceased,
+            _that.showExternal,
             _that.endangeredOnly,
             _that.reportableOnly,
             _that.sort,
@@ -467,6 +486,7 @@ class _BirdFilter implements BirdFilter {
         SaleStatus.reserved
       ],
       this.showDeceased = false,
+      this.showExternal = false,
       this.endangeredOnly = false,
       this.reportableOnly = false,
       this.sort = BirdSort.updated,
@@ -542,6 +562,12 @@ class _BirdFilter implements BirdFilter {
   @JsonKey()
   final bool showDeceased;
 
+  /// Shows ancestors that arrived with a bird passport. They are kept for
+  /// pedigrees only, so lists hide them unless asked.
+  @override
+  @JsonKey()
+  final bool showExternal;
+
   /// Narrow to birds whose species carries the corresponding flag. Both
   /// live on the species, not the bird, so they resolve through
   /// `speciesResolved`.
@@ -587,6 +613,8 @@ class _BirdFilter implements BirdFilter {
                 .equals(other._saleStatus, _saleStatus) &&
             (identical(other.showDeceased, showDeceased) ||
                 other.showDeceased == showDeceased) &&
+            (identical(other.showExternal, showExternal) ||
+                other.showExternal == showExternal) &&
             (identical(other.endangeredOnly, endangeredOnly) ||
                 other.endangeredOnly == endangeredOnly) &&
             (identical(other.reportableOnly, reportableOnly) ||
@@ -609,6 +637,7 @@ class _BirdFilter implements BirdFilter {
       const DeepCollectionEquality().hash(_sexes),
       const DeepCollectionEquality().hash(_saleStatus),
       showDeceased,
+      showExternal,
       endangeredOnly,
       reportableOnly,
       sort,
@@ -616,7 +645,7 @@ class _BirdFilter implements BirdFilter {
 
   @override
   String toString() {
-    return 'BirdFilter(speciesIds: $speciesIds, speciesName: $speciesName, cageIds: $cageIds, cageName: $cageName, colorIds: $colorIds, colorName: $colorName, ownerIds: $ownerIds, sexes: $sexes, saleStatus: $saleStatus, showDeceased: $showDeceased, endangeredOnly: $endangeredOnly, reportableOnly: $reportableOnly, sort: $sort, sortAscending: $sortAscending)';
+    return 'BirdFilter(speciesIds: $speciesIds, speciesName: $speciesName, cageIds: $cageIds, cageName: $cageName, colorIds: $colorIds, colorName: $colorName, ownerIds: $ownerIds, sexes: $sexes, saleStatus: $saleStatus, showDeceased: $showDeceased, showExternal: $showExternal, endangeredOnly: $endangeredOnly, reportableOnly: $reportableOnly, sort: $sort, sortAscending: $sortAscending)';
   }
 }
 
@@ -639,6 +668,7 @@ abstract mixin class _$BirdFilterCopyWith<$Res>
       List<Sex> sexes,
       List<SaleStatus> saleStatus,
       bool showDeceased,
+      bool showExternal,
       bool endangeredOnly,
       bool reportableOnly,
       BirdSort? sort,
@@ -667,6 +697,7 @@ class __$BirdFilterCopyWithImpl<$Res> implements _$BirdFilterCopyWith<$Res> {
     Object? sexes = null,
     Object? saleStatus = null,
     Object? showDeceased = null,
+    Object? showExternal = null,
     Object? endangeredOnly = null,
     Object? reportableOnly = null,
     Object? sort = freezed,
@@ -712,6 +743,10 @@ class __$BirdFilterCopyWithImpl<$Res> implements _$BirdFilterCopyWith<$Res> {
       showDeceased: null == showDeceased
           ? _self.showDeceased
           : showDeceased // ignore: cast_nullable_to_non_nullable
+              as bool,
+      showExternal: null == showExternal
+          ? _self.showExternal
+          : showExternal // ignore: cast_nullable_to_non_nullable
               as bool,
       endangeredOnly: null == endangeredOnly
           ? _self.endangeredOnly
