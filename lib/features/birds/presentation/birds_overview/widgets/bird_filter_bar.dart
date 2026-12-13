@@ -52,10 +52,12 @@ class BirdFilterBar extends StatelessWidget {
         label: context.tr.birds.filter.more_title,
         count: (_sameSet(f.saleStatus, def.saleStatus) ? 0 : 1) +
             (f.showDeceased ? 1 : 0) +
+            (f.showExternal ? 1 : 0) +
             (f.endangeredOnly ? 1 : 0) +
             (f.reportableOnly ? 1 : 0),
         active: !_sameSet(f.saleStatus, def.saleStatus) ||
             f.showDeceased ||
+            f.showExternal ||
             f.endangeredOnly ||
             f.reportableOnly,
       ),

@@ -99,6 +99,7 @@ class HomeSummary {
     final ownBirds = resources.birds.where(
       (b) =>
           b.diedAt == null &&
+          !b.isExternal &&
           b.saleStatus != SaleStatus.sold &&
           (b.ownerId == null || b.ownerId == appUserId),
     );
