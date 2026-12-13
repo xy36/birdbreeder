@@ -122,7 +122,7 @@ class CloudBackupCard extends StatelessWidget {
     final days = DateTime.now().toUtc().difference(last).inDays;
     return days == 0
         ? tr.status.synced_today
-        : tr.status.synced_days_ago(count: days);
+        : tr.status.synced_days_ago(count: days, Count: days);
   }
 
   Future<void> _pickInterval(

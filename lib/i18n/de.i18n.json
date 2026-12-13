@@ -174,7 +174,7 @@
             "switch_failed(error)": "Wechsel fehlgeschlagen: {{error}}",
             "switched_to_local(param=count)": {
                 "one": "1 Eintrag übertragen. Lokal-Modus aktiv.",
-                "other": "{count} Einträge übertragen. Lokal-Modus aktiv."
+                "other": "{{count}} Einträge übertragen. Lokal-Modus aktiv."
             }
         },
         "demo": {
@@ -200,7 +200,7 @@
             "today": "Zuletzt extern gesichert: heute",
             "days_ago(param=count)": {
                 "one": "Zuletzt extern gesichert: vor 1 Tag",
-                "other": "Zuletzt extern gesichert: vor {count} Tagen"
+                "other": "Zuletzt extern gesichert: vor {{count}} Tagen"
             }
         },
         "actions": {
@@ -251,7 +251,7 @@
             "never": "Du hast bisher noch kein externes Backup gesichert.",
             "age(param=count)": {
                 "one": "Dein letztes externes Backup ist 1 Tag her.",
-                "other": "Dein letztes externes Backup ist {count} Tage her."
+                "other": "Dein letztes externes Backup ist {{count}} Tage her."
             },
             "body": "Sichere es jetzt an einem sicheren Ort (iCloud, Drive, Mail), damit deine Daten bei Geräteverlust nicht verloren gehen.",
             "snooze": "Später erinnern",
@@ -306,7 +306,7 @@
                 "synced_today": "Zuletzt synchronisiert: heute",
                 "synced_days_ago(param=count)": {
                     "one": "Zuletzt synchronisiert: vor 1 Tag",
-                    "other": "Zuletzt synchronisiert: vor {count} Tagen"
+                    "other": "Zuletzt synchronisiert: vor {{count}} Tagen"
                 },
                 "never": "Noch nicht synchronisiert",
                 "unavailable_icloud": "Nicht bei iCloud angemeldet",
@@ -1018,7 +1018,7 @@
         "countbird(param=count)": {
             "zero": "Keine Vögel",
             "one": "1 Vogel",
-            "other": "{count} Vögel"
+            "other": "{{count}} Vögel"
         },
         "optional": "Optional",
         "apply": "Übernehmen",
@@ -1287,6 +1287,10 @@
         "passport_import": {
             "title": "Vogelpass importieren",
             "description": "Einen Vogel von einem anderen Züchter übernehmen"
+        },
+        "trash": {
+            "title": "Papierkorb",
+            "description": "Gelöschtes 30 Tage lang wiederherstellen"
         }
     },
     "error": {
@@ -1794,5 +1798,32 @@
             "confirm": "Importieren",
             "done": "{{ring}} wurde übernommen."
         }
+    },
+    "trash": {
+        "title": "Papierkorb",
+        "hint": "Gelöschte Vögel, Paare, Bruten und Kontakte bleiben 30 Tage hier. Wiederherstellen holt auch zurück, was mit ihnen gelöscht wurde.",
+        "empty_title": "Der Papierkorb ist leer",
+        "empty_message": "Was du löschst, landet zuerst hier und lässt sich 30 Tage lang wiederherstellen.",
+        "unnamed": "Ohne Namen",
+        "restore": "Wiederherstellen",
+        "restored": "Wiederhergestellt",
+        "purge": "Endgültig löschen",
+        "purge_title": "Endgültig löschen?",
+        "purge_message": "Der Eintrag und alles, was mit ihm gelöscht wurde, wird endgültig entfernt. Das lässt sich nicht rückgängig machen.",
+        "dependents(param=count)": {
+            "one": "1 zugehöriger Eintrag",
+            "other": "{{count}} zugehörige Einträge"
+        },
+        "days_left(param=count)": {
+            "one": "noch 1 Tag",
+            "other": "noch {{count}} Tage"
+        },
+        "kinds": {
+            "bird": "Vogel",
+            "breeding_pair": "Zuchtpaar",
+            "brood": "Brut",
+            "contact": "Kontakt"
+        },
+        "delete_hint": "Der Eintrag kommt in den Papierkorb und lässt sich 30 Tage lang wiederherstellen."
     }
 }

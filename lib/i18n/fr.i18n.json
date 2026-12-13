@@ -174,7 +174,7 @@
             "switch_failed(error)": "Basculement échoué : {{error}}",
             "switched_to_local(param=count)": {
                 "one": "1 entrée transférée. Mode local actif.",
-                "other": "{count} entrées transférées. Mode local actif."
+                "other": "{{count}} entrées transférées. Mode local actif."
             }
         },
         "demo": {
@@ -200,7 +200,7 @@
             "today": "Dernière sauvegarde externe : aujourd'hui",
             "days_ago(param=count)": {
                 "one": "Dernière sauvegarde externe : il y a 1 jour",
-                "other": "Dernière sauvegarde externe : il y a {count} jours"
+                "other": "Dernière sauvegarde externe : il y a {{count}} jours"
             }
         },
         "actions": {
@@ -251,7 +251,7 @@
             "never": "Vous n'avez encore enregistré aucune sauvegarde externe.",
             "age(param=count)": {
                 "one": "Votre dernière sauvegarde externe date d'1 jour.",
-                "other": "Votre dernière sauvegarde externe date de {count} jours."
+                "other": "Votre dernière sauvegarde externe date de {{count}} jours."
             },
             "body": "Enregistrez-la dès maintenant en lieu sûr (iCloud, Drive, e-mail) afin de ne pas perdre vos données en cas de perte de l'appareil.",
             "snooze": "Me rappeler plus tard",
@@ -306,7 +306,7 @@
                 "synced_today": "Dernière synchronisation : aujourd'hui",
                 "synced_days_ago(param=count)": {
                     "one": "Dernière synchronisation : il y a 1 jour",
-                    "other": "Dernière synchronisation : il y a {count} jours"
+                    "other": "Dernière synchronisation : il y a {{count}} jours"
                 },
                 "never": "Pas encore synchronisé",
                 "unavailable_icloud": "Non connecté à iCloud",
@@ -1018,7 +1018,7 @@
         "countbird(param=count)": {
             "zero": "Aucun oiseau",
             "one": "1 oiseau",
-            "other": "{count} oiseaux"
+            "other": "{{count}} oiseaux"
         },
         "optional": "Facultatif",
         "apply": "Appliquer",
@@ -1287,6 +1287,10 @@
         "passport_import": {
             "title": "Importer un passeport d’oiseau",
             "description": "Reprendre un oiseau d’un autre éleveur"
+        },
+        "trash": {
+            "title": "Corbeille",
+            "description": "Restaurer les éléments supprimés pendant 30 jours"
         }
     },
     "error": {
@@ -1794,5 +1798,32 @@
             "confirm": "Importer",
             "done": "{{ring}} a été repris."
         }
+    },
+    "trash": {
+        "title": "Corbeille",
+        "hint": "Les oiseaux, couples, couvées et contacts supprimés restent ici 30 jours. La restauration ramène aussi ce qui a été supprimé avec eux.",
+        "empty_title": "La corbeille est vide",
+        "empty_message": "Ce que vous supprimez arrive d'abord ici et peut être restauré pendant 30 jours.",
+        "unnamed": "Sans nom",
+        "restore": "Restaurer",
+        "restored": "Restauré",
+        "purge": "Supprimer définitivement",
+        "purge_title": "Supprimer définitivement ?",
+        "purge_message": "L'entrée et tout ce qui a été supprimé avec elle seront effacés pour de bon. Cette action est irréversible.",
+        "dependents(param=count)": {
+            "one": "1 élément associé",
+            "other": "{{count}} éléments associés"
+        },
+        "days_left(param=count)": {
+            "one": "encore 1 jour",
+            "other": "encore {{count}} jours"
+        },
+        "kinds": {
+            "bird": "Oiseau",
+            "breeding_pair": "Couple reproducteur",
+            "brood": "Couvée",
+            "contact": "Contact"
+        },
+        "delete_hint": "L'entrée va dans la corbeille et peut être restaurée pendant 30 jours."
     }
 }

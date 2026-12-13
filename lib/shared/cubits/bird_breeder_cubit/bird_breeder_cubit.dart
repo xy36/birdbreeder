@@ -18,6 +18,7 @@ import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/models/ressources/entity/species.dart';
 import 'package:birdbreeder/services/images/image_store.dart';
 import 'package:birdbreeder/services/images/thumbnails.dart';
+import 'package:birdbreeder/services/trash/trash_service.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit_event.dart';
 import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
 import 'package:bloc_presentation/bloc_presentation.dart';
@@ -52,8 +53,10 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
     this._financesRepository,
     this._financesCategoriesRepository,
     this._birdImagesRepository,
-    this._healthRecordsRepository,
-  ) : super(
+    this._healthRecordsRepository, {
+    TrashService? trash,
+  })  : _trash = trash,
+        super(
           initialState(),
         );
 
@@ -85,6 +88,12 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
   final ICrudRepository<Egg> _eggsRepository;
   final ICrudRepository<Finance> _financesRepository;
   final ICrudRepository<FinanceCategory> _financesCategoriesRepository;
+
+  /// Moves deleted records into the trash with what depends on them.
+  ///
+  /// Without it, as in tests with fake repositories, a delete only marks
+  /// the record itself.
+  final TrashService? _trash;
 
   /// Live subscriptions to the repositories, see [_watchResources].
   final List<StreamSubscription<void>> _watches = [];
@@ -168,6 +177,7 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
 
   Future<void> initialLoad() async {
     emit(initialState());
+    await _purgeExpiredTrash();
 
     emit(
       BirdBreederLoading(
@@ -234,6 +244,53 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
     );
 
     await _watchResources();
+  }
+
+  /// Moves the [kind] record [id] into the trash.
+  ///
+  /// Returns whether it worked; a failure is reported to the UI.
+  Future<bool> _moveToTrash(
+    TrashKind kind,
+    String id,
+    ICrudRepository<Object?> repository,
+  ) async {
+    push(loading());
+    final trash = _trash;
+    var ok = true;
+    if (trash == null) {
+      ok = !(await repository.delete(id)).isError;
+    } else {
+      try {
+        await trash.trash(kind, id);
+      } on Object catch (error, stackTrace) {
+        developer.log(
+          'Moving $kind $id to the trash failed',
+          name: 'birdbreeder.data',
+          level: 1000,
+          error: error,
+          stackTrace: stackTrace,
+        );
+        ok = false;
+      }
+    }
+    push(loaded());
+    if (!ok) presentDeleteFailed();
+    return ok;
+  }
+
+  /// Removes what has been in the trash longer than [TrashService.keep].
+  Future<void> _purgeExpiredTrash() async {
+    try {
+      await _trash?.purgeExpired();
+    } on Object catch (error, stackTrace) {
+      developer.log(
+        'Emptying the trash failed',
+        name: 'birdbreeder.data',
+        level: 900,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   void emitLoaded({

@@ -174,7 +174,7 @@
             "switch_failed(error)": "Wisselen mislukt: {{error}}",
             "switched_to_local(param=count)": {
                 "one": "1 vermelding overgezet. Lokale modus actief.",
-                "other": "{count} vermeldingen overgezet. Lokale modus actief."
+                "other": "{{count}} vermeldingen overgezet. Lokale modus actief."
             }
         },
         "demo": {
@@ -200,7 +200,7 @@
             "today": "Laatst extern opgeslagen: vandaag",
             "days_ago(param=count)": {
                 "one": "Laatst extern opgeslagen: 1 dag geleden",
-                "other": "Laatst extern opgeslagen: {count} dagen geleden"
+                "other": "Laatst extern opgeslagen: {{count}} dagen geleden"
             }
         },
         "actions": {
@@ -251,7 +251,7 @@
             "never": "Je hebt nog geen externe back-up opgeslagen.",
             "age(param=count)": {
                 "one": "Je laatste externe back-up is 1 dag geleden.",
-                "other": "Je laatste externe back-up is {count} dagen geleden."
+                "other": "Je laatste externe back-up is {{count}} dagen geleden."
             },
             "body": "Sla hem nu op een veilige plek op (iCloud, Drive, mail), zodat je gegevens niet verloren gaan als je je apparaat kwijtraakt.",
             "snooze": "Later herinneren",
@@ -306,7 +306,7 @@
                 "synced_today": "Laatst gesynchroniseerd: vandaag",
                 "synced_days_ago(param=count)": {
                     "one": "Laatst gesynchroniseerd: 1 dag geleden",
-                    "other": "Laatst gesynchroniseerd: {count} dagen geleden"
+                    "other": "Laatst gesynchroniseerd: {{count}} dagen geleden"
                 },
                 "never": "Nog niet gesynchroniseerd",
                 "unavailable_icloud": "Niet aangemeld bij iCloud",
@@ -1018,7 +1018,7 @@
         "countbird(param=count)": {
             "zero": "Geen vogels",
             "one": "1 vogel",
-            "other": "{count} vogels"
+            "other": "{{count}} vogels"
         },
         "optional": "Optioneel",
         "apply": "Toepassen",
@@ -1287,6 +1287,10 @@
         "passport_import": {
             "title": "Vogelpaspoort importeren",
             "description": "Een vogel van een andere kweker overnemen"
+        },
+        "trash": {
+            "title": "Prullenbak",
+            "description": "Verwijderde items 30 dagen herstellen"
         }
     },
     "error": {
@@ -1794,5 +1798,32 @@
             "confirm": "Importeren",
             "done": "{{ring}} is overgenomen."
         }
+    },
+    "trash": {
+        "title": "Prullenbak",
+        "hint": "Verwijderde vogels, koppels, broedsels en contacten blijven hier 30 dagen. Herstellen brengt ook terug wat samen met ze is verwijderd.",
+        "empty_title": "De prullenbak is leeg",
+        "empty_message": "Wat je verwijdert, komt eerst hier terecht en kan 30 dagen worden hersteld.",
+        "unnamed": "Zonder naam",
+        "restore": "Herstellen",
+        "restored": "Hersteld",
+        "purge": "Definitief verwijderen",
+        "purge_title": "Definitief verwijderen?",
+        "purge_message": "Het item en alles wat ermee is verwijderd, wordt voorgoed gewist. Dit kan niet ongedaan worden gemaakt.",
+        "dependents(param=count)": {
+            "one": "1 bijbehorend item",
+            "other": "{{count}} bijbehorende items"
+        },
+        "days_left(param=count)": {
+            "one": "nog 1 dag",
+            "other": "nog {{count}} dagen"
+        },
+        "kinds": {
+            "bird": "Vogel",
+            "breeding_pair": "Kweekpaar",
+            "brood": "Broedsel",
+            "contact": "Contact"
+        },
+        "delete_hint": "Het item gaat naar de prullenbak en kan 30 dagen worden hersteld."
     }
 }

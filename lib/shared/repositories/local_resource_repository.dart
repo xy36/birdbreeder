@@ -249,12 +249,22 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
     }
   }
 
+  /// Marks the record as deleted instead of removing it (B-16b).
+  ///
+  /// The mark lets the sync pass the deletion on; the trash removes the
+  /// record for good after `TrashService.keep`.
   @override
   Future<Result<void>> delete(String id) async {
     try {
+      final now = _timestamp();
       await database.customUpdate(
-        'DELETE FROM $tableName WHERE id = ?',
-        variables: [Variable<String>(id)],
+        'UPDATE $tableName SET deleted = ?, updated = ? '
+        'WHERE id = ? AND $_live',
+        variables: [
+          Variable<String>(now),
+          Variable<String>(now),
+          Variable<String>(id),
+        ],
         updates: {_table},
         updateKind: UpdateKind.delete,
       );

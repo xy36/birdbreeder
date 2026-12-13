@@ -56,6 +56,7 @@ enum ContactActions implements ItemAction<Contact> {
           await DeleteDialog.show(
             context: context,
             title: context.tr.contacts.delete,
+            content: context.tr.trash.delete_hint,
             onDelete: () async {
               await context.maybePop();
 

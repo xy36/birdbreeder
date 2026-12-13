@@ -50,38 +50,19 @@ extension BirdBreederCubitBirdsX on BirdBreederCubit {
     return updated;
   }
 
+  /// Moves [bird] into the trash with its photos and health records.
+  ///
+  /// Eggs keep their link to the bird, so restoring it brings the link
+  /// back; emptying the trash clears it.
   Future<void> deleteBird(Bird bird) async {
-    push(loading());
-
-    final result = await _birdsRepository.delete(bird.id);
-
-    push(loaded());
-
-    if (result.isError) {
-      presentDeleteFailed();
+    if (!await _moveToTrash(TrashKind.bird, bird.id, _birdsRepository)) {
       return;
     }
-
     _removeBirdFromState(bird.id);
-    await _clearBirdIdFromEggs(bird.id);
-    await _deleteImagesForBird(bird.id);
-    await _deleteHealthRecordsForBird(bird.id);
-  }
-
-  Future<void> _deleteImagesForBird(String birdId) async {
-    final affected = birdImages.where((i) => i.birdId == birdId).toList();
-    for (final image in affected) {
-      await deleteBirdImage(image);
-    }
-  }
-
-  Future<void> _clearBirdIdFromEggs(String birdId) async {
-    final affected = state.birdBreederResources.eggs
-        .where((e) => e.birdId == birdId)
-        .toList();
-    for (final egg in affected) {
-      await updateEgg(egg.copyWith(birdId: null));
-    }
+    emitLoaded(
+      birdImages: birdImages.where((i) => i.birdId != bird.id).toList(),
+      healthRecords: _healthRecords.where((r) => r.birdId != bird.id).toList(),
+    );
   }
 
   Future<void> duplicateBird(Bird bird) async {

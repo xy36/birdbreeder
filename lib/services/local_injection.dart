@@ -30,6 +30,7 @@ import 'package:birdbreeder/services/authentication/i_authentication_service.dar
 import 'package:birdbreeder/services/authentication/local_authentication_service.dart';
 import 'package:birdbreeder/services/database/app_database.dart' as local_db;
 import 'package:birdbreeder/services/injection.dart';
+import 'package:birdbreeder/services/trash/trash_service.dart';
 import 'package:birdbreeder/services/workspace/workspace_service.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
@@ -41,6 +42,7 @@ void registerLocal() {
   s1
     ..registerSingleton(db)
     ..registerSingleton(workspace)
+    ..registerSingleton(TrashService(db))
     ..registerLazySingleton<IAuthenticationService>(
       LocalAuthenticationService.new,
     );
@@ -211,6 +213,7 @@ void registerLocal() {
         s1<ICrudRepository<FinanceCategory>>(),
         s1<ICrudRepository<BirdImage>>(),
         s1<ICrudRepository<HealthRecord>>(),
+        trash: s1<TrashService>(),
       )..initialLoad(),
       // Ends the cubit's database watches when a restore resets the locator.
       dispose: (cubit) => cubit.close(),

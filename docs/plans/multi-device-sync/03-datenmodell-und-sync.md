@@ -14,7 +14,8 @@
 - Verweise (`birds.father`, `eggs.brood`, …) sind Text-IDs ohne Fremdschlüssel.
 - Bilder sind content-addressed (`bird_images.hash`, Blob unter
   `<docs>/images/<sha256>`).
-- Gelöscht wird endgültig (kein Papierkorb).
+- Gelöscht wird über die Löschmarkierung `deleted`, 30 Tage im Papierkorb
+  (Paket 2.4, B-16b, B-16d). Endgültig löscht erst der Papierkorb.
 - `BirdBreederCubit.initialLoad()` lädt einmal alles in den Speicher.
 
 ## Kompatibilität (B-19a)

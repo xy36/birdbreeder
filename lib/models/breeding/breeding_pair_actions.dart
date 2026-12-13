@@ -65,6 +65,7 @@ enum BreedingPairActions implements ItemAction<BreedingPair> {
         await DeleteDialog.show(
           context: context,
           title: context.tr.breeding_pairs.delete,
+          content: context.tr.trash.delete_hint,
           onDelete: () async {
             await context.maybePop();
 
