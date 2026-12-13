@@ -61,11 +61,4 @@ extension BirdBreederCubitHealthRecordsX on BirdBreederCubit {
       healthRecords: _healthRecords.where((r) => r.id != record.id).toList(),
     );
   }
-
-  Future<void> _deleteHealthRecordsForBird(String birdId) async {
-    final affected = _healthRecords.where((r) => r.birdId == birdId).toList();
-    for (final record in affected) {
-      await deleteHealthRecord(record);
-    }
-  }
 }

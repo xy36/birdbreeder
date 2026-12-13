@@ -81,6 +81,7 @@ enum BroodActions implements ItemAction<Brood> {
             await DeleteDialog.show(
               context: context,
               title: '${context.tr.pop_up_menu.delete}?',
+              content: context.tr.trash.delete_hint,
               onDelete: () =>
                   context.read<BirdBreederCubit>().deleteBrood(brood),
             ),

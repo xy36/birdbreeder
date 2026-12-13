@@ -174,7 +174,7 @@
             "switch_failed(error)": "Passaggio non riuscito: {{error}}",
             "switched_to_local(param=count)": {
                 "one": "1 voce trasferita. Modalità locale attiva.",
-                "other": "{count} voci trasferite. Modalità locale attiva."
+                "other": "{{count}} voci trasferite. Modalità locale attiva."
             }
         },
         "demo": {
@@ -200,7 +200,7 @@
             "today": "Ultimo salvataggio esterno: oggi",
             "days_ago(param=count)": {
                 "one": "Ultimo salvataggio esterno: 1 giorno fa",
-                "other": "Ultimo salvataggio esterno: {count} giorni fa"
+                "other": "Ultimo salvataggio esterno: {{count}} giorni fa"
             }
         },
         "actions": {
@@ -251,7 +251,7 @@
             "never": "Non hai ancora salvato alcun backup esterno.",
             "age(param=count)": {
                 "one": "Il tuo ultimo backup esterno risale a 1 giorno fa.",
-                "other": "Il tuo ultimo backup esterno risale a {count} giorni fa."
+                "other": "Il tuo ultimo backup esterno risale a {{count}} giorni fa."
             },
             "body": "Salvalo ora in un luogo sicuro (iCloud, Drive, e-mail) affinché i tuoi dati non vadano persi in caso di smarrimento del dispositivo.",
             "snooze": "Ricordamelo più tardi",
@@ -306,7 +306,7 @@
                 "synced_today": "Ultima sincronizzazione: oggi",
                 "synced_days_ago(param=count)": {
                     "one": "Ultima sincronizzazione: 1 giorno fa",
-                    "other": "Ultima sincronizzazione: {count} giorni fa"
+                    "other": "Ultima sincronizzazione: {{count}} giorni fa"
                 },
                 "never": "Non ancora sincronizzato",
                 "unavailable_icloud": "Non connesso a iCloud",
@@ -1018,7 +1018,7 @@
         "countbird(param=count)": {
             "zero": "Nessun uccello",
             "one": "1 uccello",
-            "other": "{count} uccelli"
+            "other": "{{count}} uccelli"
         },
         "optional": "Facoltativo",
         "apply": "Applica",
@@ -1287,6 +1287,10 @@
         "passport_import": {
             "title": "Importa passaporto uccello",
             "description": "Ricevi un uccello da un altro allevatore"
+        },
+        "trash": {
+            "title": "Cestino",
+            "description": "Ripristina gli elementi eliminati per 30 giorni"
         }
     },
     "error": {
@@ -1794,5 +1798,32 @@
             "confirm": "Importa",
             "done": "{{ring}} è stato ripreso."
         }
+    },
+    "trash": {
+        "title": "Cestino",
+        "hint": "Uccelli, coppie, covate e contatti eliminati restano qui per 30 giorni. Il ripristino riporta anche ciò che è stato eliminato con loro.",
+        "empty_title": "Il cestino è vuoto",
+        "empty_message": "Ciò che elimini finisce prima qui e può essere ripristinato per 30 giorni.",
+        "unnamed": "Senza nome",
+        "restore": "Ripristina",
+        "restored": "Ripristinato",
+        "purge": "Elimina definitivamente",
+        "purge_title": "Eliminare definitivamente?",
+        "purge_message": "La voce e tutto ciò che è stato eliminato con essa verranno rimossi per sempre. L'operazione non può essere annullata.",
+        "dependents(param=count)": {
+            "one": "1 voce collegata",
+            "other": "{{count}} voci collegate"
+        },
+        "days_left(param=count)": {
+            "one": "ancora 1 giorno",
+            "other": "ancora {{count}} giorni"
+        },
+        "kinds": {
+            "bird": "Uccello",
+            "breeding_pair": "Coppia",
+            "brood": "Covata",
+            "contact": "Contatto"
+        },
+        "delete_hint": "La voce finisce nel cestino e può essere ripristinata per 30 giorni."
     }
 }

@@ -130,6 +130,8 @@ class TranslationsNl extends Translations
   @override
   late final _TranslationsPassportNl passport =
       _TranslationsPassportNl._(_root);
+  @override
+  late final _TranslationsTrashNl trash = _TranslationsTrashNl._(_root);
 }
 
 // Path: app
@@ -1084,12 +1086,12 @@ class _TranslationsCommonNl extends TranslationsCommonDe {
   @override
   String get search_hint => 'Zoeken ...';
   @override
-  String countbird({required num count}) =>
+  String countbird({required num count, required Object Count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
         count,
         zero: 'Geen vogels',
         one: '1 vogel',
-        other: '{count} vogels',
+        other: '${Count} vogels',
       );
   @override
   String get optional => 'Optioneel';
@@ -1350,6 +1352,8 @@ class _TranslationsMenuNl extends TranslationsMenuDe {
   @override
   late final _TranslationsMenuPassportImportNl passport_import =
       _TranslationsMenuPassportImportNl._(_root);
+  @override
+  late final _TranslationsMenuTrashNl trash = _TranslationsMenuTrashNl._(_root);
 }
 
 // Path: error
@@ -1759,6 +1763,60 @@ class _TranslationsPassportNl extends TranslationsPassportDe {
       _TranslationsPassportImportNl._(_root);
 }
 
+// Path: trash
+class _TranslationsTrashNl extends TranslationsTrashDe {
+  _TranslationsTrashNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Prullenbak';
+  @override
+  String get hint =>
+      'Verwijderde vogels, koppels, broedsels en contacten blijven hier 30 dagen. Herstellen brengt ook terug wat samen met ze is verwijderd.';
+  @override
+  String get empty_title => 'De prullenbak is leeg';
+  @override
+  String get empty_message =>
+      'Wat je verwijdert, komt eerst hier terecht en kan 30 dagen worden hersteld.';
+  @override
+  String get unnamed => 'Zonder naam';
+  @override
+  String get restore => 'Herstellen';
+  @override
+  String get restored => 'Hersteld';
+  @override
+  String get purge => 'Definitief verwijderen';
+  @override
+  String get purge_title => 'Definitief verwijderen?';
+  @override
+  String get purge_message =>
+      'Het item en alles wat ermee is verwijderd, wordt voorgoed gewist. Dit kan niet ongedaan worden gemaakt.';
+  @override
+  String dependents({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        count,
+        one: '1 bijbehorend item',
+        other: '${Count} bijbehorende items',
+      );
+  @override
+  String days_left({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        count,
+        one: 'nog 1 dag',
+        other: 'nog ${Count} dagen',
+      );
+  @override
+  late final _TranslationsTrashKindsNl kinds =
+      _TranslationsTrashKindsNl._(_root);
+  @override
+  String get delete_hint =>
+      'Het item gaat naar de prullenbak en kan 30 dagen worden hersteld.';
+}
+
 // Path: finances.categories
 class _TranslationsFinancesCategoriesNl
     extends TranslationsFinancesCategoriesDe {
@@ -2130,11 +2188,11 @@ class _TranslationsAccountEventsNl extends TranslationsAccountEventsDe {
   @override
   String switch_failed({required Object Error}) => 'Wisselen mislukt: ${Error}';
   @override
-  String switched_to_local({required num count}) =>
+  String switched_to_local({required num count, required Object Count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
         count,
         one: '1 vermelding overgezet. Lokale modus actief.',
-        other: '{count} vermeldingen overgezet. Lokale modus actief.',
+        other: '${Count} vermeldingen overgezet. Lokale modus actief.',
       );
 }
 
@@ -2181,11 +2239,11 @@ class _TranslationsBackupExternalNl extends TranslationsBackupExternalDe {
   @override
   String get today => 'Laatst extern opgeslagen: vandaag';
   @override
-  String days_ago({required num count}) =>
+  String days_ago({required num count, required Object Count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
         count,
         one: 'Laatst extern opgeslagen: 1 dag geleden',
-        other: 'Laatst extern opgeslagen: {count} dagen geleden',
+        other: 'Laatst extern opgeslagen: ${Count} dagen geleden',
       );
 }
 
@@ -2320,11 +2378,11 @@ class _TranslationsBackupReminderNl extends TranslationsBackupReminderDe {
   @override
   String get never => 'Je hebt nog geen externe back-up opgeslagen.';
   @override
-  String age({required num count}) =>
+  String age({required num count, required Object Count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
         count,
         one: 'Je laatste externe back-up is 1 dag geleden.',
-        other: 'Je laatste externe back-up is {count} dagen geleden.',
+        other: 'Je laatste externe back-up is ${Count} dagen geleden.',
       );
   @override
   String get body =>
@@ -3990,6 +4048,21 @@ class _TranslationsMenuPassportImportNl
   String get description => 'Een vogel van een andere kweker overnemen';
 }
 
+// Path: menu.trash
+class _TranslationsMenuTrashNl extends TranslationsMenuTrashDe {
+  _TranslationsMenuTrashNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Prullenbak';
+  @override
+  String get description => 'Verwijderde items 30 dagen herstellen';
+}
+
 // Path: dialog.discard_changes
 class _TranslationsDialogDiscardChangesNl
     extends TranslationsDialogDiscardChangesDe {
@@ -4899,6 +4972,25 @@ class _TranslationsPassportImportNl extends TranslationsPassportImportDe {
   String done({required Object Ring}) => '${Ring} is overgenomen.';
 }
 
+// Path: trash.kinds
+class _TranslationsTrashKindsNl extends TranslationsTrashKindsDe {
+  _TranslationsTrashKindsNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get bird => 'Vogel';
+  @override
+  String get breeding_pair => 'Kweekpaar';
+  @override
+  String get brood => 'Broedsel';
+  @override
+  String get contact => 'Contact';
+}
+
 // Path: finances.categories.filters
 class _TranslationsFinancesCategoriesFiltersNl
     extends TranslationsFinancesCategoriesFiltersDe {
@@ -5092,11 +5184,11 @@ class _TranslationsBackupCloudStatusNl extends TranslationsBackupCloudStatusDe {
   @override
   String get synced_today => 'Laatst gesynchroniseerd: vandaag';
   @override
-  String synced_days_ago({required num count}) =>
+  String synced_days_ago({required num count, required Object Count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
         count,
         one: 'Laatst gesynchroniseerd: 1 dag geleden',
-        other: 'Laatst gesynchroniseerd: {count} dagen geleden',
+        other: 'Laatst gesynchroniseerd: ${Count} dagen geleden',
       );
   @override
   String get never => 'Nog niet gesynchroniseerd';

@@ -174,7 +174,7 @@
             "switch_failed(error)": "Switch failed: {{error}}",
             "switched_to_local(param=count)": {
                 "one": "1 entry transferred. Local mode active.",
-                "other": "{count} entries transferred. Local mode active."
+                "other": "{{count}} entries transferred. Local mode active."
             }
         },
         "demo": {
@@ -200,7 +200,7 @@
             "today": "Last external backup: today",
             "days_ago(param=count)": {
                 "one": "Last external backup: 1 day ago",
-                "other": "Last external backup: {count} days ago"
+                "other": "Last external backup: {{count}} days ago"
             }
         },
         "actions": {
@@ -251,7 +251,7 @@
             "never": "You have not saved an external backup yet.",
             "age(param=count)": {
                 "one": "Your last external backup was 1 day ago.",
-                "other": "Your last external backup was {count} days ago."
+                "other": "Your last external backup was {{count}} days ago."
             },
             "body": "Save it now in a safe place (iCloud, Drive, mail) so your data is not lost if you lose your device.",
             "snooze": "Remind me later",
@@ -306,7 +306,7 @@
                 "synced_today": "Last sync: today",
                 "synced_days_ago(param=count)": {
                     "one": "Last sync: 1 day ago",
-                    "other": "Last sync: {count} days ago"
+                    "other": "Last sync: {{count}} days ago"
                 },
                 "never": "Not synced yet",
                 "unavailable_icloud": "Not signed in to iCloud",
@@ -1018,7 +1018,7 @@
         "countbird(param=count)": {
             "zero": "No birds",
             "one": "1 bird",
-            "other": "{count} birds"
+            "other": "{{count}} birds"
         },
         "optional": "Optional",
         "apply": "Apply",
@@ -1287,6 +1287,10 @@
         "passport_import": {
             "title": "Import bird passport",
             "description": "Take over a bird from another breeder"
+        },
+        "trash": {
+            "title": "Trash",
+            "description": "Restore deleted items for 30 days"
         }
     },
     "error": {
@@ -1794,5 +1798,32 @@
             "confirm": "Import",
             "done": "{{ring}} was taken over."
         }
+    },
+    "trash": {
+        "title": "Trash",
+        "hint": "Deleted birds, pairs, broods and contacts stay here for 30 days. Restoring also brings back what was deleted with them.",
+        "empty_title": "The trash is empty",
+        "empty_message": "What you delete lands here first and can be restored for 30 days.",
+        "unnamed": "Unnamed",
+        "restore": "Restore",
+        "restored": "Restored",
+        "purge": "Delete permanently",
+        "purge_title": "Delete permanently?",
+        "purge_message": "The entry and everything deleted with it will be removed for good. This cannot be undone.",
+        "dependents(param=count)": {
+            "one": "1 related entry",
+            "other": "{{count}} related entries"
+        },
+        "days_left(param=count)": {
+            "one": "1 day left",
+            "other": "{{count}} days left"
+        },
+        "kinds": {
+            "bird": "Bird",
+            "breeding_pair": "Breeding pair",
+            "brood": "Brood",
+            "contact": "Contact"
+        },
+        "delete_hint": "The entry goes to the trash and can be restored for 30 days."
     }
 }

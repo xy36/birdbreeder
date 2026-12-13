@@ -912,3 +912,19 @@ class SpeciesTabRoute extends PageRouteInfo<void> {
     },
   );
 }
+
+/// generated route for
+/// [TrashPage]
+class TrashRoute extends PageRouteInfo<void> {
+  const TrashRoute({List<PageRouteInfo>? children})
+      : super(TrashRoute.name, initialChildren: children);
+
+  static const String name = 'TrashRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const TrashPage();
+    },
+  );
+}

@@ -94,6 +94,7 @@ abstract final class AppIcons {
   static const IconData menuFinances = _Phosphor.wallet;
   static const IconData menuCsvImport = _Phosphor.fileArrowUp;
   static const IconData menuPassportImport = _Phosphor.package;
+  static const IconData menuTrash = _Phosphor.trash;
   static const IconData passportHandOver = _Phosphor.identificationCard;
   static const IconData birdExternal = _Phosphor.package;
   static const IconData menuAccount = _Phosphor.userCircle;

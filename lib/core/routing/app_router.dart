@@ -34,6 +34,7 @@ import 'package:birdbreeder/features/ressourcen_center/colors/color_detail_page.
 import 'package:birdbreeder/features/ressourcen_center/colors/colors_page.dart';
 import 'package:birdbreeder/features/ressourcen_center/species/species_detail_page.dart';
 import 'package:birdbreeder/features/ressourcen_center/species/species_page.dart';
+import 'package:birdbreeder/features/trash/trash_page.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/models/finance/entity/finance_category.dart';
@@ -90,6 +91,7 @@ class AppRouter extends RootStackRouter {
               page: PassportImportRoute.page,
               path: 'passport-import',
             ),
+            AutoRoute(page: TrashRoute.page, path: 'trash'),
             AutoRoute(page: CagesTabRoute.page, path: 'resources/cages'),
             AutoRoute(page: ColorsTabRoute.page, path: 'resources/colors'),
             AutoRoute(page: SpeciesTabRoute.page, path: 'resources/species'),

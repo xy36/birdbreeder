@@ -106,6 +106,7 @@ enum BirdActions implements ItemAction<Bird> {
           await DeleteDialog.show(
             context: context,
             title: context.tr.bird.delete,
+            content: context.tr.trash.delete_hint,
             onDelete: () async {
               await context.maybePop();
 

@@ -77,19 +77,14 @@ extension BirdBreederCubitContactsX on BirdBreederCubit {
     }
   }
 
+  /// Moves [contact] into the trash.
   Future<void> deleteContact(Contact contact) async {
-    push(loading());
-
-    final result = await _contactsRepository.delete(contact.id);
-
-    push(loaded());
-
-    if (result.isError) {
-      presentDeleteFailed();
-      return;
-    }
-
-    _removeContactFromState(contact.id);
+    final moved = await _moveToTrash(
+      TrashKind.contact,
+      contact.id,
+      _contactsRepository,
+    );
+    if (moved) _removeContactFromState(contact.id);
   }
 
   void _addContactToState(Contact contact) {

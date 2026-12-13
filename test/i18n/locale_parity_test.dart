@@ -35,6 +35,19 @@ void main() {
       placeholder.allMatches(text).map((m) => m.group(1)!).toSet();
 
   final german = load(base);
+  final singleBrace = RegExp(r'(?<!\{)\{\w+\}(?!\})');
+
+  for (final code in [base, ...others]) {
+    test('$code writes every placeholder in double braces', () {
+      // Only {{name}} is interpolated; a single-brace {name} reaches the
+      // screen as it is written.
+      final literal = [
+        for (final MapEntry(:key, :value) in load(code).entries)
+          if (singleBrace.hasMatch(value)) key,
+      ];
+      expect(literal, isEmpty);
+    });
+  }
 
   for (final code in others) {
     test('$code has the same keys as $base', () {

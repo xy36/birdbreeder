@@ -98,6 +98,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final TranslationsHealthDe health = TranslationsHealthDe.internal(_root);
   late final TranslationsPassportDe passport =
       TranslationsPassportDe.internal(_root);
+  late final TranslationsTrashDe trash = TranslationsTrashDe.internal(_root);
 }
 
 // Path: app
@@ -1206,13 +1207,13 @@ class TranslationsCommonDe {
   /// de: 'Suchen ...'
   String get search_hint => 'Suchen ...';
 
-  /// de: '(zero) {Keine Vögel} (one) {1 Vogel} (other) {{count} Vögel}'
-  String countbird({required num count}) =>
+  /// de: '(zero) {Keine Vögel} (one) {1 Vogel} (other) {{{count}} Vögel}'
+  String countbird({required num count, required Object Count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         zero: 'Keine Vögel',
         one: '1 Vogel',
-        other: '{count} Vögel',
+        other: '${Count} Vögel',
       );
 
   /// de: 'Optional'
@@ -1507,6 +1508,8 @@ class TranslationsMenuDe {
       TranslationsMenuDetailPaneDe.internal(_root);
   late final TranslationsMenuPassportImportDe passport_import =
       TranslationsMenuPassportImportDe.internal(_root);
+  late final TranslationsMenuTrashDe trash =
+      TranslationsMenuTrashDe.internal(_root);
 }
 
 // Path: error
@@ -1941,6 +1944,71 @@ class TranslationsPassportDe {
       TranslationsPassportImportDe.internal(_root);
 }
 
+// Path: trash
+class TranslationsTrashDe {
+  TranslationsTrashDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Papierkorb'
+  String get title => 'Papierkorb';
+
+  /// de: 'Gelöschte Vögel, Paare, Bruten und Kontakte bleiben 30 Tage hier. Wiederherstellen holt auch zurück, was mit ihnen gelöscht wurde.'
+  String get hint =>
+      'Gelöschte Vögel, Paare, Bruten und Kontakte bleiben 30 Tage hier. Wiederherstellen holt auch zurück, was mit ihnen gelöscht wurde.';
+
+  /// de: 'Der Papierkorb ist leer'
+  String get empty_title => 'Der Papierkorb ist leer';
+
+  /// de: 'Was du löschst, landet zuerst hier und lässt sich 30 Tage lang wiederherstellen.'
+  String get empty_message =>
+      'Was du löschst, landet zuerst hier und lässt sich 30 Tage lang wiederherstellen.';
+
+  /// de: 'Ohne Namen'
+  String get unnamed => 'Ohne Namen';
+
+  /// de: 'Wiederherstellen'
+  String get restore => 'Wiederherstellen';
+
+  /// de: 'Wiederhergestellt'
+  String get restored => 'Wiederhergestellt';
+
+  /// de: 'Endgültig löschen'
+  String get purge => 'Endgültig löschen';
+
+  /// de: 'Endgültig löschen?'
+  String get purge_title => 'Endgültig löschen?';
+
+  /// de: 'Der Eintrag und alles, was mit ihm gelöscht wurde, wird endgültig entfernt. Das lässt sich nicht rückgängig machen.'
+  String get purge_message =>
+      'Der Eintrag und alles, was mit ihm gelöscht wurde, wird endgültig entfernt. Das lässt sich nicht rückgängig machen.';
+
+  /// de: '(one) {1 zugehöriger Eintrag} (other) {{{count}} zugehörige Einträge}'
+  String dependents({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '1 zugehöriger Eintrag',
+        other: '${Count} zugehörige Einträge',
+      );
+
+  /// de: '(one) {noch 1 Tag} (other) {noch {{count}} Tage}'
+  String days_left({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'noch 1 Tag',
+        other: 'noch ${Count} Tage',
+      );
+
+  late final TranslationsTrashKindsDe kinds =
+      TranslationsTrashKindsDe.internal(_root);
+
+  /// de: 'Der Eintrag kommt in den Papierkorb und lässt sich 30 Tage lang wiederherstellen.'
+  String get delete_hint =>
+      'Der Eintrag kommt in den Papierkorb und lässt sich 30 Tage lang wiederherstellen.';
+}
+
 // Path: finances.categories
 class TranslationsFinancesCategoriesDe {
   TranslationsFinancesCategoriesDe.internal(this._root);
@@ -2359,12 +2427,12 @@ class TranslationsAccountEventsDe {
   String switch_failed({required Object Error}) =>
       'Wechsel fehlgeschlagen: ${Error}';
 
-  /// de: '(one) {1 Eintrag übertragen. Lokal-Modus aktiv.} (other) {{count} Einträge übertragen. Lokal-Modus aktiv.}'
-  String switched_to_local({required num count}) =>
+  /// de: '(one) {1 Eintrag übertragen. Lokal-Modus aktiv.} (other) {{{count}} Einträge übertragen. Lokal-Modus aktiv.}'
+  String switched_to_local({required num count, required Object Count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '1 Eintrag übertragen. Lokal-Modus aktiv.',
-        other: '{count} Einträge übertragen. Lokal-Modus aktiv.',
+        other: '${Count} Einträge übertragen. Lokal-Modus aktiv.',
       );
 }
 
@@ -2418,12 +2486,12 @@ class TranslationsBackupExternalDe {
   /// de: 'Zuletzt extern gesichert: heute'
   String get today => 'Zuletzt extern gesichert: heute';
 
-  /// de: '(one) {Zuletzt extern gesichert: vor 1 Tag} (other) {Zuletzt extern gesichert: vor {count} Tagen}'
-  String days_ago({required num count}) =>
+  /// de: '(one) {Zuletzt extern gesichert: vor 1 Tag} (other) {Zuletzt extern gesichert: vor {{count}} Tagen}'
+  String days_ago({required num count, required Object Count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: 'Zuletzt extern gesichert: vor 1 Tag',
-        other: 'Zuletzt extern gesichert: vor {count} Tagen',
+        other: 'Zuletzt extern gesichert: vor ${Count} Tagen',
       );
 }
 
@@ -2573,12 +2641,12 @@ class TranslationsBackupReminderDe {
   /// de: 'Du hast bisher noch kein externes Backup gesichert.'
   String get never => 'Du hast bisher noch kein externes Backup gesichert.';
 
-  /// de: '(one) {Dein letztes externes Backup ist 1 Tag her.} (other) {Dein letztes externes Backup ist {count} Tage her.}'
-  String age({required num count}) =>
+  /// de: '(one) {Dein letztes externes Backup ist 1 Tag her.} (other) {Dein letztes externes Backup ist {{count}} Tage her.}'
+  String age({required num count, required Object Count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: 'Dein letztes externes Backup ist 1 Tag her.',
-        other: 'Dein letztes externes Backup ist {count} Tage her.',
+        other: 'Dein letztes externes Backup ist ${Count} Tage her.',
       );
 
   /// de: 'Sichere es jetzt an einem sicheren Ort (iCloud, Drive, Mail), damit deine Daten bei Geräteverlust nicht verloren gehen.'
@@ -4395,6 +4463,21 @@ class TranslationsMenuPassportImportDe {
   String get description => 'Einen Vogel von einem anderen Züchter übernehmen';
 }
 
+// Path: menu.trash
+class TranslationsMenuTrashDe {
+  TranslationsMenuTrashDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Papierkorb'
+  String get title => 'Papierkorb';
+
+  /// de: 'Gelöschtes 30 Tage lang wiederherstellen'
+  String get description => 'Gelöschtes 30 Tage lang wiederherstellen';
+}
+
 // Path: dialog.discard_changes
 class TranslationsDialogDiscardChangesDe {
   TranslationsDialogDiscardChangesDe.internal(this._root);
@@ -5425,6 +5508,27 @@ class TranslationsPassportImportDe {
   String done({required Object Ring}) => '${Ring} wurde übernommen.';
 }
 
+// Path: trash.kinds
+class TranslationsTrashKindsDe {
+  TranslationsTrashKindsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Vogel'
+  String get bird => 'Vogel';
+
+  /// de: 'Zuchtpaar'
+  String get breeding_pair => 'Zuchtpaar';
+
+  /// de: 'Brut'
+  String get brood => 'Brut';
+
+  /// de: 'Kontakt'
+  String get contact => 'Kontakt';
+}
+
 // Path: finances.categories.filters
 class TranslationsFinancesCategoriesFiltersDe {
   TranslationsFinancesCategoriesFiltersDe.internal(this._root);
@@ -5624,12 +5728,12 @@ class TranslationsBackupCloudStatusDe {
   /// de: 'Zuletzt synchronisiert: heute'
   String get synced_today => 'Zuletzt synchronisiert: heute';
 
-  /// de: '(one) {Zuletzt synchronisiert: vor 1 Tag} (other) {Zuletzt synchronisiert: vor {count} Tagen}'
-  String synced_days_ago({required num count}) =>
+  /// de: '(one) {Zuletzt synchronisiert: vor 1 Tag} (other) {Zuletzt synchronisiert: vor {{count}} Tagen}'
+  String synced_days_ago({required num count, required Object Count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: 'Zuletzt synchronisiert: vor 1 Tag',
-        other: 'Zuletzt synchronisiert: vor {count} Tagen',
+        other: 'Zuletzt synchronisiert: vor ${Count} Tagen',
       );
 
   /// de: 'Noch nicht synchronisiert'

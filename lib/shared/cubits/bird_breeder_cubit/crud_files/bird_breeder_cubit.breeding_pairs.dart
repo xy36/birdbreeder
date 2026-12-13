@@ -51,19 +51,26 @@ extension BirdBreederCubitBreedingPairsX on BirdBreederCubit {
     return updated;
   }
 
+  /// Moves [pair] into the trash with its broods and their eggs.
   Future<void> deleteBreedingPair(BreedingPair pair) async {
-    push(loading());
-
-    final result = await _breedingsRepository.delete(pair.id);
-
-    push(loaded());
-
-    if (result.isError) {
-      presentDeleteFailed();
-      return;
-    }
-
+    final moved = await _moveToTrash(
+      TrashKind.breedingPair,
+      pair.id,
+      _breedingsRepository,
+    );
+    if (!moved) return;
     _removePairFromState(pair.id);
+    if (_trash == null) return;
+    final broodIds = {
+      for (final brood in broods)
+        if (brood.breedingPair == pair.id) brood.id,
+    };
+    emitLoaded(
+      broods: broods.where((b) => !broodIds.contains(b.id)).toList(),
+      eggs: state.birdBreederResources.eggs
+          .where((e) => !broodIds.contains(e.broodId))
+          .toList(),
+    );
   }
 
   void _addPairToState(BreedingPair pair) {

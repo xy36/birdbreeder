@@ -130,6 +130,8 @@ class TranslationsEn extends Translations
   @override
   late final _TranslationsPassportEn passport =
       _TranslationsPassportEn._(_root);
+  @override
+  late final _TranslationsTrashEn trash = _TranslationsTrashEn._(_root);
 }
 
 // Path: app
@@ -1082,12 +1084,12 @@ class _TranslationsCommonEn extends TranslationsCommonDe {
   @override
   String get search_hint => 'Search ...';
   @override
-  String countbird({required num count}) =>
+  String countbird({required num count, required Object Count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
         count,
         zero: 'No birds',
         one: '1 bird',
-        other: '{count} birds',
+        other: '${Count} birds',
       );
   @override
   String get optional => 'Optional';
@@ -1346,6 +1348,8 @@ class _TranslationsMenuEn extends TranslationsMenuDe {
   @override
   late final _TranslationsMenuPassportImportEn passport_import =
       _TranslationsMenuPassportImportEn._(_root);
+  @override
+  late final _TranslationsMenuTrashEn trash = _TranslationsMenuTrashEn._(_root);
 }
 
 // Path: error
@@ -1754,6 +1758,60 @@ class _TranslationsPassportEn extends TranslationsPassportDe {
       _TranslationsPassportImportEn._(_root);
 }
 
+// Path: trash
+class _TranslationsTrashEn extends TranslationsTrashDe {
+  _TranslationsTrashEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Trash';
+  @override
+  String get hint =>
+      'Deleted birds, pairs, broods and contacts stay here for 30 days. Restoring also brings back what was deleted with them.';
+  @override
+  String get empty_title => 'The trash is empty';
+  @override
+  String get empty_message =>
+      'What you delete lands here first and can be restored for 30 days.';
+  @override
+  String get unnamed => 'Unnamed';
+  @override
+  String get restore => 'Restore';
+  @override
+  String get restored => 'Restored';
+  @override
+  String get purge => 'Delete permanently';
+  @override
+  String get purge_title => 'Delete permanently?';
+  @override
+  String get purge_message =>
+      'The entry and everything deleted with it will be removed for good. This cannot be undone.';
+  @override
+  String dependents({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '1 related entry',
+        other: '${Count} related entries',
+      );
+  @override
+  String days_left({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '1 day left',
+        other: '${Count} days left',
+      );
+  @override
+  late final _TranslationsTrashKindsEn kinds =
+      _TranslationsTrashKindsEn._(_root);
+  @override
+  String get delete_hint =>
+      'The entry goes to the trash and can be restored for 30 days.';
+}
+
 // Path: finances.categories
 class _TranslationsFinancesCategoriesEn
     extends TranslationsFinancesCategoriesDe {
@@ -2124,11 +2182,11 @@ class _TranslationsAccountEventsEn extends TranslationsAccountEventsDe {
   @override
   String switch_failed({required Object Error}) => 'Switch failed: ${Error}';
   @override
-  String switched_to_local({required num count}) =>
+  String switched_to_local({required num count, required Object Count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
         count,
         one: '1 entry transferred. Local mode active.',
-        other: '{count} entries transferred. Local mode active.',
+        other: '${Count} entries transferred. Local mode active.',
       );
 }
 
@@ -2175,11 +2233,11 @@ class _TranslationsBackupExternalEn extends TranslationsBackupExternalDe {
   @override
   String get today => 'Last external backup: today';
   @override
-  String days_ago({required num count}) =>
+  String days_ago({required num count, required Object Count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
         count,
         one: 'Last external backup: 1 day ago',
-        other: 'Last external backup: {count} days ago',
+        other: 'Last external backup: ${Count} days ago',
       );
 }
 
@@ -2314,11 +2372,11 @@ class _TranslationsBackupReminderEn extends TranslationsBackupReminderDe {
   @override
   String get never => 'You have not saved an external backup yet.';
   @override
-  String age({required num count}) =>
+  String age({required num count, required Object Count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
         count,
         one: 'Your last external backup was 1 day ago.',
-        other: 'Your last external backup was {count} days ago.',
+        other: 'Your last external backup was ${Count} days ago.',
       );
   @override
   String get body =>
@@ -3980,6 +4038,21 @@ class _TranslationsMenuPassportImportEn
   String get description => 'Take over a bird from another breeder';
 }
 
+// Path: menu.trash
+class _TranslationsMenuTrashEn extends TranslationsMenuTrashDe {
+  _TranslationsMenuTrashEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Trash';
+  @override
+  String get description => 'Restore deleted items for 30 days';
+}
+
 // Path: dialog.discard_changes
 class _TranslationsDialogDiscardChangesEn
     extends TranslationsDialogDiscardChangesDe {
@@ -4886,6 +4959,25 @@ class _TranslationsPassportImportEn extends TranslationsPassportImportDe {
   String done({required Object Ring}) => '${Ring} was taken over.';
 }
 
+// Path: trash.kinds
+class _TranslationsTrashKindsEn extends TranslationsTrashKindsDe {
+  _TranslationsTrashKindsEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get bird => 'Bird';
+  @override
+  String get breeding_pair => 'Breeding pair';
+  @override
+  String get brood => 'Brood';
+  @override
+  String get contact => 'Contact';
+}
+
 // Path: finances.categories.filters
 class _TranslationsFinancesCategoriesFiltersEn
     extends TranslationsFinancesCategoriesFiltersDe {
@@ -5078,11 +5170,11 @@ class _TranslationsBackupCloudStatusEn extends TranslationsBackupCloudStatusDe {
   @override
   String get synced_today => 'Last sync: today';
   @override
-  String synced_days_ago({required num count}) =>
+  String synced_days_ago({required num count, required Object Count}) =>
       (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
         count,
         one: 'Last sync: 1 day ago',
-        other: 'Last sync: {count} days ago',
+        other: 'Last sync: ${Count} days ago',
       );
   @override
   String get never => 'Not synced yet';

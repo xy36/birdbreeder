@@ -174,7 +174,7 @@
             "switch_failed(error)": "El cambio ha fallado: {{error}}",
             "switched_to_local(param=count)": {
                 "one": "1 entrada transferida. Modo local activo.",
-                "other": "{count} entradas transferidas. Modo local activo."
+                "other": "{{count}} entradas transferidas. Modo local activo."
             }
         },
         "demo": {
@@ -200,7 +200,7 @@
             "today": "Última copia externa: hoy",
             "days_ago(param=count)": {
                 "one": "Última copia externa: hace 1 día",
-                "other": "Última copia externa: hace {count} días"
+                "other": "Última copia externa: hace {{count}} días"
             }
         },
         "actions": {
@@ -251,7 +251,7 @@
             "never": "Todavía no has guardado ninguna copia de seguridad externa.",
             "age(param=count)": {
                 "one": "Tu última copia externa es de hace 1 día.",
-                "other": "Tu última copia externa es de hace {count} días."
+                "other": "Tu última copia externa es de hace {{count}} días."
             },
             "body": "Guárdala ahora en un lugar seguro (iCloud, Drive, correo) para que tus datos no se pierdan si extravías el dispositivo.",
             "snooze": "Recordar más tarde",
@@ -306,7 +306,7 @@
                 "synced_today": "Última sincronización: hoy",
                 "synced_days_ago(param=count)": {
                     "one": "Última sincronización: hace 1 día",
-                    "other": "Última sincronización: hace {count} días"
+                    "other": "Última sincronización: hace {{count}} días"
                 },
                 "never": "Todavía sin sincronizar",
                 "unavailable_icloud": "No has iniciado sesión en iCloud",
@@ -1018,7 +1018,7 @@
         "countbird(param=count)": {
             "zero": "Sin pájaros",
             "one": "1 pájaro",
-            "other": "{count} pájaros"
+            "other": "{{count}} pájaros"
         },
         "optional": "Opcional",
         "apply": "Aplicar",
@@ -1287,6 +1287,10 @@
         "passport_import": {
             "title": "Importar pasaporte de ave",
             "description": "Recibir un ave de otro criador"
+        },
+        "trash": {
+            "title": "Papelera",
+            "description": "Restaurar lo eliminado durante 30 días"
         }
     },
     "error": {
@@ -1794,5 +1798,32 @@
             "confirm": "Importar",
             "done": "{{ring}} se ha incorporado."
         }
+    },
+    "trash": {
+        "title": "Papelera",
+        "hint": "Las aves, parejas, nidadas y contactos eliminados permanecen aquí 30 días. Al restaurar también vuelve lo que se eliminó con ellos.",
+        "empty_title": "La papelera está vacía",
+        "empty_message": "Lo que eliminas llega primero aquí y se puede restaurar durante 30 días.",
+        "unnamed": "Sin nombre",
+        "restore": "Restaurar",
+        "restored": "Restaurado",
+        "purge": "Eliminar definitivamente",
+        "purge_title": "¿Eliminar definitivamente?",
+        "purge_message": "La entrada y todo lo eliminado con ella se borrará para siempre. Esto no se puede deshacer.",
+        "dependents(param=count)": {
+            "one": "1 entrada relacionada",
+            "other": "{{count}} entradas relacionadas"
+        },
+        "days_left(param=count)": {
+            "one": "queda 1 día",
+            "other": "quedan {{count}} días"
+        },
+        "kinds": {
+            "bird": "Ave",
+            "breeding_pair": "Pareja de cría",
+            "brood": "Nidada",
+            "contact": "Contacto"
+        },
+        "delete_hint": "La entrada pasa a la papelera y se puede restaurar durante 30 días."
     }
 }
