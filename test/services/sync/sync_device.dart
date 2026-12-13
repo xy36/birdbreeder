@@ -15,6 +15,7 @@ class SyncDevice {
     required SyncTransport transport,
     AppDatabase? database,
     DateTime? start,
+    void Function(SyncChange change)? onTrack,
   }) async {
     final db = database ?? AppDatabase.forTesting(NativeDatabase.memory());
     final clock = SyncClock(start ?? DateTime.utc(2026));
@@ -24,6 +25,7 @@ class SyncDevice {
       workspaceId: workspaceId,
       deviceId: name,
       clock: clock.read,
+      onTrack: onTrack,
     );
     await engine.open();
     return SyncDevice._(db, engine, clock);
@@ -43,21 +45,39 @@ class SyncDevice {
       clock.now = clock.now.add(step);
 
   /// Writes [fields] of bird [id] as the app would and records the change.
-  Future<void> writeBird(String id, Map<String, Object?> fields) async {
+  Future<void> writeBird(String id, Map<String, Object?> fields) =>
+      write('birds', id, fields);
+
+  /// Writes [fields] of row [id] in [table] and records the change.
+  Future<void> write(
+    String table,
+    String id,
+    Map<String, Object?> fields,
+  ) async {
+    final info = db.allTables.firstWhere((t) => t.actualTableName == table);
     final columns = fields.keys.toList();
-    await db.customInsert(
-      'INSERT INTO birds (id, workspace_id, ${columns.join(', ')}) '
-      'VALUES (?, ?, ${List.filled(columns.length, '?').join(', ')}) '
-      'ON CONFLICT (id) DO UPDATE SET '
-      '${columns.map((c) => '$c = excluded.$c').join(', ')}',
+    final updated = await db.customUpdate(
+      'UPDATE $table SET ${columns.map((c) => '$c = ?').join(', ')} '
+      'WHERE id = ?',
       variables: [
-        Variable(id),
-        Variable(engine.workspaceId),
         for (final column in columns) Variable(fields[column]),
+        Variable(id),
       ],
-      updates: {db.birds},
+      updates: {info},
     );
-    await engine.track('birds', id, fields);
+    if (updated == 0) {
+      await db.customInsert(
+        'INSERT INTO $table (id, workspace_id, ${columns.join(', ')}) '
+        'VALUES (?, ?, ${List.filled(columns.length, '?').join(', ')})',
+        variables: [
+          Variable(id),
+          Variable(engine.workspaceId),
+          for (final column in columns) Variable(fields[column]),
+        ],
+        updates: {info},
+      );
+    }
+    await engine.track(table, id, fields);
   }
 
   /// Columns of bird [id], or null if the device has no such bird.

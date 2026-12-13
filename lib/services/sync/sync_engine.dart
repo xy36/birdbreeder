@@ -34,7 +34,13 @@ class SyncEngine {
     required this.workspaceId,
     required String deviceId,
     DateTime Function()? clock,
+    this.onTrack,
   }) : _hlc = Hlc(deviceId, clock: clock);
+
+  /// Called with every change this device records, in the server's form.
+  ///
+  /// Tests use it to know which write must win each field.
+  final void Function(SyncChange change)? onTrack;
 
   /// The local database.
   final AppDatabase db;
@@ -70,15 +76,19 @@ class SyncEngine {
   }
 
   /// Records that [fields] (local column names and values) of a row changed.
-  Future<void> track(String table, String id, Map<String, Object?> fields) {
+  Future<void> track(
+    String table,
+    String id,
+    Map<String, Object?> fields,
+  ) async {
     final changed = {
       for (final entry in fields.entries)
         if (!_localOnly.contains(entry.key))
           entry.key: toServerValue(entry.key, entry.value),
     };
-    if (changed.isEmpty) return Future.value();
+    if (changed.isEmpty) return;
     final stamps = {for (final column in changed.keys) column: _hlc.now()};
-    return db.transaction(() async {
+    await db.transaction(() async {
       await _mergeStamps(table, id, stamps);
       await db.customInsert(
         'INSERT INTO sync_outbox (tbl, id, fields, stamps) VALUES (?, ?, ?, ?)',
@@ -91,6 +101,7 @@ class SyncEngine {
       );
       await _setState('hlc', _hlc.last);
     });
+    onTrack?.call((table: table, id: id, fields: changed, stamps: stamps));
   }
 
   /// Tracks every row of the synced tables, as the first upload does.
@@ -145,7 +156,10 @@ class SyncEngine {
         cursor,
         maxRows: pageSize,
       );
-      if (page.changes.isEmpty) return applied;
+      if (page.changes.isEmpty) {
+        if (applied > 0) await _trashOrphanedImages();
+        return applied;
+      }
       await db.transaction(() async {
         for (final change in page.changes) {
           if (await _apply(change)) applied++;
@@ -153,6 +167,31 @@ class SyncEngine {
         await _setState('cursor', '${page.cursor}');
         await _setState('hlc', _hlc.last);
       });
+    }
+  }
+
+  /// Moves photos to the trash whose bird a pull put there (B-16a).
+  ///
+  /// Another device may have added a photo while this bird was trashed
+  /// elsewhere. The photo takes the bird's stamp, so restoring the bird
+  /// brings it back like the photos trashed together with it.
+  Future<void> _trashOrphanedImages() async {
+    final orphans = await db
+        .customSelect(
+          'SELECT i.id, b.deleted FROM bird_images i '
+          'JOIN birds b ON b.id = i.bird '
+          'WHERE i.deleted IS NULL AND b.deleted IS NOT NULL',
+        )
+        .get();
+    for (final row in orphans) {
+      final id = row.data['id'] as String;
+      final deleted = row.data['deleted'];
+      await db.customUpdate(
+        'UPDATE bird_images SET deleted = ? WHERE id = ?',
+        variables: [Variable(deleted), Variable(id)],
+        updates: {db.birdImages},
+      );
+      await track('bird_images', id, {'deleted': deleted});
     }
   }
 

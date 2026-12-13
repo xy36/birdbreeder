@@ -61,6 +61,22 @@ Kombinationen. Deshalb gibt es einen Test, der mehrere Geräte simuliert:
 
 Derselbe Test ist in Phase 0 das wichtigste Kriterium für G1 (K1).
 
+**Umsetzung (Paket 0.3):** `test/services/sync/convergence.dart` treibt drei
+Geräte. Neben Anlegen, Ändern, Papierkorb und Wiederherstellen, Bildern und
+Offline-Phasen springen die Uhren (Versatz ±3 s, gelegentlich 2 s zurück), und
+Senden und Holen laufen auch einzeln. Geprüft wird zusätzlich während des
+Laufs: Ein Gerät, das die neueste Änderung eines Feldes geschrieben hat, zeigt
+sie auch nach jedem Holen weiter.
+
+| Lauf | Wo | Umfang |
+|---|---|---|
+| `convergence_test.dart` | jeder Testlauf, gegen den Server im Speicher | 50 × 40 Schritte |
+| `convergence_supabase_test.dart` | CI-Job „Supabase database“ | 50 × 40 Schritte |
+| Workflow „Nightly sync convergence“ | nachts, gegen die lokale Supabase | 5.000 × 200 Schritte |
+
+Einen Fehlschlag wiederholt `CONVERGENCE_SEED=<seed>`; `CONVERGENCE_RUNS` und
+`CONVERGENCE_STEPS` ändern den Umfang.
+
 ## Testdaten
 
 - `supabase/seed.sql`: zwei Testnutzer mit je einem Bestand, Pläne `free` und
