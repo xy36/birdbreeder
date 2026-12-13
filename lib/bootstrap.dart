@@ -7,6 +7,7 @@ import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
 import 'package:birdbreeder/services/fonts/bundled_fonts.dart';
 import 'package:birdbreeder/services/images/image_reference_resolver.dart';
 import 'package:birdbreeder/services/images/image_store.dart';
+import 'package:birdbreeder/services/images/thumbnails.dart';
 import 'package:birdbreeder/services/initialization_service.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/locale/locale_service.dart';
@@ -71,7 +72,10 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
 
   // Snapshots and image blobs live in the documents folder, which the
   // browser does not have; the web app keeps its data on the server instead.
-  if (!AppPlatform.isWeb) unawaited(_maybeAutoSnapshot());
+  if (!AppPlatform.isWeb) {
+    unawaited(_maybeAutoSnapshot());
+    unawaited(_backfillThumbnails());
+  }
 
   Bloc.observer = AppBlocObserver();
 
@@ -80,6 +84,18 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
       child: TranslationProvider(child: await builder()),
     ),
   );
+}
+
+/// Makes the list previews that older photos and restored backups lack.
+Future<void> _backfillThumbnails() async {
+  final logger = s1.get<LoggingService>().logger;
+  try {
+    final hashes = await ImageReferenceResolver.birdImageHashes();
+    final made = await Thumbnails.backfill(hashes);
+    if (made > 0) logger.i('Made $made photo previews');
+  } on Object catch (e, st) {
+    logger.w('Photo previews failed: $e', error: e, stackTrace: st);
+  }
 }
 
 Future<void> _maybeAutoSnapshot() async {

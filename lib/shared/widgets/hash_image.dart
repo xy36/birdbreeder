@@ -8,23 +8,42 @@ import 'package:flutter/material.dart';
 /// [hash]. Blobs have no file extension; `Image.file` detects the format by
 /// content. Shows a broken-image placeholder while resolving or on error.
 class HashImage extends StatefulWidget {
-  const HashImage({required this.hash, this.fit = BoxFit.cover, super.key});
+  /// Shows the image with [hash]; [thumbnail] picks its list preview.
+  const HashImage({
+    required this.hash,
+    this.fit = BoxFit.cover,
+    this.thumbnail = false,
+    super.key,
+  });
 
   final String hash;
   final BoxFit fit;
+
+  /// Whether to show the small preview (B-22) instead of the original.
+  ///
+  /// For lists, grids and avatars. Falls back to the original while no
+  /// preview exists yet, e.g. right after a restore.
+  final bool thumbnail;
 
   @override
   State<HashImage> createState() => _HashImageState();
 }
 
 class _HashImageState extends State<HashImage> {
-  late Future<File?> _file = ImageStore.get(widget.hash);
+  late Future<File?> _file = _load();
+
+  Future<File?> _load() async {
+    final preview =
+        widget.thumbnail ? await ImageStore.thumbnail(widget.hash) : null;
+    return preview ?? await ImageStore.get(widget.hash);
+  }
 
   @override
   void didUpdateWidget(HashImage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.hash != widget.hash) {
-      _file = ImageStore.get(widget.hash);
+    if (oldWidget.hash != widget.hash ||
+        oldWidget.thumbnail != widget.thumbnail) {
+      _file = _load();
     }
   }
 

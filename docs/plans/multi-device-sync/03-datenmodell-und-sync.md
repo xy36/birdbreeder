@@ -49,7 +49,7 @@ Apps künftig selbst prüfen können.
 
 Zusätzlich in `birds`: `origin_bird_id`, `origin_workspace_id`,
 `origin_breeder`, `is_external`, `transfer_id` (siehe Kapitel 02).
-Zusätzlich in `bird_images`: `thumb_hash` (Vorschaubild).
+`bird_images` braucht keine Spalte für das Vorschaubild: Es liegt lokal unter `images/thumbs/<hash>` und auf dem Server unter `…/thumbs/<hash>.jpg`, jeweils mit dem Hash des Originals (Paket 1.5).
 
 ### Synchronisiert oder gerätelokal
 

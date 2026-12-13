@@ -10,8 +10,13 @@ extension BirdBreederCubitBirdImagesX on BirdBreederCubit {
 
   /// Stores [bytes] in the content-addressed ImageStore and attaches the
   /// resulting hash to [birdId] as the next image.
+  ///
+  /// The list preview is made first, so lists never fall back to decoding the
+  /// original. A failed preview is only logged: the photo itself is safe and
+  /// the next start tries again.
   Future<BirdImage?> addBirdImage(String birdId, Uint8List bytes) async {
     final hash = await ImageStore.put(bytes);
+    await Thumbnails.backfill([hash]);
     final nextPosition = birdImages
             .where((i) => i.birdId == birdId)
             .fold<int>(-1, (max, i) => i.position > max ? i.position : max) +

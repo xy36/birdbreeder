@@ -49,7 +49,7 @@ Scheitert er, wird PowerSync als Reserve geprüft.
 | 1.11 | Kompatibilität (B-19a): Backup-Format 3 mit Schema-Version im Manifest; Testdaten aus v1.13 und v1.18 (echte, anonymisierte Backups) als Fixtures; Test „altes Backup in neuer App“ | Backup aus v1.13 lässt sich wiederherstellen, alle Daten sind da |
 
 Der Teil des Datenmodells, der für Phase 1 nötig ist (Herkunftsfelder,
-`is_external`, `thumb_hash`), kommt schon hier als Drift-Migration. Alles
+`is_external`), kommt schon hier als Drift-Migration. Alles
 Sync-Spezifische folgt in Phase 2.
 
 ## Phase 2: Datenmodell für den Sync und Papierkorb (≈ 8–15 PT, nach G1) → Release R2

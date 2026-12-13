@@ -17,6 +17,7 @@ import 'package:birdbreeder/models/ressources/entity/bird_color.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/models/ressources/entity/species.dart';
 import 'package:birdbreeder/services/images/image_store.dart';
+import 'package:birdbreeder/services/images/thumbnails.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit_event.dart';
 import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
 import 'package:bloc_presentation/bloc_presentation.dart';

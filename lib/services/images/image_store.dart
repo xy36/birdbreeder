@@ -16,8 +16,14 @@ import 'package:path_provider/path_provider.dart';
 /// Bird photos are written here by `addBirdImage` (via `BirdImagePicker`);
 /// the backup system uploads/restores the blobs by hash and [gc] reclaims
 /// unreferenced ones on startup.
+///
+/// Small previews for lists live in `<docs>/images/thumbs/<sha256>`, named
+/// after the **original's** hash, so finding one needs no database column and
+/// a sync can address it by the same hash (B-22). Previews can always be
+/// rebuilt from the original, so backups leave them out.
 class ImageStore {
   static const _dirName = 'images';
+  static const _thumbnailDirName = 'thumbs';
 
   static Future<Directory> _imagesDir() async {
     final docs = await getApplicationDocumentsDirectory();
@@ -31,6 +37,26 @@ class ImageStore {
   static Future<File> _fileFor(String hash) async {
     final dir = await _imagesDir();
     return File(p.join(dir.path, hash));
+  }
+
+  static Future<File> _thumbnailFileFor(String hash) async {
+    final dir = Directory(p.join((await _imagesDir()).path, _thumbnailDirName));
+    if (!dir.existsSync()) {
+      await dir.create(recursive: true);
+    }
+    return File(p.join(dir.path, hash));
+  }
+
+  /// Stores [bytes] as the preview of the original with [hash].
+  static Future<void> putThumbnail(String hash, Uint8List bytes) async {
+    final file = await _thumbnailFileFor(hash);
+    await file.writeAsBytes(bytes, flush: true);
+  }
+
+  /// The preview of the original with [hash], or null if none was made yet.
+  static Future<File?> thumbnail(String hash) async {
+    final file = await _thumbnailFileFor(hash);
+    return file.existsSync() ? file : null;
   }
 
   /// The SHA-256 of [bytes] as a lowercase hex string.
@@ -80,10 +106,12 @@ class ImageStore {
         .toSet();
   }
 
+  /// Deletes the blob for [hash] and its preview.
   static Future<void> delete(String hash) async {
-    final file = await _fileFor(hash);
-    if (file.existsSync()) {
-      await file.delete();
+    for (final file in [await _fileFor(hash), await _thumbnailFileFor(hash)]) {
+      if (file.existsSync()) {
+        await file.delete();
+      }
     }
   }
 
@@ -105,6 +133,13 @@ class ImageStore {
       if (now.difference(file.lastModifiedSync()) < grace) continue;
       await file.delete();
       deleted++;
+    }
+    // A preview goes with its original; it is not counted, being derived.
+    final thumbnails = Directory(p.join(dir.path, _thumbnailDirName));
+    if (thumbnails.existsSync()) {
+      for (final file in thumbnails.listSync().whereType<File>()) {
+        if (!await exists(p.basename(file.path))) await file.delete();
+      }
     }
     return deleted;
   }

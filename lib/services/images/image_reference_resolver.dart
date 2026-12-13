@@ -29,4 +29,14 @@ class ImageReferenceResolver {
         .get();
     return rows.map((r) => r.read<String>('hash')).toSet();
   }
+
+  /// The hashes of all bird photos, the images that get list previews.
+  static Future<Set<String>> birdImageHashes() async {
+    if (!s1.isRegistered<AppDatabase>()) return const <String>{};
+    final rows = await s1
+        .get<AppDatabase>()
+        .customSelect('SELECT DISTINCT hash FROM bird_images')
+        .get();
+    return rows.map((r) => r.read<String>('hash')).toSet();
+  }
 }
