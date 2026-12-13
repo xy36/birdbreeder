@@ -186,6 +186,53 @@
             "confirm_action": "Charger",
             "done": "Données de démo chargées",
             "failed": "Les données de démo n'ont pas pu être chargées entièrement."
+        },
+        "online": {
+            "section": "Compte en ligne",
+            "sign_in_title": "Se connecter ou créer un compte",
+            "sign_in_subtitle": "Facultatif : pour les transferts par lien et, plus tard, la synchronisation entre appareils. Vos données restent sur cet appareil.",
+            "signed_in_as": "Connecté en tant que {{email}}",
+            "email_unconfirmed": "Adresse e-mail pas encore confirmée",
+            "resend_confirmation": "Renvoyer l’e-mail de confirmation",
+            "sign_out": "Se déconnecter",
+            "sign_out_title": "Se déconnecter ?",
+            "sign_out_body": "Vous serez déconnecté sur cet appareil. Vos données sur l’appareil restent inchangées.",
+            "delete": "Supprimer le compte",
+            "delete_title": "Supprimer définitivement le compte ?",
+            "delete_body": "Votre compte en ligne et toutes les données du serveur seront supprimés, y compris les transferts ouverts. Action irréversible. Vos données sur cet appareil sont conservées. Un abonnement App Store ou Google Play se résilie dans le store.",
+            "delete_confirm": "Supprimer définitivement",
+            "export_hint": "Vous pouvez exporter vos données à tout moment sous forme de sauvegarde dans « Sauvegarde manuelle ».",
+            "page_title": "Compte en ligne",
+            "tab_sign_in": "Se connecter",
+            "tab_register": "S’inscrire",
+            "email": "Adresse e-mail",
+            "password": "Mot de passe",
+            "password_repeat": "Répéter le mot de passe",
+            "password_too_short": "Au moins 8 caractères",
+            "passwords_differ": "Les mots de passe ne correspondent pas",
+            "email_invalid": "Veuillez saisir une adresse e-mail valide",
+            "forgot_password": "Mot de passe oublié ?",
+            "submit_sign_in": "Se connecter",
+            "submit_register": "Créer un compte",
+            "register_hint": "Le compte est gratuit. Vos données restent sur cet appareil jusqu’à ce que vous activiez la synchronisation.",
+            "events": {
+                "signed_in": "Connecté",
+                "signed_out": "Déconnecté",
+                "deleted": "Votre compte a été supprimé",
+                "confirmation_sent": "Nous avons envoyé un e-mail de confirmation à {{email}}",
+                "password_reset_sent": "Nous avons envoyé un lien de réinitialisation à {{email}}"
+            },
+            "errors": {
+                "invalid_credentials": "Adresse e-mail ou mot de passe incorrect",
+                "email_not_confirmed": "Veuillez d’abord confirmer votre adresse e-mail",
+                "email_taken": "Un compte existe déjà pour cette adresse e-mail",
+                "weak_password": "Le mot de passe est trop faible",
+                "invalid_email": "L’adresse e-mail n’est pas valide",
+                "rate_limited": "Trop de tentatives. Veuillez réessayer plus tard",
+                "network": "Le serveur est injoignable. Vérifiez votre connexion internet",
+                "not_signed_in": "Veuillez vous reconnecter",
+                "unknown": "Cela n’a pas fonctionné. Veuillez réessayer"
+            }
         }
     },
     "backup": {

@@ -4,6 +4,7 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/account/account_section.dart';
 import 'package:birdbreeder/features/account/demo/demo_data_card.dart';
+import 'package:birdbreeder/features/account/online/online_account_card.dart';
 import 'package:birdbreeder/features/account/widgets/account_ui.dart';
 import 'package:birdbreeder/features/account/widgets/appearance_section.dart';
 import 'package:birdbreeder/features/account/widgets/cloud_backup_card.dart';
@@ -71,6 +72,7 @@ class _AccountScreenState extends State<AccountScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const ProfileHeroCard(),
+                  const OnlineAccountSection(),
                   const SizedBox(height: 16),
                   AccountSectionLabel(
                     icon: AppIcons.paletteOutlined,

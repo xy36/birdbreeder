@@ -1,0 +1,128 @@
+import 'dart:async';
+import 'dart:developer' as developer;
+
+import 'package:birdbreeder/services/account/account_service.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+/// [AccountService] backed by Supabase Auth and the `account-delete` function.
+class SupabaseAccountService implements AccountService {
+  /// Creates the service on top of the given Supabase client.
+  SupabaseAccountService(this._client);
+
+  final SupabaseClient _client;
+
+  GoTrueClient get _auth => _client.auth;
+
+  @override
+  AccountUser? get current => _toAccount(_auth.currentUser);
+
+  @override
+  Stream<AccountUser?> get changes => _auth.onAuthStateChange
+      .map((change) => _toAccount(change.session?.user))
+      .distinct();
+
+  @override
+  Future<AccountUser?> register({
+    required String email,
+    required String password,
+  }) =>
+      _guard(() async {
+        final response =
+            await _auth.signUp(email: email.trim(), password: password);
+        // Without a session the server waits for the confirmation link.
+        if (response.session == null) return null;
+        return _toAccount(response.user);
+      });
+
+  @override
+  Future<AccountUser> signIn({
+    required String email,
+    required String password,
+  }) =>
+      _guard(() async {
+        final response = await _auth.signInWithPassword(
+          email: email.trim(),
+          password: password,
+        );
+        final account = _toAccount(response.user);
+        if (account == null) {
+          throw const AccountException(AccountError.unknown, 'no user');
+        }
+        return account;
+      });
+
+  @override
+  Future<void> signOut() => _guard(() => _auth.signOut());
+
+  @override
+  Future<void> sendPasswordReset(String email) =>
+      _guard(() => _auth.resetPasswordForEmail(email.trim()));
+
+  @override
+  Future<void> resendConfirmation(String email) => _guard(
+        () => _auth.resend(type: OtpType.signup, email: email.trim()),
+      );
+
+  @override
+  Future<void> deleteAccount() => _guard(() async {
+        if (_auth.currentSession == null) {
+          throw const AccountException(AccountError.notSignedIn);
+        }
+        await _client.functions.invoke('account-delete');
+        // The server already removed the user, so only the local session is
+        // left to clear; the default local scope makes no server call.
+        await _auth.signOut();
+      });
+
+  static AccountUser? _toAccount(User? user) {
+    if (user == null) return null;
+    return AccountUser(
+      id: user.id,
+      email: user.email ?? '',
+      emailConfirmed: user.emailConfirmedAt != null,
+    );
+  }
+
+  static Future<T> _guard<T>(Future<T> Function() call) async {
+    try {
+      return await call();
+    } on AccountException {
+      rethrow;
+    } on AuthRetryableFetchException catch (error) {
+      throw AccountException(AccountError.network, error.message);
+    } on AuthException catch (error) {
+      throw AccountException(mapAuthError(error), error.message);
+    } on FunctionException catch (error) {
+      final error0 = error.status == 401
+          ? AccountError.notSignedIn
+          : error.status == 429
+              ? AccountError.rateLimited
+              : AccountError.unknown;
+      throw AccountException(error0, '${error.status} ${error.details}');
+    } on Exception catch (error, stackTrace) {
+      developer.log(
+        'Account call failed',
+        name: 'birdbreeder.account',
+        level: 1000,
+        error: error,
+        stackTrace: stackTrace,
+      );
+      throw AccountException(AccountError.network, error.toString());
+    }
+  }
+
+  /// Maps a Supabase Auth error to an [AccountError].
+  static AccountError mapAuthError(AuthException error) => switch (error.code) {
+        'invalid_credentials' => AccountError.invalidCredentials,
+        'email_not_confirmed' => AccountError.emailNotConfirmed,
+        'user_already_exists' || 'email_exists' => AccountError.emailTaken,
+        'weak_password' => AccountError.weakPassword,
+        'email_address_invalid' ||
+        'validation_failed' =>
+          AccountError.invalidEmail,
+        'over_request_rate_limit' ||
+        'over_email_send_rate_limit' =>
+          AccountError.rateLimited,
+        _ => AccountError.unknown,
+      };
+}

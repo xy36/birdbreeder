@@ -69,7 +69,8 @@ fachlichen Tabellen, `profiles`, `plan_limits`, `devices`, `app_config`,
 `enforce_bird_quota`. Seit Paket 3.4 auch `transfers` mit
 `create/accept/revoke/list/ack_transfer`, `public_transfer`, dem Bucket
 `transfers` samt Speicherregeln, dem stündlichen `expire_transfers` per
-`pg_cron` und der Edge Function `transfer-public`. Noch offen:
+`pg_cron` und der Edge Function `transfer-public`. Seit Paket 3.3
+`account_files` und die Edge Function `account-delete`. Noch offen:
 `enforce_image_quota` (siehe unten) und die übrigen Zeitpläne. Der Test
 `test/services/sync/schema_parity_test.dart` vergleicht Drift und Server bei
 jedem Pull Request (B-60).

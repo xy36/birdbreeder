@@ -5,10 +5,14 @@ Server side of Birdbreeder's optional account and sync (plan:
 
 - `migrations/`: Bestände, all synced tables with `sync_push`/`sync_pull`,
   profiles, plans and usage (package 3.1), transfers with their storage
-  bucket (package 3.4).
+  bucket (package 3.4), account deletion (package 3.3).
 - `tests/`: pgTAP tests of the database.
-- `functions/`: Edge Functions in TypeScript (Deno). `transfer-public`
-  serves the public page `/t/<code>` and is deployed with `--no-verify-jwt`.
+- `functions/`: Edge Functions in TypeScript (Deno).
+  - `transfer-public` serves the public page `/t/<code>` and is deployed with
+    `--no-verify-jwt`.
+  - `account-delete` deletes the caller's account with its files and data. It
+    keeps the default JWT check: only a signed-in user calls it, for
+    themselves.
 
 ## Local development
 
@@ -41,6 +45,19 @@ local stack when `SUPABASE_URL`, `SUPABASE_ANON_KEY` and
 `SUPABASE_SERVICE_ROLE_KEY` are set (`supabase status -o env` prints them);
 without them only the unit tests run. CI runs all of it on every pull
 request.
+
+## Running the app against the local server
+
+Builds without a server stay local-only. To try the online account, start the
+stack with the Edge Functions (leave `edge-runtime` out of the `-x` list, so
+deleting an account works too) and pass the URL and the public key that
+`supabase status -o env` prints as `API_URL` and `PUBLISHABLE_KEY`:
+
+```bash
+flutter run -d chrome -t lib/main_development.dart --dart-define=SUPABASE_URL=http://127.0.0.1:54321 --dart-define=SUPABASE_PUBLISHABLE_KEY=<PUBLISHABLE_KEY>
+```
+
+Locally, email confirmations are off, so a new account is signed in at once.
 
 ## Rules for migrations
 

@@ -186,6 +186,53 @@
             "confirm_action": "Load",
             "done": "Demo data loaded",
             "failed": "The demo data could not be loaded completely."
+        },
+        "online": {
+            "section": "Online account",
+            "sign_in_title": "Sign in or create an account",
+            "sign_in_subtitle": "Optional: for transfers by link and, later, sync between devices. Your data stays on this device.",
+            "signed_in_as": "Signed in as {{email}}",
+            "email_unconfirmed": "Email address not confirmed yet",
+            "resend_confirmation": "Resend confirmation email",
+            "sign_out": "Sign out",
+            "sign_out_title": "Sign out?",
+            "sign_out_body": "You will be signed out on this device. Your data on this device stays as it is.",
+            "delete": "Delete account",
+            "delete_title": "Delete account for good?",
+            "delete_body": "Your online account and all data on the server will be deleted, including open transfers. This cannot be undone. Your data on this device stays. Cancel any App Store or Google Play subscription in the store.",
+            "delete_confirm": "Delete for good",
+            "export_hint": "You can export your data at any time as a backup under “Manual backup”.",
+            "page_title": "Online account",
+            "tab_sign_in": "Sign in",
+            "tab_register": "Register",
+            "email": "Email address",
+            "password": "Password",
+            "password_repeat": "Repeat password",
+            "password_too_short": "At least 8 characters",
+            "passwords_differ": "The passwords do not match",
+            "email_invalid": "Please enter a valid email address",
+            "forgot_password": "Forgot password?",
+            "submit_sign_in": "Sign in",
+            "submit_register": "Create account",
+            "register_hint": "The account is free. Your data stays on this device until you turn on sync later.",
+            "events": {
+                "signed_in": "Signed in",
+                "signed_out": "Signed out",
+                "deleted": "Your account was deleted",
+                "confirmation_sent": "We sent a confirmation email to {{email}}",
+                "password_reset_sent": "We sent a reset link to {{email}}"
+            },
+            "errors": {
+                "invalid_credentials": "Email address or password is wrong",
+                "email_not_confirmed": "Please confirm your email address first",
+                "email_taken": "An account with this email address already exists",
+                "weak_password": "The password is too weak",
+                "invalid_email": "The email address is not valid",
+                "rate_limited": "Too many attempts. Please try again later",
+                "network": "The server cannot be reached. Please check your internet connection",
+                "not_signed_in": "Please sign in again",
+                "unknown": "That did not work. Please try again"
+            }
         }
     },
     "backup": {

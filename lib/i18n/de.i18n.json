@@ -186,6 +186,53 @@
             "confirm_action": "Laden",
             "done": "Demodaten geladen",
             "failed": "Die Demodaten konnten nicht vollständig geladen werden."
+        },
+        "online": {
+            "section": "Online-Konto",
+            "sign_in_title": "Anmelden oder registrieren",
+            "sign_in_subtitle": "Optional: für Übergaben per Link und später für den Sync zwischen Geräten. Deine Daten bleiben auf diesem Gerät.",
+            "signed_in_as": "Angemeldet als {{email}}",
+            "email_unconfirmed": "E-Mail-Adresse noch nicht bestätigt",
+            "resend_confirmation": "Bestätigungsmail erneut senden",
+            "sign_out": "Abmelden",
+            "sign_out_title": "Abmelden?",
+            "sign_out_body": "Du wirst auf diesem Gerät abgemeldet. Deine Daten auf dem Gerät bleiben unverändert.",
+            "delete": "Konto löschen",
+            "delete_title": "Konto endgültig löschen?",
+            "delete_body": "Dein Online-Konto und alle Daten auf dem Server werden gelöscht, auch offene Übergaben. Das lässt sich nicht rückgängig machen. Deine Daten auf diesem Gerät bleiben erhalten. Ein Abo im App Store oder bei Google Play kündigst du dort.",
+            "delete_confirm": "Endgültig löschen",
+            "export_hint": "Deine Daten exportierst du jederzeit als Backup unter „Manuelles Backup“.",
+            "page_title": "Online-Konto",
+            "tab_sign_in": "Anmelden",
+            "tab_register": "Registrieren",
+            "email": "E-Mail-Adresse",
+            "password": "Passwort",
+            "password_repeat": "Passwort wiederholen",
+            "password_too_short": "Mindestens 8 Zeichen",
+            "passwords_differ": "Die Passwörter stimmen nicht überein",
+            "email_invalid": "Bitte eine gültige E-Mail-Adresse eingeben",
+            "forgot_password": "Passwort vergessen?",
+            "submit_sign_in": "Anmelden",
+            "submit_register": "Konto erstellen",
+            "register_hint": "Das Konto ist kostenlos. Deine Daten bleiben auf diesem Gerät, bis du später den Sync einschaltest.",
+            "events": {
+                "signed_in": "Angemeldet",
+                "signed_out": "Abgemeldet",
+                "deleted": "Dein Konto wurde gelöscht",
+                "confirmation_sent": "Wir haben dir eine Bestätigungsmail an {{email}} geschickt",
+                "password_reset_sent": "Wir haben dir einen Link zum Zurücksetzen an {{email}} geschickt"
+            },
+            "errors": {
+                "invalid_credentials": "E-Mail-Adresse oder Passwort ist falsch",
+                "email_not_confirmed": "Bitte bestätige zuerst deine E-Mail-Adresse",
+                "email_taken": "Für diese E-Mail-Adresse gibt es schon ein Konto",
+                "weak_password": "Das Passwort ist zu schwach",
+                "invalid_email": "Die E-Mail-Adresse ist ungültig",
+                "rate_limited": "Zu viele Versuche. Bitte versuche es später noch einmal",
+                "network": "Der Server ist nicht erreichbar. Bitte prüfe deine Internetverbindung",
+                "not_signed_in": "Bitte melde dich erneut an",
+                "unknown": "Das hat nicht geklappt. Bitte versuche es noch einmal"
+            }
         }
     },
     "backup": {

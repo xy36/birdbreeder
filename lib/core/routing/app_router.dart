@@ -5,6 +5,7 @@ import 'package:birdbreeder/features/account/account_page.dart';
 // Referenced by the generated AccountRoute args; the generator does not
 // add imports for types it only sees through a page's constructor.
 import 'package:birdbreeder/features/account/account_section.dart';
+import 'package:birdbreeder/features/account/online/online_sign_in_page.dart';
 import 'package:birdbreeder/features/backup/backup_list_page.dart';
 import 'package:birdbreeder/features/bird_passport/presentation/passport_import_page.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/bird_page.dart';
@@ -78,6 +79,7 @@ class AppRouter extends RootStackRouter {
             AutoRoute(page: FinancesRoute.page, path: 'finances'),
             AutoRoute(page: AccountRoute.page, path: 'account'),
             AutoRoute(page: BackupListRoute.page, path: 'account/backups'),
+            AutoRoute(page: OnlineSignInRoute.page, path: 'account/sign-in'),
             AutoRoute(
               page: PdfHeaderListRoute.page,
               path: 'account/pdf-header',

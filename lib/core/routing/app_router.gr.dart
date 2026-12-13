@@ -726,6 +726,22 @@ class MoreRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [OnlineSignInPage]
+class OnlineSignInRoute extends PageRouteInfo<void> {
+  const OnlineSignInRoute({List<PageRouteInfo>? children})
+      : super(OnlineSignInRoute.name, initialChildren: children);
+
+  static const String name = 'OnlineSignInRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const OnlineSignInPage();
+    },
+  );
+}
+
+/// generated route for
 /// [PassportImportPage]
 class PassportImportRoute extends PageRouteInfo<void> {
   const PassportImportRoute({List<PageRouteInfo>? children})
