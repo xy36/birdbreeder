@@ -1,0 +1,120 @@
+import 'dart:async';
+
+import 'package:birdbreeder/services/account/account_service.dart';
+import 'package:bloc/bloc.dart';
+import 'package:bloc_presentation/bloc_presentation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'online_account_cubit.freezed.dart';
+
+/// What the online-account card and the sign-in page show.
+@freezed
+abstract class OnlineAccountState with _$OnlineAccountState {
+  /// Creates the state.
+  const factory OnlineAccountState({
+    AccountUser? user,
+    @Default(false) bool busy,
+  }) = _OnlineAccountState;
+}
+
+/// One-off messages for the UI, shown by the `OnlineAccountListener` widget.
+@freezed
+sealed class OnlineAccountEvent with _$OnlineAccountEvent {
+  /// A call failed with [error].
+  const factory OnlineAccountEvent.failed(AccountError error) =
+      OnlineAccountFailed;
+
+  /// The account was created; the user must confirm [email] first.
+  const factory OnlineAccountEvent.confirmationSent(String email) =
+      OnlineAccountConfirmationSent;
+
+  /// A password reset link went to [email].
+  const factory OnlineAccountEvent.passwordResetSent(String email) =
+      OnlineAccountPasswordResetSent;
+
+  /// The user is signed in.
+  const factory OnlineAccountEvent.signedIn() = OnlineAccountSignedIn;
+
+  /// The user is signed out.
+  const factory OnlineAccountEvent.signedOut() = OnlineAccountSignedOut;
+
+  /// The account and its server data are gone.
+  const factory OnlineAccountEvent.deleted() = OnlineAccountDeleted;
+}
+
+/// Drives registration, sign-in, sign-out and deletion of the online account.
+class OnlineAccountCubit extends Cubit<OnlineAccountState>
+    with BlocPresentationMixin<OnlineAccountState, OnlineAccountEvent> {
+  /// Creates the cubit and follows the account service's sign-in state.
+  OnlineAccountCubit(this._service)
+      : super(OnlineAccountState(user: _service.current)) {
+    _subscription = _service.changes.listen(
+      (user) => emit(state.copyWith(user: user)),
+    );
+  }
+
+  final AccountService _service;
+  late final StreamSubscription<AccountUser?> _subscription;
+
+  /// Creates an account for [email].
+  Future<void> register(String email, String password) => _run(() async {
+        final user = await _service.register(email: email, password: password);
+        if (user == null) {
+          emitPresentation(OnlineAccountEvent.confirmationSent(email.trim()));
+          return;
+        }
+        emit(state.copyWith(user: user));
+        emitPresentation(const OnlineAccountEvent.signedIn());
+      });
+
+  /// Signs in with [email] and [password].
+  Future<void> signIn(String email, String password) => _run(() async {
+        final user = await _service.signIn(email: email, password: password);
+        emit(state.copyWith(user: user));
+        emitPresentation(const OnlineAccountEvent.signedIn());
+      });
+
+  /// Sends a link to set a new password to [email].
+  Future<void> sendPasswordReset(String email) => _run(() async {
+        await _service.sendPasswordReset(email);
+        emitPresentation(OnlineAccountEvent.passwordResetSent(email.trim()));
+      });
+
+  /// Sends the confirmation mail for [email] again.
+  Future<void> resendConfirmation(String email) => _run(() async {
+        await _service.resendConfirmation(email);
+        emitPresentation(OnlineAccountEvent.confirmationSent(email.trim()));
+      });
+
+  /// Signs out on this device; local data stays.
+  Future<void> signOut() => _run(() async {
+        await _service.signOut();
+        emit(state.copyWith(user: null));
+        emitPresentation(const OnlineAccountEvent.signedOut());
+      });
+
+  /// Deletes the account with all of its server data.
+  Future<void> deleteAccount() => _run(() async {
+        await _service.deleteAccount();
+        emit(state.copyWith(user: null));
+        emitPresentation(const OnlineAccountEvent.deleted());
+      });
+
+  Future<void> _run(Future<void> Function() call) async {
+    if (state.busy) return;
+    emit(state.copyWith(busy: true));
+    try {
+      await call();
+    } on AccountException catch (error) {
+      emitPresentation(OnlineAccountEvent.failed(error.error));
+    } finally {
+      if (!isClosed) emit(state.copyWith(busy: false));
+    }
+  }
+
+  @override
+  Future<void> close() async {
+    await _subscription.cancel();
+    return super.close();
+  }
+}

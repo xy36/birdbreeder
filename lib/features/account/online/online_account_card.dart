@@ -1,0 +1,174 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:birdbreeder/common_imports.dart';
+import 'package:birdbreeder/core/routing/app_router.dart';
+import 'package:birdbreeder/features/account/online/online_account_cubit.dart';
+import 'package:birdbreeder/features/account/online/online_account_listener.dart';
+import 'package:birdbreeder/features/account/widgets/account_ui.dart';
+import 'package:birdbreeder/services/account/account_service.dart';
+import 'package:birdbreeder/services/injection.dart';
+import 'package:birdbreeder/shared/icons.dart';
+
+/// The "Online account" block of the account page.
+///
+/// Renders nothing in builds without a server, so local-only users never see
+/// it (B-13).
+class OnlineAccountSection extends StatelessWidget {
+  /// Creates the section.
+  const OnlineAccountSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    if (!s1.isRegistered<AccountService>()) return const SizedBox.shrink();
+    return BlocProvider(
+      create: (_) => OnlineAccountCubit(s1<AccountService>()),
+      child: OnlineAccountListener(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 16),
+            AccountSectionLabel(
+              icon: AppIcons.cloud,
+              label: context.tr.account.online.section,
+            ),
+            const OnlineAccountCard(),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Sign-in entry when signed out; account actions when signed in.
+class OnlineAccountCard extends StatelessWidget {
+  /// Creates the card; needs an [OnlineAccountCubit] above it.
+  const OnlineAccountCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final tr = context.tr.account.online;
+    final state = context.watch<OnlineAccountCubit>().state;
+    final user = state.user;
+    if (user == null) {
+      return AccountCard(
+        child: AccountRow(
+          badge: const AccountIconBadge(icon: AppIcons.onlineAccount),
+          title: tr.sign_in_title,
+          subtitle: Text(tr.sign_in_subtitle),
+          trailing: const Icon(AppIcons.chevronRight),
+          onTap: () => context.router.push(const OnlineSignInRoute()),
+        ),
+      );
+    }
+    return AccountCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AccountRow(
+            badge: const AccountIconBadge(icon: AppIcons.onlineAccount),
+            title: tr.signed_in_as(Email: user.email),
+            subtitle: user.emailConfirmed
+                ? null
+                : Text(
+                    tr.email_unconfirmed,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+            trailing: state.busy
+                ? const SizedBox.square(
+                    dimension: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : null,
+            showDivider: true,
+          ),
+          if (!user.emailConfirmed)
+            AccountRow(
+              badge: const AccountIconBadge(icon: AppIcons.email),
+              title: tr.resend_confirmation,
+              onTap: state.busy
+                  ? null
+                  : () => context
+                      .read<OnlineAccountCubit>()
+                      .resendConfirmation(user.email),
+              showDivider: true,
+            ),
+          AccountRow(
+            badge: const AccountIconBadge(icon: AppIcons.signOut),
+            title: tr.sign_out,
+            onTap: state.busy ? null : () => _confirmSignOut(context),
+            showDivider: true,
+          ),
+          AccountRow(
+            badge: AccountIconBadge(
+              icon: AppIcons.deleteOutline,
+              foreground: Theme.of(context).colorScheme.error,
+            ),
+            title: tr.delete,
+            onTap: state.busy ? null : () => _confirmDelete(context),
+          ),
+          AccountInfoStrip(text: tr.export_hint),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _confirmSignOut(BuildContext context) async {
+    final tr = context.tr;
+    final cubit = context.read<OnlineAccountCubit>();
+    final confirmed = await _confirm(
+      context,
+      title: tr.account.online.sign_out_title,
+      body: tr.account.online.sign_out_body,
+      action: tr.account.online.sign_out,
+    );
+    if (confirmed) await cubit.signOut();
+  }
+
+  Future<void> _confirmDelete(BuildContext context) async {
+    final tr = context.tr;
+    final cubit = context.read<OnlineAccountCubit>();
+    final confirmed = await _confirm(
+      context,
+      title: tr.account.online.delete_title,
+      body: tr.account.online.delete_body,
+      action: tr.account.online.delete_confirm,
+      destructive: true,
+    );
+    if (confirmed) await cubit.deleteAccount();
+  }
+
+  static Future<bool> _confirm(
+    BuildContext context, {
+    required String title,
+    required String body,
+    required String action,
+    bool destructive = false,
+  }) async {
+    final scheme = Theme.of(context).colorScheme;
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(title),
+        content: Text(body),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(dialogContext.tr.common.cancel),
+          ),
+          FilledButton(
+            style: destructive
+                ? FilledButton.styleFrom(
+                    backgroundColor: scheme.error,
+                    foregroundColor: scheme.onError,
+                  )
+                : null,
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(action),
+          ),
+        ],
+      ),
+    );
+    return result ?? false;
+  }
+}

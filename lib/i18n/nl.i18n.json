@@ -186,6 +186,53 @@
             "confirm_action": "Laden",
             "done": "Demogegevens geladen",
             "failed": "De demogegevens konden niet volledig worden geladen."
+        },
+        "online": {
+            "section": "Online account",
+            "sign_in_title": "Inloggen of registreren",
+            "sign_in_subtitle": "Optioneel: voor overdrachten via een link en later voor synchronisatie tussen apparaten. Je gegevens blijven op dit apparaat.",
+            "signed_in_as": "Ingelogd als {{email}}",
+            "email_unconfirmed": "E-mailadres nog niet bevestigd",
+            "resend_confirmation": "Bevestigingsmail opnieuw sturen",
+            "sign_out": "Uitloggen",
+            "sign_out_title": "Uitloggen?",
+            "sign_out_body": "Je wordt op dit apparaat uitgelogd. Je gegevens op het apparaat blijven ongewijzigd.",
+            "delete": "Account verwijderen",
+            "delete_title": "Account definitief verwijderen?",
+            "delete_body": "Je online account en alle gegevens op de server worden verwijderd, ook open overdrachten. Dit kan niet ongedaan worden gemaakt. Je gegevens op dit apparaat blijven bewaard. Een abonnement via de App Store of Google Play zeg je daar op.",
+            "delete_confirm": "Definitief verwijderen",
+            "export_hint": "Je kunt je gegevens altijd als back-up exporteren onder ‘Handmatige back-up’.",
+            "page_title": "Online account",
+            "tab_sign_in": "Inloggen",
+            "tab_register": "Registreren",
+            "email": "E-mailadres",
+            "password": "Wachtwoord",
+            "password_repeat": "Wachtwoord herhalen",
+            "password_too_short": "Minstens 8 tekens",
+            "passwords_differ": "De wachtwoorden komen niet overeen",
+            "email_invalid": "Voer een geldig e-mailadres in",
+            "forgot_password": "Wachtwoord vergeten?",
+            "submit_sign_in": "Inloggen",
+            "submit_register": "Account aanmaken",
+            "register_hint": "Het account is gratis. Je gegevens blijven op dit apparaat tot je later synchronisatie inschakelt.",
+            "events": {
+                "signed_in": "Ingelogd",
+                "signed_out": "Uitgelogd",
+                "deleted": "Je account is verwijderd",
+                "confirmation_sent": "We hebben een bevestigingsmail gestuurd naar {{email}}",
+                "password_reset_sent": "We hebben een herstellink gestuurd naar {{email}}"
+            },
+            "errors": {
+                "invalid_credentials": "E-mailadres of wachtwoord is onjuist",
+                "email_not_confirmed": "Bevestig eerst je e-mailadres",
+                "email_taken": "Er bestaat al een account met dit e-mailadres",
+                "weak_password": "Het wachtwoord is te zwak",
+                "invalid_email": "Het e-mailadres is ongeldig",
+                "rate_limited": "Te veel pogingen. Probeer het later opnieuw",
+                "network": "De server is niet bereikbaar. Controleer je internetverbinding",
+                "not_signed_in": "Log opnieuw in",
+                "unknown": "Dat is niet gelukt. Probeer het opnieuw"
+            }
         }
     },
     "backup": {

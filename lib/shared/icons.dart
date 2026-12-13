@@ -121,6 +121,8 @@ abstract final class AppIcons {
   static const IconData checkCircle = _Phosphor.checkCircle;
   static const IconData circle = _PhosphorFill.circle;
   static const IconData cloud = _Phosphor.cloud;
+  static const IconData onlineAccount = _Phosphor.userCircle;
+  static const IconData signOut = _Phosphor.arrowSquareOut;
   static const IconData cloudDone = _Phosphor.cloudCheck;
   static const IconData cloudSync = _Phosphor.arrowsClockwise;
   static const IconData folder = _Phosphor.folder;

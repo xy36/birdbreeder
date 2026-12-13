@@ -186,6 +186,53 @@
             "confirm_action": "Carica",
             "done": "Dati demo caricati",
             "failed": "Non è stato possibile caricare tutti i dati demo."
+        },
+        "online": {
+            "section": "Account online",
+            "sign_in_title": "Accedi o registrati",
+            "sign_in_subtitle": "Facoltativo: per i trasferimenti tramite link e, più avanti, per la sincronizzazione tra dispositivi. I tuoi dati restano su questo dispositivo.",
+            "signed_in_as": "Accesso come {{email}}",
+            "email_unconfirmed": "Indirizzo e-mail non ancora confermato",
+            "resend_confirmation": "Invia di nuovo l’e-mail di conferma",
+            "sign_out": "Esci",
+            "sign_out_title": "Uscire?",
+            "sign_out_body": "Verrai disconnesso su questo dispositivo. I dati sul dispositivo restano invariati.",
+            "delete": "Elimina account",
+            "delete_title": "Eliminare definitivamente l’account?",
+            "delete_body": "Il tuo account online e tutti i dati sul server verranno eliminati, compresi i trasferimenti aperti. L’operazione è irreversibile. I dati su questo dispositivo restano. Un abbonamento App Store o Google Play si disdice nello store.",
+            "delete_confirm": "Elimina definitivamente",
+            "export_hint": "Puoi esportare i tuoi dati in qualsiasi momento come backup in «Backup manuale».",
+            "page_title": "Account online",
+            "tab_sign_in": "Accedi",
+            "tab_register": "Registrati",
+            "email": "Indirizzo e-mail",
+            "password": "Password",
+            "password_repeat": "Ripeti la password",
+            "password_too_short": "Almeno 8 caratteri",
+            "passwords_differ": "Le password non coincidono",
+            "email_invalid": "Inserisci un indirizzo e-mail valido",
+            "forgot_password": "Password dimenticata?",
+            "submit_sign_in": "Accedi",
+            "submit_register": "Crea account",
+            "register_hint": "L’account è gratuito. I tuoi dati restano su questo dispositivo finché non attivi la sincronizzazione.",
+            "events": {
+                "signed_in": "Accesso effettuato",
+                "signed_out": "Disconnesso",
+                "deleted": "Il tuo account è stato eliminato",
+                "confirmation_sent": "Abbiamo inviato un’e-mail di conferma a {{email}}",
+                "password_reset_sent": "Abbiamo inviato un link di ripristino a {{email}}"
+            },
+            "errors": {
+                "invalid_credentials": "Indirizzo e-mail o password errati",
+                "email_not_confirmed": "Conferma prima il tuo indirizzo e-mail",
+                "email_taken": "Esiste già un account con questo indirizzo e-mail",
+                "weak_password": "La password è troppo debole",
+                "invalid_email": "L’indirizzo e-mail non è valido",
+                "rate_limited": "Troppi tentativi. Riprova più tardi",
+                "network": "Il server non è raggiungibile. Controlla la connessione a internet",
+                "not_signed_in": "Accedi di nuovo",
+                "unknown": "Non ha funzionato. Riprova"
+            }
         }
     },
     "backup": {

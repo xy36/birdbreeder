@@ -54,6 +54,14 @@ Jedes Paket kommt erst in der Phase dazu, die es braucht.
     ausstehende Änderungen, „Jetzt synchronisieren“).
   - Abo-Karte (Stufe, Nutzung „37 / 50 aktive Vögel“, verwalten).
   - „Meine Übergaben“, Abmelden, Konto löschen, Datenexport.
+  - Stand 13.12.2026 (Paket 3.3, erster Teil): Karte „Online-Konto“ mit
+    Anmelden/Registrieren per E-Mail, Bestätigungsmail erneut senden,
+    Passwort vergessen, Abmelden und Konto löschen. Sie erscheint nur in
+    Builds mit `SUPABASE_URL` und `SUPABASE_PUBLISHABLE_KEY`
+    (`--dart-define`). Datenexport ist das vorhandene manuelle Backup. Noch
+    offen: der dritte Onboarding-Weg, „Abmelden mit Auswahl“ (B-18) und der
+    Verknüpfen-Dialog; sie brauchen den Sync (Phase 4). Apple und Google
+    kommen mit Paket 3.2.
 - **Anmelden:** E-Mail/Passwort, „Mit Apple anmelden“, „Mit Google anmelden“.
   Registrieren, Passwort vergessen, Bestätigungsmail erneut senden.
 - **Verknüpfen-Dialog** nach dem ersten Login (Kapitel 03), mit Fortschritt für
