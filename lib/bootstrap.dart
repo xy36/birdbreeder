@@ -4,12 +4,14 @@ import 'dart:developer';
 import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
+import 'package:birdbreeder/services/fonts/bundled_fonts.dart';
 import 'package:birdbreeder/services/images/image_reference_resolver.dart';
 import 'package:birdbreeder/services/images/image_store.dart';
 import 'package:birdbreeder/services/initialization_service.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/locale/locale_service.dart';
 import 'package:birdbreeder/services/logging_service.dart';
+import 'package:birdbreeder/services/platform/app_platform.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
@@ -50,6 +52,7 @@ String _short(Object? state) {
 
 Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   WidgetsFlutterBinding.ensureInitialized();
+  BundledFonts.configure();
 
   // Applies the persisted language choice, falling back to the device language
   // and keeping up with system language changes while the app runs.
@@ -65,7 +68,9 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   // Initialize the Dependency Injection (local mode only)
   await initializeDependencyInjection();
 
-  unawaited(_maybeAutoSnapshot());
+  // Snapshots and image blobs live in the documents folder, which the
+  // browser does not have; the web app keeps its data on the server instead.
+  if (!AppPlatform.isWeb) unawaited(_maybeAutoSnapshot());
 
   Bloc.observer = AppBlocObserver();
 

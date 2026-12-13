@@ -115,6 +115,9 @@ flutter:
     # built-in fonts encode with strict latin1 and throw on anything outside
     # it — a "€" or a smart quote in a note would abort the export.
     - assets/fonts/
+    # Inter, Fraunces and Noto Sans Symbols (OFL 1.1) for the theme. Bundled
+    # so the app never fetches fonts from Google at runtime (B-81).
+    - assets/fonts/google/
 
   # Phosphor icons (MIT), drawn through AppIcons in lib/shared/icons.dart.
   fonts:
