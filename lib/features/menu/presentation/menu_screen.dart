@@ -16,17 +16,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 /// The app shell: the current page plus the primary navigation.
 ///
 /// Phones get a bottom [NavigationBar]; wider screens get a
-/// [NavigationRail] and a centred content column, so lists and forms do
-/// not stretch across a tablet.
+/// [NavigationRail]. How the page itself is laid out beside it is up to
+/// [child], see `MasterDetailFrame`.
 class MenuScreen extends StatefulWidget {
   const MenuScreen({
     required this.child,
     super.key,
   });
   final Widget child;
-
-  /// Widest the page content may grow on large screens.
-  static const maxContentWidth = 840.0;
 
   @override
   State<MenuScreen> createState() => _MenuScreenState();
@@ -119,9 +116,17 @@ class _MenuScreenState extends State<MenuScreen> {
                     groupAlignment: -0.85,
                     leading: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Text(
-                        context.tr.app.title,
-                        style: Theme.of(context).textTheme.titleSmall,
+                      // The rail is only as wide as its destinations; the
+                      // full name would be clipped at the default size.
+                      child: SizedBox(
+                        width: 72,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            context.tr.app.title,
+                            style: Theme.of(context).textTheme.titleSmall,
+                          ),
+                        ),
                       ),
                     ),
                     destinations: [
@@ -137,15 +142,7 @@ class _MenuScreenState extends State<MenuScreen> {
               ),
               const VerticalDivider(width: 1),
               Expanded(
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: MenuScreen.maxContentWidth,
-                    ),
-                    child: KeyedSubtree(key: _contentKey, child: widget.child),
-                  ),
-                ),
+                child: KeyedSubtree(key: _contentKey, child: widget.child),
               ),
             ],
           ),

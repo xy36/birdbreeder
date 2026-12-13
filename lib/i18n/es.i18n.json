@@ -1270,6 +1270,10 @@
         "more": {
             "title": "Más",
             "description": "Contactos, datos maestros y ajustes"
+        },
+        "detail_pane": {
+            "title": "Nada seleccionado",
+            "message": "Selecciona una entrada a la izquierda para ver sus detalles."
         }
     },
     "error": {

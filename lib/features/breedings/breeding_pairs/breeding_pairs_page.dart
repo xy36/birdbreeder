@@ -14,6 +14,7 @@ import 'package:birdbreeder/features/export/domain/columns/breeding_pair_export_
 import 'package:birdbreeder/features/export/domain/export_request.dart';
 import 'package:birdbreeder/features/export/presentation/cubit/export_cubit.dart';
 import 'package:birdbreeder/features/export/presentation/export_sheet.dart';
+import 'package:birdbreeder/features/menu/presentation/master_detail/master_pane.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/models/breeding/brood_status.dart';
@@ -88,8 +89,10 @@ class _BreedingPairsPageState extends State<BreedingPairsPage> {
                         IconButton(
                           icon: const Icon(AppIcons.stats),
                           tooltip: tr.stats.open,
-                          onPressed: () =>
-                              context.router.push(const BreedingStatsRoute()),
+                          onPressed: () => openDetail<void>(
+                            context,
+                            const BreedingStatsRoute(),
+                          ),
                         ),
                         IconButton(
                           icon: const Icon(AppIcons.export),
@@ -147,7 +150,8 @@ class _BreedingPairsPageState extends State<BreedingPairsPage> {
                             group: groups[i],
                             selectedYear: _selectedYear,
                             onTapPair: (p) async {
-                              await context.router.push(
+                              await openDetail<void>(
+                                context,
                                 BreedingPairDetailsRoute(
                                   breedingPairId: p.id,
                                 ),

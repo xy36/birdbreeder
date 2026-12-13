@@ -1182,6 +1182,8 @@ class _TranslationsMenuEn extends TranslationsMenuDe {
   late final _TranslationsMenuHomeEn home = _TranslationsMenuHomeEn._(_root);
   @override
   late final _TranslationsMenuMoreEn more = _TranslationsMenuMoreEn._(_root);
+  @override
+  late final _TranslationsMenuDetailPaneEn detail_pane = _TranslationsMenuDetailPaneEn._(_root);
 }
 
 // Path: error
@@ -3622,6 +3624,21 @@ class _TranslationsMenuMoreEn extends TranslationsMenuMoreDe {
   String get title => 'More';
   @override
   String get description => 'Contacts, master data and settings';
+}
+
+// Path: menu.detail_pane
+class _TranslationsMenuDetailPaneEn extends TranslationsMenuDetailPaneDe {
+  _TranslationsMenuDetailPaneEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Nothing selected';
+  @override
+  String get message => 'Select an entry on the left to see its details.';
 }
 
 // Path: dialog.discard_changes

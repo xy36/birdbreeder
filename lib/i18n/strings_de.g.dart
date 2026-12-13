@@ -1336,6 +1336,7 @@ class TranslationsMenuDe {
 
   late final TranslationsMenuHomeDe home = TranslationsMenuHomeDe.internal(_root);
   late final TranslationsMenuMoreDe more = TranslationsMenuMoreDe.internal(_root);
+  late final TranslationsMenuDetailPaneDe detail_pane = TranslationsMenuDetailPaneDe.internal(_root);
 }
 
 // Path: error
@@ -4032,6 +4033,21 @@ class TranslationsMenuMoreDe {
 
   /// de: 'Kontakte, Stammdaten und Einstellungen'
   String get description => 'Kontakte, Stammdaten und Einstellungen';
+}
+
+// Path: menu.detail_pane
+class TranslationsMenuDetailPaneDe {
+  TranslationsMenuDetailPaneDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Nichts ausgewählt'
+  String get title => 'Nichts ausgewählt';
+
+  /// de: 'Wähle links einen Eintrag aus, um die Details zu sehen.'
+  String get message => 'Wähle links einen Eintrag aus, um die Details zu sehen.';
 }
 
 // Path: dialog.discard_changes
