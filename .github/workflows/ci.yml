@@ -93,13 +93,16 @@ jobs:
           channel: stable
           cache: true
 
-      # The sync prototype against the running server (gate G1: K2, K3, K5).
+      # The sync prototype against the running server (gate G1: K2, K3, K5)
+      # and the comparison of the Drift and server schemas (B-60).
       # The local keys are the CLI's public development defaults.
       - name: Sync tests against Supabase
         run: |
           flutter pub get
-          eval "$(supabase status -o env | grep -E '^(API_URL|ANON_KEY)=')"
+          eval "$(supabase status -o env \
+            | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=')"
           SUPABASE_URL="$API_URL" SUPABASE_ANON_KEY="$ANON_KEY" \
+            SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY" \
             flutter test --tags supabase --no-pub
 
   # Deploys the web app to Cloudflare Pages once the checks pass (B-86):

@@ -62,6 +62,15 @@ tool/schema_check/            CI-Vergleich Drift ↔ Postgres (B-60)
 
 ## Datenbankschema
 
+Umgesetzt in `supabase/migrations/` (Paket 3.1, Stand 13.12.2026): alle zwölf
+fachlichen Tabellen, `profiles`, `plan_limits`, `devices`, `app_config`,
+`subscription_events`, `rate_limits`, `storage_cleanup`, dazu
+`get_my_workspace`, `workspace_usage`, `check_rate_limit` und
+`enforce_bird_quota`. Noch offen: `enforce_image_quota` (siehe unten), die
+Übergaben (3.4) und die Zeitpläne. Der Test
+`test/services/sync/schema_parity_test.dart` vergleicht Drift und Server bei
+jedem Pull Request (B-60).
+
 ### Verwaltungstabellen
 
 ```sql
@@ -96,7 +105,8 @@ plan_limits (
   max_active_birds    int,                     -- null = unbegrenzt
   max_images_per_bird int not null
 )
--- free: 10/1 · sync_s: X/1 · sync_m: Y/5 · sync_l: null/10 (B-03, B-21)
+-- free: 10/1 · sync_s: 50/3 · sync_m: 200/5 · sync_l: null/10 (B-09, B-21)
+-- internal: null/null für Support und Tests, wird nie verkauft
 
 devices (
   id uuid primary key, user_id uuid references auth.users on delete cascade,
@@ -182,7 +192,10 @@ und verlassen sich auf RLS. Beides wird mit pgTAP getestet.
   `over_limit_since` bzw. setzt es zurück. Die Pause selbst setzt der tägliche
   Job (14 Tage Kulanz, B-08).
 - `enforce_image_quota` auf `bird_images`: Lehnt Bilder über dem Bild-Limit ab
-  (B-21, zweite Sicherung zu B-23).
+  (B-21, zweite Sicherung zu B-23). **Noch nicht gebaut:** Ein Fehler in
+  `sync_push` würde den ganzen Push abbrechen und die Outbox blockieren;
+  stilles Verwerfen ließe Gerät und Server auseinanderlaufen. Entscheidung
+  offen, bis die App B-23 umsetzt (Phase 4).
 - `on_auth_user_created` auf `auth.users`: Legt `profiles` an.
 
 ## Zeitpläne (`pg_cron`, B-65)
