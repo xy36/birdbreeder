@@ -1,9 +1,11 @@
 import 'package:birdbreeder/services/database/app_database.dart';
+import 'package:drift/drift.dart' hide isNull;
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'generated/schema.dart';
 import 'generated/schema_v5.dart' as v5;
+import 'generated/schema_v8.dart' as v8;
 
 /// Verifies that the Drift schema migrations produce the expected schema and
 /// keep existing data intact.
@@ -107,6 +109,44 @@ void main() {
     expect(bird.ringnumber, 'DE-123-24');
     expect(bird.isExternal, isFalse);
     expect(bird.originBirdId, isNull);
+  });
+
+  test('a v8 pedigree survives v9 and takes the new origin fields', () async {
+    final schema = await verifier.schemaAt(8);
+    final old = v8.DatabaseAtV8(schema.newConnection());
+    await old.customStatement(
+      'INSERT INTO birds (id, ringnumber, father, mother) VALUES '
+      "('child0000000001', 'DE-1-26', 'father000000001', 'mother000000001'), "
+      "('father000000001', 'DE-2-25', NULL, NULL), "
+      "('mother000000001', 'DE-3-25', NULL, NULL)",
+    );
+    await old.close();
+
+    final db = AppDatabase.forTesting(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 9);
+
+    await (db.update(db.birds)..where((b) => b.id.equals('father000000001')))
+        .write(
+      const BirdsCompanion(
+        isExternal: Value(true),
+        originBirdId: Value('seller-father'),
+        originWorkspaceId: Value('seller-workspace'),
+        originBreeder: Value('Erika Muster'),
+      ),
+    );
+
+    final birds = {
+      for (final b in await db.select(db.birds).get()) b.id: b,
+    };
+    expect(birds['child0000000001']!.father, 'father000000001');
+    expect(birds['child0000000001']!.mother, 'mother000000001');
+    expect(birds['child0000000001']!.isExternal, isFalse);
+    final father = birds['father000000001']!;
+    expect(father.isExternal, isTrue);
+    expect(father.originBirdId, 'seller-father');
+    expect(father.originWorkspaceId, 'seller-workspace');
+    expect(father.originBreeder, 'Erika Muster');
   });
 
   // Restoring a backup writes its raw SQLite file over the live database, so
