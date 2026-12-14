@@ -82,6 +82,11 @@ Jedes Paket kommt erst in der Phase dazu, die es braucht.
     mit aktiven Vögeln gegen das Limit, über dem Limit mit dem Tag, an dem
     der Sync pausiert, und bei Pause mit dem Weg zurück. Der Sync zeigt
     „Pausiert“ und versucht es ohne Backoff bei der nächsten Änderung neu.
+  - Stand 14.12.2026 (Paket 4.6): Eine angenommene Übergabe importiert die
+    App wie bisher (B-39a). Der Import schreibt über die Repositories, also
+    merkt der Sync jede Zeile vor und lädt sie zwei Sekunden später hoch,
+    die Fotos folgen über den Bild-Sync. Abnahme gegen Supabase: Handy nimmt
+    an, das Tablet hat Vogel, 14 Ahnen und Foto nach einer Sync-Runde.
 - **Anmelden:** E-Mail/Passwort, „Mit Apple anmelden“, „Mit Google anmelden“.
   Registrieren, Passwort vergessen, Bestätigungsmail erneut senden.
 - **Verknüpfen-Dialog** nach dem ersten Login (Kapitel 03), mit Fortschritt für
