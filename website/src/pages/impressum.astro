@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { operator } from '../lib/legal';
+---
+<Base title="Impressum – Birdbreeder" description="Angaben gemäß § 5 DDG">
+  <h1>Impressum</h1>
+  {operator ? (
+    <>
+      <p>Angaben gemäß § 5 DDG</p>
+      <p>{operator.name}<br />{operator.street}<br />{operator.city}</p>
+      <p>E-Mail: <a href={`mailto:${operator.email}`}>{operator.email}</a></p>
+      {operator.vatId && <p>Umsatzsteuer-ID: {operator.vatId}</p>}
+      <p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: {operator.name}, Anschrift wie oben.</p>
+    </>
+  ) : (
+    <p class="notice">Testversion. Die Angaben zum Anbieter folgen vor dem Start.</p>
+  )}
+</Base>

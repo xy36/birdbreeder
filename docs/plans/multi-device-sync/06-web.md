@@ -38,6 +38,25 @@ Der Webauftritt besteht aus zwei Teilen (B-41):
    - **App installieren:** Store-Badges.
 4. Abgelaufene/widerrufene Codes bekommen eine freundliche Fehlerseite.
 
+Stand 14.12.2026 (Paket 3.6): umgesetzt in `website/`. Die Seite läuft als
+Cloudflare-Pages-Funktion neben der statischen Astro-Seite (kein SSR-Adapter
+nötig). Abweichungen vom Entwurf oben:
+
+- Das Vorschaubild hat eine feste Adresse `/t/<code>/preview.jpg`; die
+  Funktion holt bei jedem Abruf einen frischen signierten Link. Messenger laden
+  das Bild oft später, als ein signierter Link gültig ist.
+- „Als Datei herunterladen“ ist ein Formular (`POST /t/<code>/download`). Ein
+  normaler Link würde von Link-Vorschauen und Crawlern abgerufen und den Code
+  verbrauchen.
+- „In der App öffnen“ nutzt das App-Schema `birdbreeder://t/<code>`. Ein Tipp
+  auf einen Link derselben Seite öffnet unter iOS keine App; der Universal
+  Link wirkt beim Tipp auf den geteilten Link in WhatsApp und Co., bevor die
+  Seite erscheint. Schema und Universal Links registriert die App mit 3.7.
+- Die Funktion gibt die Adresse des Besuchers an `transfer-public` weiter,
+  damit das Rate-Limit pro Besucher zählt und nicht für alle gemeinsam.
+- Rechtliches: Datenschutz als Entwurf, Impressum aus Build-Variablen. Ein
+  Produktions-Build bricht ohne Impressumsangaben ab.
+
 ### Deep-Link-Dateien
 
 - `/.well-known/apple-app-site-association`: Pfade `/t/*`, `/auth/*`.

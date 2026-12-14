@@ -191,3 +191,72 @@ jobs:
             --commit-hash="$GITHUB_SHA" | tee deploy.log
           url=$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' deploy.log | tail -1)
           echo "Web app deployed: $url" >> "$GITHUB_STEP_SUMMARY"
+
+  website:
+    name: Website
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: website
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PAGES_PROJECT: birdbreeder-website
+      # Public settings as repository variables; none of them is a secret.
+      PUBLIC_SITE_URL: ${{ vars.WEBSITE_URL }}
+      PUBLIC_APP_URL: ${{ vars.WEB_APP_URL }}
+      APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+      ANDROID_CERT_SHA256: ${{ vars.ANDROID_CERT_SHA256 }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Type check
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy to Cloudflare Pages (test)
+        if: >-
+          env.CLOUDFLARE_API_TOKEN != ''
+          && (github.event_name != 'pull_request'
+          || github.event.pull_request.head.repo.full_name == github.repository)
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          # Settings the transfer page reads at runtime (functions/).
+          {
+            echo 'name = "'"$PAGES_PROJECT"'"'
+            echo 'pages_build_output_dir = "dist"'
+            echo 'compatibility_date = "2026-12-01"'
+            echo '[vars]'
+            echo "SUPABASE_URL = \"$SUPABASE_URL\""
+            echo "SUPABASE_PUBLISHABLE_KEY = \"$SUPABASE_PUBLISHABLE_KEY\""
+            echo "PUBLIC_APP_URL = \"$PUBLIC_APP_URL\""
+          } > wrangler.toml
+          if ! npx wrangler pages project list | grep -q "$PAGES_PROJECT"; then
+            npx wrangler pages project create "$PAGES_PROJECT" \
+              --production-branch=main
+          fi
+          npx wrangler pages deploy \
+            --branch="$BRANCH" \
+            --commit-hash="$GITHUB_SHA" | tee deploy.log
+          url=$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' deploy.log | tail -1)
+          echo "Website deployed: $url" >> "$GITHUB_STEP_SUMMARY"

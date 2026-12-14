@@ -1,0 +1,56 @@
+---
+/** The frame around every page of the website. */
+import { isProduction } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: 'de' | 'en';
+}
+const { title, description, lang = 'de' } = Astro.props;
+const other = lang === 'de' ? { href: '/en/', label: 'English' } : { href: '/', label: 'Deutsch' };
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {!isProduction && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.png" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href={lang === 'de' ? '/' : '/en/'}>Birdbreeder</a>
+      <a href={other.href} hreflang={lang === 'de' ? 'en' : 'de'}>{other.label}</a>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <a href="/impressum/">{lang === 'de' ? 'Impressum' : 'Imprint'}</a>
+      <a href="/datenschutz/">{lang === 'de' ? 'Datenschutz' : 'Privacy'}</a>
+    </footer>
+  </body>
+</html>
+<style is:global>
+  :root { color-scheme: light dark; --bg: #f6f4ee; --card: #fff; --ink: #1d2a22; --soft: #56645b; --accent: #2f6b4f; --line: #dfe3dc; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121713; --card: #1b231d; --ink: #e8efe9; --soft: #a5b3a9; --accent: #7cc39c; --line: #2c3830; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header, main, footer { max-width: 60rem; margin: 0 auto; padding: 1rem 1.25rem; }
+  header, footer { display: flex; gap: 1.25rem; align-items: center; justify-content: space-between; }
+  footer { justify-content: flex-start; color: var(--soft); border-top: 1px solid var(--line); margin-top: 3rem; }
+  a { color: var(--accent); }
+  .brand { font-weight: 800; font-size: 1.2rem; text-decoration: none; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 2rem 0 1rem; }
+  h2 { font-size: 1.5rem; margin: 2.5rem 0 .75rem; }
+  .lead { font-size: 1.2rem; color: var(--soft); max-width: 40rem; }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.25rem; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 32px rgba(0,0,0,.08); }
+  .card h3 { margin: 0 0 .25rem; }
+  .button { display: inline-block; padding: .75rem 1.25rem; border-radius: 12px; background: var(--accent); color: var(--card); font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 40%, transparent); }
+  .notice { border-left: 4px solid var(--accent); padding: .5rem 1rem; background: var(--card); }
+</style>

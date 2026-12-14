@@ -1,0 +1,33 @@
+---
+/** The start page body, shared by the German and English page. */
+import { home } from '../lib/home';
+import { appUrl, stores } from '../lib/site';
+
+interface Props { lang: 'de' | 'en' }
+const t = home[Astro.props.lang];
+const storeLinks = [
+  [stores.apple, 'App Store'],
+  [stores.google, 'Google Play'],
+].filter(([url]) => url);
+---
+<h1>{t.headline}</h1>
+<p class="lead">{t.description}</p>
+<p>
+  {appUrl && <a class="button" href={appUrl}>{t.open}</a>}
+  {storeLinks.map(([url, name]) => <a class="button" href={url}>{name}</a>)}
+</p>
+{storeLinks.length === 0 && <p>{t.soon}</p>}
+
+<h2>{t.featuresTitle}</h2>
+<div class="grid">
+  {t.features.map(([title, text]) => (
+    <section class="card"><h3>{title}</h3><p>{text}</p></section>
+  ))}
+</div>
+
+<h2>{t.modesTitle}</h2>
+<div class="grid">
+  {t.modes.map(([title, text]) => (
+    <section class="card"><h3>{title}</h3><p>{text}</p></section>
+  ))}
+</div>
