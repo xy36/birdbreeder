@@ -2629,6 +2629,8 @@ class TranslationsAccountOnlineDe {
       TranslationsAccountOnlineSyncDe.internal(_root);
   late final TranslationsAccountOnlineLinkDe link =
       TranslationsAccountOnlineLinkDe.internal(_root);
+  late final TranslationsAccountOnlinePlanDe plan =
+      TranslationsAccountOnlinePlanDe.internal(_root);
 }
 
 // Path: backup.external
@@ -6144,6 +6146,9 @@ class TranslationsAccountOnlineSyncDe {
 
   /// de: 'Einschalten'
   String get turn_on => 'Einschalten';
+
+  /// de: 'Pausiert: zu viele aktive Vögel für deinen Tarif'
+  String get paused => 'Pausiert: zu viele aktive Vögel für deinen Tarif';
 }
 
 // Path: account.online.link
@@ -6210,6 +6215,36 @@ class TranslationsAccountOnlineLinkDe {
 
   /// de: 'Fertig'
   String get close => 'Fertig';
+}
+
+// Path: account.online.plan
+class TranslationsAccountOnlinePlanDe {
+  TranslationsAccountOnlinePlanDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Tarif: {{plan}}'
+  String title({required Object Plan}) => 'Tarif: ${Plan}';
+
+  /// de: '{{count}} von {{max}} aktiven Vögeln'
+  String active_of({required Object Count, required Object Max}) =>
+      '${Count} von ${Max} aktiven Vögeln';
+
+  /// de: '{{count}} aktive Vögel'
+  String active_unlimited({required Object Count}) => '${Count} aktive Vögel';
+
+  /// de: 'Über dem Limit. Der Sync pausiert am {{date}}, wenn der Bestand bis dahin nicht wieder ins Limit passt.'
+  String over_limit({required Object Date}) =>
+      'Über dem Limit. Der Sync pausiert am ${Date}, wenn der Bestand bis dahin nicht wieder ins Limit passt.';
+
+  /// de: 'Sync pausiert. Verkaufe oder entferne Vögel oder wechsle den Tarif. Auf diesem Gerät arbeitest du normal weiter.'
+  String get paused =>
+      'Sync pausiert. Verkaufe oder entferne Vögel oder wechsle den Tarif. Auf diesem Gerät arbeitest du normal weiter.';
+
+  late final TranslationsAccountOnlinePlanNamesDe names =
+      TranslationsAccountOnlinePlanNamesDe.internal(_root);
 }
 
 // Path: backup.cloud.choose_folder_dialog
@@ -7253,4 +7288,28 @@ class TranslationsDocumentsTypesSaleReceiptDe {
 
   /// de: 'abgabebeleg'
   String get file_name => 'abgabebeleg';
+}
+
+// Path: account.online.plan.names
+class TranslationsAccountOnlinePlanNamesDe {
+  TranslationsAccountOnlinePlanNamesDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Gratis'
+  String get free => 'Gratis';
+
+  /// de: 'Abo S'
+  String get s => 'Abo S';
+
+  /// de: 'Abo M'
+  String get m => 'Abo M';
+
+  /// de: 'Abo L'
+  String get l => 'Abo L';
+
+  /// de: 'Intern'
+  String get internal => 'Intern';
 }

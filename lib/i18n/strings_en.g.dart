@@ -2356,6 +2356,9 @@ class _TranslationsAccountOnlineEn extends TranslationsAccountOnlineDe {
   @override
   late final _TranslationsAccountOnlineLinkEn link =
       _TranslationsAccountOnlineLinkEn._(_root);
+  @override
+  late final _TranslationsAccountOnlinePlanEn plan =
+      _TranslationsAccountOnlinePlanEn._(_root);
 }
 
 // Path: backup.external
@@ -5510,6 +5513,8 @@ class _TranslationsAccountOnlineSyncEn extends TranslationsAccountOnlineSyncDe {
   String get sync_now => 'Sync now';
   @override
   String get turn_on => 'Turn on';
+  @override
+  String get paused => 'Paused: too many active birds for your plan';
 }
 
 // Path: account.online.link
@@ -5562,6 +5567,33 @@ class _TranslationsAccountOnlineLinkEn extends TranslationsAccountOnlineLinkDe {
   String get retry => 'Try again';
   @override
   String get close => 'Done';
+}
+
+// Path: account.online.plan
+class _TranslationsAccountOnlinePlanEn extends TranslationsAccountOnlinePlanDe {
+  _TranslationsAccountOnlinePlanEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String title({required Object Plan}) => 'Plan: ${Plan}';
+  @override
+  String active_of({required Object Count, required Object Max}) =>
+      '${Count} of ${Max} active birds';
+  @override
+  String active_unlimited({required Object Count}) => '${Count} active birds';
+  @override
+  String over_limit({required Object Date}) =>
+      'Over the limit. Sync pauses on ${Date} unless your stock is back within the limit by then.';
+  @override
+  String get paused =>
+      'Sync paused. Sell or remove birds or change your plan. You keep working on this device as usual.';
+  @override
+  late final _TranslationsAccountOnlinePlanNamesEn names =
+      _TranslationsAccountOnlinePlanNamesEn._(_root);
 }
 
 // Path: backup.cloud.choose_folder_dialog
@@ -6498,4 +6530,26 @@ class _TranslationsDocumentsTypesSaleReceiptEn
   String get description => 'Receipt for a sale or transfer';
   @override
   String get file_name => 'transfer_receipt';
+}
+
+// Path: account.online.plan.names
+class _TranslationsAccountOnlinePlanNamesEn
+    extends TranslationsAccountOnlinePlanNamesDe {
+  _TranslationsAccountOnlinePlanNamesEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get free => 'Free';
+  @override
+  String get s => 'Plan S';
+  @override
+  String get m => 'Plan M';
+  @override
+  String get l => 'Plan L';
+  @override
+  String get internal => 'Internal';
 }

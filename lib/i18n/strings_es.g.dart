@@ -2364,6 +2364,9 @@ class _TranslationsAccountOnlineEs extends TranslationsAccountOnlineDe {
   @override
   late final _TranslationsAccountOnlineLinkEs link =
       _TranslationsAccountOnlineLinkEs._(_root);
+  @override
+  late final _TranslationsAccountOnlinePlanEs plan =
+      _TranslationsAccountOnlinePlanEs._(_root);
 }
 
 // Path: backup.external
@@ -5528,6 +5531,8 @@ class _TranslationsAccountOnlineSyncEs extends TranslationsAccountOnlineSyncDe {
   String get sync_now => 'Sincronizar ahora';
   @override
   String get turn_on => 'Activar';
+  @override
+  String get paused => 'En pausa: demasiadas aves activas para tu plan';
 }
 
 // Path: account.online.link
@@ -5580,6 +5585,33 @@ class _TranslationsAccountOnlineLinkEs extends TranslationsAccountOnlineLinkDe {
   String get retry => 'Reintentar';
   @override
   String get close => 'Listo';
+}
+
+// Path: account.online.plan
+class _TranslationsAccountOnlinePlanEs extends TranslationsAccountOnlinePlanDe {
+  _TranslationsAccountOnlinePlanEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String title({required Object Plan}) => 'Plan: ${Plan}';
+  @override
+  String active_of({required Object Count, required Object Max}) =>
+      '${Count} de ${Max} aves activas';
+  @override
+  String active_unlimited({required Object Count}) => '${Count} aves activas';
+  @override
+  String over_limit({required Object Date}) =>
+      'Por encima del límite. La sincronización se pausa el ${Date} si tu plantel no vuelve al límite antes.';
+  @override
+  String get paused =>
+      'Sincronización en pausa. Vende o elimina aves o cambia de plan. En este dispositivo sigues trabajando con normalidad.';
+  @override
+  late final _TranslationsAccountOnlinePlanNamesEs names =
+      _TranslationsAccountOnlinePlanNamesEs._(_root);
 }
 
 // Path: backup.cloud.choose_folder_dialog
@@ -6522,4 +6554,26 @@ class _TranslationsDocumentsTypesSaleReceiptEs
   String get description => 'Recibo de venta o cesión';
   @override
   String get file_name => 'recibo_cesion';
+}
+
+// Path: account.online.plan.names
+class _TranslationsAccountOnlinePlanNamesEs
+    extends TranslationsAccountOnlinePlanNamesDe {
+  _TranslationsAccountOnlinePlanNamesEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get free => 'Gratis';
+  @override
+  String get s => 'Plan S';
+  @override
+  String get m => 'Plan M';
+  @override
+  String get l => 'Plan L';
+  @override
+  String get internal => 'Interno';
 }

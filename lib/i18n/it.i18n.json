@@ -250,7 +250,8 @@
                 "failed": "Server non raggiungibile, nuovo tentativo alle {{time}}",
                 "sign_in_required": "Accedi di nuovo",
                 "sync_now": "Sincronizza ora",
-                "turn_on": "Attiva"
+                "turn_on": "Attiva",
+                "paused": "In pausa: troppi uccelli attivi per il tuo piano"
             },
             "link": {
                 "title": "Attiva sincronizzazione",
@@ -269,6 +270,20 @@
                 "failed": "Non ha funzionato. Controlla la connessione internet e riprova.",
                 "retry": "Riprova",
                 "close": "Fatto"
+            },
+            "plan": {
+                "title": "Piano: {{plan}}",
+                "active_of": "{{count}} di {{max}} uccelli attivi",
+                "active_unlimited": "{{count}} uccelli attivi",
+                "over_limit": "Oltre il limite. La sincronizzazione si interrompe il {{date}} se l’allevamento non rientra nel limite entro allora.",
+                "paused": "Sincronizzazione in pausa. Vendi o rimuovi uccelli o cambia piano. Su questo dispositivo continui a lavorare normalmente.",
+                "names": {
+                    "free": "Gratis",
+                    "s": "Piano S",
+                    "m": "Piano M",
+                    "l": "Piano L",
+                    "internal": "Interno"
+                }
             }
         }
     },

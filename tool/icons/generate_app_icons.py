@@ -156,6 +156,7 @@ MAPPING = {
     'cloud': 'cloud',
     'cloudDone': 'cloudCheck',
     'cloudOff': 'cloudSlash',
+    'planUsage': 'bird',
     'cloudSync': 'arrowsClockwise',
     'folder': 'folder',
     'folderOpen': 'folderOpen',

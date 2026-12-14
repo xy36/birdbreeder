@@ -250,7 +250,8 @@
                 "failed": "Server niet bereikbaar, nieuwe poging om {{time}}",
                 "sign_in_required": "Meld je opnieuw aan",
                 "sync_now": "Nu synchroniseren",
-                "turn_on": "Inschakelen"
+                "turn_on": "Inschakelen",
+                "paused": "Gepauzeerd: te veel actieve vogels voor je abonnement"
             },
             "link": {
                 "title": "Synchronisatie inschakelen",
@@ -269,6 +270,20 @@
                 "failed": "Dat is niet gelukt. Controleer je internetverbinding en probeer het opnieuw.",
                 "retry": "Opnieuw proberen",
                 "close": "Klaar"
+            },
+            "plan": {
+                "title": "Abonnement: {{plan}}",
+                "active_of": "{{count}} van {{max}} actieve vogels",
+                "active_unlimited": "{{count}} actieve vogels",
+                "over_limit": "Boven de limiet. De synchronisatie pauzeert op {{date}} als je bestand dan niet weer binnen de limiet valt.",
+                "paused": "Synchronisatie gepauzeerd. Verkoop of verwijder vogels of kies een ander abonnement. Op dit apparaat werk je gewoon verder.",
+                "names": {
+                    "free": "Gratis",
+                    "s": "Abonnement S",
+                    "m": "Abonnement M",
+                    "l": "Abonnement L",
+                    "internal": "Intern"
+                }
             }
         }
     },

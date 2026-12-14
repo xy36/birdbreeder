@@ -250,7 +250,8 @@
                 "failed": "Servidor no disponible, nuevo intento a las {{time}}",
                 "sign_in_required": "Vuelve a iniciar sesión",
                 "sync_now": "Sincronizar ahora",
-                "turn_on": "Activar"
+                "turn_on": "Activar",
+                "paused": "En pausa: demasiadas aves activas para tu plan"
             },
             "link": {
                 "title": "Activar sincronización",
@@ -269,6 +270,20 @@
                 "failed": "No ha funcionado. Comprueba tu conexión a internet e inténtalo de nuevo.",
                 "retry": "Reintentar",
                 "close": "Listo"
+            },
+            "plan": {
+                "title": "Plan: {{plan}}",
+                "active_of": "{{count}} de {{max}} aves activas",
+                "active_unlimited": "{{count}} aves activas",
+                "over_limit": "Por encima del límite. La sincronización se pausa el {{date}} si tu plantel no vuelve al límite antes.",
+                "paused": "Sincronización en pausa. Vende o elimina aves o cambia de plan. En este dispositivo sigues trabajando con normalidad.",
+                "names": {
+                    "free": "Gratis",
+                    "s": "Plan S",
+                    "m": "Plan M",
+                    "l": "Plan L",
+                    "internal": "Interno"
+                }
             }
         }
     },

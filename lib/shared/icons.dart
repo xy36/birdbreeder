@@ -119,6 +119,7 @@ abstract final class AppIcons {
   static const IconData cloud = _Phosphor.cloud;
   static const IconData cloudDone = _Phosphor.cloudCheck;
   static const IconData cloudOff = _Phosphor.cloudSlash;
+  static const IconData planUsage = _Phosphor.bird;
   static const IconData cloudSync = _Phosphor.arrowsClockwise;
   static const IconData folder = _Phosphor.folder;
   static const IconData folderOpen = _Phosphor.folderOpen;
