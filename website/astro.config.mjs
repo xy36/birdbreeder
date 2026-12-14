@@ -6,7 +6,8 @@ import { defineConfig } from 'astro/config';
  * `/t/<code>`, a Cloudflare Pages Function in `functions/` (B-43).
  */
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL ?? 'http://localhost:4321',
+  // Unset repository variables arrive as empty strings.
+  site: process.env.PUBLIC_SITE_URL || 'http://localhost:4321',
   output: 'static',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
