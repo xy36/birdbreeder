@@ -245,6 +245,17 @@ MAPPING = {
     'healthVaccination': 'syringe',
     'healthIllness': 'thermometer',
     'healthCare': 'sparkle',
+    'menuPassportImport': 'package',
+    'menuTrash': 'trash',
+    'passportHandOver': 'identificationCard',
+    'transfers': 'arrowsLeftRight',
+    'transferAccept': 'package',
+    'copyCode': 'copy',
+    'share': 'export',
+    'birdExternal': 'package',
+    'onlineAccount': 'userCircle',
+    'viewTable': 'table',
+    'qrScan': 'qrCode',
 }
 
 # Navigation destinations get a two-layer glyph when selected.

@@ -2030,6 +2030,10 @@ class TranslationsTransferDe {
       TranslationsTransferEventsDe.internal(_root);
   late final TranslationsTransferErrorsDe errors =
       TranslationsTransferErrorsDe.internal(_root);
+  late final TranslationsTransferScanDe scan =
+      TranslationsTransferScanDe.internal(_root);
+  late final TranslationsTransferLinkDe link =
+      TranslationsTransferLinkDe.internal(_root);
 }
 
 // Path: finances.categories
@@ -5794,6 +5798,16 @@ class TranslationsTransferAcceptDe {
 
   /// de: 'Annehmen und importieren'
   String get action => 'Annehmen und importieren';
+
+  /// de: 'QR-Code scannen'
+  String get scan => 'QR-Code scannen';
+
+  /// de: 'Melde dich mit deinem Konto an, um die Übergabe anzunehmen. Ohne Konto kannst du den Vogel auf der Übergabe-Seite als Datei herunterladen.'
+  String get sign_in_hint =>
+      'Melde dich mit deinem Konto an, um die Übergabe anzunehmen. Ohne Konto kannst du den Vogel auf der Übergabe-Seite als Datei herunterladen.';
+
+  /// de: 'Anmelden'
+  String get sign_in => 'Anmelden';
 }
 
 // Path: transfer.events
@@ -5846,6 +5860,41 @@ class TranslationsTransferErrorsDe {
 
   /// de: 'Das hat nicht geklappt. Bitte versuche es noch einmal'
   String get unknown => 'Das hat nicht geklappt. Bitte versuche es noch einmal';
+}
+
+// Path: transfer.scan
+class TranslationsTransferScanDe {
+  TranslationsTransferScanDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'QR-Code scannen'
+  String get title => 'QR-Code scannen';
+
+  /// de: 'Halte die Kamera auf den QR-Code der Übergabe.'
+  String get hint => 'Halte die Kamera auf den QR-Code der Übergabe.';
+
+  /// de: 'Das ist kein Übergabe-Code.'
+  String get not_a_transfer => 'Das ist kein Übergabe-Code.';
+
+  /// de: 'Kein Zugriff auf die Kamera. Erlaube ihn in den Einstellungen oder gib den Code ein.'
+  String get no_camera =>
+      'Kein Zugriff auf die Kamera. Erlaube ihn in den Einstellungen oder gib den Code ein.';
+}
+
+// Path: transfer.link
+class TranslationsTransferLinkDe {
+  TranslationsTransferLinkDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Übergaben per Code brauchen ein Online-Konto. Lade den Vogel auf der Übergabe-Seite als Datei herunter.'
+  String get no_account =>
+      'Übergaben per Code brauchen ein Online-Konto. Lade den Vogel auf der Übergabe-Seite als Datei herunter.';
 }
 
 // Path: finances.categories.filters

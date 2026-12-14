@@ -1842,6 +1842,12 @@ class _TranslationsTransferEn extends TranslationsTransferDe {
   @override
   late final _TranslationsTransferErrorsEn errors =
       _TranslationsTransferErrorsEn._(_root);
+  @override
+  late final _TranslationsTransferScanEn scan =
+      _TranslationsTransferScanEn._(_root);
+  @override
+  late final _TranslationsTransferLinkEn link =
+      _TranslationsTransferLinkEn._(_root);
 }
 
 // Path: finances.categories
@@ -5196,6 +5202,13 @@ class _TranslationsTransferAcceptEn extends TranslationsTransferAcceptDe {
   String get share_profile => 'Send my name and breeder number to the seller';
   @override
   String get action => 'Accept and import';
+  @override
+  String get scan => 'Scan QR code';
+  @override
+  String get sign_in_hint =>
+      'Sign in with your account to accept the transfer. Without an account you can download the bird as a file on the transfer page.';
+  @override
+  String get sign_in => 'Sign in';
 }
 
 // Path: transfer.events
@@ -5241,6 +5254,40 @@ class _TranslationsTransferErrorsEn extends TranslationsTransferErrorsDe {
       'The server cannot be reached. Please check your internet connection';
   @override
   String get unknown => 'That did not work. Please try again';
+}
+
+// Path: transfer.scan
+class _TranslationsTransferScanEn extends TranslationsTransferScanDe {
+  _TranslationsTransferScanEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Scan QR code';
+  @override
+  String get hint => 'Point the camera at the transfer QR code.';
+  @override
+  String get not_a_transfer => 'This is not a transfer code.';
+  @override
+  String get no_camera =>
+      'No access to the camera. Allow it in the settings or enter the code.';
+}
+
+// Path: transfer.link
+class _TranslationsTransferLinkEn extends TranslationsTransferLinkDe {
+  _TranslationsTransferLinkEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get no_account =>
+      'Transfers by code need an online account. Download the bird as a file on the transfer page.';
 }
 
 // Path: finances.categories.filters

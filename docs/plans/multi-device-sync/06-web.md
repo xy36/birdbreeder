@@ -64,6 +64,27 @@ nötig). Abweichungen vom Entwurf oben:
 - Beide werden mit dem richtigen Content-Type und ohne Weiterleitung
   ausgeliefert.
 
+Stand 14.12.2026 (Paket 3.7): Die App öffnet „Übergabe annehmen“ mit
+ausgefülltem Code für `birdbreeder://t/<code>` und, als verifizierter Link,
+für `https://<domain>/t/<code>`. Angenommen wird erst nach Bestätigung, weil
+dabei auf Wunsch Name und Züchternummer an den Verkäufer gehen (B-38c). In der
+Web-App führt `app.<domain>/transfer/<code>` auf dieselbe Seite. Der QR-Code
+lässt sich in der App scannen; fremde QR-Codes und Links anderer Hosts werden
+abgelehnt.
+
+Damit die Links in den Store-Builds wirken, braucht der Build:
+
+- `--dart-define=BIRDBREEDER_WEB_URL=https://<domain>`: die App erkennt
+  Links dieser Seite und teilt sie statt nur des Codes.
+- Umgebungsvariable `BIRDBREEDER_WEB_HOST=<domain>` (Android): Host im
+  verifizierten App-Link. Ohne sie zeigt der Filter auf einen reservierten
+  Namen, der nie aufgelöst wird.
+- iOS: Capability „Associated Domains“ für die App-ID im Apple-Developer-Konto
+  und den Eintrag `applinks:<domain>` in `Runner.entitlements`. Noch nicht im
+  Repository, weil ein Eintrag ohne passendes Provisioning-Profil den
+  Codemagic-Build bricht. Bis dahin öffnet unter iOS nur das App-Schema die
+  App; der Link auf die Webseite öffnet die Übergabe-Seite im Browser.
+
 ## Web-App `app.<domain>`
 
 ### Funktionsumfang (B-46)

@@ -1846,6 +1846,12 @@ class _TranslationsTransferEs extends TranslationsTransferDe {
   @override
   late final _TranslationsTransferErrorsEs errors =
       _TranslationsTransferErrorsEs._(_root);
+  @override
+  late final _TranslationsTransferScanEs scan =
+      _TranslationsTransferScanEs._(_root);
+  @override
+  late final _TranslationsTransferLinkEs link =
+      _TranslationsTransferLinkEs._(_root);
 }
 
 // Path: finances.categories
@@ -5213,6 +5219,13 @@ class _TranslationsTransferAcceptEs extends TranslationsTransferAcceptDe {
       'Enviar mi nombre y número de criador al vendedor';
   @override
   String get action => 'Aceptar e importar';
+  @override
+  String get scan => 'Escanear código QR';
+  @override
+  String get sign_in_hint =>
+      'Inicia sesión con tu cuenta para aceptar la transferencia. Sin cuenta puedes descargar el ave como archivo en la página de la transferencia.';
+  @override
+  String get sign_in => 'Iniciar sesión';
 }
 
 // Path: transfer.events
@@ -5258,6 +5271,40 @@ class _TranslationsTransferErrorsEs extends TranslationsTransferErrorsDe {
       'No se puede acceder al servidor. Comprueba tu conexión a internet';
   @override
   String get unknown => 'No ha funcionado. Inténtalo de nuevo';
+}
+
+// Path: transfer.scan
+class _TranslationsTransferScanEs extends TranslationsTransferScanDe {
+  _TranslationsTransferScanEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Escanear código QR';
+  @override
+  String get hint => 'Apunta la cámara al código QR de la transferencia.';
+  @override
+  String get not_a_transfer => 'Esto no es un código de transferencia.';
+  @override
+  String get no_camera =>
+      'Sin acceso a la cámara. Permítelo en los ajustes o introduce el código.';
+}
+
+// Path: transfer.link
+class _TranslationsTransferLinkEs extends TranslationsTransferLinkDe {
+  _TranslationsTransferLinkEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get no_account =>
+      'Las transferencias por código necesitan una cuenta en línea. Descarga el ave como archivo en la página de la transferencia.';
 }
 
 // Path: finances.categories.filters

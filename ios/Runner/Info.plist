@@ -99,5 +99,18 @@
 		</array>
 		<key>UIViewControllerBasedStatusBarAppearance</key>
 		<false/>
-	</dict>
+		<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.xy36.birdbreeder.transfer</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>birdbreeder</string>
+			</array>
+		</dict>
+	</array>
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
+</dict>
 </plist>

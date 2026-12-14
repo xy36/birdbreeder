@@ -52,6 +52,11 @@ android {
         targetSdkVersion flutter.targetSdkVersion
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
+        // Host of the website for verified app links to /t/<code> (package 3.7).
+        // Unset, the filter points at a reserved name that never resolves.
+        manifestPlaceholders += [
+            webHost: System.getenv("BIRDBREEDER_WEB_HOST") ?: "birdbreeder.invalid"
+        ]
     }
 
     signingConfigs {

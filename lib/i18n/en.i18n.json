@@ -1915,7 +1915,10 @@
             "code_hint": "e.g. ABCDE-FGHJK",
             "code_invalid": "The code has 10 characters",
             "share_profile": "Send my name and breeder number to the seller",
-            "action": "Accept and import"
+            "action": "Accept and import",
+            "scan": "Scan QR code",
+            "sign_in_hint": "Sign in with your account to accept the transfer. Without an account you can download the bird as a file on the transfer page.",
+            "sign_in": "Sign in"
         },
         "events": {
             "created": "Transfer created",
@@ -1930,6 +1933,15 @@
             "not_signed_in": "Please sign in again",
             "network": "The server cannot be reached. Please check your internet connection",
             "unknown": "That did not work. Please try again"
+        },
+        "scan": {
+            "title": "Scan QR code",
+            "hint": "Point the camera at the transfer QR code.",
+            "not_a_transfer": "This is not a transfer code.",
+            "no_camera": "No access to the camera. Allow it in the settings or enter the code."
+        },
+        "link": {
+            "no_account": "Transfers by code need an online account. Download the bird as a file on the transfer page."
         }
     }
 }

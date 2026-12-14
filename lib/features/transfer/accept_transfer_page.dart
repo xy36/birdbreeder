@@ -1,40 +1,64 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/contact_extension.dart';
+import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/transfer/my_transfers_page.dart';
 import 'package:birdbreeder/features/transfer/transfers_cubit.dart';
 import 'package:birdbreeder/features/transfer/transfers_listener.dart';
+import 'package:birdbreeder/services/account/account_service.dart';
+import 'package:birdbreeder/services/injection.dart';
+import 'package:birdbreeder/services/platform/app_platform.dart';
+import 'package:birdbreeder/services/transfer/transfer_links.dart';
 import 'package:birdbreeder/services/transfer/transfer_service.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
+import 'package:birdbreeder/shared/icons.dart';
 
-/// Characters a transfer code may contain; the server never issues others.
-final _codePattern = RegExp(r'^[A-HJKMNP-TV-Z2-9]{10}$');
+export 'package:birdbreeder/services/transfer/transfer_links.dart'
+    show normalizeTransferCode;
 
-/// [input] without spaces and dashes, upper case.
-String normalizeTransferCode(String input) =>
-    input.toUpperCase().replaceAll(RegExp(r'[\s-]'), '');
-
-/// Enter a transfer code, accept it and open the import preview.
+/// Enter or scan a transfer code, accept it and open the import preview.
+///
+/// Opened from a link or QR code (package 3.7) the [code] is filled in; the
+/// buyer still confirms, because accepting shares their details (B-38c).
 @RoutePage()
 class AcceptTransferPage extends StatelessWidget {
   /// Creates the page.
-  const AcceptTransferPage({super.key});
+  const AcceptTransferPage({@PathParam('code') this.code, super.key});
+
+  /// A code from a link, already checked.
+  final String? code;
 
   @override
   Widget build(BuildContext context) => BlocProvider(
         create: (_) => createTransfersCubit(),
-        child: TransfersListener(child: const AcceptTransferView()),
+        child: TransfersListener(child: AcceptTransferView(code: code)),
       );
 }
 
 /// The form, separate from [AcceptTransferPage] so tests can provide the
 /// cubit.
 class AcceptTransferView extends StatefulWidget {
-  /// Creates the view; [profile] replaces the own breeder's details in tests.
-  const AcceptTransferView({this.profile, super.key});
+  /// Creates the view; [profile], [signedIn] and [canScan] replace the real
+  /// values in tests.
+  const AcceptTransferView({
+    this.code,
+    this.profile,
+    this.signedIn,
+    this.canScan,
+    super.key,
+  });
+
+  /// The code to fill in.
+  final String? code;
 
   /// What the buyer shares with the seller (B-38c).
   final BuyerProfile? Function()? profile;
+
+  /// Whether an account is signed in; read from the account service if null.
+  final bool? signedIn;
+
+  /// Whether the camera scanner is offered; phones only if null.
+  final bool? canScan;
 
   @override
   State<AcceptTransferView> createState() => _AcceptTransferViewState();
@@ -42,8 +66,31 @@ class AcceptTransferView extends StatefulWidget {
 
 class _AcceptTransferViewState extends State<AcceptTransferView> {
   final _formKey = GlobalKey<FormState>();
-  final _code = TextEditingController();
+  late final _code = TextEditingController(
+    text: widget.code == null ? '' : formatTransferCode(widget.code!),
+  );
   bool _shareProfile = true;
+
+  bool get _signedIn =>
+      widget.signedIn ??
+      (s1.isRegistered<AccountService>() &&
+          s1<AccountService>().current != null);
+
+  bool get _canScan =>
+      widget.canScan ?? (AppPlatform.isAndroid || AppPlatform.isIOS);
+
+  Future<void> _signIn() async {
+    await context.router.push(const OnlineSignInRoute());
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _scan() async {
+    final code = await context.router.push<String>(
+      const TransferCodeScannerRoute(),
+    );
+    if (code == null || !mounted) return;
+    setState(() => _code.text = formatTransferCode(code));
+  }
 
   @override
   void dispose() {
@@ -96,6 +143,14 @@ class _AcceptTransferViewState extends State<AcceptTransferView> {
             child: ListView(
               padding: const EdgeInsets.all(24),
               children: [
+                if (!_signedIn) ...[
+                  _SignInHint(
+                    text: tr.sign_in_hint,
+                    action: tr.sign_in,
+                    onSignIn: _signIn,
+                  ),
+                  const SizedBox(height: 16),
+                ],
                 TextFormField(
                   controller: _code,
                   decoration: InputDecoration(
@@ -108,10 +163,16 @@ class _AcceptTransferViewState extends State<AcceptTransferView> {
                   textInputAction: TextInputAction.done,
                   onFieldSubmitted: (_) => _submit(),
                   validator: (value) =>
-                      _codePattern.hasMatch(normalizeTransferCode(value ?? ''))
-                          ? null
-                          : tr.code_invalid,
+                      isTransferCode(value ?? '') ? null : tr.code_invalid,
                 ),
+                if (_canScan) ...[
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    onPressed: busy ? null : _scan,
+                    icon: const Icon(AppIcons.qrScan),
+                    label: Text(tr.scan),
+                  ),
+                ],
                 const SizedBox(height: 12),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
@@ -121,7 +182,7 @@ class _AcceptTransferViewState extends State<AcceptTransferView> {
                 ),
                 const SizedBox(height: 24),
                 FilledButton(
-                  onPressed: busy ? null : _submit,
+                  onPressed: busy || !_signedIn ? null : _submit,
                   child: busy
                       ? const SizedBox.square(
                           dimension: 20,
@@ -136,4 +197,36 @@ class _AcceptTransferViewState extends State<AcceptTransferView> {
       ),
     );
   }
+}
+
+/// Explains that accepting needs an account and offers to sign in.
+class _SignInHint extends StatelessWidget {
+  const _SignInHint({
+    required this.text,
+    required this.action,
+    required this.onSignIn,
+  });
+
+  final String text;
+  final String action;
+  final VoidCallback onSignIn;
+
+  @override
+  Widget build(BuildContext context) => Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(text),
+              const SizedBox(height: 12),
+              FilledButton.tonalIcon(
+                onPressed: onSignIn,
+                icon: const Icon(AppIcons.onlineAccount),
+                label: Text(action),
+              ),
+            ],
+          ),
+        ),
+      );
 }
