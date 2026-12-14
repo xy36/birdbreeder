@@ -1,11 +1,17 @@
 import 'dart:developer' as developer;
 
+import 'package:birdbreeder/models/bird/entity/bird.dart';
+import 'package:birdbreeder/models/contact/entity/contact.dart';
+import 'package:birdbreeder/models/finance/entity/finance.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/account/supabase_account_service.dart';
 import 'package:birdbreeder/services/server/server_config.dart';
 import 'package:birdbreeder/services/transfer/supabase_transfer_service.dart';
+import 'package:birdbreeder/services/transfer/transfer_auto_reconcile.dart';
+import 'package:birdbreeder/services/transfer/transfer_reconciler.dart';
 import 'package:birdbreeder/services/transfer/transfer_service.dart';
 import 'package:birdbreeder/services/workspace/workspace_service.dart';
+import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
 import 'package:get_it/get_it.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -36,6 +42,23 @@ Future<void> registerCloud(GetIt locator, ServerConfig config) async {
           client,
           () => locator<WorkspaceService>().id(),
         ),
+      )
+      ..registerSingleton<TransferReconciler>(
+        TransferReconciler(
+          transfers: locator<TransferService>(),
+          birds: locator<ICrudRepository<Bird>>(),
+          contacts: locator<ICrudRepository<Contact>>(),
+          finances: locator<ICrudRepository<Finance>>(),
+        ),
+      )
+      ..registerSingleton<TransferAutoReconcile>(
+        TransferAutoReconcile(
+          account: locator<AccountService>(),
+          reconciler: locator<TransferReconciler>(),
+        )..start(),
+        // A backup restore resets the locator; the old trigger must stop
+        // before it writes into the replaced database.
+        dispose: (trigger) => trigger.dispose(),
       );
   } on Object catch (error, stackTrace) {
     developer.log(

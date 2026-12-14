@@ -66,8 +66,16 @@ class TransferReconciler {
   /// Local bookings.
   final ICrudRepository<Finance> finances;
 
+  Future<int>? _running;
+
   /// Handles all pending acceptances and returns how many were handled.
-  Future<int> run() async {
+  ///
+  /// A call while a run is in progress joins it instead of starting another,
+  /// so the start-up trigger and "My transfers" cannot book twice.
+  Future<int> run() =>
+      _running ??= _runOnce().whenComplete(() => _running = null);
+
+  Future<int> _runOnce() async {
     final pending = (await transfers.outgoing()).where(
       (t) => t.status == TransferStatus.accepted && t.sellerAckAt == null,
     );

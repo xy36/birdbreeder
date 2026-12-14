@@ -4,30 +4,18 @@ import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/transfer/transfer_texts.dart';
 import 'package:birdbreeder/features/transfer/transfers_cubit.dart';
 import 'package:birdbreeder/features/transfer/transfers_listener.dart';
-import 'package:birdbreeder/models/bird/entity/bird.dart';
-import 'package:birdbreeder/models/contact/entity/contact.dart';
-import 'package:birdbreeder/models/finance/entity/finance.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/server/contracts/server_transfer.dart';
 import 'package:birdbreeder/services/transfer/transfer_reconciler.dart';
 import 'package:birdbreeder/services/transfer/transfer_service.dart';
 import 'package:birdbreeder/shared/icons.dart';
-import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
 
 /// Creates a [TransfersCubit] wired to the server and the local data.
-TransfersCubit createTransfersCubit() {
-  final service = s1<TransferService>();
-  return TransfersCubit(
-    service,
-    reconciler: TransferReconciler(
-      transfers: service,
-      birds: s1<ICrudRepository<Bird>>(),
-      contacts: s1<ICrudRepository<Contact>>(),
-      finances: s1<ICrudRepository<Finance>>(),
-    ),
-  );
-}
+TransfersCubit createTransfersCubit() => TransfersCubit(
+      s1<TransferService>(),
+      reconciler: s1<TransferReconciler>(),
+    );
 
 /// The seller's open and accepted transfers and the buyer's received ones.
 @RoutePage()
