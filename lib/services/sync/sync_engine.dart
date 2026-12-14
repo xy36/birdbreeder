@@ -1,10 +1,11 @@
 /// The own sync (B-15a): outbox, push and pull for one Bestand.
 ///
 /// Started in Phase 0 as a prototype for gate G1; since package 4.1 it covers
-/// every synchronized table and runs under the `SyncController`.
+/// every synchronized table and runs under the `SyncCubit`.
 library;
 
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:birdbreeder/services/database/app_database.dart';
 import 'package:birdbreeder/services/sync/hlc.dart';
@@ -164,7 +165,12 @@ class SyncEngine {
   }
 
   /// Sends the outbox in batches and empties it.
-  Future<void> push() async {
+  ///
+  /// [onProgress] hears after every batch how many changes are sent of how
+  /// many were waiting when the push began.
+  Future<void> push({void Function(int sent, int total)? onProgress}) async {
+    final total = onProgress == null ? 0 : await pending();
+    var sent = 0;
     while (true) {
       final rows = await db.customSelect(
         'SELECT * FROM sync_outbox ORDER BY seq LIMIT ?',
@@ -176,6 +182,22 @@ class SyncEngine {
         'DELETE FROM sync_outbox WHERE seq <= ?',
         [rows.last.data['seq']],
       );
+      sent += rows.length;
+      onProgress?.call(min(sent, total), total);
+    }
+  }
+
+  /// Forgets everything this device knew about the sync: what waits to be
+  /// sent, the field stamps and how far it has pulled.
+  ///
+  /// For a device that leaves its Bestand or takes over another one.
+  static Future<void> forget(AppDatabase db) async {
+    for (final table in ['sync_outbox', 'sync_field_ts', 'sync_state']) {
+      final exists = await db.customSelect(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
+        variables: [Variable(table)],
+      ).getSingleOrNull();
+      if (exists != null) await db.customStatement('DELETE FROM $table');
     }
   }
 

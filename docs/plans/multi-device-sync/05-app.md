@@ -62,6 +62,15 @@ Jedes Paket kommt erst in der Phase dazu, die es braucht.
     offen: der dritte Onboarding-Weg, „Abmelden mit Auswahl“ (B-18) und der
     Verknüpfen-Dialog; sie brauchen den Sync (Phase 4). Apple und Google
     kommen mit Paket 3.2.
+  - Stand 14.12.2026 (Paket 4.2): Verknüpfen-Seite (Zeile „Sync“ →
+    „Einschalten“) mit Fortschritt; erstes Gerät lädt hoch (vorher Backup,
+    Kontingent-Prüfung B-06), weiteres Gerät übernimmt den Bestand (B-17), ein
+    leerer Server-Bestand nimmt die lokalen Daten auf. Abmelden fragt bei
+    verknüpften Geräten „Daten behalten“ oder „Vom Gerät entfernen“ (B-18,
+    im Web immer entfernen); behaltene Daten bekommen eine neue
+    Bestands-ID, damit ein anderes Konto sie verknüpfen kann. Onboarding hat
+    den Weg „Mit Konto anmelden“ (B-26). Noch offen: Bilder hochladen (4.3)
+    und die Bereinigung mehrerer eigener Kontakte nach dem Sync (B-27, 4.10).
 - **Anmelden:** E-Mail/Passwort, „Mit Apple anmelden“, „Mit Google anmelden“.
   Registrieren, Passwort vergessen, Bestätigungsmail erneut senden.
 - **Verknüpfen-Dialog** nach dem ersten Login (Kapitel 03), mit Fortschritt für

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as developer;
 
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:bloc/bloc.dart';
@@ -42,18 +43,24 @@ sealed class OnlineAccountEvent with _$OnlineAccountEvent {
   const factory OnlineAccountEvent.deleted() = OnlineAccountDeleted;
 }
 
+/// Separates the local data from the account before signing out (B-18):
+/// keeps it as a Bestand of its own, or with [removeData] empties the device.
+typedef LeaveAccount = Future<void> Function({required bool removeData});
+
 /// Drives registration, sign-in, sign-out and deletion of the online account.
 class OnlineAccountCubit extends Cubit<OnlineAccountState>
     with BlocPresentationMixin<OnlineAccountState, OnlineAccountEvent> {
   /// Creates the cubit and follows the account service's sign-in state.
-  OnlineAccountCubit(this._service)
-      : super(OnlineAccountState(user: _service.current)) {
+  OnlineAccountCubit(this._service, {LeaveAccount? leave})
+      : _leave = leave,
+        super(OnlineAccountState(user: _service.current)) {
     _subscription = _service.changes.listen(
       (user) => emit(state.copyWith(user: user)),
     );
   }
 
   final AccountService _service;
+  final LeaveAccount? _leave;
   late final StreamSubscription<AccountUser?> _subscription;
 
   /// Creates an account for [email].
@@ -86,8 +93,10 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
         emitPresentation(OnlineAccountEvent.confirmationSent(email.trim()));
       });
 
-  /// Signs out on this device; local data stays.
-  Future<void> signOut() => _run(() async {
+  /// Signs out on this device. The local data stays as a Bestand of its own,
+  /// or with [removeData] it is removed from the device (B-18).
+  Future<void> signOut({bool removeData = false}) => _run(() async {
+        await _leave?.call(removeData: removeData);
         await _service.signOut();
         emit(state.copyWith(user: null));
         emitPresentation(const OnlineAccountEvent.signedOut());
@@ -96,6 +105,7 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
   /// Deletes the account with all of its server data.
   Future<void> deleteAccount() => _run(() async {
         await _service.deleteAccount();
+        await _leave?.call(removeData: false);
         emit(state.copyWith(user: null));
         emitPresentation(const OnlineAccountEvent.deleted());
       });
@@ -107,6 +117,15 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
       await call();
     } on AccountException catch (error) {
       emitPresentation(OnlineAccountEvent.failed(error.error));
+    } on Object catch (error, stackTrace) {
+      developer.log(
+        'Account action failed',
+        name: 'birdbreeder.account',
+        level: 1000,
+        error: error,
+        stackTrace: stackTrace,
+      );
+      emitPresentation(const OnlineAccountEvent.failed(AccountError.unknown));
     } finally {
       if (!isClosed) emit(state.copyWith(busy: false));
     }

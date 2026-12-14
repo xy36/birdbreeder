@@ -6,12 +6,15 @@ import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/models/finance/entity/finance.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/account/supabase_account_service.dart';
+import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/database/app_database.dart'
     show AppDatabase;
 import 'package:birdbreeder/services/server/server_config.dart';
+import 'package:birdbreeder/services/sync/supabase_sync_server_info.dart';
 import 'package:birdbreeder/services/sync/sync_cubit.dart';
 import 'package:birdbreeder/services/sync/sync_engine.dart';
 import 'package:birdbreeder/services/sync/sync_link.dart';
+import 'package:birdbreeder/services/sync/sync_linker.dart';
 import 'package:birdbreeder/services/sync/sync_tracker.dart';
 import 'package:birdbreeder/services/sync/sync_transport.dart';
 import 'package:birdbreeder/services/transfer/supabase_transfer_service.dart';
@@ -20,6 +23,7 @@ import 'package:birdbreeder/services/transfer/transfer_reconciler.dart';
 import 'package:birdbreeder/services/transfer/transfer_service.dart';
 import 'package:birdbreeder/services/workspace/workspace_service.dart';
 import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -79,6 +83,21 @@ Future<void> registerCloud(GetIt locator, ServerConfig config) async {
         // Stops before a backup restore replaces the database it writes to.
         dispose: (sync) => sync.close(),
       );
+    locator.registerSingleton(
+      SyncLinker(
+        database: locator<AppDatabase>(),
+        workspace: locator<WorkspaceService>(),
+        link: locator<SyncLink>(),
+        server: SupabaseSyncServerInfo(client),
+        engineFor: (workspaceId) => SyncEngine(
+          db: locator<AppDatabase>(),
+          transport: _transport(config, client),
+          workspaceId: workspaceId,
+          deviceId: locator<SyncLink>().deviceId(),
+        ),
+        backup: kIsWeb ? null : BackupService.createSnapshot,
+      ),
+    );
     unawaited(locator<SyncCubit>().start());
   } on Object catch (error, stackTrace) {
     developer.log(
@@ -103,14 +122,17 @@ Future<SyncEngine?> _connectSync(
   if (link.linkedUser != user.id) return null;
   final engine = SyncEngine(
     db: locator<AppDatabase>(),
-    transport: SupabaseRpcTransport(
-      baseUrl: config.url,
-      anonKey: config.publishableKey,
-      accessToken: () async => client.auth.currentSession?.accessToken ?? '',
-    ),
+    transport: _transport(config, client),
     workspaceId: await locator<WorkspaceService>().id(),
     deviceId: link.deviceId(),
   );
   await engine.open();
   return engine;
 }
+
+SyncTransport _transport(ServerConfig config, SupabaseClient client) =>
+    SupabaseRpcTransport(
+      baseUrl: config.url,
+      anonKey: config.publishableKey,
+      accessToken: () async => client.auth.currentSession?.accessToken ?? '',
+    );

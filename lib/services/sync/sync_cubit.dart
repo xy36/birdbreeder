@@ -118,6 +118,13 @@ class SyncCubit extends Cubit<SyncState> {
     await _sync();
   }
 
+  /// Stops syncing this device, for example before it leaves its Bestand;
+  /// the account stays signed in.
+  void disconnect() {
+    _detach();
+    if (_userId != null) emit(const SyncState.notLinked());
+  }
+
   /// Syncs when the app returns to the foreground, unless a retry is due.
   Future<void> onResumed() async {
     if (state is SyncIdle) await _sync();

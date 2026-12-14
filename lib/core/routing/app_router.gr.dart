@@ -792,18 +792,51 @@ class MyTransfersRoute extends PageRouteInfo<void> {
 
 /// generated route for
 /// [OnlineSignInPage]
-class OnlineSignInRoute extends PageRouteInfo<void> {
-  const OnlineSignInRoute({List<PageRouteInfo>? children})
-      : super(OnlineSignInRoute.name, initialChildren: children);
+class OnlineSignInRoute extends PageRouteInfo<OnlineSignInRouteArgs> {
+  OnlineSignInRoute({
+    VoidCallback? onSignedIn,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+          OnlineSignInRoute.name,
+          args: OnlineSignInRouteArgs(onSignedIn: onSignedIn, key: key),
+          initialChildren: children,
+        );
 
   static const String name = 'OnlineSignInRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const OnlineSignInPage();
+      final args = data.argsAs<OnlineSignInRouteArgs>(
+        orElse: () => const OnlineSignInRouteArgs(),
+      );
+      return OnlineSignInPage(onSignedIn: args.onSignedIn, key: args.key);
     },
   );
+}
+
+class OnlineSignInRouteArgs {
+  const OnlineSignInRouteArgs({this.onSignedIn, this.key});
+
+  final VoidCallback? onSignedIn;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'OnlineSignInRouteArgs{onSignedIn: $onSignedIn, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! OnlineSignInRouteArgs) return false;
+    return onSignedIn == other.onSignedIn && key == other.key;
+  }
+
+  @override
+  int get hashCode => onSignedIn.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -1023,6 +1056,22 @@ class SpeciesTabRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const SpeciesPage();
+    },
+  );
+}
+
+/// generated route for
+/// [SyncLinkPage]
+class SyncLinkRoute extends PageRouteInfo<void> {
+  const SyncLinkRoute({List<PageRouteInfo>? children})
+      : super(SyncLinkRoute.name, initialChildren: children);
+
+  static const String name = 'SyncLinkRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const SyncLinkPage();
     },
   );
 }

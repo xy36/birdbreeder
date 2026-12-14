@@ -6,10 +6,13 @@ import 'package:birdbreeder/shared/icons.dart';
 /// Shows where the sync of this device stands, with "sync now".
 class SyncStatusRow extends StatelessWidget {
   /// Creates the row for [sync].
-  const SyncStatusRow({required this.sync, super.key});
+  const SyncStatusRow({required this.sync, this.onTurnOn, super.key});
 
   /// The device's sync.
   final SyncCubit sync;
+
+  /// Opens the page that links this device; offered while it is not linked.
+  final VoidCallback? onTurnOn;
 
   @override
   Widget build(BuildContext context) => BlocBuilder<SyncCubit, SyncState>(
@@ -57,18 +60,20 @@ class SyncStatusRow extends StatelessWidget {
               text,
               style: failed ? TextStyle(color: error) : null,
             ),
-            trailing: state is SyncSyncing
-                ? const SizedBox.square(
-                    dimension: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : canSync
-                    ? IconButton(
-                        tooltip: tr.sync_now,
-                        icon: const Icon(AppIcons.refresh),
-                        onPressed: sync.syncNow,
+            trailing: state is SyncNotLinked && onTurnOn != null
+                ? TextButton(onPressed: onTurnOn, child: Text(tr.turn_on))
+                : state is SyncSyncing
+                    ? const SizedBox.square(
+                        dimension: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : null,
+                    : canSync
+                        ? IconButton(
+                            tooltip: tr.sync_now,
+                            icon: const Icon(AppIcons.refresh),
+                            onPressed: sync.syncNow,
+                          )
+                        : null,
             showDivider: true,
           );
         },

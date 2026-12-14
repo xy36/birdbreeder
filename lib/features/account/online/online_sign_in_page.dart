@@ -14,14 +14,17 @@ final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 @RoutePage()
 class OnlineSignInPage extends StatelessWidget {
   /// Creates the page.
-  const OnlineSignInPage({super.key});
+  const OnlineSignInPage({this.onSignedIn, super.key});
+
+  /// Runs after signing in; closes the page if null.
+  final VoidCallback? onSignedIn;
 
   @override
   Widget build(BuildContext context) => BlocProvider(
         create: (_) => OnlineAccountCubit(s1<AccountService>()),
         child: Builder(
           builder: (context) => OnlineAccountListener(
-            onSignedIn: () => context.router.maybePop(),
+            onSignedIn: onSignedIn ?? () => context.router.maybePop(),
             child: const OnlineSignInView(),
           ),
         ),

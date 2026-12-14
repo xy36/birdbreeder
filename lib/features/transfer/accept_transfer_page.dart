@@ -80,7 +80,7 @@ class _AcceptTransferViewState extends State<AcceptTransferView> {
       widget.canScan ?? (AppPlatform.isAndroid || AppPlatform.isIOS);
 
   Future<void> _signIn() async {
-    await context.router.push(const OnlineSignInRoute());
+    await context.router.push(OnlineSignInRoute());
     if (mounted) setState(() {});
   }
 

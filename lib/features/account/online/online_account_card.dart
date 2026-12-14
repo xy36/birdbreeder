@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
+import 'package:birdbreeder/features/account/online/leave_account.dart';
 import 'package:birdbreeder/features/account/online/online_account_cubit.dart';
 import 'package:birdbreeder/features/account/online/online_account_listener.dart';
 import 'package:birdbreeder/features/account/online/sync_status_row.dart';
@@ -9,6 +10,7 @@ import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/sync/sync_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:flutter/foundation.dart';
 
 /// The "Online account" block of the account page.
 ///
@@ -22,7 +24,10 @@ class OnlineAccountSection extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!s1.isRegistered<AccountService>()) return const SizedBox.shrink();
     return BlocProvider(
-      create: (_) => OnlineAccountCubit(s1<AccountService>()),
+      create: (_) => OnlineAccountCubit(
+        s1<AccountService>(),
+        leave: leaveAccount(),
+      ),
       child: OnlineAccountListener(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -57,7 +62,7 @@ class OnlineAccountCard extends StatelessWidget {
           title: tr.sign_in_title,
           subtitle: Text(tr.sign_in_subtitle),
           trailing: const Icon(AppIcons.chevronRight),
-          onTap: () => context.router.push(const OnlineSignInRoute()),
+          onTap: () => context.router.push(OnlineSignInRoute()),
         ),
       );
     }
@@ -134,6 +139,12 @@ class OnlineAccountCard extends StatelessWidget {
   Future<void> _confirmSignOut(BuildContext context) async {
     final tr = context.tr;
     final cubit = context.read<OnlineAccountCubit>();
+    final user = cubit.state.user;
+    if (user != null && isLinkedTo(user.id)) {
+      final removeData = await _chooseSignOut(context);
+      if (removeData != null) await cubit.signOut(removeData: removeData);
+      return;
+    }
     final confirmed = await _confirm(
       context,
       title: tr.account.online.sign_out_title,
@@ -154,6 +165,34 @@ class OnlineAccountCard extends StatelessWidget {
       destructive: true,
     );
     if (confirmed) await cubit.deleteAccount();
+  }
+
+  /// Asks whether the synced data stays on the device; `true` removes it,
+  /// `null` cancels. The web always removes (B-18).
+  static Future<bool?> _chooseSignOut(BuildContext context) {
+    final tr = context.tr.account.online;
+    return showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(tr.sign_out_title),
+        content: Text(kIsWeb ? tr.sign_out_web_body : tr.sign_out_choice_body),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(dialogContext.tr.common.cancel),
+          ),
+          if (!kIsWeb)
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(false),
+              child: Text(tr.sign_out_keep),
+            ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(kIsWeb ? tr.sign_out : tr.sign_out_remove),
+          ),
+        ],
+      ),
+    );
   }
 
   static Future<bool> _confirm(
