@@ -12,7 +12,9 @@
         "breeder_number_required": "Bitte gib eine Züchternummer ein.",
         "save": "Profil speichern",
         "or": "oder",
-        "restore_backup": "Backup einspielen"
+        "restore_backup": "Backup einspielen",
+        "sign_in_with_account": "Mit Konto anmelden",
+        "account_without_bestand": "Zu deinem Konto gibt es noch keinen Bestand. Lege zuerst deinen Züchter an. Danach schaltest du den Sync unter Konto → Online-Konto ein."
     },
     "finances": {
         "title": "Finanzen",
@@ -197,6 +199,10 @@
             "sign_out": "Abmelden",
             "sign_out_title": "Abmelden?",
             "sign_out_body": "Du wirst auf diesem Gerät abgemeldet. Deine Daten auf dem Gerät bleiben unverändert.",
+            "sign_out_choice_body": "Dieses Gerät synchronisiert mit deinem Konto. Sollen die Daten auf dem Gerät bleiben? Behaltene Daten sind danach vom Konto getrennt und werden nicht mehr synchronisiert. Im Konto bleibt alles erhalten.",
+            "sign_out_web_body": "Die Daten werden aus diesem Browser entfernt. In deinem Konto bleibt alles erhalten.",
+            "sign_out_keep": "Daten behalten",
+            "sign_out_remove": "Vom Gerät entfernen",
             "delete": "Konto löschen",
             "delete_title": "Konto endgültig löschen?",
             "delete_body": "Dein Online-Konto und alle Daten auf dem Server werden gelöscht, auch offene Übergaben. Das lässt sich nicht rückgängig machen. Deine Daten auf diesem Gerät bleiben erhalten. Ein Abo im App Store oder bei Google Play kündigst du dort.",
@@ -243,7 +249,26 @@
                 "synced_at": "Auf dem neuesten Stand · {{time}} Uhr",
                 "failed": "Server nicht erreichbar, neuer Versuch um {{time}} Uhr",
                 "sign_in_required": "Bitte melde dich erneut an",
-                "sync_now": "Jetzt synchronisieren"
+                "sync_now": "Jetzt synchronisieren",
+                "turn_on": "Einschalten"
+            },
+            "link": {
+                "title": "Sync einschalten",
+                "upload_body": "Dein Bestand mit {{birds}} aktiven Vögeln und {{records}} Einträgen wird mit deinem Konto verbunden und hochgeladen. Danach siehst du ihn auf allen deinen Geräten.",
+                "adopt_body": "Zu deinem Konto gibt es schon einen Bestand. Er wird auf dieses Gerät geladen und ersetzt die {{records}} Einträge, die hier liegen.",
+                "adopt_body_empty": "Zu deinem Konto gibt es schon einen Bestand. Er wird auf dieses Gerät geladen.",
+                "backup_note": "Vorher wird automatisch ein Backup der Daten auf diesem Gerät angelegt.",
+                "no_backup_warning": "Im Browser gibt es kein Backup. Die Daten in diesem Browser gehen dabei verloren.",
+                "confirm_upload": "Hochladen und einschalten",
+                "confirm_adopt": "Bestand übernehmen",
+                "over_limit": "Dein Bestand hat {{birds}} aktive Vögel, das kostenlose Konto erlaubt {{limit}}. Für den Sync brauchst du ein Abo. Abos kommen mit einem der nächsten Updates.",
+                "uploading": "Wird hochgeladen … {{sent}} von {{total}}",
+                "adopting": "Bestand wird geladen …",
+                "done": "Der Sync ist eingeschaltet.",
+                "done_pending": "Der Sync ist eingeschaltet. Der Rest wird im Hintergrund hochgeladen, sobald die Verbindung steht.",
+                "failed": "Das hat nicht geklappt. Bitte prüfe deine Internetverbindung und versuche es noch einmal.",
+                "retry": "Erneut versuchen",
+                "close": "Fertig"
             }
         }
     },

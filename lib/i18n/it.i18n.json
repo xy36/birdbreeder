@@ -12,7 +12,9 @@
         "breeder_number_required": "Inserisci un numero allevatore.",
         "save": "Salva profilo",
         "or": "oppure",
-        "restore_backup": "Ripristina backup"
+        "restore_backup": "Ripristina backup",
+        "sign_in_with_account": "Accedi con un account",
+        "account_without_bestand": "Il tuo account non ha ancora un allevamento. Crea prima il tuo profilo di allevatore. Poi attiva la sincronizzazione in Account → Account online."
     },
     "finances": {
         "title": "Finanze",
@@ -197,6 +199,10 @@
             "sign_out": "Esci",
             "sign_out_title": "Uscire?",
             "sign_out_body": "Verrai disconnesso su questo dispositivo. I dati sul dispositivo restano invariati.",
+            "sign_out_choice_body": "Questo dispositivo si sincronizza con il tuo account. I dati devono restare sul dispositivo? I dati conservati vengono separati dall'account e non più sincronizzati. Nel tuo account resta tutto.",
+            "sign_out_web_body": "I dati vengono rimossi da questo browser. Nel tuo account resta tutto.",
+            "sign_out_keep": "Mantieni i dati",
+            "sign_out_remove": "Rimuovi dal dispositivo",
             "delete": "Elimina account",
             "delete_title": "Eliminare definitivamente l’account?",
             "delete_body": "Il tuo account online e tutti i dati sul server verranno eliminati, compresi i trasferimenti aperti. L’operazione è irreversibile. I dati su questo dispositivo restano. Un abbonamento App Store o Google Play si disdice nello store.",
@@ -243,7 +249,26 @@
                 "synced_at": "Aggiornato · {{time}}",
                 "failed": "Server non raggiungibile, nuovo tentativo alle {{time}}",
                 "sign_in_required": "Accedi di nuovo",
-                "sync_now": "Sincronizza ora"
+                "sync_now": "Sincronizza ora",
+                "turn_on": "Attiva"
+            },
+            "link": {
+                "title": "Attiva sincronizzazione",
+                "upload_body": "Il tuo allevamento con {{birds}} uccelli attivi e {{records}} voci verrà collegato al tuo account e caricato. Poi lo vedrai su tutti i tuoi dispositivi.",
+                "adopt_body": "Il tuo account ha già un allevamento. Verrà caricato su questo dispositivo e sostituirà le {{records}} voci salvate qui.",
+                "adopt_body_empty": "Il tuo account ha già un allevamento. Verrà caricato su questo dispositivo.",
+                "backup_note": "Prima viene creato automaticamente un backup dei dati di questo dispositivo.",
+                "no_backup_warning": "Nel browser non c'è backup. I dati di questo browser andranno persi.",
+                "confirm_upload": "Carica e attiva",
+                "confirm_adopt": "Carica allevamento",
+                "over_limit": "Il tuo allevamento ha {{birds}} uccelli attivi; l'account gratuito ne consente {{limit}}. Per sincronizzare serve un abbonamento. Gli abbonamenti arriveranno con uno dei prossimi aggiornamenti.",
+                "uploading": "Caricamento … {{sent}} di {{total}}",
+                "adopting": "Caricamento allevamento …",
+                "done": "La sincronizzazione è attiva.",
+                "done_pending": "La sincronizzazione è attiva. Il resto viene caricato in background appena torna la connessione.",
+                "failed": "Non ha funzionato. Controlla la connessione internet e riprova.",
+                "retry": "Riprova",
+                "close": "Fatto"
             }
         }
     },

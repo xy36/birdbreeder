@@ -1,0 +1,22 @@
+import 'package:birdbreeder/features/account/online/online_account_cubit.dart';
+import 'package:birdbreeder/services/injection.dart';
+import 'package:birdbreeder/services/sync/sync_cubit.dart';
+import 'package:birdbreeder/services/sync/sync_link.dart';
+import 'package:birdbreeder/services/sync/sync_linker.dart';
+
+/// Whether this device syncs with the account [userId].
+bool isLinkedTo(String userId) =>
+    s1.isRegistered<SyncLink>() && s1<SyncLink>().linkedUser == userId;
+
+/// Separates the device from the account before signing out (B-18).
+///
+/// Also a device that never synced gets a new Bestand id, so another
+/// account can link its data later.
+LeaveAccount? leaveAccount() {
+  if (!s1.isRegistered<SyncLinker>()) return null;
+  return ({required removeData}) async {
+    s1<SyncCubit>().disconnect();
+    final linker = s1<SyncLinker>();
+    await (removeData ? linker.remove() : linker.detach());
+  };
+}

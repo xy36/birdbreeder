@@ -12,7 +12,9 @@
         "breeder_number_required": "Voer een kwekernummer in.",
         "save": "Profiel opslaan",
         "or": "of",
-        "restore_backup": "Back-up terugzetten"
+        "restore_backup": "Back-up terugzetten",
+        "sign_in_with_account": "Aanmelden met een account",
+        "account_without_bestand": "Je account heeft nog geen kweek. Maak eerst je kwekersprofiel aan. Schakel daarna de synchronisatie in onder Account → Online account."
     },
     "finances": {
         "title": "Financiën",
@@ -197,6 +199,10 @@
             "sign_out": "Uitloggen",
             "sign_out_title": "Uitloggen?",
             "sign_out_body": "Je wordt op dit apparaat uitgelogd. Je gegevens op het apparaat blijven ongewijzigd.",
+            "sign_out_choice_body": "Dit apparaat synchroniseert met je account. Moeten de gegevens op het apparaat blijven? Bewaarde gegevens worden losgekoppeld van het account en niet meer gesynchroniseerd. In je account blijft alles bewaard.",
+            "sign_out_web_body": "De gegevens worden uit deze browser verwijderd. In je account blijft alles bewaard.",
+            "sign_out_keep": "Gegevens bewaren",
+            "sign_out_remove": "Van apparaat verwijderen",
             "delete": "Account verwijderen",
             "delete_title": "Account definitief verwijderen?",
             "delete_body": "Je online account en alle gegevens op de server worden verwijderd, ook open overdrachten. Dit kan niet ongedaan worden gemaakt. Je gegevens op dit apparaat blijven bewaard. Een abonnement via de App Store of Google Play zeg je daar op.",
@@ -243,7 +249,26 @@
                 "synced_at": "Bijgewerkt · {{time}}",
                 "failed": "Server niet bereikbaar, nieuwe poging om {{time}}",
                 "sign_in_required": "Meld je opnieuw aan",
-                "sync_now": "Nu synchroniseren"
+                "sync_now": "Nu synchroniseren",
+                "turn_on": "Inschakelen"
+            },
+            "link": {
+                "title": "Synchronisatie inschakelen",
+                "upload_body": "Je kweek met {{birds}} actieve vogels en {{records}} items wordt aan je account gekoppeld en geüpload. Daarna zie je hem op al je apparaten.",
+                "adopt_body": "Je account heeft al een kweek. Die wordt op dit apparaat geladen en vervangt de {{records}} items die hier staan.",
+                "adopt_body_empty": "Je account heeft al een kweek. Die wordt op dit apparaat geladen.",
+                "backup_note": "Eerst wordt automatisch een back-up van de gegevens op dit apparaat gemaakt.",
+                "no_backup_warning": "In de browser is er geen back-up. De gegevens in deze browser gaan verloren.",
+                "confirm_upload": "Uploaden en inschakelen",
+                "confirm_adopt": "Kweek laden",
+                "over_limit": "Je kweek heeft {{birds}} actieve vogels; het gratis account staat er {{limit}} toe. Voor synchronisatie heb je een abonnement nodig. Abonnementen komen in een van de volgende updates.",
+                "uploading": "Uploaden … {{sent}} van {{total}}",
+                "adopting": "Kweek wordt geladen …",
+                "done": "Synchronisatie is ingeschakeld.",
+                "done_pending": "Synchronisatie is ingeschakeld. De rest wordt op de achtergrond geüpload zodra de verbinding terug is.",
+                "failed": "Dat is niet gelukt. Controleer je internetverbinding en probeer het opnieuw.",
+                "retry": "Opnieuw proberen",
+                "close": "Klaar"
             }
         }
     },

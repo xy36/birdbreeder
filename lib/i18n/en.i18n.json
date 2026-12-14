@@ -12,7 +12,9 @@
         "breeder_number_required": "Please enter a breeder number.",
         "save": "Save profile",
         "or": "or",
-        "restore_backup": "Restore backup"
+        "restore_backup": "Restore backup",
+        "sign_in_with_account": "Sign in with an account",
+        "account_without_bestand": "Your account has no stock yet. Create your breeder first. After that, turn on sync under Account → Online account."
     },
     "finances": {
         "title": "Finances",
@@ -197,6 +199,10 @@
             "sign_out": "Sign out",
             "sign_out_title": "Sign out?",
             "sign_out_body": "You will be signed out on this device. Your data on this device stays as it is.",
+            "sign_out_choice_body": "This device syncs with your account. Should the data stay on the device? Kept data is separated from the account and no longer synced. Everything stays in your account.",
+            "sign_out_web_body": "The data is removed from this browser. Everything stays in your account.",
+            "sign_out_keep": "Keep data",
+            "sign_out_remove": "Remove from device",
             "delete": "Delete account",
             "delete_title": "Delete account for good?",
             "delete_body": "Your online account and all data on the server will be deleted, including open transfers. This cannot be undone. Your data on this device stays. Cancel any App Store or Google Play subscription in the store.",
@@ -243,7 +249,26 @@
                 "synced_at": "Up to date · {{time}}",
                 "failed": "Server not reachable, trying again at {{time}}",
                 "sign_in_required": "Please sign in again",
-                "sync_now": "Sync now"
+                "sync_now": "Sync now",
+                "turn_on": "Turn on"
+            },
+            "link": {
+                "title": "Turn on sync",
+                "upload_body": "Your stock with {{birds}} active birds and {{records}} entries will be connected to your account and uploaded. After that you see it on all your devices.",
+                "adopt_body": "Your account already has a stock. It will be loaded onto this device and replace the {{records}} entries stored here.",
+                "adopt_body_empty": "Your account already has a stock. It will be loaded onto this device.",
+                "backup_note": "A backup of the data on this device is saved automatically first.",
+                "no_backup_warning": "There is no backup in the browser. The data in this browser will be lost.",
+                "confirm_upload": "Upload and turn on",
+                "confirm_adopt": "Load stock",
+                "over_limit": "Your stock has {{birds}} active birds; the free account allows {{limit}}. Sync needs a subscription. Subscriptions are coming in one of the next updates.",
+                "uploading": "Uploading … {{sent}} of {{total}}",
+                "adopting": "Loading stock …",
+                "done": "Sync is on.",
+                "done_pending": "Sync is on. The rest is uploaded in the background once the connection is back.",
+                "failed": "That did not work. Please check your internet connection and try again.",
+                "retry": "Try again",
+                "close": "Done"
             }
         }
     },

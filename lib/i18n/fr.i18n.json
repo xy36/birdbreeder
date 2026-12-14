@@ -12,7 +12,9 @@
         "breeder_number_required": "Veuillez saisir un numéro d'éleveur.",
         "save": "Enregistrer le profil",
         "or": "ou",
-        "restore_backup": "Restaurer une sauvegarde"
+        "restore_backup": "Restaurer une sauvegarde",
+        "sign_in_with_account": "Se connecter avec un compte",
+        "account_without_bestand": "Votre compte n'a pas encore d'élevage. Créez d'abord votre profil d'éleveur. Activez ensuite la synchronisation sous Compte → Compte en ligne."
     },
     "finances": {
         "title": "Finances",
@@ -197,6 +199,10 @@
             "sign_out": "Se déconnecter",
             "sign_out_title": "Se déconnecter ?",
             "sign_out_body": "Vous serez déconnecté sur cet appareil. Vos données sur l’appareil restent inchangées.",
+            "sign_out_choice_body": "Cet appareil se synchronise avec votre compte. Les données doivent-elles rester sur l'appareil ? Les données conservées sont séparées du compte et ne sont plus synchronisées. Tout reste dans votre compte.",
+            "sign_out_web_body": "Les données sont supprimées de ce navigateur. Tout reste dans votre compte.",
+            "sign_out_keep": "Garder les données",
+            "sign_out_remove": "Supprimer de l'appareil",
             "delete": "Supprimer le compte",
             "delete_title": "Supprimer définitivement le compte ?",
             "delete_body": "Votre compte en ligne et toutes les données du serveur seront supprimés, y compris les transferts ouverts. Action irréversible. Vos données sur cet appareil sont conservées. Un abonnement App Store ou Google Play se résilie dans le store.",
@@ -243,7 +249,26 @@
                 "synced_at": "À jour · {{time}}",
                 "failed": "Serveur injoignable, nouvel essai à {{time}}",
                 "sign_in_required": "Veuillez vous reconnecter",
-                "sync_now": "Synchroniser maintenant"
+                "sync_now": "Synchroniser maintenant",
+                "turn_on": "Activer"
+            },
+            "link": {
+                "title": "Activer la synchronisation",
+                "upload_body": "Votre élevage avec {{birds}} oiseaux actifs et {{records}} entrées sera relié à votre compte et envoyé. Ensuite, vous le verrez sur tous vos appareils.",
+                "adopt_body": "Votre compte possède déjà un élevage. Il sera chargé sur cet appareil et remplacera les {{records}} entrées enregistrées ici.",
+                "adopt_body_empty": "Votre compte possède déjà un élevage. Il sera chargé sur cet appareil.",
+                "backup_note": "Une sauvegarde des données de cet appareil est d'abord créée automatiquement.",
+                "no_backup_warning": "Il n'y a pas de sauvegarde dans le navigateur. Les données de ce navigateur seront perdues.",
+                "confirm_upload": "Envoyer et activer",
+                "confirm_adopt": "Charger l'élevage",
+                "over_limit": "Votre élevage compte {{birds}} oiseaux actifs ; le compte gratuit en autorise {{limit}}. La synchronisation nécessite un abonnement. Les abonnements arrivent dans une prochaine mise à jour.",
+                "uploading": "Envoi … {{sent}} sur {{total}}",
+                "adopting": "Chargement de l'élevage …",
+                "done": "La synchronisation est activée.",
+                "done_pending": "La synchronisation est activée. Le reste est envoyé en arrière-plan dès que la connexion revient.",
+                "failed": "Cela n'a pas fonctionné. Vérifiez votre connexion internet et réessayez.",
+                "retry": "Réessayer",
+                "close": "Terminé"
             }
         }
     },

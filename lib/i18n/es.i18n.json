@@ -12,7 +12,9 @@
         "breeder_number_required": "Introduce un número de criador.",
         "save": "Guardar perfil",
         "or": "o",
-        "restore_backup": "Restaurar copia de seguridad"
+        "restore_backup": "Restaurar copia de seguridad",
+        "sign_in_with_account": "Iniciar sesión con una cuenta",
+        "account_without_bestand": "Tu cuenta aún no tiene una colección. Crea primero tu perfil de criador. Después activa la sincronización en Cuenta → Cuenta en línea."
     },
     "finances": {
         "title": "Finanzas",
@@ -197,6 +199,10 @@
             "sign_out": "Cerrar sesión",
             "sign_out_title": "¿Cerrar sesión?",
             "sign_out_body": "Se cerrará la sesión en este dispositivo. Tus datos en el dispositivo no cambian.",
+            "sign_out_choice_body": "Este dispositivo se sincroniza con tu cuenta. ¿Quieres conservar los datos en el dispositivo? Los datos conservados se separan de la cuenta y ya no se sincronizan. En tu cuenta se conserva todo.",
+            "sign_out_web_body": "Los datos se eliminan de este navegador. En tu cuenta se conserva todo.",
+            "sign_out_keep": "Conservar datos",
+            "sign_out_remove": "Eliminar del dispositivo",
             "delete": "Eliminar cuenta",
             "delete_title": "¿Eliminar la cuenta definitivamente?",
             "delete_body": "Se eliminarán tu cuenta en línea y todos los datos del servidor, también las transferencias abiertas. No se puede deshacer. Tus datos en este dispositivo se conservan. Una suscripción de App Store o Google Play se cancela en la tienda.",
@@ -243,7 +249,26 @@
                 "synced_at": "Al día · {{time}}",
                 "failed": "Servidor no disponible, nuevo intento a las {{time}}",
                 "sign_in_required": "Vuelve a iniciar sesión",
-                "sync_now": "Sincronizar ahora"
+                "sync_now": "Sincronizar ahora",
+                "turn_on": "Activar"
+            },
+            "link": {
+                "title": "Activar sincronización",
+                "upload_body": "Tu colección con {{birds}} aves activas y {{records}} entradas se vinculará a tu cuenta y se subirá. Después la verás en todos tus dispositivos.",
+                "adopt_body": "Tu cuenta ya tiene una colección. Se cargará en este dispositivo y sustituirá las {{records}} entradas guardadas aquí.",
+                "adopt_body_empty": "Tu cuenta ya tiene una colección. Se cargará en este dispositivo.",
+                "backup_note": "Antes se guarda automáticamente una copia de seguridad de los datos de este dispositivo.",
+                "no_backup_warning": "En el navegador no hay copia de seguridad. Los datos de este navegador se perderán.",
+                "confirm_upload": "Subir y activar",
+                "confirm_adopt": "Cargar colección",
+                "over_limit": "Tu colección tiene {{birds}} aves activas; la cuenta gratuita permite {{limit}}. Para sincronizar necesitas una suscripción. Las suscripciones llegarán en una de las próximas actualizaciones.",
+                "uploading": "Subiendo … {{sent}} de {{total}}",
+                "adopting": "Cargando colección …",
+                "done": "La sincronización está activada.",
+                "done_pending": "La sincronización está activada. El resto se sube en segundo plano cuando vuelva la conexión.",
+                "failed": "No ha funcionado. Comprueba tu conexión a internet e inténtalo de nuevo.",
+                "retry": "Reintentar",
+                "close": "Listo"
             }
         }
     },

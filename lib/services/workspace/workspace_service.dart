@@ -19,6 +19,28 @@ class WorkspaceService {
   /// none yet.
   Future<String> id() => _id ??= _readOrCreate();
 
+  /// Moves the local Bestand and all its records to [newId], for example to
+  /// take over the server's Bestand or to detach from an account.
+  ///
+  /// Records without a Bestand join it too. Runs inside the caller's
+  /// transaction, if any.
+  Future<void> moveTo(String newId, Iterable<String> tables) async {
+    final old = await id();
+    for (final table in tables) {
+      await database.customStatement(
+        'UPDATE $table SET workspace_id = ? '
+        'WHERE workspace_id = ? OR workspace_id IS NULL',
+        [newId, old],
+      );
+    }
+    await database.customStatement('DELETE FROM workspaces');
+    await database.customStatement(
+      'INSERT INTO workspaces (id) VALUES (?)',
+      [newId],
+    );
+    _id = Future.value(newId);
+  }
+
   Future<String> _readOrCreate() async {
     final existing = await database
         .customSelect('SELECT id FROM workspaces ORDER BY id LIMIT 1')

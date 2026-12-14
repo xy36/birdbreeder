@@ -81,4 +81,59 @@ void main() {
 
     expect(service.calls, ['signIn a@example.com']);
   });
+
+  group('leaving the account (B-18)', () {
+    late List<String> calls;
+    late OnlineAccountCubit leaving;
+
+    setUp(() async {
+      calls = [];
+      service.emit(
+        const AccountUser(id: 'u1', email: 'a@b.c', emailConfirmed: true),
+      );
+      leaving = OnlineAccountCubit(
+        service,
+        leave: ({required removeData}) async =>
+            calls.add(removeData ? 'remove' : 'keep'),
+      );
+    });
+    tearDown(() => leaving.close());
+
+    test('signing out keeps the data by default', () async {
+      await leaving.signOut();
+
+      expect(calls, ['keep']);
+      expect(service.calls.last, 'signOut');
+    });
+
+    test('signing out can remove the data', () async {
+      await leaving.signOut(removeData: true);
+
+      expect(calls, ['remove']);
+    });
+
+    test('the data stays and the account stays signed in if leaving fails',
+        () async {
+      final failing = OnlineAccountCubit(
+        service,
+        leave: ({required removeData}) async => throw StateError('disk'),
+      );
+      final seen = <OnlineAccountEvent>[];
+      failing.presentation.listen(seen.add);
+
+      await failing.signOut();
+      await Future<void>.delayed(Duration.zero);
+
+      expect(service.calls, isNot(contains('signOut')));
+      expect(seen, [const OnlineAccountEvent.failed(AccountError.unknown)]);
+      expect(failing.state.busy, isFalse);
+      await failing.close();
+    });
+
+    test('deleting the account detaches the local data', () async {
+      await leaving.deleteAccount();
+
+      expect(calls, ['keep']);
+    });
+  });
 }
