@@ -2359,6 +2359,9 @@ class _TranslationsAccountOnlineEn extends TranslationsAccountOnlineDe {
   @override
   late final _TranslationsAccountOnlinePlanEn plan =
       _TranslationsAccountOnlinePlanEn._(_root);
+  @override
+  late final _TranslationsAccountOnlineDuplicatesEn duplicates =
+      _TranslationsAccountOnlineDuplicatesEn._(_root);
 }
 
 // Path: backup.external
@@ -5596,6 +5599,43 @@ class _TranslationsAccountOnlinePlanEn extends TranslationsAccountOnlinePlanDe {
       _TranslationsAccountOnlinePlanNamesEn._(_root);
 }
 
+// Path: account.online.duplicates
+class _TranslationsAccountOnlineDuplicatesEn
+    extends TranslationsAccountOnlineDuplicatesDe {
+  _TranslationsAccountOnlineDuplicatesEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Possible duplicates';
+  @override
+  String get none => 'No duplicates found.';
+  @override
+  String get intro =>
+      'These entries were created separately on two devices and look the same. Choose the one to keep. All references move to it, the others go to the trash.';
+  @override
+  String created({required Object Date}) => 'Created on ${Date}';
+  @override
+  String get keep => 'Keep';
+  @override
+  String get confirm_title => 'Merge?';
+  @override
+  String confirm_body({required Object Count}) =>
+      '${Count} other entries are merged into this one and moved to the trash.';
+  @override
+  String get merge => 'Merge';
+  @override
+  String row_title({required Object Count}) => 'Possible duplicates: ${Count}';
+  @override
+  String get row_subtitle => 'Check entries created twice before the sync';
+  @override
+  late final _TranslationsAccountOnlineDuplicatesKindsEn kinds =
+      _TranslationsAccountOnlineDuplicatesKindsEn._(_root);
+}
+
 // Path: backup.cloud.choose_folder_dialog
 class _TranslationsBackupCloudChooseFolderDialogEn
     extends TranslationsBackupCloudChooseFolderDialogDe {
@@ -6552,4 +6592,24 @@ class _TranslationsAccountOnlinePlanNamesEn
   String get l => 'Plan L';
   @override
   String get internal => 'Internal';
+}
+
+// Path: account.online.duplicates.kinds
+class _TranslationsAccountOnlineDuplicatesKindsEn
+    extends TranslationsAccountOnlineDuplicatesKindsDe {
+  _TranslationsAccountOnlineDuplicatesKindsEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get bird => 'Bird';
+  @override
+  String get contact => 'Contact';
+  @override
+  String get species => 'Species';
+  @override
+  String get color => 'Colour';
 }

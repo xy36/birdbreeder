@@ -284,6 +284,24 @@
                     "l": "Formule L",
                     "internal": "Interne"
                 }
+            },
+            "duplicates": {
+                "title": "Doublons possibles",
+                "none": "Aucun doublon trouvé.",
+                "intro": "Ces entrées ont été créées séparément sur deux appareils et se ressemblent. Choisissez celle à conserver. Toutes les références lui sont rattachées, les autres vont à la corbeille.",
+                "created": "Créée le {{date}}",
+                "keep": "Conserver",
+                "confirm_title": "Fusionner ?",
+                "confirm_body": "{{count}} autres entrées sont fusionnées dans celle-ci et placées dans la corbeille.",
+                "merge": "Fusionner",
+                "row_title": "Doublons possibles : {{count}}",
+                "row_subtitle": "Vérifier les entrées créées deux fois avant la synchronisation",
+                "kinds": {
+                    "bird": "Oiseau",
+                    "contact": "Contact",
+                    "species": "Espèce",
+                    "color": "Couleur"
+                }
             }
         }
     },

@@ -120,6 +120,7 @@ abstract final class AppIcons {
   static const IconData cloudDone = _Phosphor.cloudCheck;
   static const IconData cloudOff = _Phosphor.cloudSlash;
   static const IconData planUsage = _Phosphor.bird;
+  static const IconData merge = _Phosphor.gitMerge;
   static const IconData cloudSync = _Phosphor.arrowsClockwise;
   static const IconData folder = _Phosphor.folder;
   static const IconData folderOpen = _Phosphor.folderOpen;
@@ -297,6 +298,7 @@ abstract final class _Phosphor {
   static const funnelX = IconData(0xe26c, fontFamily: 'PhosphorRegular');
   static const genderFemale = IconData(0xe6e0, fontFamily: 'PhosphorRegular');
   static const genderMale = IconData(0xe6e2, fontFamily: 'PhosphorRegular');
+  static const gitMerge = IconData(0xe280, fontFamily: 'PhosphorRegular');
   static const globe = IconData(0xe288, fontFamily: 'PhosphorRegular');
   static const globeHemisphereWest =
       IconData(0xe28c, fontFamily: 'PhosphorRegular');

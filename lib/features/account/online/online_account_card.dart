@@ -1,12 +1,14 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
+import 'package:birdbreeder/features/account/online/duplicates_row.dart';
 import 'package:birdbreeder/features/account/online/leave_account.dart';
 import 'package:birdbreeder/features/account/online/online_account_cubit.dart';
 import 'package:birdbreeder/features/account/online/online_account_listener.dart';
 import 'package:birdbreeder/features/account/online/plan_usage_row.dart';
 import 'package:birdbreeder/features/account/online/sync_status_row.dart';
 import 'package:birdbreeder/features/account/widgets/account_ui.dart';
+import 'package:birdbreeder/features/sync/duplicates_cubit.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/sync/plan_usage.dart';
@@ -96,6 +98,11 @@ class OnlineAccountCard extends StatelessWidget {
           if (s1.isRegistered<PlanUsageCubit>())
             PlanUsageRow(
               usage: s1<PlanUsageCubit>(),
+              sync: s1<SyncCubit>(),
+            ),
+          if (s1.isRegistered<DuplicatesCubit>())
+            DuplicatesRow(
+              duplicates: s1<DuplicatesCubit>(),
               sync: s1<SyncCubit>(),
             ),
           if (!user.emailConfirmed)

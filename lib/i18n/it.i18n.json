@@ -284,6 +284,24 @@
                     "l": "Piano L",
                     "internal": "Interno"
                 }
+            },
+            "duplicates": {
+                "title": "Possibili duplicati",
+                "none": "Nessun duplicato trovato.",
+                "intro": "Queste voci sono state create separatamente su due dispositivi e sembrano uguali. Scegli quella da tenere. Tutti i riferimenti passano a essa, le altre finiscono nel cestino.",
+                "created": "Creata il {{date}}",
+                "keep": "Tieni",
+                "confirm_title": "Unire?",
+                "confirm_body": "{{count}} altre voci vengono unite a questa e spostate nel cestino.",
+                "merge": "Unisci",
+                "row_title": "Possibili duplicati: {{count}}",
+                "row_subtitle": "Controlla le voci create due volte prima della sincronizzazione",
+                "kinds": {
+                    "bird": "Uccello",
+                    "contact": "Contatto",
+                    "species": "Specie",
+                    "color": "Colore"
+                }
             }
         }
     },

@@ -284,6 +284,24 @@
                     "l": "Abonnement L",
                     "internal": "Intern"
                 }
+            },
+            "duplicates": {
+                "title": "Mogelijke dubbele items",
+                "none": "Geen dubbele items gevonden.",
+                "intro": "Deze items zijn los van elkaar op twee apparaten aangemaakt en lijken hetzelfde. Kies het item dat je wilt houden. Alle verwijzingen gaan ernaar, de andere gaan naar de prullenbak.",
+                "created": "Aangemaakt op {{date}}",
+                "keep": "Houden",
+                "confirm_title": "Samenvoegen?",
+                "confirm_body": "{{count}} andere items worden in dit item samengevoegd en naar de prullenbak verplaatst.",
+                "merge": "Samenvoegen",
+                "row_title": "Mogelijke dubbele items: {{count}}",
+                "row_subtitle": "Controleer items die voor de synchronisatie dubbel zijn aangemaakt",
+                "kinds": {
+                    "bird": "Vogel",
+                    "contact": "Contact",
+                    "species": "Soort",
+                    "color": "Kleur"
+                }
             }
         }
     },

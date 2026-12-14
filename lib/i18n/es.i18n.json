@@ -284,6 +284,24 @@
                     "l": "Plan L",
                     "internal": "Interno"
                 }
+            },
+            "duplicates": {
+                "title": "Posibles duplicados",
+                "none": "No se han encontrado duplicados.",
+                "intro": "Estas entradas se crearon por separado en dos dispositivos y parecen iguales. Elige la que quieres conservar. Todas las referencias pasan a ella y las demás van a la papelera.",
+                "created": "Creada el {{date}}",
+                "keep": "Conservar",
+                "confirm_title": "¿Fusionar?",
+                "confirm_body": "{{count}} entradas más se fusionan con esta y se mueven a la papelera.",
+                "merge": "Fusionar",
+                "row_title": "Posibles duplicados: {{count}}",
+                "row_subtitle": "Revisa las entradas creadas dos veces antes de sincronizar",
+                "kinds": {
+                    "bird": "Ave",
+                    "contact": "Contacto",
+                    "species": "Especie",
+                    "color": "Color"
+                }
             }
         }
     },

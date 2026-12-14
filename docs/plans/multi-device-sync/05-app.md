@@ -87,6 +87,15 @@ Jedes Paket kommt erst in der Phase dazu, die es braucht.
     merkt der Sync jede Zeile vor und lädt sie zwei Sekunden später hoch,
     die Fotos folgen über den Bild-Sync. Abnahme gegen Supabase: Handy nimmt
     an, das Tablet hat Vogel, 14 Ahnen und Foto nach einer Sync-Runde.
+  - Stand 14.12.2026 (Paket 4.10): Nach jedem Sync räumt `SyncCleanup` auf,
+    vor dem Bild-Sync: Einträge gelöschter Vögel, Paare und Bruten kommen
+    mit der Löschmarke des Elternteils in den Papierkorb (B-16a), und nur der
+    zuletzt geänderte eigene Kontakt behält die Markierung (B-27). Mögliche
+    Dubletten (Vogel: Ringnummer + Art; Kontakt: Züchternummer oder Name;
+    Art, Farbe: Name) zeigt die Konto-Karte als Zeile; auf der Seite „Mögliche
+    Dubletten“ wählt man den Eintrag, der bleibt. Alle Verweise wandern zu
+    ihm, die anderen kommen in den Papierkorb (B-16c). Externe Ahnen gelten
+    nicht als Dubletten.
 - **Anmelden:** E-Mail/Passwort, „Mit Apple anmelden“, „Mit Google anmelden“.
   Registrieren, Passwort vergessen, Bestätigungsmail erneut senden.
 - **Verknüpfen-Dialog** nach dem ersten Login (Kapitel 03), mit Fortschritt für
