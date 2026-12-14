@@ -896,7 +896,8 @@
                 "hint": "Tippe auf ein Foto, um es groß anzuzeigen. Halte ein Foto gedrückt und ziehe es an eine andere Position – das erste Foto ist das Titelbild und erscheint in Listen und auf der Vogel-Detailseite.",
                 "done": "Fertig",
                 "count_preview_one": "{{count}} Foto",
-                "count_preview_other": "{{count}} Fotos"
+                "count_preview_other": "{{count}} Fotos",
+                "local_only": "Nur auf diesem Gerät – dein Tarif synchronisiert weniger Fotos pro Vogel"
             },
             "parent": {
                 "title": "Eltern",

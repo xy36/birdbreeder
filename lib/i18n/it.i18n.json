@@ -896,7 +896,8 @@
                 "hint": "Tocca una foto per vederla in grande. Tieni premuta una foto e trascinala in un'altra posizione – la prima foto è quella di copertina e compare negli elenchi e nella pagina di dettaglio dell'uccello.",
                 "done": "Fatto",
                 "count_preview_one": "{{count}} foto",
-                "count_preview_other": "{{count}} foto"
+                "count_preview_other": "{{count}} foto",
+                "local_only": "Solo su questo dispositivo: il tuo piano sincronizza meno foto per uccello"
             },
             "parent": {
                 "title": "Genitori",

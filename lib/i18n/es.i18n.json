@@ -896,7 +896,8 @@
                 "hint": "Toca una foto para verla en grande. Mantén pulsada una foto y arrástrala a otra posición – la primera foto es la de portada y aparece en las listas y en la página de detalle del pájaro.",
                 "done": "Listo",
                 "count_preview_one": "{{count}} foto",
-                "count_preview_other": "{{count}} fotos"
+                "count_preview_other": "{{count}} fotos",
+                "local_only": "Solo en este dispositivo: tu plan sincroniza menos fotos por ave"
             },
             "parent": {
                 "title": "Padres",

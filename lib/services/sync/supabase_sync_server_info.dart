@@ -17,6 +17,7 @@ class SupabaseSyncServerInfo implements SyncServerInfo {
     return (
       id: answer['id'] as String,
       maxActiveBirds: (limits?['max_active_birds'] as num?)?.toInt(),
+      maxImagesPerBird: (limits?['max_images_per_bird'] as num?)?.toInt(),
     );
   }
 

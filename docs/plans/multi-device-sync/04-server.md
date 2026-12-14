@@ -198,8 +198,10 @@ und verlassen sich auf RLS. Beides wird mit pgTAP getestet.
 - `enforce_image_quota` auf `bird_images`: Lehnt Bilder über dem Bild-Limit ab
   (B-21, zweite Sicherung zu B-23). **Noch nicht gebaut:** Ein Fehler in
   `sync_push` würde den ganzen Push abbrechen und die Outbox blockieren;
-  stilles Verwerfen ließe Gerät und Server auseinanderlaufen. Entscheidung
-  offen, bis die App B-23 umsetzt (Phase 4).
+  stilles Verwerfen ließe Gerät und Server auseinanderlaufen. Vorgeschlagen
+  (Paket 4.3): Die Datensätze der Fotos synchronisieren immer, die App lädt
+  nur die Dateien innerhalb des Limits hoch (B-23); der Server lehnt nicht
+  ab.
 - `on_auth_user_created` auf `auth.users`: Legt `profiles` an.
 
 ## Zeitpläne (`pg_cron`, B-65)
@@ -264,6 +266,15 @@ eines fremden Bestands sehen oder ändern.
 |---|---|---|
 | `bird-images` (privat) | `<workspace_id>/<sha256>.jpg`, `<workspace_id>/thumbs/<sha256>.jpg` | `is_member(erstes Pfadsegment)`, max. 2 MB, nur `image/jpeg` |
 | `transfers` (privat) | `<transfer_id>/package.bbpass.zip`, `<transfer_id>/preview.jpg` | Schreiben: Ersteller, solange `open`. Lesen: Ersteller und Annehmender nach `accept_transfer`. Ohne Konto nur über signierte URLs aus `transfer-public`. |
+
+Stand 14.12.2026 (Paket 4.3): `bird-images` umgesetzt. Hochladen und Lesen
+nur für Mitglieder des Bestands und nur unter den beiden Pfadformen. Ein
+wöchentlicher Job (`queue_orphaned_bird_images`) setzt Dateien, auf die seit
+über 30 Tagen kein Foto des Bestands mehr zeigt, auf die Aufräumliste; die
+Edge Function `storage-cleanup` (nur mit Service-Role-Schlüssel) löscht sie
+in Paketen. Ihr Zeitplan kommt mit dem Server-Deploy (3.11). Das Limit pro
+Vogel (B-23) prüft die App vor dem Hochladen; der Server lehnt nicht ab,
+damit ein Gerät nicht im Sync hängen bleibt.
 
 ## Authentifizierung (B-12)
 

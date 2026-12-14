@@ -8,7 +8,11 @@ import 'package:uuid/uuid.dart';
 part 'sync_linker.freezed.dart';
 
 /// The server's Bestand of the signed-in account.
-typedef ServerBestand = ({String id, int? maxActiveBirds});
+typedef ServerBestand = ({
+  String id,
+  int? maxActiveBirds,
+  int? maxImagesPerBird,
+});
 
 /// What the linker needs to know from the server.
 abstract interface class SyncServerInfo {

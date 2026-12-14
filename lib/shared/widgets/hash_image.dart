@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:birdbreeder/services/images/image_store.dart';
+import 'package:birdbreeder/services/injection.dart';
+import 'package:birdbreeder/services/sync/image_sync_hub.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:flutter/material.dart';
 
@@ -35,7 +37,21 @@ class _HashImageState extends State<HashImage> {
   Future<File?> _load() async {
     final preview =
         widget.thumbnail ? await ImageStore.thumbnail(widget.hash) : null;
-    return preview ?? await ImageStore.get(widget.hash);
+    if (preview != null) return preview;
+    final original = await ImageStore.get(widget.hash);
+    if (original != null) return original;
+    // A synced photo may have only its preview on this device; the original
+    // comes from the server when it is shown (B-22), the preview meanwhile.
+    if (!widget.thumbnail && s1.isRegistered<ImageSyncHub>()) {
+      try {
+        await s1<ImageSyncHub>().fetchOriginal(widget.hash);
+        final fetched = await ImageStore.get(widget.hash);
+        if (fetched != null) return fetched;
+      } on Object {
+        // Offline: the preview below stands in.
+      }
+    }
+    return ImageStore.thumbnail(widget.hash);
   }
 
   @override

@@ -118,6 +118,7 @@ abstract final class AppIcons {
   static const IconData circle = _PhosphorFill.circle;
   static const IconData cloud = _Phosphor.cloud;
   static const IconData cloudDone = _Phosphor.cloudCheck;
+  static const IconData cloudOff = _Phosphor.cloudSlash;
   static const IconData cloudSync = _Phosphor.arrowsClockwise;
   static const IconData folder = _Phosphor.folder;
   static const IconData folderOpen = _Phosphor.folderOpen;
@@ -267,6 +268,7 @@ abstract final class _Phosphor {
   static const cloud = IconData(0xe1aa, fontFamily: 'PhosphorRegular');
   static const cloudArrowUp = IconData(0xe1ae, fontFamily: 'PhosphorRegular');
   static const cloudCheck = IconData(0xe1b0, fontFamily: 'PhosphorRegular');
+  static const cloudSlash = IconData(0xe1b6, fontFamily: 'PhosphorRegular');
   static const copy = IconData(0xe1ca, fontFamily: 'PhosphorRegular');
   static const cross = IconData(0xe8a0, fontFamily: 'PhosphorRegular');
   static const database = IconData(0xe1de, fontFamily: 'PhosphorRegular');
