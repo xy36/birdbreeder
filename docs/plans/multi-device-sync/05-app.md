@@ -69,8 +69,15 @@ Jedes Paket kommt erst in der Phase dazu, die es braucht.
     verknüpften Geräten „Daten behalten“ oder „Vom Gerät entfernen“ (B-18,
     im Web immer entfernen); behaltene Daten bekommen eine neue
     Bestands-ID, damit ein anderes Konto sie verknüpfen kann. Onboarding hat
-    den Weg „Mit Konto anmelden“ (B-26). Noch offen: Bilder hochladen (4.3)
-    und die Bereinigung mehrerer eigener Kontakte nach dem Sync (B-27, 4.10).
+    den Weg „Mit Konto anmelden“ (B-26). Noch offen: die Bereinigung
+    mehrerer eigener Kontakte nach dem Sync (B-27, 4.10).
+  - Stand 14.12.2026 (Paket 4.3): Fotos laufen nach jedem Sync mit
+    (`ImageSync`): erst die Vorschau, dann das Original hochladen, je Datei
+    nur einmal (Dateiname = Inhalt). Weitere Geräte laden nur Vorschaubilder;
+    das Original holt die Detailansicht bei Bedarf (B-22). Fotos über dem
+    Limit des Tarifs bleiben auf dem Gerät und tragen in der Fotoverwaltung
+    das Zeichen „Nur auf diesem Gerät“ (B-23). Im Browser noch ohne Fotos
+    (Bildablage im Web: Phase 5).
 - **Anmelden:** E-Mail/Passwort, „Mit Apple anmelden“, „Mit Google anmelden“.
   Registrieren, Passwort vergessen, Bestätigungsmail erneut senden.
 - **Verknüpfen-Dialog** nach dem ersten Login (Kapitel 03), mit Fortschritt für

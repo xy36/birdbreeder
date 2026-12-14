@@ -896,7 +896,8 @@
                 "hint": "Tap a photo to view it large. Press and hold a photo and drag it to another position – the first photo is the cover and appears in lists and on the bird detail page.",
                 "done": "Done",
                 "count_preview_one": "{{count}} photo",
-                "count_preview_other": "{{count}} photos"
+                "count_preview_other": "{{count}} photos",
+                "local_only": "Only on this device – your plan syncs fewer photos per bird"
             },
             "parent": {
                 "title": "Parents",

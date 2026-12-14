@@ -135,10 +135,14 @@ class ImageStore {
       deleted++;
     }
     // A preview goes with its original; it is not counted, being derived.
+    // A synced device may hold only the preview of a referenced photo and
+    // fetch the original when it is opened (B-22), so that one stays.
     final thumbnails = Directory(p.join(dir.path, _thumbnailDirName));
     if (thumbnails.existsSync()) {
       for (final file in thumbnails.listSync().whereType<File>()) {
-        if (!await exists(p.basename(file.path))) await file.delete();
+        final hash = p.basename(file.path);
+        if (referenced.contains(hash) || await exists(hash)) continue;
+        await file.delete();
       }
     }
     return deleted;

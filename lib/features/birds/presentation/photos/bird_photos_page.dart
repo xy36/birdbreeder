@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/birds_extension.dart';
+import 'package:birdbreeder/features/birds/presentation/photos/local_only_badge.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird_image/entity/bird_image.dart';
 import 'package:birdbreeder/services/images/bird_image_picker.dart';
@@ -428,6 +429,11 @@ class _PhotoTile extends StatelessWidget {
               ),
             ),
           ),
+        Positioned(
+          bottom: 6,
+          left: 6,
+          child: LocalOnlyBadge(hash: image.hash),
+        ),
         if (isCover)
           Positioned(
             top: 6,

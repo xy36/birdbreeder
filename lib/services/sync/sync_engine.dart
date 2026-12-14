@@ -192,7 +192,12 @@ class SyncEngine {
   ///
   /// For a device that leaves its Bestand or takes over another one.
   static Future<void> forget(AppDatabase db) async {
-    for (final table in ['sync_outbox', 'sync_field_ts', 'sync_state']) {
+    for (final table in [
+      'sync_outbox',
+      'sync_field_ts',
+      'sync_state',
+      'sync_images',
+    ]) {
       final exists = await db.customSelect(
         "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
         variables: [Variable(table)],

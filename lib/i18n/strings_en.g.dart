@@ -5982,6 +5982,9 @@ class _TranslationsBirdSectionsPhotosEn
   String count_preview_one({required Object Count}) => '${Count} photo';
   @override
   String count_preview_other({required Object Count}) => '${Count} photos';
+  @override
+  String get local_only =>
+      'Only on this device – your plan syncs fewer photos per bird';
 }
 
 // Path: bird.sections.parent

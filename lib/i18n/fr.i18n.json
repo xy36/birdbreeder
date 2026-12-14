@@ -896,7 +896,8 @@
                 "hint": "Appuyez sur une photo pour l'afficher en grand. Maintenez une photo enfoncée et faites-la glisser à un autre endroit – la première photo est la photo de couverture et apparaît dans les listes ainsi que sur la page de détail de l'oiseau.",
                 "done": "Terminé",
                 "count_preview_one": "{{count}} photo",
-                "count_preview_other": "{{count}} photos"
+                "count_preview_other": "{{count}} photos",
+                "local_only": "Uniquement sur cet appareil – votre formule synchronise moins de photos par oiseau"
             },
             "parent": {
                 "title": "Parents",

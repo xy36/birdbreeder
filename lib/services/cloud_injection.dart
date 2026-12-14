@@ -9,7 +9,11 @@ import 'package:birdbreeder/services/account/supabase_account_service.dart';
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/database/app_database.dart'
     show AppDatabase;
+import 'package:birdbreeder/services/images/device_local_images.dart';
 import 'package:birdbreeder/services/server/server_config.dart';
+import 'package:birdbreeder/services/sync/image_sync.dart';
+import 'package:birdbreeder/services/sync/image_sync_hub.dart';
+import 'package:birdbreeder/services/sync/supabase_remote_images.dart';
 import 'package:birdbreeder/services/sync/supabase_sync_server_info.dart';
 import 'package:birdbreeder/services/sync/sync_cubit.dart';
 import 'package:birdbreeder/services/sync/sync_engine.dart';
@@ -74,11 +78,14 @@ Future<void> registerCloud(GetIt locator, ServerConfig config) async {
         dispose: (trigger) => trigger.dispose(),
       )
       ..registerSingleton(SyncLink(locator<SharedPreferences>()))
+      ..registerSingleton(ImageSyncHub())
       ..registerSingleton<SyncCubit>(
         SyncCubit(
           account: locator<AccountService>(),
           tracker: locator<SyncTracker>(),
           connect: (user) => _connectSync(locator, config, client, user),
+          afterSync:
+              kIsWeb ? null : (engine) => _syncPhotos(locator, client, engine),
         ),
         // Stops before a backup restore replaces the database it writes to.
         dispose: (sync) => sync.close(),
@@ -136,3 +143,25 @@ SyncTransport _transport(ServerConfig config, SupabaseClient client) =>
       anonKey: config.publishableKey,
       accessToken: () async => client.auth.currentSession?.accessToken ?? '',
     );
+
+/// Moves the photo files of [engine]'s Bestand after the records (4.3).
+Future<void> _syncPhotos(
+  GetIt locator,
+  SupabaseClient client,
+  SyncEngine engine,
+) async {
+  final hub = locator<ImageSyncHub>();
+  final images = hub.active?.workspaceId == engine.workspaceId
+      ? hub.active!
+      : ImageSync(
+          database: locator<AppDatabase>(),
+          remote: SupabaseRemoteImages(client),
+          local: const DeviceLocalImages(),
+          workspaceId: engine.workspaceId,
+          imageLimit: () async =>
+              (await locator<SyncLinker>().server.myBestand())
+                  ?.maxImagesPerBird,
+        );
+  hub.active = images;
+  await images.run();
+}

@@ -6,7 +6,9 @@ Server side of Birdbreeder's optional account and sync (plan:
 - `migrations/`: Bestände, all synced tables with `sync_push`/`sync_pull`,
   profiles, plans and usage (package 3.1), transfers with their storage
   bucket (package 3.4), account deletion (package 3.3), transfers by link
-  without sync (`ensure_my_workspace`, `list_received_transfers`, package 3.5).
+  without sync (`ensure_my_workspace`, `list_received_transfers`, package 3.5),
+  the photo bucket `bird-images` with the weekly search for orphaned photos
+  (package 4.3).
 - `tests/`: pgTAP tests of the database.
 - `functions/`: Edge Functions in TypeScript (Deno).
   - `transfer-public` serves the public page `/t/<code>` and is deployed with
@@ -14,6 +16,9 @@ Server side of Birdbreeder's optional account and sync (plan:
   - `account-delete` deletes the caller's account with its files and data. It
     keeps the default JWT check: only a signed-in user calls it, for
     themselves.
+  - `storage-cleanup` removes the files queued in `storage_cleanup`. It is
+    deployed with `--no-verify-jwt` and itself accepts only the service role
+    key; a scheduled call is set up with the server deployment (package 3.11).
 
 ## Local development
 

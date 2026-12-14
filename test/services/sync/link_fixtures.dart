@@ -19,8 +19,9 @@ class LinkAccount implements SyncServerInfo, SyncTransport {
   int? limit = 10;
 
   @override
-  Future<ServerBestand?> myBestand() async =>
-      bestand == null ? null : (id: bestand!, maxActiveBirds: limit);
+  Future<ServerBestand?> myBestand() async => bestand == null
+      ? null
+      : (id: bestand!, maxActiveBirds: limit, maxImagesPerBird: null);
 
   @override
   Future<int?> freeBirdLimit() async => limit;

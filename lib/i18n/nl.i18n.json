@@ -896,7 +896,8 @@
                 "hint": "Tik op een foto om hem groot te bekijken. Houd een foto ingedrukt en sleep hem naar een andere positie – de eerste foto is de omslagfoto en verschijnt in lijsten en op de detailpagina van de vogel.",
                 "done": "Klaar",
                 "count_preview_one": "{{count}} foto",
-                "count_preview_other": "{{count}} foto's"
+                "count_preview_other": "{{count}} foto's",
+                "local_only": "Alleen op dit apparaat – je abonnement synchroniseert minder foto's per vogel"
             },
             "parent": {
                 "title": "Ouders",

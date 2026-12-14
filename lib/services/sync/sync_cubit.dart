@@ -56,6 +56,7 @@ class SyncCubit extends Cubit<SyncState> {
     required AccountService account,
     required SyncTracker tracker,
     required SyncConnector connect,
+    Future<void> Function(SyncEngine engine)? afterSync,
     this.debounce = const Duration(seconds: 2),
     this.interval = const Duration(minutes: 5),
     this.firstBackoff = const Duration(seconds: 5),
@@ -65,6 +66,7 @@ class SyncCubit extends Cubit<SyncState> {
   })  : _account = account,
         _tracker = tracker,
         _connect = connect,
+        _afterSync = afterSync,
         _random = random ?? Random(),
         _clock = clock ?? DateTime.now,
         super(const SyncState.off());
@@ -72,6 +74,7 @@ class SyncCubit extends Cubit<SyncState> {
   final AccountService _account;
   final SyncTracker _tracker;
   final SyncConnector _connect;
+  final Future<void> Function(SyncEngine engine)? _afterSync;
   final Random _random;
   final DateTime Function() _clock;
 
@@ -190,6 +193,8 @@ class SyncCubit extends Cubit<SyncState> {
         await engine.push();
         await engine.pull();
         if (engine != _engine || isClosed) return;
+        await _runAfterSync(engine);
+        if (engine != _engine || isClosed) return;
         _attempt = 0;
         _lastSync = _clock();
         emit(
@@ -202,6 +207,22 @@ class SyncCubit extends Cubit<SyncState> {
         return;
       }
     } while (_again);
+  }
+
+  /// Moves the photo files; a failure is logged and retried next time, so
+  /// a slow photo never holds back the records.
+  Future<void> _runAfterSync(SyncEngine engine) async {
+    try {
+      await _afterSync?.call(engine);
+    } on Object catch (error, stackTrace) {
+      developer.log(
+        'Photo sync failed',
+        name: 'birdbreeder.sync',
+        level: 900,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
   }
 
   void _fail(Object error, StackTrace stackTrace) {
