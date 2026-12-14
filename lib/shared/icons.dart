@@ -54,6 +54,7 @@ abstract final class AppIcons {
   static const IconData postalCode = _Phosphor.mailbox;
   static const IconData city = _Phosphor.buildings;
   static const IconData country = _Phosphor.globeHemisphereWest;
+  static const IconData signOut = _Phosphor.signOut;
   static const IconData save = _Phosphor.floppyDisk;
   static const IconData delete = _Phosphor.trash;
   static const IconData add = _Phosphor.plus;
@@ -86,21 +87,12 @@ abstract final class AppIcons {
   static const IconData separator = _PhosphorFill.circle;
   static const IconData chevronRight = _Phosphor.caretRight;
   static const IconData chevronLeft = _Phosphor.caretLeft;
-  static const IconData arrowForward = _Phosphor.arrowRight;
   static const IconData currentBrood = _Phosphor.egg;
   static const IconData menuBirds = _Phosphor.bird;
   static const IconData menuContacts = _Phosphor.addressBook;
   static const IconData menuBreedings = _Phosphor.egg;
   static const IconData menuFinances = _Phosphor.wallet;
   static const IconData menuCsvImport = _Phosphor.fileArrowUp;
-  static const IconData menuPassportImport = _Phosphor.package;
-  static const IconData menuTrash = _Phosphor.trash;
-  static const IconData passportHandOver = _Phosphor.identificationCard;
-  static const IconData transfers = _Phosphor.arrowsLeftRight;
-  static const IconData transferAccept = _Phosphor.package;
-  static const IconData copyCode = _Phosphor.copy;
-  static const IconData share = _Phosphor.export;
-  static const IconData birdExternal = _Phosphor.package;
   static const IconData menuAccount = _Phosphor.userCircle;
   static const IconData menuHome = _Phosphor.house;
   static const IconData menuMore = _Phosphor.squaresFour;
@@ -125,8 +117,6 @@ abstract final class AppIcons {
   static const IconData checkCircle = _Phosphor.checkCircle;
   static const IconData circle = _PhosphorFill.circle;
   static const IconData cloud = _Phosphor.cloud;
-  static const IconData onlineAccount = _Phosphor.userCircle;
-  static const IconData signOut = _Phosphor.arrowSquareOut;
   static const IconData cloudDone = _Phosphor.cloudCheck;
   static const IconData cloudSync = _Phosphor.arrowsClockwise;
   static const IconData folder = _Phosphor.folder;
@@ -164,7 +154,6 @@ abstract final class AppIcons {
   static const IconData infoOutline = _Phosphor.info;
   static const IconData iosShare = _Phosphor.export;
   static const IconData list = _Phosphor.list;
-  static const IconData viewTable = _Phosphor.table;
   static const IconData currency = _Phosphor.money;
   static const IconData language = _Phosphor.translate;
   static const IconData locationOnOutlined = _Phosphor.mapPin;
@@ -180,7 +169,6 @@ abstract final class AppIcons {
   static const IconData scienceOutlined = _Phosphor.flask;
   static const IconData showChart = _Phosphor.chartLine;
   static const IconData storage = _Phosphor.database;
-  static const IconData today = _Phosphor.calendarCheck;
   static const IconData trendingDown = _Phosphor.trendDown;
   static const IconData trendingUp = _Phosphor.trendUp;
   static const IconData uploadFile = _Phosphor.fileArrowUp;
@@ -199,6 +187,17 @@ abstract final class AppIcons {
   static const IconData healthVaccination = _Phosphor.syringe;
   static const IconData healthIllness = _Phosphor.thermometer;
   static const IconData healthCare = _Phosphor.sparkle;
+  static const IconData menuPassportImport = _Phosphor.package;
+  static const IconData menuTrash = _Phosphor.trash;
+  static const IconData passportHandOver = _Phosphor.identificationCard;
+  static const IconData transfers = _Phosphor.arrowsLeftRight;
+  static const IconData transferAccept = _Phosphor.package;
+  static const IconData copyCode = _Phosphor.copy;
+  static const IconData share = _Phosphor.export;
+  static const IconData birdExternal = _Phosphor.package;
+  static const IconData onlineAccount = _Phosphor.userCircle;
+  static const IconData viewTable = _Phosphor.table;
+  static const IconData qrScan = _Phosphor.qrCode;
 
   // Selected navigation destinations, see DuotoneIcon.
   static const DuotoneIconData menuHomeSelected = (
@@ -233,7 +232,6 @@ abstract final class _Phosphor {
   static const arrowClockwise = IconData(0xe036, fontFamily: 'PhosphorRegular');
   static const arrowDown = IconData(0xe03e, fontFamily: 'PhosphorRegular');
   static const arrowLeft = IconData(0xe058, fontFamily: 'PhosphorRegular');
-  static const arrowRight = IconData(0xe06c, fontFamily: 'PhosphorRegular');
   static const arrowSquareOut = IconData(0xe5de, fontFamily: 'PhosphorRegular');
   static const arrowUp = IconData(0xe08e, fontFamily: 'PhosphorRegular');
   static const arrowsClockwise =
@@ -249,7 +247,6 @@ abstract final class _Phosphor {
   static const buildings = IconData(0xe102, fontFamily: 'PhosphorRegular');
   static const calendar = IconData(0xe108, fontFamily: 'PhosphorRegular');
   static const calendarBlank = IconData(0xe10a, fontFamily: 'PhosphorRegular');
-  static const calendarCheck = IconData(0xe712, fontFamily: 'PhosphorRegular');
   static const calendarDots = IconData(0xe7b4, fontFamily: 'PhosphorRegular');
   static const camera = IconData(0xe10e, fontFamily: 'PhosphorRegular');
   static const cameraPlus = IconData(0xec58, fontFamily: 'PhosphorRegular');
@@ -340,12 +337,14 @@ abstract final class _Phosphor {
   static const play = IconData(0xe3d0, fontFamily: 'PhosphorRegular');
   static const playCircle = IconData(0xe3d2, fontFamily: 'PhosphorRegular');
   static const plus = IconData(0xe3d4, fontFamily: 'PhosphorRegular');
+  static const qrCode = IconData(0xe3e6, fontFamily: 'PhosphorRegular');
   static const question = IconData(0xe3e8, fontFamily: 'PhosphorRegular');
   static const radioButton = IconData(0xeb08, fontFamily: 'PhosphorRegular');
   static const receipt = IconData(0xe3ec, fontFamily: 'PhosphorRegular');
   static const scales = IconData(0xe750, fontFamily: 'PhosphorRegular');
   static const shoppingBag = IconData(0xe416, fontFamily: 'PhosphorRegular');
   static const sidebarSimple = IconData(0xec24, fontFamily: 'PhosphorRegular');
+  static const signOut = IconData(0xe42a, fontFamily: 'PhosphorRegular');
   static const sortAscending = IconData(0xe444, fontFamily: 'PhosphorRegular');
   static const sparkle = IconData(0xe6a2, fontFamily: 'PhosphorRegular');
   static const squaresFour = IconData(0xe464, fontFamily: 'PhosphorRegular');

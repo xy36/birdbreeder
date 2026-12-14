@@ -12,18 +12,51 @@ part of 'app_router.dart';
 
 /// generated route for
 /// [AcceptTransferPage]
-class AcceptTransferRoute extends PageRouteInfo<void> {
-  const AcceptTransferRoute({List<PageRouteInfo>? children})
-      : super(AcceptTransferRoute.name, initialChildren: children);
+class AcceptTransferRoute extends PageRouteInfo<AcceptTransferRouteArgs> {
+  AcceptTransferRoute({String? code, Key? key, List<PageRouteInfo>? children})
+      : super(
+          AcceptTransferRoute.name,
+          args: AcceptTransferRouteArgs(code: code, key: key),
+          rawPathParams: {'code': code},
+          initialChildren: children,
+        );
 
   static const String name = 'AcceptTransferRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const AcceptTransferPage();
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<AcceptTransferRouteArgs>(
+        orElse: () =>
+            AcceptTransferRouteArgs(code: pathParams.optString('code')),
+      );
+      return AcceptTransferPage(code: args.code, key: args.key);
     },
   );
+}
+
+class AcceptTransferRouteArgs {
+  const AcceptTransferRouteArgs({this.code, this.key});
+
+  final String? code;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'AcceptTransferRouteArgs{code: $code, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AcceptTransferRouteArgs) return false;
+    return code == other.code && key == other.key;
+  }
+
+  @override
+  int get hashCode => code.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -990,6 +1023,22 @@ class SpeciesTabRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const SpeciesPage();
+    },
+  );
+}
+
+/// generated route for
+/// [TransferCodeScannerPage]
+class TransferCodeScannerRoute extends PageRouteInfo<void> {
+  const TransferCodeScannerRoute({List<PageRouteInfo>? children})
+      : super(TransferCodeScannerRoute.name, initialChildren: children);
+
+  static const String name = 'TransferCodeScannerRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const TransferCodeScannerPage();
     },
   );
 }

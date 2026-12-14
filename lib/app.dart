@@ -10,6 +10,7 @@ import 'package:birdbreeder/features/finances/cubit/finances_filter_cubit.dart';
 import 'package:birdbreeder/features/onboarding/onboarding_screen.dart';
 import 'package:birdbreeder/features/reminders/cubit/reminder_settings_cubit.dart';
 import 'package:birdbreeder/features/reminders/widgets/reminder_scheduler.dart';
+import 'package:birdbreeder/features/transfer/transfer_link_listener.dart';
 import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/services/authentication/i_authentication_service.dart';
 import 'package:birdbreeder/services/injection.dart';
@@ -208,7 +209,10 @@ class _RouterApp extends StatelessWidget {
           child: ExportListener(
             child: ReminderScheduler(
               appRouter: appRouter,
-              child: child ?? const SizedBox.shrink(),
+              child: TransferLinkListener(
+                appRouter: appRouter,
+                child: child ?? const SizedBox.shrink(),
+              ),
             ),
           ),
         ),

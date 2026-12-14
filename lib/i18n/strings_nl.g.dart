@@ -1847,6 +1847,12 @@ class _TranslationsTransferNl extends TranslationsTransferDe {
   @override
   late final _TranslationsTransferErrorsNl errors =
       _TranslationsTransferErrorsNl._(_root);
+  @override
+  late final _TranslationsTransferScanNl scan =
+      _TranslationsTransferScanNl._(_root);
+  @override
+  late final _TranslationsTransferLinkNl link =
+      _TranslationsTransferLinkNl._(_root);
 }
 
 // Path: finances.categories
@@ -5210,6 +5216,13 @@ class _TranslationsTransferAcceptNl extends TranslationsTransferAcceptDe {
       'Mijn naam en kwekersnummer naar de verkoper sturen';
   @override
   String get action => 'Accepteren en importeren';
+  @override
+  String get scan => 'QR-code scannen';
+  @override
+  String get sign_in_hint =>
+      'Meld je aan met je account om de overdracht te accepteren. Zonder account kun je de vogel als bestand downloaden op de overdrachtspagina.';
+  @override
+  String get sign_in => 'Aanmelden';
 }
 
 // Path: transfer.events
@@ -5255,6 +5268,40 @@ class _TranslationsTransferErrorsNl extends TranslationsTransferErrorsDe {
       'De server is niet bereikbaar. Controleer je internetverbinding';
   @override
   String get unknown => 'Dat is niet gelukt. Probeer het opnieuw';
+}
+
+// Path: transfer.scan
+class _TranslationsTransferScanNl extends TranslationsTransferScanDe {
+  _TranslationsTransferScanNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'QR-code scannen';
+  @override
+  String get hint => 'Richt de camera op de QR-code van de overdracht.';
+  @override
+  String get not_a_transfer => 'Dit is geen overdrachtscode.';
+  @override
+  String get no_camera =>
+      'Geen toegang tot de camera. Sta het toe in de instellingen of voer de code in.';
+}
+
+// Path: transfer.link
+class _TranslationsTransferLinkNl extends TranslationsTransferLinkDe {
+  _TranslationsTransferLinkNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get no_account =>
+      'Overdrachten met een code vereisen een online account. Download de vogel als bestand op de overdrachtspagina.';
 }
 
 // Path: finances.categories.filters

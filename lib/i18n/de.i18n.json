@@ -1915,7 +1915,10 @@
             "code_hint": "z. B. ABCDE-FGHJK",
             "code_invalid": "Der Code hat 10 Zeichen",
             "share_profile": "Meinen Namen und meine Züchternummer an den Verkäufer senden",
-            "action": "Annehmen und importieren"
+            "action": "Annehmen und importieren",
+            "scan": "QR-Code scannen",
+            "sign_in_hint": "Melde dich mit deinem Konto an, um die Übergabe anzunehmen. Ohne Konto kannst du den Vogel auf der Übergabe-Seite als Datei herunterladen.",
+            "sign_in": "Anmelden"
         },
         "events": {
             "created": "Übergabe erstellt",
@@ -1930,6 +1933,15 @@
             "not_signed_in": "Bitte melde dich erneut an",
             "network": "Der Server ist nicht erreichbar. Bitte prüfe deine Internetverbindung",
             "unknown": "Das hat nicht geklappt. Bitte versuche es noch einmal"
+        },
+        "scan": {
+            "title": "QR-Code scannen",
+            "hint": "Halte die Kamera auf den QR-Code der Übergabe.",
+            "not_a_transfer": "Das ist kein Übergabe-Code.",
+            "no_camera": "Kein Zugriff auf die Kamera. Erlaube ihn in den Einstellungen oder gib den Code ein."
+        },
+        "link": {
+            "no_account": "Übergaben per Code brauchen ein Online-Konto. Lade den Vogel auf der Übergabe-Seite als Datei herunter."
         }
     }
 }

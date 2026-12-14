@@ -1915,7 +1915,10 @@
             "code_hint": "bijv. ABCDE-FGHJK",
             "code_invalid": "De code heeft 10 tekens",
             "share_profile": "Mijn naam en kwekersnummer naar de verkoper sturen",
-            "action": "Accepteren en importeren"
+            "action": "Accepteren en importeren",
+            "scan": "QR-code scannen",
+            "sign_in_hint": "Meld je aan met je account om de overdracht te accepteren. Zonder account kun je de vogel als bestand downloaden op de overdrachtspagina.",
+            "sign_in": "Aanmelden"
         },
         "events": {
             "created": "Overdracht gemaakt",
@@ -1930,6 +1933,15 @@
             "not_signed_in": "Log opnieuw in",
             "network": "De server is niet bereikbaar. Controleer je internetverbinding",
             "unknown": "Dat is niet gelukt. Probeer het opnieuw"
+        },
+        "scan": {
+            "title": "QR-code scannen",
+            "hint": "Richt de camera op de QR-code van de overdracht.",
+            "not_a_transfer": "Dit is geen overdrachtscode.",
+            "no_camera": "Geen toegang tot de camera. Sta het toe in de instellingen of voer de code in."
+        },
+        "link": {
+            "no_account": "Overdrachten met een code vereisen een online account. Download de vogel als bestand op de overdrachtspagina."
         }
     }
 }

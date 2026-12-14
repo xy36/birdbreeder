@@ -94,7 +94,14 @@ void main() {
     });
 
     testWidgets('refuses a code of the wrong shape', (tester) async {
-      await pump(tester, AcceptTransferView(profile: () => null));
+      await pump(
+        tester,
+        AcceptTransferView(
+          profile: () => null,
+          signedIn: true,
+          canScan: false,
+        ),
+      );
 
       await tester.enterText(find.byType(TextFormField), 'ABC');
       await tester.tap(find.text(t.transfer.accept.action));
@@ -105,7 +112,14 @@ void main() {
     });
 
     testWidgets('accepts a typed code', (tester) async {
-      await pump(tester, AcceptTransferView(profile: () => null));
+      await pump(
+        tester,
+        AcceptTransferView(
+          profile: () => null,
+          signedIn: true,
+          canScan: false,
+        ),
+      );
 
       await tester.enterText(find.byType(TextFormField), 'abcde-fghjk');
       await tester.tap(find.text(t.transfer.accept.action));

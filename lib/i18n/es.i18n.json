@@ -1915,7 +1915,10 @@
             "code_hint": "p. ej. ABCDE-FGHJK",
             "code_invalid": "El código tiene 10 caracteres",
             "share_profile": "Enviar mi nombre y número de criador al vendedor",
-            "action": "Aceptar e importar"
+            "action": "Aceptar e importar",
+            "scan": "Escanear código QR",
+            "sign_in_hint": "Inicia sesión con tu cuenta para aceptar la transferencia. Sin cuenta puedes descargar el ave como archivo en la página de la transferencia.",
+            "sign_in": "Iniciar sesión"
         },
         "events": {
             "created": "Transferencia creada",
@@ -1930,6 +1933,15 @@
             "not_signed_in": "Vuelve a iniciar sesión",
             "network": "No se puede acceder al servidor. Comprueba tu conexión a internet",
             "unknown": "No ha funcionado. Inténtalo de nuevo"
+        },
+        "scan": {
+            "title": "Escanear código QR",
+            "hint": "Apunta la cámara al código QR de la transferencia.",
+            "not_a_transfer": "Esto no es un código de transferencia.",
+            "no_camera": "Sin acceso a la cámara. Permítelo en los ajustes o introduce el código."
+        },
+        "link": {
+            "no_account": "Las transferencias por código necesitan una cuenta en línea. Descarga el ave como archivo en la página de la transferencia."
         }
     }
 }

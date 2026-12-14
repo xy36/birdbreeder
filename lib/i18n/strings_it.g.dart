@@ -1847,6 +1847,12 @@ class _TranslationsTransferIt extends TranslationsTransferDe {
   @override
   late final _TranslationsTransferErrorsIt errors =
       _TranslationsTransferErrorsIt._(_root);
+  @override
+  late final _TranslationsTransferScanIt scan =
+      _TranslationsTransferScanIt._(_root);
+  @override
+  late final _TranslationsTransferLinkIt link =
+      _TranslationsTransferLinkIt._(_root);
 }
 
 // Path: finances.categories
@@ -5211,6 +5217,13 @@ class _TranslationsTransferAcceptIt extends TranslationsTransferAcceptDe {
       'Invia il mio nome e il mio numero di allevatore al venditore';
   @override
   String get action => 'Accetta e importa';
+  @override
+  String get scan => 'Scansiona codice QR';
+  @override
+  String get sign_in_hint =>
+      'Accedi con il tuo account per accettare il trasferimento. Senza account puoi scaricare l’uccello come file dalla pagina del trasferimento.';
+  @override
+  String get sign_in => 'Accedi';
 }
 
 // Path: transfer.events
@@ -5256,6 +5269,40 @@ class _TranslationsTransferErrorsIt extends TranslationsTransferErrorsDe {
       'Il server non è raggiungibile. Controlla la connessione a internet';
   @override
   String get unknown => 'Non ha funzionato. Riprova';
+}
+
+// Path: transfer.scan
+class _TranslationsTransferScanIt extends TranslationsTransferScanDe {
+  _TranslationsTransferScanIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Scansiona codice QR';
+  @override
+  String get hint => 'Inquadra il codice QR del trasferimento.';
+  @override
+  String get not_a_transfer => 'Questo non è un codice di trasferimento.';
+  @override
+  String get no_camera =>
+      'Nessun accesso alla fotocamera. Consentilo nelle impostazioni o inserisci il codice.';
+}
+
+// Path: transfer.link
+class _TranslationsTransferLinkIt extends TranslationsTransferLinkDe {
+  _TranslationsTransferLinkIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get no_account =>
+      'I trasferimenti tramite codice richiedono un account online. Scarica l’uccello come file dalla pagina del trasferimento.';
 }
 
 // Path: finances.categories.filters
