@@ -250,7 +250,8 @@
                 "failed": "Server not reachable, trying again at {{time}}",
                 "sign_in_required": "Please sign in again",
                 "sync_now": "Sync now",
-                "turn_on": "Turn on"
+                "turn_on": "Turn on",
+                "paused": "Paused: too many active birds for your plan"
             },
             "link": {
                 "title": "Turn on sync",
@@ -269,6 +270,20 @@
                 "failed": "That did not work. Please check your internet connection and try again.",
                 "retry": "Try again",
                 "close": "Done"
+            },
+            "plan": {
+                "title": "Plan: {{plan}}",
+                "active_of": "{{count}} of {{max}} active birds",
+                "active_unlimited": "{{count}} active birds",
+                "over_limit": "Over the limit. Sync pauses on {{date}} unless your stock is back within the limit by then.",
+                "paused": "Sync paused. Sell or remove birds or change your plan. You keep working on this device as usual.",
+                "names": {
+                    "free": "Free",
+                    "s": "Plan S",
+                    "m": "Plan M",
+                    "l": "Plan L",
+                    "internal": "Internal"
+                }
             }
         }
     },

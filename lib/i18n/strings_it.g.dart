@@ -2364,6 +2364,9 @@ class _TranslationsAccountOnlineIt extends TranslationsAccountOnlineDe {
   @override
   late final _TranslationsAccountOnlineLinkIt link =
       _TranslationsAccountOnlineLinkIt._(_root);
+  @override
+  late final _TranslationsAccountOnlinePlanIt plan =
+      _TranslationsAccountOnlinePlanIt._(_root);
 }
 
 // Path: backup.external
@@ -5525,6 +5528,8 @@ class _TranslationsAccountOnlineSyncIt extends TranslationsAccountOnlineSyncDe {
   String get sync_now => 'Sincronizza ora';
   @override
   String get turn_on => 'Attiva';
+  @override
+  String get paused => 'In pausa: troppi uccelli attivi per il tuo piano';
 }
 
 // Path: account.online.link
@@ -5577,6 +5582,33 @@ class _TranslationsAccountOnlineLinkIt extends TranslationsAccountOnlineLinkDe {
   String get retry => 'Riprova';
   @override
   String get close => 'Fatto';
+}
+
+// Path: account.online.plan
+class _TranslationsAccountOnlinePlanIt extends TranslationsAccountOnlinePlanDe {
+  _TranslationsAccountOnlinePlanIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String title({required Object Plan}) => 'Piano: ${Plan}';
+  @override
+  String active_of({required Object Count, required Object Max}) =>
+      '${Count} di ${Max} uccelli attivi';
+  @override
+  String active_unlimited({required Object Count}) => '${Count} uccelli attivi';
+  @override
+  String over_limit({required Object Date}) =>
+      'Oltre il limite. La sincronizzazione si interrompe il ${Date} se l’allevamento non rientra nel limite entro allora.';
+  @override
+  String get paused =>
+      'Sincronizzazione in pausa. Vendi o rimuovi uccelli o cambia piano. Su questo dispositivo continui a lavorare normalmente.';
+  @override
+  late final _TranslationsAccountOnlinePlanNamesIt names =
+      _TranslationsAccountOnlinePlanNamesIt._(_root);
 }
 
 // Path: backup.cloud.choose_folder_dialog
@@ -6516,4 +6548,26 @@ class _TranslationsDocumentsTypesSaleReceiptIt
   String get description => 'Ricevuta per vendita o cessione';
   @override
   String get file_name => 'ricevuta_cessione';
+}
+
+// Path: account.online.plan.names
+class _TranslationsAccountOnlinePlanNamesIt
+    extends TranslationsAccountOnlinePlanNamesDe {
+  _TranslationsAccountOnlinePlanNamesIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get free => 'Gratis';
+  @override
+  String get s => 'Piano S';
+  @override
+  String get m => 'Piano M';
+  @override
+  String get l => 'Piano L';
+  @override
+  String get internal => 'Interno';
 }

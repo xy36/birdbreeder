@@ -38,6 +38,10 @@ sealed class SyncState with _$SyncState {
   /// The server no longer accepts the session; the user must sign in again.
   const factory SyncState.signInRequired({DateTime? lastSync}) =
       SyncSignInRequired;
+
+  /// The Bestand is over its plan after the grace period (B-08): the server
+  /// takes changes again once it is back within the limit.
+  const factory SyncState.paused({DateTime? lastSync}) = SyncPaused;
 }
 
 /// Opens the engine for [user], or `null` while the device is not linked.
@@ -237,6 +241,14 @@ class SyncCubit extends Cubit<SyncState> {
       emit(SyncState.signInRequired(lastSync: _lastSync));
       return;
     }
+    if (isPausedByServer(error)) {
+      // Waiting longer does not help: the next local change or the regular
+      // interval tries again, so selling a bird lifts the pause at once.
+      _attempt = 0;
+      emit(SyncState.paused(lastSync: _lastSync));
+      _schedule(interval);
+      return;
+    }
     _attempt++;
     final wait = backoff(_attempt);
     emit(
@@ -248,6 +260,10 @@ class SyncCubit extends Cubit<SyncState> {
     );
     _schedule(wait);
   }
+
+  /// Whether [error] is the server refusing changes of a paused Bestand.
+  static bool isPausedByServer(Object error) =>
+      error is SyncTransportException && error.body.contains('sync paused');
 
   /// The wait before retry number [attempt]: doubling from [firstBackoff],
   /// capped at [maxBackoff], then shortened by a random share of up to half.

@@ -2362,6 +2362,9 @@ class _TranslationsAccountOnlineNl extends TranslationsAccountOnlineDe {
   @override
   late final _TranslationsAccountOnlineLinkNl link =
       _TranslationsAccountOnlineLinkNl._(_root);
+  @override
+  late final _TranslationsAccountOnlinePlanNl plan =
+      _TranslationsAccountOnlinePlanNl._(_root);
 }
 
 // Path: backup.external
@@ -5524,6 +5527,8 @@ class _TranslationsAccountOnlineSyncNl extends TranslationsAccountOnlineSyncDe {
   String get sync_now => 'Nu synchroniseren';
   @override
   String get turn_on => 'Inschakelen';
+  @override
+  String get paused => 'Gepauzeerd: te veel actieve vogels voor je abonnement';
 }
 
 // Path: account.online.link
@@ -5576,6 +5581,33 @@ class _TranslationsAccountOnlineLinkNl extends TranslationsAccountOnlineLinkDe {
   String get retry => 'Opnieuw proberen';
   @override
   String get close => 'Klaar';
+}
+
+// Path: account.online.plan
+class _TranslationsAccountOnlinePlanNl extends TranslationsAccountOnlinePlanDe {
+  _TranslationsAccountOnlinePlanNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String title({required Object Plan}) => 'Abonnement: ${Plan}';
+  @override
+  String active_of({required Object Count, required Object Max}) =>
+      '${Count} van ${Max} actieve vogels';
+  @override
+  String active_unlimited({required Object Count}) => '${Count} actieve vogels';
+  @override
+  String over_limit({required Object Date}) =>
+      'Boven de limiet. De synchronisatie pauzeert op ${Date} als je bestand dan niet weer binnen de limiet valt.';
+  @override
+  String get paused =>
+      'Synchronisatie gepauzeerd. Verkoop of verwijder vogels of kies een ander abonnement. Op dit apparaat werk je gewoon verder.';
+  @override
+  late final _TranslationsAccountOnlinePlanNamesNl names =
+      _TranslationsAccountOnlinePlanNamesNl._(_root);
 }
 
 // Path: backup.cloud.choose_folder_dialog
@@ -6514,4 +6546,26 @@ class _TranslationsDocumentsTypesSaleReceiptNl
   String get description => 'Bewijs voor verkoop of overdracht';
   @override
   String get file_name => 'overdrachtsbewijs';
+}
+
+// Path: account.online.plan.names
+class _TranslationsAccountOnlinePlanNamesNl
+    extends TranslationsAccountOnlinePlanNamesDe {
+  _TranslationsAccountOnlinePlanNamesNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get free => 'Gratis';
+  @override
+  String get s => 'Abonnement S';
+  @override
+  String get m => 'Abonnement M';
+  @override
+  String get l => 'Abonnement L';
+  @override
+  String get internal => 'Intern';
 }

@@ -195,6 +195,12 @@ und verlassen sich auf RLS. Beides wird mit pgTAP getestet.
 - `enforce_bird_quota` auf `birds`: Setzt nach Insert/Update
   `over_limit_since` bzw. setzt es zurück. Die Pause selbst setzt der tägliche
   Job (14 Tage Kulanz, B-08).
+  Stand 14.12.2026 (Paket 4.4): Job `pause_over_limit` täglich um 02:41 UTC.
+  Ein pausierter Bestand nimmt einen Push nur an, wenn er danach wieder im
+  Limit liegt: Verkaufen oder Entfernen hebt die Pause sofort auf, andere
+  Änderungen werden zurückgerollt. Ziehen (`sync_pull`) geht weiter. Ein
+  Tarifwechsel prüft das Limit sofort neu (Trigger `plan_changed`).
+  `get_my_workspace` liefert zusätzlich `grace_ends_at`.
 - `enforce_image_quota` auf `bird_images`: Lehnt Bilder über dem Bild-Limit ab
   (B-21, zweite Sicherung zu B-23). **Noch nicht gebaut:** Ein Fehler in
   `sync_push` würde den ganzen Push abbrechen und die Outbox blockieren;

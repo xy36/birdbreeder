@@ -13,6 +13,7 @@ import 'package:birdbreeder/services/images/device_local_images.dart';
 import 'package:birdbreeder/services/server/server_config.dart';
 import 'package:birdbreeder/services/sync/image_sync.dart';
 import 'package:birdbreeder/services/sync/image_sync_hub.dart';
+import 'package:birdbreeder/services/sync/plan_usage.dart';
 import 'package:birdbreeder/services/sync/supabase_remote_images.dart';
 import 'package:birdbreeder/services/sync/supabase_sync_server_info.dart';
 import 'package:birdbreeder/services/sync/sync_cubit.dart';
@@ -89,6 +90,10 @@ Future<void> registerCloud(GetIt locator, ServerConfig config) async {
         ),
         // Stops before a backup restore replaces the database it writes to.
         dispose: (sync) => sync.close(),
+      )
+      ..registerSingleton(
+        PlanUsageCubit(() => _planUsage(client)),
+        dispose: (usage) => usage.close(),
       );
     locator.registerSingleton(
       SyncLinker(
@@ -164,4 +169,13 @@ Future<void> _syncPhotos(
         );
   hub.active = images;
   await images.run();
+}
+
+/// The plan usage of the signed-in account, `null` without a Bestand.
+Future<PlanUsage?> _planUsage(SupabaseClient client) async {
+  if (client.auth.currentSession == null) return null;
+  final answer = await client.rpc<dynamic>('get_my_workspace');
+  return answer is Map<String, dynamic>
+      ? PlanUsage.fromWorkspace(answer)
+      : null;
 }

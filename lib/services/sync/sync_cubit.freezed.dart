@@ -56,6 +56,7 @@ extension SyncStatePatterns on SyncState {
     TResult Function(SyncSyncing value)? syncing,
     TResult Function(SyncFailed value)? failed,
     TResult Function(SyncSignInRequired value)? signInRequired,
+    TResult Function(SyncPaused value)? paused,
     required TResult orElse(),
   }) {
     final _that = this;
@@ -72,6 +73,8 @@ extension SyncStatePatterns on SyncState {
         return failed(_that);
       case SyncSignInRequired() when signInRequired != null:
         return signInRequired(_that);
+      case SyncPaused() when paused != null:
+        return paused(_that);
       case _:
         return orElse();
     }
@@ -98,6 +101,7 @@ extension SyncStatePatterns on SyncState {
     required TResult Function(SyncSyncing value) syncing,
     required TResult Function(SyncFailed value) failed,
     required TResult Function(SyncSignInRequired value) signInRequired,
+    required TResult Function(SyncPaused value) paused,
   }) {
     final _that = this;
     switch (_that) {
@@ -113,6 +117,8 @@ extension SyncStatePatterns on SyncState {
         return failed(_that);
       case SyncSignInRequired():
         return signInRequired(_that);
+      case SyncPaused():
+        return paused(_that);
     }
   }
 
@@ -136,6 +142,7 @@ extension SyncStatePatterns on SyncState {
     TResult? Function(SyncSyncing value)? syncing,
     TResult? Function(SyncFailed value)? failed,
     TResult? Function(SyncSignInRequired value)? signInRequired,
+    TResult? Function(SyncPaused value)? paused,
   }) {
     final _that = this;
     switch (_that) {
@@ -151,6 +158,8 @@ extension SyncStatePatterns on SyncState {
         return failed(_that);
       case SyncSignInRequired() when signInRequired != null:
         return signInRequired(_that);
+      case SyncPaused() when paused != null:
+        return paused(_that);
       case _:
         return null;
     }
@@ -176,6 +185,7 @@ extension SyncStatePatterns on SyncState {
     TResult Function(DateTime? lastSync)? syncing,
     TResult Function(DateTime retryAt, int attempt, DateTime? lastSync)? failed,
     TResult Function(DateTime? lastSync)? signInRequired,
+    TResult Function(DateTime? lastSync)? paused,
     required TResult orElse(),
   }) {
     final _that = this;
@@ -192,6 +202,8 @@ extension SyncStatePatterns on SyncState {
         return failed(_that.retryAt, _that.attempt, _that.lastSync);
       case SyncSignInRequired() when signInRequired != null:
         return signInRequired(_that.lastSync);
+      case SyncPaused() when paused != null:
+        return paused(_that.lastSync);
       case _:
         return orElse();
     }
@@ -219,6 +231,7 @@ extension SyncStatePatterns on SyncState {
     required TResult Function(DateTime retryAt, int attempt, DateTime? lastSync)
         failed,
     required TResult Function(DateTime? lastSync) signInRequired,
+    required TResult Function(DateTime? lastSync) paused,
   }) {
     final _that = this;
     switch (_that) {
@@ -234,6 +247,8 @@ extension SyncStatePatterns on SyncState {
         return failed(_that.retryAt, _that.attempt, _that.lastSync);
       case SyncSignInRequired():
         return signInRequired(_that.lastSync);
+      case SyncPaused():
+        return paused(_that.lastSync);
     }
   }
 
@@ -258,6 +273,7 @@ extension SyncStatePatterns on SyncState {
     TResult? Function(DateTime retryAt, int attempt, DateTime? lastSync)?
         failed,
     TResult? Function(DateTime? lastSync)? signInRequired,
+    TResult? Function(DateTime? lastSync)? paused,
   }) {
     final _that = this;
     switch (_that) {
@@ -273,6 +289,8 @@ extension SyncStatePatterns on SyncState {
         return failed(_that.retryAt, _that.attempt, _that.lastSync);
       case SyncSignInRequired() when signInRequired != null:
         return signInRequired(_that.lastSync);
+      case SyncPaused() when paused != null:
+        return paused(_that.lastSync);
       case _:
         return null;
     }
@@ -590,6 +608,70 @@ class _$SyncSignInRequiredCopyWithImpl<$Res>
     Object? lastSync = freezed,
   }) {
     return _then(SyncSignInRequired(
+      lastSync: freezed == lastSync
+          ? _self.lastSync
+          : lastSync // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ));
+  }
+}
+
+/// @nodoc
+
+class SyncPaused implements SyncState {
+  const SyncPaused({this.lastSync});
+
+  final DateTime? lastSync;
+
+  /// Create a copy of SyncState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $SyncPausedCopyWith<SyncPaused> get copyWith =>
+      _$SyncPausedCopyWithImpl<SyncPaused>(this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is SyncPaused &&
+            (identical(other.lastSync, lastSync) ||
+                other.lastSync == lastSync));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, lastSync);
+
+  @override
+  String toString() {
+    return 'SyncState.paused(lastSync: $lastSync)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $SyncPausedCopyWith<$Res>
+    implements $SyncStateCopyWith<$Res> {
+  factory $SyncPausedCopyWith(
+          SyncPaused value, $Res Function(SyncPaused) _then) =
+      _$SyncPausedCopyWithImpl;
+  @useResult
+  $Res call({DateTime? lastSync});
+}
+
+/// @nodoc
+class _$SyncPausedCopyWithImpl<$Res> implements $SyncPausedCopyWith<$Res> {
+  _$SyncPausedCopyWithImpl(this._self, this._then);
+
+  final SyncPaused _self;
+  final $Res Function(SyncPaused) _then;
+
+  /// Create a copy of SyncState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? lastSync = freezed,
+  }) {
+    return _then(SyncPaused(
       lastSync: freezed == lastSync
           ? _self.lastSync
           : lastSync // ignore: cast_nullable_to_non_nullable

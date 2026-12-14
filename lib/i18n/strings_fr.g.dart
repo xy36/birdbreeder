@@ -2365,6 +2365,9 @@ class _TranslationsAccountOnlineFr extends TranslationsAccountOnlineDe {
   @override
   late final _TranslationsAccountOnlineLinkFr link =
       _TranslationsAccountOnlineLinkFr._(_root);
+  @override
+  late final _TranslationsAccountOnlinePlanFr plan =
+      _TranslationsAccountOnlinePlanFr._(_root);
 }
 
 // Path: backup.external
@@ -5532,6 +5535,8 @@ class _TranslationsAccountOnlineSyncFr extends TranslationsAccountOnlineSyncDe {
   String get sync_now => 'Synchroniser maintenant';
   @override
   String get turn_on => 'Activer';
+  @override
+  String get paused => 'En pause : trop d’oiseaux actifs pour votre formule';
 }
 
 // Path: account.online.link
@@ -5584,6 +5589,33 @@ class _TranslationsAccountOnlineLinkFr extends TranslationsAccountOnlineLinkDe {
   String get retry => 'Réessayer';
   @override
   String get close => 'Terminé';
+}
+
+// Path: account.online.plan
+class _TranslationsAccountOnlinePlanFr extends TranslationsAccountOnlinePlanDe {
+  _TranslationsAccountOnlinePlanFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String title({required Object Plan}) => 'Formule : ${Plan}';
+  @override
+  String active_of({required Object Count, required Object Max}) =>
+      '${Count} sur ${Max} oiseaux actifs';
+  @override
+  String active_unlimited({required Object Count}) => '${Count} oiseaux actifs';
+  @override
+  String over_limit({required Object Date}) =>
+      'Au-delà de la limite. La synchronisation sera suspendue le ${Date} si votre élevage n’est pas revenu dans la limite d’ici là.';
+  @override
+  String get paused =>
+      'Synchronisation suspendue. Vendez ou retirez des oiseaux ou changez de formule. Sur cet appareil, vous continuez à travailler normalement.';
+  @override
+  late final _TranslationsAccountOnlinePlanNamesFr names =
+      _TranslationsAccountOnlinePlanNamesFr._(_root);
 }
 
 // Path: backup.cloud.choose_folder_dialog
@@ -6525,4 +6557,26 @@ class _TranslationsDocumentsTypesSaleReceiptFr
   String get description => 'Justificatif de vente ou de cession';
   @override
   String get file_name => 'attestation_cession';
+}
+
+// Path: account.online.plan.names
+class _TranslationsAccountOnlinePlanNamesFr
+    extends TranslationsAccountOnlinePlanNamesDe {
+  _TranslationsAccountOnlinePlanNamesFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get free => 'Gratuit';
+  @override
+  String get s => 'Formule S';
+  @override
+  String get m => 'Formule M';
+  @override
+  String get l => 'Formule L';
+  @override
+  String get internal => 'Interne';
 }

@@ -250,7 +250,8 @@
                 "failed": "Server nicht erreichbar, neuer Versuch um {{time}} Uhr",
                 "sign_in_required": "Bitte melde dich erneut an",
                 "sync_now": "Jetzt synchronisieren",
-                "turn_on": "Einschalten"
+                "turn_on": "Einschalten",
+                "paused": "Pausiert: zu viele aktive Vögel für deinen Tarif"
             },
             "link": {
                 "title": "Sync einschalten",
@@ -269,6 +270,20 @@
                 "failed": "Das hat nicht geklappt. Bitte prüfe deine Internetverbindung und versuche es noch einmal.",
                 "retry": "Erneut versuchen",
                 "close": "Fertig"
+            },
+            "plan": {
+                "title": "Tarif: {{plan}}",
+                "active_of": "{{count}} von {{max}} aktiven Vögeln",
+                "active_unlimited": "{{count}} aktive Vögel",
+                "over_limit": "Über dem Limit. Der Sync pausiert am {{date}}, wenn der Bestand bis dahin nicht wieder ins Limit passt.",
+                "paused": "Sync pausiert. Verkaufe oder entferne Vögel oder wechsle den Tarif. Auf diesem Gerät arbeitest du normal weiter.",
+                "names": {
+                    "free": "Gratis",
+                    "s": "Abo S",
+                    "m": "Abo M",
+                    "l": "Abo L",
+                    "internal": "Intern"
+                }
             }
         }
     },

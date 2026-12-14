@@ -250,7 +250,8 @@
                 "failed": "Serveur injoignable, nouvel essai à {{time}}",
                 "sign_in_required": "Veuillez vous reconnecter",
                 "sync_now": "Synchroniser maintenant",
-                "turn_on": "Activer"
+                "turn_on": "Activer",
+                "paused": "En pause : trop d’oiseaux actifs pour votre formule"
             },
             "link": {
                 "title": "Activer la synchronisation",
@@ -269,6 +270,20 @@
                 "failed": "Cela n'a pas fonctionné. Vérifiez votre connexion internet et réessayez.",
                 "retry": "Réessayer",
                 "close": "Terminé"
+            },
+            "plan": {
+                "title": "Formule : {{plan}}",
+                "active_of": "{{count}} sur {{max}} oiseaux actifs",
+                "active_unlimited": "{{count}} oiseaux actifs",
+                "over_limit": "Au-delà de la limite. La synchronisation sera suspendue le {{date}} si votre élevage n’est pas revenu dans la limite d’ici là.",
+                "paused": "Synchronisation suspendue. Vendez ou retirez des oiseaux ou changez de formule. Sur cet appareil, vous continuez à travailler normalement.",
+                "names": {
+                    "free": "Gratuit",
+                    "s": "Formule S",
+                    "m": "Formule M",
+                    "l": "Formule L",
+                    "internal": "Interne"
+                }
             }
         }
     },

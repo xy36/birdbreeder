@@ -78,6 +78,10 @@ Jedes Paket kommt erst in der Phase dazu, die es braucht.
     Limit des Tarifs bleiben auf dem Gerät und tragen in der Fotoverwaltung
     das Zeichen „Nur auf diesem Gerät“ (B-23). Im Browser noch ohne Fotos
     (Bildablage im Web: Phase 5).
+  - Stand 14.12.2026 (Paket 4.4): Zeile „Tarif“ in der Online-Konto-Karte
+    mit aktiven Vögeln gegen das Limit, über dem Limit mit dem Tag, an dem
+    der Sync pausiert, und bei Pause mit dem Weg zurück. Der Sync zeigt
+    „Pausiert“ und versucht es ohne Backoff bei der nächsten Änderung neu.
 - **Anmelden:** E-Mail/Passwort, „Mit Apple anmelden“, „Mit Google anmelden“.
   Registrieren, Passwort vergessen, Bestätigungsmail erneut senden.
 - **Verknüpfen-Dialog** nach dem ersten Login (Kapitel 03), mit Fortschritt für
