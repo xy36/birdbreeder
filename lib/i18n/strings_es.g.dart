@@ -2367,6 +2367,9 @@ class _TranslationsAccountOnlineEs extends TranslationsAccountOnlineDe {
   @override
   late final _TranslationsAccountOnlinePlanEs plan =
       _TranslationsAccountOnlinePlanEs._(_root);
+  @override
+  late final _TranslationsAccountOnlineDuplicatesEs duplicates =
+      _TranslationsAccountOnlineDuplicatesEs._(_root);
 }
 
 // Path: backup.external
@@ -5614,6 +5617,44 @@ class _TranslationsAccountOnlinePlanEs extends TranslationsAccountOnlinePlanDe {
       _TranslationsAccountOnlinePlanNamesEs._(_root);
 }
 
+// Path: account.online.duplicates
+class _TranslationsAccountOnlineDuplicatesEs
+    extends TranslationsAccountOnlineDuplicatesDe {
+  _TranslationsAccountOnlineDuplicatesEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Posibles duplicados';
+  @override
+  String get none => 'No se han encontrado duplicados.';
+  @override
+  String get intro =>
+      'Estas entradas se crearon por separado en dos dispositivos y parecen iguales. Elige la que quieres conservar. Todas las referencias pasan a ella y las demás van a la papelera.';
+  @override
+  String created({required Object Date}) => 'Creada el ${Date}';
+  @override
+  String get keep => 'Conservar';
+  @override
+  String get confirm_title => '¿Fusionar?';
+  @override
+  String confirm_body({required Object Count}) =>
+      '${Count} entradas más se fusionan con esta y se mueven a la papelera.';
+  @override
+  String get merge => 'Fusionar';
+  @override
+  String row_title({required Object Count}) => 'Posibles duplicados: ${Count}';
+  @override
+  String get row_subtitle =>
+      'Revisa las entradas creadas dos veces antes de sincronizar';
+  @override
+  late final _TranslationsAccountOnlineDuplicatesKindsEs kinds =
+      _TranslationsAccountOnlineDuplicatesKindsEs._(_root);
+}
+
 // Path: backup.cloud.choose_folder_dialog
 class _TranslationsBackupCloudChooseFolderDialogEs
     extends TranslationsBackupCloudChooseFolderDialogDe {
@@ -6576,4 +6617,24 @@ class _TranslationsAccountOnlinePlanNamesEs
   String get l => 'Plan L';
   @override
   String get internal => 'Interno';
+}
+
+// Path: account.online.duplicates.kinds
+class _TranslationsAccountOnlineDuplicatesKindsEs
+    extends TranslationsAccountOnlineDuplicatesKindsDe {
+  _TranslationsAccountOnlineDuplicatesKindsEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get bird => 'Ave';
+  @override
+  String get contact => 'Contacto';
+  @override
+  String get species => 'Especie';
+  @override
+  String get color => 'Color';
 }

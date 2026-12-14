@@ -2368,6 +2368,9 @@ class _TranslationsAccountOnlineFr extends TranslationsAccountOnlineDe {
   @override
   late final _TranslationsAccountOnlinePlanFr plan =
       _TranslationsAccountOnlinePlanFr._(_root);
+  @override
+  late final _TranslationsAccountOnlineDuplicatesFr duplicates =
+      _TranslationsAccountOnlineDuplicatesFr._(_root);
 }
 
 // Path: backup.external
@@ -5618,6 +5621,44 @@ class _TranslationsAccountOnlinePlanFr extends TranslationsAccountOnlinePlanDe {
       _TranslationsAccountOnlinePlanNamesFr._(_root);
 }
 
+// Path: account.online.duplicates
+class _TranslationsAccountOnlineDuplicatesFr
+    extends TranslationsAccountOnlineDuplicatesDe {
+  _TranslationsAccountOnlineDuplicatesFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Doublons possibles';
+  @override
+  String get none => 'Aucun doublon trouvé.';
+  @override
+  String get intro =>
+      'Ces entrées ont été créées séparément sur deux appareils et se ressemblent. Choisissez celle à conserver. Toutes les références lui sont rattachées, les autres vont à la corbeille.';
+  @override
+  String created({required Object Date}) => 'Créée le ${Date}';
+  @override
+  String get keep => 'Conserver';
+  @override
+  String get confirm_title => 'Fusionner ?';
+  @override
+  String confirm_body({required Object Count}) =>
+      '${Count} autres entrées sont fusionnées dans celle-ci et placées dans la corbeille.';
+  @override
+  String get merge => 'Fusionner';
+  @override
+  String row_title({required Object Count}) => 'Doublons possibles : ${Count}';
+  @override
+  String get row_subtitle =>
+      'Vérifier les entrées créées deux fois avant la synchronisation';
+  @override
+  late final _TranslationsAccountOnlineDuplicatesKindsFr kinds =
+      _TranslationsAccountOnlineDuplicatesKindsFr._(_root);
+}
+
 // Path: backup.cloud.choose_folder_dialog
 class _TranslationsBackupCloudChooseFolderDialogFr
     extends TranslationsBackupCloudChooseFolderDialogDe {
@@ -6579,4 +6620,24 @@ class _TranslationsAccountOnlinePlanNamesFr
   String get l => 'Formule L';
   @override
   String get internal => 'Interne';
+}
+
+// Path: account.online.duplicates.kinds
+class _TranslationsAccountOnlineDuplicatesKindsFr
+    extends TranslationsAccountOnlineDuplicatesKindsDe {
+  _TranslationsAccountOnlineDuplicatesKindsFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get bird => 'Oiseau';
+  @override
+  String get contact => 'Contact';
+  @override
+  String get species => 'Espèce';
+  @override
+  String get color => 'Couleur';
 }

@@ -695,6 +695,22 @@ class CsvImportRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [DuplicatesPage]
+class DuplicatesRoute extends PageRouteInfo<void> {
+  const DuplicatesRoute({List<PageRouteInfo>? children})
+      : super(DuplicatesRoute.name, initialChildren: children);
+
+  static const String name = 'DuplicatesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const DuplicatesPage();
+    },
+  );
+}
+
+/// generated route for
 /// [EmptyRouterPage]
 class EmptyRouterRoute extends PageRouteInfo<void> {
   const EmptyRouterRoute({List<PageRouteInfo>? children})

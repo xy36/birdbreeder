@@ -2631,6 +2631,8 @@ class TranslationsAccountOnlineDe {
       TranslationsAccountOnlineLinkDe.internal(_root);
   late final TranslationsAccountOnlinePlanDe plan =
       TranslationsAccountOnlinePlanDe.internal(_root);
+  late final TranslationsAccountOnlineDuplicatesDe duplicates =
+      TranslationsAccountOnlineDuplicatesDe.internal(_root);
 }
 
 // Path: backup.external
@@ -6247,6 +6249,50 @@ class TranslationsAccountOnlinePlanDe {
       TranslationsAccountOnlinePlanNamesDe.internal(_root);
 }
 
+// Path: account.online.duplicates
+class TranslationsAccountOnlineDuplicatesDe {
+  TranslationsAccountOnlineDuplicatesDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Mögliche Dubletten'
+  String get title => 'Mögliche Dubletten';
+
+  /// de: 'Keine Dubletten gefunden.'
+  String get none => 'Keine Dubletten gefunden.';
+
+  /// de: 'Diese Einträge wurden auf zwei Geräten getrennt angelegt und sehen gleich aus. Wähle den Eintrag, den du behalten willst. Alle Verweise wandern zu ihm, die anderen kommen in den Papierkorb.'
+  String get intro =>
+      'Diese Einträge wurden auf zwei Geräten getrennt angelegt und sehen gleich aus. Wähle den Eintrag, den du behalten willst. Alle Verweise wandern zu ihm, die anderen kommen in den Papierkorb.';
+
+  /// de: 'Angelegt am {{date}}'
+  String created({required Object Date}) => 'Angelegt am ${Date}';
+
+  /// de: 'Behalten'
+  String get keep => 'Behalten';
+
+  /// de: 'Zusammenführen?'
+  String get confirm_title => 'Zusammenführen?';
+
+  /// de: '{{count}} weitere Einträge werden in diesen übernommen und in den Papierkorb verschoben.'
+  String confirm_body({required Object Count}) =>
+      '${Count} weitere Einträge werden in diesen übernommen und in den Papierkorb verschoben.';
+
+  /// de: 'Zusammenführen'
+  String get merge => 'Zusammenführen';
+
+  /// de: 'Mögliche Dubletten: {{count}}'
+  String row_title({required Object Count}) => 'Mögliche Dubletten: ${Count}';
+
+  /// de: 'Nach dem Sync doppelt angelegte Einträge prüfen'
+  String get row_subtitle => 'Nach dem Sync doppelt angelegte Einträge prüfen';
+
+  late final TranslationsAccountOnlineDuplicatesKindsDe kinds =
+      TranslationsAccountOnlineDuplicatesKindsDe.internal(_root);
+}
+
 // Path: backup.cloud.choose_folder_dialog
 class TranslationsBackupCloudChooseFolderDialogDe {
   TranslationsBackupCloudChooseFolderDialogDe.internal(this._root);
@@ -7312,4 +7358,25 @@ class TranslationsAccountOnlinePlanNamesDe {
 
   /// de: 'Intern'
   String get internal => 'Intern';
+}
+
+// Path: account.online.duplicates.kinds
+class TranslationsAccountOnlineDuplicatesKindsDe {
+  TranslationsAccountOnlineDuplicatesKindsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Vogel'
+  String get bird => 'Vogel';
+
+  /// de: 'Kontakt'
+  String get contact => 'Kontakt';
+
+  /// de: 'Art'
+  String get species => 'Art';
+
+  /// de: 'Farbe'
+  String get color => 'Farbe';
 }

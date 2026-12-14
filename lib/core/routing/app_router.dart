@@ -37,6 +37,7 @@ import 'package:birdbreeder/features/ressourcen_center/colors/color_detail_page.
 import 'package:birdbreeder/features/ressourcen_center/colors/colors_page.dart';
 import 'package:birdbreeder/features/ressourcen_center/species/species_detail_page.dart';
 import 'package:birdbreeder/features/ressourcen_center/species/species_page.dart';
+import 'package:birdbreeder/features/sync/duplicates_page.dart';
 import 'package:birdbreeder/features/sync/link_sync_page.dart';
 import 'package:birdbreeder/features/transfer/accept_transfer_page.dart';
 import 'package:birdbreeder/features/transfer/my_transfers_page.dart';
@@ -90,6 +91,7 @@ class AppRouter extends RootStackRouter {
             AutoRoute(page: OnlineSignInRoute.page, path: 'account/sign-in'),
             AutoRoute(page: MyTransfersRoute.page, path: 'transfers'),
             AutoRoute(page: SyncLinkRoute.page, path: 'sync/link'),
+            AutoRoute(page: DuplicatesRoute.page, path: 'sync/duplicates'),
             AutoRoute(page: AcceptTransferRoute.page, path: 'transfers/accept'),
             // "Accept in the browser" on the transfer page lands here.
             AutoRoute(page: AcceptTransferRoute.page, path: 'transfer/:code'),

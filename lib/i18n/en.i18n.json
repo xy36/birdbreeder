@@ -284,6 +284,24 @@
                     "l": "Plan L",
                     "internal": "Internal"
                 }
+            },
+            "duplicates": {
+                "title": "Possible duplicates",
+                "none": "No duplicates found.",
+                "intro": "These entries were created separately on two devices and look the same. Choose the one to keep. All references move to it, the others go to the trash.",
+                "created": "Created on {{date}}",
+                "keep": "Keep",
+                "confirm_title": "Merge?",
+                "confirm_body": "{{count}} other entries are merged into this one and moved to the trash.",
+                "merge": "Merge",
+                "row_title": "Possible duplicates: {{count}}",
+                "row_subtitle": "Check entries created twice before the sync",
+                "kinds": {
+                    "bird": "Bird",
+                    "contact": "Contact",
+                    "species": "Species",
+                    "color": "Colour"
+                }
             }
         }
     },

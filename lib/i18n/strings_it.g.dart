@@ -2367,6 +2367,9 @@ class _TranslationsAccountOnlineIt extends TranslationsAccountOnlineDe {
   @override
   late final _TranslationsAccountOnlinePlanIt plan =
       _TranslationsAccountOnlinePlanIt._(_root);
+  @override
+  late final _TranslationsAccountOnlineDuplicatesIt duplicates =
+      _TranslationsAccountOnlineDuplicatesIt._(_root);
 }
 
 // Path: backup.external
@@ -5611,6 +5614,44 @@ class _TranslationsAccountOnlinePlanIt extends TranslationsAccountOnlinePlanDe {
       _TranslationsAccountOnlinePlanNamesIt._(_root);
 }
 
+// Path: account.online.duplicates
+class _TranslationsAccountOnlineDuplicatesIt
+    extends TranslationsAccountOnlineDuplicatesDe {
+  _TranslationsAccountOnlineDuplicatesIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Possibili duplicati';
+  @override
+  String get none => 'Nessun duplicato trovato.';
+  @override
+  String get intro =>
+      'Queste voci sono state create separatamente su due dispositivi e sembrano uguali. Scegli quella da tenere. Tutti i riferimenti passano a essa, le altre finiscono nel cestino.';
+  @override
+  String created({required Object Date}) => 'Creata il ${Date}';
+  @override
+  String get keep => 'Tieni';
+  @override
+  String get confirm_title => 'Unire?';
+  @override
+  String confirm_body({required Object Count}) =>
+      '${Count} altre voci vengono unite a questa e spostate nel cestino.';
+  @override
+  String get merge => 'Unisci';
+  @override
+  String row_title({required Object Count}) => 'Possibili duplicati: ${Count}';
+  @override
+  String get row_subtitle =>
+      'Controlla le voci create due volte prima della sincronizzazione';
+  @override
+  late final _TranslationsAccountOnlineDuplicatesKindsIt kinds =
+      _TranslationsAccountOnlineDuplicatesKindsIt._(_root);
+}
+
 // Path: backup.cloud.choose_folder_dialog
 class _TranslationsBackupCloudChooseFolderDialogIt
     extends TranslationsBackupCloudChooseFolderDialogDe {
@@ -6570,4 +6611,24 @@ class _TranslationsAccountOnlinePlanNamesIt
   String get l => 'Piano L';
   @override
   String get internal => 'Interno';
+}
+
+// Path: account.online.duplicates.kinds
+class _TranslationsAccountOnlineDuplicatesKindsIt
+    extends TranslationsAccountOnlineDuplicatesKindsDe {
+  _TranslationsAccountOnlineDuplicatesKindsIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get bird => 'Uccello';
+  @override
+  String get contact => 'Contatto';
+  @override
+  String get species => 'Specie';
+  @override
+  String get color => 'Colore';
 }

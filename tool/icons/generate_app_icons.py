@@ -157,6 +157,7 @@ MAPPING = {
     'cloudDone': 'cloudCheck',
     'cloudOff': 'cloudSlash',
     'planUsage': 'bird',
+    'merge': 'gitMerge',
     'cloudSync': 'arrowsClockwise',
     'folder': 'folder',
     'folderOpen': 'folderOpen',

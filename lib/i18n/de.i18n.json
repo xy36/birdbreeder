@@ -284,6 +284,24 @@
                     "l": "Abo L",
                     "internal": "Intern"
                 }
+            },
+            "duplicates": {
+                "title": "Mögliche Dubletten",
+                "none": "Keine Dubletten gefunden.",
+                "intro": "Diese Einträge wurden auf zwei Geräten getrennt angelegt und sehen gleich aus. Wähle den Eintrag, den du behalten willst. Alle Verweise wandern zu ihm, die anderen kommen in den Papierkorb.",
+                "created": "Angelegt am {{date}}",
+                "keep": "Behalten",
+                "confirm_title": "Zusammenführen?",
+                "confirm_body": "{{count}} weitere Einträge werden in diesen übernommen und in den Papierkorb verschoben.",
+                "merge": "Zusammenführen",
+                "row_title": "Mögliche Dubletten: {{count}}",
+                "row_subtitle": "Nach dem Sync doppelt angelegte Einträge prüfen",
+                "kinds": {
+                    "bird": "Vogel",
+                    "contact": "Kontakt",
+                    "species": "Art",
+                    "color": "Farbe"
+                }
             }
         }
     },

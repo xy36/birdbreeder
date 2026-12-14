@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:developer' as developer;
 
+import 'package:birdbreeder/features/sync/duplicates_cubit.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/models/finance/entity/finance.dart';
@@ -16,6 +17,7 @@ import 'package:birdbreeder/services/sync/image_sync_hub.dart';
 import 'package:birdbreeder/services/sync/plan_usage.dart';
 import 'package:birdbreeder/services/sync/supabase_remote_images.dart';
 import 'package:birdbreeder/services/sync/supabase_sync_server_info.dart';
+import 'package:birdbreeder/services/sync/sync_cleanup.dart';
 import 'package:birdbreeder/services/sync/sync_cubit.dart';
 import 'package:birdbreeder/services/sync/sync_engine.dart';
 import 'package:birdbreeder/services/sync/sync_link.dart';
@@ -80,13 +82,27 @@ Future<void> registerCloud(GetIt locator, ServerConfig config) async {
       )
       ..registerSingleton(SyncLink(locator<SharedPreferences>()))
       ..registerSingleton(ImageSyncHub())
+      ..registerSingleton(
+        SyncCleanup(
+          locator<AppDatabase>(),
+          tracker: locator<SyncTracker>(),
+        ),
+      )
+      ..registerSingleton(
+        DuplicatesCubit(locator<SyncCleanup>()),
+        dispose: (duplicates) => duplicates.close(),
+      )
       ..registerSingleton<SyncCubit>(
         SyncCubit(
           account: locator<AccountService>(),
           tracker: locator<SyncTracker>(),
           connect: (user) => _connectSync(locator, config, client, user),
-          afterSync:
-              kIsWeb ? null : (engine) => _syncPhotos(locator, client, engine),
+          afterSync: (engine) async {
+            // Records first: a merged or trashed bird changes which photos
+            // the photo sync moves.
+            await locator<SyncCleanup>().run();
+            if (!kIsWeb) await _syncPhotos(locator, client, engine);
+          },
         ),
         // Stops before a backup restore replaces the database it writes to.
         dispose: (sync) => sync.close(),

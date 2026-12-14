@@ -2365,6 +2365,9 @@ class _TranslationsAccountOnlineNl extends TranslationsAccountOnlineDe {
   @override
   late final _TranslationsAccountOnlinePlanNl plan =
       _TranslationsAccountOnlinePlanNl._(_root);
+  @override
+  late final _TranslationsAccountOnlineDuplicatesNl duplicates =
+      _TranslationsAccountOnlineDuplicatesNl._(_root);
 }
 
 // Path: backup.external
@@ -5610,6 +5613,45 @@ class _TranslationsAccountOnlinePlanNl extends TranslationsAccountOnlinePlanDe {
       _TranslationsAccountOnlinePlanNamesNl._(_root);
 }
 
+// Path: account.online.duplicates
+class _TranslationsAccountOnlineDuplicatesNl
+    extends TranslationsAccountOnlineDuplicatesDe {
+  _TranslationsAccountOnlineDuplicatesNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Mogelijke dubbele items';
+  @override
+  String get none => 'Geen dubbele items gevonden.';
+  @override
+  String get intro =>
+      'Deze items zijn los van elkaar op twee apparaten aangemaakt en lijken hetzelfde. Kies het item dat je wilt houden. Alle verwijzingen gaan ernaar, de andere gaan naar de prullenbak.';
+  @override
+  String created({required Object Date}) => 'Aangemaakt op ${Date}';
+  @override
+  String get keep => 'Houden';
+  @override
+  String get confirm_title => 'Samenvoegen?';
+  @override
+  String confirm_body({required Object Count}) =>
+      '${Count} andere items worden in dit item samengevoegd en naar de prullenbak verplaatst.';
+  @override
+  String get merge => 'Samenvoegen';
+  @override
+  String row_title({required Object Count}) =>
+      'Mogelijke dubbele items: ${Count}';
+  @override
+  String get row_subtitle =>
+      'Controleer items die voor de synchronisatie dubbel zijn aangemaakt';
+  @override
+  late final _TranslationsAccountOnlineDuplicatesKindsNl kinds =
+      _TranslationsAccountOnlineDuplicatesKindsNl._(_root);
+}
+
 // Path: backup.cloud.choose_folder_dialog
 class _TranslationsBackupCloudChooseFolderDialogNl
     extends TranslationsBackupCloudChooseFolderDialogDe {
@@ -6568,4 +6610,24 @@ class _TranslationsAccountOnlinePlanNamesNl
   String get l => 'Abonnement L';
   @override
   String get internal => 'Intern';
+}
+
+// Path: account.online.duplicates.kinds
+class _TranslationsAccountOnlineDuplicatesKindsNl
+    extends TranslationsAccountOnlineDuplicatesKindsDe {
+  _TranslationsAccountOnlineDuplicatesKindsNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get bird => 'Vogel';
+  @override
+  String get contact => 'Contact';
+  @override
+  String get species => 'Soort';
+  @override
+  String get color => 'Kleur';
 }
