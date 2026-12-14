@@ -146,6 +146,7 @@ Map<String, dynamic> _preview(BirdPassport passport) {
     'sex': bird.sex.name,
     'hatch_year': bird.hatchedAt?.year,
     'seller': passport.manifest.seller?.name,
+    'ancestors': passport.ancestors.length,
   };
 }
 
