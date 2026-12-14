@@ -22,6 +22,7 @@ import 'package:birdbreeder/models/ressources/entity/bird_color.dart';
 import 'package:birdbreeder/models/ressources/entity/species.dart';
 import 'package:birdbreeder/services/database/app_database.dart' as db;
 import 'package:birdbreeder/services/logging_service.dart';
+import 'package:birdbreeder/services/sync/sync_tracker.dart';
 import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
 import 'package:birdbreeder/shared/repositories/local_resource_repository.dart';
 import 'package:crypto/crypto.dart';
@@ -32,11 +33,15 @@ import 'passport_fixtures.dart';
 
 /// The buyer's device: a real database behind the app's repositories.
 class PassportTestBuyer {
-  PassportTestBuyer()
-      : database = db.AppDatabase.forTesting(NativeDatabase.memory());
+  /// Creates the device; with [tracker], its writes are recorded for sync.
+  PassportTestBuyer({db.AppDatabase? database, this.tracker})
+      : database =
+            database ?? db.AppDatabase.forTesting(NativeDatabase.memory());
 
   final db.AppDatabase database;
+  final SyncTracker? tracker;
   final photos = <String, List<int>>{};
+  final previews = <String, List<int>>{};
 
   late final repositories = PassportRepositories(
     birds: _repo<Bird, db.Bird>(
@@ -112,6 +117,7 @@ class PassportTestBuyer {
         fromDto: fromDto,
         toDto: toDto,
         boolColumns: boolColumns,
+        tracker: tracker,
       );
 
   late final importer = PassportImporter(
@@ -120,6 +126,7 @@ class PassportTestBuyer {
     storePhoto: (original, preview) async {
       final hash = sha256.convert(original).toString();
       photos[hash] = original;
+      if (preview != null) previews[hash] = preview;
       return hash;
     },
     clock: () => DateTime.utc(2026, 12, 13),

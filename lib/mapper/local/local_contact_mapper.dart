@@ -18,8 +18,8 @@ import 'package:birdbreeder/services/database/app_database.dart' as local_db;
 class LocalContactMapper extends $LocalContactMapper {
   static String? mapTitle(Contact contact) => contact.title?.name;
 
+  /// The stored title; an empty or unknown one, as a synced record may
+  /// carry, reads as no title instead of failing the whole contact list.
   static ContactTitle? mapTitleFromName(local_db.Contact contact) =>
-      ContactTitle.values.firstWhere(
-        (t) => t.name == contact.title,
-      );
+      ContactTitle.values.where((t) => t.name == contact.title).firstOrNull;
 }
