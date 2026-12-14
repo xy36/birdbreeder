@@ -98,8 +98,11 @@ Stand 13.12.2026 (Paket 3.5): umgesetzt in der App. Ohne Sync verknüpft
 `ensure_my_workspace` beim ersten Übergeben den lokalen Bestand mit dem Konto,
 wie es der erste Sync täte; hat das Konto schon einen Bestand, bleibt es dabei.
 Annehmen geht über „Übergabe annehmen“ mit dem Code; „Meine Übergaben“ zeigt
-offene und erhaltene Übergaben und übernimmt angenommene beim Verkäufer
-(B-38a). Der Link `https://<domain>/t/<code>` erscheint, sobald die Webseite
+offene und erhaltene Übergaben. Angenommene übernimmt die App beim Verkäufer
+automatisch (B-38a): beim Start mit Konto, nach jeder Anmeldung und wenn sie
+wieder in den Vordergrund kommt (höchstens einmal pro Minute), außerdem beim
+Öffnen von „Meine Übergaben“. Offline wird es beim nächsten Anlass wiederholt.
+Der Link `https://<domain>/t/<code>` erscheint, sobald die Webseite
 steht (`BIRDBREEDER_WEB_URL`, Paket 3.6); bis dahin wird nur der Code geteilt.
 QR-Scannen in der App folgt mit den Deep Links (Paket 3.7).
 
