@@ -234,7 +234,17 @@
                 "unknown": "That did not work. Please try again"
             },
             "my_transfers": "My transfers",
-            "accept_transfer": "Accept a transfer"
+            "accept_transfer": "Accept a transfer",
+            "sync": {
+                "title": "Sync",
+                "not_linked": "Not switched on for this device yet",
+                "syncing": "Syncing …",
+                "up_to_date": "Up to date",
+                "synced_at": "Up to date · {{time}}",
+                "failed": "Server not reachable, trying again at {{time}}",
+                "sign_in_required": "Please sign in again",
+                "sync_now": "Sync now"
+            }
         }
     },
     "backup": {

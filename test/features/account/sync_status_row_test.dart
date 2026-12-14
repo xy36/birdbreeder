@@ -1,0 +1,95 @@
+import 'package:birdbreeder/features/account/online/sync_status_row.dart';
+import 'package:birdbreeder/i18n/strings.g.dart';
+import 'package:birdbreeder/services/database/app_database.dart';
+import 'package:birdbreeder/services/sync/sync_cubit.dart';
+import 'package:birdbreeder/services/sync/sync_tracker.dart';
+import 'package:drift/native.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../services/account/fake_account_service.dart';
+
+/// A sync whose state the test sets and whose "sync now" it counts.
+class _StubSync extends SyncCubit {
+  _StubSync(SyncState initial, SyncTracker tracker)
+      : super(
+          account: FakeAccountService(),
+          tracker: tracker,
+          connect: (_) async => null,
+        ) {
+    emit(initial);
+  }
+
+  int requests = 0;
+
+  @override
+  Future<void> syncNow() async => requests++;
+}
+
+void main() {
+  late AppDatabase db;
+  final sync = t.account.online.sync;
+
+  setUp(() => db = AppDatabase.forTesting(NativeDatabase.memory()));
+  tearDown(() => db.close());
+
+  Future<_StubSync> pump(WidgetTester tester, SyncState state) async {
+    final stub = _StubSync(state, SyncTracker(db));
+    addTearDown(stub.close);
+    await tester.pumpWidget(
+      TranslationProvider(
+        child: MaterialApp(
+          home: Scaffold(body: SyncStatusRow(sync: stub)),
+        ),
+      ),
+    );
+    return stub;
+  }
+
+  testWidgets('an unlinked device says so and offers no button',
+      (tester) async {
+    await pump(tester, const SyncState.notLinked());
+
+    expect(find.text(sync.not_linked), findsOneWidget);
+    expect(find.byTooltip(sync.sync_now), findsNothing);
+  });
+
+  testWidgets('a synced device shows the time and syncs on request',
+      (tester) async {
+    final stub = await pump(
+      tester,
+      SyncState.idle(lastSync: DateTime(2026, 12, 14, 9, 5)),
+    );
+
+    expect(find.text(sync.synced_at(Time: '9:05 AM')), findsOneWidget);
+    await tester.tap(find.byTooltip(sync.sync_now));
+    expect(stub.requests, 1);
+  });
+
+  testWidgets('a running sync shows progress instead of the button',
+      (tester) async {
+    await pump(tester, const SyncState.syncing());
+
+    expect(find.text(sync.syncing), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byTooltip(sync.sync_now), findsNothing);
+  });
+
+  testWidgets('a failure names the next attempt and can be retried now',
+      (tester) async {
+    final stub = await pump(
+      tester,
+      SyncState.failed(retryAt: DateTime(2026, 12, 14, 9, 10), attempt: 2),
+    );
+
+    expect(find.text(sync.failed(Time: '9:10 AM')), findsOneWidget);
+    await tester.tap(find.byTooltip(sync.sync_now));
+    expect(stub.requests, 1);
+  });
+
+  testWidgets('a rejected session asks to sign in again', (tester) async {
+    await pump(tester, const SyncState.signInRequired());
+
+    expect(find.text(sync.sign_in_required), findsOneWidget);
+  });
+}

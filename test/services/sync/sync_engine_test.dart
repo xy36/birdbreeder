@@ -169,4 +169,30 @@ void main() {
 
     expect((await b.bird('bird-1'))?['notes'], 'after restart');
   });
+
+  test('a row of any synced table may arrive before its required fields',
+      () async {
+    // Another device pushed only the notes so far (B-15b).
+    await server.push(_ws, [
+      for (final table in syncTables)
+        (
+          table: table,
+          id: '$table-1',
+          fields: {'updated': '2026-12-14T10:00:00.000Z'},
+          stamps: {'updated': '001765706400000:00000:z'},
+        ),
+    ]);
+
+    expect(await b.engine.sync(), syncTables.length);
+    for (final table in syncTables) {
+      expect(await b.rows(table), contains('$table-1'), reason: table);
+    }
+    final bird = (await b.rows('birds'))['birds-1']!;
+    expect(bird['sex'], 'unknown');
+    expect(bird['sale_status'], 'notForSale');
+    expect(
+      (await b.rows('health_records'))['health_records-1']!['kind'],
+      'care',
+    );
+  });
 }

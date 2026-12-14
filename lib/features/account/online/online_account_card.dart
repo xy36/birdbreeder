@@ -3,9 +3,11 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/account/online/online_account_cubit.dart';
 import 'package:birdbreeder/features/account/online/online_account_listener.dart';
+import 'package:birdbreeder/features/account/online/sync_status_row.dart';
 import 'package:birdbreeder/features/account/widgets/account_ui.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/injection.dart';
+import 'package:birdbreeder/services/sync/sync_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 
 /// The "Online account" block of the account page.
@@ -82,6 +84,8 @@ class OnlineAccountCard extends StatelessWidget {
                 : null,
             showDivider: true,
           ),
+          if (s1.isRegistered<SyncCubit>())
+            SyncStatusRow(sync: s1<SyncCubit>()),
           if (!user.emailConfirmed)
             AccountRow(
               badge: const AccountIconBadge(icon: AppIcons.email),

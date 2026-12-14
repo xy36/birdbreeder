@@ -234,7 +234,17 @@
                 "unknown": "No ha funcionado. Inténtalo de nuevo"
             },
             "my_transfers": "Mis transferencias",
-            "accept_transfer": "Aceptar transferencia"
+            "accept_transfer": "Aceptar transferencia",
+            "sync": {
+                "title": "Sincronización",
+                "not_linked": "Aún no activada en este dispositivo",
+                "syncing": "Sincronizando …",
+                "up_to_date": "Al día",
+                "synced_at": "Al día · {{time}}",
+                "failed": "Servidor no disponible, nuevo intento a las {{time}}",
+                "sign_in_required": "Vuelve a iniciar sesión",
+                "sync_now": "Sincronizar ahora"
+            }
         }
     },
     "backup": {

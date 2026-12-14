@@ -234,7 +234,17 @@
                 "unknown": "Dat is niet gelukt. Probeer het opnieuw"
             },
             "my_transfers": "Mijn overdrachten",
-            "accept_transfer": "Overdracht accepteren"
+            "accept_transfer": "Overdracht accepteren",
+            "sync": {
+                "title": "Synchronisatie",
+                "not_linked": "Nog niet ingeschakeld op dit apparaat",
+                "syncing": "Bezig met synchroniseren …",
+                "up_to_date": "Bijgewerkt",
+                "synced_at": "Bijgewerkt · {{time}}",
+                "failed": "Server niet bereikbaar, nieuwe poging om {{time}}",
+                "sign_in_required": "Meld je opnieuw aan",
+                "sync_now": "Nu synchroniseren"
+            }
         }
     },
     "backup": {

@@ -234,7 +234,17 @@
                 "unknown": "Das hat nicht geklappt. Bitte versuche es noch einmal"
             },
             "my_transfers": "Meine Übergaben",
-            "accept_transfer": "Übergabe annehmen"
+            "accept_transfer": "Übergabe annehmen",
+            "sync": {
+                "title": "Sync",
+                "not_linked": "Für dieses Gerät noch nicht eingeschaltet",
+                "syncing": "Wird synchronisiert …",
+                "up_to_date": "Auf dem neuesten Stand",
+                "synced_at": "Auf dem neuesten Stand · {{time}} Uhr",
+                "failed": "Server nicht erreichbar, neuer Versuch um {{time}} Uhr",
+                "sign_in_required": "Bitte melde dich erneut an",
+                "sync_now": "Jetzt synchronisieren"
+            }
         }
     },
     "backup": {

@@ -41,7 +41,8 @@ void main() {
       final transport = SupabaseRpcTransport(
         baseUrl: url!,
         anonKey: anonKey,
-        accessToken: (jsonDecode(signup.body) as Map)['access_token'] as String,
+        accessToken: () async =>
+            (jsonDecode(signup.body) as Map)['access_token'] as String,
       );
       final seeds = replay != null ? [replay] : List.generate(runs, (i) => i);
       for (final seed in seeds) {

@@ -1,7 +1,7 @@
-/// Prototype of the own sync (Phase 0, B-15a): outbox, push and pull.
+/// The own sync (B-15a): outbox, push and pull for one Bestand.
 ///
-/// Not wired into the app yet. It proves the protocol against a local
-/// Supabase and measures the criteria for gate G1.
+/// Started in Phase 0 as a prototype for gate G1; since package 4.1 it covers
+/// every synchronized table and runs under the `SyncController`.
 library;
 
 import 'dart:convert';
@@ -16,14 +16,49 @@ import 'package:drift/drift.dart';
 /// Bestand, which the server knows from the push itself.
 const _localOnly = {'id', 'workspace_id', 'user'};
 
-/// Values for required columns when a pulled row lacks them so far.
-const _requiredDefaults = <String, Map<String, Object>>{
-  'birds': {'sex': 'unknown', 'sale_status': 'notForSale', 'is_external': 0},
-  'bird_images': {'bird': '', 'hash': '', 'position': 0},
+/// Tables the sync covers, as the server's `synced_tables()` lists them.
+const syncTables = {
+  'contacts',
+  'species',
+  'bird_colors',
+  'cages',
+  'finance_categories',
+  'birds',
+  'breeding_pairs',
+  'broods',
+  'eggs',
+  'finances',
+  'health_records',
+  'bird_images',
 };
 
-/// Tables the prototype synchronizes.
-const syncTables = {'birds', 'bird_images'};
+/// Valid values for required enum columns; the type default would not parse.
+const _enumDefaults = <String, Map<String, Object>>{
+  'birds': {'sex': 'unknown', 'sale_status': 'notForSale'},
+  'breeding_pairs': {'status': 'active'},
+  'finance_categories': {'kind': 'expense'},
+  'health_records': {'kind': 'care'},
+};
+
+/// Values for the required columns of [table].
+///
+/// A push carries only changed fields, so a pulled row can arrive before all
+/// of its fields have (B-15b). The local table still needs every required
+/// column filled; the real values follow with later changes.
+Map<String, Object> requiredDefaults(TableInfo<Table, dynamic> table) => {
+      for (final column in table.$columns)
+        if (!column.$nullable &&
+            column.defaultValue == null &&
+            column.clientDefault == null &&
+            !_localOnly.contains(column.name))
+          column.name: switch (column.type) {
+            DriftSqlType.bool || DriftSqlType.int || DriftSqlType.bigInt => 0,
+            DriftSqlType.double => 0.0,
+            DriftSqlType.dateTime => 0,
+            _ => '',
+          },
+      ..._enumDefaults[table.actualTableName] ?? const {},
+    };
 
 /// Keeps one device's Bestand in step with the server.
 class SyncEngine {
@@ -233,7 +268,7 @@ class SyncEngine {
   Future<void> _write(String table, String id, Map<String, Object?> values) {
     final info = db.allTables.firstWhere((t) => t.actualTableName == table);
     final row = {
-      ..._requiredDefaults[table] ?? const {},
+      ...requiredDefaults(info),
       'workspace_id': workspaceId,
       ...values,
     };

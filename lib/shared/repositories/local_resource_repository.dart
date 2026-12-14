@@ -1,6 +1,7 @@
 import 'package:async/async.dart';
 import 'package:birdbreeder/services/database/app_database.dart';
 import 'package:birdbreeder/services/logging_service.dart';
+import 'package:birdbreeder/services/sync/sync_tracker.dart';
 import 'package:birdbreeder/services/workspace/workspace_service.dart';
 import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
 import 'package:drift/drift.dart';
@@ -20,8 +21,10 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
     this.boolColumns = const {},
     DateTime Function()? clock,
     WorkspaceService? workspace,
+    SyncTracker? tracker,
   })  : _clock = clock ?? DateTime.now,
-        _workspace = workspace ?? WorkspaceService(database);
+        _workspace = workspace ?? WorkspaceService(database),
+        _tracker = tracker;
 
   final AppDatabase database;
   final String tableName;
@@ -42,6 +45,12 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
 
   /// The Bestand new records are filed under (B-19).
   final WorkspaceService _workspace;
+
+  /// Hands changed fields to the sync; without one, writes stay local.
+  final SyncTracker? _tracker;
+
+  Future<T> _tracked<T>(String id, Future<T> Function() write) =>
+      _tracker?.recordRow(tableName, id, write) ?? write();
 
   /// Records marked as deleted wait in the trash (B-16b) and stay out of
   /// every read.
@@ -211,7 +220,10 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
       final sql = _buildInsertSql(json);
       final vars = _buildVariables(json);
 
-      await database.customInsert(sql, variables: vars, updates: {_table});
+      await _tracked(
+        json['id'] as String,
+        () => database.customInsert(sql, variables: vars, updates: {_table}),
+      );
 
       // Read back the created record
       return await getById(json['id'] as String);
@@ -235,11 +247,14 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
       final sql = _buildUpdateSql(json);
       final vars = _buildUpdateVariables(json);
 
-      await database.customUpdate(
-        sql,
-        variables: vars,
-        updates: {_table},
-        updateKind: UpdateKind.update,
+      await _tracked(
+        id,
+        () => database.customUpdate(
+          sql,
+          variables: vars,
+          updates: {_table},
+          updateKind: UpdateKind.update,
+        ),
       );
 
       return await getById(id);
@@ -257,16 +272,19 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
   Future<Result<void>> delete(String id) async {
     try {
       final now = _timestamp();
-      await database.customUpdate(
-        'UPDATE $tableName SET deleted = ?, updated = ? '
-        'WHERE id = ? AND $_live',
-        variables: [
-          Variable<String>(now),
-          Variable<String>(now),
-          Variable<String>(id),
-        ],
-        updates: {_table},
-        updateKind: UpdateKind.delete,
+      await _tracked(
+        id,
+        () => database.customUpdate(
+          'UPDATE $tableName SET deleted = ?, updated = ? '
+          'WHERE id = ? AND $_live',
+          variables: [
+            Variable<String>(now),
+            Variable<String>(now),
+            Variable<String>(id),
+          ],
+          updates: {_table},
+          updateKind: UpdateKind.delete,
+        ),
       );
       return Result.value(null);
     } on Exception catch (e, s) {

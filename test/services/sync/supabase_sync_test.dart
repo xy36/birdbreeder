@@ -39,11 +39,14 @@ Future<String> _signUp() async {
   return (jsonDecode(response.body) as Map)['access_token'] as String;
 }
 
-Future<SyncTransport> _account() async => SupabaseRpcTransport(
-      baseUrl: _url!,
-      anonKey: _anonKey!,
-      accessToken: await _signUp(),
-    );
+Future<SyncTransport> _account() async {
+  final token = await _signUp();
+  return SupabaseRpcTransport(
+    baseUrl: _url!,
+    anonKey: _anonKey!,
+    accessToken: () async => token,
+  );
+}
 
 Future<String> _workspaceOf(AppDatabase db) async =>
     (await db.customSelect('SELECT id FROM workspaces').getSingle()).data['id']

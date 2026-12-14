@@ -47,7 +47,8 @@ class SyncTransportException implements Exception {
 class SupabaseRpcTransport implements SyncTransport {
   /// Creates the transport for the project at [baseUrl].
   ///
-  /// [accessToken] is the signed-in user's session token; the public
+  /// [accessToken] returns the signed-in user's current session token, so a
+  /// refreshed session is used without a new transport; the public
   /// [anonKey] only identifies the project.
   SupabaseRpcTransport({
     required this.baseUrl,
@@ -62,8 +63,8 @@ class SupabaseRpcTransport implements SyncTransport {
   /// Public key of the project.
   final String anonKey;
 
-  /// Session token of the signed-in user.
-  final String accessToken;
+  /// Session token of the signed-in user, read before every call.
+  final Future<String> Function() accessToken;
   final http.Client _client;
 
   @override
@@ -120,7 +121,7 @@ class SupabaseRpcTransport implements SyncTransport {
       Uri.parse('$baseUrl/rest/v1/rpc/$endpoint'),
       headers: {
         'apikey': anonKey,
-        'Authorization': 'Bearer $accessToken',
+        'Authorization': 'Bearer ${await accessToken()}',
         'Content-Type': 'application/json',
       },
       body: jsonEncode(body),
