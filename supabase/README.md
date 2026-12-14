@@ -18,7 +18,16 @@ Server side of Birdbreeder's optional account and sync (plan:
     themselves.
   - `storage-cleanup` removes the files queued in `storage_cleanup`. It is
     deployed with `--no-verify-jwt` and itself accepts only the service role
-    key; a scheduled call is set up with the server deployment (package 3.11).
+    key. The hourly job `call-storage-cleanup` calls it through `pg_net` once
+    the project's vault holds the secrets `project_url` and
+    `service_role_key`; without them the job does nothing.
+
+Scheduled jobs (`pg_cron`, package 4.7) are plain SQL functions, so the
+pgTAP tests run them with timestamps moved into the past: plans that ran
+out fall back to free and are due for deletion 12 months later, reminders
+30 and 7 days before go into `mail_outbox`, due Bestände are deleted,
+trash older than 90 days is removed and old rate-limit windows are cleared.
+Sending the queued mails needs a mail provider and comes later.
 
 ## Local development
 
