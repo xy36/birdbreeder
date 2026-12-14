@@ -1,4 +1,5 @@
 import 'package:birdbreeder/services/database/app_database.dart';
+import 'package:birdbreeder/services/sync/sync_tracker.dart';
 import 'package:drift/drift.dart';
 
 /// What the trash holds as one entry (B-16b).
@@ -42,11 +43,23 @@ typedef TrashEntry = ({
 /// while an entry deleted on its own earlier stays in the trash.
 class TrashService {
   /// Works on [database]; [clock] is replaceable for tests.
-  TrashService(this.database, {DateTime Function()? clock})
+  TrashService(this.database, {DateTime Function()? clock, this.tracker})
       : _clock = clock ?? DateTime.now;
 
   /// The database whose records this moves.
   final AppDatabase database;
+
+  /// Hands trashed and restored rows to the sync. Purging is not passed on:
+  /// every device empties its own trash once the deletion has synced.
+  final SyncTracker? tracker;
+
+  Future<void> _tracked(
+    String table,
+    String where,
+    List<Variable> variables,
+    Future<void> Function() write,
+  ) =>
+      tracker?.recordWhere(table, where, variables, write) ?? write();
 
   final DateTime Function() _clock;
 
@@ -98,10 +111,15 @@ class TrashService {
   Future<void> trash(TrashKind kind, String id) {
     final now = stamp(_clock());
     return _write(kind, (table, where) async {
-      await database.customUpdate(
-        'UPDATE $table SET deleted = ?, updated = ? '
-        'WHERE ($where) AND deleted IS NULL',
-        variables: [Variable(now), Variable(now), Variable(id)],
+      await _tracked(
+        table,
+        '($where) AND deleted IS NULL',
+        [Variable(id)],
+        () => database.customUpdate(
+          'UPDATE $table SET deleted = ?, updated = ? '
+          'WHERE ($where) AND deleted IS NULL',
+          variables: [Variable(now), Variable(now), Variable(id)],
+        ),
       );
     });
   }
@@ -113,10 +131,15 @@ class TrashService {
     if (deleted == null) return;
     final now = stamp(_clock());
     await _write(kind, (table, where) async {
-      await database.customUpdate(
-        'UPDATE $table SET deleted = NULL, updated = ? '
-        'WHERE ($where) AND deleted = ?',
-        variables: [Variable(now), Variable(id), Variable(deleted)],
+      await _tracked(
+        table,
+        '($where) AND deleted = ?',
+        [Variable(id), Variable(deleted)],
+        () => database.customUpdate(
+          'UPDATE $table SET deleted = NULL, updated = ? '
+          'WHERE ($where) AND deleted = ?',
+          variables: [Variable(now), Variable(id), Variable(deleted)],
+        ),
       );
     });
   }

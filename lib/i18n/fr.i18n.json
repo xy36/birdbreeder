@@ -234,7 +234,17 @@
                 "unknown": "Cela n’a pas fonctionné. Veuillez réessayer"
             },
             "my_transfers": "Mes transferts",
-            "accept_transfer": "Accepter un transfert"
+            "accept_transfer": "Accepter un transfert",
+            "sync": {
+                "title": "Synchronisation",
+                "not_linked": "Pas encore activée sur cet appareil",
+                "syncing": "Synchronisation …",
+                "up_to_date": "À jour",
+                "synced_at": "À jour · {{time}}",
+                "failed": "Serveur injoignable, nouvel essai à {{time}}",
+                "sign_in_required": "Veuillez vous reconnecter",
+                "sync_now": "Synchroniser maintenant"
+            }
         }
     },
     "backup": {

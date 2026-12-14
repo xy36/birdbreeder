@@ -1,0 +1,76 @@
+import 'package:birdbreeder/common_imports.dart';
+import 'package:birdbreeder/features/account/widgets/account_ui.dart';
+import 'package:birdbreeder/services/sync/sync_cubit.dart';
+import 'package:birdbreeder/shared/icons.dart';
+
+/// Shows where the sync of this device stands, with "sync now".
+class SyncStatusRow extends StatelessWidget {
+  /// Creates the row for [sync].
+  const SyncStatusRow({required this.sync, super.key});
+
+  /// The device's sync.
+  final SyncCubit sync;
+
+  @override
+  Widget build(BuildContext context) => BlocBuilder<SyncCubit, SyncState>(
+        bloc: sync,
+        builder: (context, state) {
+          final tr = context.tr.account.online.sync;
+          final error = Theme.of(context).colorScheme.error;
+          String time(DateTime at) => MaterialLocalizations.of(context)
+              .formatTimeOfDay(TimeOfDay.fromDateTime(at.toLocal()));
+          final (icon, text, failed) = switch (state) {
+            SyncOff() || SyncNotLinked() => (
+                AppIcons.cloud,
+                tr.not_linked,
+                false,
+              ),
+            SyncSyncing() => (AppIcons.cloudSync, tr.syncing, false),
+            SyncIdle(:final lastSync) => (
+                AppIcons.cloudDone,
+                lastSync == null
+                    ? tr.up_to_date
+                    : tr.synced_at(Time: time(lastSync)),
+                false,
+              ),
+            SyncFailed(:final retryAt) => (
+                AppIcons.warning,
+                tr.failed(Time: time(retryAt)),
+                true,
+              ),
+            SyncSignInRequired() => (
+                AppIcons.warning,
+                tr.sign_in_required,
+                true,
+              ),
+          };
+          final canSync = state is! SyncOff &&
+              state is! SyncNotLinked &&
+              state is! SyncSyncing;
+          return AccountRow(
+            badge: AccountIconBadge(
+              icon: icon,
+              foreground: failed ? error : null,
+            ),
+            title: tr.title,
+            subtitle: Text(
+              text,
+              style: failed ? TextStyle(color: error) : null,
+            ),
+            trailing: state is SyncSyncing
+                ? const SizedBox.square(
+                    dimension: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : canSync
+                    ? IconButton(
+                        tooltip: tr.sync_now,
+                        icon: const Icon(AppIcons.refresh),
+                        onPressed: sync.syncNow,
+                      )
+                    : null,
+            showDivider: true,
+          );
+        },
+      );
+}

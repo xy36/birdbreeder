@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer' as developer;
 
 import 'package:birdbreeder/models/bird/entity/bird.dart';
@@ -5,7 +6,14 @@ import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/models/finance/entity/finance.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/account/supabase_account_service.dart';
+import 'package:birdbreeder/services/database/app_database.dart'
+    show AppDatabase;
 import 'package:birdbreeder/services/server/server_config.dart';
+import 'package:birdbreeder/services/sync/sync_cubit.dart';
+import 'package:birdbreeder/services/sync/sync_engine.dart';
+import 'package:birdbreeder/services/sync/sync_link.dart';
+import 'package:birdbreeder/services/sync/sync_tracker.dart';
+import 'package:birdbreeder/services/sync/sync_transport.dart';
 import 'package:birdbreeder/services/transfer/supabase_transfer_service.dart';
 import 'package:birdbreeder/services/transfer/transfer_auto_reconcile.dart';
 import 'package:birdbreeder/services/transfer/transfer_reconciler.dart';
@@ -13,6 +21,7 @@ import 'package:birdbreeder/services/transfer/transfer_service.dart';
 import 'package:birdbreeder/services/workspace/workspace_service.dart';
 import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
 import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 bool _supabaseInitialized = false;
@@ -59,7 +68,18 @@ Future<void> registerCloud(GetIt locator, ServerConfig config) async {
         // A backup restore resets the locator; the old trigger must stop
         // before it writes into the replaced database.
         dispose: (trigger) => trigger.dispose(),
+      )
+      ..registerSingleton(SyncLink(locator<SharedPreferences>()))
+      ..registerSingleton<SyncCubit>(
+        SyncCubit(
+          account: locator<AccountService>(),
+          tracker: locator<SyncTracker>(),
+          connect: (user) => _connectSync(locator, config, client, user),
+        ),
+        // Stops before a backup restore replaces the database it writes to.
+        dispose: (sync) => sync.close(),
       );
+    unawaited(locator<SyncCubit>().start());
   } on Object catch (error, stackTrace) {
     developer.log(
       'Server unavailable, staying local-only',
@@ -69,4 +89,28 @@ Future<void> registerCloud(GetIt locator, ServerConfig config) async {
       stackTrace: stackTrace,
     );
   }
+}
+
+/// Opens the sync engine for [user] once this device is linked to the
+/// account; linking itself is the first upload or download (package 4.2).
+Future<SyncEngine?> _connectSync(
+  GetIt locator,
+  ServerConfig config,
+  SupabaseClient client,
+  AccountUser user,
+) async {
+  final link = locator<SyncLink>();
+  if (link.linkedUser != user.id) return null;
+  final engine = SyncEngine(
+    db: locator<AppDatabase>(),
+    transport: SupabaseRpcTransport(
+      baseUrl: config.url,
+      anonKey: config.publishableKey,
+      accessToken: () async => client.auth.currentSession?.accessToken ?? '',
+    ),
+    workspaceId: await locator<WorkspaceService>().id(),
+    deviceId: link.deviceId(),
+  );
+  await engine.open();
+  return engine;
 }
