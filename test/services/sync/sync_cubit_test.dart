@@ -270,6 +270,32 @@ void main() {
     });
   });
 
+  test('an outdated app stops syncing until it is updated', () {
+    run((async) {
+      server.failures.add(
+        const SyncTransportException(
+          'sync_push',
+          426,
+          '{"code":"PT426","details":"1.20.0","message":"app version too old"}',
+        ),
+      );
+      final sync = cubit()..start(followLifecycle: false);
+      async.flushMicrotasks();
+      expect(sync.state, const SyncState.outdated(minimum: '1.20.0'));
+      final pushes = server.pushes;
+
+      writeBird('kept');
+      async
+        ..flushMicrotasks()
+        ..elapse(const Duration(hours: 1));
+      sync.syncNow();
+      async.flushMicrotasks();
+      expect(server.pushes, pushes, reason: 'only an update helps');
+      expect(sync.state, isA<SyncOutdated>());
+      sync.close();
+    });
+  });
+
   test('a paused Bestand waits for a change instead of backing off', () {
     run((async) {
       server.failures.add(

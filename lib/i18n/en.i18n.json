@@ -251,7 +251,10 @@
                 "sign_in_required": "Please sign in again",
                 "sync_now": "Sync now",
                 "turn_on": "Turn on",
-                "paused": "Paused: too many active birds for your plan"
+                "paused": "Paused: too many active birds for your plan",
+                "outdated": "This app version is no longer supported. Please update the app; your changes are kept.",
+                "outdated_web": "A new version is required: please reload the page. Your changes are kept.",
+                "update": "Update"
             },
             "link": {
                 "title": "Turn on sync",

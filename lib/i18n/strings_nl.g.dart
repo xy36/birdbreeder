@@ -5550,6 +5550,14 @@ class _TranslationsAccountOnlineSyncNl extends TranslationsAccountOnlineSyncDe {
   String get turn_on => 'Inschakelen';
   @override
   String get paused => 'Gepauzeerd: te veel actieve vogels voor je abonnement';
+  @override
+  String get outdated =>
+      'Deze appversie wordt niet meer ondersteund. Werk de app bij; je wijzigingen blijven bewaard.';
+  @override
+  String get outdated_web =>
+      'Een nieuwe versie is nodig: laad de pagina opnieuw. Je wijzigingen blijven bewaard.';
+  @override
+  String get update => 'Bijwerken';
 }
 
 // Path: account.online.link

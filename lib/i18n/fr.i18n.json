@@ -251,7 +251,10 @@
                 "sign_in_required": "Veuillez vous reconnecter",
                 "sync_now": "Synchroniser maintenant",
                 "turn_on": "Activer",
-                "paused": "En pause : trop d’oiseaux actifs pour votre formule"
+                "paused": "En pause : trop d’oiseaux actifs pour votre formule",
+                "outdated": "Cette version de l'app n'est plus prise en charge. Mets l'app à jour ; tes modifications sont conservées.",
+                "outdated_web": "Une nouvelle version est nécessaire : recharge la page. Tes modifications sont conservées.",
+                "update": "Mettre à jour"
             },
             "link": {
                 "title": "Activer la synchronisation",

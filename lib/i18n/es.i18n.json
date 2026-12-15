@@ -251,7 +251,10 @@
                 "sign_in_required": "Vuelve a iniciar sesión",
                 "sync_now": "Sincronizar ahora",
                 "turn_on": "Activar",
-                "paused": "En pausa: demasiadas aves activas para tu plan"
+                "paused": "En pausa: demasiadas aves activas para tu plan",
+                "outdated": "Esta versión de la app ya no es compatible. Actualiza la app; tus cambios se conservan.",
+                "outdated_web": "Se necesita una versión nueva: vuelve a cargar la página. Tus cambios se conservan.",
+                "update": "Actualizar"
             },
             "link": {
                 "title": "Activar sincronización",

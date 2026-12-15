@@ -5536,6 +5536,14 @@ class _TranslationsAccountOnlineSyncEn extends TranslationsAccountOnlineSyncDe {
   String get turn_on => 'Turn on';
   @override
   String get paused => 'Paused: too many active birds for your plan';
+  @override
+  String get outdated =>
+      'This app version is no longer supported. Please update the app; your changes are kept.';
+  @override
+  String get outdated_web =>
+      'A new version is required: please reload the page. Your changes are kept.';
+  @override
+  String get update => 'Update';
 }
 
 // Path: account.online.link

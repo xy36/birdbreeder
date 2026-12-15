@@ -40,6 +40,21 @@ out fall back to free and are due for deletion 12 months later, reminders
 trash older than 90 days is removed and old rate-limit windows are cleared.
 Sending the queued mails needs a mail provider and comes later.
 
+## Minimum app version
+
+Before every request PostgREST runs `check_client_version` (package 4.8).
+The app sends its version and platform as `x-birdbreeder-version` and
+`x-birdbreeder-platform`; apps below the minimum get HTTP 426 and stop
+syncing until they are updated, keeping their changes. Requests without the
+headers (Edge Functions, older builds) pass. To raise the minimum, for
+example after a breaking change to an RPC (B-62):
+
+```sql
+insert into public.app_config (key, value)
+values ('min_version', '{"android": "1.20.0", "ios": "1.20.0", "web": "1.20.0"}')
+on conflict (key) do update set value = excluded.value;
+```
+
 ## Deploying
 
 `.github/workflows/deploy-server.yml` applies the migrations (`supabase db
