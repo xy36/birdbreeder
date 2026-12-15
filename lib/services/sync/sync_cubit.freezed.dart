@@ -57,6 +57,7 @@ extension SyncStatePatterns on SyncState {
     TResult Function(SyncFailed value)? failed,
     TResult Function(SyncSignInRequired value)? signInRequired,
     TResult Function(SyncPaused value)? paused,
+    TResult Function(SyncResyncRequired value)? resyncRequired,
     TResult Function(SyncOutdated value)? outdated,
     required TResult orElse(),
   }) {
@@ -76,6 +77,8 @@ extension SyncStatePatterns on SyncState {
         return signInRequired(_that);
       case SyncPaused() when paused != null:
         return paused(_that);
+      case SyncResyncRequired() when resyncRequired != null:
+        return resyncRequired(_that);
       case SyncOutdated() when outdated != null:
         return outdated(_that);
       case _:
@@ -105,6 +108,7 @@ extension SyncStatePatterns on SyncState {
     required TResult Function(SyncFailed value) failed,
     required TResult Function(SyncSignInRequired value) signInRequired,
     required TResult Function(SyncPaused value) paused,
+    required TResult Function(SyncResyncRequired value) resyncRequired,
     required TResult Function(SyncOutdated value) outdated,
   }) {
     final _that = this;
@@ -123,6 +127,8 @@ extension SyncStatePatterns on SyncState {
         return signInRequired(_that);
       case SyncPaused():
         return paused(_that);
+      case SyncResyncRequired():
+        return resyncRequired(_that);
       case SyncOutdated():
         return outdated(_that);
     }
@@ -149,6 +155,7 @@ extension SyncStatePatterns on SyncState {
     TResult? Function(SyncFailed value)? failed,
     TResult? Function(SyncSignInRequired value)? signInRequired,
     TResult? Function(SyncPaused value)? paused,
+    TResult? Function(SyncResyncRequired value)? resyncRequired,
     TResult? Function(SyncOutdated value)? outdated,
   }) {
     final _that = this;
@@ -167,6 +174,8 @@ extension SyncStatePatterns on SyncState {
         return signInRequired(_that);
       case SyncPaused() when paused != null:
         return paused(_that);
+      case SyncResyncRequired() when resyncRequired != null:
+        return resyncRequired(_that);
       case SyncOutdated() when outdated != null:
         return outdated(_that);
       case _:
@@ -189,12 +198,13 @@ extension SyncStatePatterns on SyncState {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? off,
-    TResult Function()? notLinked,
+    TResult Function(bool gone)? notLinked,
     TResult Function(DateTime? lastSync, int pending)? idle,
     TResult Function(DateTime? lastSync)? syncing,
     TResult Function(DateTime retryAt, int attempt, DateTime? lastSync)? failed,
     TResult Function(DateTime? lastSync)? signInRequired,
     TResult Function(DateTime? lastSync)? paused,
+    TResult Function(DateTime? lastSync)? resyncRequired,
     TResult Function(String? minimum, DateTime? lastSync)? outdated,
     required TResult orElse(),
   }) {
@@ -203,7 +213,7 @@ extension SyncStatePatterns on SyncState {
       case SyncOff() when off != null:
         return off();
       case SyncNotLinked() when notLinked != null:
-        return notLinked();
+        return notLinked(_that.gone);
       case SyncIdle() when idle != null:
         return idle(_that.lastSync, _that.pending);
       case SyncSyncing() when syncing != null:
@@ -214,6 +224,8 @@ extension SyncStatePatterns on SyncState {
         return signInRequired(_that.lastSync);
       case SyncPaused() when paused != null:
         return paused(_that.lastSync);
+      case SyncResyncRequired() when resyncRequired != null:
+        return resyncRequired(_that.lastSync);
       case SyncOutdated() when outdated != null:
         return outdated(_that.minimum, _that.lastSync);
       case _:
@@ -237,13 +249,14 @@ extension SyncStatePatterns on SyncState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() off,
-    required TResult Function() notLinked,
+    required TResult Function(bool gone) notLinked,
     required TResult Function(DateTime? lastSync, int pending) idle,
     required TResult Function(DateTime? lastSync) syncing,
     required TResult Function(DateTime retryAt, int attempt, DateTime? lastSync)
         failed,
     required TResult Function(DateTime? lastSync) signInRequired,
     required TResult Function(DateTime? lastSync) paused,
+    required TResult Function(DateTime? lastSync) resyncRequired,
     required TResult Function(String? minimum, DateTime? lastSync) outdated,
   }) {
     final _that = this;
@@ -251,7 +264,7 @@ extension SyncStatePatterns on SyncState {
       case SyncOff():
         return off();
       case SyncNotLinked():
-        return notLinked();
+        return notLinked(_that.gone);
       case SyncIdle():
         return idle(_that.lastSync, _that.pending);
       case SyncSyncing():
@@ -262,6 +275,8 @@ extension SyncStatePatterns on SyncState {
         return signInRequired(_that.lastSync);
       case SyncPaused():
         return paused(_that.lastSync);
+      case SyncResyncRequired():
+        return resyncRequired(_that.lastSync);
       case SyncOutdated():
         return outdated(_that.minimum, _that.lastSync);
     }
@@ -282,13 +297,14 @@ extension SyncStatePatterns on SyncState {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? off,
-    TResult? Function()? notLinked,
+    TResult? Function(bool gone)? notLinked,
     TResult? Function(DateTime? lastSync, int pending)? idle,
     TResult? Function(DateTime? lastSync)? syncing,
     TResult? Function(DateTime retryAt, int attempt, DateTime? lastSync)?
         failed,
     TResult? Function(DateTime? lastSync)? signInRequired,
     TResult? Function(DateTime? lastSync)? paused,
+    TResult? Function(DateTime? lastSync)? resyncRequired,
     TResult? Function(String? minimum, DateTime? lastSync)? outdated,
   }) {
     final _that = this;
@@ -296,7 +312,7 @@ extension SyncStatePatterns on SyncState {
       case SyncOff() when off != null:
         return off();
       case SyncNotLinked() when notLinked != null:
-        return notLinked();
+        return notLinked(_that.gone);
       case SyncIdle() when idle != null:
         return idle(_that.lastSync, _that.pending);
       case SyncSyncing() when syncing != null:
@@ -307,6 +323,8 @@ extension SyncStatePatterns on SyncState {
         return signInRequired(_that.lastSync);
       case SyncPaused() when paused != null:
         return paused(_that.lastSync);
+      case SyncResyncRequired() when resyncRequired != null:
+        return resyncRequired(_that.lastSync);
       case SyncOutdated() when outdated != null:
         return outdated(_that.minimum, _that.lastSync);
       case _:
@@ -338,20 +356,65 @@ class SyncOff implements SyncState {
 /// @nodoc
 
 class SyncNotLinked implements SyncState {
-  const SyncNotLinked();
+  const SyncNotLinked({this.gone = false});
+
+  @JsonKey()
+  final bool gone;
+
+  /// Create a copy of SyncState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $SyncNotLinkedCopyWith<SyncNotLinked> get copyWith =>
+      _$SyncNotLinkedCopyWithImpl<SyncNotLinked>(this, _$identity);
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is SyncNotLinked);
+        (other.runtimeType == runtimeType &&
+            other is SyncNotLinked &&
+            (identical(other.gone, gone) || other.gone == gone));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, gone);
 
   @override
   String toString() {
-    return 'SyncState.notLinked()';
+    return 'SyncState.notLinked(gone: $gone)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $SyncNotLinkedCopyWith<$Res>
+    implements $SyncStateCopyWith<$Res> {
+  factory $SyncNotLinkedCopyWith(
+          SyncNotLinked value, $Res Function(SyncNotLinked) _then) =
+      _$SyncNotLinkedCopyWithImpl;
+  @useResult
+  $Res call({bool gone});
+}
+
+/// @nodoc
+class _$SyncNotLinkedCopyWithImpl<$Res>
+    implements $SyncNotLinkedCopyWith<$Res> {
+  _$SyncNotLinkedCopyWithImpl(this._self, this._then);
+
+  final SyncNotLinked _self;
+  final $Res Function(SyncNotLinked) _then;
+
+  /// Create a copy of SyncState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? gone = null,
+  }) {
+    return _then(SyncNotLinked(
+      gone: null == gone
+          ? _self.gone
+          : gone // ignore: cast_nullable_to_non_nullable
+              as bool,
+    ));
   }
 }
 
@@ -690,6 +753,71 @@ class _$SyncPausedCopyWithImpl<$Res> implements $SyncPausedCopyWith<$Res> {
     Object? lastSync = freezed,
   }) {
     return _then(SyncPaused(
+      lastSync: freezed == lastSync
+          ? _self.lastSync
+          : lastSync // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ));
+  }
+}
+
+/// @nodoc
+
+class SyncResyncRequired implements SyncState {
+  const SyncResyncRequired({this.lastSync});
+
+  final DateTime? lastSync;
+
+  /// Create a copy of SyncState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $SyncResyncRequiredCopyWith<SyncResyncRequired> get copyWith =>
+      _$SyncResyncRequiredCopyWithImpl<SyncResyncRequired>(this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is SyncResyncRequired &&
+            (identical(other.lastSync, lastSync) ||
+                other.lastSync == lastSync));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, lastSync);
+
+  @override
+  String toString() {
+    return 'SyncState.resyncRequired(lastSync: $lastSync)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $SyncResyncRequiredCopyWith<$Res>
+    implements $SyncStateCopyWith<$Res> {
+  factory $SyncResyncRequiredCopyWith(
+          SyncResyncRequired value, $Res Function(SyncResyncRequired) _then) =
+      _$SyncResyncRequiredCopyWithImpl;
+  @useResult
+  $Res call({DateTime? lastSync});
+}
+
+/// @nodoc
+class _$SyncResyncRequiredCopyWithImpl<$Res>
+    implements $SyncResyncRequiredCopyWith<$Res> {
+  _$SyncResyncRequiredCopyWithImpl(this._self, this._then);
+
+  final SyncResyncRequired _self;
+  final $Res Function(SyncResyncRequired) _then;
+
+  /// Create a copy of SyncState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? lastSync = freezed,
+  }) {
+    return _then(SyncResyncRequired(
       lastSync: freezed == lastSync
           ? _self.lastSync
           : lastSync // ignore: cast_nullable_to_non_nullable

@@ -254,7 +254,10 @@
                 "paused": "Pausiert: zu viele aktive Vögel für deinen Tarif",
                 "outdated": "Diese App-Version wird nicht mehr unterstützt. Bitte aktualisiere die App, deine Änderungen bleiben gespeichert.",
                 "outdated_web": "Neue Version nötig: Bitte lade die Seite neu. Deine Änderungen bleiben gespeichert.",
-                "update": "Aktualisieren"
+                "update": "Aktualisieren",
+                "gone": "Dein Bestand ist auf dem Server nicht mehr vorhanden. Deine Daten sind auf diesem Gerät geblieben; schalte den Sync ein, um sie erneut hochzuladen.",
+                "resync_required": "Dieses Gerät war zu lange offline. Lade den Bestand neu vom Server, damit es wieder synchronisiert. Vorher wird ein Backup gespeichert.",
+                "reload": "Neu laden"
             },
             "link": {
                 "title": "Sync einschalten",

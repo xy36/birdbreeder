@@ -211,12 +211,14 @@ class SyncEngine {
   /// Returns the number of rows that changed locally.
   Future<int> pull({int pageSize = 500}) async {
     var applied = 0;
+    final since = int.parse(await _state('cursor') ?? '0');
     while (true) {
       final cursor = int.parse(await _state('cursor') ?? '0');
       final page = await transport.pull(
         workspaceId,
         cursor,
         maxRows: pageSize,
+        since: since,
       );
       if (page.changes.isEmpty) {
         if (applied > 0) await _trashOrphanedImages();

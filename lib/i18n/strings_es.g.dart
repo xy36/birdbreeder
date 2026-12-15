@@ -5562,6 +5562,14 @@ class _TranslationsAccountOnlineSyncEs extends TranslationsAccountOnlineSyncDe {
       'Se necesita una versión nueva: vuelve a cargar la página. Tus cambios se conservan.';
   @override
   String get update => 'Actualizar';
+  @override
+  String get gone =>
+      'Tu colección ya no existe en el servidor. Tus datos siguen en este dispositivo; activa la sincronización para volver a subirlos.';
+  @override
+  String get resync_required =>
+      'Este dispositivo estuvo demasiado tiempo sin conexión. Vuelve a cargar la colección desde el servidor para que se sincronice de nuevo. Antes se guarda una copia de seguridad.';
+  @override
+  String get reload => 'Volver a cargar';
 }
 
 // Path: account.online.link

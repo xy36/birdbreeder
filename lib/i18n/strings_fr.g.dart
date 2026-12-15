@@ -5566,6 +5566,14 @@ class _TranslationsAccountOnlineSyncFr extends TranslationsAccountOnlineSyncDe {
       'Une nouvelle version est nécessaire : recharge la page. Tes modifications sont conservées.';
   @override
   String get update => 'Mettre à jour';
+  @override
+  String get gone =>
+      'Ta collection n\'existe plus sur le serveur. Tes données sont restées sur cet appareil ; active la synchronisation pour les envoyer à nouveau.';
+  @override
+  String get resync_required =>
+      'Cet appareil est resté trop longtemps hors ligne. Recharge la collection depuis le serveur pour qu\'il se synchronise de nouveau. Une sauvegarde est faite avant.';
+  @override
+  String get reload => 'Recharger';
 }
 
 // Path: account.online.link

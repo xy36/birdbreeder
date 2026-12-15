@@ -90,6 +90,20 @@ void main() {
     expect(account.rows.rows('from-a-transfer', 'birds').keys, ['tablet-0']);
   });
 
+  test('reloading drops records the server purged meanwhile', () async {
+    final phone = await device();
+    await phone.breeder('anna', birds: 2);
+    await phone.linker.upload('u1');
+    final tablet = await device();
+    await tablet.linker.adopt('u1');
+    account.rows.purge(account.bestand!, 'birds', 'anna-0');
+
+    await tablet.linker.reload('u1');
+
+    expect(await tablet.ids('birds'), ['anna-1']);
+    expect(tablet.linker.link.linkedUser, 'u1');
+  });
+
   test('detaching keeps the data under a new Bestand (B-18)', () async {
     final phone = await device();
     await phone.breeder('anna', birds: 1);

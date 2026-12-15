@@ -229,9 +229,21 @@ Tabelle `mail_outbox` (je Bestand, Art und Löschtermin nur einmal); `send-mail`
 kommt mit dem Mail-Anbieter. Ein erneuter Kauf hebt den Löschtermin auf.
 Papierkorb-Einträge älter als 90 Tage löscht `purge_old_deletions`. Der
 Aufruf von `storage-cleanup` braucht die Vault-Secrets `project_url` und
-`service_role_key`. Offen in der App: Ein Gerät, dessen Server-Bestand
-gelöscht wurde oder das über 90 Tage nicht synchronisiert hat, muss den
-Bestand neu laden bzw. vom Konto getrennt werden.
+`service_role_key`.
+
+**Gelöschter Bestand und lange offline (umgesetzt, vorgeschlagen):**
+
+- `purge_old_deletions` merkt sich je Bestand die höchste entfernte
+  Änderungsnummer (`purged_seq`). Hat ein Abruf vor ihr begonnen, antwortet
+  `sync_pull` mit HTTP 409 „resync required“. Der neue optionale Parameter
+  `since` trägt den Startpunkt über alle Seiten eines Abrufs, damit ein neues
+  Gerät, das bei 0 beginnt, nicht fälschlich neu laden muss (B-62).
+- Die App lädt dann eigene Änderungen hoch, stoppt den Sync und bietet in der
+  Sync-Zeile „Neu laden“ an: Backup, dann Übernahme des Server-Bestands wie
+  bei einem weiteren Gerät (B-17).
+- Ist der Bestand auf dem Server gelöscht (403 „not a member“), trennt die
+  App die lokalen Daten vom Konto wie „Daten behalten“ (B-18) und sagt das in
+  der Sync-Zeile. Mit „Einschalten“ lassen sie sich wieder hochladen.
 
 ## Edge Functions (TypeScript)
 

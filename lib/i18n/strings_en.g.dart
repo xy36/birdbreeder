@@ -5544,6 +5544,14 @@ class _TranslationsAccountOnlineSyncEn extends TranslationsAccountOnlineSyncDe {
       'A new version is required: please reload the page. Your changes are kept.';
   @override
   String get update => 'Update';
+  @override
+  String get gone =>
+      'Your collection no longer exists on the server. Your data stayed on this device; turn sync on to upload it again.';
+  @override
+  String get resync_required =>
+      'This device was offline for too long. Reload the collection from the server so it syncs again. A backup is saved first.';
+  @override
+  String get reload => 'Reload';
 }
 
 // Path: account.online.link

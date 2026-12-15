@@ -5558,6 +5558,14 @@ class _TranslationsAccountOnlineSyncNl extends TranslationsAccountOnlineSyncDe {
       'Een nieuwe versie is nodig: laad de pagina opnieuw. Je wijzigingen blijven bewaard.';
   @override
   String get update => 'Bijwerken';
+  @override
+  String get gone =>
+      'Je bestand bestaat niet meer op de server. Je gegevens zijn op dit apparaat gebleven; zet de synchronisatie aan om ze opnieuw te uploaden.';
+  @override
+  String get resync_required =>
+      'Dit apparaat was te lang offline. Laad het bestand opnieuw van de server zodat het weer synchroniseert. Eerst wordt een back-up gemaakt.';
+  @override
+  String get reload => 'Opnieuw laden';
 }
 
 // Path: account.online.link

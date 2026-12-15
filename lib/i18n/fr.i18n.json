@@ -254,7 +254,10 @@
                 "paused": "En pause : trop d’oiseaux actifs pour votre formule",
                 "outdated": "Cette version de l'app n'est plus prise en charge. Mets l'app à jour ; tes modifications sont conservées.",
                 "outdated_web": "Une nouvelle version est nécessaire : recharge la page. Tes modifications sont conservées.",
-                "update": "Mettre à jour"
+                "update": "Mettre à jour",
+                "gone": "Ta collection n'existe plus sur le serveur. Tes données sont restées sur cet appareil ; active la synchronisation pour les envoyer à nouveau.",
+                "resync_required": "Cet appareil est resté trop longtemps hors ligne. Recharge la collection depuis le serveur pour qu'il se synchronise de nouveau. Une sauvegarde est faite avant.",
+                "reload": "Recharger"
             },
             "link": {
                 "title": "Activer la synchronisation",

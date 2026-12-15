@@ -120,6 +120,8 @@ Future<void> registerCloud(
             await locator<SyncCleanup>().run();
             if (!kIsWeb) await _syncPhotos(locator, client, engine);
           },
+          reload: (userId) => locator<SyncLinker>().reload(userId),
+          onGone: () => locator<SyncLinker>().detach(),
         ),
         // Stops before a backup restore replaces the database it writes to.
         dispose: (sync) => sync.close(),

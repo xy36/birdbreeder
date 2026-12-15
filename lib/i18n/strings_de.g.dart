@@ -6179,6 +6179,17 @@ class TranslationsAccountOnlineSyncDe {
 
   /// de: 'Aktualisieren'
   String get update => 'Aktualisieren';
+
+  /// de: 'Dein Bestand ist auf dem Server nicht mehr vorhanden. Deine Daten sind auf diesem Gerät geblieben; schalte den Sync ein, um sie erneut hochzuladen.'
+  String get gone =>
+      'Dein Bestand ist auf dem Server nicht mehr vorhanden. Deine Daten sind auf diesem Gerät geblieben; schalte den Sync ein, um sie erneut hochzuladen.';
+
+  /// de: 'Dieses Gerät war zu lange offline. Lade den Bestand neu vom Server, damit es wieder synchronisiert. Vorher wird ein Backup gespeichert.'
+  String get resync_required =>
+      'Dieses Gerät war zu lange offline. Lade den Bestand neu vom Server, damit es wieder synchronisiert. Vorher wird ein Backup gespeichert.';
+
+  /// de: 'Neu laden'
+  String get reload => 'Neu laden';
 }
 
 // Path: account.online.link

@@ -254,7 +254,10 @@
                 "paused": "Paused: too many active birds for your plan",
                 "outdated": "This app version is no longer supported. Please update the app; your changes are kept.",
                 "outdated_web": "A new version is required: please reload the page. Your changes are kept.",
-                "update": "Update"
+                "update": "Update",
+                "gone": "Your collection no longer exists on the server. Your data stayed on this device; turn sync on to upload it again.",
+                "resync_required": "This device was offline for too long. Reload the collection from the server so it syncs again. A backup is saved first.",
+                "reload": "Reload"
             },
             "link": {
                 "title": "Turn on sync",

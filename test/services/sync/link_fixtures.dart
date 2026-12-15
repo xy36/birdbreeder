@@ -36,8 +36,13 @@ class LinkAccount implements SyncServerInfo, SyncTransport {
   }
 
   @override
-  Future<SyncPage> pull(String workspaceId, int cursor, {int maxRows = 500}) =>
-      rows.pull(workspaceId, cursor, maxRows: maxRows);
+  Future<SyncPage> pull(
+    String workspaceId,
+    int cursor, {
+    int maxRows = 500,
+    int? since,
+  }) =>
+      rows.pull(workspaceId, cursor, maxRows: maxRows, since: since);
 }
 
 /// One device with its own database.

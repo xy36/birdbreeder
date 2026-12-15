@@ -5559,6 +5559,14 @@ class _TranslationsAccountOnlineSyncIt extends TranslationsAccountOnlineSyncDe {
       'Serve una nuova versione: ricarica la pagina. Le tue modifiche restano salvate.';
   @override
   String get update => 'Aggiorna';
+  @override
+  String get gone =>
+      'La tua collezione non esiste più sul server. I tuoi dati sono rimasti su questo dispositivo; attiva la sincronizzazione per caricarli di nuovo.';
+  @override
+  String get resync_required =>
+      'Questo dispositivo è rimasto offline troppo a lungo. Ricarica la collezione dal server perché torni a sincronizzarsi. Prima viene salvato un backup.';
+  @override
+  String get reload => 'Ricarica';
 }
 
 // Path: account.online.link

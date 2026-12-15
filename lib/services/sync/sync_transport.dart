@@ -22,7 +22,16 @@ abstract interface class SyncTransport {
   Future<void> push(String workspaceId, List<SyncChange> changes);
 
   /// Fetches up to [maxRows] rows changed after [cursor].
-  Future<SyncPage> pull(String workspaceId, int cursor, {int maxRows = 500});
+  ///
+  /// [since] is the cursor this pull started from, before its first page:
+  /// the server asks a device to load the Bestand anew only when that start
+  /// lies before deletions it has since purged, not for later pages.
+  Future<SyncPage> pull(
+    String workspaceId,
+    int cursor, {
+    int maxRows = 500,
+    int? since,
+  });
 }
 
 /// Thrown when the server refuses or fails a sync call.
@@ -95,11 +104,13 @@ class SupabaseRpcTransport implements SyncTransport {
     String workspaceId,
     int cursor, {
     int maxRows = 500,
+    int? since,
   }) async {
     final answer = await _call('sync_pull', {
       'ws': workspaceId,
       'cursor': cursor,
       'max_rows': maxRows,
+      if (since != null) 'since': since,
     });
     if (answer is! Map<String, dynamic>) {
       throw SyncTransportException('sync_pull', 200, '$answer');

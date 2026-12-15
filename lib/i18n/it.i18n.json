@@ -254,7 +254,10 @@
                 "paused": "In pausa: troppi uccelli attivi per il tuo piano",
                 "outdated": "Questa versione dell'app non è più supportata. Aggiorna l'app; le tue modifiche restano salvate.",
                 "outdated_web": "Serve una nuova versione: ricarica la pagina. Le tue modifiche restano salvate.",
-                "update": "Aggiorna"
+                "update": "Aggiorna",
+                "gone": "La tua collezione non esiste più sul server. I tuoi dati sono rimasti su questo dispositivo; attiva la sincronizzazione per caricarli di nuovo.",
+                "resync_required": "Questo dispositivo è rimasto offline troppo a lungo. Ricarica la collezione dal server perché torni a sincronizzarsi. Prima viene salvato un backup.",
+                "reload": "Ricarica"
             },
             "link": {
                 "title": "Attiva sincronizzazione",
