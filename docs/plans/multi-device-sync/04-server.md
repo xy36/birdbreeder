@@ -223,6 +223,16 @@ und verlassen sich auf RLS. Beides wird mit pgTAP getestet.
 | Rate-Limit-Tabelle leeren | täglich | SQL |
 | Speicher aufräumen | stündlich | `pg_net` ruft `storage-cleanup` auf. Storage-Objekte werden über die Storage-API gelöscht, nicht per SQL. |
 
+Stand 14.12.2026 (Paket 4.7): Alle Jobs sind als SQL-Funktionen umgesetzt
+und eingeplant, außer dem Versand der Mails. Lösch-Erinnerungen landen in der
+Tabelle `mail_outbox` (je Bestand, Art und Löschtermin nur einmal); `send-mail`
+kommt mit dem Mail-Anbieter. Ein erneuter Kauf hebt den Löschtermin auf.
+Papierkorb-Einträge älter als 90 Tage löscht `purge_old_deletions`. Der
+Aufruf von `storage-cleanup` braucht die Vault-Secrets `project_url` und
+`service_role_key`. Offen in der App: Ein Gerät, dessen Server-Bestand
+gelöscht wurde oder das über 90 Tage nicht synchronisiert hat, muss den
+Bestand neu laden bzw. vom Konto getrennt werden.
+
 ## Edge Functions (TypeScript)
 
 Jede Funktion ist klein (Richtwert < 150 Zeilen) und nutzt `_shared/`.
