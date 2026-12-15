@@ -29,6 +29,33 @@ out fall back to free and are due for deletion 12 months later, reminders
 trash older than 90 days is removed and old rate-limit windows are cleared.
 Sending the queued mails needs a mail provider and comes later.
 
+## Deploying
+
+`.github/workflows/deploy-server.yml` applies the migrations (`supabase db
+push`) and deploys every edge function, `transfer-public` and
+`storage-cleanup` with `--no-verify-jwt` (package 3.11):
+
+| Target | When | Configuration on GitHub |
+| --- | --- | --- |
+| `dev` | push to `main` touching `supabase/`, or by hand | variable `SUPABASE_URL`, secrets `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD` |
+| `prod` | a release from Release Please (`release.yml`), or by hand | variable `SUPABASE_URL_PROD`, secrets `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD_PROD` |
+
+The project ref is read from the URL (`https://<ref>.supabase.co`). A target
+that is not configured is skipped with a notice. On a release, `release.yml`
+deploys the server first and then the web app to the Cloudflare Pages
+project `birdbreeder-app-prod` (variables `SUPABASE_URL_PROD`,
+`SUPABASE_PUBLISHABLE_KEY_PROD`). Codemagic builds the store apps from the
+same tag through its own webhook.
+
+Once per project, store the two vault secrets the hourly storage cleanup
+needs, in the SQL editor of the Supabase dashboard (the service role key is
+under *Project Settings → API*; it never goes into the repository):
+
+```sql
+select vault.create_secret('https://<ref>.supabase.co', 'project_url');
+select vault.create_secret('<service role key>', 'service_role_key');
+```
+
 ## Local development
 
 The Supabase CLI, Docker and, for the Edge Functions, Deno are needed. The

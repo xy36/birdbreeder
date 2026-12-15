@@ -8,16 +8,102 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write 
+  pull-requests: write
   issues: write
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
       - name: Release Please
+        id: release
         uses: googleapis/release-please-action@v4
         with:
           release-type: dart
           token: ${{ secrets.GITHUB_TOKEN }}
 
+  # A release made with GITHUB_TOKEN triggers no other workflow, so the
+  # production deploy hangs off this one. Order matters (chapter 10): the
+  # server first, then the web app. Codemagic builds the store apps from the
+  # same tag through its own GitHub webhook.
+  deploy-server:
+    needs: release
+    if: needs.release.outputs.release_created == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/deploy-server.yml
+    with:
+      target: prod
+    secrets: inherit
+
+  deploy-web:
+    name: Deploy web (prod)
+    needs: [release, deploy-server]
+    if: needs.release.outputs.release_created == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      SUPABASE_URL: ${{ vars.SUPABASE_URL_PROD }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY_PROD }}
+      WEBSITE_URL: ${{ vars.WEBSITE_URL }}
+      PAGES_PROJECT: birdbreeder-app-prod
+    steps:
+      - name: Check configuration
+        id: config
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ] \
+            && [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Production web not configured, deploy skipped."
+          fi
+
+      - name: Checkout
+        if: steps.config.outputs.present
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.release.outputs.tag_name }}
+
+      - name: Read Flutter version from .fvmrc
+        if: steps.config.outputs.present
+        id: fvm
+        run: echo "flutter=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Flutter
+        if: steps.config.outputs.present
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ steps.fvm.outputs.flutter }}
+          channel: stable
+          cache: true
+
+      - name: Build web
+        if: steps.config.outputs.present
+        run: |
+          flutter pub get
+          flutter build web --wasm --no-web-resources-cdn \
+            -t lib/main_development.dart --no-pub \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY" \
+            --dart-define=BIRDBREEDER_WEB_URL="$WEBSITE_URL"
+
+      - name: Deploy to Cloudflare Pages
+        if: steps.config.outputs.present
+        run: |
+          if ! npx --yes wrangler@4 pages project list | grep -q "$PAGES_PROJECT"; then
+            npx --yes wrangler@4 pages project create "$PAGES_PROJECT" \
+              --production-branch=main
+          fi
+          npx --yes wrangler@4 pages deploy build/web \
+            --project-name="$PAGES_PROJECT" \
+            --branch=main \
+            --commit-hash="$GITHUB_SHA" | tee deploy.log
+          url=$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' deploy.log | tail -1)
+          echo "Web app (prod) deployed: $url" >> "$GITHUB_STEP_SUMMARY"

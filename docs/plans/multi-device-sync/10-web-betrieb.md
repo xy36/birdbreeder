@@ -44,6 +44,14 @@ Updates, Fehlerfälle und Sicherheit.
   ist erlaubt. Codemagic baut dann keine neue Store-Version.
 - Die Webseite wird unabhängig ausgeliefert. Inhaltsänderungen brauchen kein
   App-Release.
+- **Stand (Paket 3.11):** Umgesetzt als `deploy-server.yml` (Server nach
+  `dev` bei jedem Merge mit Änderungen unter `supabase/`, nach `prod` aus
+  `release.yml`) und dem Job „Deploy web (prod)“ in `release.yml`. Ein
+  Release, den Release Please mit `GITHUB_TOKEN` anlegt, startet keine
+  weiteren Workflows. Deshalb hängt die `prod`-Auslieferung direkt an
+  `release.yml` statt an einem Tag-Trigger. Codemagic reagiert über seinen
+  eigenen Webhook auf den Tag. Nicht konfigurierte Ziele werden mit Hinweis
+  übersprungen; Einrichtung siehe `supabase/README.md`.
 
 ## Updates im Browser (B-82)
 
