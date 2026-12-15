@@ -251,7 +251,10 @@
                 "sign_in_required": "Accedi di nuovo",
                 "sync_now": "Sincronizza ora",
                 "turn_on": "Attiva",
-                "paused": "In pausa: troppi uccelli attivi per il tuo piano"
+                "paused": "In pausa: troppi uccelli attivi per il tuo piano",
+                "outdated": "Questa versione dell'app non è più supportata. Aggiorna l'app; le tue modifiche restano salvate.",
+                "outdated_web": "Serve una nuova versione: ricarica la pagina. Le tue modifiche restano salvate.",
+                "update": "Aggiorna"
             },
             "link": {
                 "title": "Attiva sincronizzazione",

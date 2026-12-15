@@ -251,7 +251,10 @@
                 "sign_in_required": "Bitte melde dich erneut an",
                 "sync_now": "Jetzt synchronisieren",
                 "turn_on": "Einschalten",
-                "paused": "Pausiert: zu viele aktive Vögel für deinen Tarif"
+                "paused": "Pausiert: zu viele aktive Vögel für deinen Tarif",
+                "outdated": "Diese App-Version wird nicht mehr unterstützt. Bitte aktualisiere die App, deine Änderungen bleiben gespeichert.",
+                "outdated_web": "Neue Version nötig: Bitte lade die Seite neu. Deine Änderungen bleiben gespeichert.",
+                "update": "Aktualisieren"
             },
             "link": {
                 "title": "Sync einschalten",

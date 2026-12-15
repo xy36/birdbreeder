@@ -6151,6 +6151,17 @@ class TranslationsAccountOnlineSyncDe {
 
   /// de: 'Pausiert: zu viele aktive Vögel für deinen Tarif'
   String get paused => 'Pausiert: zu viele aktive Vögel für deinen Tarif';
+
+  /// de: 'Diese App-Version wird nicht mehr unterstützt. Bitte aktualisiere die App, deine Änderungen bleiben gespeichert.'
+  String get outdated =>
+      'Diese App-Version wird nicht mehr unterstützt. Bitte aktualisiere die App, deine Änderungen bleiben gespeichert.';
+
+  /// de: 'Neue Version nötig: Bitte lade die Seite neu. Deine Änderungen bleiben gespeichert.'
+  String get outdated_web =>
+      'Neue Version nötig: Bitte lade die Seite neu. Deine Änderungen bleiben gespeichert.';
+
+  /// de: 'Aktualisieren'
+  String get update => 'Aktualisieren';
 }
 
 // Path: account.online.link

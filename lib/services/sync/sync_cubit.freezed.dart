@@ -57,6 +57,7 @@ extension SyncStatePatterns on SyncState {
     TResult Function(SyncFailed value)? failed,
     TResult Function(SyncSignInRequired value)? signInRequired,
     TResult Function(SyncPaused value)? paused,
+    TResult Function(SyncOutdated value)? outdated,
     required TResult orElse(),
   }) {
     final _that = this;
@@ -75,6 +76,8 @@ extension SyncStatePatterns on SyncState {
         return signInRequired(_that);
       case SyncPaused() when paused != null:
         return paused(_that);
+      case SyncOutdated() when outdated != null:
+        return outdated(_that);
       case _:
         return orElse();
     }
@@ -102,6 +105,7 @@ extension SyncStatePatterns on SyncState {
     required TResult Function(SyncFailed value) failed,
     required TResult Function(SyncSignInRequired value) signInRequired,
     required TResult Function(SyncPaused value) paused,
+    required TResult Function(SyncOutdated value) outdated,
   }) {
     final _that = this;
     switch (_that) {
@@ -119,6 +123,8 @@ extension SyncStatePatterns on SyncState {
         return signInRequired(_that);
       case SyncPaused():
         return paused(_that);
+      case SyncOutdated():
+        return outdated(_that);
     }
   }
 
@@ -143,6 +149,7 @@ extension SyncStatePatterns on SyncState {
     TResult? Function(SyncFailed value)? failed,
     TResult? Function(SyncSignInRequired value)? signInRequired,
     TResult? Function(SyncPaused value)? paused,
+    TResult? Function(SyncOutdated value)? outdated,
   }) {
     final _that = this;
     switch (_that) {
@@ -160,6 +167,8 @@ extension SyncStatePatterns on SyncState {
         return signInRequired(_that);
       case SyncPaused() when paused != null:
         return paused(_that);
+      case SyncOutdated() when outdated != null:
+        return outdated(_that);
       case _:
         return null;
     }
@@ -186,6 +195,7 @@ extension SyncStatePatterns on SyncState {
     TResult Function(DateTime retryAt, int attempt, DateTime? lastSync)? failed,
     TResult Function(DateTime? lastSync)? signInRequired,
     TResult Function(DateTime? lastSync)? paused,
+    TResult Function(String? minimum, DateTime? lastSync)? outdated,
     required TResult orElse(),
   }) {
     final _that = this;
@@ -204,6 +214,8 @@ extension SyncStatePatterns on SyncState {
         return signInRequired(_that.lastSync);
       case SyncPaused() when paused != null:
         return paused(_that.lastSync);
+      case SyncOutdated() when outdated != null:
+        return outdated(_that.minimum, _that.lastSync);
       case _:
         return orElse();
     }
@@ -232,6 +244,7 @@ extension SyncStatePatterns on SyncState {
         failed,
     required TResult Function(DateTime? lastSync) signInRequired,
     required TResult Function(DateTime? lastSync) paused,
+    required TResult Function(String? minimum, DateTime? lastSync) outdated,
   }) {
     final _that = this;
     switch (_that) {
@@ -249,6 +262,8 @@ extension SyncStatePatterns on SyncState {
         return signInRequired(_that.lastSync);
       case SyncPaused():
         return paused(_that.lastSync);
+      case SyncOutdated():
+        return outdated(_that.minimum, _that.lastSync);
     }
   }
 
@@ -274,6 +289,7 @@ extension SyncStatePatterns on SyncState {
         failed,
     TResult? Function(DateTime? lastSync)? signInRequired,
     TResult? Function(DateTime? lastSync)? paused,
+    TResult? Function(String? minimum, DateTime? lastSync)? outdated,
   }) {
     final _that = this;
     switch (_that) {
@@ -291,6 +307,8 @@ extension SyncStatePatterns on SyncState {
         return signInRequired(_that.lastSync);
       case SyncPaused() when paused != null:
         return paused(_that.lastSync);
+      case SyncOutdated() when outdated != null:
+        return outdated(_that.minimum, _that.lastSync);
       case _:
         return null;
     }
@@ -672,6 +690,77 @@ class _$SyncPausedCopyWithImpl<$Res> implements $SyncPausedCopyWith<$Res> {
     Object? lastSync = freezed,
   }) {
     return _then(SyncPaused(
+      lastSync: freezed == lastSync
+          ? _self.lastSync
+          : lastSync // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+    ));
+  }
+}
+
+/// @nodoc
+
+class SyncOutdated implements SyncState {
+  const SyncOutdated({this.minimum, this.lastSync});
+
+  final String? minimum;
+  final DateTime? lastSync;
+
+  /// Create a copy of SyncState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $SyncOutdatedCopyWith<SyncOutdated> get copyWith =>
+      _$SyncOutdatedCopyWithImpl<SyncOutdated>(this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is SyncOutdated &&
+            (identical(other.minimum, minimum) || other.minimum == minimum) &&
+            (identical(other.lastSync, lastSync) ||
+                other.lastSync == lastSync));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, minimum, lastSync);
+
+  @override
+  String toString() {
+    return 'SyncState.outdated(minimum: $minimum, lastSync: $lastSync)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $SyncOutdatedCopyWith<$Res>
+    implements $SyncStateCopyWith<$Res> {
+  factory $SyncOutdatedCopyWith(
+          SyncOutdated value, $Res Function(SyncOutdated) _then) =
+      _$SyncOutdatedCopyWithImpl;
+  @useResult
+  $Res call({String? minimum, DateTime? lastSync});
+}
+
+/// @nodoc
+class _$SyncOutdatedCopyWithImpl<$Res> implements $SyncOutdatedCopyWith<$Res> {
+  _$SyncOutdatedCopyWithImpl(this._self, this._then);
+
+  final SyncOutdated _self;
+  final $Res Function(SyncOutdated) _then;
+
+  /// Create a copy of SyncState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? minimum = freezed,
+    Object? lastSync = freezed,
+  }) {
+    return _then(SyncOutdated(
+      minimum: freezed == minimum
+          ? _self.minimum
+          : minimum // ignore: cast_nullable_to_non_nullable
+              as String?,
       lastSync: freezed == lastSync
           ? _self.lastSync
           : lastSync // ignore: cast_nullable_to_non_nullable

@@ -5540,6 +5540,14 @@ class _TranslationsAccountOnlineSyncFr extends TranslationsAccountOnlineSyncDe {
   String get turn_on => 'Activer';
   @override
   String get paused => 'En pause : trop d’oiseaux actifs pour votre formule';
+  @override
+  String get outdated =>
+      'Cette version de l\'app n\'est plus prise en charge. Mets l\'app à jour ; tes modifications sont conservées.';
+  @override
+  String get outdated_web =>
+      'Une nouvelle version est nécessaire : recharge la page. Tes modifications sont conservées.';
+  @override
+  String get update => 'Mettre à jour';
 }
 
 // Path: account.online.link

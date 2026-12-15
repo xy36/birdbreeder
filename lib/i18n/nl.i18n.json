@@ -251,7 +251,10 @@
                 "sign_in_required": "Meld je opnieuw aan",
                 "sync_now": "Nu synchroniseren",
                 "turn_on": "Inschakelen",
-                "paused": "Gepauzeerd: te veel actieve vogels voor je abonnement"
+                "paused": "Gepauzeerd: te veel actieve vogels voor je abonnement",
+                "outdated": "Deze appversie wordt niet meer ondersteund. Werk de app bij; je wijzigingen blijven bewaard.",
+                "outdated_web": "Een nieuwe versie is nodig: laad de pagina opnieuw. Je wijzigingen blijven bewaard.",
+                "update": "Bijwerken"
             },
             "link": {
                 "title": "Synchronisatie inschakelen",

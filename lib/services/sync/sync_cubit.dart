@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:developer' as developer;
 import 'dart:math';
 
@@ -42,6 +43,11 @@ sealed class SyncState with _$SyncState {
   /// The Bestand is over its plan after the grace period (B-08): the server
   /// takes changes again once it is back within the limit.
   const factory SyncState.paused({DateTime? lastSync}) = SyncPaused;
+
+  /// The server no longer serves this app version (B-62): changes are kept
+  /// on the device and go up once the app is updated to [minimum].
+  const factory SyncState.outdated({String? minimum, DateTime? lastSync}) =
+      SyncOutdated;
 }
 
 /// Opens the engine for [user], or `null` while the device is not linked.
@@ -179,6 +185,8 @@ class SyncCubit extends Cubit<SyncState> {
   }
 
   Future<void> _sync() {
+    // Only an update helps; the app restarts with it.
+    if (state is SyncOutdated) return Future.value();
     if (_running != null) {
       _again = true;
       return _running!;
@@ -237,6 +245,16 @@ class SyncCubit extends Cubit<SyncState> {
       error: error,
       stackTrace: stackTrace,
     );
+    if (error is SyncTransportException && error.statusCode == 426) {
+      _timer?.cancel();
+      emit(
+        SyncState.outdated(
+          minimum: minimumVersionOf(error),
+          lastSync: _lastSync,
+        ),
+      );
+      return;
+    }
     if (error is SyncTransportException && error.statusCode == 401) {
       emit(SyncState.signInRequired(lastSync: _lastSync));
       return;
@@ -259,6 +277,16 @@ class SyncCubit extends Cubit<SyncState> {
       ),
     );
     _schedule(wait);
+  }
+
+  /// The minimum version the server named when it refused this app.
+  static String? minimumVersionOf(SyncTransportException error) {
+    try {
+      final body = jsonDecode(error.body);
+      return body is Map ? body['details'] as String? : null;
+    } on FormatException {
+      return null;
+    }
   }
 
   /// Whether [error] is the server refusing changes of a paused Bestand.
