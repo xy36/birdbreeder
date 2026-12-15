@@ -1,0 +1,110 @@
+name: Deploy server
+
+# Ships database migrations and edge functions to a Supabase project.
+#
+# - dev: every push to main that touches supabase/, and by hand.
+# - prod: called by release.yml when Release Please cuts a release, so the
+#   server is always updated before the web app and the store builds (B-86).
+#
+# Each target is skipped with a notice until its project is configured:
+#   dev:  variable SUPABASE_URL, secrets SUPABASE_ACCESS_TOKEN and
+#         SUPABASE_DB_PASSWORD
+#   prod: variable SUPABASE_URL_PROD, secrets SUPABASE_ACCESS_TOKEN and
+#         SUPABASE_DB_PASSWORD_PROD
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'supabase/**'
+      - '.github/workflows/deploy-server.yml'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Supabase project to deploy to
+        type: choice
+        options:
+          - dev
+          - prod
+        default: dev
+  workflow_call:
+    inputs:
+      target:
+        type: string
+        required: true
+
+concurrency:
+  group: deploy-server-${{ inputs.target || 'dev' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy server (${{ inputs.target || 'dev' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TARGET: ${{ inputs.target || 'dev' }}
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_URL: >-
+        ${{ (inputs.target || 'dev') == 'prod'
+            && vars.SUPABASE_URL_PROD || vars.SUPABASE_URL }}
+      SUPABASE_DB_PASSWORD: >-
+        ${{ (inputs.target || 'dev') == 'prod'
+            && secrets.SUPABASE_DB_PASSWORD_PROD
+            || secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - name: Check configuration
+        id: config
+        run: |
+          # The project ref is the first label of https://<ref>.supabase.co.
+          ref=$(printf '%s' "$PROJECT_URL" \
+            | sed -nE 's#^https://([a-z0-9]+)\.supabase\.co/?$#\1#p')
+          if [ -z "$ref" ] || [ -z "$SUPABASE_ACCESS_TOKEN" ] \
+            || [ -z "$SUPABASE_DB_PASSWORD" ]; then
+            echo "::notice::Supabase $TARGET not configured, deploy skipped."
+            exit 0
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout
+        if: steps.config.outputs.ref
+        uses: actions/checkout@v7
+
+      - name: Set up Supabase CLI
+        if: steps.config.outputs.ref
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Link project
+        if: steps.config.outputs.ref
+        run: supabase link --project-ref "${{ steps.config.outputs.ref }}"
+
+      - name: Apply migrations
+        if: steps.config.outputs.ref
+        run: supabase db push
+
+      - name: Deploy edge functions
+        if: steps.config.outputs.ref
+        env:
+          REF: ${{ steps.config.outputs.ref }}
+        run: |
+          # These check the caller themselves: transfer-public serves the
+          # website without a signed-in user, storage-cleanup accepts only
+          # the service role key sent by the hourly job.
+          public_functions=" transfer-public storage-cleanup "
+          for dir in supabase/functions/*/; do
+            name=$(basename "$dir")
+            [ -f "$dir/index.ts" ] || continue
+            flags="--use-api --project-ref $REF"
+            case "$public_functions" in
+              *" $name "*) flags="$flags --no-verify-jwt" ;;
+            esac
+            echo "Deploying $name"
+            supabase functions deploy "$name" $flags
+          done
+          echo "Server deployed to $TARGET ($REF)." >> "$GITHUB_STEP_SUMMARY"

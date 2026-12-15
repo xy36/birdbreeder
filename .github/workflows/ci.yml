@@ -139,6 +139,10 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       PAGES_PROJECT: birdbreeder-app
+      # Without these the build stays local-only (ServerConfig.isConfigured).
+      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+      WEBSITE_URL: ${{ vars.WEBSITE_URL }}
     steps:
       - name: Check for Cloudflare secrets
         id: secrets
@@ -172,7 +176,10 @@ jobs:
           flutter pub get
           flutter build web --wasm --no-web-resources-cdn \
             -t lib/main_development.dart --no-pub \
-            --dart-define=BIRDBREEDER_ENV=dev
+            --dart-define=BIRDBREEDER_ENV=dev \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY" \
+            --dart-define=BIRDBREEDER_WEB_URL="$WEBSITE_URL"
           # Test deployments stay out of search engines.
           printf '  X-Robots-Tag: noindex\n' >> build/web/_headers
 
