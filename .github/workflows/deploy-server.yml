@@ -88,8 +88,9 @@ jobs:
 
       - name: Apply migrations
         if: steps.config.outputs.ref
-        # Without --remote the CLI targets the local stack.
-        run: supabase db push --remote --password "$SUPABASE_DB_PASSWORD"
+        # Without --remote the CLI targets the local stack; --yes confirms
+        # the change, which the CLI cannot ask for in CI.
+        run: supabase db push --remote --yes --password "$SUPABASE_DB_PASSWORD"
 
       - name: Deploy edge functions
         if: steps.config.outputs.ref
@@ -104,7 +105,7 @@ jobs:
           for dir in supabase/functions/*/; do
             name=$(basename "$dir")
             [ -f "$dir/index.ts" ] || continue
-            flags="--use-api --remote=$REF"
+            flags="--use-api --yes --remote=$REF"
             case "$public_functions" in
               *" $name "*) flags="$flags --no-verify-jwt" ;;
             esac
