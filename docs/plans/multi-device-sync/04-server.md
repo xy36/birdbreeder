@@ -246,6 +246,16 @@ Jede Funktion ist klein (Richtwert < 150 Zeilen) und nutzt `_shared/`.
 | `storage-cleanup` | nur intern (Secret-Header, aufgerufen von `pg_net`) | Löscht die Pfade aus `storage_cleanup` über die Storage-API, in Blöcken. |
 | `push-dispatch` | intern, Phase 6 | FCM |
 
+**Stand `revenuecat-webhook` (Paket 4.5, Server-Teil):** Umgesetzt mit
+`apply_subscription_event` und der Tabelle `user_plans`. Ein Kauf gehört dem
+Nutzer, nicht einem Bestand: Wer vor dem Verknüpfen kauft, bekommt den Plan,
+sobald sein Bestand angelegt wird. Ereignisse, die älter sind als das zuletzt
+angewendete, bleiben ohne Wirkung, weil RevenueCat keine Reihenfolge
+garantiert. `PRODUCT_CHANGE` und `TRANSFER` werden nur protokolliert; der
+Plan folgt mit der nächsten Verlängerung. Sandbox-Käufe ändern den Plan nur,
+wo `REVENUECAT_APPLY_SANDBOX=true` gesetzt ist. Die App-Seite (Paywall,
+Käufe wiederherstellen) folgt mit den RevenueCat-Zugängen (vorgeschlagen).
+
 **Nicht als Edge Function (bewusst):**
 
 - **Datenexport:** Die App erstellt ihn selbst, das Backup-Bundle gibt es schon.
