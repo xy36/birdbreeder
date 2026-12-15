@@ -251,7 +251,10 @@
                 "sign_in_required": "Veuillez vous reconnecter",
                 "sync_now": "Synchroniser maintenant",
                 "turn_on": "Activer",
-                "paused": "En pause : trop d’oiseaux actifs pour votre formule"
+                "paused": "En pause : trop d’oiseaux actifs pour votre formule",
+                "gone": "Ta collection n'existe plus sur le serveur. Tes données sont restées sur cet appareil ; active la synchronisation pour les envoyer à nouveau.",
+                "resync_required": "Cet appareil est resté trop longtemps hors ligne. Recharge la collection depuis le serveur pour qu'il se synchronise de nouveau. Une sauvegarde est faite avant.",
+                "reload": "Recharger"
             },
             "link": {
                 "title": "Activer la synchronisation",

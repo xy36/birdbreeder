@@ -38,10 +38,11 @@ class _FlakyServer implements SyncTransport {
     String workspaceId,
     int cursor, {
     int maxRows = 500,
+    int? since,
   }) async {
     rounds++;
     _maybeFail();
-    return server.pull(workspaceId, cursor, maxRows: maxRows);
+    return server.pull(workspaceId, cursor, maxRows: maxRows, since: since);
   }
 }
 
@@ -69,9 +70,15 @@ void main() {
   late bool linked;
   late DateTime now;
 
-  SyncCubit cubit() => SyncCubit(
+  SyncCubit cubit({
+    Future<void> Function(String userId)? reload,
+    Future<void> Function()? onGone,
+  }) =>
+      SyncCubit(
         account: account,
         tracker: tracker,
+        reload: reload,
+        onGone: onGone,
         connect: (user) async {
           if (!linked) return null;
           final engine = SyncEngine(
@@ -266,6 +273,57 @@ void main() {
       sync.syncNow();
       async.flushMicrotasks();
       expect(sync.state, isA<SyncIdle>());
+      sync.close();
+    });
+  });
+
+  test('a device behind the trash purge waits for a reload', () {
+    run((async) {
+      server.failures.add(
+        const SyncTransportException(
+          'sync_pull',
+          409,
+          '{"code":"PT409","message":"resync required"}',
+        ),
+      );
+      final reloads = <String>[];
+      final sync = cubit(reload: (user) async => reloads.add(user))
+        ..start(followLifecycle: false);
+      async.flushMicrotasks();
+      expect(sync.state, const SyncState.resyncRequired());
+      final rounds = server.rounds;
+
+      writeBird('waiting');
+      async
+        ..flushMicrotasks()
+        ..elapse(const Duration(hours: 1));
+      expect(server.rounds, rounds, reason: 'no sync until the reload');
+
+      sync.resync();
+      async.flushMicrotasks();
+      expect(reloads, ['u1']);
+      expect(sync.state, isA<SyncIdle>());
+      sync.close();
+    });
+  });
+
+  test('a Bestand deleted on the server leaves the data on the device', () {
+    run((async) {
+      server.failures.add(
+        const SyncTransportException(
+          'sync_pull',
+          403,
+          '{"code":"42501","message":"not a member of w-u1"}',
+        ),
+      );
+      var separated = 0;
+      final sync = cubit(onGone: () async => separated++)
+        ..start(followLifecycle: false);
+      async.flushMicrotasks();
+
+      expect(separated, 1);
+      expect(sync.state, const SyncState.notLinked(gone: true));
+      expect(tracker.active, isFalse);
       sync.close();
     });
   });

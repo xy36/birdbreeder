@@ -5536,6 +5536,14 @@ class _TranslationsAccountOnlineSyncEs extends TranslationsAccountOnlineSyncDe {
   String get turn_on => 'Activar';
   @override
   String get paused => 'En pausa: demasiadas aves activas para tu plan';
+  @override
+  String get gone =>
+      'Tu colección ya no existe en el servidor. Tus datos siguen en este dispositivo; activa la sincronización para volver a subirlos.';
+  @override
+  String get resync_required =>
+      'Este dispositivo estuvo demasiado tiempo sin conexión. Vuelve a cargar la colección desde el servidor para que se sincronice de nuevo. Antes se guarda una copia de seguridad.';
+  @override
+  String get reload => 'Volver a cargar';
 }
 
 // Path: account.online.link

@@ -5540,6 +5540,14 @@ class _TranslationsAccountOnlineSyncFr extends TranslationsAccountOnlineSyncDe {
   String get turn_on => 'Activer';
   @override
   String get paused => 'En pause : trop d’oiseaux actifs pour votre formule';
+  @override
+  String get gone =>
+      'Ta collection n\'existe plus sur le serveur. Tes données sont restées sur cet appareil ; active la synchronisation pour les envoyer à nouveau.';
+  @override
+  String get resync_required =>
+      'Cet appareil est resté trop longtemps hors ligne. Recharge la collection depuis le serveur pour qu\'il se synchronise de nouveau. Une sauvegarde est faite avant.';
+  @override
+  String get reload => 'Recharger';
 }
 
 // Path: account.online.link

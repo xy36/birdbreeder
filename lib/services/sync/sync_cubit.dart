@@ -19,7 +19,11 @@ sealed class SyncState with _$SyncState {
   const factory SyncState.off() = SyncOff;
 
   /// An account is signed in, but this device is not linked to it yet.
-  const factory SyncState.notLinked() = SyncNotLinked;
+  ///
+  /// [gone] tells that it was linked until the server's Bestand disappeared;
+  /// the data stayed on the device.
+  const factory SyncState.notLinked({@Default(false) bool gone}) =
+      SyncNotLinked;
 
   /// Everything known is synced.
   const factory SyncState.idle({DateTime? lastSync, @Default(0) int pending}) =
@@ -42,6 +46,11 @@ sealed class SyncState with _$SyncState {
   /// The Bestand is over its plan after the grace period (B-08): the server
   /// takes changes again once it is back within the limit.
   const factory SyncState.paused({DateTime? lastSync}) = SyncPaused;
+
+  /// The device was offline so long that the server forgot deletions it
+  /// never saw: it must load the Bestand anew ([SyncCubit.resync]).
+  const factory SyncState.resyncRequired({DateTime? lastSync}) =
+      SyncResyncRequired;
 }
 
 /// Opens the engine for [user], or `null` while the device is not linked.
@@ -61,6 +70,8 @@ class SyncCubit extends Cubit<SyncState> {
     required SyncTracker tracker,
     required SyncConnector connect,
     Future<void> Function(SyncEngine engine)? afterSync,
+    Future<void> Function(String userId)? reload,
+    Future<void> Function()? onGone,
     this.debounce = const Duration(seconds: 2),
     this.interval = const Duration(minutes: 5),
     this.firstBackoff = const Duration(seconds: 5),
@@ -71,6 +82,8 @@ class SyncCubit extends Cubit<SyncState> {
         _tracker = tracker,
         _connect = connect,
         _afterSync = afterSync,
+        _reload = reload,
+        _onGone = onGone,
         _random = random ?? Random(),
         _clock = clock ?? DateTime.now,
         super(const SyncState.off());
@@ -79,6 +92,12 @@ class SyncCubit extends Cubit<SyncState> {
   final SyncTracker _tracker;
   final SyncConnector _connect;
   final Future<void> Function(SyncEngine engine)? _afterSync;
+
+  /// Replaces the local Bestand with the server's for the user.
+  final Future<void> Function(String userId)? _reload;
+
+  /// Separates the local data from a Bestand the server no longer has.
+  final Future<void> Function()? _onGone;
   final Random _random;
   final DateTime Function() _clock;
 
@@ -123,6 +142,30 @@ class SyncCubit extends Cubit<SyncState> {
     }
     _attempt = 0;
     await _sync();
+  }
+
+  /// Loads the Bestand anew from the server after [SyncResyncRequired]; the
+  /// device's own changes went up before the server asked for it.
+  Future<void> resync() async {
+    final user = _account.current;
+    final reload = _reload;
+    if (user == null || reload == null) return;
+    _detach();
+    emit(SyncState.syncing(lastSync: _lastSync));
+    try {
+      await reload(user.id);
+    } on Object catch (error, stackTrace) {
+      developer.log(
+        'Reloading the Bestand failed',
+        name: 'birdbreeder.sync',
+        level: 900,
+        error: error,
+        stackTrace: stackTrace,
+      );
+      if (!isClosed) emit(const SyncState.resyncRequired());
+      return;
+    }
+    if (!isClosed) await _attach(user);
   }
 
   /// Stops syncing this device, for example before it leaves its Bestand;
@@ -179,6 +222,8 @@ class SyncCubit extends Cubit<SyncState> {
   }
 
   Future<void> _sync() {
+    // Only loading the Bestand anew helps.
+    if (state is SyncResyncRequired) return Future.value();
     if (_running != null) {
       _again = true;
       return _running!;
@@ -237,6 +282,17 @@ class SyncCubit extends Cubit<SyncState> {
       error: error,
       stackTrace: stackTrace,
     );
+    if (error is SyncTransportException &&
+        error.statusCode == 409 &&
+        error.body.contains('resync required')) {
+      _timer?.cancel();
+      emit(SyncState.resyncRequired(lastSync: _lastSync));
+      return;
+    }
+    if (isBestandGone(error)) {
+      unawaited(_leaveGoneBestand());
+      return;
+    }
     if (error is SyncTransportException && error.statusCode == 401) {
       emit(SyncState.signInRequired(lastSync: _lastSync));
       return;
@@ -259,6 +315,28 @@ class SyncCubit extends Cubit<SyncState> {
       ),
     );
     _schedule(wait);
+  }
+
+  /// Whether [error] says the server no longer has this device's Bestand.
+  static bool isBestandGone(Object error) =>
+      error is SyncTransportException &&
+      error.statusCode == 403 &&
+      error.body.contains('not a member');
+
+  Future<void> _leaveGoneBestand() async {
+    _detach();
+    try {
+      await _onGone?.call();
+    } on Object catch (error, stackTrace) {
+      developer.log(
+        'Separating from a deleted Bestand failed',
+        name: 'birdbreeder.sync',
+        level: 1000,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    if (!isClosed) emit(const SyncState.notLinked(gone: true));
   }
 
   /// Whether [error] is the server refusing changes of a paused Bestand.

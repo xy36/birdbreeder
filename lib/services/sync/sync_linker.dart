@@ -153,6 +153,16 @@ class SyncLinker {
     await link.setLinkedUser(userId);
   }
 
+  /// Loads the account's Bestand anew after the server asked for it,
+  /// because this device missed deletions it has since forgotten. Changes
+  /// still waiting on this device go up first.
+  Future<void> reload(String userId) async {
+    final engine = engineFor(await workspace.id());
+    await engine.open();
+    await engine.push();
+    await adopt(userId);
+  }
+
   /// Separates the local data from the account; it stays as a Bestand of
   /// its own under a new id (B-18).
   Future<void> detach() async {

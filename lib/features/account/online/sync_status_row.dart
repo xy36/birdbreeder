@@ -23,6 +23,7 @@ class SyncStatusRow extends StatelessWidget {
           String time(DateTime at) => MaterialLocalizations.of(context)
               .formatTimeOfDay(TimeOfDay.fromDateTime(at.toLocal()));
           final (icon, text, failed) = switch (state) {
+            SyncNotLinked(gone: true) => (AppIcons.warning, tr.gone, true),
             SyncOff() || SyncNotLinked() => (
                 AppIcons.cloud,
                 tr.not_linked,
@@ -47,10 +48,16 @@ class SyncStatusRow extends StatelessWidget {
                 true,
               ),
             SyncPaused() => (AppIcons.cloudOff, tr.paused, true),
+            SyncResyncRequired() => (
+                AppIcons.warning,
+                tr.resync_required,
+                true,
+              ),
           };
           final canSync = state is! SyncOff &&
               state is! SyncNotLinked &&
-              state is! SyncSyncing;
+              state is! SyncSyncing &&
+              state is! SyncResyncRequired;
           return AccountRow(
             badge: AccountIconBadge(
               icon: icon,
@@ -63,18 +70,23 @@ class SyncStatusRow extends StatelessWidget {
             ),
             trailing: state is SyncNotLinked && onTurnOn != null
                 ? TextButton(onPressed: onTurnOn, child: Text(tr.turn_on))
-                : state is SyncSyncing
-                    ? const SizedBox.square(
-                        dimension: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
+                : state is SyncResyncRequired
+                    ? TextButton(
+                        onPressed: sync.resync,
+                        child: Text(tr.reload),
                       )
-                    : canSync
-                        ? IconButton(
-                            tooltip: tr.sync_now,
-                            icon: const Icon(AppIcons.refresh),
-                            onPressed: sync.syncNow,
+                    : state is SyncSyncing
+                        ? const SizedBox.square(
+                            dimension: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : null,
+                        : canSync
+                            ? IconButton(
+                                tooltip: tr.sync_now,
+                                icon: const Icon(AppIcons.refresh),
+                                onPressed: sync.syncNow,
+                              )
+                            : null,
             showDivider: true,
           );
         },

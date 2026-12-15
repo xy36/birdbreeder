@@ -251,7 +251,10 @@
                 "sign_in_required": "Meld je opnieuw aan",
                 "sync_now": "Nu synchroniseren",
                 "turn_on": "Inschakelen",
-                "paused": "Gepauzeerd: te veel actieve vogels voor je abonnement"
+                "paused": "Gepauzeerd: te veel actieve vogels voor je abonnement",
+                "gone": "Je bestand bestaat niet meer op de server. Je gegevens zijn op dit apparaat gebleven; zet de synchronisatie aan om ze opnieuw te uploaden.",
+                "resync_required": "Dit apparaat was te lang offline. Laad het bestand opnieuw van de server zodat het weer synchroniseert. Eerst wordt een back-up gemaakt.",
+                "reload": "Opnieuw laden"
             },
             "link": {
                 "title": "Synchronisatie inschakelen",

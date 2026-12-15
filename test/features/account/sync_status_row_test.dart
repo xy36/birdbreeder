@@ -21,9 +21,13 @@ class _StubSync extends SyncCubit {
   }
 
   int requests = 0;
+  int reloads = 0;
 
   @override
   Future<void> syncNow() async => requests++;
+
+  @override
+  Future<void> resync() async => reloads++;
 }
 
 void main() {
@@ -99,5 +103,21 @@ void main() {
     expect(find.text(sync.paused), findsOneWidget);
     await tester.tap(find.byTooltip(sync.sync_now));
     expect(stub.requests, 1);
+  });
+
+  testWidgets('a deleted Bestand says the data stayed and offers sync again',
+      (tester) async {
+    await pump(tester, const SyncState.notLinked(gone: true));
+
+    expect(find.text(sync.gone), findsOneWidget);
+  });
+
+  testWidgets('a device behind the purge offers to reload', (tester) async {
+    final stub = await pump(tester, const SyncState.resyncRequired());
+
+    expect(find.text(sync.resync_required), findsOneWidget);
+    expect(find.byTooltip(sync.sync_now), findsNothing);
+    await tester.tap(find.text(sync.reload));
+    expect(stub.reloads, 1);
   });
 }

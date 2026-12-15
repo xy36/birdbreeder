@@ -5532,6 +5532,14 @@ class _TranslationsAccountOnlineSyncNl extends TranslationsAccountOnlineSyncDe {
   String get turn_on => 'Inschakelen';
   @override
   String get paused => 'Gepauzeerd: te veel actieve vogels voor je abonnement';
+  @override
+  String get gone =>
+      'Je bestand bestaat niet meer op de server. Je gegevens zijn op dit apparaat gebleven; zet de synchronisatie aan om ze opnieuw te uploaden.';
+  @override
+  String get resync_required =>
+      'Dit apparaat was te lang offline. Laad het bestand opnieuw van de server zodat het weer synchroniseert. Eerst wordt een back-up gemaakt.';
+  @override
+  String get reload => 'Opnieuw laden';
 }
 
 // Path: account.online.link
