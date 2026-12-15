@@ -22,6 +22,17 @@ Server side of Birdbreeder's optional account and sync (plan:
     the project's vault holds the secrets `project_url` and
     `service_role_key`; without them the job does nothing.
 
+  - `revenuecat-webhook` receives RevenueCat's events (package 4.5). It is
+    deployed with `--no-verify-jwt` and checks the secret
+    `REVENUECAT_WEBHOOK_SECRET`, the value set as "Authorization header" in
+    RevenueCat. `apply_subscription_event` records each event once
+    (`subscription_events`), ignores events older than the last applied
+    one and sets the plan in `user_plans` and on every Bestand the buyer
+    owns; a Bestand linked later starts with it. Entitlements are named like
+    the plans (`sync_s`, `sync_m`, `sync_l`), and the app logs in to
+    RevenueCat with the Supabase user id. Sandbox purchases change plans
+    only where `REVENUECAT_APPLY_SANDBOX` is `true` (dev).
+
 Scheduled jobs (`pg_cron`, package 4.7) are plain SQL functions, so the
 pgTAP tests run them with timestamps moved into the past: plans that ran
 out fall back to free and are due for deletion 12 months later, reminders
@@ -46,6 +57,14 @@ deploys the server first and then the web app to the Cloudflare Pages
 project `birdbreeder-app-prod` (variables `SUPABASE_URL_PROD`,
 `SUPABASE_PUBLISHABLE_KEY_PROD`). Codemagic builds the store apps from the
 same tag through its own webhook.
+
+Function secrets are set once per project, for example:
+
+```bash
+supabase secrets set --project-ref <ref> REVENUECAT_WEBHOOK_SECRET=<value> REVENUECAT_APPLY_SANDBOX=true
+```
+
+Leave out `REVENUECAT_APPLY_SANDBOX` on prod.
 
 Once per project, store the two vault secrets the hourly storage cleanup
 needs, in the SQL editor of the Supabase dashboard (the service role key is
