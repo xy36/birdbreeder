@@ -108,6 +108,13 @@ Jedes Paket kommt erst in der Phase dazu, die es braucht.
   - Das Symbol „nur auf diesem Gerät“ an Bildern über dem Limit.
 - **Mindestversion:** Liegt die App unter der Mindestversion aus `app_config`,
   pausiert der Sync. Ein Dialog führt zum Store.
+  - **Stand (Paket 4.8):** Die App schickt Version und Plattform bei jeder
+    Anfrage mit. Der Server prüft sie vor jeder Anfrage und antwortet zu alten
+    Apps mit HTTP 426. Der Sync bleibt dann stehen, bis die App aktualisiert
+    ist; Änderungen bleiben auf dem Gerät vorgemerkt. Statt eines Dialogs
+    zeigt die Sync-Zeile im Konto-Bereich den Hinweis mit „Aktualisieren“
+    (Play Store; App Store, sobald `BIRDBREEDER_APP_STORE_ID` beim Build
+    gesetzt ist). Im Web bittet sie, die Seite neu zu laden (vorgeschlagen).
 
 ## Migration der App-Daten
 

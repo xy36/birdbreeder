@@ -101,6 +101,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final TranslationsTrashDe trash = TranslationsTrashDe.internal(_root);
   late final TranslationsTransferDe transfer =
       TranslationsTransferDe.internal(_root);
+  late final TranslationsWebUpdateDe web_update =
+      TranslationsWebUpdateDe.internal(_root);
 }
 
 // Path: app
@@ -2041,6 +2043,21 @@ class TranslationsTransferDe {
       TranslationsTransferScanDe.internal(_root);
   late final TranslationsTransferLinkDe link =
       TranslationsTransferLinkDe.internal(_root);
+}
+
+// Path: web_update
+class TranslationsWebUpdateDe {
+  TranslationsWebUpdateDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Eine neue Version ist verfügbar.'
+  String get available => 'Eine neue Version ist verfügbar.';
+
+  /// de: 'Neu laden'
+  String get reload => 'Neu laden';
 }
 
 // Path: finances.categories
@@ -6151,6 +6168,17 @@ class TranslationsAccountOnlineSyncDe {
 
   /// de: 'Pausiert: zu viele aktive Vögel für deinen Tarif'
   String get paused => 'Pausiert: zu viele aktive Vögel für deinen Tarif';
+
+  /// de: 'Diese App-Version wird nicht mehr unterstützt. Bitte aktualisiere die App, deine Änderungen bleiben gespeichert.'
+  String get outdated =>
+      'Diese App-Version wird nicht mehr unterstützt. Bitte aktualisiere die App, deine Änderungen bleiben gespeichert.';
+
+  /// de: 'Neue Version nötig: Bitte lade die Seite neu. Deine Änderungen bleiben gespeichert.'
+  String get outdated_web =>
+      'Neue Version nötig: Bitte lade die Seite neu. Deine Änderungen bleiben gespeichert.';
+
+  /// de: 'Aktualisieren'
+  String get update => 'Aktualisieren';
 
   /// de: 'Dein Bestand ist auf dem Server nicht mehr vorhanden. Deine Daten sind auf diesem Gerät geblieben; schalte den Sync ein, um sie erneut hochzuladen.'
   String get gone =>

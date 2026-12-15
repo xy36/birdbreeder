@@ -1,18 +1,37 @@
+import 'dart:async';
+
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/features/account/widgets/account_ui.dart';
 import 'package:birdbreeder/services/sync/sync_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// Shows where the sync of this device stands, with "sync now".
 class SyncStatusRow extends StatelessWidget {
   /// Creates the row for [sync].
-  const SyncStatusRow({required this.sync, this.onTurnOn, super.key});
+  const SyncStatusRow({
+    required this.sync,
+    this.onTurnOn,
+    this.storeUrl,
+    this.onUpdate = _openStore,
+    super.key,
+  });
 
   /// The device's sync.
   final SyncCubit sync;
 
   /// Opens the page that links this device; offered while it is not linked.
   final VoidCallback? onTurnOn;
+
+  /// Where to update the app once the server refuses this version; without
+  /// it (web) the row asks to reload the page.
+  final Uri? storeUrl;
+
+  /// Opens [storeUrl].
+  final void Function(Uri url) onUpdate;
+
+  static void _openStore(Uri url) =>
+      unawaited(launchUrl(url, mode: LaunchMode.externalApplication));
 
   @override
   Widget build(BuildContext context) => BlocBuilder<SyncCubit, SyncState>(
@@ -53,11 +72,17 @@ class SyncStatusRow extends StatelessWidget {
                 tr.resync_required,
                 true,
               ),
+            SyncOutdated() => (
+                AppIcons.warning,
+                storeUrl == null ? tr.outdated_web : tr.outdated,
+                true,
+              ),
           };
           final canSync = state is! SyncOff &&
               state is! SyncNotLinked &&
               state is! SyncSyncing &&
-              state is! SyncResyncRequired;
+              state is! SyncResyncRequired &&
+              state is! SyncOutdated;
           return AccountRow(
             badge: AccountIconBadge(
               icon: icon,
@@ -75,18 +100,24 @@ class SyncStatusRow extends StatelessWidget {
                         onPressed: sync.resync,
                         child: Text(tr.reload),
                       )
-                    : state is SyncSyncing
-                        ? const SizedBox.square(
-                            dimension: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2),
+                    : state is SyncOutdated && storeUrl != null
+                        ? TextButton(
+                            onPressed: () => onUpdate(storeUrl!),
+                            child: Text(tr.update),
                           )
-                        : canSync
-                            ? IconButton(
-                                tooltip: tr.sync_now,
-                                icon: const Icon(AppIcons.refresh),
-                                onPressed: sync.syncNow,
+                        : state is SyncSyncing
+                            ? const SizedBox.square(
+                                dimension: 20,
+                                child:
+                                    CircularProgressIndicator(strokeWidth: 2),
                               )
-                            : null,
+                            : canSync
+                                ? IconButton(
+                                    tooltip: tr.sync_now,
+                                    icon: const Icon(AppIcons.refresh),
+                                    onPressed: sync.syncNow,
+                                  )
+                                : null,
             showDivider: true,
           );
         },

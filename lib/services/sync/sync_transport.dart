@@ -63,6 +63,7 @@ class SupabaseRpcTransport implements SyncTransport {
     required this.baseUrl,
     required this.anonKey,
     required this.accessToken,
+    this.headers = const {},
     http.Client? client,
   }) : _client = client ?? http.Client();
 
@@ -74,6 +75,9 @@ class SupabaseRpcTransport implements SyncTransport {
 
   /// Session token of the signed-in user, read before every call.
   final Future<String> Function() accessToken;
+
+  /// Extra headers sent with every call, such as the app version.
+  final Map<String, String> headers;
   final http.Client _client;
 
   @override
@@ -131,6 +135,7 @@ class SupabaseRpcTransport implements SyncTransport {
     final response = await _client.post(
       Uri.parse('$baseUrl/rest/v1/rpc/$endpoint'),
       headers: {
+        ...headers,
         'apikey': anonKey,
         'Authorization': 'Bearer ${await accessToken()}',
         'Content-Type': 'application/json',

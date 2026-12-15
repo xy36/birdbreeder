@@ -252,6 +252,9 @@
                 "sync_now": "Sincronizar ahora",
                 "turn_on": "Activar",
                 "paused": "En pausa: demasiadas aves activas para tu plan",
+                "outdated": "Esta versión de la app ya no es compatible. Actualiza la app; tus cambios se conservan.",
+                "outdated_web": "Se necesita una versión nueva: vuelve a cargar la página. Tus cambios se conservan.",
+                "update": "Actualizar",
                 "gone": "Tu colección ya no existe en el servidor. Tus datos siguen en este dispositivo; activa la sincronización para volver a subirlos.",
                 "resync_required": "Este dispositivo estuvo demasiado tiempo sin conexión. Vuelve a cargar la colección desde el servidor para que se sincronice de nuevo. Antes se guarda una copia de seguridad.",
                 "reload": "Volver a cargar"
@@ -2015,5 +2018,9 @@
         "link": {
             "no_account": "Las transferencias por código necesitan una cuenta en línea. Descarga el ave como archivo en la página de la transferencia."
         }
+    },
+    "web_update": {
+        "available": "Hay una nueva versión disponible.",
+        "reload": "Volver a cargar"
     }
 }

@@ -11,6 +11,7 @@ import 'package:birdbreeder/features/account/widgets/account_ui.dart';
 import 'package:birdbreeder/features/sync/duplicates_cubit.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/injection.dart';
+import 'package:birdbreeder/services/server/client_version.dart';
 import 'package:birdbreeder/services/sync/plan_usage.dart';
 import 'package:birdbreeder/services/sync/sync_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
@@ -94,7 +95,12 @@ class OnlineAccountCard extends StatelessWidget {
             showDivider: true,
           ),
           if (s1.isRegistered<SyncCubit>())
-            SyncStatusRow(sync: s1<SyncCubit>()),
+            SyncStatusRow(
+              sync: s1<SyncCubit>(),
+              storeUrl: s1.isRegistered<ClientVersion>()
+                  ? s1<ClientVersion>().storeUrl
+                  : null,
+            ),
           if (s1.isRegistered<PlanUsageCubit>())
             PlanUsageRow(
               usage: s1<PlanUsageCubit>(),

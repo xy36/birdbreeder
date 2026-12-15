@@ -135,6 +135,9 @@ class TranslationsNl extends Translations
   @override
   late final _TranslationsTransferNl transfer =
       _TranslationsTransferNl._(_root);
+  @override
+  late final _TranslationsWebUpdateNl web_update =
+      _TranslationsWebUpdateNl._(_root);
 }
 
 // Path: app
@@ -1858,6 +1861,21 @@ class _TranslationsTransferNl extends TranslationsTransferDe {
   @override
   late final _TranslationsTransferLinkNl link =
       _TranslationsTransferLinkNl._(_root);
+}
+
+// Path: web_update
+class _TranslationsWebUpdateNl extends TranslationsWebUpdateDe {
+  _TranslationsWebUpdateNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get available => 'Er is een nieuwe versie beschikbaar.';
+  @override
+  String get reload => 'Opnieuw laden';
 }
 
 // Path: finances.categories
@@ -5532,6 +5550,14 @@ class _TranslationsAccountOnlineSyncNl extends TranslationsAccountOnlineSyncDe {
   String get turn_on => 'Inschakelen';
   @override
   String get paused => 'Gepauzeerd: te veel actieve vogels voor je abonnement';
+  @override
+  String get outdated =>
+      'Deze appversie wordt niet meer ondersteund. Werk de app bij; je wijzigingen blijven bewaard.';
+  @override
+  String get outdated_web =>
+      'Een nieuwe versie is nodig: laad de pagina opnieuw. Je wijzigingen blijven bewaard.';
+  @override
+  String get update => 'Bijwerken';
   @override
   String get gone =>
       'Je bestand bestaat niet meer op de server. Je gegevens zijn op dit apparaat gebleven; zet de synchronisatie aan om ze opnieuw te uploaden.';

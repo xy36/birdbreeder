@@ -37,13 +37,24 @@ void main() {
   setUp(() => db = AppDatabase.forTesting(NativeDatabase.memory()));
   tearDown(() => db.close());
 
-  Future<_StubSync> pump(WidgetTester tester, SyncState state) async {
+  Future<_StubSync> pump(
+    WidgetTester tester,
+    SyncState state, {
+    Uri? storeUrl,
+    void Function(Uri url)? onUpdate,
+  }) async {
     final stub = _StubSync(state, SyncTracker(db));
     addTearDown(stub.close);
     await tester.pumpWidget(
       TranslationProvider(
         child: MaterialApp(
-          home: Scaffold(body: SyncStatusRow(sync: stub)),
+          home: Scaffold(
+            body: SyncStatusRow(
+              sync: stub,
+              storeUrl: storeUrl,
+              onUpdate: onUpdate ?? (_) {},
+            ),
+          ),
         ),
       ),
     );
@@ -103,6 +114,29 @@ void main() {
     expect(find.text(sync.paused), findsOneWidget);
     await tester.tap(find.byTooltip(sync.sync_now));
     expect(stub.requests, 1);
+  });
+
+  testWidgets('an outdated app leads to the store', (tester) async {
+    final opened = <Uri>[];
+    final store = Uri.parse('https://play.google.com/store/apps/details');
+    await pump(
+      tester,
+      const SyncState.outdated(minimum: '1.20.0'),
+      storeUrl: store,
+      onUpdate: opened.add,
+    );
+
+    expect(find.text(sync.outdated), findsOneWidget);
+    expect(find.byTooltip(sync.sync_now), findsNothing);
+    await tester.tap(find.text(sync.update));
+    expect(opened, [store]);
+  });
+
+  testWidgets('an outdated web app asks to reload', (tester) async {
+    await pump(tester, const SyncState.outdated());
+
+    expect(find.text(sync.outdated_web), findsOneWidget);
+    expect(find.text(sync.update), findsNothing);
   });
 
   testWidgets('a deleted Bestand says the data stayed and offers sync again',

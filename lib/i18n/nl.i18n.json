@@ -252,6 +252,9 @@
                 "sync_now": "Nu synchroniseren",
                 "turn_on": "Inschakelen",
                 "paused": "Gepauzeerd: te veel actieve vogels voor je abonnement",
+                "outdated": "Deze appversie wordt niet meer ondersteund. Werk de app bij; je wijzigingen blijven bewaard.",
+                "outdated_web": "Een nieuwe versie is nodig: laad de pagina opnieuw. Je wijzigingen blijven bewaard.",
+                "update": "Bijwerken",
                 "gone": "Je bestand bestaat niet meer op de server. Je gegevens zijn op dit apparaat gebleven; zet de synchronisatie aan om ze opnieuw te uploaden.",
                 "resync_required": "Dit apparaat was te lang offline. Laad het bestand opnieuw van de server zodat het weer synchroniseert. Eerst wordt een back-up gemaakt.",
                 "reload": "Opnieuw laden"
@@ -2015,5 +2018,9 @@
         "link": {
             "no_account": "Overdrachten met een code vereisen een online account. Download de vogel als bestand op de overdrachtspagina."
         }
+    },
+    "web_update": {
+        "available": "Er is een nieuwe versie beschikbaar.",
+        "reload": "Opnieuw laden"
     }
 }

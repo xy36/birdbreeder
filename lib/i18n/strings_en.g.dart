@@ -135,6 +135,9 @@ class TranslationsEn extends Translations
   @override
   late final _TranslationsTransferEn transfer =
       _TranslationsTransferEn._(_root);
+  @override
+  late final _TranslationsWebUpdateEn web_update =
+      _TranslationsWebUpdateEn._(_root);
 }
 
 // Path: app
@@ -1853,6 +1856,21 @@ class _TranslationsTransferEn extends TranslationsTransferDe {
   @override
   late final _TranslationsTransferLinkEn link =
       _TranslationsTransferLinkEn._(_root);
+}
+
+// Path: web_update
+class _TranslationsWebUpdateEn extends TranslationsWebUpdateDe {
+  _TranslationsWebUpdateEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get available => 'A new version is available.';
+  @override
+  String get reload => 'Reload';
 }
 
 // Path: finances.categories
@@ -5518,6 +5536,14 @@ class _TranslationsAccountOnlineSyncEn extends TranslationsAccountOnlineSyncDe {
   String get turn_on => 'Turn on';
   @override
   String get paused => 'Paused: too many active birds for your plan';
+  @override
+  String get outdated =>
+      'This app version is no longer supported. Please update the app; your changes are kept.';
+  @override
+  String get outdated_web =>
+      'A new version is required: please reload the page. Your changes are kept.';
+  @override
+  String get update => 'Update';
   @override
   String get gone =>
       'Your collection no longer exists on the server. Your data stayed on this device; turn sync on to upload it again.';

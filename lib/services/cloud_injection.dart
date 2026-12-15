@@ -11,6 +11,7 @@ import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/database/app_database.dart'
     show AppDatabase;
 import 'package:birdbreeder/services/images/device_local_images.dart';
+import 'package:birdbreeder/services/server/client_version.dart';
 import 'package:birdbreeder/services/server/server_config.dart';
 import 'package:birdbreeder/services/sync/image_sync.dart';
 import 'package:birdbreeder/services/sync/image_sync_hub.dart';
@@ -42,20 +43,30 @@ bool _supabaseInitialized = false;
 /// Additive by design (B-13): without a configured server, or when the server
 /// SDK fails to start, nothing is registered and the app stays local-only.
 /// Features check `GetIt.isRegistered<AccountService>()` before they show.
-Future<void> registerCloud(GetIt locator, ServerConfig config) async {
+///
+/// [version] is sent with every request; it is read from the installed app
+/// when not given.
+Future<void> registerCloud(
+  GetIt locator,
+  ServerConfig config, {
+  ClientVersion? version,
+}) async {
   if (!config.isConfigured || locator.isRegistered<AccountService>()) return;
   try {
+    final clientVersion = version ?? await ClientVersion.load();
     // A backup restore resets the locator and registers again; the SDK itself
     // may only be initialised once per process.
     if (!_supabaseInitialized) {
       await Supabase.initialize(
         url: config.url,
         publishableKey: config.publishableKey,
+        headers: clientVersion.headers,
       );
       _supabaseInitialized = true;
     }
     final client = Supabase.instance.client;
     locator
+      ..registerSingleton(clientVersion)
       ..registerSingleton<AccountService>(SupabaseAccountService(client))
       ..registerSingleton<TransferService>(
         SupabaseTransferService(
@@ -96,7 +107,13 @@ Future<void> registerCloud(GetIt locator, ServerConfig config) async {
         SyncCubit(
           account: locator<AccountService>(),
           tracker: locator<SyncTracker>(),
-          connect: (user) => _connectSync(locator, config, client, user),
+          connect: (user) => _connectSync(
+            locator,
+            config,
+            client,
+            clientVersion,
+            user,
+          ),
           afterSync: (engine) async {
             // Records first: a merged or trashed bird changes which photos
             // the photo sync moves.
@@ -121,7 +138,7 @@ Future<void> registerCloud(GetIt locator, ServerConfig config) async {
         server: SupabaseSyncServerInfo(client),
         engineFor: (workspaceId) => SyncEngine(
           db: locator<AppDatabase>(),
-          transport: _transport(config, client),
+          transport: _transport(config, client, clientVersion),
           workspaceId: workspaceId,
           deviceId: locator<SyncLink>().deviceId(),
         ),
@@ -146,13 +163,14 @@ Future<SyncEngine?> _connectSync(
   GetIt locator,
   ServerConfig config,
   SupabaseClient client,
+  ClientVersion version,
   AccountUser user,
 ) async {
   final link = locator<SyncLink>();
   if (link.linkedUser != user.id) return null;
   final engine = SyncEngine(
     db: locator<AppDatabase>(),
-    transport: _transport(config, client),
+    transport: _transport(config, client, version),
     workspaceId: await locator<WorkspaceService>().id(),
     deviceId: link.deviceId(),
   );
@@ -160,11 +178,16 @@ Future<SyncEngine?> _connectSync(
   return engine;
 }
 
-SyncTransport _transport(ServerConfig config, SupabaseClient client) =>
+SyncTransport _transport(
+  ServerConfig config,
+  SupabaseClient client,
+  ClientVersion version,
+) =>
     SupabaseRpcTransport(
       baseUrl: config.url,
       anonKey: config.publishableKey,
       accessToken: () async => client.auth.currentSession?.accessToken ?? '',
+      headers: version.headers,
     );
 
 /// Moves the photo files of [engine]'s Bestand after the records (4.3).

@@ -252,6 +252,9 @@
                 "sync_now": "Sync now",
                 "turn_on": "Turn on",
                 "paused": "Paused: too many active birds for your plan",
+                "outdated": "This app version is no longer supported. Please update the app; your changes are kept.",
+                "outdated_web": "A new version is required: please reload the page. Your changes are kept.",
+                "update": "Update",
                 "gone": "Your collection no longer exists on the server. Your data stayed on this device; turn sync on to upload it again.",
                 "resync_required": "This device was offline for too long. Reload the collection from the server so it syncs again. A backup is saved first.",
                 "reload": "Reload"
@@ -2015,5 +2018,9 @@
         "link": {
             "no_account": "Transfers by code need an online account. Download the bird as a file on the transfer page."
         }
+    },
+    "web_update": {
+        "available": "A new version is available.",
+        "reload": "Reload"
     }
 }
