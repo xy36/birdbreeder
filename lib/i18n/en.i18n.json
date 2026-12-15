@@ -2015,5 +2015,9 @@
         "link": {
             "no_account": "Transfers by code need an online account. Download the bird as a file on the transfer page."
         }
+    },
+    "web_update": {
+        "available": "A new version is available.",
+        "reload": "Reload"
     }
 }
