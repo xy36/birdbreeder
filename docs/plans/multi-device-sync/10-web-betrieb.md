@@ -65,6 +65,14 @@ Updates, Fehlerfälle und Sicherheit.
   - **Version unter `app_config.min_version.web`:** Neu laden ist Pflicht. Ein
     Dialog ohne Schließen-Knopf lädt nach dem Abschluss ausstehender
     Sync-Uploads neu.
+- **Stand (Paket 5.5, Teil):** Banner „Eine neue Version ist verfügbar“ mit
+  „Neu laden“ umgesetzt (`WebUpdateCubit`, auch im Onboarding). Die App
+  vergleicht `version.json` beim Start, alle 30 Minuten und bei Rückkehr in
+  den Tab. `_headers` liefert `index.html`, `flutter_bootstrap.js` und
+  `version.json` ohne Cache aus und erlaubt in der CSP Verbindungen zu
+  `*.supabase.co`, sonst hätte der Browser jeden Server-Aufruf blockiert.
+  Offen: Pflicht-Neuladen unter der Mindestversion, Absprache zwischen Tabs
+  (B-83).
 - **Kein Flutter-Service-Worker für Offline-Caching.** Das App-Gerüst kommt
   über den HTTP-Cache, die Daten liegen in OPFS. Ob die PWA ohne Service Worker
   installierbar ist bzw. welcher minimale Worker dafür nötig ist, klärt der

@@ -2012,5 +2012,9 @@
         "link": {
             "no_account": "I trasferimenti tramite codice richiedono un account online. Scarica l’uccello come file dalla pagina del trasferimento."
         }
+    },
+    "web_update": {
+        "available": "È disponibile una nuova versione.",
+        "reload": "Ricarica"
     }
 }
