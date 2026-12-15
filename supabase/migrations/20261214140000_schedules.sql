@@ -131,7 +131,7 @@ declare
   removed int;
   total int := 0;
 begin
-  foreach tbl in array public.synced_tables() loop
+  for tbl in select unnest(public.synced_tables()) loop
     execute format(
       'delete from public.%I where deleted < now() - interval ''90 days''',
       tbl);
