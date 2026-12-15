@@ -78,7 +78,9 @@ jobs:
         if: steps.config.outputs.ref
         uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # Pinned: newer CLI releases changed which database `db push`
+          # targets by default.
+          version: 3.6.0
 
       - name: Link project
         if: steps.config.outputs.ref
@@ -86,7 +88,8 @@ jobs:
 
       - name: Apply migrations
         if: steps.config.outputs.ref
-        run: supabase db push
+        # Without --remote the CLI targets the local stack.
+        run: supabase db push --remote --password "$SUPABASE_DB_PASSWORD"
 
       - name: Deploy edge functions
         if: steps.config.outputs.ref
@@ -101,7 +104,7 @@ jobs:
           for dir in supabase/functions/*/; do
             name=$(basename "$dir")
             [ -f "$dir/index.ts" ] || continue
-            flags="--use-api --project-ref $REF"
+            flags="--use-api --remote=$REF"
             case "$public_functions" in
               *" $name "*) flags="$flags --no-verify-jwt" ;;
             esac
