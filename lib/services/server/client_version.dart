@@ -47,9 +47,16 @@ class ClientVersion {
         _ => null,
       };
 
-  /// The request headers that carry the version.
-  Map<String, String> get headers => {
-        'x-birdbreeder-version': version,
-        'x-birdbreeder-platform': platform,
-      };
+  /// The request headers that carry the version, empty in the browser.
+  ///
+  /// Supabase's API gateway does not list custom headers in its CORS
+  /// answer, so the browser would block every request that carries them.
+  /// The web app needs no version check: a reload always loads the newest
+  /// deployment, and the update banner asks for it (B-82).
+  Map<String, String> get headers => platform == 'web'
+      ? const {}
+      : {
+          'x-birdbreeder-version': version,
+          'x-birdbreeder-platform': platform,
+        };
 }

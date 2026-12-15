@@ -11,6 +11,12 @@ void main() {
     });
   });
 
+  test('sends no headers from the browser', () {
+    const version = ClientVersion(version: '1.20.0', platform: 'web');
+
+    expect(version.headers, isEmpty);
+  });
+
   test('updates on Android through the Play Store', () {
     const version = ClientVersion(version: '1.20.0', platform: 'android');
 
