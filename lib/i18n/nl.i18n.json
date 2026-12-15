@@ -2012,5 +2012,9 @@
         "link": {
             "no_account": "Overdrachten met een code vereisen een online account. Download de vogel als bestand op de overdrachtspagina."
         }
+    },
+    "web_update": {
+        "available": "Er is een nieuwe versie beschikbaar.",
+        "reload": "Opnieuw laden"
     }
 }

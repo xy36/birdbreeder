@@ -15,11 +15,13 @@ import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/services/authentication/i_authentication_service.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/notifications/notification_service.dart';
+import 'package:birdbreeder/services/web_update/web_update_cubit.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/cubits/currency_cubit/currency_cubit.dart';
 import 'package:birdbreeder/shared/cubits/generic_search_cubit/generic_search_cubit.dart';
 import 'package:birdbreeder/shared/cubits/locale_cubit/locale_cubit.dart';
 import 'package:birdbreeder/shared/cubits/theme_cubit/theme_cubit.dart';
+import 'package:birdbreeder/shared/widgets/web_update_banner.dart';
 import 'package:birdbreeder/theme.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
@@ -154,6 +156,10 @@ class _OnboardingApp extends StatelessWidget {
       locale: TranslationProvider.of(context).flutterLocale,
       supportedLocales: AppLocaleUtils.supportedLocales,
       localizationsDelegates: _localizationsDelegates,
+      builder: (context, child) => WebUpdateBanner(
+        updates: _webUpdates(),
+        child: child ?? const SizedBox.shrink(),
+      ),
       home: const OnboardingScreen(),
     );
   }
@@ -204,14 +210,17 @@ class _RouterApp extends StatelessWidget {
         theme: theme.light(context),
         darkTheme: theme.dark(context),
         themeMode: themeMode,
-        builder: (context, child) => PopScope(
-          canPop: false,
-          child: ExportListener(
-            child: ReminderScheduler(
-              appRouter: appRouter,
-              child: TransferLinkListener(
+        builder: (context, child) => WebUpdateBanner(
+          updates: _webUpdates(),
+          child: PopScope(
+            canPop: false,
+            child: ExportListener(
+              child: ReminderScheduler(
                 appRouter: appRouter,
-                child: child ?? const SizedBox.shrink(),
+                child: TransferLinkListener(
+                  appRouter: appRouter,
+                  child: child ?? const SizedBox.shrink(),
+                ),
               ),
             ),
           ),
@@ -230,3 +239,7 @@ const _localizationsDelegates = <LocalizationsDelegate<Object?>>[
   ...GlobalMaterialLocalizations.delegates,
   FormBuilderLocalizations.delegate,
 ];
+
+/// The web app's update check; `null` in the native apps.
+WebUpdateCubit? _webUpdates() =>
+    s1.isRegistered<WebUpdateCubit>() ? s1<WebUpdateCubit>() : null;

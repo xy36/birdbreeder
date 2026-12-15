@@ -2012,5 +2012,9 @@
         "link": {
             "no_account": "Las transferencias por código necesitan una cuenta en línea. Descarga el ave como archivo en la página de la transferencia."
         }
+    },
+    "web_update": {
+        "available": "Hay una nueva versión disponible.",
+        "reload": "Volver a cargar"
     }
 }

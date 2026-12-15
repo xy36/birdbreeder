@@ -135,6 +135,9 @@ class TranslationsEs extends Translations
   @override
   late final _TranslationsTransferEs transfer =
       _TranslationsTransferEs._(_root);
+  @override
+  late final _TranslationsWebUpdateEs web_update =
+      _TranslationsWebUpdateEs._(_root);
 }
 
 // Path: app
@@ -1857,6 +1860,21 @@ class _TranslationsTransferEs extends TranslationsTransferDe {
   @override
   late final _TranslationsTransferLinkEs link =
       _TranslationsTransferLinkEs._(_root);
+}
+
+// Path: web_update
+class _TranslationsWebUpdateEs extends TranslationsWebUpdateDe {
+  _TranslationsWebUpdateEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get available => 'Hay una nueva versión disponible.';
+  @override
+  String get reload => 'Volver a cargar';
 }
 
 // Path: finances.categories

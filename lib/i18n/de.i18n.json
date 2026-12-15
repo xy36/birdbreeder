@@ -2012,5 +2012,9 @@
         "link": {
             "no_account": "Übergaben per Code brauchen ein Online-Konto. Lade den Vogel auf der Übergabe-Seite als Datei herunter."
         }
+    },
+    "web_update": {
+        "available": "Eine neue Version ist verfügbar.",
+        "reload": "Neu laden"
     }
 }

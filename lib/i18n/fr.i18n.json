@@ -2012,5 +2012,9 @@
         "link": {
             "no_account": "Les transferts par code nécessitent un compte en ligne. Télécharge l’oiseau sous forme de fichier sur la page du transfert."
         }
+    },
+    "web_update": {
+        "available": "Une nouvelle version est disponible.",
+        "reload": "Recharger"
     }
 }
