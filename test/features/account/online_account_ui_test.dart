@@ -3,8 +3,12 @@ import 'package:birdbreeder/features/account/online/online_account_cubit.dart';
 import 'package:birdbreeder/features/account/online/online_sign_in_page.dart';
 import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
+import 'package:birdbreeder/services/database/app_database.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/snackbar_service.dart';
+import 'package:birdbreeder/services/sync/sync_cubit.dart';
+import 'package:birdbreeder/services/sync/sync_tracker.dart';
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -86,6 +90,27 @@ void main() {
       expect(find.text(online.resend_confirmation), findsOneWidget);
       expect(find.text(online.sign_out), findsOneWidget);
       expect(find.text(online.delete), findsOneWidget);
+    });
+
+    testWidgets('offers to switch sync on for a device that is not linked',
+        (tester) async {
+      service = FakeAccountService(
+        user: const AccountUser(
+          id: 'u1',
+          email: 'a@example.com',
+          emailConfirmed: true,
+        ),
+      );
+      final db = AppDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(db.close);
+      final sync = _NotLinkedSync(service, SyncTracker(db));
+      addTearDown(sync.close);
+      s1.registerSingleton<SyncCubit>(sync);
+
+      await pump(tester, const OnlineAccountCard());
+      await tester.pump();
+
+      expect(find.text(online.sync.turn_on), findsOneWidget);
     });
 
     testWidgets('deleting asks first and only then calls the server',
@@ -176,4 +201,12 @@ void main() {
       expect(service.calls, ['register new@example.com']);
     });
   });
+}
+
+/// A sync of a signed-in account whose device is not linked yet.
+class _NotLinkedSync extends SyncCubit {
+  _NotLinkedSync(AccountService account, SyncTracker tracker)
+      : super(account: account, tracker: tracker, connect: (_) async => null) {
+    emit(const SyncState.notLinked());
+  }
 }

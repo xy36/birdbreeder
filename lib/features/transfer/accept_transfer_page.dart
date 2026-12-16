@@ -23,7 +23,7 @@ export 'package:birdbreeder/services/transfer/transfer_links.dart'
 @RoutePage()
 class AcceptTransferPage extends StatelessWidget {
   /// Creates the page.
-  const AcceptTransferPage({@PathParam('code') this.code, super.key});
+  const AcceptTransferPage({@QueryParam('code') this.code, super.key});
 
   /// A code from a link, already checked.
   final String? code;
