@@ -97,6 +97,7 @@ class OnlineAccountCard extends StatelessWidget {
           if (s1.isRegistered<SyncCubit>())
             SyncStatusRow(
               sync: s1<SyncCubit>(),
+              onTurnOn: () => context.router.push(const SyncLinkRoute()),
               storeUrl: s1.isRegistered<ClientVersion>()
                   ? s1<ClientVersion>().storeUrl
                   : null,

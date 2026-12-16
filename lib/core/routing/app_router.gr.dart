@@ -17,7 +17,7 @@ class AcceptTransferRoute extends PageRouteInfo<AcceptTransferRouteArgs> {
       : super(
           AcceptTransferRoute.name,
           args: AcceptTransferRouteArgs(code: code, key: key),
-          rawPathParams: {'code': code},
+          rawQueryParams: {'code': code},
           initialChildren: children,
         );
 
@@ -26,10 +26,10 @@ class AcceptTransferRoute extends PageRouteInfo<AcceptTransferRouteArgs> {
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      final pathParams = data.inheritedPathParams;
+      final queryParams = data.queryParams;
       final args = data.argsAs<AcceptTransferRouteArgs>(
         orElse: () =>
-            AcceptTransferRouteArgs(code: pathParams.optString('code')),
+            AcceptTransferRouteArgs(code: queryParams.optString('code')),
       );
       return AcceptTransferPage(code: args.code, key: args.key);
     },

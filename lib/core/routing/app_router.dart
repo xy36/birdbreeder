@@ -93,8 +93,12 @@ class AppRouter extends RootStackRouter {
             AutoRoute(page: SyncLinkRoute.page, path: 'sync/link'),
             AutoRoute(page: DuplicatesRoute.page, path: 'sync/duplicates'),
             AutoRoute(page: AcceptTransferRoute.page, path: 'transfers/accept'),
-            // "Accept in the browser" on the transfer page lands here.
-            AutoRoute(page: AcceptTransferRoute.page, path: 'transfer/:code'),
+            // "Accept in the browser" on the transfer page lands here. A page
+            // may be registered only once, so the link redirects.
+            RedirectRoute(
+              path: 'transfer/:code',
+              redirectTo: 'transfers/accept?code=:code',
+            ),
             AutoRoute(
               page: TransferCodeScannerRoute.page,
               path: 'transfers/scan',
