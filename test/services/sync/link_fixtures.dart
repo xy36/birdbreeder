@@ -24,7 +24,7 @@ class LinkAccount implements SyncServerInfo, SyncTransport {
       : (id: bestand!, maxActiveBirds: limit, maxImagesPerBird: null);
 
   @override
-  Future<int?> freeBirdLimit() async => limit;
+  Future<int?> birdLimit() async => limit;
 
   @override
   Future<void> link(String workspaceId) async => bestand ??= workspaceId;

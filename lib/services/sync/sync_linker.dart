@@ -19,8 +19,9 @@ abstract interface class SyncServerInfo {
   /// The account's Bestand, or `null` before any device linked one.
   Future<ServerBestand?> myBestand();
 
-  /// How many active birds the free plan allows; `null` for no limit.
-  Future<int?> freeBirdLimit();
+  /// How many active birds the account's plan allows, also before any
+  /// device has linked a Bestand; `null` for no limit.
+  Future<int?> birdLimit();
 }
 
 /// What linking this device would do, for the user to confirm.
@@ -100,9 +101,8 @@ class SyncLinker {
     return LinkPlan.upload(
       activeBirds: await _activeBirds(),
       records: await _records(),
-      birdLimit: bestand == null
-          ? await server.freeBirdLimit()
-          : bestand.maxActiveBirds,
+      birdLimit:
+          bestand == null ? await server.birdLimit() : bestand.maxActiveBirds,
     );
   }
 

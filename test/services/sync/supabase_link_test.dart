@@ -167,7 +167,7 @@ void main() {
     () async {
       final (client, userId) = await _account();
       final phone = await device(client);
-      final limit = await SupabaseSyncServerInfo(client).freeBirdLimit();
+      final limit = await SupabaseSyncServerInfo(client).birdLimit();
       expect(limit, isNotNull);
       await phone.breeder('big', birds: limit! + 1);
 
