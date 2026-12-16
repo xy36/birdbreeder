@@ -142,7 +142,13 @@ class _MenuScreenState extends State<MenuScreen> {
               ),
               const VerticalDivider(width: 1),
               Expanded(
-                child: KeyedSubtree(key: _contentKey, child: widget.child),
+                // The page's route paints a modal barrier, which hides
+                // everything painted before it, the rail included, from
+                // screen readers. Its own container keeps that to the page.
+                child: Semantics(
+                  container: true,
+                  child: KeyedSubtree(key: _contentKey, child: widget.child),
+                ),
               ),
             ],
           ),

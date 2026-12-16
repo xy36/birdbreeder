@@ -151,7 +151,8 @@ class OnlineAccountCard extends StatelessWidget {
             title: tr.delete,
             onTap: state.busy ? null : () => _confirmDelete(context),
           ),
-          AccountInfoStrip(text: tr.export_hint),
+          // The browser has no manual backup to point to.
+          if (!kIsWeb) AccountInfoStrip(text: tr.export_hint),
         ],
       ),
     );

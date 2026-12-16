@@ -7,6 +7,7 @@ import 'package:birdbreeder/features/backup/restore_and_restart.dart';
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_target.dart';
+import 'package:birdbreeder/services/platform/app_platform.dart';
 import 'package:bloc/bloc.dart';
 import 'package:bloc_presentation/bloc_presentation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -23,9 +24,12 @@ class BackupListCubit extends Cubit<BackupListState>
   /// Reloads the local snapshots.
   ///
   /// Runs unawaited from the constructor, so a failure must not escape: it
-  /// leaves the list empty instead. The web app has no local snapshots and
-  /// always lands here.
+  /// leaves the list empty instead. The web app has no local snapshots.
   Future<void> refresh() async {
+    if (AppPlatform.isWeb) {
+      emit(const BackupListState.loaded(snapshots: []));
+      return;
+    }
     try {
       final list = await BackupService.listSnapshots();
       emit(BackupListState.loaded(snapshots: list));
