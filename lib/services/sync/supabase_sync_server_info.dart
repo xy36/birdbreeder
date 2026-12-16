@@ -22,12 +22,8 @@ class SupabaseSyncServerInfo implements SyncServerInfo {
   }
 
   @override
-  Future<int?> freeBirdLimit() async {
-    final row = await client
-        .from('plan_limits')
-        .select('max_active_birds')
-        .eq('plan', 'free')
-        .maybeSingle();
-    return (row?['max_active_birds'] as num?)?.toInt();
+  Future<int?> birdLimit() async {
+    final limit = await client.rpc<dynamic>('my_bird_limit');
+    return (limit as num?)?.toInt();
   }
 }

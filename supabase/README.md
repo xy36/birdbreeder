@@ -90,6 +90,18 @@ select vault.create_secret('https://<ref>.supabase.co', 'project_url');
 select vault.create_secret('<service role key>', 'service_role_key');
 ```
 
+## Granting a plan by hand
+
+Testers, friends or support cases get a plan without a store purchase in the
+SQL editor of the Supabase dashboard (B-59). `internal` has no limits and
+never expires; a later store purchase or expiry replaces a granted plan.
+
+```sql
+select public.grant_plan('name@example.org', 'internal');
+select public.grant_plan('name@example.org', 'sync_m', now() + interval '3 months');
+select public.grant_plan('name@example.org', 'free');
+```
+
 ## Local development
 
 The Supabase CLI, Docker and, for the Edge Functions, Deno are needed. The
