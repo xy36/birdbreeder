@@ -8,6 +8,7 @@ import 'package:birdbreeder/features/account/online/online_account_listener.dart
 import 'package:birdbreeder/features/account/online/plan_usage_row.dart';
 import 'package:birdbreeder/features/account/online/sync_status_row.dart';
 import 'package:birdbreeder/features/account/widgets/account_ui.dart';
+import 'package:birdbreeder/features/backup/cubit/backup_cubit.dart';
 import 'package:birdbreeder/features/sync/duplicates_cubit.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/injection.dart';
@@ -144,6 +145,13 @@ class OnlineAccountCard extends StatelessWidget {
             showDivider: true,
           ),
           AccountRow(
+            badge: const AccountIconBadge(icon: AppIcons.export),
+            title: tr.export,
+            subtitle: Text(tr.export_subtitle),
+            onTap: () => _export(context),
+            showDivider: true,
+          ),
+          AccountRow(
             badge: AccountIconBadge(
               icon: AppIcons.deleteOutline,
               foreground: Theme.of(context).colorScheme.error,
@@ -151,7 +159,6 @@ class OnlineAccountCard extends StatelessWidget {
             title: tr.delete,
             onTap: state.busy ? null : () => _confirmDelete(context),
           ),
-          AccountInfoStrip(text: tr.export_hint),
         ],
       ),
     );
@@ -173,6 +180,14 @@ class OnlineAccountCard extends StatelessWidget {
       action: tr.account.online.sign_out,
     );
     if (confirmed) await cubit.signOut();
+  }
+
+  /// Hands all local data, photos included, to the user: the share sheet on
+  /// devices, a download in the browser. Results arrive through the
+  /// backup listener of the account page.
+  static Future<void> _export(BuildContext context) {
+    final backup = context.read<BackupCubit>();
+    return kIsWeb ? backup.downloadBrowserBackup() : backup.shareExportBundle();
   }
 
   Future<void> _confirmDelete(BuildContext context) async {

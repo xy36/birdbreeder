@@ -2364,15 +2364,18 @@ class TranslationsAccountOnlineDe {
   /// de: 'Konto endgültig löschen?'
   String get delete_title => 'Konto endgültig löschen?';
 
-  /// de: 'Dein Online-Konto und alle Daten auf dem Server werden gelöscht, auch offene Übergaben. Das lässt sich nicht rückgängig machen. Deine Daten auf diesem Gerät bleiben erhalten. Ein Abo im App Store oder bei Google Play kündigst du dort.'
+  /// de: 'Dein Online-Konto und alle Daten auf dem Server werden gelöscht, auch offene Übergaben. Das lässt sich nicht rückgängig machen. Deine Daten auf diesem Gerät bleiben erhalten; exportiere sie vorher, wenn du sicher gehen willst. Ein Abo im App Store oder bei Google Play kündigst du dort.'
   String get delete_body =>
-      'Dein Online-Konto und alle Daten auf dem Server werden gelöscht, auch offene Übergaben. Das lässt sich nicht rückgängig machen. Deine Daten auf diesem Gerät bleiben erhalten. Ein Abo im App Store oder bei Google Play kündigst du dort.';
+      'Dein Online-Konto und alle Daten auf dem Server werden gelöscht, auch offene Übergaben. Das lässt sich nicht rückgängig machen. Deine Daten auf diesem Gerät bleiben erhalten; exportiere sie vorher, wenn du sicher gehen willst. Ein Abo im App Store oder bei Google Play kündigst du dort.';
 
   /// de: 'Endgültig löschen'
   String get delete_confirm => 'Endgültig löschen';
 
-  /// de: 'Deine Daten exportierst du jederzeit als Backup unter „Manuelles Backup“.'
-  String get export_hint => 'Deine Daten exportierst du jederzeit als Backup unter „Manuelles Backup“.';
+  /// de: 'Daten exportieren'
+  String get export => 'Daten exportieren';
+
+  /// de: 'Alle Daten mit Fotos als Backup-Datei'
+  String get export_subtitle => 'Alle Daten mit Fotos als Backup-Datei';
 
   /// de: 'Online-Konto'
   String get page_title => 'Online-Konto';
