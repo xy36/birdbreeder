@@ -100,8 +100,8 @@ jobs:
           # These check the caller themselves: transfer-public serves the
           # website without a signed-in user, storage-cleanup accepts only
           # the service role key sent by the hourly job, revenuecat-webhook
-          # checks the secret RevenueCat sends.
-          public_functions=" transfer-public storage-cleanup revenuecat-webhook "
+          # checks the secret RevenueCat sends, health shows only counts.
+          public_functions=" transfer-public storage-cleanup revenuecat-webhook health "
           for dir in supabase/functions/*/; do
             name=$(basename "$dir")
             [ -f "$dir/index.ts" ] || continue
