@@ -5,6 +5,11 @@
 // unregisters itself. The app registers sw.js below instead.
 _flutter.loader.load();
 
+// The loading screen of index.html gives way to the app's first frame.
+window.addEventListener('flutter-first-frame', () =>
+  document.getElementById('splash')?.remove(),
+);
+
 // Offline start: sw.js keeps a copy of every file of the app this page
 // loaded. It answers from the network first, so a new deployment arrives as
 // before, and falls back to the copy only while the network is down.

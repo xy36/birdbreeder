@@ -1,3 +1,4 @@
+import 'package:birdbreeder/app_config.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/contact_extension.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
@@ -128,6 +129,7 @@ class _LoadingApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       key: const ValueKey('app-loading'),
+      title: _title,
       theme: theme.light(context),
       darkTheme: theme.dark(context),
       themeMode: themeMode,
@@ -149,6 +151,7 @@ class _OnboardingApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       key: const ValueKey('app-onboarding'),
+      title: _title,
       scaffoldMessengerKey: s1.get<SnackbarService>().messengerKey,
       theme: theme.light(context),
       darkTheme: theme.dark(context),
@@ -202,6 +205,7 @@ class _RouterApp extends StatelessWidget {
       ],
       child: MaterialApp.router(
         key: const ValueKey('app-router'),
+        title: _title,
         scaffoldMessengerKey: s1.get<SnackbarService>().messengerKey,
         routerConfig: appRouter.config(
           reevaluateListenable:
@@ -239,6 +243,10 @@ const _localizationsDelegates = <LocalizationsDelegate<Object?>>[
   ...GlobalMaterialLocalizations.delegates,
   FormBuilderLocalizations.delegate,
 ];
+
+/// The app's name, which the browser shows on the tab; without it Flutter
+/// clears the page title.
+String get _title => s1.get<AppConfig>().appTitle;
 
 /// The web app's update check; `null` in the native apps.
 WebUpdateCubit? _webUpdates() =>
