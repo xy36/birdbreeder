@@ -1,11 +1,20 @@
 {
+    "id": "./",
     "name": "Birdbreeder",
     "short_name": "Birdbreeder",
-    "start_url": ".",
-    "display": "standalone",
-    "background_color": "#3F6B4E",
-    "theme_color": "#3F6B4E",
     "description": "Zuchtverwaltung für Vogelzüchter.",
+    "lang": "de",
+    "dir": "ltr",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#F5F2EB",
+    "theme_color": "#3F6B4E",
+    "categories": [
+        "productivity",
+        "lifestyle"
+    ],
     "prefer_related_applications": false,
     "icons": [
         {

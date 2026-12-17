@@ -669,6 +669,8 @@ class _TranslationsBirdsEs extends TranslationsBirdsDe {
   late final _TranslationsBirdsFilterEs filter = _TranslationsBirdsFilterEs._(_root);
   @override
   late final _TranslationsBirdsAgeEs age = _TranslationsBirdsAgeEs._(_root);
+  @override
+  late final _TranslationsBirdsSelectionEs selection = _TranslationsBirdsSelectionEs._(_root);
 }
 
 // Path: pedigree
@@ -3014,6 +3016,10 @@ class _TranslationsBirdsTableEs extends TranslationsBirdsTableDe {
   // Translations
   @override
   String get status => 'Estado';
+  @override
+  String get select_all => 'Seleccionar todo';
+  @override
+  String select_bird({required Object Ring}) => 'Seleccionar ${Ring}';
 }
 
 // Path: birds.filter
@@ -3062,6 +3068,53 @@ class _TranslationsBirdsAgeEs extends TranslationsBirdsAgeDe {
   String years({required Object Count}) => '${Count} a';
   @override
   String years_months({required Object Years, required Object Months}) => '${Years} a ${Months} m';
+}
+
+// Path: birds.selection
+class _TranslationsBirdsSelectionEs extends TranslationsBirdsSelectionDe {
+  _TranslationsBirdsSelectionEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String count({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        n,
+        one: '1 seleccionado',
+        other: '${N} seleccionados',
+      );
+  @override
+  String get move_to_cage => 'A jaula';
+  @override
+  String get pick_cage => 'Elegir jaula';
+  @override
+  String get export => 'Exportar';
+  @override
+  String get delete => 'Eliminar';
+  @override
+  String get clear => 'Quitar selección';
+  @override
+  String delete_title({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        n,
+        one: '¿Eliminar 1 ave?',
+        other: '¿Eliminar ${N} aves?',
+      );
+  @override
+  String get delete_body => 'Las aves pasan a la papelera con sus fotos y registros de salud, y se pueden restaurar allí durante 30 días.';
+  @override
+  String moved({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        n,
+        one: '1 ave trasladada',
+        other: '${N} aves trasladadas',
+      );
+  @override
+  String deleted({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        n,
+        one: '1 ave eliminada',
+        other: '${N} aves eliminadas',
+      );
 }
 
 // Path: pedigree.stats

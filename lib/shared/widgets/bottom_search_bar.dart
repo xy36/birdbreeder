@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/page_shortcuts.dart';
+import 'package:flutter/services.dart';
 
 /// The search-and-add capsule at the bottom of every list page.
 ///
@@ -10,6 +12,9 @@ import 'package:birdbreeder/shared/icons.dart';
 /// background instead of being cut off, which is why the widget spans the
 /// full width and is placed flush with the bottom: in a [Scaffold] via
 /// [BottomSearchBar.location], in a [Stack] with `Positioned(bottom: 0)`.
+///
+/// With a keyboard, `/` or Ctrl+K (⌘K) jumps into the search and `N` adds an
+/// entry; Escape leaves the search again.
 class BottomSearchBar extends StatefulWidget {
   const BottomSearchBar({
     required this.onAdd,
@@ -42,12 +47,14 @@ class BottomSearchBar extends StatefulWidget {
 
 class _BottomSearchBarState extends State<BottomSearchBar> {
   final _controller = TextEditingController();
+  final _focus = FocusNode();
   Timer? _debounce;
 
   @override
   void dispose() {
     _debounce?.cancel();
     _controller.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
@@ -70,6 +77,25 @@ class _BottomSearchBarState extends State<BottomSearchBar> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final isLight = scheme.brightness == Brightness.light;
+    return PageShortcuts(
+      bindings: {
+        const CharacterActivator('/'): _focus.requestFocus,
+        const SingleActivator(LogicalKeyboardKey.keyK, control: true):
+            _focus.requestFocus,
+        const SingleActivator(LogicalKeyboardKey.keyK, meta: true):
+            _focus.requestFocus,
+        const CharacterActivator('n'): widget.onAdd,
+        const CharacterActivator('N'): widget.onAdd,
+      },
+      child: _capsule(theme, scheme, isLight: isLight),
+    );
+  }
+
+  Widget _capsule(
+    ThemeData theme,
+    ColorScheme scheme, {
+    required bool isLight,
+  }) {
     return DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -108,20 +134,27 @@ class _BottomSearchBarState extends State<BottomSearchBar> {
               Icon(AppIcons.search, size: 22, color: scheme.onSurfaceVariant),
               const SizedBox(width: 10),
               Expanded(
-                child: TextField(
-                  controller: _controller,
-                  onChanged: _onChanged,
-                  onTapOutside: (_) => FocusScope.of(context).unfocus(),
-                  textInputAction: TextInputAction.search,
-                  style: theme.textTheme.bodyLarge,
-                  decoration: InputDecoration(
-                    hintText: widget.hint ?? context.tr.common.search,
-                    border: InputBorder.none,
-                    enabledBorder: InputBorder.none,
-                    focusedBorder: InputBorder.none,
-                    filled: false,
-                    isDense: true,
-                    contentPadding: EdgeInsets.zero,
+                child: CallbackShortcuts(
+                  bindings: {
+                    const SingleActivator(LogicalKeyboardKey.escape):
+                        _focus.unfocus,
+                  },
+                  child: TextField(
+                    controller: _controller,
+                    focusNode: _focus,
+                    onChanged: _onChanged,
+                    onTapOutside: (_) => FocusScope.of(context).unfocus(),
+                    textInputAction: TextInputAction.search,
+                    style: theme.textTheme.bodyLarge,
+                    decoration: InputDecoration(
+                      hintText: widget.hint ?? context.tr.common.search,
+                      border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      filled: false,
+                      isDense: true,
+                      contentPadding: EdgeInsets.zero,
+                    ),
                   ),
                 ),
               ),

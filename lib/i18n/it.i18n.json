@@ -801,7 +801,9 @@
             "reset_filter": "Reimposta filtro"
         },
         "table": {
-            "status": "Stato"
+            "status": "Stato",
+            "select_all": "Seleziona tutto",
+            "select_bird": "Seleziona {{ring}}"
         },
         "filter": {
             "show_results(count)": "Mostra {{count}} uccelli",
@@ -820,6 +822,30 @@
             "months(count)": "{{count}} mesi",
             "years(count)": "{{count}} anni",
             "years_months(years, months)": "{{years}} a {{months}} m"
+        },
+        "selection": {
+            "count": {
+                "one": "1 selezionato",
+                "other": "{{n}} selezionati"
+            },
+            "move_to_cage": "In gabbia",
+            "pick_cage": "Scegli gabbia",
+            "export": "Esporta",
+            "delete": "Elimina",
+            "clear": "Annulla selezione",
+            "delete_title": {
+                "one": "Eliminare 1 uccello?",
+                "other": "Eliminare {{n}} uccelli?"
+            },
+            "delete_body": "Gli uccelli finiscono nel cestino con le loro foto e schede sanitarie e lì si possono ripristinare per 30 giorni.",
+            "moved": {
+                "one": "1 uccello spostato",
+                "other": "{{n}} uccelli spostati"
+            },
+            "deleted": {
+                "one": "1 uccello eliminato",
+                "other": "{{n}} uccelli eliminati"
+            }
         }
     },
     "pedigree": {

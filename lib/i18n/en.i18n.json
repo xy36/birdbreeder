@@ -801,7 +801,9 @@
             "reset_filter": "Reset filter"
         },
         "table": {
-            "status": "Status"
+            "status": "Status",
+            "select_all": "Select all",
+            "select_bird": "Select {{ring}}"
         },
         "filter": {
             "show_results(count)": "Show {{count}} birds",
@@ -820,6 +822,30 @@
             "months(count)": "{{count}} mo",
             "years(count)": "{{count}} yr",
             "years_months(years, months)": "{{years}} yr {{months}} mo"
+        },
+        "selection": {
+            "count": {
+                "one": "1 selected",
+                "other": "{{n}} selected"
+            },
+            "move_to_cage": "Move to cage",
+            "pick_cage": "Choose cage",
+            "export": "Export",
+            "delete": "Delete",
+            "clear": "Clear selection",
+            "delete_title": {
+                "one": "Delete 1 bird?",
+                "other": "Delete {{n}} birds?"
+            },
+            "delete_body": "The birds move to the trash with their photos and health records and can be restored there for 30 days.",
+            "moved": {
+                "one": "1 bird moved",
+                "other": "{{n}} birds moved"
+            },
+            "deleted": {
+                "one": "1 bird deleted",
+                "other": "{{n}} birds deleted"
+            }
         }
     },
     "pedigree": {

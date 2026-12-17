@@ -136,7 +136,9 @@ class MasterDetailLayout extends StatelessWidget {
                     children: [
                       // Stays mounted under the hint so the router keeps its
                       // state; its root page is the list, shown on the left.
-                      navigator,
+                      // While only that hidden copy is there, it is muted, so
+                      // its keyboard shortcuts leave the visible list alone.
+                      TickerMode(enabled: routes.length > 1, child: navigator),
                       if (routes.length == 1)
                         _NothingSelected(icon: master.icon),
                     ],

@@ -12,6 +12,7 @@ import 'package:birdbreeder/features/birds/presentation/birds_overview/cubit/bir
 import 'package:birdbreeder/features/birds/presentation/birds_overview/widgets/bird_cage_group.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/widgets/bird_filter_bar.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/widgets/bird_row.dart';
+import 'package:birdbreeder/features/birds/presentation/birds_overview/widgets/bird_selection_bar.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/widgets/birds_roster_summary.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/widgets/birds_table.dart';
 import 'package:birdbreeder/features/export/domain/columns/bird_export_columns.dart';
@@ -31,7 +32,9 @@ import 'package:birdbreeder/shared/widgets/bird_breeder_wrapper.dart';
 import 'package:birdbreeder/shared/widgets/bottom_search_bar.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
 import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
+import 'package:birdbreeder/shared/widgets/page_shortcuts.dart';
 import 'package:birdbreeder/shared/widgets/sort_chip.dart';
+import 'package:flutter/services.dart';
 
 enum BirdOverviewMode {
   picker,
@@ -64,6 +67,11 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
   /// Whether birds are grouped into cage cards (true) or shown as a flat list.
   bool _grouped = true;
 
+  /// Ids of the birds selected in the table.
+  Set<String> _selected = {};
+
+  void _select(Set<String> ids) => setState(() => _selected = ids);
+
   /// Whether the screen is wide enough to offer the table (B-45): either the
   /// list sits beside a detail, or the overview spans a wide screen.
   bool _tableAvailable(double width) =>
@@ -87,11 +95,11 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
   /// The search cubit holds the filtered list the body last fed it, so its
   /// `searchedItems` is the rendered result of filter *and* search — no need
   /// to re-run either here.
-  Future<void> exportBirds() async {
+  Future<void> exportBirds([List<Bird>? only]) async {
     final cubit = context.read<ExportCubit>();
     final translations = context.tr;
     final request = ExportRequest<Bird>(
-      items: context.read<BirdSearchCubit>().searchedItems,
+      items: only ?? context.read<BirdSearchCubit>().searchedItems,
       listTitle: translations.export.lists.birds,
       fileBaseName: translations.export.file_names.birds,
       presets: BirdExportPresets.all,
@@ -189,6 +197,8 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
                               sliver: BirdsTable(
                                 birds: searchedBirds,
                                 onTap: onTapBird,
+                                selected: _selected,
+                                onSelectionChanged: _select,
                               ),
                             )
                           // A single "no cage" group adds a card around
@@ -213,15 +223,50 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
         ),
       ),
       floatingActionButtonLocation: BottomSearchBar.location,
-      floatingActionButton: BottomSearchBar(
-        hint: context.tr.common.search_in.birds,
-        onSearch: (query) {
-          context.read<BirdSearchCubit>().setSearch(query);
-        },
-        onAdd: () async {
-          await openDetail<void>(context, BirdRoute(bird: null));
-        },
-      ),
+      floatingActionButton: _bottomBar(selecting: showTable),
+    );
+  }
+
+  /// The search bar, or the selection's actions while birds are selected in
+  /// the table. The search bar stays mounted underneath, so its text and
+  /// the search it drives survive a selection.
+  Widget _bottomBar({required bool selecting}) {
+    final selected = selecting
+        ? context
+            .read<BirdSearchCubit>()
+            .searchedItems
+            .where((b) => _selected.contains(b.id))
+            .toList()
+        : const <Bird>[];
+    return Stack(
+      alignment: Alignment.bottomCenter,
+      children: [
+        Visibility(
+          visible: selected.isEmpty,
+          maintainState: true,
+          child: BottomSearchBar(
+            hint: context.tr.common.search_in.birds,
+            onSearch: (query) {
+              context.read<BirdSearchCubit>().setSearch(query);
+            },
+            onAdd: () async {
+              await openDetail<void>(context, BirdRoute(bird: null));
+            },
+          ),
+        ),
+        if (selected.isNotEmpty)
+          PageShortcuts(
+            bindings: {
+              const SingleActivator(LogicalKeyboardKey.escape): () =>
+                  _select({}),
+            },
+            child: BirdSelectionBar(
+              birds: selected,
+              onExport: () => unawaited(exportBirds(selected)),
+              onClear: () => _select({}),
+            ),
+          ),
+      ],
     );
   }
 

@@ -801,7 +801,9 @@
             "reset_filter": "Restablecer filtro"
         },
         "table": {
-            "status": "Estado"
+            "status": "Estado",
+            "select_all": "Seleccionar todo",
+            "select_bird": "Seleccionar {{ring}}"
         },
         "filter": {
             "show_results(count)": "Mostrar {{count}} pájaros",
@@ -820,6 +822,30 @@
             "months(count)": "{{count}} m",
             "years(count)": "{{count}} a",
             "years_months(years, months)": "{{years}} a {{months}} m"
+        },
+        "selection": {
+            "count": {
+                "one": "1 seleccionado",
+                "other": "{{n}} seleccionados"
+            },
+            "move_to_cage": "A jaula",
+            "pick_cage": "Elegir jaula",
+            "export": "Exportar",
+            "delete": "Eliminar",
+            "clear": "Quitar selección",
+            "delete_title": {
+                "one": "¿Eliminar 1 ave?",
+                "other": "¿Eliminar {{n}} aves?"
+            },
+            "delete_body": "Las aves pasan a la papelera con sus fotos y registros de salud, y se pueden restaurar allí durante 30 días.",
+            "moved": {
+                "one": "1 ave trasladada",
+                "other": "{{n}} aves trasladadas"
+            },
+            "deleted": {
+                "one": "1 ave eliminada",
+                "other": "{{n}} aves eliminadas"
+            }
         }
     },
     "pedigree": {

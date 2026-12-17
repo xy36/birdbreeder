@@ -707,6 +707,7 @@ class TranslationsBirdsDe {
   late final TranslationsBirdsTableDe table = TranslationsBirdsTableDe.internal(_root);
   late final TranslationsBirdsFilterDe filter = TranslationsBirdsFilterDe.internal(_root);
   late final TranslationsBirdsAgeDe age = TranslationsBirdsAgeDe.internal(_root);
+  late final TranslationsBirdsSelectionDe selection = TranslationsBirdsSelectionDe.internal(_root);
 }
 
 // Path: pedigree
@@ -3363,6 +3364,12 @@ class TranslationsBirdsTableDe {
 
   /// de: 'Status'
   String get status => 'Status';
+
+  /// de: 'Alle auswählen'
+  String get select_all => 'Alle auswählen';
+
+  /// de: '{{ring}} auswählen'
+  String select_bird({required Object Ring}) => '${Ring} auswählen';
 }
 
 // Path: birds.filter
@@ -3418,6 +3425,62 @@ class TranslationsBirdsAgeDe {
 
   /// de: '{{years}} J. {{months}} Mon.'
   String years_months({required Object Years, required Object Months}) => '${Years} J. ${Months} Mon.';
+}
+
+// Path: birds.selection
+class TranslationsBirdsSelectionDe {
+  TranslationsBirdsSelectionDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: '(one) {1 ausgewählt} (other) {{{n}} ausgewählt}'
+  String count({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        n,
+        one: '1 ausgewählt',
+        other: '${N} ausgewählt',
+      );
+
+  /// de: 'In Käfig'
+  String get move_to_cage => 'In Käfig';
+
+  /// de: 'Käfig wählen'
+  String get pick_cage => 'Käfig wählen';
+
+  /// de: 'Exportieren'
+  String get export => 'Exportieren';
+
+  /// de: 'Löschen'
+  String get delete => 'Löschen';
+
+  /// de: 'Auswahl aufheben'
+  String get clear => 'Auswahl aufheben';
+
+  /// de: '(one) {1 Vogel löschen?} (other) {{{n}} Vögel löschen?}'
+  String delete_title({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        n,
+        one: '1 Vogel löschen?',
+        other: '${N} Vögel löschen?',
+      );
+
+  /// de: 'Die Vögel kommen mit ihren Fotos und Gesundheitseinträgen in den Papierkorb und lassen sich dort 30 Tage lang wiederherstellen.'
+  String get delete_body =>
+      'Die Vögel kommen mit ihren Fotos und Gesundheitseinträgen in den Papierkorb und lassen sich dort 30 Tage lang wiederherstellen.';
+
+  /// de: '(one) {1 Vogel umgesetzt} (other) {{{n}} Vögel umgesetzt}'
+  String moved({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        n,
+        one: '1 Vogel umgesetzt',
+        other: '${N} Vögel umgesetzt',
+      );
+
+  /// de: '(one) {1 Vogel gelöscht} (other) {{{n}} Vögel gelöscht}'
+  String deleted({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        n,
+        one: '1 Vogel gelöscht',
+        other: '${N} Vögel gelöscht',
+      );
 }
 
 // Path: pedigree.stats
