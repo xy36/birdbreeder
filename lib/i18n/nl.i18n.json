@@ -388,7 +388,17 @@
             "create_failed(error)": "Back-up mislukt: {{error}}",
             "share_failed(error)": "Delen mislukt: {{error}}",
             "delete_failed(error)": "Verwijderen mislukt: {{error}}",
-            "restore_failed(error)": "Terugzetten mislukt: {{error}}"
+            "restore_failed(error)": "Terugzetten mislukt: {{error}}",
+            "created_without_photos": "Back-up gemaakt, maar zonder foto's: samen zijn ze groter dan 100 MB. Download ze met ‘Foto's downloaden’.",
+            "photos_downloaded": {
+                "one": "Foto's gedownload als 1 bestand",
+                "other": "Foto's gedownload als {{n}} bestanden"
+            },
+            "no_photos": "Er zijn nog geen foto's.",
+            "photos_imported": {
+                "one": "1 foto teruggezet",
+                "other": "{{n}} foto's teruggezet"
+            }
         },
         "cloud": {
             "section_title": "Cloudback-up",
@@ -446,7 +456,11 @@
         },
         "browser": {
             "download": "Back-up downloaden",
-            "download_hint": "Slaat je gegevens op als bestand in je downloads. In de browser zijn foto's niet inbegrepen."
+            "download_hint": "Slaat je gegevens inclusief foto's op in je downloads. Zijn de foto's samen groter dan 100 MB, dan download je ze apart.",
+            "photos_download": "Foto's downloaden",
+            "photos_download_hint": "Alle foto's als afbeeldingsbestanden, genoemd naar ringnummer. Boven 100 MB verdeeld over meerdere zip-bestanden.",
+            "photos_import": "Foto's terugzetten",
+            "photos_import_hint": "Kies een of meer fotobestanden. Elke foto vindt zelf zijn vogel terug."
         }
     },
     "breedings": {

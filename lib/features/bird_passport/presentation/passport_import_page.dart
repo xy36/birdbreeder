@@ -17,7 +17,6 @@ import 'package:birdbreeder/services/database/app_database.dart'
 import 'package:birdbreeder/services/images/image_store.dart';
 import 'package:birdbreeder/services/images/thumbnails.dart';
 import 'package:birdbreeder/services/injection.dart';
-import 'package:birdbreeder/services/platform/app_platform.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
 import 'package:file_picker/file_picker.dart';
@@ -73,12 +72,11 @@ class PassportImportPage extends StatelessWidget {
     return result?.files.firstOrNull?.bytes;
   }
 
-  /// Photos live in the image store on devices; the web has none yet.
+  /// Stores a passport photo with its preview in the image store.
   static Future<String?> _storePhoto(
     Uint8List original,
     Uint8List? preview,
   ) async {
-    if (AppPlatform.isWeb) return null;
     final hash = await ImageStore.put(original);
     if (preview != null) {
       await ImageStore.putThumbnail(hash, preview);

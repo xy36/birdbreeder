@@ -52,6 +52,10 @@ extension BackupCubitEventPatterns on BackupCubitEvent {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(BackupCreated value)? created,
+    TResult Function(BackupCreatedWithoutPhotos value)? createdWithoutPhotos,
+    TResult Function(BackupPhotosDownloaded value)? photosDownloaded,
+    TResult Function(BackupNoPhotos value)? noPhotos,
+    TResult Function(BackupPhotosImported value)? photosImported,
     TResult Function(BackupCreateFailed value)? createFailed,
     TResult Function(BackupShareFailed value)? shareFailed,
     TResult Function(BackupRestoreFailed value)? restoreFailed,
@@ -61,6 +65,14 @@ extension BackupCubitEventPatterns on BackupCubitEvent {
     switch (_that) {
       case BackupCreated() when created != null:
         return created(_that);
+      case BackupCreatedWithoutPhotos() when createdWithoutPhotos != null:
+        return createdWithoutPhotos(_that);
+      case BackupPhotosDownloaded() when photosDownloaded != null:
+        return photosDownloaded(_that);
+      case BackupNoPhotos() when noPhotos != null:
+        return noPhotos(_that);
+      case BackupPhotosImported() when photosImported != null:
+        return photosImported(_that);
       case BackupCreateFailed() when createFailed != null:
         return createFailed(_that);
       case BackupShareFailed() when shareFailed != null:
@@ -88,6 +100,11 @@ extension BackupCubitEventPatterns on BackupCubitEvent {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(BackupCreated value) created,
+    required TResult Function(BackupCreatedWithoutPhotos value)
+        createdWithoutPhotos,
+    required TResult Function(BackupPhotosDownloaded value) photosDownloaded,
+    required TResult Function(BackupNoPhotos value) noPhotos,
+    required TResult Function(BackupPhotosImported value) photosImported,
     required TResult Function(BackupCreateFailed value) createFailed,
     required TResult Function(BackupShareFailed value) shareFailed,
     required TResult Function(BackupRestoreFailed value) restoreFailed,
@@ -96,6 +113,14 @@ extension BackupCubitEventPatterns on BackupCubitEvent {
     switch (_that) {
       case BackupCreated():
         return created(_that);
+      case BackupCreatedWithoutPhotos():
+        return createdWithoutPhotos(_that);
+      case BackupPhotosDownloaded():
+        return photosDownloaded(_that);
+      case BackupNoPhotos():
+        return noPhotos(_that);
+      case BackupPhotosImported():
+        return photosImported(_that);
       case BackupCreateFailed():
         return createFailed(_that);
       case BackupShareFailed():
@@ -122,6 +147,10 @@ extension BackupCubitEventPatterns on BackupCubitEvent {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(BackupCreated value)? created,
+    TResult? Function(BackupCreatedWithoutPhotos value)? createdWithoutPhotos,
+    TResult? Function(BackupPhotosDownloaded value)? photosDownloaded,
+    TResult? Function(BackupNoPhotos value)? noPhotos,
+    TResult? Function(BackupPhotosImported value)? photosImported,
     TResult? Function(BackupCreateFailed value)? createFailed,
     TResult? Function(BackupShareFailed value)? shareFailed,
     TResult? Function(BackupRestoreFailed value)? restoreFailed,
@@ -130,6 +159,14 @@ extension BackupCubitEventPatterns on BackupCubitEvent {
     switch (_that) {
       case BackupCreated() when created != null:
         return created(_that);
+      case BackupCreatedWithoutPhotos() when createdWithoutPhotos != null:
+        return createdWithoutPhotos(_that);
+      case BackupPhotosDownloaded() when photosDownloaded != null:
+        return photosDownloaded(_that);
+      case BackupNoPhotos() when noPhotos != null:
+        return noPhotos(_that);
+      case BackupPhotosImported() when photosImported != null:
+        return photosImported(_that);
       case BackupCreateFailed() when createFailed != null:
         return createFailed(_that);
       case BackupShareFailed() when shareFailed != null:
@@ -156,6 +193,10 @@ extension BackupCubitEventPatterns on BackupCubitEvent {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? created,
+    TResult Function()? createdWithoutPhotos,
+    TResult Function(int parts)? photosDownloaded,
+    TResult Function()? noPhotos,
+    TResult Function(int count)? photosImported,
     TResult Function(String message)? createFailed,
     TResult Function(String message)? shareFailed,
     TResult Function(String message)? restoreFailed,
@@ -165,6 +206,14 @@ extension BackupCubitEventPatterns on BackupCubitEvent {
     switch (_that) {
       case BackupCreated() when created != null:
         return created();
+      case BackupCreatedWithoutPhotos() when createdWithoutPhotos != null:
+        return createdWithoutPhotos();
+      case BackupPhotosDownloaded() when photosDownloaded != null:
+        return photosDownloaded(_that.parts);
+      case BackupNoPhotos() when noPhotos != null:
+        return noPhotos();
+      case BackupPhotosImported() when photosImported != null:
+        return photosImported(_that.count);
       case BackupCreateFailed() when createFailed != null:
         return createFailed(_that.message);
       case BackupShareFailed() when shareFailed != null:
@@ -192,6 +241,10 @@ extension BackupCubitEventPatterns on BackupCubitEvent {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() created,
+    required TResult Function() createdWithoutPhotos,
+    required TResult Function(int parts) photosDownloaded,
+    required TResult Function() noPhotos,
+    required TResult Function(int count) photosImported,
     required TResult Function(String message) createFailed,
     required TResult Function(String message) shareFailed,
     required TResult Function(String message) restoreFailed,
@@ -200,6 +253,14 @@ extension BackupCubitEventPatterns on BackupCubitEvent {
     switch (_that) {
       case BackupCreated():
         return created();
+      case BackupCreatedWithoutPhotos():
+        return createdWithoutPhotos();
+      case BackupPhotosDownloaded():
+        return photosDownloaded(_that.parts);
+      case BackupNoPhotos():
+        return noPhotos();
+      case BackupPhotosImported():
+        return photosImported(_that.count);
       case BackupCreateFailed():
         return createFailed(_that.message);
       case BackupShareFailed():
@@ -226,6 +287,10 @@ extension BackupCubitEventPatterns on BackupCubitEvent {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? created,
+    TResult? Function()? createdWithoutPhotos,
+    TResult? Function(int parts)? photosDownloaded,
+    TResult? Function()? noPhotos,
+    TResult? Function(int count)? photosImported,
     TResult? Function(String message)? createFailed,
     TResult? Function(String message)? shareFailed,
     TResult? Function(String message)? restoreFailed,
@@ -234,6 +299,14 @@ extension BackupCubitEventPatterns on BackupCubitEvent {
     switch (_that) {
       case BackupCreated() when created != null:
         return created();
+      case BackupCreatedWithoutPhotos() when createdWithoutPhotos != null:
+        return createdWithoutPhotos();
+      case BackupPhotosDownloaded() when photosDownloaded != null:
+        return photosDownloaded(_that.parts);
+      case BackupNoPhotos() when noPhotos != null:
+        return noPhotos();
+      case BackupPhotosImported() when photosImported != null:
+        return photosImported(_that.count);
       case BackupCreateFailed() when createFailed != null:
         return createFailed(_that.message);
       case BackupShareFailed() when shareFailed != null:
@@ -263,6 +336,177 @@ class BackupCreated implements BackupCubitEvent {
   @override
   String toString() {
     return 'BackupCubitEvent.created()';
+  }
+}
+
+/// @nodoc
+
+class BackupCreatedWithoutPhotos implements BackupCubitEvent {
+  const BackupCreatedWithoutPhotos();
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is BackupCreatedWithoutPhotos);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  String toString() {
+    return 'BackupCubitEvent.createdWithoutPhotos()';
+  }
+}
+
+/// @nodoc
+
+class BackupPhotosDownloaded implements BackupCubitEvent {
+  const BackupPhotosDownloaded(this.parts);
+
+  final int parts;
+
+  /// Create a copy of BackupCubitEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $BackupPhotosDownloadedCopyWith<BackupPhotosDownloaded> get copyWith =>
+      _$BackupPhotosDownloadedCopyWithImpl<BackupPhotosDownloaded>(
+          this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is BackupPhotosDownloaded &&
+            (identical(other.parts, parts) || other.parts == parts));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, parts);
+
+  @override
+  String toString() {
+    return 'BackupCubitEvent.photosDownloaded(parts: $parts)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $BackupPhotosDownloadedCopyWith<$Res>
+    implements $BackupCubitEventCopyWith<$Res> {
+  factory $BackupPhotosDownloadedCopyWith(BackupPhotosDownloaded value,
+          $Res Function(BackupPhotosDownloaded) _then) =
+      _$BackupPhotosDownloadedCopyWithImpl;
+  @useResult
+  $Res call({int parts});
+}
+
+/// @nodoc
+class _$BackupPhotosDownloadedCopyWithImpl<$Res>
+    implements $BackupPhotosDownloadedCopyWith<$Res> {
+  _$BackupPhotosDownloadedCopyWithImpl(this._self, this._then);
+
+  final BackupPhotosDownloaded _self;
+  final $Res Function(BackupPhotosDownloaded) _then;
+
+  /// Create a copy of BackupCubitEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? parts = null,
+  }) {
+    return _then(BackupPhotosDownloaded(
+      null == parts
+          ? _self.parts
+          : parts // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
+}
+
+/// @nodoc
+
+class BackupNoPhotos implements BackupCubitEvent {
+  const BackupNoPhotos();
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is BackupNoPhotos);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  String toString() {
+    return 'BackupCubitEvent.noPhotos()';
+  }
+}
+
+/// @nodoc
+
+class BackupPhotosImported implements BackupCubitEvent {
+  const BackupPhotosImported(this.count);
+
+  final int count;
+
+  /// Create a copy of BackupCubitEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $BackupPhotosImportedCopyWith<BackupPhotosImported> get copyWith =>
+      _$BackupPhotosImportedCopyWithImpl<BackupPhotosImported>(
+          this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is BackupPhotosImported &&
+            (identical(other.count, count) || other.count == count));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, count);
+
+  @override
+  String toString() {
+    return 'BackupCubitEvent.photosImported(count: $count)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $BackupPhotosImportedCopyWith<$Res>
+    implements $BackupCubitEventCopyWith<$Res> {
+  factory $BackupPhotosImportedCopyWith(BackupPhotosImported value,
+          $Res Function(BackupPhotosImported) _then) =
+      _$BackupPhotosImportedCopyWithImpl;
+  @useResult
+  $Res call({int count});
+}
+
+/// @nodoc
+class _$BackupPhotosImportedCopyWithImpl<$Res>
+    implements $BackupPhotosImportedCopyWith<$Res> {
+  _$BackupPhotosImportedCopyWithImpl(this._self, this._then);
+
+  final BackupPhotosImported _self;
+  final $Res Function(BackupPhotosImported) _then;
+
+  /// Create a copy of BackupCubitEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? count = null,
+  }) {
+    return _then(BackupPhotosImported(
+      null == count
+          ? _self.count
+          : count // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
   }
 }
 

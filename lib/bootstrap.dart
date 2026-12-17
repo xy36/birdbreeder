@@ -70,12 +70,14 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   // Initialize the Dependency Injection (local mode only)
   await initializeDependencyInjection();
 
-  // Snapshots and image blobs live in the documents folder, which the
-  // browser does not have; the web app keeps its data on the server instead.
-  if (!AppPlatform.isWeb) {
+  // Snapshots live in the documents folder, which the browser does not have;
+  // there the clean-up runs on its own.
+  if (AppPlatform.isWeb) {
+    unawaited(_collectOrphanImages());
+  } else {
     unawaited(_maybeAutoSnapshot());
-    unawaited(_backfillThumbnails());
   }
+  unawaited(_backfillThumbnails());
 
   Bloc.observer = AppBlocObserver();
 
@@ -84,6 +86,21 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
       child: TranslationProvider(child: await builder()),
     ),
   );
+}
+
+/// Deletes photos no record references any more, in the browser.
+///
+/// The apps do this after the automatic snapshot, which also keeps the photos
+/// of older snapshots; the browser keeps no snapshots.
+Future<void> _collectOrphanImages() async {
+  final logger = s1.get<LoggingService>().logger;
+  try {
+    final deleted =
+        await ImageStore.gc(await ImageReferenceResolver.referencedHashes());
+    if (deleted > 0) logger.i('Deleted $deleted unused photos');
+  } on Object catch (e, st) {
+    logger.w('Photo clean-up failed: $e', error: e, stackTrace: st);
+  }
 }
 
 /// Makes the list previews that older photos and restored backups lack.

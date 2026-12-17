@@ -388,7 +388,17 @@
             "create_failed(error)": "La copia ha fallado: {{error}}",
             "share_failed(error)": "No se ha podido compartir: {{error}}",
             "delete_failed(error)": "No se ha podido eliminar: {{error}}",
-            "restore_failed(error)": "No se ha podido restaurar: {{error}}"
+            "restore_failed(error)": "No se ha podido restaurar: {{error}}",
+            "created_without_photos": "Copia creada, pero sin fotos: juntas superan los 100 MB. Descárgalas con «Descargar fotos».",
+            "photos_downloaded": {
+                "one": "Fotos descargadas en 1 archivo",
+                "other": "Fotos descargadas en {{n}} archivos"
+            },
+            "no_photos": "Todavía no hay fotos.",
+            "photos_imported": {
+                "one": "1 foto restaurada",
+                "other": "{{n}} fotos restauradas"
+            }
         },
         "cloud": {
             "section_title": "Copia en la nube",
@@ -446,7 +456,11 @@
         },
         "browser": {
             "download": "Descargar copia de seguridad",
-            "download_hint": "Guarda tus datos como archivo en tus descargas. En el navegador no se incluyen las fotos."
+            "download_hint": "Guarda tus datos, fotos incluidas, en tus descargas. Si las fotos superan juntas los 100 MB, las descargas por separado.",
+            "photos_download": "Descargar fotos",
+            "photos_download_hint": "Todas las fotos como archivos de imagen, con el número de anilla como nombre. Por encima de 100 MB se reparten en varios archivos zip.",
+            "photos_import": "Restaurar fotos",
+            "photos_import_hint": "Elige uno o varios archivos de fotos. Cada foto encuentra su ave por sí sola."
         }
     },
     "breedings": {

@@ -5,6 +5,7 @@ import 'dart:typed_data';
 
 import 'package:archive/archive_io.dart';
 import 'package:birdbreeder/services/backup/models/backup_manifest.dart';
+import 'package:birdbreeder/services/backup/photo_archive.dart';
 import 'package:birdbreeder/services/database/app_database.dart';
 import 'package:birdbreeder/services/images/image_reference_resolver.dart';
 import 'package:birdbreeder/services/images/image_store.dart';
@@ -462,19 +463,32 @@ class BackupService {
   static String bundleFileName(DateTime at) =>
       '$_filePrefix${_timestamp(at)}$_bundleExt';
 
-  /// A bundle of the SQLite file [database] without photos, for the browser.
+  /// A bundle of the SQLite file [database] with its photos, for the browser.
   ///
-  /// The browser keeps no photo files. The manifest lists the referenced
-  /// photos as external, as a snapshot does: a device restoring the bundle
-  /// gets them from its own store, the cloud folder or the sync.
-  static Future<Uint8List> bundleBytes(List<int> database) async {
+  /// The browser has no snapshots or cloud folder to keep photos beside the
+  /// file, so the downloaded backup carries them, like an export does. A
+  /// referenced photo that is not in this browser, such as a synced one of
+  /// which only the preview came down yet, stays listed and is left out.
+  ///
+  /// Photos past [PhotoArchive.partBytes] in all would make the file too
+  /// large for a phone's browser; then the bundle lists them as external and
+  /// `photosIncluded` is false, and the photos go separately as a
+  /// [PhotoArchive].
+  static Future<({Uint8List bytes, bool photosIncluded})> bundleBytes(
+    List<int> database,
+  ) async {
     final hashes = (await ImageReferenceResolver.referencedHashes()).toList();
+    final photos = await _photosWithin(hashes, PhotoArchive.partBytes);
     final manifest = BackupManifest(
       format: currentFormatVersion,
       createdAt: DateTime.now().toUtc(),
       hasImages: hashes.isNotEmpty,
       imageHashes: hashes,
-      imageMode: hashes.isEmpty ? ImageMode.none : ImageMode.external,
+      imageMode: hashes.isEmpty
+          ? ImageMode.none
+          : photos == null
+              ? ImageMode.external
+              : ImageMode.embedded,
       schemaVersion: AppDatabase.latestSchemaVersion,
     );
     final manifestBytes = utf8.encode(jsonEncode(manifest.toJson()));
@@ -483,7 +497,42 @@ class BackupService {
         ArchiveFile(_manifestEntry, manifestBytes.length, manifestBytes),
       )
       ..addFile(ArchiveFile(_dbEntry, database.length, database));
-    return Uint8List.fromList(ZipEncoder().encode(archive)!);
+    for (final (:hash, :bytes) in photos ?? const <_PhotoBlob>[]) {
+      archive.addFile(
+        ArchiveFile.noCompress('$_imagesEntryPrefix$hash', bytes.length, bytes),
+      );
+    }
+    return (
+      bytes: Uint8List.fromList(ZipEncoder().encode(archive)!),
+      photosIncluded: photos != null,
+    );
+  }
+
+  /// The local photos of [hashes], or null once they pass [maxBytes].
+  static Future<List<_PhotoBlob>?> _photosWithin(
+    List<String> hashes,
+    int maxBytes,
+  ) async {
+    final photos = <_PhotoBlob>[];
+    var size = 0;
+    for (final hash in hashes) {
+      final bytes = await ImageStore.readBytes(hash);
+      if (bytes == null) continue;
+      size += bytes.length;
+      if (size > maxBytes) return null;
+      photos.add((hash: hash, bytes: bytes));
+    }
+    return photos;
+  }
+
+  /// Puts the photos carried in the backup [bytes] into the image store.
+  ///
+  /// For the browser, which restores from bytes instead of a file. Does
+  /// nothing for a backup without embedded photos.
+  static Future<void> restoreImagesOf(List<int> bytes) async {
+    final (:database, :archive, :manifest) = _decodeBackup(bytes);
+    if (archive == null || manifest == null) return;
+    await _restoreImagesIfAny(archive, manifest);
   }
 
   /// The SQLite file inside the backup [bytes].
@@ -676,3 +725,6 @@ class BackupService {
     return age >= minAge;
   }
 }
+
+/// A photo's content hash and bytes.
+typedef _PhotoBlob = ({String hash, Uint8List bytes});

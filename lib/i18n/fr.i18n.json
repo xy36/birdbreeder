@@ -388,7 +388,17 @@
             "create_failed(error)": "Échec de la sauvegarde : {{error}}",
             "share_failed(error)": "Échec du partage : {{error}}",
             "delete_failed(error)": "Échec de la suppression : {{error}}",
-            "restore_failed(error)": "Échec de la restauration : {{error}}"
+            "restore_failed(error)": "Échec de la restauration : {{error}}",
+            "created_without_photos": "Sauvegarde créée, mais sans les photos : ensemble, elles dépassent 100 Mo. Téléchargez-les avec « Télécharger les photos ».",
+            "photos_downloaded": {
+                "one": "Photos téléchargées en 1 fichier",
+                "other": "Photos téléchargées en {{n}} fichiers"
+            },
+            "no_photos": "Il n'y a pas encore de photos.",
+            "photos_imported": {
+                "one": "1 photo restaurée",
+                "other": "{{n}} photos restaurées"
+            }
         },
         "cloud": {
             "section_title": "Sauvegarde cloud",
@@ -446,7 +456,11 @@
         },
         "browser": {
             "download": "Télécharger la sauvegarde",
-            "download_hint": "Enregistre vos données dans un fichier dans vos téléchargements. Dans le navigateur, les photos ne sont pas incluses."
+            "download_hint": "Enregistre vos données, photos comprises, dans vos téléchargements. Si les photos dépassent ensemble 100 Mo, vous les téléchargez séparément.",
+            "photos_download": "Télécharger les photos",
+            "photos_download_hint": "Toutes les photos en fichiers image, nommées d'après le numéro de bague. Au-delà de 100 Mo, réparties en plusieurs fichiers zip.",
+            "photos_import": "Restaurer les photos",
+            "photos_import_hint": "Choisissez un ou plusieurs fichiers de photos. Chaque photo retrouve son oiseau d'elle-même."
         }
     },
     "breedings": {

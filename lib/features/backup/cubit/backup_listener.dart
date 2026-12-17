@@ -12,6 +12,14 @@ class BackupListener
             switch (event) {
               case BackupCreated():
                 context.snackSuccess(tr.created);
+              case BackupCreatedWithoutPhotos():
+                context.snackInfo(tr.created_without_photos);
+              case BackupPhotosDownloaded(:final parts):
+                context.snackSuccess(tr.photos_downloaded(n: parts, N: parts));
+              case BackupNoPhotos():
+                context.snackInfo(tr.no_photos);
+              case BackupPhotosImported(:final count):
+                context.snackSuccess(tr.photos_imported(n: count, N: count));
               case BackupCreateFailed(:final message):
                 context.snackError(tr.create_failed(Error: message));
               case BackupShareFailed(:final message):
