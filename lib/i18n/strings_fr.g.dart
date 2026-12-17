@@ -4141,6 +4141,12 @@ class _TranslationsExportHeaderFr extends TranslationsExportHeaderDe {
   String get preview_list => 'Inventaire';
   @override
   String get preview_filter => 'Espèce : Perruche ondulée';
+  @override
+  String get preview_browser_hint => 'L\'aperçu s\'ouvre au format PDF dans un nouvel onglet.';
+  @override
+  String get preview_open => 'Ouvrir l\'aperçu';
+  @override
+  String get preview_failed => 'Impossible de créer l\'aperçu.';
 }
 
 // Path: export.summary

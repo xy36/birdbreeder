@@ -4137,6 +4137,12 @@ class _TranslationsExportHeaderEs extends TranslationsExportHeaderDe {
   String get preview_list => 'Inventario';
   @override
   String get preview_filter => 'Especie: Periquito común';
+  @override
+  String get preview_browser_hint => 'La vista previa se abre como PDF en una pestaña nueva.';
+  @override
+  String get preview_open => 'Abrir vista previa';
+  @override
+  String get preview_failed => 'No se pudo crear la vista previa.';
 }
 
 // Path: export.summary

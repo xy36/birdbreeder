@@ -4,6 +4,7 @@ import 'package:archive/archive.dart';
 import 'package:birdbreeder/features/export/domain/export_file_name.dart';
 import 'package:birdbreeder/services/database/app_database.dart';
 import 'package:birdbreeder/services/images/image_store.dart';
+import 'package:birdbreeder/shared/utils/zip_reader.dart';
 import 'package:intl/intl.dart';
 
 /// One photo in a photo archive: its readable file name and content hash.
@@ -138,7 +139,7 @@ abstract final class PhotoArchive {
   static Future<int> importArchive(List<int> bytes) async {
     final Archive archive;
     try {
-      archive = ZipDecoder().decodeBytes(bytes);
+      archive = decodeZip(bytes);
     } on Object {
       throw const FormatException('The file is no zip archive.');
     }

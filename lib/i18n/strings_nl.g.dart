@@ -4139,6 +4139,12 @@ class _TranslationsExportHeaderNl extends TranslationsExportHeaderDe {
   String get preview_list => 'Bestandslijst';
   @override
   String get preview_filter => 'Soort: Grasparkiet';
+  @override
+  String get preview_browser_hint => 'Het voorbeeld opent als pdf in een nieuw tabblad.';
+  @override
+  String get preview_open => 'Voorbeeld openen';
+  @override
+  String get preview_failed => 'Het voorbeeld kon niet worden gemaakt.';
 }
 
 // Path: export.summary

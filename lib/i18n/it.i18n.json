@@ -1539,7 +1539,10 @@
             "placeholders_hint": "Tocca un segnaposto per inserirlo",
             "preview_title": "Anteprima",
             "preview_list": "Inventario",
-            "preview_filter": "Specie: Pappagallino ondulato"
+            "preview_filter": "Specie: Pappagallino ondulato",
+            "preview_browser_hint": "L'anteprima si apre come PDF in una nuova scheda.",
+            "preview_open": "Apri anteprima",
+            "preview_failed": "Impossibile creare l'anteprima."
         },
         "profile_label": "Intestazione",
         "summary": {

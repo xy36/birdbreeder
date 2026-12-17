@@ -1539,7 +1539,10 @@
             "placeholders_hint": "Toca un marcador para insertarlo",
             "preview_title": "Vista previa",
             "preview_list": "Inventario",
-            "preview_filter": "Especie: Periquito común"
+            "preview_filter": "Especie: Periquito común",
+            "preview_browser_hint": "La vista previa se abre como PDF en una pestaña nueva.",
+            "preview_open": "Abrir vista previa",
+            "preview_failed": "No se pudo crear la vista previa."
         },
         "profile_label": "Membrete",
         "summary": {

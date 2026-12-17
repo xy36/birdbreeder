@@ -103,12 +103,11 @@ class TransferSharePage extends StatelessWidget {
                     child: FilledButton.icon(
                       icon: const Icon(AppIcons.share),
                       label: Text(tr.share),
-                      onPressed: () => SharePlus.instance.share(
-                        ShareParams(
-                          text: link == null
-                              ? tr.share_text(Code: code)
-                              : tr.share_text_link(Link: link, Code: code),
-                        ),
+                      onPressed: () => _share(
+                        context,
+                        link == null
+                            ? tr.share_text(Code: code)
+                            : tr.share_text_link(Link: link, Code: code),
                       ),
                     ),
                   ),
@@ -124,5 +123,21 @@ class TransferSharePage extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// Shares [text], or copies it where the browser has no share sheet.
+///
+/// Most desktop browsers lack one; there the text goes to the clipboard,
+/// ready to paste into a message, instead of a mail program opening.
+Future<void> _share(BuildContext context, String text) async {
+  final tr = context.tr.transfer.share;
+  try {
+    await SharePlus.instance.share(
+      ShareParams(text: text, mailToFallbackEnabled: false),
+    );
+  } on Exception {
+    await Clipboard.setData(ClipboardData(text: text));
+    if (context.mounted) context.snackInfo(tr.copied);
   }
 }
