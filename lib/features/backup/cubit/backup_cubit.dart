@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as developer;
 import 'dart:io';
 
 import 'package:birdbreeder/features/backup/cubit/backup_cubit_event.dart';
@@ -6,6 +7,8 @@ import 'package:birdbreeder/features/backup/restore_and_restart.dart';
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
 import 'package:birdbreeder/services/platform/app_platform.dart';
+import 'package:birdbreeder/services/platform/database/database_file.dart';
+import 'package:birdbreeder/services/platform/files/shareable_file.dart';
 import 'package:bloc/bloc.dart';
 import 'package:bloc_presentation/bloc_presentation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -69,6 +72,31 @@ class BackupCubit extends Cubit<BackupState>
       await refresh();
     } on Exception catch (e) {
       emitPresentation(BackupCubitEvent.shareFailed(e.toString()));
+    }
+  }
+
+  /// Saves all data as a backup file in the browser's downloads.
+  ///
+  /// The browser keeps no snapshots, so this is its only backup.
+  Future<void> downloadBrowserBackup() async {
+    try {
+      final bundle = await BackupService.bundleBytes(await readDatabaseFile());
+      final file = await createShareableFile(
+        bundle,
+        name: BackupService.bundleFileName(DateTime.now()),
+        mimeType: 'application/zip',
+      );
+      await file.saveTo(file.name);
+      emitPresentation(const BackupCubitEvent.created());
+    } on Object catch (e, st) {
+      developer.log(
+        'Browser backup failed',
+        name: 'backup',
+        level: 1000,
+        error: e,
+        stackTrace: st,
+      );
+      emitPresentation(BackupCubitEvent.createFailed(e.toString()));
     }
   }
 

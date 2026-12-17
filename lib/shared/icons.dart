@@ -156,6 +156,7 @@ abstract final class AppIcons {
   static const IconData info = _Phosphor.info;
   static const IconData infoOutline = _Phosphor.info;
   static const IconData iosShare = _Phosphor.export;
+  static const IconData download = _Phosphor.downloadSimple;
   static const IconData list = _Phosphor.list;
   static const IconData currency = _Phosphor.money;
   static const IconData language = _Phosphor.translate;
@@ -281,6 +282,7 @@ abstract final class _Phosphor {
   static const egg = IconData(0xe812, fontFamily: 'PhosphorRegular');
   static const eggCrack = IconData(0xeb64, fontFamily: 'PhosphorRegular');
   static const envelopeSimple = IconData(0xe218, fontFamily: 'PhosphorRegular');
+  static const downloadSimple = IconData(0xe20c, fontFamily: 'PhosphorRegular');
   static const export = IconData(0xeaf0, fontFamily: 'PhosphorRegular');
   static const eyedropper = IconData(0xe568, fontFamily: 'PhosphorRegular');
   static const feather = IconData(0xe9c0, fontFamily: 'PhosphorRegular');

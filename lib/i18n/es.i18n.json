@@ -443,6 +443,10 @@
                 "unavailable_icloud": "No has iniciado sesión en iCloud",
                 "unavailable_folder": "Sin acceso a la carpeta en la nube. Vuelve a elegirla."
             }
+        },
+        "browser": {
+            "download": "Descargar copia de seguridad",
+            "download_hint": "Guarda tus datos como archivo en tus descargas. En el navegador no se incluyen las fotos."
         }
     },
     "breedings": {

@@ -298,6 +298,8 @@ class TranslationsBackupDe {
       TranslationsBackupEventsDe.internal(_root);
   late final TranslationsBackupCloudDe cloud =
       TranslationsBackupCloudDe.internal(_root);
+  late final TranslationsBackupBrowserDe browser =
+      TranslationsBackupBrowserDe.internal(_root);
 }
 
 // Path: breedings
@@ -2944,6 +2946,22 @@ class TranslationsBackupCloudDe {
       TranslationsBackupCloudStatusDe.internal(_root);
   late final TranslationsBackupCloudEventsDe events =
       TranslationsBackupCloudEventsDe.internal(_root);
+}
+
+// Path: backup.browser
+class TranslationsBackupBrowserDe {
+  TranslationsBackupBrowserDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Backup herunterladen'
+  String get download => 'Backup herunterladen';
+
+  /// de: 'Speichert deine Daten als Datei in deinen Downloads. Fotos sind im Browser nicht enthalten.'
+  String get download_hint =>
+      'Speichert deine Daten als Datei in deinen Downloads. Fotos sind im Browser nicht enthalten.';
 }
 
 // Path: colors.stats

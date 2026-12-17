@@ -7,6 +7,7 @@ import 'package:birdbreeder/features/account/demo/demo_data_card.dart';
 import 'package:birdbreeder/features/account/online/online_account_card.dart';
 import 'package:birdbreeder/features/account/widgets/account_ui.dart';
 import 'package:birdbreeder/features/account/widgets/appearance_section.dart';
+import 'package:birdbreeder/features/account/widgets/browser_backup_card.dart';
 import 'package:birdbreeder/features/account/widgets/cloud_backup_card.dart';
 import 'package:birdbreeder/features/account/widgets/currency_section.dart';
 import 'package:birdbreeder/features/account/widgets/language_section.dart';
@@ -112,14 +113,15 @@ class _AccountScreenState extends State<AccountScreen> {
                           context.router.push(const PdfHeaderListRoute()),
                     ),
                   ),
-                  if (!AppPlatform.isWeb) ...[
-                    const SizedBox(height: 16),
-                    AccountSectionLabel(
-                      icon: AppIcons.save,
-                      label: tr.backup.manual_section,
-                    ),
+                  const SizedBox(height: 16),
+                  AccountSectionLabel(
+                    icon: AppIcons.save,
+                    label: tr.backup.manual_section,
+                  ),
+                  if (AppPlatform.isWeb)
+                    const BrowserBackupCard()
+                  else
                     const ManualBackupCard(),
-                  ],
                   if (CloudBackupManager.isSupported) ...[
                     const SizedBox(height: 16),
                     AccountSectionLabel(

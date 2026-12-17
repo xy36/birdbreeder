@@ -349,6 +349,9 @@ class AppDatabase extends _$AppDatabase {
   /// Connects to an explicit executor. Used by migration tests.
   AppDatabase.forTesting(super.e);
 
+  /// Connects to an explicit executor, such as a restored copy in the browser.
+  AppDatabase.connect(super.e);
+
   /// Schema this app writes; backups record it so older apps can refuse
   /// a database they could not open.
   static const int latestSchemaVersion = 10;
