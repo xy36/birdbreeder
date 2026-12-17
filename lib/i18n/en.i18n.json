@@ -309,6 +309,14 @@
                     "color": "Colour"
                 }
             }
+        },
+        "browser_data": {
+            "section": "This browser",
+            "title": "Reset local data",
+            "subtitle": "Deletes data, photos and settings from this browser",
+            "confirm_title": "Reset local data?",
+            "confirm_body": "All data, photos and settings in this browser will be deleted and you will be signed out. Anything synced with your account stays on the server and returns after you sign in. Changes that are not synced will be lost: download a backup first.",
+            "confirm_action": "Reset"
         }
     },
     "backup": {
@@ -2043,5 +2051,12 @@
     "web_update": {
         "available": "A new version is available.",
         "reload": "Reload"
+    },
+    "web_tabs": {
+        "in_use_title": "BirdBreeder is already open",
+        "in_use_body": "The app is already running in another tab or window. To keep changes from overlapping, it is only active in one tab at a time.",
+        "yielded_title": "Open in another tab",
+        "yielded_body": "BirdBreeder is now being used in another tab. The app is paused here.",
+        "use_here": "Use here"
     }
 }

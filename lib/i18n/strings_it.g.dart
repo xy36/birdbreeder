@@ -114,6 +114,8 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsTransferIt transfer = _TranslationsTransferIt._(_root);
   @override
   late final _TranslationsWebUpdateIt web_update = _TranslationsWebUpdateIt._(_root);
+  @override
+  late final _TranslationsWebTabsIt web_tabs = _TranslationsWebTabsIt._(_root);
 }
 
 // Path: app
@@ -231,6 +233,8 @@ class _TranslationsAccountIt extends TranslationsAccountDe {
   late final _TranslationsAccountDemoIt demo = _TranslationsAccountDemoIt._(_root);
   @override
   late final _TranslationsAccountOnlineIt online = _TranslationsAccountOnlineIt._(_root);
+  @override
+  late final _TranslationsAccountBrowserDataIt browser_data = _TranslationsAccountBrowserDataIt._(_root);
 }
 
 // Path: backup
@@ -1666,6 +1670,28 @@ class _TranslationsWebUpdateIt extends TranslationsWebUpdateDe {
   String get reload => 'Ricarica';
 }
 
+// Path: web_tabs
+class _TranslationsWebTabsIt extends TranslationsWebTabsDe {
+  _TranslationsWebTabsIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get in_use_title => 'BirdBreeder è già aperto';
+  @override
+  String get in_use_body =>
+      'L\'app è già in esecuzione in un\'altra scheda o finestra. Per evitare che le modifiche si sovrappongano, è attiva in una sola scheda alla volta.';
+  @override
+  String get yielded_title => 'Aperto in un\'altra scheda';
+  @override
+  String get yielded_body => 'BirdBreeder ora viene usato in un\'altra scheda. Qui l\'app è in pausa.';
+  @override
+  String get use_here => 'Usa qui';
+}
+
 // Path: finances.categories
 class _TranslationsFinancesCategoriesIt extends TranslationsFinancesCategoriesDe {
   _TranslationsFinancesCategoriesIt._(TranslationsIt root)
@@ -2149,6 +2175,30 @@ class _TranslationsAccountOnlineIt extends TranslationsAccountOnlineDe {
   late final _TranslationsAccountOnlinePlanIt plan = _TranslationsAccountOnlinePlanIt._(_root);
   @override
   late final _TranslationsAccountOnlineDuplicatesIt duplicates = _TranslationsAccountOnlineDuplicatesIt._(_root);
+}
+
+// Path: account.browser_data
+class _TranslationsAccountBrowserDataIt extends TranslationsAccountBrowserDataDe {
+  _TranslationsAccountBrowserDataIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get section => 'Questo browser';
+  @override
+  String get title => 'Reimposta dati locali';
+  @override
+  String get subtitle => 'Elimina dati, foto e impostazioni da questo browser';
+  @override
+  String get confirm_title => 'Reimpostare i dati locali?';
+  @override
+  String get confirm_body =>
+      'Tutti i dati, le foto e le impostazioni di questo browser verranno eliminati e verrai disconnesso. Ciò che è sincronizzato con il tuo account resta sul server e torna dopo l\'accesso. Le modifiche non sincronizzate andranno perse: scarica prima un backup.';
+  @override
+  String get confirm_action => 'Reimposta';
 }
 
 // Path: backup.external

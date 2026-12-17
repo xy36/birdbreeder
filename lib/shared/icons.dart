@@ -132,6 +132,9 @@ abstract final class AppIcons {
   static const IconData cageBreedingBox = _Phosphor.house;
   static const IconData deleteOutline = _Phosphor.trash;
   static const IconData description = _Phosphor.fileText;
+  static const IconData download = _Phosphor.downloadSimple;
+  static const IconData browserTabs = _Phosphor.browsers;
+  static const IconData resetData = _Phosphor.arrowCounterClockwise;
   static const IconData errorIcon = _Phosphor.warningCircle;
   static const IconData export = _Phosphor.uploadSimple;
   static const IconData exportCsv = _Phosphor.table;
@@ -156,7 +159,6 @@ abstract final class AppIcons {
   static const IconData info = _Phosphor.info;
   static const IconData infoOutline = _Phosphor.info;
   static const IconData iosShare = _Phosphor.export;
-  static const IconData download = _Phosphor.downloadSimple;
   static const IconData list = _Phosphor.list;
   static const IconData currency = _Phosphor.money;
   static const IconData language = _Phosphor.translate;
@@ -234,6 +236,8 @@ typedef DuotoneIconData = ({IconData fill, IconData outline});
 abstract final class _Phosphor {
   static const addressBook = IconData(0xe6f8, fontFamily: 'PhosphorRegular');
   static const arrowClockwise = IconData(0xe036, fontFamily: 'PhosphorRegular');
+  static const arrowCounterClockwise =
+      IconData(0xe038, fontFamily: 'PhosphorRegular');
   static const arrowDown = IconData(0xe03e, fontFamily: 'PhosphorRegular');
   static const arrowLeft = IconData(0xe058, fontFamily: 'PhosphorRegular');
   static const arrowSquareOut = IconData(0xe5de, fontFamily: 'PhosphorRegular');
@@ -248,6 +252,7 @@ abstract final class _Phosphor {
   static const baby = IconData(0xe774, fontFamily: 'PhosphorRegular');
   static const bell = IconData(0xe0ce, fontFamily: 'PhosphorRegular');
   static const bird = IconData(0xe72c, fontFamily: 'PhosphorRegular');
+  static const browsers = IconData(0xe0f6, fontFamily: 'PhosphorRegular');
   static const buildings = IconData(0xe102, fontFamily: 'PhosphorRegular');
   static const calendar = IconData(0xe108, fontFamily: 'PhosphorRegular');
   static const calendarBlank = IconData(0xe10a, fontFamily: 'PhosphorRegular');
@@ -279,10 +284,10 @@ abstract final class _Phosphor {
   static const dotsThree = IconData(0xe1fe, fontFamily: 'PhosphorRegular');
   static const dotsThreeVertical =
       IconData(0xe208, fontFamily: 'PhosphorRegular');
+  static const downloadSimple = IconData(0xe20c, fontFamily: 'PhosphorRegular');
   static const egg = IconData(0xe812, fontFamily: 'PhosphorRegular');
   static const eggCrack = IconData(0xeb64, fontFamily: 'PhosphorRegular');
   static const envelopeSimple = IconData(0xe218, fontFamily: 'PhosphorRegular');
-  static const downloadSimple = IconData(0xe20c, fontFamily: 'PhosphorRegular');
   static const export = IconData(0xeaf0, fontFamily: 'PhosphorRegular');
   static const eyedropper = IconData(0xe568, fontFamily: 'PhosphorRegular');
   static const feather = IconData(0xe9c0, fontFamily: 'PhosphorRegular');

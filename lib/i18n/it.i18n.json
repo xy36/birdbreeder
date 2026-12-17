@@ -309,6 +309,14 @@
                     "color": "Colore"
                 }
             }
+        },
+        "browser_data": {
+            "section": "Questo browser",
+            "title": "Reimposta dati locali",
+            "subtitle": "Elimina dati, foto e impostazioni da questo browser",
+            "confirm_title": "Reimpostare i dati locali?",
+            "confirm_body": "Tutti i dati, le foto e le impostazioni di questo browser verranno eliminati e verrai disconnesso. Ciò che è sincronizzato con il tuo account resta sul server e torna dopo l'accesso. Le modifiche non sincronizzate andranno perse: scarica prima un backup.",
+            "confirm_action": "Reimposta"
         }
     },
     "backup": {
@@ -2043,5 +2051,12 @@
     "web_update": {
         "available": "È disponibile una nuova versione.",
         "reload": "Ricarica"
+    },
+    "web_tabs": {
+        "in_use_title": "BirdBreeder è già aperto",
+        "in_use_body": "L'app è già in esecuzione in un'altra scheda o finestra. Per evitare che le modifiche si sovrappongano, è attiva in una sola scheda alla volta.",
+        "yielded_title": "Aperto in un'altra scheda",
+        "yielded_body": "BirdBreeder ora viene usato in un'altra scheda. Qui l'app è in pausa.",
+        "use_here": "Usa qui"
     }
 }

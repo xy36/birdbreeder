@@ -79,6 +79,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final TranslationsTrashDe trash = TranslationsTrashDe.internal(_root);
   late final TranslationsTransferDe transfer = TranslationsTransferDe.internal(_root);
   late final TranslationsWebUpdateDe web_update = TranslationsWebUpdateDe.internal(_root);
+  late final TranslationsWebTabsDe web_tabs = TranslationsWebTabsDe.internal(_root);
 }
 
 // Path: app
@@ -191,6 +192,7 @@ class TranslationsAccountDe {
   late final TranslationsAccountEventsDe events = TranslationsAccountEventsDe.internal(_root);
   late final TranslationsAccountDemoDe demo = TranslationsAccountDemoDe.internal(_root);
   late final TranslationsAccountOnlineDe online = TranslationsAccountOnlineDe.internal(_root);
+  late final TranslationsAccountBrowserDataDe browser_data = TranslationsAccountBrowserDataDe.internal(_root);
 }
 
 // Path: backup
@@ -1832,6 +1834,31 @@ class TranslationsWebUpdateDe {
   String get reload => 'Neu laden';
 }
 
+// Path: web_tabs
+class TranslationsWebTabsDe {
+  TranslationsWebTabsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'BirdBreeder ist schon geöffnet'
+  String get in_use_title => 'BirdBreeder ist schon geöffnet';
+
+  /// de: 'Die App läuft bereits in einem anderen Tab oder Fenster. Damit sich Änderungen nicht überschneiden, ist sie immer nur in einem Tab aktiv.'
+  String get in_use_body =>
+      'Die App läuft bereits in einem anderen Tab oder Fenster. Damit sich Änderungen nicht überschneiden, ist sie immer nur in einem Tab aktiv.';
+
+  /// de: 'In einem anderen Tab geöffnet'
+  String get yielded_title => 'In einem anderen Tab geöffnet';
+
+  /// de: 'BirdBreeder wird jetzt in einem anderen Tab verwendet. Hier ist die App pausiert.'
+  String get yielded_body => 'BirdBreeder wird jetzt in einem anderen Tab verwendet. Hier ist die App pausiert.';
+
+  /// de: 'Hier verwenden'
+  String get use_here => 'Hier verwenden';
+}
+
 // Path: finances.categories
 class TranslationsFinancesCategoriesDe {
   TranslationsFinancesCategoriesDe.internal(this._root);
@@ -2398,6 +2425,34 @@ class TranslationsAccountOnlineDe {
   late final TranslationsAccountOnlineLinkDe link = TranslationsAccountOnlineLinkDe.internal(_root);
   late final TranslationsAccountOnlinePlanDe plan = TranslationsAccountOnlinePlanDe.internal(_root);
   late final TranslationsAccountOnlineDuplicatesDe duplicates = TranslationsAccountOnlineDuplicatesDe.internal(_root);
+}
+
+// Path: account.browser_data
+class TranslationsAccountBrowserDataDe {
+  TranslationsAccountBrowserDataDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Dieser Browser'
+  String get section => 'Dieser Browser';
+
+  /// de: 'Lokale Daten zurücksetzen'
+  String get title => 'Lokale Daten zurücksetzen';
+
+  /// de: 'Löscht Daten, Fotos und Einstellungen aus diesem Browser'
+  String get subtitle => 'Löscht Daten, Fotos und Einstellungen aus diesem Browser';
+
+  /// de: 'Lokale Daten zurücksetzen?'
+  String get confirm_title => 'Lokale Daten zurücksetzen?';
+
+  /// de: 'Alle Daten, Fotos und Einstellungen in diesem Browser werden gelöscht, und du wirst abgemeldet. Was mit deinem Konto synchronisiert ist, bleibt auf dem Server und kommt nach der Anmeldung zurück. Nicht synchronisierte Änderungen gehen verloren: Lade vorher ein Backup herunter.'
+  String get confirm_body =>
+      'Alle Daten, Fotos und Einstellungen in diesem Browser werden gelöscht, und du wirst abgemeldet. Was mit deinem Konto synchronisiert ist, bleibt auf dem Server und kommt nach der Anmeldung zurück. Nicht synchronisierte Änderungen gehen verloren: Lade vorher ein Backup herunter.';
+
+  /// de: 'Zurücksetzen'
+  String get confirm_action => 'Zurücksetzen';
 }
 
 // Path: backup.external

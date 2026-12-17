@@ -34,10 +34,7 @@ Future<Uint8List> readDatabaseFile() async {
 /// the old copy is deleted, then the new one is opened once, which also
 /// migrates it to the app's schema.
 Future<void> replaceDatabaseFile(Uint8List bytes) async {
-  final probe = await _probe();
-  for (final database in _existing(probe)) {
-    await probe.deleteDatabase(database);
-  }
+  await deleteDatabaseFiles();
   final result = await WasmDatabase.open(
     databaseName: databaseName,
     sqlite3Uri: sqlite3Uri,
@@ -49,5 +46,15 @@ Future<void> replaceDatabaseFile(Uint8List bytes) async {
     await database.customSelect('SELECT 1').get();
   } finally {
     await database.close();
+  }
+}
+
+/// Deletes every stored copy of the database.
+///
+/// Only safe while no database of this page is open.
+Future<void> deleteDatabaseFiles() async {
+  final probe = await _probe();
+  for (final database in _existing(probe)) {
+    await probe.deleteDatabase(database);
   }
 }

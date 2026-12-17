@@ -114,6 +114,8 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsTransferEn transfer = _TranslationsTransferEn._(_root);
   @override
   late final _TranslationsWebUpdateEn web_update = _TranslationsWebUpdateEn._(_root);
+  @override
+  late final _TranslationsWebTabsEn web_tabs = _TranslationsWebTabsEn._(_root);
 }
 
 // Path: app
@@ -231,6 +233,8 @@ class _TranslationsAccountEn extends TranslationsAccountDe {
   late final _TranslationsAccountDemoEn demo = _TranslationsAccountDemoEn._(_root);
   @override
   late final _TranslationsAccountOnlineEn online = _TranslationsAccountOnlineEn._(_root);
+  @override
+  late final _TranslationsAccountBrowserDataEn browser_data = _TranslationsAccountBrowserDataEn._(_root);
 }
 
 // Path: backup
@@ -1664,6 +1668,28 @@ class _TranslationsWebUpdateEn extends TranslationsWebUpdateDe {
   String get reload => 'Reload';
 }
 
+// Path: web_tabs
+class _TranslationsWebTabsEn extends TranslationsWebTabsDe {
+  _TranslationsWebTabsEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get in_use_title => 'BirdBreeder is already open';
+  @override
+  String get in_use_body =>
+      'The app is already running in another tab or window. To keep changes from overlapping, it is only active in one tab at a time.';
+  @override
+  String get yielded_title => 'Open in another tab';
+  @override
+  String get yielded_body => 'BirdBreeder is now being used in another tab. The app is paused here.';
+  @override
+  String get use_here => 'Use here';
+}
+
 // Path: finances.categories
 class _TranslationsFinancesCategoriesEn extends TranslationsFinancesCategoriesDe {
   _TranslationsFinancesCategoriesEn._(TranslationsEn root)
@@ -2145,6 +2171,30 @@ class _TranslationsAccountOnlineEn extends TranslationsAccountOnlineDe {
   late final _TranslationsAccountOnlinePlanEn plan = _TranslationsAccountOnlinePlanEn._(_root);
   @override
   late final _TranslationsAccountOnlineDuplicatesEn duplicates = _TranslationsAccountOnlineDuplicatesEn._(_root);
+}
+
+// Path: account.browser_data
+class _TranslationsAccountBrowserDataEn extends TranslationsAccountBrowserDataDe {
+  _TranslationsAccountBrowserDataEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get section => 'This browser';
+  @override
+  String get title => 'Reset local data';
+  @override
+  String get subtitle => 'Deletes data, photos and settings from this browser';
+  @override
+  String get confirm_title => 'Reset local data?';
+  @override
+  String get confirm_body =>
+      'All data, photos and settings in this browser will be deleted and you will be signed out. Anything synced with your account stays on the server and returns after you sign in. Changes that are not synced will be lost: download a backup first.';
+  @override
+  String get confirm_action => 'Reset';
 }
 
 // Path: backup.external

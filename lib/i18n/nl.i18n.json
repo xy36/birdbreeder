@@ -309,6 +309,14 @@
                     "color": "Kleur"
                 }
             }
+        },
+        "browser_data": {
+            "section": "Deze browser",
+            "title": "Lokale gegevens resetten",
+            "subtitle": "Verwijdert gegevens, foto's en instellingen uit deze browser",
+            "confirm_title": "Lokale gegevens resetten?",
+            "confirm_body": "Alle gegevens, foto's en instellingen in deze browser worden verwijderd en je wordt afgemeld. Wat met je account is gesynchroniseerd, blijft op de server en komt terug na het aanmelden. Niet-gesynchroniseerde wijzigingen gaan verloren: download eerst een back-up.",
+            "confirm_action": "Resetten"
         }
     },
     "backup": {
@@ -2043,5 +2051,12 @@
     "web_update": {
         "available": "Er is een nieuwe versie beschikbaar.",
         "reload": "Opnieuw laden"
+    },
+    "web_tabs": {
+        "in_use_title": "BirdBreeder is al geopend",
+        "in_use_body": "De app draait al in een ander tabblad of venster. Zodat wijzigingen elkaar niet overlappen, is hij steeds maar in één tabblad actief.",
+        "yielded_title": "Geopend in een ander tabblad",
+        "yielded_body": "BirdBreeder wordt nu in een ander tabblad gebruikt. Hier is de app gepauzeerd.",
+        "use_here": "Hier gebruiken"
     }
 }
