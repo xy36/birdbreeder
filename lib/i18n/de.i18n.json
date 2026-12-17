@@ -309,6 +309,14 @@
                     "color": "Farbe"
                 }
             }
+        },
+        "browser_data": {
+            "section": "Dieser Browser",
+            "title": "Lokale Daten zurücksetzen",
+            "subtitle": "Löscht Daten, Fotos und Einstellungen aus diesem Browser",
+            "confirm_title": "Lokale Daten zurücksetzen?",
+            "confirm_body": "Alle Daten, Fotos und Einstellungen in diesem Browser werden gelöscht, und du wirst abgemeldet. Was mit deinem Konto synchronisiert ist, bleibt auf dem Server und kommt nach der Anmeldung zurück. Nicht synchronisierte Änderungen gehen verloren: Lade vorher ein Backup herunter.",
+            "confirm_action": "Zurücksetzen"
         }
     },
     "backup": {
@@ -2043,5 +2051,12 @@
     "web_update": {
         "available": "Eine neue Version ist verfügbar.",
         "reload": "Neu laden"
+    },
+    "web_tabs": {
+        "in_use_title": "BirdBreeder ist schon geöffnet",
+        "in_use_body": "Die App läuft bereits in einem anderen Tab oder Fenster. Damit sich Änderungen nicht überschneiden, ist sie immer nur in einem Tab aktiv.",
+        "yielded_title": "In einem anderen Tab geöffnet",
+        "yielded_body": "BirdBreeder wird jetzt in einem anderen Tab verwendet. Hier ist die App pausiert.",
+        "use_here": "Hier verwenden"
     }
 }

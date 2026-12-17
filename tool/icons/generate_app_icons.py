@@ -172,6 +172,8 @@ MAPPING = {
     'description': 'fileText',
     'diversity3Outlined': 'usersThree',
     'download': 'downloadSimple',
+    'browserTabs': 'browsers',
+    'resetData': 'arrowCounterClockwise',
     'errorIcon': 'warningCircle',
     'export': 'uploadSimple',
     'exportCsv': 'table',

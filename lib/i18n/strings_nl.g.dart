@@ -114,6 +114,8 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsTransferNl transfer = _TranslationsTransferNl._(_root);
   @override
   late final _TranslationsWebUpdateNl web_update = _TranslationsWebUpdateNl._(_root);
+  @override
+  late final _TranslationsWebTabsNl web_tabs = _TranslationsWebTabsNl._(_root);
 }
 
 // Path: app
@@ -231,6 +233,8 @@ class _TranslationsAccountNl extends TranslationsAccountDe {
   late final _TranslationsAccountDemoNl demo = _TranslationsAccountDemoNl._(_root);
   @override
   late final _TranslationsAccountOnlineNl online = _TranslationsAccountOnlineNl._(_root);
+  @override
+  late final _TranslationsAccountBrowserDataNl browser_data = _TranslationsAccountBrowserDataNl._(_root);
 }
 
 // Path: backup
@@ -1666,6 +1670,28 @@ class _TranslationsWebUpdateNl extends TranslationsWebUpdateDe {
   String get reload => 'Opnieuw laden';
 }
 
+// Path: web_tabs
+class _TranslationsWebTabsNl extends TranslationsWebTabsDe {
+  _TranslationsWebTabsNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get in_use_title => 'BirdBreeder is al geopend';
+  @override
+  String get in_use_body =>
+      'De app draait al in een ander tabblad of venster. Zodat wijzigingen elkaar niet overlappen, is hij steeds maar in één tabblad actief.';
+  @override
+  String get yielded_title => 'Geopend in een ander tabblad';
+  @override
+  String get yielded_body => 'BirdBreeder wordt nu in een ander tabblad gebruikt. Hier is de app gepauzeerd.';
+  @override
+  String get use_here => 'Hier gebruiken';
+}
+
 // Path: finances.categories
 class _TranslationsFinancesCategoriesNl extends TranslationsFinancesCategoriesDe {
   _TranslationsFinancesCategoriesNl._(TranslationsNl root)
@@ -2150,6 +2176,30 @@ class _TranslationsAccountOnlineNl extends TranslationsAccountOnlineDe {
   late final _TranslationsAccountOnlinePlanNl plan = _TranslationsAccountOnlinePlanNl._(_root);
   @override
   late final _TranslationsAccountOnlineDuplicatesNl duplicates = _TranslationsAccountOnlineDuplicatesNl._(_root);
+}
+
+// Path: account.browser_data
+class _TranslationsAccountBrowserDataNl extends TranslationsAccountBrowserDataDe {
+  _TranslationsAccountBrowserDataNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get section => 'Deze browser';
+  @override
+  String get title => 'Lokale gegevens resetten';
+  @override
+  String get subtitle => 'Verwijdert gegevens, foto\'s en instellingen uit deze browser';
+  @override
+  String get confirm_title => 'Lokale gegevens resetten?';
+  @override
+  String get confirm_body =>
+      'Alle gegevens, foto\'s en instellingen in deze browser worden verwijderd en je wordt afgemeld. Wat met je account is gesynchroniseerd, blijft op de server en komt terug na het aanmelden. Niet-gesynchroniseerde wijzigingen gaan verloren: download eerst een back-up.';
+  @override
+  String get confirm_action => 'Resetten';
 }
 
 // Path: backup.external

@@ -13,8 +13,11 @@ import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/locale/locale_service.dart';
 import 'package:birdbreeder/services/logging_service.dart';
 import 'package:birdbreeder/services/platform/app_platform.dart';
+import 'package:birdbreeder/services/platform/browser_data/browser_data.dart';
+import 'package:birdbreeder/services/platform/tabs/active_tab.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/widgets/environment_banner.dart';
+import 'package:birdbreeder/shared/widgets/tab_in_use_app.dart';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:logger/logger.dart';
@@ -56,9 +59,23 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   WidgetsFlutterBinding.ensureInitialized();
   BundledFonts.configure();
 
+  // Before anything reads the stored data: another tab may own it, and a
+  // scheduled reset must delete it while nothing holds it open.
+  final claim = await claimActiveTab();
+  if (claim == TabClaim.active) await resetBrowserDataIfScheduled();
+
   // Applies the persisted language choice, falling back to the device language
   // and keeping up with system language changes while the app runs.
   await LocaleService.applyPersisted();
+
+  if (claim != TabClaim.active) {
+    runApp(
+      TranslationProvider(
+        child: TabInUseApp(yielded: claim == TabClaim.yielded),
+      ),
+    );
+    return;
+  }
 
   FlutterError.onError = (details) {
     log(details.exceptionAsString(), stackTrace: details.stack);
@@ -73,6 +90,7 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   // Snapshots live in the documents folder, which the browser does not have;
   // there the clean-up runs on its own.
   if (AppPlatform.isWeb) {
+    unawaited(_keepBrowserData());
     unawaited(_collectOrphanImages());
   } else {
     unawaited(_maybeAutoSnapshot());
@@ -86,6 +104,12 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
       child: TranslationProvider(child: await builder()),
     ),
   );
+}
+
+/// Asks the browser not to evict the database and photos.
+Future<void> _keepBrowserData() async {
+  final kept = await requestPersistentStorage();
+  s1.get<LoggingService>().logger.i('Persistent browser storage: $kept');
 }
 
 /// Deletes photos no record references any more, in the browser.

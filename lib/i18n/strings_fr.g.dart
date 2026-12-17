@@ -114,6 +114,8 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsTransferFr transfer = _TranslationsTransferFr._(_root);
   @override
   late final _TranslationsWebUpdateFr web_update = _TranslationsWebUpdateFr._(_root);
+  @override
+  late final _TranslationsWebTabsFr web_tabs = _TranslationsWebTabsFr._(_root);
 }
 
 // Path: app
@@ -231,6 +233,8 @@ class _TranslationsAccountFr extends TranslationsAccountDe {
   late final _TranslationsAccountDemoFr demo = _TranslationsAccountDemoFr._(_root);
   @override
   late final _TranslationsAccountOnlineFr online = _TranslationsAccountOnlineFr._(_root);
+  @override
+  late final _TranslationsAccountBrowserDataFr browser_data = _TranslationsAccountBrowserDataFr._(_root);
 }
 
 // Path: backup
@@ -1666,6 +1670,28 @@ class _TranslationsWebUpdateFr extends TranslationsWebUpdateDe {
   String get reload => 'Recharger';
 }
 
+// Path: web_tabs
+class _TranslationsWebTabsFr extends TranslationsWebTabsDe {
+  _TranslationsWebTabsFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get in_use_title => 'BirdBreeder est déjà ouvert';
+  @override
+  String get in_use_body =>
+      'L\'application est déjà ouverte dans un autre onglet ou une autre fenêtre. Pour que les modifications ne se chevauchent pas, elle n\'est active que dans un seul onglet à la fois.';
+  @override
+  String get yielded_title => 'Ouvert dans un autre onglet';
+  @override
+  String get yielded_body => 'BirdBreeder est maintenant utilisé dans un autre onglet. Ici, l\'application est en pause.';
+  @override
+  String get use_here => 'Utiliser ici';
+}
+
 // Path: finances.categories
 class _TranslationsFinancesCategoriesFr extends TranslationsFinancesCategoriesDe {
   _TranslationsFinancesCategoriesFr._(TranslationsFr root)
@@ -2149,6 +2175,30 @@ class _TranslationsAccountOnlineFr extends TranslationsAccountOnlineDe {
   late final _TranslationsAccountOnlinePlanFr plan = _TranslationsAccountOnlinePlanFr._(_root);
   @override
   late final _TranslationsAccountOnlineDuplicatesFr duplicates = _TranslationsAccountOnlineDuplicatesFr._(_root);
+}
+
+// Path: account.browser_data
+class _TranslationsAccountBrowserDataFr extends TranslationsAccountBrowserDataDe {
+  _TranslationsAccountBrowserDataFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get section => 'Ce navigateur';
+  @override
+  String get title => 'Réinitialiser les données locales';
+  @override
+  String get subtitle => 'Supprime les données, les photos et les réglages de ce navigateur';
+  @override
+  String get confirm_title => 'Réinitialiser les données locales ?';
+  @override
+  String get confirm_body =>
+      'Toutes les données, photos et réglages de ce navigateur seront supprimés et vous serez déconnecté. Ce qui est synchronisé avec votre compte reste sur le serveur et revient après la connexion. Les modifications non synchronisées seront perdues : téléchargez d\'abord une sauvegarde.';
+  @override
+  String get confirm_action => 'Réinitialiser';
 }
 
 // Path: backup.external

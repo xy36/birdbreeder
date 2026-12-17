@@ -309,6 +309,14 @@
                     "color": "Couleur"
                 }
             }
+        },
+        "browser_data": {
+            "section": "Ce navigateur",
+            "title": "Réinitialiser les données locales",
+            "subtitle": "Supprime les données, les photos et les réglages de ce navigateur",
+            "confirm_title": "Réinitialiser les données locales ?",
+            "confirm_body": "Toutes les données, photos et réglages de ce navigateur seront supprimés et vous serez déconnecté. Ce qui est synchronisé avec votre compte reste sur le serveur et revient après la connexion. Les modifications non synchronisées seront perdues : téléchargez d'abord une sauvegarde.",
+            "confirm_action": "Réinitialiser"
         }
     },
     "backup": {
@@ -2043,5 +2051,12 @@
     "web_update": {
         "available": "Une nouvelle version est disponible.",
         "reload": "Recharger"
+    },
+    "web_tabs": {
+        "in_use_title": "BirdBreeder est déjà ouvert",
+        "in_use_body": "L'application est déjà ouverte dans un autre onglet ou une autre fenêtre. Pour que les modifications ne se chevauchent pas, elle n'est active que dans un seul onglet à la fois.",
+        "yielded_title": "Ouvert dans un autre onglet",
+        "yielded_body": "BirdBreeder est maintenant utilisé dans un autre onglet. Ici, l'application est en pause.",
+        "use_here": "Utiliser ici"
     }
 }
