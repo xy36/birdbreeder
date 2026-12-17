@@ -145,7 +145,11 @@ Web und Tablet; auf dem Smartphone nur, wo es sinnvoll ist.
 - **Abmelden** löscht die lokale Datenbank und den Bild-Cache im Browser
   (B-18).
 - **Installierbar als PWA:** Manifest, Icons, Service Worker cacht nur das
-  App-Gerüst, die Daten liegen in OPFS.
+  App-Gerüst, die Daten liegen in OPFS. Umgesetzt als eigenes `web/sw.js`
+  (Flutters eigener Worker ist veraltet und meldet sich nur noch ab): Netz
+  zuerst, Kopie nur ohne Netz, `version.json` nie aus der Kopie. So kommt
+  eine neue Auslieferung wie bisher sofort an, und offline startet die
+  zuletzt geladene Version.
 - **Layout:** baut auf dem Tablet-Layout auf (Master-Detail). Ab 1200 px
   dreispaltig (Navigation, Liste, Detail). Tastaturkürzel für Suche und Neu.
 - **Unterstützte Browser:** die jeweils letzten 2 Versionen von Chrome, Edge,
