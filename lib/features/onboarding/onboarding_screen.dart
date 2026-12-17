@@ -2,6 +2,7 @@ import 'package:awesome_extensions/awesome_extensions.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/features/account/online/online_sign_in_page.dart';
 import 'package:birdbreeder/features/account/widgets/restore_sheet.dart';
+import 'package:birdbreeder/features/backup/browser_restore.dart';
 import 'package:birdbreeder/features/backup/cubit/backup_list_cubit.dart';
 import 'package:birdbreeder/features/backup/cubit/backup_list_listener.dart';
 import 'package:birdbreeder/features/sync/link_sync_page.dart';
@@ -79,6 +80,7 @@ class _OnboardingFormState extends State<_OnboardingForm> {
   /// when the restore came from a cloud snapshot.
   Future<void> _restoreBackup() async {
     if (_saving) return;
+    if (AppPlatform.isWeb) return pickAndRestoreInBrowser(context);
     await RestoreSheet.show(
       context,
       context.read<BackupListCubit>(),
@@ -144,9 +146,6 @@ class _OnboardingFormState extends State<_OnboardingForm> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final tr = context.tr.onboarding;
-    // The browser keeps no backup files, so restoring one is native only.
-    final canRestore = !AppPlatform.isWeb;
-    final canSignIn = s1.isRegistered<SyncLinker>();
 
     return Scaffold(
       body: SafeArea(
@@ -224,31 +223,27 @@ class _OnboardingFormState extends State<_OnboardingForm> {
                         : const Icon(AppIcons.accept),
                     label: Text(tr.save),
                   ),
-                  if (canRestore || canSignIn) ...[
-                    const SizedBox(height: 24),
-                    Row(
-                      children: [
-                        const Expanded(child: Divider()),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          child: Text(
-                            tr.or,
-                            style: theme.textTheme.bodySmall,
-                          ),
+                  const SizedBox(height: 24),
+                  Row(
+                    children: [
+                      const Expanded(child: Divider()),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Text(
+                          tr.or,
+                          style: theme.textTheme.bodySmall,
                         ),
-                        const Expanded(child: Divider()),
-                      ],
-                    ),
-                  ],
-                  if (canRestore) ...[
-                    const SizedBox(height: 24),
-                    OutlinedButton.icon(
-                      onPressed: _saving ? null : _restoreBackup,
-                      icon: const Icon(AppIcons.restore),
-                      label: Text(tr.restore_backup),
-                    ),
-                  ],
-                  if (canSignIn) ...[
+                      ),
+                      const Expanded(child: Divider()),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+                  OutlinedButton.icon(
+                    onPressed: _saving ? null : _restoreBackup,
+                    icon: const Icon(AppIcons.restore),
+                    label: Text(tr.restore_backup),
+                  ),
+                  if (s1.isRegistered<SyncLinker>()) ...[
                     const SizedBox(height: 12),
                     OutlinedButton.icon(
                       onPressed: _saving ? null : _signInWithAccount,

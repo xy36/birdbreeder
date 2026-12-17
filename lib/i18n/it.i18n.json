@@ -443,6 +443,10 @@
                 "unavailable_icloud": "Non connesso a iCloud",
                 "unavailable_folder": "Nessun accesso alla cartella cloud. Scegline un'altra."
             }
+        },
+        "browser": {
+            "download": "Scarica backup",
+            "download_hint": "Salva i tuoi dati come file nei download. Nel browser le foto non sono incluse."
         }
     },
     "breedings": {

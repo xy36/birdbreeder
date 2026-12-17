@@ -337,6 +337,9 @@ class _TranslationsBackupEs extends TranslationsBackupDe {
   @override
   late final _TranslationsBackupCloudEs cloud =
       _TranslationsBackupCloudEs._(_root);
+  @override
+  late final _TranslationsBackupBrowserEs browser =
+      _TranslationsBackupBrowserEs._(_root);
 }
 
 // Path: breedings
@@ -2646,6 +2649,22 @@ class _TranslationsBackupCloudEs extends TranslationsBackupCloudDe {
   @override
   late final _TranslationsBackupCloudEventsEs events =
       _TranslationsBackupCloudEventsEs._(_root);
+}
+
+// Path: backup.browser
+class _TranslationsBackupBrowserEs extends TranslationsBackupBrowserDe {
+  _TranslationsBackupBrowserEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get download => 'Descargar copia de seguridad';
+  @override
+  String get download_hint =>
+      'Guarda tus datos como archivo en tus descargas. En el navegador no se incluyen las fotos.';
 }
 
 // Path: colors.stats

@@ -443,6 +443,10 @@
                 "unavailable_icloud": "Nicht bei iCloud angemeldet",
                 "unavailable_folder": "Kein Zugriff auf den Cloud-Ordner. Bitte neu wählen."
             }
+        },
+        "browser": {
+            "download": "Backup herunterladen",
+            "download_hint": "Speichert deine Daten als Datei in deinen Downloads. Fotos sind im Browser nicht enthalten."
         }
     },
     "breedings": {

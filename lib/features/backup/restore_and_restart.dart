@@ -1,5 +1,6 @@
 import 'dart:developer' as developer;
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:birdbreeder/app.dart';
 import 'package:birdbreeder/i18n/strings.g.dart';
@@ -7,6 +8,8 @@ import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
 import 'package:birdbreeder/services/database/app_database.dart';
 import 'package:birdbreeder/services/injection.dart';
+import 'package:birdbreeder/services/platform/database/database_file.dart';
+import 'package:birdbreeder/services/platform/reload/page_reload.dart';
 import 'package:birdbreeder/services/snackbar_service.dart';
 import 'package:flutter/widgets.dart';
 
@@ -57,6 +60,31 @@ Future<void> restoreAndRestart(File file) async {
       (_) => s1.get<SnackbarService>().showError(message),
     );
   }
+}
+
+/// Replaces the browser's data with the backup [bytes] and reloads the page.
+///
+/// As in [restoreAndRestart], the backup is checked before the running
+/// database closes, so a wrong file throws a [FormatException] and changes
+/// nothing. After that the page reloads in any case: the app cannot go on
+/// with a closed database, and the reload opens whatever is stored.
+Future<void> restoreInBrowser(List<int> bytes) async {
+  final database = Uint8List.fromList(BackupService.databaseOf(bytes));
+  if (s1.isRegistered<AppDatabase>()) {
+    await s1.get<AppDatabase>().close();
+  }
+  try {
+    await replaceDatabaseFile(database);
+  } on Object catch (e, st) {
+    developer.log(
+      'Browser restore failed after the database was closed',
+      name: 'backup',
+      level: 1000,
+      error: e,
+      stackTrace: st,
+    );
+  }
+  reloadPage();
 }
 
 /// The part of a restore error worth showing: a rejected file explains itself

@@ -458,6 +458,39 @@ class BackupService {
     _decodeBackup(await source.readAsBytes());
   }
 
+  /// The name of a new backup file, e.g. `birdbreeder-<timestamp>.bbb.zip`.
+  static String bundleFileName(DateTime at) =>
+      '$_filePrefix${_timestamp(at)}$_bundleExt';
+
+  /// A bundle of the SQLite file [database] without photos, for the browser.
+  ///
+  /// The browser keeps no photo files. The manifest lists the referenced
+  /// photos as external, as a snapshot does: a device restoring the bundle
+  /// gets them from its own store, the cloud folder or the sync.
+  static Future<Uint8List> bundleBytes(List<int> database) async {
+    final hashes = (await ImageReferenceResolver.referencedHashes()).toList();
+    final manifest = BackupManifest(
+      format: currentFormatVersion,
+      createdAt: DateTime.now().toUtc(),
+      hasImages: hashes.isNotEmpty,
+      imageHashes: hashes,
+      imageMode: hashes.isEmpty ? ImageMode.none : ImageMode.external,
+      schemaVersion: AppDatabase.latestSchemaVersion,
+    );
+    final manifestBytes = utf8.encode(jsonEncode(manifest.toJson()));
+    final archive = Archive()
+      ..addFile(
+        ArchiveFile(_manifestEntry, manifestBytes.length, manifestBytes),
+      )
+      ..addFile(ArchiveFile(_dbEntry, database.length, database));
+    return Uint8List.fromList(ZipEncoder().encode(archive)!);
+  }
+
+  /// The SQLite file inside the backup [bytes].
+  ///
+  /// Throws a [FormatException] for every backup [validateBackup] rejects.
+  static List<int> databaseOf(List<int> bytes) => _decodeBackup(bytes).database;
+
   /// The database bytes of a backup, plus the archive and manifest of a
   /// bundle (null for a legacy raw SQLite file).
   ///
