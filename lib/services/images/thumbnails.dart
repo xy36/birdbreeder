@@ -56,7 +56,7 @@ abstract final class Thumbnails {
   /// Returns whether a preview exists afterwards. Decoding runs on a
   /// background isolate so the UI keeps scrolling.
   static Future<bool> ensure(String hash) async {
-    if (await ImageStore.thumbnail(hash) != null) return true;
+    if (await ImageStore.hasThumbnail(hash)) return true;
     final original = await ImageStore.readBytes(hash);
     if (original == null) return false;
     final preview = await compute(create, original);
@@ -74,7 +74,7 @@ abstract final class Thumbnails {
     var made = 0;
     for (final hash in hashes) {
       try {
-        if (await ImageStore.thumbnail(hash) != null) continue;
+        if (await ImageStore.hasThumbnail(hash)) continue;
         if (await ensure(hash)) made++;
       } on Object catch (error, stackTrace) {
         developer.log(

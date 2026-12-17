@@ -88,8 +88,8 @@ void main() {
       final broken = await ImageStore.put(Uint8List.fromList([1, 2, 3]));
 
       expect(await Thumbnails.backfill([photo, broken, 'missing']), 1);
-      expect(await ImageStore.thumbnail(photo), isNotNull);
-      expect(await ImageStore.thumbnail(broken), isNull);
+      expect(await ImageStore.hasThumbnail(photo), isTrue);
+      expect(await ImageStore.hasThumbnail(broken), isFalse);
       expect(await Thumbnails.backfill([photo]), 0);
     });
 
@@ -106,11 +106,11 @@ void main() {
       await Thumbnails.backfill([kept, orphan]);
 
       await ImageStore.gc({kept}, grace: Duration.zero);
-      expect(await ImageStore.thumbnail(kept), isNotNull);
-      expect(await ImageStore.thumbnail(orphan), isNull);
+      expect(await ImageStore.hasThumbnail(kept), isTrue);
+      expect(await ImageStore.hasThumbnail(orphan), isFalse);
 
       await ImageStore.delete(kept);
-      expect(await ImageStore.thumbnail(kept), isNull);
+      expect(await ImageStore.hasThumbnail(kept), isFalse);
     });
   });
 }

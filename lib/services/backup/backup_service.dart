@@ -462,11 +462,12 @@ class BackupService {
   static String bundleFileName(DateTime at) =>
       '$_filePrefix${_timestamp(at)}$_bundleExt';
 
-  /// A bundle of the SQLite file [database] without photos, for the browser.
+  /// A bundle of the SQLite file [database] with its photos, for the browser.
   ///
-  /// The browser keeps no photo files. The manifest lists the referenced
-  /// photos as external, as a snapshot does: a device restoring the bundle
-  /// gets them from its own store, the cloud folder or the sync.
+  /// The browser has no snapshots or cloud folder to keep photos beside the
+  /// file, so the downloaded backup carries them, like an export does. A
+  /// referenced photo that is not in this browser, such as a synced one of
+  /// which only the preview came down yet, stays listed and is left out.
   static Future<Uint8List> bundleBytes(List<int> database) async {
     final hashes = (await ImageReferenceResolver.referencedHashes()).toList();
     final manifest = BackupManifest(
@@ -474,7 +475,7 @@ class BackupService {
       createdAt: DateTime.now().toUtc(),
       hasImages: hashes.isNotEmpty,
       imageHashes: hashes,
-      imageMode: hashes.isEmpty ? ImageMode.none : ImageMode.external,
+      imageMode: hashes.isEmpty ? ImageMode.none : ImageMode.embedded,
       schemaVersion: AppDatabase.latestSchemaVersion,
     );
     final manifestBytes = utf8.encode(jsonEncode(manifest.toJson()));
@@ -483,7 +484,25 @@ class BackupService {
         ArchiveFile(_manifestEntry, manifestBytes.length, manifestBytes),
       )
       ..addFile(ArchiveFile(_dbEntry, database.length, database));
+    for (final hash in hashes) {
+      final blob = await ImageStore.readBytes(hash);
+      if (blob != null) {
+        archive.addFile(
+          ArchiveFile('$_imagesEntryPrefix$hash', blob.length, blob),
+        );
+      }
+    }
     return Uint8List.fromList(ZipEncoder().encode(archive)!);
+  }
+
+  /// Puts the photos carried in the backup [bytes] into the image store.
+  ///
+  /// For the browser, which restores from bytes instead of a file. Does
+  /// nothing for a backup without embedded photos.
+  static Future<void> restoreImagesOf(List<int> bytes) async {
+    final (:database, :archive, :manifest) = _decodeBackup(bytes);
+    if (archive == null || manifest == null) return;
+    await _restoreImagesIfAny(archive, manifest);
   }
 
   /// The SQLite file inside the backup [bytes].

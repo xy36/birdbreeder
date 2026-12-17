@@ -5,16 +5,21 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/database/app_database.dart';
+import 'package:birdbreeder/services/images/image_store.dart';
+import 'package:birdbreeder/services/images/storage/blob_storage.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../fixtures/memory_blob_storage.dart';
 
 /// The web app builds its backup from the database bytes; the result must be
 /// a bundle every app version restores.
 void main() {
   late Directory dir;
   late AppDatabase db;
+  late BlobStorage storage;
 
   setUp(() async {
     dir = await Directory.systemTemp.createTemp('browser-bundle');
@@ -22,8 +27,11 @@ void main() {
       NativeDatabase(File('${dir.path}/live.sqlite')),
     );
     s1.registerSingleton<AppDatabase>(db);
+    storage = ImageStore.storage;
+    ImageStore.storage = MemoryBlobStorage();
   });
   tearDown(() async {
+    ImageStore.storage = storage;
     await db.close();
     await s1.reset();
     await dir.delete(recursive: true);
@@ -58,23 +66,30 @@ void main() {
     );
   });
 
-  test('photos are listed as external, not embedded', () async {
+  test('photos in this browser travel inside the bundle', () async {
+    final photo = Uint8List.fromList('logo'.codeUnits);
+    final hash = await ImageStore.put(photo);
     await db.customInsert(
       'INSERT INTO pdf_header_profiles (id, name, logo_hash, created, updated) '
-      "VALUES ('p1', 'Kopf', 'abc', 0, 0)",
+      "VALUES ('p1', 'Kopf', '$hash', 0, 0), ('p2', 'Alt', 'gone', 0, 0)",
     );
 
     final bundle = await BackupService.bundleBytes(await liveDatabase());
 
-    expect(manifestOf(bundle)['imageMode'], 'external');
-    expect(manifestOf(bundle)['imageHashes'], ['abc']);
+    expect(manifestOf(bundle)['imageMode'], 'embedded');
+    expect(manifestOf(bundle)['imageHashes'], unorderedEquals([hash, 'gone']));
     expect(
       ZipDecoder()
           .decodeBytes(bundle)
           .files
-          .where((f) => f.name.startsWith('images/')),
-      isEmpty,
+          .where((f) => f.name.startsWith('images/'))
+          .map((f) => f.name),
+      ['images/$hash'],
     );
+
+    ImageStore.storage = MemoryBlobStorage();
+    await BackupService.restoreImagesOf(bundle);
+    expect(await ImageStore.readBytes(hash), photo);
   });
 
   test('a file that is no backup is refused', () {

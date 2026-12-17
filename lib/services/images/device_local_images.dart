@@ -15,12 +15,11 @@ class DeviceLocalImages implements LocalImages {
   @override
   Future<Uint8List?> preview(String hash) async {
     if (!await Thumbnails.ensure(hash)) return null;
-    return (await ImageStore.thumbnail(hash))?.readAsBytes();
+    return ImageStore.readThumbnail(hash);
   }
 
   @override
-  Future<bool> hasPreview(String hash) async =>
-      await ImageStore.thumbnail(hash) != null;
+  Future<bool> hasPreview(String hash) => ImageStore.hasThumbnail(hash);
 
   @override
   Future<bool> putOriginal(String hash, Uint8List bytes) async {

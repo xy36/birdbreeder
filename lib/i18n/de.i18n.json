@@ -446,7 +446,7 @@
         },
         "browser": {
             "download": "Backup herunterladen",
-            "download_hint": "Speichert deine Daten als Datei in deinen Downloads. Fotos sind im Browser nicht enthalten."
+            "download_hint": "Speichert deine Daten samt Fotos als Datei in deinen Downloads."
         }
     },
     "breedings": {

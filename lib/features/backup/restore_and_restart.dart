@@ -70,6 +70,9 @@ Future<void> restoreAndRestart(File file) async {
 /// with a closed database, and the reload opens whatever is stored.
 Future<void> restoreInBrowser(List<int> bytes) async {
   final database = Uint8List.fromList(BackupService.databaseOf(bytes));
+  // Photos first: should the database step fail, unused ones are cleaned up
+  // on a later start, while a restored database never lacks its photos.
+  await BackupService.restoreImagesOf(bytes);
   if (s1.isRegistered<AppDatabase>()) {
     await s1.get<AppDatabase>().close();
   }

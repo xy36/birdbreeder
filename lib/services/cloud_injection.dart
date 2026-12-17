@@ -118,7 +118,7 @@ Future<void> registerCloud(
             // Records first: a merged or trashed bird changes which photos
             // the photo sync moves.
             await locator<SyncCleanup>().run();
-            if (!kIsWeb) await _syncPhotos(locator, client, engine);
+            await _syncPhotos(locator, client, engine);
           },
           reload: (userId) => locator<SyncLinker>().reload(userId),
           onGone: () => locator<SyncLinker>().detach(),

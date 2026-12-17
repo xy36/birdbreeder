@@ -446,7 +446,7 @@
         },
         "browser": {
             "download": "Descargar copia de seguridad",
-            "download_hint": "Guarda tus datos como archivo en tus descargas. En el navegador no se incluyen las fotos."
+            "download_hint": "Guarda tus datos, fotos incluidas, como archivo en tus descargas."
         }
     },
     "breedings": {

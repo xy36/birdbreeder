@@ -167,10 +167,10 @@ String _fileStem(Bird bird, DateTime now) {
   );
 }
 
-/// Photo bytes from the image store; photos are missing on the web.
+/// Photo bytes from the image store, or null if the photo is not here.
 Future<List<int>?> _original(String hash) async {
   try {
-    return await (await ImageStore.get(hash))?.readAsBytes();
+    return await ImageStore.readBytes(hash);
   } on Object {
     return null;
   }
@@ -178,7 +178,7 @@ Future<List<int>?> _original(String hash) async {
 
 Future<List<int>?> _thumbnail(String hash) async {
   try {
-    return await (await ImageStore.thumbnail(hash))?.readAsBytes();
+    return await ImageStore.readThumbnail(hash);
   } on Object {
     return null;
   }

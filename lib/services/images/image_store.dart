@@ -1,63 +1,45 @@
 import 'dart:io';
-import 'dart:typed_data';
 
+import 'package:birdbreeder/services/images/storage/blob_storage.dart';
 import 'package:crypto/crypto.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
+import 'package:flutter/foundation.dart';
 
 /// Content-addressed store for local image blobs.
 ///
-/// Images are written to `<docs>/images/<sha256>` — the filename **is** the
-/// SHA-256 of the raw bytes, so identical images collapse onto the same file
-/// (natural deduplication) and are never stored twice. The database only ever
-/// keeps the hash string (plus an extension in a separate column), never the
-/// bytes, which keeps DB snapshots small.
+/// Every blob is stored under the SHA-256 of its bytes, so identical images
+/// collapse onto one entry (natural deduplication) and are never stored twice.
+/// The database only ever keeps the hash string (plus an extension in a
+/// separate column), never the bytes, which keeps DB snapshots small.
+///
+/// The apps keep the blobs as files in `<docs>/images/<sha256>`, the browser
+/// keeps them in IndexedDB; see [BlobStorage].
 ///
 /// Bird photos are written here by `addBirdImage` (via `BirdImagePicker`);
 /// the backup system uploads/restores the blobs by hash and [gc] reclaims
 /// unreferenced ones on startup.
 ///
-/// Small previews for lists live in `<docs>/images/thumbs/<sha256>`, named
-/// after the **original's** hash, so finding one needs no database column and
-/// a sync can address it by the same hash (B-22). Previews can always be
-/// rebuilt from the original, so backups leave them out.
+/// Small previews for lists are stored under the **original's** hash, so
+/// finding one needs no database column and a sync can address it by the same
+/// hash (B-22). Previews can always be rebuilt from the original, so backups
+/// leave them out.
 class ImageStore {
-  static const _dirName = 'images';
-  static const _thumbnailDirName = 'thumbs';
+  /// Where the blobs are kept; tests swap in their own.
+  @visibleForTesting
+  static BlobStorage storage = createBlobStorage();
 
-  static Future<Directory> _imagesDir() async {
-    final docs = await getApplicationDocumentsDirectory();
-    final dir = Directory(p.join(docs.path, _dirName));
-    if (!dir.existsSync()) {
-      await dir.create(recursive: true);
-    }
-    return dir;
-  }
-
-  static Future<File> _fileFor(String hash) async {
-    final dir = await _imagesDir();
-    return File(p.join(dir.path, hash));
-  }
-
-  static Future<File> _thumbnailFileFor(String hash) async {
-    final dir = Directory(p.join((await _imagesDir()).path, _thumbnailDirName));
-    if (!dir.existsSync()) {
-      await dir.create(recursive: true);
-    }
-    return File(p.join(dir.path, hash));
-  }
+  static BlobStorage get _storage => storage;
 
   /// Stores [bytes] as the preview of the original with [hash].
-  static Future<void> putThumbnail(String hash, Uint8List bytes) async {
-    final file = await _thumbnailFileFor(hash);
-    await file.writeAsBytes(bytes, flush: true);
-  }
+  static Future<void> putThumbnail(String hash, Uint8List bytes) =>
+      _storage.write(BlobKind.thumbnail, hash, bytes);
 
   /// The preview of the original with [hash], or null if none was made yet.
-  static Future<File?> thumbnail(String hash) async {
-    final file = await _thumbnailFileFor(hash);
-    return file.existsSync() ? file : null;
-  }
+  static Future<Uint8List?> readThumbnail(String hash) =>
+      _storage.read(BlobKind.thumbnail, hash);
+
+  /// Whether a preview of the original with [hash] exists.
+  static Future<bool> hasThumbnail(String hash) =>
+      _storage.exists(BlobKind.thumbnail, hash);
 
   /// The SHA-256 of [bytes] as a lowercase hex string.
   static String hashBytes(Uint8List bytes) => sha256.convert(bytes).toString();
@@ -69,49 +51,34 @@ class ImageStore {
   /// no-op.
   static Future<String> put(Uint8List bytes) async {
     final hash = hashBytes(bytes);
-    final file = await _fileFor(hash);
-    if (!file.existsSync()) {
-      await file.writeAsBytes(bytes, flush: true);
+    if (!await exists(hash)) {
+      await _storage.write(BlobKind.original, hash, bytes);
     }
     return hash;
   }
 
-  /// Returns the blob for [hash], or null if it is not stored locally.
-  static Future<File?> get(String hash) async {
-    final file = await _fileFor(hash);
-    return file.existsSync() ? file : null;
-  }
+  /// The file of the blob for [hash], or null if it is not stored locally.
+  ///
+  /// Only the file-based backups of the apps need this; it is always null in
+  /// the browser. Everything else uses [readBytes].
+  static Future<File?> get(String hash) => _storage.file(hash);
 
   /// The bytes of the blob for [hash], or null if it is not stored locally.
-  ///
-  /// Prefer this over [get] outside the backup: bytes work on every
-  /// platform, a [File] only natively.
-  static Future<Uint8List?> readBytes(String hash) async {
-    final file = await get(hash);
-    return file?.readAsBytes();
-  }
+  static Future<Uint8List?> readBytes(String hash) =>
+      _storage.read(BlobKind.original, hash);
 
-  static Future<bool> exists(String hash) async {
-    final file = await _fileFor(hash);
-    return file.existsSync();
-  }
+  /// Whether the blob for [hash] is stored locally.
+  static Future<bool> exists(String hash) =>
+      _storage.exists(BlobKind.original, hash);
 
   /// The hashes of all locally stored blobs.
-  static Future<Set<String>> list() async {
-    final dir = await _imagesDir();
-    return dir
-        .listSync()
-        .whereType<File>()
-        .map((f) => p.basename(f.path))
-        .toSet();
-  }
+  static Future<Set<String>> list() async =>
+      (await _storage.list(BlobKind.original)).keys.toSet();
 
   /// Deletes the blob for [hash] and its preview.
   static Future<void> delete(String hash) async {
-    for (final file in [await _fileFor(hash), await _thumbnailFileFor(hash)]) {
-      if (file.existsSync()) {
-        await file.delete();
-      }
+    for (final kind in BlobKind.values) {
+      await _storage.delete(kind, hash);
     }
   }
 
@@ -124,26 +91,21 @@ class ImageStore {
     Set<String> referenced, {
     Duration grace = const Duration(hours: 24),
   }) async {
-    final dir = await _imagesDir();
     final now = DateTime.now();
     var deleted = 0;
-    for (final file in dir.listSync().whereType<File>()) {
-      final hash = p.basename(file.path);
+    final originals = await _storage.list(BlobKind.original);
+    for (final MapEntry(key: hash, value: written) in originals.entries) {
       if (referenced.contains(hash)) continue;
-      if (now.difference(file.lastModifiedSync()) < grace) continue;
-      await file.delete();
+      if (now.difference(written) < grace) continue;
+      await _storage.delete(BlobKind.original, hash);
       deleted++;
     }
     // A preview goes with its original; it is not counted, being derived.
     // A synced device may hold only the preview of a referenced photo and
     // fetch the original when it is opened (B-22), so that one stays.
-    final thumbnails = Directory(p.join(dir.path, _thumbnailDirName));
-    if (thumbnails.existsSync()) {
-      for (final file in thumbnails.listSync().whereType<File>()) {
-        final hash = p.basename(file.path);
-        if (referenced.contains(hash) || await exists(hash)) continue;
-        await file.delete();
-      }
+    for (final hash in (await _storage.list(BlobKind.thumbnail)).keys) {
+      if (referenced.contains(hash) || await exists(hash)) continue;
+      await _storage.delete(BlobKind.thumbnail, hash);
     }
     return deleted;
   }

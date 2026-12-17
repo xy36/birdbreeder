@@ -446,7 +446,7 @@
         },
         "browser": {
             "download": "Back-up downloaden",
-            "download_hint": "Slaat je gegevens op als bestand in je downloads. In de browser zijn foto's niet inbegrepen."
+            "download_hint": "Slaat je gegevens inclusief foto's op als bestand in je downloads."
         }
     },
     "breedings": {
