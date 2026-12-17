@@ -1,3 +1,4 @@
+import 'dart:developer' as developer;
 import 'dart:typed_data';
 
 import 'package:auto_route/auto_route.dart';
@@ -13,6 +14,8 @@ import 'package:birdbreeder/models/pdf_header/entity/pdf_header_profile.dart';
 import 'package:birdbreeder/services/images/bird_image_picker.dart';
 import 'package:birdbreeder/services/images/image_store.dart';
 import 'package:birdbreeder/services/injection.dart';
+import 'package:birdbreeder/services/platform/app_platform.dart';
+import 'package:birdbreeder/services/platform/files/browser_tab.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:pdf/pdf.dart';
@@ -335,6 +338,9 @@ class _PreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The embedded preview renders through pdf.js from a public CDN and
+    // `eval`, both of which the web app's content policy forbids.
+    if (AppPlatform.isWeb) return _BrowserPreview(builder: builder);
     return SizedBox(
       height: 260,
       child: PdfPreview(
@@ -349,6 +355,63 @@ class _PreviewCard extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// The preview in the browser: the sample page opens in a new tab, in the
+/// browser's own PDF viewer.
+class _BrowserPreview extends StatelessWidget {
+  const _BrowserPreview({required this.builder});
+
+  final Future<Uint8List> Function(PdfPageFormat format) builder;
+
+  @override
+  Widget build(BuildContext context) {
+    final tr = context.tr.export.header;
+    final scheme = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            Text(
+              tr.preview_browser_hint,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              icon: const Icon(AppIcons.open, size: 18),
+              label: Text(tr.preview_open),
+              onPressed: () => _open(context),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _open(BuildContext context) async {
+    final failed = context.tr.export.header.preview_failed;
+    try {
+      await openInNewTab(
+        () => builder(PdfPageFormat.a4),
+        mimeType: 'application/pdf',
+      );
+    } on Object catch (e, st) {
+      developer.log(
+        'Header preview failed',
+        name: 'export',
+        level: 1000,
+        error: e,
+        stackTrace: st,
+      );
+      if (context.mounted) context.snackError(failed);
+    }
   }
 }
 

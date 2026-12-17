@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:birdbreeder/features/export/domain/export_format.dart';
+import 'package:birdbreeder/services/platform/app_platform.dart';
 import 'package:birdbreeder/services/platform/files/shareable_file.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -40,8 +41,17 @@ class ExportFileWriter {
       );
 
   /// Opens the platform share sheet for an already written export.
-  static Future<ShareResult> share(XFile file) =>
-      SharePlus.instance.share(ShareParams(files: [file]));
+  ///
+  /// The browser downloads the file instead: a share sheet there is missing
+  /// on most computers, and where it exists it needs a fresh tap, which an
+  /// export that took a moment to build no longer counts as.
+  static Future<ShareResult> share(XFile file) async {
+    if (AppPlatform.isWeb) {
+      await file.saveTo(file.name);
+      return const ShareResult('', ShareResultStatus.success);
+    }
+    return SharePlus.instance.share(ShareParams(files: [file]));
+  }
 
   /// Whether [result] means the export actually left the app.
   ///

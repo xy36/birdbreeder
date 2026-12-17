@@ -1539,7 +1539,10 @@
             "placeholders_hint": "Appuyez sur un espace réservé pour l'insérer",
             "preview_title": "Aperçu",
             "preview_list": "Inventaire",
-            "preview_filter": "Espèce : Perruche ondulée"
+            "preview_filter": "Espèce : Perruche ondulée",
+            "preview_browser_hint": "L'aperçu s'ouvre au format PDF dans un nouvel onglet.",
+            "preview_open": "Ouvrir l'aperçu",
+            "preview_failed": "Impossible de créer l'aperçu."
         },
         "profile_label": "En-tête",
         "summary": {

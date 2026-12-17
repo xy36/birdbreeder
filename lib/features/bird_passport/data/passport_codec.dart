@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:birdbreeder/features/bird_passport/domain/bird_passport.dart';
+import 'package:birdbreeder/shared/utils/zip_reader.dart';
 import 'package:crypto/crypto.dart';
 
 /// Why a file could not be read as a passport.
@@ -105,7 +106,7 @@ abstract final class PassportCodec {
 
   static Archive _archive(List<int> bytes) {
     try {
-      return ZipDecoder().decodeBytes(bytes);
+      return decodeZip(bytes);
     } on Object catch (e) {
       throw PassportFormatException(PassportProblem.notAPassport, '$e');
     }

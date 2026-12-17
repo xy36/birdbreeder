@@ -1539,7 +1539,10 @@
             "placeholders_hint": "Tik op een tijdelijke aanduiding om hem in te voegen",
             "preview_title": "Voorbeeld",
             "preview_list": "Bestandslijst",
-            "preview_filter": "Soort: Grasparkiet"
+            "preview_filter": "Soort: Grasparkiet",
+            "preview_browser_hint": "Het voorbeeld opent als pdf in een nieuw tabblad.",
+            "preview_open": "Voorbeeld openen",
+            "preview_failed": "Het voorbeeld kon niet worden gemaakt."
         },
         "profile_label": "Briefhoofd",
         "summary": {

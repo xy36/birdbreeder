@@ -4137,6 +4137,12 @@ class _TranslationsExportHeaderIt extends TranslationsExportHeaderDe {
   String get preview_list => 'Inventario';
   @override
   String get preview_filter => 'Specie: Pappagallino ondulato';
+  @override
+  String get preview_browser_hint => 'L\'anteprima si apre come PDF in una nuova scheda.';
+  @override
+  String get preview_open => 'Apri anteprima';
+  @override
+  String get preview_failed => 'Impossibile creare l\'anteprima.';
 }
 
 // Path: export.summary

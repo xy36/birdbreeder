@@ -11,6 +11,7 @@ import 'package:birdbreeder/services/images/image_reference_resolver.dart';
 import 'package:birdbreeder/services/images/image_store.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/logging_service.dart';
+import 'package:birdbreeder/shared/utils/zip_reader.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -560,7 +561,7 @@ class BackupService {
 
     final Archive archive;
     try {
-      archive = ZipDecoder().decodeBytes(bytes);
+      archive = decodeZip(bytes);
     } on Object catch (e, st) {
       developer.log(
         'Backup archive could not be decoded',
@@ -639,7 +640,7 @@ class BackupService {
   static Future<BackupManifest?> readManifest(File bundle) async {
     final bytes = await bundle.readAsBytes();
     if (!_isZipBytes(bytes)) return null;
-    return _readManifest(ZipDecoder().decodeBytes(bytes));
+    return _readManifest(decodeZip(bytes));
   }
 
   /// Image hashes referenced by the local snapshots that are still kept.

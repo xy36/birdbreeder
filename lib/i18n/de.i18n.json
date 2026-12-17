@@ -1539,7 +1539,10 @@
             "placeholders_hint": "Platzhalter antippen zum Einfügen",
             "preview_title": "Vorschau",
             "preview_list": "Bestandsliste",
-            "preview_filter": "Art: Wellensittich"
+            "preview_filter": "Art: Wellensittich",
+            "preview_browser_hint": "Die Vorschau öffnet sich als PDF in einem neuen Tab.",
+            "preview_open": "Vorschau öffnen",
+            "preview_failed": "Vorschau konnte nicht erstellt werden."
         },
         "profile_label": "Briefkopf",
         "summary": {

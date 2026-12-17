@@ -4605,6 +4605,15 @@ class TranslationsExportHeaderDe {
 
   /// de: 'Art: Wellensittich'
   String get preview_filter => 'Art: Wellensittich';
+
+  /// de: 'Die Vorschau öffnet sich als PDF in einem neuen Tab.'
+  String get preview_browser_hint => 'Die Vorschau öffnet sich als PDF in einem neuen Tab.';
+
+  /// de: 'Vorschau öffnen'
+  String get preview_open => 'Vorschau öffnen';
+
+  /// de: 'Vorschau konnte nicht erstellt werden.'
+  String get preview_failed => 'Vorschau konnte nicht erstellt werden.';
 }
 
 // Path: export.summary

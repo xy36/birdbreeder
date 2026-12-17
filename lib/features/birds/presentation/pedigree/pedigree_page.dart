@@ -6,6 +6,7 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/birds_extension.dart';
 import 'package:birdbreeder/core/genetics/inbreeding_calculator.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
+import 'package:birdbreeder/features/export/data/export_file_writer.dart';
 import 'package:birdbreeder/models/bird/bird_filter.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
@@ -19,7 +20,6 @@ import 'package:birdbreeder/shared/widgets/inbreeding_details_sheet.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:flutter/rendering.dart';
-import 'package:share_plus/share_plus.dart';
 
 /// Ancestor pedigree ("Stammbaum") of a focal bird.
 ///
@@ -328,7 +328,8 @@ class _PedigreeStats {
   bool get hasInbreeding => inbreeding.hasInbreeding;
 }
 
-/// Captures the tree behind [repaintKey] as a PNG and opens the share sheet.
+/// Captures the tree behind [repaintKey] as a PNG and shares it, or
+/// downloads it in the browser.
 Future<void> _shareTree(
   BuildContext context,
   GlobalKey repaintKey,
@@ -345,7 +346,7 @@ Future<void> _shareTree(
     name: '$filename.png',
     mimeType: 'image/png',
   );
-  await SharePlus.instance.share(ShareParams(files: [file]));
+  await ExportFileWriter.share(file);
 }
 
 class _StatsStrip extends StatelessWidget {

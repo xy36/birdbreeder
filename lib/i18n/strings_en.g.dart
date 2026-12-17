@@ -4133,6 +4133,12 @@ class _TranslationsExportHeaderEn extends TranslationsExportHeaderDe {
   String get preview_list => 'Stock list';
   @override
   String get preview_filter => 'Species: Budgerigar';
+  @override
+  String get preview_browser_hint => 'The preview opens as a PDF in a new tab.';
+  @override
+  String get preview_open => 'Open preview';
+  @override
+  String get preview_failed => 'Could not create the preview.';
 }
 
 // Path: export.summary

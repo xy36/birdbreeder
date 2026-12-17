@@ -1539,7 +1539,10 @@
             "placeholders_hint": "Tap a placeholder to insert it",
             "preview_title": "Preview",
             "preview_list": "Stock list",
-            "preview_filter": "Species: Budgerigar"
+            "preview_filter": "Species: Budgerigar",
+            "preview_browser_hint": "The preview opens as a PDF in a new tab.",
+            "preview_open": "Open preview",
+            "preview_failed": "Could not create the preview."
         },
         "profile_label": "Letterhead",
         "summary": {
