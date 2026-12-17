@@ -801,7 +801,9 @@
             "reset_filter": "Filter resetten"
         },
         "table": {
-            "status": "Status"
+            "status": "Status",
+            "select_all": "Alles selecteren",
+            "select_bird": "{{ring}} selecteren"
         },
         "filter": {
             "show_results(count)": "{{count}} vogels tonen",
@@ -820,6 +822,30 @@
             "months(count)": "{{count}} mnd",
             "years(count)": "{{count}} jr",
             "years_months(years, months)": "{{years}} jr {{months}} mnd"
+        },
+        "selection": {
+            "count": {
+                "one": "1 geselecteerd",
+                "other": "{{n}} geselecteerd"
+            },
+            "move_to_cage": "Naar kooi",
+            "pick_cage": "Kooi kiezen",
+            "export": "Exporteren",
+            "delete": "Verwijderen",
+            "clear": "Selectie opheffen",
+            "delete_title": {
+                "one": "1 vogel verwijderen?",
+                "other": "{{n}} vogels verwijderen?"
+            },
+            "delete_body": "De vogels gaan met hun foto's en gezondheidsgegevens naar de prullenbak en zijn daar 30 dagen te herstellen.",
+            "moved": {
+                "one": "1 vogel verplaatst",
+                "other": "{{n}} vogels verplaatst"
+            },
+            "deleted": {
+                "one": "1 vogel verwijderd",
+                "other": "{{n}} vogels verwijderd"
+            }
         }
     },
     "pedigree": {

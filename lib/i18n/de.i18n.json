@@ -801,7 +801,9 @@
             "reset_filter": "Filter zurücksetzen"
         },
         "table": {
-            "status": "Status"
+            "status": "Status",
+            "select_all": "Alle auswählen",
+            "select_bird": "{{ring}} auswählen"
         },
         "filter": {
             "show_results(count)": "{{count}} Vögel anzeigen",
@@ -820,6 +822,30 @@
             "months(count)": "{{count}} Mon.",
             "years(count)": "{{count}} J.",
             "years_months(years, months)": "{{years}} J. {{months}} Mon."
+        },
+        "selection": {
+            "count": {
+                "one": "1 ausgewählt",
+                "other": "{{n}} ausgewählt"
+            },
+            "move_to_cage": "In Käfig",
+            "pick_cage": "Käfig wählen",
+            "export": "Exportieren",
+            "delete": "Löschen",
+            "clear": "Auswahl aufheben",
+            "delete_title": {
+                "one": "1 Vogel löschen?",
+                "other": "{{n}} Vögel löschen?"
+            },
+            "delete_body": "Die Vögel kommen mit ihren Fotos und Gesundheitseinträgen in den Papierkorb und lassen sich dort 30 Tage lang wiederherstellen.",
+            "moved": {
+                "one": "1 Vogel umgesetzt",
+                "other": "{{n}} Vögel umgesetzt"
+            },
+            "deleted": {
+                "one": "1 Vogel gelöscht",
+                "other": "{{n}} Vögel gelöscht"
+            }
         }
     },
     "pedigree": {

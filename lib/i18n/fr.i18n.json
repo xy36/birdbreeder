@@ -801,7 +801,9 @@
             "reset_filter": "Réinitialiser le filtre"
         },
         "table": {
-            "status": "Statut"
+            "status": "Statut",
+            "select_all": "Tout sélectionner",
+            "select_bird": "Sélectionner {{ring}}"
         },
         "filter": {
             "show_results(count)": "Afficher {{count}} oiseaux",
@@ -820,6 +822,30 @@
             "months(count)": "{{count}} mois",
             "years(count)": "{{count}} an(s)",
             "years_months(years, months)": "{{years}} an(s) {{months}} mois"
+        },
+        "selection": {
+            "count": {
+                "one": "1 sélectionné",
+                "other": "{{n}} sélectionnés"
+            },
+            "move_to_cage": "Dans une cage",
+            "pick_cage": "Choisir une cage",
+            "export": "Exporter",
+            "delete": "Supprimer",
+            "clear": "Annuler la sélection",
+            "delete_title": {
+                "one": "Supprimer 1 oiseau ?",
+                "other": "Supprimer {{n}} oiseaux ?"
+            },
+            "delete_body": "Les oiseaux vont à la corbeille avec leurs photos et leurs fiches de santé, et peuvent y être restaurés pendant 30 jours.",
+            "moved": {
+                "one": "1 oiseau déplacé",
+                "other": "{{n}} oiseaux déplacés"
+            },
+            "deleted": {
+                "one": "1 oiseau supprimé",
+                "other": "{{n}} oiseaux supprimés"
+            }
         }
     },
     "pedigree": {

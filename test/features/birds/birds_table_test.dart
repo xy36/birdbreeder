@@ -3,6 +3,7 @@ import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _father = Bird(id: 'f', ownerId: 'me', ringNumber: 'DE-10');
@@ -14,11 +15,15 @@ const _child = Bird(
 );
 const _ancestor = Bird(id: 'a', ringNumber: 'NL-5', isExternal: true);
 
+/// The selection the table last reported.
+Set<String> _selection = {};
+
 Future<void> _pump(
   WidgetTester tester,
   List<Bird> birds, {
   ValueChanged<Bird>? onTap,
 }) {
+  _selection = {};
   tester.view
     ..physicalSize = const Size(1400, 900)
     ..devicePixelRatio = 1;
@@ -27,8 +32,17 @@ Future<void> _pump(
     TranslationProvider(
       child: MaterialApp(
         home: Scaffold(
-          body: CustomScrollView(
-            slivers: [BirdsTable(birds: birds, onTap: onTap ?? (_) {})],
+          body: StatefulBuilder(
+            builder: (context, setState) => CustomScrollView(
+              slivers: [
+                BirdsTable(
+                  birds: birds,
+                  onTap: onTap ?? (_) {},
+                  selected: _selection,
+                  onSelectionChanged: (ids) => setState(() => _selection = ids),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -82,5 +96,42 @@ void main() {
 
     await tester.tap(find.text('NL-5'));
     expect(tapped, _ancestor);
+  });
+
+  testWidgets('the header checkbox selects every row and then none',
+      (tester) async {
+    await _pump(tester, const [_father, _child, _ancestor]);
+
+    await tester.tap(find.byType(Checkbox).first);
+    await tester.pump();
+    expect(_selection, {'f', 'c', 'a'});
+
+    await tester.tap(find.byType(Checkbox).first);
+    await tester.pump();
+    expect(_selection, isEmpty);
+  });
+
+  testWidgets('Shift-click selects a range, Ctrl-click toggles a row',
+      (tester) async {
+    Bird? opened;
+    await _pump(
+      tester,
+      const [_father, _child, _ancestor],
+      onTap: (b) => opened = b,
+    );
+
+    await tester.tap(find.byType(Checkbox).at(1));
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.tap(find.text('NL-5'));
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.pump();
+    expect(_selection, {'f', 'c', 'a'});
+
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.tap(find.text('DE-2'));
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.pump();
+    expect(_selection, {'f', 'a'});
+    expect(opened, isNull);
   });
 }

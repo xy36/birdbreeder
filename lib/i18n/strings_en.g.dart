@@ -669,6 +669,8 @@ class _TranslationsBirdsEn extends TranslationsBirdsDe {
   late final _TranslationsBirdsFilterEn filter = _TranslationsBirdsFilterEn._(_root);
   @override
   late final _TranslationsBirdsAgeEn age = _TranslationsBirdsAgeEn._(_root);
+  @override
+  late final _TranslationsBirdsSelectionEn selection = _TranslationsBirdsSelectionEn._(_root);
 }
 
 // Path: pedigree
@@ -3010,6 +3012,10 @@ class _TranslationsBirdsTableEn extends TranslationsBirdsTableDe {
   // Translations
   @override
   String get status => 'Status';
+  @override
+  String get select_all => 'Select all';
+  @override
+  String select_bird({required Object Ring}) => 'Select ${Ring}';
 }
 
 // Path: birds.filter
@@ -3058,6 +3064,53 @@ class _TranslationsBirdsAgeEn extends TranslationsBirdsAgeDe {
   String years({required Object Count}) => '${Count} yr';
   @override
   String years_months({required Object Years, required Object Months}) => '${Years} yr ${Months} mo';
+}
+
+// Path: birds.selection
+class _TranslationsBirdsSelectionEn extends TranslationsBirdsSelectionDe {
+  _TranslationsBirdsSelectionEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String count({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        n,
+        one: '1 selected',
+        other: '${N} selected',
+      );
+  @override
+  String get move_to_cage => 'Move to cage';
+  @override
+  String get pick_cage => 'Choose cage';
+  @override
+  String get export => 'Export';
+  @override
+  String get delete => 'Delete';
+  @override
+  String get clear => 'Clear selection';
+  @override
+  String delete_title({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        n,
+        one: 'Delete 1 bird?',
+        other: 'Delete ${N} birds?',
+      );
+  @override
+  String get delete_body => 'The birds move to the trash with their photos and health records and can be restored there for 30 days.';
+  @override
+  String moved({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        n,
+        one: '1 bird moved',
+        other: '${N} birds moved',
+      );
+  @override
+  String deleted({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        n,
+        one: '1 bird deleted',
+        other: '${N} birds deleted',
+      );
 }
 
 // Path: pedigree.stats
