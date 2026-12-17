@@ -5,6 +5,7 @@ import 'package:birdbreeder/features/backup/cubit/backup_cubit_event.dart';
 import 'package:birdbreeder/features/backup/restore_and_restart.dart';
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
+import 'package:birdbreeder/services/platform/app_platform.dart';
 import 'package:bloc/bloc.dart';
 import 'package:bloc_presentation/bloc_presentation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -18,7 +19,14 @@ class BackupCubit extends Cubit<BackupState>
     unawaited(refresh());
   }
 
+  /// Reloads the latest snapshot and the days since the last export.
+  ///
+  /// The web app keeps no snapshot files, so it reports none.
   Future<void> refresh() async {
+    if (AppPlatform.isWeb) {
+      emit(const BackupState.loaded());
+      return;
+    }
     final latest = await BackupService.latestSnapshot();
     final days = await BackupService.daysSinceLastExternal();
     emit(

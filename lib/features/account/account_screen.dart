@@ -16,6 +16,7 @@ import 'package:birdbreeder/features/account/widgets/reminders_section.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/notifications/notification_service.dart';
+import 'package:birdbreeder/services/platform/app_platform.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 
@@ -111,12 +112,14 @@ class _AccountScreenState extends State<AccountScreen> {
                           context.router.push(const PdfHeaderListRoute()),
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  AccountSectionLabel(
-                    icon: AppIcons.save,
-                    label: tr.backup.manual_section,
-                  ),
-                  const ManualBackupCard(),
+                  if (!AppPlatform.isWeb) ...[
+                    const SizedBox(height: 16),
+                    AccountSectionLabel(
+                      icon: AppIcons.save,
+                      label: tr.backup.manual_section,
+                    ),
+                    const ManualBackupCard(),
+                  ],
                   if (CloudBackupManager.isSupported) ...[
                     const SizedBox(height: 16),
                     AccountSectionLabel(

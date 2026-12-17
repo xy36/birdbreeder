@@ -6,7 +6,9 @@ import 'package:birdbreeder/features/backup/cubit/backup_list_cubit.dart';
 import 'package:birdbreeder/features/backup/cubit/backup_list_listener.dart';
 import 'package:birdbreeder/features/sync/link_sync_page.dart';
 import 'package:birdbreeder/models/contact/entity/contact.dart';
+import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/injection.dart';
+import 'package:birdbreeder/services/platform/app_platform.dart';
 import 'package:birdbreeder/services/sync/sync_linker.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
@@ -84,12 +86,15 @@ class _OnboardingFormState extends State<_OnboardingForm> {
     );
   }
 
-  /// Signs in to the online account (B-26). An account with a Bestand
-  /// loads it, and the app opens as soon as its own breeder has arrived;
-  /// an account without one first needs the own breeder created here.
-  Future<void> _signInWithAccount() async {
-    if (_saving) return;
-    final navigator = Navigator.of(context);
+  /// Whether an account is signed in, asking for one if not.
+  ///
+  /// A session survives a reload, so the web app may already be signed in
+  /// when the user comes back to onboarding before taking the Bestand over.
+  Future<bool> _ensureSignedIn(NavigatorState navigator) async {
+    if (s1.isRegistered<AccountService>() &&
+        s1<AccountService>().current != null) {
+      return true;
+    }
     final signedIn = await navigator.push<bool>(
       MaterialPageRoute(
         builder: (context) => OnlineSignInPage(
@@ -97,7 +102,16 @@ class _OnboardingFormState extends State<_OnboardingForm> {
         ),
       ),
     );
-    if (signedIn != true || !mounted) return;
+    return signedIn ?? false;
+  }
+
+  /// Signs in to the online account (B-26). An account with a Bestand
+  /// loads it, and the app opens as soon as its own breeder has arrived;
+  /// an account without one first needs the own breeder created here.
+  Future<void> _signInWithAccount() async {
+    if (_saving) return;
+    final navigator = Navigator.of(context);
+    if (!await _ensureSignedIn(navigator) || !mounted) return;
     final LinkPlan plan;
     try {
       plan = await s1<SyncLinker>().plan();
@@ -130,6 +144,9 @@ class _OnboardingFormState extends State<_OnboardingForm> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final tr = context.tr.onboarding;
+    // The browser keeps no backup files, so restoring one is native only.
+    final canRestore = !AppPlatform.isWeb;
+    final canSignIn = s1.isRegistered<SyncLinker>();
 
     return Scaffold(
       body: SafeArea(
@@ -207,27 +224,31 @@ class _OnboardingFormState extends State<_OnboardingForm> {
                         : const Icon(AppIcons.accept),
                     label: Text(tr.save),
                   ),
-                  const SizedBox(height: 24),
-                  Row(
-                    children: [
-                      const Expanded(child: Divider()),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Text(
-                          tr.or,
-                          style: theme.textTheme.bodySmall,
+                  if (canRestore || canSignIn) ...[
+                    const SizedBox(height: 24),
+                    Row(
+                      children: [
+                        const Expanded(child: Divider()),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: Text(
+                            tr.or,
+                            style: theme.textTheme.bodySmall,
+                          ),
                         ),
-                      ),
-                      const Expanded(child: Divider()),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  OutlinedButton.icon(
-                    onPressed: _saving ? null : _restoreBackup,
-                    icon: const Icon(AppIcons.restore),
-                    label: Text(tr.restore_backup),
-                  ),
-                  if (s1.isRegistered<SyncLinker>()) ...[
+                        const Expanded(child: Divider()),
+                      ],
+                    ),
+                  ],
+                  if (canRestore) ...[
+                    const SizedBox(height: 24),
+                    OutlinedButton.icon(
+                      onPressed: _saving ? null : _restoreBackup,
+                      icon: const Icon(AppIcons.restore),
+                      label: Text(tr.restore_backup),
+                    ),
+                  ],
+                  if (canSignIn) ...[
                     const SizedBox(height: 12),
                     OutlinedButton.icon(
                       onPressed: _saving ? null : _signInWithAccount,
