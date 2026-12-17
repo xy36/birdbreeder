@@ -2129,11 +2129,13 @@ class _TranslationsAccountOnlineEs extends TranslationsAccountOnlineDe {
   String get delete_title => '¿Eliminar la cuenta definitivamente?';
   @override
   String get delete_body =>
-      'Se eliminarán tu cuenta en línea y todos los datos del servidor, también las transferencias abiertas. No se puede deshacer. Tus datos en este dispositivo se conservan. Una suscripción de App Store o Google Play se cancela en la tienda.';
+      'Se eliminarán tu cuenta en línea y todos los datos del servidor, también las transferencias abiertas. No se puede deshacer. Tus datos en este dispositivo se conservan; expórtalos antes si quieres ir sobre seguro. Una suscripción de App Store o Google Play se cancela en la tienda.';
   @override
   String get delete_confirm => 'Eliminar definitivamente';
   @override
-  String get export_hint => 'Puedes exportar tus datos en cualquier momento como copia de seguridad en «Copia manual».';
+  String get export => 'Exportar datos';
+  @override
+  String get export_subtitle => 'Todos los datos con fotos como archivo de copia';
   @override
   String get page_title => 'Cuenta en línea';
   @override

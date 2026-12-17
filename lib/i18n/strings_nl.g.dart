@@ -2131,11 +2131,13 @@ class _TranslationsAccountOnlineNl extends TranslationsAccountOnlineDe {
   String get delete_title => 'Account definitief verwijderen?';
   @override
   String get delete_body =>
-      'Je online account en alle gegevens op de server worden verwijderd, ook open overdrachten. Dit kan niet ongedaan worden gemaakt. Je gegevens op dit apparaat blijven bewaard. Een abonnement via de App Store of Google Play zeg je daar op.';
+      'Je online account en alle gegevens op de server worden verwijderd, ook open overdrachten. Dit kan niet ongedaan worden gemaakt. Je gegevens op dit apparaat blijven bewaard; exporteer ze eerst voor de zekerheid. Een abonnement via de App Store of Google Play zeg je daar op.';
   @override
   String get delete_confirm => 'Definitief verwijderen';
   @override
-  String get export_hint => 'Je kunt je gegevens altijd als back-up exporteren onder ‘Handmatige back-up’.';
+  String get export => 'Gegevens exporteren';
+  @override
+  String get export_subtitle => 'Alle gegevens met foto\'s als back-upbestand';
   @override
   String get page_title => 'Online account';
   @override

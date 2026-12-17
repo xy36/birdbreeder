@@ -2126,11 +2126,13 @@ class _TranslationsAccountOnlineEn extends TranslationsAccountOnlineDe {
   String get delete_title => 'Delete account for good?';
   @override
   String get delete_body =>
-      'Your online account and all data on the server will be deleted, including open transfers. This cannot be undone. Your data on this device stays. Cancel any App Store or Google Play subscription in the store.';
+      'Your online account and all data on the server will be deleted, including open transfers. This cannot be undone. Your data on this device stays; export it first to be safe. Cancel any App Store or Google Play subscription in the store.';
   @override
   String get delete_confirm => 'Delete for good';
   @override
-  String get export_hint => 'You can export your data at any time as a backup under “Manual backup”.';
+  String get export => 'Export data';
+  @override
+  String get export_subtitle => 'All data with photos as a backup file';
   @override
   String get page_title => 'Online account';
   @override

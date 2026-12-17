@@ -1,6 +1,7 @@
 import 'package:birdbreeder/features/account/online/online_account_card.dart';
 import 'package:birdbreeder/features/account/online/online_account_cubit.dart';
 import 'package:birdbreeder/features/account/online/online_sign_in_page.dart';
+import 'package:birdbreeder/features/backup/cubit/backup_cubit.dart';
 import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/database/app_database.dart';
@@ -140,6 +141,30 @@ void main() {
       expect(service.calls, ['deleteAccount']);
       expect(find.text(online.sign_in_title), findsOneWidget);
     });
+    testWidgets('exports all data from the account card', (tester) async {
+      service = FakeAccountService(
+        user: const AccountUser(
+          id: 'u1',
+          email: 'a@example.com',
+          emailConfirmed: true,
+        ),
+      );
+      final backup = _FakeBackupCubit();
+      addTearDown(backup.close);
+      await pump(
+        tester,
+        BlocProvider<BackupCubit>.value(
+          value: backup,
+          child: const OnlineAccountCard(),
+        ),
+      );
+
+      await tester.tap(find.text(online.export));
+      await tester.pump();
+
+      expect(backup.exports, 1);
+      expect(service.calls, isEmpty);
+    });
   });
 
   group('sign-in page', () {
@@ -209,4 +234,15 @@ class _NotLinkedSync extends SyncCubit {
       : super(account: account, tracker: tracker, connect: (_) async => null) {
     emit(const SyncState.notLinked());
   }
+}
+
+/// Counts exports instead of building a backup file.
+class _FakeBackupCubit extends BackupCubit {
+  int exports = 0;
+
+  @override
+  Future<void> refresh() async {}
+
+  @override
+  Future<void> shareExportBundle() async => exports++;
 }

@@ -2130,11 +2130,13 @@ class _TranslationsAccountOnlineFr extends TranslationsAccountOnlineDe {
   String get delete_title => 'Supprimer définitivement le compte ?';
   @override
   String get delete_body =>
-      'Votre compte en ligne et toutes les données du serveur seront supprimés, y compris les transferts ouverts. Action irréversible. Vos données sur cet appareil sont conservées. Un abonnement App Store ou Google Play se résilie dans le store.';
+      'Votre compte en ligne et toutes les données du serveur seront supprimés, y compris les transferts ouverts. Action irréversible. Vos données sur cet appareil sont conservées ; exportez-les d’abord par sécurité. Un abonnement App Store ou Google Play se résilie dans le store.';
   @override
   String get delete_confirm => 'Supprimer définitivement';
   @override
-  String get export_hint => 'Vous pouvez exporter vos données à tout moment sous forme de sauvegarde dans « Sauvegarde manuelle ».';
+  String get export => 'Exporter les données';
+  @override
+  String get export_subtitle => 'Toutes les données avec photos dans un fichier de sauvegarde';
   @override
   String get page_title => 'Compte en ligne';
   @override
