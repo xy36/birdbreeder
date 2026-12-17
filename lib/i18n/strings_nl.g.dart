@@ -2337,6 +2337,22 @@ class _TranslationsBackupEventsNl extends TranslationsBackupEventsDe {
   String delete_failed({required Object Error}) => 'Verwijderen mislukt: ${Error}';
   @override
   String restore_failed({required Object Error}) => 'Terugzetten mislukt: ${Error}';
+  @override
+  String get created_without_photos => 'Back-up gemaakt, maar zonder foto\'s: samen zijn ze groter dan 100 MB. Download ze met ‘Foto\'s downloaden’.';
+  @override
+  String photos_downloaded({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        n,
+        one: 'Foto\'s gedownload als 1 bestand',
+        other: 'Foto\'s gedownload als ${N} bestanden',
+      );
+  @override
+  String get no_photos => 'Er zijn nog geen foto\'s.';
+  @override
+  String photos_imported({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        n,
+        one: '1 foto teruggezet',
+        other: '${N} foto\'s teruggezet',
+      );
 }
 
 // Path: backup.cloud
@@ -2402,7 +2418,17 @@ class _TranslationsBackupBrowserNl extends TranslationsBackupBrowserDe {
   @override
   String get download => 'Back-up downloaden';
   @override
-  String get download_hint => 'Slaat je gegevens inclusief foto\'s op als bestand in je downloads.';
+  String get download_hint =>
+      'Slaat je gegevens inclusief foto\'s op in je downloads. Zijn de foto\'s samen groter dan 100 MB, dan download je ze apart.';
+  @override
+  String get photos_download => 'Foto\'s downloaden';
+  @override
+  String get photos_download_hint =>
+      'Alle foto\'s als afbeeldingsbestanden, genoemd naar ringnummer. Boven 100 MB verdeeld over meerdere zip-bestanden.';
+  @override
+  String get photos_import => 'Foto\'s terugzetten';
+  @override
+  String get photos_import_hint => 'Kies een of meer fotobestanden. Elke foto vindt zelf zijn vogel terug.';
 }
 
 // Path: colors.stats

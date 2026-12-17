@@ -2336,6 +2336,22 @@ class _TranslationsBackupEventsEs extends TranslationsBackupEventsDe {
   String delete_failed({required Object Error}) => 'No se ha podido eliminar: ${Error}';
   @override
   String restore_failed({required Object Error}) => 'No se ha podido restaurar: ${Error}';
+  @override
+  String get created_without_photos => 'Copia creada, pero sin fotos: juntas superan los 100 MB. Descárgalas con «Descargar fotos».';
+  @override
+  String photos_downloaded({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        n,
+        one: 'Fotos descargadas en 1 archivo',
+        other: 'Fotos descargadas en ${N} archivos',
+      );
+  @override
+  String get no_photos => 'Todavía no hay fotos.';
+  @override
+  String photos_imported({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        n,
+        one: '1 foto restaurada',
+        other: '${N} fotos restauradas',
+      );
 }
 
 // Path: backup.cloud
@@ -2401,7 +2417,17 @@ class _TranslationsBackupBrowserEs extends TranslationsBackupBrowserDe {
   @override
   String get download => 'Descargar copia de seguridad';
   @override
-  String get download_hint => 'Guarda tus datos, fotos incluidas, como archivo en tus descargas.';
+  String get download_hint =>
+      'Guarda tus datos, fotos incluidas, en tus descargas. Si las fotos superan juntas los 100 MB, las descargas por separado.';
+  @override
+  String get photos_download => 'Descargar fotos';
+  @override
+  String get photos_download_hint =>
+      'Todas las fotos como archivos de imagen, con el número de anilla como nombre. Por encima de 100 MB se reparten en varios archivos zip.';
+  @override
+  String get photos_import => 'Restaurar fotos';
+  @override
+  String get photos_import_hint => 'Elige uno o varios archivos de fotos. Cada foto encuentra su ave por sí sola.';
 }
 
 // Path: colors.stats

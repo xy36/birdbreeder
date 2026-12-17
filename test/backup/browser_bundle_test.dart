@@ -53,7 +53,7 @@ void main() {
       () async {
     final database = await liveDatabase();
 
-    final bundle = await BackupService.bundleBytes(database);
+    final bundle = (await BackupService.bundleBytes(database)).bytes;
 
     expect(BackupService.databaseOf(bundle), database);
     final file = File('${dir.path}/backup.bbb.zip');
@@ -74,7 +74,8 @@ void main() {
       "VALUES ('p1', 'Kopf', '$hash', 0, 0), ('p2', 'Alt', 'gone', 0, 0)",
     );
 
-    final bundle = await BackupService.bundleBytes(await liveDatabase());
+    final bundle =
+        (await BackupService.bundleBytes(await liveDatabase())).bytes;
 
     expect(manifestOf(bundle)['imageMode'], 'embedded');
     expect(manifestOf(bundle)['imageHashes'], unorderedEquals([hash, 'gone']));

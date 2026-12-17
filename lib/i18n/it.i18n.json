@@ -388,7 +388,17 @@
             "create_failed(error)": "Backup non riuscito: {{error}}",
             "share_failed(error)": "Condivisione non riuscita: {{error}}",
             "delete_failed(error)": "Eliminazione non riuscita: {{error}}",
-            "restore_failed(error)": "Ripristino non riuscito: {{error}}"
+            "restore_failed(error)": "Ripristino non riuscito: {{error}}",
+            "created_without_photos": "Backup creato, ma senza foto: insieme superano i 100 MB. Scaricale con «Scarica foto».",
+            "photos_downloaded": {
+                "one": "Foto scaricate in 1 file",
+                "other": "Foto scaricate in {{n}} file"
+            },
+            "no_photos": "Non ci sono ancora foto.",
+            "photos_imported": {
+                "one": "1 foto ripristinata",
+                "other": "{{n}} foto ripristinate"
+            }
         },
         "cloud": {
             "section_title": "Backup cloud",
@@ -446,7 +456,11 @@
         },
         "browser": {
             "download": "Scarica backup",
-            "download_hint": "Salva i tuoi dati, foto comprese, come file nei download."
+            "download_hint": "Salva i tuoi dati, foto comprese, nei download. Se le foto superano insieme i 100 MB, le scarichi a parte.",
+            "photos_download": "Scarica foto",
+            "photos_download_hint": "Tutte le foto come file immagine, con il numero di anello come nome. Oltre 100 MB divise in più file zip.",
+            "photos_import": "Ripristina foto",
+            "photos_import_hint": "Scegli uno o più file di foto. Ogni foto ritrova da sola il suo uccello."
         }
     },
     "breedings": {

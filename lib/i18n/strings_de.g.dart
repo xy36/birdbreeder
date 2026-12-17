@@ -2615,6 +2615,26 @@ class TranslationsBackupEventsDe {
 
   /// de: 'Wiederherstellen fehlgeschlagen: {{error}}'
   String restore_failed({required Object Error}) => 'Wiederherstellen fehlgeschlagen: ${Error}';
+
+  /// de: 'Backup erstellt, aber ohne Fotos: Sie sind zusammen größer als 100 MB. Lade sie mit „Fotos herunterladen“.'
+  String get created_without_photos => 'Backup erstellt, aber ohne Fotos: Sie sind zusammen größer als 100 MB. Lade sie mit „Fotos herunterladen“.';
+
+  /// de: '(one) {Fotos als 1 Datei heruntergeladen} (other) {Fotos als {{n}} Dateien heruntergeladen}'
+  String photos_downloaded({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        n,
+        one: 'Fotos als 1 Datei heruntergeladen',
+        other: 'Fotos als ${N} Dateien heruntergeladen',
+      );
+
+  /// de: 'Es gibt noch keine Fotos.'
+  String get no_photos => 'Es gibt noch keine Fotos.';
+
+  /// de: '(one) {1 Foto eingespielt} (other) {{{n}} Fotos eingespielt}'
+  String photos_imported({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        n,
+        one: '1 Foto eingespielt',
+        other: '${N} Fotos eingespielt',
+      );
 }
 
 // Path: backup.cloud
@@ -2689,8 +2709,21 @@ class TranslationsBackupBrowserDe {
   /// de: 'Backup herunterladen'
   String get download => 'Backup herunterladen';
 
-  /// de: 'Speichert deine Daten samt Fotos als Datei in deinen Downloads.'
-  String get download_hint => 'Speichert deine Daten samt Fotos als Datei in deinen Downloads.';
+  /// de: 'Speichert deine Daten samt Fotos in deinen Downloads. Sind die Fotos zusammen größer als 100 MB, lädst du sie separat herunter.'
+  String get download_hint =>
+      'Speichert deine Daten samt Fotos in deinen Downloads. Sind die Fotos zusammen größer als 100 MB, lädst du sie separat herunter.';
+
+  /// de: 'Fotos herunterladen'
+  String get photos_download => 'Fotos herunterladen';
+
+  /// de: 'Alle Fotos als Bilddateien, benannt nach Ringnummer. Ab 100 MB auf mehrere Zip-Dateien verteilt.'
+  String get photos_download_hint => 'Alle Fotos als Bilddateien, benannt nach Ringnummer. Ab 100 MB auf mehrere Zip-Dateien verteilt.';
+
+  /// de: 'Fotos einspielen'
+  String get photos_import => 'Fotos einspielen';
+
+  /// de: 'Wähle eine oder mehrere Foto-Dateien aus. Jedes Foto findet seinen Vogel von selbst.'
+  String get photos_import_hint => 'Wähle eine oder mehrere Foto-Dateien aus. Jedes Foto findet seinen Vogel von selbst.';
 }
 
 // Path: colors.stats

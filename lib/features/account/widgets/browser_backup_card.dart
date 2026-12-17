@@ -7,7 +7,8 @@ import 'package:birdbreeder/features/backup/cubit/backup_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 
 /// The backup card of the web app: download all data as a file and restore
-/// one. The browser keeps no snapshots, so there is no history to show.
+/// one, and the photos on their own. The browser keeps no snapshots, so there
+/// is no history to show.
 class BrowserBackupCard extends StatelessWidget {
   const BrowserBackupCard({super.key});
 
@@ -43,6 +44,33 @@ class BrowserBackupCard extends StatelessWidget {
             ),
           ),
           AccountInfoStrip(text: tr.restore_hint),
+          const Divider(height: 1),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+            child: OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(44),
+              ),
+              icon: const Icon(AppIcons.gallery, size: 18),
+              label: Text(tr.browser.photos_download),
+              onPressed: () =>
+                  unawaited(context.read<BackupCubit>().downloadPhotos()),
+            ),
+          ),
+          AccountInfoStrip(text: tr.browser.photos_download_hint),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+            child: OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(44),
+              ),
+              icon: const Icon(AppIcons.imageOutlined, size: 18),
+              label: Text(tr.browser.photos_import),
+              onPressed: () =>
+                  unawaited(context.read<BackupCubit>().importPhotos()),
+            ),
+          ),
+          AccountInfoStrip(text: tr.browser.photos_import_hint),
         ],
       ),
     );

@@ -388,7 +388,17 @@
             "create_failed(error)": "Backup failed: {{error}}",
             "share_failed(error)": "Sharing failed: {{error}}",
             "delete_failed(error)": "Deleting failed: {{error}}",
-            "restore_failed(error)": "Restoring failed: {{error}}"
+            "restore_failed(error)": "Restoring failed: {{error}}",
+            "created_without_photos": "Backup created, but without photos: together they exceed 100 MB. Download them with “Download photos”.",
+            "photos_downloaded": {
+                "one": "Photos downloaded as 1 file",
+                "other": "Photos downloaded as {{n}} files"
+            },
+            "no_photos": "There are no photos yet.",
+            "photos_imported": {
+                "one": "1 photo restored",
+                "other": "{{n}} photos restored"
+            }
         },
         "cloud": {
             "section_title": "Cloud backup",
@@ -446,7 +456,11 @@
         },
         "browser": {
             "download": "Download backup",
-            "download_hint": "Saves your data, photos included, as a file in your downloads."
+            "download_hint": "Saves your data, photos included, in your downloads. If the photos exceed 100 MB together, you download them separately.",
+            "photos_download": "Download photos",
+            "photos_download_hint": "All photos as image files, named by ring number. Split into several zip files above 100 MB.",
+            "photos_import": "Restore photos",
+            "photos_import_hint": "Pick one or more photo files. Every photo finds its bird by itself."
         }
     },
     "breedings": {

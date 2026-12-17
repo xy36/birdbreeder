@@ -2338,6 +2338,22 @@ class _TranslationsBackupEventsIt extends TranslationsBackupEventsDe {
   String delete_failed({required Object Error}) => 'Eliminazione non riuscita: ${Error}';
   @override
   String restore_failed({required Object Error}) => 'Ripristino non riuscito: ${Error}';
+  @override
+  String get created_without_photos => 'Backup creato, ma senza foto: insieme superano i 100 MB. Scaricale con «Scarica foto».';
+  @override
+  String photos_downloaded({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(
+        n,
+        one: 'Foto scaricate in 1 file',
+        other: 'Foto scaricate in ${N} file',
+      );
+  @override
+  String get no_photos => 'Non ci sono ancora foto.';
+  @override
+  String photos_imported({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(
+        n,
+        one: '1 foto ripristinata',
+        other: '${N} foto ripristinate',
+      );
 }
 
 // Path: backup.cloud
@@ -2403,7 +2419,15 @@ class _TranslationsBackupBrowserIt extends TranslationsBackupBrowserDe {
   @override
   String get download => 'Scarica backup';
   @override
-  String get download_hint => 'Salva i tuoi dati, foto comprese, come file nei download.';
+  String get download_hint => 'Salva i tuoi dati, foto comprese, nei download. Se le foto superano insieme i 100 MB, le scarichi a parte.';
+  @override
+  String get photos_download => 'Scarica foto';
+  @override
+  String get photos_download_hint => 'Tutte le foto come file immagine, con il numero di anello come nome. Oltre 100 MB divise in più file zip.';
+  @override
+  String get photos_import => 'Ripristina foto';
+  @override
+  String get photos_import_hint => 'Scegli uno o più file di foto. Ogni foto ritrova da sola il suo uccello.';
 }
 
 // Path: colors.stats

@@ -2333,6 +2333,22 @@ class _TranslationsBackupEventsEn extends TranslationsBackupEventsDe {
   String delete_failed({required Object Error}) => 'Deleting failed: ${Error}';
   @override
   String restore_failed({required Object Error}) => 'Restoring failed: ${Error}';
+  @override
+  String get created_without_photos => 'Backup created, but without photos: together they exceed 100 MB. Download them with “Download photos”.';
+  @override
+  String photos_downloaded({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        n,
+        one: 'Photos downloaded as 1 file',
+        other: 'Photos downloaded as ${N} files',
+      );
+  @override
+  String get no_photos => 'There are no photos yet.';
+  @override
+  String photos_imported({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        n,
+        one: '1 photo restored',
+        other: '${N} photos restored',
+      );
 }
 
 // Path: backup.cloud
@@ -2398,7 +2414,16 @@ class _TranslationsBackupBrowserEn extends TranslationsBackupBrowserDe {
   @override
   String get download => 'Download backup';
   @override
-  String get download_hint => 'Saves your data, photos included, as a file in your downloads.';
+  String get download_hint =>
+      'Saves your data, photos included, in your downloads. If the photos exceed 100 MB together, you download them separately.';
+  @override
+  String get photos_download => 'Download photos';
+  @override
+  String get photos_download_hint => 'All photos as image files, named by ring number. Split into several zip files above 100 MB.';
+  @override
+  String get photos_import => 'Restore photos';
+  @override
+  String get photos_import_hint => 'Pick one or more photo files. Every photo finds its bird by itself.';
 }
 
 // Path: colors.stats

@@ -388,7 +388,17 @@
             "create_failed(error)": "Backup fehlgeschlagen: {{error}}",
             "share_failed(error)": "Teilen fehlgeschlagen: {{error}}",
             "delete_failed(error)": "Löschen fehlgeschlagen: {{error}}",
-            "restore_failed(error)": "Wiederherstellen fehlgeschlagen: {{error}}"
+            "restore_failed(error)": "Wiederherstellen fehlgeschlagen: {{error}}",
+            "created_without_photos": "Backup erstellt, aber ohne Fotos: Sie sind zusammen größer als 100 MB. Lade sie mit „Fotos herunterladen“.",
+            "photos_downloaded": {
+                "one": "Fotos als 1 Datei heruntergeladen",
+                "other": "Fotos als {{n}} Dateien heruntergeladen"
+            },
+            "no_photos": "Es gibt noch keine Fotos.",
+            "photos_imported": {
+                "one": "1 Foto eingespielt",
+                "other": "{{n}} Fotos eingespielt"
+            }
         },
         "cloud": {
             "section_title": "Cloud-Backup",
@@ -446,7 +456,11 @@
         },
         "browser": {
             "download": "Backup herunterladen",
-            "download_hint": "Speichert deine Daten samt Fotos als Datei in deinen Downloads."
+            "download_hint": "Speichert deine Daten samt Fotos in deinen Downloads. Sind die Fotos zusammen größer als 100 MB, lädst du sie separat herunter.",
+            "photos_download": "Fotos herunterladen",
+            "photos_download_hint": "Alle Fotos als Bilddateien, benannt nach Ringnummer. Ab 100 MB auf mehrere Zip-Dateien verteilt.",
+            "photos_import": "Fotos einspielen",
+            "photos_import_hint": "Wähle eine oder mehrere Foto-Dateien aus. Jedes Foto findet seinen Vogel von selbst."
         }
     },
     "breedings": {

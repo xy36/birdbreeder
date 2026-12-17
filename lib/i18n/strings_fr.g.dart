@@ -2338,6 +2338,23 @@ class _TranslationsBackupEventsFr extends TranslationsBackupEventsDe {
   String delete_failed({required Object Error}) => 'Échec de la suppression : ${Error}';
   @override
   String restore_failed({required Object Error}) => 'Échec de la restauration : ${Error}';
+  @override
+  String get created_without_photos =>
+      'Sauvegarde créée, mais sans les photos : ensemble, elles dépassent 100 Mo. Téléchargez-les avec « Télécharger les photos ».';
+  @override
+  String photos_downloaded({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(
+        n,
+        one: 'Photos téléchargées en 1 fichier',
+        other: 'Photos téléchargées en ${N} fichiers',
+      );
+  @override
+  String get no_photos => 'Il n\'y a pas encore de photos.';
+  @override
+  String photos_imported({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(
+        n,
+        one: '1 photo restaurée',
+        other: '${N} photos restaurées',
+      );
 }
 
 // Path: backup.cloud
@@ -2403,7 +2420,17 @@ class _TranslationsBackupBrowserFr extends TranslationsBackupBrowserDe {
   @override
   String get download => 'Télécharger la sauvegarde';
   @override
-  String get download_hint => 'Enregistre vos données, photos comprises, dans un fichier dans vos téléchargements.';
+  String get download_hint =>
+      'Enregistre vos données, photos comprises, dans vos téléchargements. Si les photos dépassent ensemble 100 Mo, vous les téléchargez séparément.';
+  @override
+  String get photos_download => 'Télécharger les photos';
+  @override
+  String get photos_download_hint =>
+      'Toutes les photos en fichiers image, nommées d\'après le numéro de bague. Au-delà de 100 Mo, réparties en plusieurs fichiers zip.';
+  @override
+  String get photos_import => 'Restaurer les photos';
+  @override
+  String get photos_import_hint => 'Choisissez un ou plusieurs fichiers de photos. Chaque photo retrouve son oiseau d\'elle-même.';
 }
 
 // Path: colors.stats
