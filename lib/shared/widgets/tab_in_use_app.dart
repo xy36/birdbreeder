@@ -1,5 +1,7 @@
+import 'package:birdbreeder/app_config.dart';
 import 'package:birdbreeder/core/extensions/build_context_extensions.dart';
 import 'package:birdbreeder/i18n/strings.g.dart';
+import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/platform/tabs/active_tab.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/theme.dart';
@@ -22,6 +24,7 @@ class TabInUseApp extends StatelessWidget {
   Widget build(BuildContext context) {
     const theme = MaterialTheme();
     return MaterialApp(
+      title: s1.isRegistered<AppConfig>() ? s1.get<AppConfig>().appTitle : '',
       debugShowCheckedModeBanner: false,
       theme: theme.light(context),
       darkTheme: theme.dark(context),
