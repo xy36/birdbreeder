@@ -55,6 +55,16 @@ values ('min_version', '{"android": "1.20.0", "ios": "1.20.0", "web": "1.20.0"}'
 on conflict (key) do update set value = excluded.value;
 ```
 
+## Health and alarms
+
+The public Edge Function `health` returns `health_report()`: failed cron
+jobs, stuck cleanup and mail queues, and database and file storage size
+against `app_config.health_limits` (default: the Free plan). It answers 200
+while every check is ok and 503 otherwise, with counts only. The workflow
+*Health check* calls it every six hours for each project and fails, which
+mails the owner, when a check is not ok. What to do for each check is in
+[docs/runbook.md](../docs/runbook.md).
+
 ## Deploying
 
 `.github/workflows/deploy-server.yml` applies the migrations (`supabase db

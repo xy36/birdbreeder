@@ -1,0 +1,64 @@
+name: Health check
+
+# Alarms (package 4.8, chapter 07): every six hours the `health` function of
+# each Supabase project reports failed jobs, stuck queues and storage near
+# the plan's limit, and the website and the web app must answer. A failing
+# run is the alarm: GitHub mails the person who last changed this schedule.
+# What each check means and what to do: docs/runbook.md.
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check servers
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL_DEV: ${{ vars.SUPABASE_URL }}
+      SUPABASE_URL_PROD: ${{ vars.SUPABASE_URL_PROD }}
+      WEBSITE_URL: ${{ vars.WEBSITE_URL }}
+      WEB_APP_URL: ${{ vars.WEB_APP_URL }}
+    steps:
+      - name: Check health functions and pages
+        run: |
+          failed=0
+          summary="$GITHUB_STEP_SUMMARY"
+          echo "| Target | Status | Checks not ok |" >> "$summary"
+          echo "|---|---|---|" >> "$summary"
+
+          check_health() {
+            local name="$1" url="$2"
+            [ -n "$url" ] || return 0
+            local status
+            status=$(curl -sS -o body.json -w '%{http_code}' --max-time 30 \
+              "$url/functions/v1/health" || true)
+            local bad
+            bad=$(jq -r 'if .checks then [.checks[] | select(.ok | not)
+              | "\(.name) (\(.value) of \(.limit))"] | join(", ")
+              else "no report" end' body.json 2>/dev/null || echo "no report")
+            [ "$status" = 200 ] || failed=1
+            echo "| Supabase $name | $status | ${bad:--} |" >> "$summary"
+          }
+
+          check_page() {
+            local name="$1" url="$2"
+            [ -n "$url" ] || return 0
+            local status
+            status=$(curl -sS -o /dev/null -w '%{http_code}' -L \
+              --max-time 30 "$url" || true)
+            [ "$status" = 200 ] || failed=1
+            echo "| $name | $status | - |" >> "$summary"
+          }
+
+          check_health dev "$SUPABASE_URL_DEV"
+          check_health prod "$SUPABASE_URL_PROD"
+          check_page Website "$WEBSITE_URL"
+          check_page "Web app" "$WEB_APP_URL"
+
+          cat "$summary"
+          exit "$failed"
