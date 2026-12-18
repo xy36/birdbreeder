@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'dart:math';
 
 import 'package:birdbreeder/services/account/account_service.dart';
@@ -150,6 +152,19 @@ void main() {
 
       expect(sync.state, SyncState.idle(lastSync: now));
       expect(tracker.active, isTrue);
+      sync.close();
+    });
+  });
+
+  test('a second connect during the first sync still ends idle', () {
+    run((async) {
+      // On start the account is reported twice, so a second engine replaces
+      // the first while it pulls; the sync goes on with the new one.
+      final sync = cubit()..start(followLifecycle: false);
+      unawaited(sync.syncNow());
+      async.flushMicrotasks();
+
+      expect(sync.state, SyncState.idle(lastSync: now));
       sync.close();
     });
   });

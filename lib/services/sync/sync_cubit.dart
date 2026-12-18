@@ -249,9 +249,9 @@ class SyncCubit extends Cubit<SyncState> {
       try {
         await engine.push();
         await engine.pull();
-        if (engine != _engine || isClosed) return;
+        if (_superseded(engine)) continue;
         await _runAfterSync(engine);
-        if (engine != _engine || isClosed) return;
+        if (_superseded(engine)) continue;
         _attempt = 0;
         _lastSync = _clock();
         emit(
@@ -259,11 +259,22 @@ class SyncCubit extends Cubit<SyncState> {
         );
         _schedule(interval);
       } on Object catch (error, stackTrace) {
-        if (engine != _engine || isClosed) return;
+        if (_superseded(engine)) continue;
         _fail(error, stackTrace);
         return;
       }
     } while (_again);
+  }
+
+  /// Whether [engine] was replaced or the cubit closed while it synced.
+  ///
+  /// A replacement runs the loop again with the new engine: its own sync
+  /// request only joined this run, so ending here would leave the state on
+  /// syncing for good.
+  bool _superseded(SyncEngine engine) {
+    if (engine == _engine && !isClosed) return false;
+    _again = !isClosed;
+    return true;
   }
 
   /// Moves the photo files; a failure is logged and retried next time, so
