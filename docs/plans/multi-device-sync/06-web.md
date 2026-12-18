@@ -19,6 +19,12 @@ Der Webauftritt besteht aus zwei Teilen (B-41):
 - **Rechtliches:** Impressum, Datenschutzerklärung (App + Web), AGB,
   Widerrufshinweise.
 - **Sprachen:** zum Start Deutsch und Englisch, die anderen 4 Sprachen später.
+- Stand 18.12.2026 (Paket 5.6): Start, Preise (`/preise/`, `/en/pricing/`)
+  und FAQ (`/faq/`, `/en/faq/`) auf Deutsch und Englisch, Kopfzeile mit
+  „Im Browser öffnen“ (sobald `WEB_APP_URL` gesetzt ist) und Sprachwechsel
+  auf dieselbe Seite. Ein Test vergleicht die Grenzen der Preisseite mit
+  `plan_limits` in den Migrationen. Funktionen-Seite, Screenshots und AGB
+  folgen mit den Store-Versionen.
 
 ### Übergabe-Vorschau `/t/<code>`
 

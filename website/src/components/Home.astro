@@ -2,9 +2,11 @@
 /** The start page body, shared by the German and English page. */
 import { home } from '../lib/home';
 import { appUrl, stores } from '../lib/site';
+import { nav } from '../lib/nav';
 
 interface Props { lang: 'de' | 'en' }
 const t = home[Astro.props.lang];
+const [[pricingHref], [faqHref]] = nav[Astro.props.lang].pages;
 const storeLinks = [
   [stores.apple, 'App Store'],
   [stores.google, 'Google Play'],
@@ -31,3 +33,4 @@ const storeLinks = [
     <section class="card"><h3>{title}</h3><p>{text}</p></section>
   ))}
 </div>
+<p><a href={pricingHref}>{t.pricingLink}</a> · <a href={faqHref}>{t.faqLink}</a></p>

@@ -21,6 +21,8 @@ export const home = {
       ['Lokal, kostenlos', 'Alle Daten bleiben auf deinem Gerät. Kein Konto nötig.'],
       ['Mit Konto', 'Sync zwischen Handy, Tablet und Browser. Gratis bis 10 aktive Vögel, darüber ab 2,99 € im Monat.'],
     ],
+    pricingLink: 'Alle Preise und Stufen',
+    faqLink: 'Fragen und Antworten',
   },
   en: {
     title: 'Birdbreeder – breeding records for bird breeders',
@@ -43,5 +45,7 @@ export const home = {
       ['Local, free', 'All data stays on your device. No account needed.'],
       ['With an account', 'Sync between phone, tablet and browser. Free up to 10 active birds, from €2.99 a month beyond.'],
     ],
+    pricingLink: 'All plans and prices',
+    faqLink: 'Questions and answers',
   },
 } as const;
