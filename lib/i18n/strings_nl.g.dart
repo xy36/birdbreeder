@@ -5809,6 +5809,44 @@ class _TranslationsAccountOnlineLinkNl extends TranslationsAccountOnlineLinkDe {
   String get retry => 'Opnieuw proberen';
   @override
   String get close => 'Klaar';
+  @override
+  String get merge_offer => 'Samenvoegen …';
+  @override
+  String merge_differing({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        n,
+        one:
+            'Bij 1 daarvan wijken gegevens af. Daar blijft de versie in je account gelden.',
+        other:
+            'Bij ${N} daarvan wijken gegevens af. Daar blijft de versie in je account gelden.',
+      );
+  @override
+  String get confirm_merge => 'Samenvoegen';
+  @override
+  String get merging => 'Bezig met samenvoegen …';
+  @override
+  String get back => 'Terug';
+  @override
+  String merge_added({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        n,
+        one:
+            '1 item van dit apparaat wordt toegevoegd aan de kweek in je account.',
+        other:
+            '${N} items van dit apparaat worden toegevoegd aan de kweek in je account.',
+      );
+  @override
+  String merge_matched({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        n,
+        one:
+            '1 item staat er al, bijvoorbeeld een vogel met hetzelfde ringnummer of een soort met dezelfde naam.',
+        other:
+            '${N} items staan er al, bijvoorbeeld vogels met hetzelfde ringnummer of soorten met dezelfde naam.',
+      );
+  @override
+  String get merge_no_backup =>
+      'In de browser is er geen back-up. Afwijkende gegevens op dit apparaat gaan verloren.';
 }
 
 // Path: account.online.plan

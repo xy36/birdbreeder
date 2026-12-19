@@ -5809,6 +5809,44 @@ class _TranslationsAccountOnlineLinkIt extends TranslationsAccountOnlineLinkDe {
   String get retry => 'Riprova';
   @override
   String get close => 'Fatto';
+  @override
+  String get merge_offer => 'Unisci …';
+  @override
+  String merge_differing({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(
+        n,
+        one:
+            'Per 1 di esse alcuni dati sono diversi. Resta valida la versione del tuo account.',
+        other:
+            'Per ${N} di esse alcuni dati sono diversi. Resta valida la versione del tuo account.',
+      );
+  @override
+  String get confirm_merge => 'Unisci';
+  @override
+  String get merging => 'Unione in corso …';
+  @override
+  String get back => 'Indietro';
+  @override
+  String merge_added({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(
+        n,
+        one:
+            '1 voce di questo dispositivo viene aggiunta all’allevamento del tuo account.',
+        other:
+            '${N} voci di questo dispositivo vengono aggiunte all’allevamento del tuo account.',
+      );
+  @override
+  String merge_matched({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(
+        n,
+        one:
+            '1 voce è già presente, ad esempio un uccello con lo stesso numero di anello o una specie con lo stesso nome.',
+        other:
+            '${N} voci sono già presenti, ad esempio uccelli con lo stesso numero di anello o specie con lo stesso nome.',
+      );
+  @override
+  String get merge_no_backup =>
+      'Nel browser non c’è un backup. I dati diversi su questo dispositivo vanno persi.';
 }
 
 // Path: account.online.plan

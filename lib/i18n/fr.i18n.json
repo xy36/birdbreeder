@@ -278,7 +278,24 @@
                 "done_pending": "La synchronisation est activée. Le reste est envoyé en arrière-plan dès que la connexion revient.",
                 "failed": "Cela n'a pas fonctionné. Vérifiez votre connexion internet et réessayez.",
                 "retry": "Réessayer",
-                "close": "Terminé"
+                "close": "Terminé",
+                "merge_offer": "Fusionner …",
+                "merge_differing": {
+                    "one": "Pour 1 d’entre eux, des informations diffèrent. La version de votre compte est conservée.",
+                    "other": "Pour {{n}} d’entre eux, des informations diffèrent. La version de votre compte est conservée."
+                },
+                "confirm_merge": "Fusionner",
+                "merging": "Fusion en cours …",
+                "back": "Retour",
+                "merge_added": {
+                    "one": "1 enregistrement de cet appareil est ajouté à l’élevage de votre compte.",
+                    "other": "{{n}} enregistrements de cet appareil sont ajoutés à l’élevage de votre compte."
+                },
+                "merge_matched": {
+                    "one": "1 enregistrement y figure déjà, par exemple un oiseau avec le même numéro de bague ou une espèce du même nom.",
+                    "other": "{{n}} enregistrements y figurent déjà, par exemple des oiseaux avec le même numéro de bague ou des espèces du même nom."
+                },
+                "merge_no_backup": "Il n’y a pas de sauvegarde dans le navigateur. Les informations divergentes de cet appareil sont perdues."
             },
             "plan": {
                 "title": "Formule : {{plan}}",

@@ -15,6 +15,10 @@ sealed class LinkSyncState with _$LinkSyncState {
   /// Waiting for the user to confirm [plan].
   const factory LinkSyncState.ready(LinkPlan plan) = LinkSyncReady;
 
+  /// Waiting for the user to confirm merging, as [preview] shows (#132).
+  const factory LinkSyncState.mergePreview(MergePreview preview) =
+      LinkSyncMergePreview;
+
   /// The plan allows fewer active birds than the Bestand has (B-06).
   const factory LinkSyncState.overLimit({
     required int activeBirds,
@@ -24,6 +28,7 @@ sealed class LinkSyncState with _$LinkSyncState {
   /// Uploading ([sent] of [total]) or taking over the account's Bestand.
   const factory LinkSyncState.working({
     @Default(false) bool adopting,
+    @Default(false) bool merging,
     @Default(0) int sent,
     @Default(0) int total,
   }) = LinkSyncWorking;
@@ -97,6 +102,49 @@ class LinkSyncCubit extends Cubit<LinkSyncState> {
     } on Object catch (error, stackTrace) {
       if (_linker.link.linkedUser == _userId) {
         // Every record is queued; the sync finishes the upload.
+        _onLinked();
+        emit(const LinkSyncState.done(pending: true));
+        return;
+      }
+      _fail(error, stackTrace);
+    }
+  }
+
+  /// Works out what merging the local records into the account's Bestand
+  /// would do.
+  Future<void> previewMerge() async {
+    emit(const LinkSyncState.loading());
+    try {
+      final preview = await _linker.previewMerge();
+      final limit = preview.birdLimit;
+      if (limit != null && preview.activeBirds > limit) {
+        emit(
+          LinkSyncState.overLimit(
+            activeBirds: preview.activeBirds,
+            limit: limit,
+          ),
+        );
+        return;
+      }
+      emit(LinkSyncState.mergePreview(preview));
+    } on Object catch (error, stackTrace) {
+      _fail(error, stackTrace);
+    }
+  }
+
+  /// Runs the merge the user saw in the preview.
+  Future<void> confirmMerge() async {
+    if (state is! LinkSyncMergePreview) return;
+    emit(const LinkSyncState.working(merging: true));
+    try {
+      await _linker.merge(_userId);
+      _onLinked();
+      emit(const LinkSyncState.done());
+    } on LinkOverLimitException catch (e) {
+      emit(LinkSyncState.overLimit(activeBirds: e.activeBirds, limit: e.limit));
+    } on Object catch (error, stackTrace) {
+      if (_linker.link.linkedUser == _userId) {
+        // The records are merged and queued; the sync sends the rest.
         _onLinked();
         emit(const LinkSyncState.done(pending: true));
         return;

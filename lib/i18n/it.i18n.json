@@ -278,7 +278,24 @@
                 "done_pending": "La sincronizzazione è attiva. Il resto viene caricato in background appena torna la connessione.",
                 "failed": "Non ha funzionato. Controlla la connessione internet e riprova.",
                 "retry": "Riprova",
-                "close": "Fatto"
+                "close": "Fatto",
+                "merge_offer": "Unisci …",
+                "merge_differing": {
+                    "one": "Per 1 di esse alcuni dati sono diversi. Resta valida la versione del tuo account.",
+                    "other": "Per {{n}} di esse alcuni dati sono diversi. Resta valida la versione del tuo account."
+                },
+                "confirm_merge": "Unisci",
+                "merging": "Unione in corso …",
+                "back": "Indietro",
+                "merge_added": {
+                    "one": "1 voce di questo dispositivo viene aggiunta all’allevamento del tuo account.",
+                    "other": "{{n}} voci di questo dispositivo vengono aggiunte all’allevamento del tuo account."
+                },
+                "merge_matched": {
+                    "one": "1 voce è già presente, ad esempio un uccello con lo stesso numero di anello o una specie con lo stesso nome.",
+                    "other": "{{n}} voci sono già presenti, ad esempio uccelli con lo stesso numero di anello o specie con lo stesso nome."
+                },
+                "merge_no_backup": "Nel browser non c’è un backup. I dati diversi su questo dispositivo vanno persi."
             },
             "plan": {
                 "title": "Piano: {{plan}}",

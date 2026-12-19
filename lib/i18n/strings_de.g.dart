@@ -6473,6 +6473,51 @@ class TranslationsAccountOnlineLinkDe {
 
   /// de: 'Fertig'
   String get close => 'Fertig';
+
+  /// de: 'Zusammenführen …'
+  String get merge_offer => 'Zusammenführen …';
+
+  /// de: '(one) {Bei 1 davon weichen Angaben ab. Dort gilt der Stand in deinem Konto.} (other) {Bei {{n}} davon weichen Angaben ab. Dort gilt der Stand in deinem Konto.}'
+  String merge_differing({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        n,
+        one:
+            'Bei 1 davon weichen Angaben ab. Dort gilt der Stand in deinem Konto.',
+        other:
+            'Bei ${N} davon weichen Angaben ab. Dort gilt der Stand in deinem Konto.',
+      );
+
+  /// de: 'Zusammenführen'
+  String get confirm_merge => 'Zusammenführen';
+
+  /// de: 'Wird zusammengeführt …'
+  String get merging => 'Wird zusammengeführt …';
+
+  /// de: 'Zurück'
+  String get back => 'Zurück';
+
+  /// de: '(one) {1 Eintrag von diesem Gerät kommt zum Bestand deines Kontos dazu.} (other) {{{n}} Einträge von diesem Gerät kommen zum Bestand deines Kontos dazu.}'
+  String merge_added({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        n,
+        one: '1 Eintrag von diesem Gerät kommt zum Bestand deines Kontos dazu.',
+        other:
+            '${N} Einträge von diesem Gerät kommen zum Bestand deines Kontos dazu.',
+      );
+
+  /// de: '(one) {1 Eintrag gibt es dort schon, zum Beispiel ein Vogel mit derselben Ringnummer oder eine Art mit demselben Namen.} (other) {{{n}} Einträge gibt es dort schon, zum Beispiel Vögel mit derselben Ringnummer oder Arten mit demselben Namen.}'
+  String merge_matched({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        n,
+        one:
+            '1 Eintrag gibt es dort schon, zum Beispiel ein Vogel mit derselben Ringnummer oder eine Art mit demselben Namen.',
+        other:
+            '${N} Einträge gibt es dort schon, zum Beispiel Vögel mit derselben Ringnummer oder Arten mit demselben Namen.',
+      );
+
+  /// de: 'Im Browser gibt es kein Backup. Abweichende Angaben auf diesem Gerät gehen dabei verloren.'
+  String get merge_no_backup =>
+      'Im Browser gibt es kein Backup. Abweichende Angaben auf diesem Gerät gehen dabei verloren.';
 }
 
 // Path: account.online.plan

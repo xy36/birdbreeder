@@ -19,6 +19,10 @@ class WorkspaceService {
   /// none yet.
   Future<String> id() => _id ??= _readOrCreate();
 
+  /// Reads the id from the database again, after a transaction that moved
+  /// the Bestand was rolled back.
+  void reload() => _id = null;
+
   /// Moves the local Bestand and all its records to [newId], for example to
   /// take over the server's Bestand or to detach from an account.
   ///

@@ -5818,6 +5818,44 @@ class _TranslationsAccountOnlineLinkFr extends TranslationsAccountOnlineLinkDe {
   String get retry => 'Réessayer';
   @override
   String get close => 'Terminé';
+  @override
+  String get merge_offer => 'Fusionner …';
+  @override
+  String merge_differing({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(
+        n,
+        one:
+            'Pour 1 d’entre eux, des informations diffèrent. La version de votre compte est conservée.',
+        other:
+            'Pour ${N} d’entre eux, des informations diffèrent. La version de votre compte est conservée.',
+      );
+  @override
+  String get confirm_merge => 'Fusionner';
+  @override
+  String get merging => 'Fusion en cours …';
+  @override
+  String get back => 'Retour';
+  @override
+  String merge_added({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(
+        n,
+        one:
+            '1 enregistrement de cet appareil est ajouté à l’élevage de votre compte.',
+        other:
+            '${N} enregistrements de cet appareil sont ajoutés à l’élevage de votre compte.',
+      );
+  @override
+  String merge_matched({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(
+        n,
+        one:
+            '1 enregistrement y figure déjà, par exemple un oiseau avec le même numéro de bague ou une espèce du même nom.',
+        other:
+            '${N} enregistrements y figurent déjà, par exemple des oiseaux avec le même numéro de bague ou des espèces du même nom.',
+      );
+  @override
+  String get merge_no_backup =>
+      'Il n’y a pas de sauvegarde dans le navigateur. Les informations divergentes de cet appareil sont perdues.';
 }
 
 // Path: account.online.plan

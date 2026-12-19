@@ -141,4 +141,75 @@ void main() {
       expect(find.text(link.done), findsOneWidget);
     });
   });
+
+  group('merging (#132)', () {
+    late LinkDevice tablet;
+
+    setUp(() async {
+      await phone.linker.upload('u1');
+      tablet = LinkDevice(account, await SharedPreferences.getInstance());
+      await tablet.breeder('tablet', birds: 3);
+    });
+    tearDown(() => tablet.close());
+
+    LinkSyncCubit tabletCubit() => LinkSyncCubit(
+          linker: tablet.linker,
+          userId: 'u1',
+          onLinked: () => started++,
+        );
+
+    test('previews, then merges and starts the sync', () async {
+      final sync = tabletCubit();
+      await sync.previewMerge();
+      final preview = sync.state as LinkSyncMergePreview;
+      expect(preview.preview.counts.added, {'birds': 1});
+
+      await sync.confirmMerge();
+
+      expect(sync.state, const LinkSyncState.done());
+      expect(await tablet.ids('birds'), ['anna-0', 'anna-1', 'tablet-2']);
+      expect(started, 1);
+      await sync.close();
+    });
+
+    test('the preview stops at the bird limit', () async {
+      account.limit = 2;
+      final sync = tabletCubit();
+      await sync.previewMerge();
+
+      expect(
+        sync.state,
+        const LinkSyncState.overLimit(activeBirds: 3, limit: 2),
+      );
+      await sync.close();
+    });
+
+    testWidgets('offers merging next to taking over', (tester) async {
+      final sync = tabletCubit();
+      addTearDown(sync.close);
+      await tester.runAsync(sync.load);
+      await tester.pumpWidget(
+        TranslationProvider(
+          child: MaterialApp(
+            home: BlocProvider.value(
+              value: sync,
+              child: const SyncLinkView(hasBackup: true),
+            ),
+          ),
+        ),
+      );
+      expect(find.text(link.confirm_adopt), findsOneWidget);
+
+      await tester.tap(find.text(link.merge_offer));
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.runAsync(
+        () => sync.stream.firstWhere((s) => s is LinkSyncMergePreview),
+      );
+      await tester.pump();
+
+      expect(find.text(link.merge_added(n: 1, N: 1)), findsOneWidget);
+      expect(find.text(link.merge_matched(n: 3, N: 3)), findsOneWidget);
+      expect(find.text(link.confirm_merge), findsOneWidget);
+    });
+  });
 }
