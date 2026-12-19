@@ -135,6 +135,8 @@ jobs:
       || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      url: ${{ steps.deploy.outputs.url }}
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -185,6 +187,7 @@ jobs:
 
       - name: Deploy to Cloudflare Pages
         if: steps.secrets.outputs.present
+        id: deploy
         env:
           BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
@@ -198,11 +201,14 @@ jobs:
             --commit-hash="$GITHUB_SHA" | tee deploy.log
           url=$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' deploy.log | tail -1)
           echo "Web app deployed: $url" >> "$GITHUB_STEP_SUMMARY"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
 
   website:
     name: Website
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      url: ${{ steps.deploy.outputs.url }}
     defaults:
       run:
         working-directory: website
@@ -239,6 +245,7 @@ jobs:
         run: npm run build
 
       - name: Deploy to Cloudflare Pages (test)
+        id: deploy
         if: >-
           env.CLOUDFLARE_API_TOKEN != ''
           && (github.event_name != 'pull_request'
@@ -267,3 +274,44 @@ jobs:
             --commit-hash="$GITHUB_SHA" | tee deploy.log
           url=$(grep -oE 'https://[a-z0-9.-]+\.pages\.dev' deploy.log | tail -1)
           echo "Website deployed: $url" >> "$GITHUB_STEP_SUMMARY"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+  preview-links:
+    name: Preview links
+    needs: [deploy-web, website]
+    if: >-
+      github.event_name == 'pull_request'
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && (needs.deploy-web.outputs.url != '' || needs.website.outputs.url != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      APP_URL: ${{ needs.deploy-web.outputs.url }}
+      SITE_URL: ${{ needs.website.outputs.url }}
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      # One comment per pull request, updated on every push.
+      - name: Post or update the preview comment
+        run: |
+          marker='<!-- preview-links -->'
+          body="$marker
+          ### Vorschau
+          | | Adresse |
+          |---|---|
+          | Web-App (Supabase dev) | ${APP_URL:-–} |
+          | Webseite | ${SITE_URL:-–} |
+
+          Stand: \`${SHA:0:7}\`"
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" \
+            --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" \
+              -f body="$body" > /dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
+              -f body="$body" > /dev/null
+          fi

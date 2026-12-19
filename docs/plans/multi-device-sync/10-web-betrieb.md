@@ -26,6 +26,8 @@ Updates, Fehlerfälle und Sicherheit.
 | dev | `dev.app.<domain>` (oder `.pages.dev`) | Supabase `dev` | Merge auf `main` |
 | prod | `app.<domain>` | Supabase `prod` | Release-Tag |
 
+- Vorschau: Der Job *Preview links* schreibt die Adressen von Web-App und
+  Webseite als Kommentar in den PR und aktualisiert ihn bei jedem Push.
 - Die Supabase-URL und der anon key kommen per `--dart-define` beim Build
   hinein, nicht als Datei.
 - Erlaubte Auth-Weiterleitungen in Supabase `dev`: `https://*.pages.dev/**`
