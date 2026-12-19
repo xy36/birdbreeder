@@ -7,6 +7,7 @@ import 'package:birdbreeder/models/contact/contact_actions.dart';
 import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/adaptive_columns.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -70,8 +71,11 @@ class ContactViewPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _ContactMethods(contact: current),
-                    _LinkedBirds(contact: current),
+                    AdaptiveColumns(
+                      spacing: 0,
+                      start: [_ContactMethods(contact: current)],
+                      end: [_LinkedBirds(contact: current)],
+                    ),
                     const SizedBox(height: 16),
                     _ActionBar(contact: current),
                   ],
