@@ -26,6 +26,7 @@ class BottomSheetHeader extends StatelessWidget {
           ),
           const Spacer(),
           IconButton(
+            tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
             icon: const Icon(AppIcons.close),
             onPressed: onClose != null
                 ? () {

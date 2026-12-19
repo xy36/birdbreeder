@@ -117,7 +117,9 @@
             "current_year": "ESTE AÑO",
             "from_short": "Desde",
             "to_short": "Hasta",
-            "pick_date": "Elegir fecha"
+            "pick_date": "Elegir fecha",
+            "previous": "Período anterior",
+            "next": "Período siguiente"
         },
         "filter": {
             "bird": "Pájaro",

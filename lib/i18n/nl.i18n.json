@@ -117,7 +117,9 @@
             "current_year": "DIT JAAR",
             "from_short": "Van",
             "to_short": "Tot",
-            "pick_date": "Datum kiezen"
+            "pick_date": "Datum kiezen",
+            "previous": "Vorige periode",
+            "next": "Volgende periode"
         },
         "filter": {
             "bird": "Vogel",

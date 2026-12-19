@@ -56,6 +56,8 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
               trailing: [
                 if (controller.text.isNotEmpty)
                   IconButton(
+                    tooltip:
+                        MaterialLocalizations.of(context).clearButtonTooltip,
                     onPressed: controller.clear,
                     icon: const Icon(AppIcons.close),
                   ),
@@ -64,6 +66,9 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
           ),
         ),
         IconButton(
+          tooltip: showSearch
+              ? MaterialLocalizations.of(context).closeButtonTooltip
+              : MaterialLocalizations.of(context).searchFieldLabel,
           onPressed: () {
             setState(() {
               showSearch = !showSearch;

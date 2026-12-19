@@ -47,6 +47,8 @@ class BirdDatePropertyField extends StatelessWidget {
                     const Icon(AppIcons.date),
                     if (field.value != null)
                       IconButton(
+                        tooltip: MaterialLocalizations.of(context)
+                            .clearButtonTooltip,
                         icon: const Icon(AppIcons.clear),
                         onPressed: () {
                           field.didChange(null);

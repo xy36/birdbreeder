@@ -104,6 +104,8 @@ class _PdfHeaderListPageState extends State<PdfHeaderListPage> {
                 title: Text(profile.name),
                 subtitle: profile.isDefault ? Text(tr.default_badge) : null,
                 trailing: IconButton(
+                  tooltip:
+                      MaterialLocalizations.of(context).deleteButtonTooltip,
                   icon: const Icon(AppIcons.deleteOutline),
                   onPressed: () => _confirmDelete(profile),
                 ),

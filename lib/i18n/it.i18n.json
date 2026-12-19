@@ -117,7 +117,9 @@
             "current_year": "QUEST'ANNO",
             "from_short": "Dal",
             "to_short": "Al",
-            "pick_date": "Scegli data"
+            "pick_date": "Scegli data",
+            "previous": "Periodo precedente",
+            "next": "Periodo successivo"
         },
         "filter": {
             "bird": "Uccello",

@@ -104,6 +104,8 @@ class GenericPickerField<T> extends StatelessWidget {
               enabled: enabled,
               suffixIcon: hasValue && enabled && clearable
                   ? IconButton(
+                      tooltip:
+                          MaterialLocalizations.of(context).clearButtonTooltip,
                       icon: const Icon(AppIcons.clear),
                       onPressed: () {
                         field.didChange(null);
