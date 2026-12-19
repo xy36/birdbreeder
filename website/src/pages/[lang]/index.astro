@@ -1,0 +1,15 @@
+---
+/** The start page in every language but German, which lives at `/`. */
+import Base from '../../layouts/Base.astro';
+import Home from '../../components/Home.astro';
+import { home } from '../../lib/home';
+import { langs, type Lang } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return langs.filter((lang) => lang !== 'de').map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+---
+<Base title={home[lang].title} description={home[lang].description} lang={lang} page="home">
+  <Home lang={lang} />
+</Base>

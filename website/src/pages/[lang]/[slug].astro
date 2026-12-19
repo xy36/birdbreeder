@@ -1,0 +1,27 @@
+---
+/**
+ * Pricing and FAQ in every language but German, under the slug of that
+ * language (e.g. `/fr/tarifs/`).
+ */
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Pricing from '../../components/Pricing.astro';
+import { faq } from '../../lib/faq';
+import { langs, slugs, type Lang } from '../../lib/i18n';
+import { pricing } from '../../lib/pricing';
+
+export function getStaticPaths() {
+  return langs
+    .filter((lang) => lang !== 'de')
+    .flatMap((lang) => (['pricing', 'faq'] as const).map((page) => ({
+      params: { lang, slug: slugs[page][lang] },
+      props: { page },
+    })));
+}
+const lang = Astro.params.lang as Lang;
+const { page } = Astro.props;
+const t = page === 'pricing' ? pricing[lang] : faq[lang];
+---
+<Base title={t.title} description={t.description} lang={lang} page={page}>
+  {page === 'pricing' ? <Pricing lang={lang} /> : <Faq lang={lang} />}
+</Base>

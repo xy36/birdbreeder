@@ -3,6 +3,6 @@ import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import { faq } from '../lib/faq';
 ---
-<Base title={faq.de.title} description={faq.de.description} lang="de" alternate="/en/faq/">
+<Base page="faq" title={faq.de.title} description={faq.de.description} lang="de">
   <Faq lang="de" />
 </Base>

@@ -1,4 +1,4 @@
-/** Texts of the start page in both languages. */
+/** Texts of the start page in every language. */
 export const home = {
   de: {
     title: 'Birdbreeder – Zuchtverwaltung für Vogelzüchter',
@@ -47,5 +47,101 @@ export const home = {
     ],
     pricingLink: 'All plans and prices',
     faqLink: 'Questions and answers',
+  },
+  es: {
+    title: 'Birdbreeder – gestión de cría para criadores de aves',
+    description:
+      'Aves, parejas, nidadas, pedigrí, salud y finanzas: en tu dispositivo o, con una cuenta, en todos tus dispositivos.',
+    headline: 'Tu cría. Clara, en cada dispositivo.',
+    open: 'Abrir en el navegador',
+    soon: 'Pronto en el App Store y en Google Play.',
+    featuresTitle: 'Qué hace Birdbreeder',
+    features: [
+      ['Aves', 'Número de anilla, especie, color, jaula y fotos.'],
+      ['Cría', 'Parejas, nidadas, huevos y recordatorios.'],
+      ['Pedigrí', 'Árbol genealógico y coeficiente de consanguinidad para cada emparejamiento.'],
+      ['Salud', 'Tratamientos, vacunas y hallazgos por ave.'],
+      ['Finanzas', 'Ingresos y gastos, informes y exportación.'],
+      ['Entrega', 'Entrega un ave con sus ancestros y fotos a un comprador mediante un código.'],
+    ],
+    modesTitle: 'Local o con cuenta',
+    modes: [
+      ['Local, gratis', 'Todos los datos se quedan en tu dispositivo. No necesitas cuenta.'],
+      ['Con cuenta', 'Sincronización entre móvil, tableta y navegador. Gratis hasta 10 aves activas; por encima, desde 2,99 € al mes.'],
+    ],
+    pricingLink: 'Todos los planes y precios',
+    faqLink: 'Preguntas y respuestas',
+  },
+  fr: {
+    title: 'Birdbreeder – gestion d’élevage pour éleveurs d’oiseaux',
+    description:
+      'Oiseaux, couples, couvées, pedigree, santé et finances – sur votre appareil ou, avec un compte, sur tous vos appareils.',
+    headline: 'Votre élevage. Clair, sur chaque appareil.',
+    open: 'Ouvrir dans le navigateur',
+    soon: 'Bientôt sur l’App Store et Google Play.',
+    featuresTitle: 'Ce que fait Birdbreeder',
+    features: [
+      ['Oiseaux', 'Numéro de bague, espèce, couleur, cage et photos.'],
+      ['Élevage', 'Couples, couvées, œufs et rappels.'],
+      ['Pedigree', 'Arbre généalogique et coefficient de consanguinité pour chaque accouplement.'],
+      ['Santé', 'Traitements, vaccinations et constats par oiseau.'],
+      ['Finances', 'Recettes et dépenses, bilans et export.'],
+      ['Cession', 'Cédez un oiseau avec ses ancêtres et ses photos à un acheteur grâce à un code.'],
+    ],
+    modesTitle: 'En local ou avec un compte',
+    modes: [
+      ['En local, gratuit', 'Toutes les données restent sur votre appareil. Aucun compte nécessaire.'],
+      ['Avec un compte', 'Synchronisation entre téléphone, tablette et navigateur. Gratuit jusqu’à 10 oiseaux actifs, au-delà à partir de 2,99 € par mois.'],
+    ],
+    pricingLink: 'Tous les forfaits et tarifs',
+    faqLink: 'Questions et réponses',
+  },
+  it: {
+    title: 'Birdbreeder – gestione dell’allevamento per allevatori di uccelli',
+    description:
+      'Uccelli, coppie, covate, pedigree, salute e finanze – sul tuo dispositivo o, con un account, su tutti i tuoi dispositivi.',
+    headline: 'Il tuo allevamento. Chiaro, su ogni dispositivo.',
+    open: 'Apri nel browser',
+    soon: 'Presto su App Store e Google Play.',
+    featuresTitle: 'Cosa fa Birdbreeder',
+    features: [
+      ['Uccelli', 'Numero di anello, specie, colore, gabbia e foto.'],
+      ['Riproduzione', 'Coppie, covate, uova e promemoria.'],
+      ['Pedigree', 'Albero genealogico e coefficiente di consanguineità per ogni accoppiamento.'],
+      ['Salute', 'Trattamenti, vaccinazioni e referti per ogni uccello.'],
+      ['Finanze', 'Entrate e uscite, resoconti ed esportazione.'],
+      ['Cessione', 'Cedi un uccello con antenati e foto a un acquirente tramite un codice.'],
+    ],
+    modesTitle: 'In locale o con un account',
+    modes: [
+      ['In locale, gratis', 'Tutti i dati restano sul tuo dispositivo. Nessun account necessario.'],
+      ['Con un account', 'Sincronizzazione tra smartphone, tablet e browser. Gratis fino a 10 uccelli attivi, oltre da 2,99 € al mese.'],
+    ],
+    pricingLink: 'Tutti i piani e i prezzi',
+    faqLink: 'Domande e risposte',
+  },
+  nl: {
+    title: 'Birdbreeder – kweekadministratie voor vogelkwekers',
+    description:
+      'Vogels, kweekparen, legsels, stamboom, gezondheid en financiën – op je apparaat of, met een account, op al je apparaten.',
+    headline: 'Je kweek. Overzichtelijk, op elk apparaat.',
+    open: 'Openen in de browser',
+    soon: 'Binnenkort in de App Store en Google Play.',
+    featuresTitle: 'Wat Birdbreeder doet',
+    features: [
+      ['Vogels', 'Ringnummer, soort, kleur, kooi en foto’s.'],
+      ['Kweek', 'Kweekparen, legsels, eieren en herinneringen.'],
+      ['Stamboom', 'Stamboom en inteeltcoëfficiënt voor elke koppeling.'],
+      ['Gezondheid', 'Behandelingen, vaccinaties en bevindingen per vogel.'],
+      ['Financiën', 'Inkomsten en uitgaven, overzichten en export.'],
+      ['Overdracht', 'Draag een vogel met voorouders en foto’s via een code over aan een koper.'],
+    ],
+    modesTitle: 'Lokaal of met een account',
+    modes: [
+      ['Lokaal, gratis', 'Alle gegevens blijven op je apparaat. Geen account nodig.'],
+      ['Met een account', 'Synchronisatie tussen telefoon, tablet en browser. Gratis tot 10 actieve vogels, daarboven vanaf € 2,99 per maand.'],
+    ],
+    pricingLink: 'Alle abonnementen en prijzen',
+    faqLink: 'Vragen en antwoorden',
   },
 } as const;
