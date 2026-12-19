@@ -51,8 +51,15 @@ typedef LeaveAccount = Future<void> Function({required bool removeData});
 class OnlineAccountCubit extends Cubit<OnlineAccountState>
     with BlocPresentationMixin<OnlineAccountState, OnlineAccountEvent> {
   /// Creates the cubit and follows the account service's sign-in state.
-  OnlineAccountCubit(this._service, {LeaveAccount? leave})
-      : _leave = leave,
+  ///
+  /// [restart] starts the app afresh once the data left the device, so no
+  /// screen keeps showing what was removed.
+  OnlineAccountCubit(
+    this._service, {
+    LeaveAccount? leave,
+    Future<void> Function()? restart,
+  })  : _leave = leave,
+        _restart = restart,
         super(OnlineAccountState(user: _service.current)) {
     _subscription = _service.changes.listen(
       (user) => emit(state.copyWith(user: user)),
@@ -61,6 +68,7 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
 
   final AccountService _service;
   final LeaveAccount? _leave;
+  final Future<void> Function()? _restart;
   late final StreamSubscription<AccountUser?> _subscription;
 
   /// Creates an account for [email].
@@ -98,6 +106,8 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
   Future<void> signOut({bool removeData = false}) => _run(() async {
         await _leave?.call(removeData: removeData);
         await _service.signOut();
+        final restart = _restart;
+        if (removeData && restart != null) return restart();
         emit(state.copyWith(user: null));
         emitPresentation(const OnlineAccountEvent.signedOut());
       });

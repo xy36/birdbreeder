@@ -1,6 +1,5 @@
 import 'dart:developer' as developer;
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:birdbreeder/app.dart';
 import 'package:birdbreeder/i18n/strings.g.dart';
@@ -11,6 +10,7 @@ import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/platform/database/database_file.dart';
 import 'package:birdbreeder/services/platform/reload/page_reload.dart';
 import 'package:birdbreeder/services/snackbar_service.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 /// Replaces the live data with the backup [file] and restarts the app.
@@ -60,6 +60,24 @@ Future<void> restoreAndRestart(File file) async {
       (_) => s1.get<SnackbarService>().showError(message),
     );
   }
+}
+
+/// Starts the app afresh on the data that is stored now.
+///
+/// Used after the data left the device, so every screen and cubit forgets
+/// it. The browser reloads the page; a device rebuilds its services and the
+/// widget tree, as after a restore.
+Future<void> restartApp() async {
+  if (kIsWeb) {
+    reloadPage();
+    return;
+  }
+  if (s1.isRegistered<AppDatabase>()) {
+    await s1.get<AppDatabase>().close();
+  }
+  await s1.reset();
+  await initializeDependencyInjection();
+  runApp(TranslationProvider(child: const App()));
 }
 
 /// Replaces the browser's data with the backup [bytes] and reloads the page.

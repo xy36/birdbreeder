@@ -9,6 +9,7 @@ import 'package:birdbreeder/features/account/online/plan_usage_row.dart';
 import 'package:birdbreeder/features/account/online/sync_status_row.dart';
 import 'package:birdbreeder/features/account/widgets/account_ui.dart';
 import 'package:birdbreeder/features/backup/cubit/backup_cubit.dart';
+import 'package:birdbreeder/features/backup/restore_and_restart.dart';
 import 'package:birdbreeder/features/sync/duplicates_cubit.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/injection.dart';
@@ -33,6 +34,7 @@ class OnlineAccountSection extends StatelessWidget {
       create: (_) => OnlineAccountCubit(
         s1<AccountService>(),
         leave: leaveAccount(),
+        restart: restartApp,
       ),
       child: OnlineAccountListener(
         child: Column(

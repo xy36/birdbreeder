@@ -1,4 +1,5 @@
 import 'package:birdbreeder/features/account/online/online_account_cubit.dart';
+import 'package:birdbreeder/services/images/image_store.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/sync/image_sync_hub.dart';
 import 'package:birdbreeder/services/sync/sync_cubit.dart';
@@ -19,6 +20,10 @@ LeaveAccount? leaveAccount() {
     s1<SyncCubit>().disconnect();
     if (s1.isRegistered<ImageSyncHub>()) s1<ImageSyncHub>().active = null;
     final linker = s1<SyncLinker>();
-    await (removeData ? linker.remove() : linker.detach());
+    if (!removeData) return linker.detach();
+    await linker.remove();
+    // Nothing references the photos any more; without the grace window
+    // they go now instead of on a later start.
+    await ImageStore.gc(const {}, grace: Duration.zero);
   };
 }
