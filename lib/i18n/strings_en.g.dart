@@ -5793,6 +5793,42 @@ class _TranslationsAccountOnlineLinkEn extends TranslationsAccountOnlineLinkDe {
   String get retry => 'Try again';
   @override
   String get close => 'Done';
+  @override
+  String get merge_offer => 'Merge …';
+  @override
+  String merge_differing({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        n,
+        one: '1 of them differs. Your account\'s version is kept.',
+        other:
+            '${N} of them differ. Your account\'s version is kept for those.',
+      );
+  @override
+  String get confirm_merge => 'Merge';
+  @override
+  String get merging => 'Merging …';
+  @override
+  String get back => 'Back';
+  @override
+  String merge_added({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        n,
+        one: '1 record from this device is added to your account\'s stock.',
+        other:
+            '${N} records from this device are added to your account\'s stock.',
+      );
+  @override
+  String merge_matched({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        n,
+        one:
+            '1 record is already there, for example a bird with the same ring number or a species with the same name.',
+        other:
+            '${N} records are already there, for example birds with the same ring number or species with the same name.',
+      );
+  @override
+  String get merge_no_backup =>
+      'There is no backup in the browser. Differing details on this device are lost.';
 }
 
 // Path: account.online.plan

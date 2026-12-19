@@ -84,6 +84,16 @@ class SyncLinkView extends StatelessWidget {
                       plan is LinkAdopt ? tr.confirm_adopt : tr.confirm_upload,
                     ),
                   ),
+                  if (plan is LinkAdopt && plan.localRecords > 0) ...[
+                    const SizedBox(height: 12),
+                    OutlinedButton(
+                      onPressed: cubit.previewMerge,
+                      child: Text(tr.merge_offer),
+                    ),
+                  ],
+                ],
+              LinkSyncMergePreview(:final preview) => [
+                  _MergePreview(preview: preview, hasBackup: hasBackup),
                 ],
               LinkSyncOverLimit(:final activeBirds, :final limit) => [
                   Icon(
@@ -94,15 +104,24 @@ class SyncLinkView extends StatelessWidget {
                   const SizedBox(height: 16),
                   Text(tr.over_limit(Birds: activeBirds, Limit: limit)),
                 ],
-              LinkSyncWorking(:final adopting, :final sent, :final total) => [
+              LinkSyncWorking(
+                :final adopting,
+                :final merging,
+                :final sent,
+                :final total,
+              ) =>
+                [
                   LinearProgressIndicator(
-                    value: adopting || total == 0 ? null : sent / total,
+                    value:
+                        adopting || merging || total == 0 ? null : sent / total,
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    adopting
-                        ? tr.adopting
-                        : tr.uploading(Sent: sent, Total: total),
+                    merging
+                        ? tr.merging
+                        : adopting
+                            ? tr.adopting
+                            : tr.uploading(Sent: sent, Total: total),
                   ),
                 ],
               LinkSyncDone(:final pending) => [
@@ -131,6 +150,54 @@ class SyncLinkView extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// What merging would add and match, with the button to run it (#132).
+class _MergePreview extends StatelessWidget {
+  const _MergePreview({required this.preview, required this.hasBackup});
+
+  final MergePreview preview;
+  final bool hasBackup;
+
+  static int _sum(int a, int b) => a + b;
+
+  @override
+  Widget build(BuildContext context) {
+    final tr = context.tr.account.online.link;
+    final cubit = context.read<LinkSyncCubit>();
+    final theme = Theme.of(context);
+    final added = preview.counts.added.values.fold<int>(0, _sum);
+    final matched = preview.counts.matched.values.fold<int>(0, _sum);
+    final differing = preview.counts.differing;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Icon(AppIcons.cloudSync, size: 48, color: theme.colorScheme.primary),
+        const SizedBox(height: 16),
+        Text(tr.merge_added(n: added, N: added)),
+        const SizedBox(height: 8),
+        Text(tr.merge_matched(n: matched, N: matched)),
+        if (differing > 0) ...[
+          const SizedBox(height: 8),
+          Text(tr.merge_differing(n: differing, N: differing)),
+        ],
+        const SizedBox(height: 12),
+        Text(
+          hasBackup ? tr.backup_note : tr.merge_no_backup,
+          style: hasBackup
+              ? theme.textTheme.bodySmall
+              : TextStyle(color: theme.colorScheme.error),
+        ),
+        const SizedBox(height: 24),
+        FilledButton(
+          onPressed: cubit.confirmMerge,
+          child: Text(tr.confirm_merge),
+        ),
+        const SizedBox(height: 12),
+        TextButton(onPressed: cubit.load, child: Text(tr.back)),
+      ],
     );
   }
 }

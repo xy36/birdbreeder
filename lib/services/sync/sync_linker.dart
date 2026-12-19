@@ -1,7 +1,9 @@
 import 'package:birdbreeder/services/database/app_database.dart';
+import 'package:birdbreeder/services/sync/bestand_merger.dart';
 import 'package:birdbreeder/services/sync/sync_engine.dart';
 import 'package:birdbreeder/services/sync/sync_link.dart';
 import 'package:birdbreeder/services/workspace/workspace_service.dart';
+import 'package:drift/drift.dart' show Variable;
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:uuid/uuid.dart';
 
@@ -48,6 +50,24 @@ class LinkOverLimitException implements Exception {
 
   /// What the plan allows.
   final int limit;
+}
+
+/// What merging this device's records into the account's Bestand would do.
+typedef MergePreview = ({
+  MergeCounts counts,
+
+  /// Active birds of the merged Bestand.
+  int activeBirds,
+
+  /// What the plan allows; `null` for no limit.
+  int? birdLimit,
+});
+
+/// Undoes a merge that only ran to be previewed.
+class _Preview implements Exception {
+  const _Preview(this.preview);
+
+  final MergePreview preview;
 }
 
 /// Opens an engine that syncs [workspaceId].
@@ -151,6 +171,102 @@ class SyncLinker {
       await engine.pull();
     });
     await link.setLinkedUser(userId);
+  }
+
+  /// Shows what [merge] would do, without changing anything.
+  ///
+  /// The merge runs in full against the account's Bestand inside a
+  /// transaction that is then rolled back.
+  Future<MergePreview> previewMerge() async {
+    try {
+      await _merged(await _ownRows(), _noCommit);
+    } on _Preview catch (rolledBack) {
+      return rolledBack.preview;
+    } finally {
+      workspace.reload();
+    }
+    throw StateError('The preview was not rolled back');
+  }
+
+  /// Takes over the account's Bestand and adds this device's records that
+  /// it lacks (#132); saves a backup first. Records both have keep the
+  /// account's version.
+  Future<void> merge(String userId) async {
+    final local = await _ownRows();
+    await backup?.call();
+    late SyncEngine engine;
+    try {
+      await _merged(local, (opened) async => engine = opened);
+    } finally {
+      workspace.reload();
+    }
+    await link.setLinkedUser(userId);
+    await engine.push();
+  }
+
+  /// Replaces the local records with the account's Bestand, adds [local]'s
+  /// new records and runs [commit]; without one, rolls back with the
+  /// preview.
+  Future<void> _merged(
+    BestandRows local,
+    Future<void> Function(SyncEngine engine) commit,
+  ) async {
+    final bestand = await server.myBestand();
+    if (bestand == null) throw StateError('The account has no Bestand');
+    await database.transaction(() async {
+      await _wipe();
+      await workspace.moveTo(bestand.id, syncTables);
+      final engine = engineFor(bestand.id);
+      await engine.open();
+      await engine.pull();
+      final plan =
+          BestandMerger(local: local, server: await _rows(all: true)).plan();
+      for (final table in BestandMerger.order) {
+        for (final row
+            in plan.inserts[table] ?? const <Map<String, Object?>>[]) {
+          final values = {...row, 'workspace_id': bestand.id};
+          await _insert(table, values);
+          await engine.track(table, row['id']! as String, values);
+        }
+      }
+      final preview = (
+        counts: plan.counts,
+        activeBirds: await _activeBirds(),
+        birdLimit: bestand.maxActiveBirds,
+      );
+      if (identical(commit, _noCommit)) throw _Preview(preview);
+      final limit = preview.birdLimit;
+      if (limit != null && preview.activeBirds > limit) {
+        throw LinkOverLimitException(preview.activeBirds, limit);
+      }
+      await commit(engine);
+    });
+  }
+
+  static Future<void> _noCommit(SyncEngine _) async {}
+
+  Future<BestandRows> _ownRows() => _rows(all: false);
+
+  /// The rows of every synced table; with [all], trashed ones too.
+  Future<BestandRows> _rows({required bool all}) async => {
+        for (final table in syncTables)
+          table: [
+            for (final row in await database
+                .customSelect(
+                  'SELECT * FROM $table${all ? '' : ' WHERE deleted IS NULL'}',
+                )
+                .get())
+              row.data,
+          ],
+      };
+
+  Future<void> _insert(String table, Map<String, Object?> values) {
+    final columns = values.keys.toList();
+    return database.customInsert(
+      'INSERT INTO $table (${columns.join(', ')}) '
+      'VALUES (${List.filled(columns.length, '?').join(', ')})',
+      variables: [for (final c in columns) Variable(values[c])],
+    );
   }
 
   /// Loads the account's Bestand anew after the server asked for it,

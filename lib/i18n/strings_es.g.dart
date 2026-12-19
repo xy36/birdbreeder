@@ -5813,6 +5813,44 @@ class _TranslationsAccountOnlineLinkEs extends TranslationsAccountOnlineLinkDe {
   String get retry => 'Reintentar';
   @override
   String get close => 'Listo';
+  @override
+  String get merge_offer => 'Combinar …';
+  @override
+  String merge_differing({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        n,
+        one:
+            'En 1 de ellos hay datos distintos. Se mantiene la versión de tu cuenta.',
+        other:
+            'En ${N} de ellos hay datos distintos. Se mantiene la versión de tu cuenta.',
+      );
+  @override
+  String get confirm_merge => 'Combinar';
+  @override
+  String get merging => 'Combinando …';
+  @override
+  String get back => 'Atrás';
+  @override
+  String merge_added({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        n,
+        one:
+            '1 registro de este dispositivo se añade a la colección de tu cuenta.',
+        other:
+            '${N} registros de este dispositivo se añaden a la colección de tu cuenta.',
+      );
+  @override
+  String merge_matched({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        n,
+        one:
+            '1 registro ya está allí, por ejemplo un ave con el mismo número de anilla o una especie con el mismo nombre.',
+        other:
+            '${N} registros ya están allí, por ejemplo aves con el mismo número de anilla o especies con el mismo nombre.',
+      );
+  @override
+  String get merge_no_backup =>
+      'En el navegador no hay copia de seguridad. Los datos distintos de este dispositivo se pierden.';
 }
 
 // Path: account.online.plan

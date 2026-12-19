@@ -90,6 +90,70 @@ void main() {
     expect(account.rows.rows('from-a-transfer', 'birds').keys, ['tablet-0']);
   });
 
+  group('merging a further device (#132)', () {
+    late LinkDevice tablet;
+
+    setUp(() async {
+      final phone = await device();
+      await phone.breeder('anna', birds: 2);
+      await phone.linker.upload('u1');
+      tablet = await device();
+      await tablet.breeder('tablet', birds: 1);
+      final ws = await tablet.workspace.id();
+      await tablet.db.customStatement(
+        'INSERT INTO birds (id, ringnumber, owner, father, workspace_id) '
+        "VALUES ('tablet-new', 'NL-9', 'me-tablet', 'tablet-0', ?)",
+        [ws],
+      );
+    });
+
+    test('the preview changes nothing', () async {
+      final preview = await tablet.linker.previewMerge();
+
+      expect(preview.counts.added, {'birds': 1});
+      expect(preview.counts.matched, {'contacts': 1, 'birds': 1});
+      expect(preview.activeBirds, 3);
+      expect(await tablet.ids('birds'), ['tablet-0', 'tablet-new']);
+      expect(await tablet.workspace.id(), isNot(account.bestand));
+      expect(tablet.linker.link.linkedUser, isNull);
+      expect(tablet.backups, 0);
+    });
+
+    test('adds the new records under the account records they match', () async {
+      await tablet.linker.merge('u1');
+
+      expect(await tablet.ids('birds'), ['anna-0', 'anna-1', 'tablet-new']);
+      final added = await tablet.db
+          .customSelect(
+            "SELECT father, owner, workspace_id FROM birds WHERE id = 'tablet-new'",
+          )
+          .getSingle();
+      expect(added.data, {
+        'father': 'anna-0',
+        'owner': 'me-anna',
+        'workspace_id': account.bestand,
+      });
+      expect(
+        account.rows.rows(account.bestand!, 'birds')['tablet-new']?['father'],
+        'anna-0',
+      );
+      expect(await tablet.workspace.id(), account.bestand);
+      expect(tablet.linker.link.linkedUser, 'u1');
+      expect(tablet.backups, 1);
+    });
+
+    test('refuses a merge over the plan limit and changes nothing', () async {
+      account.limit = 2;
+
+      await expectLater(
+        tablet.linker.merge('u1'),
+        throwsA(isA<LinkOverLimitException>()),
+      );
+      expect(await tablet.ids('birds'), ['tablet-0', 'tablet-new']);
+      expect(tablet.linker.link.linkedUser, isNull);
+    });
+  });
+
   test('reloading drops records the server purged meanwhile', () async {
     final phone = await device();
     await phone.breeder('anna', birds: 2);

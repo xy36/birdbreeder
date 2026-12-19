@@ -278,7 +278,24 @@
                 "done_pending": "La sincronización está activada. El resto se sube en segundo plano cuando vuelva la conexión.",
                 "failed": "No ha funcionado. Comprueba tu conexión a internet e inténtalo de nuevo.",
                 "retry": "Reintentar",
-                "close": "Listo"
+                "close": "Listo",
+                "merge_offer": "Combinar …",
+                "merge_differing": {
+                    "one": "En 1 de ellos hay datos distintos. Se mantiene la versión de tu cuenta.",
+                    "other": "En {{n}} de ellos hay datos distintos. Se mantiene la versión de tu cuenta."
+                },
+                "confirm_merge": "Combinar",
+                "merging": "Combinando …",
+                "back": "Atrás",
+                "merge_added": {
+                    "one": "1 registro de este dispositivo se añade a la colección de tu cuenta.",
+                    "other": "{{n}} registros de este dispositivo se añaden a la colección de tu cuenta."
+                },
+                "merge_matched": {
+                    "one": "1 registro ya está allí, por ejemplo un ave con el mismo número de anilla o una especie con el mismo nombre.",
+                    "other": "{{n}} registros ya están allí, por ejemplo aves con el mismo número de anilla o especies con el mismo nombre."
+                },
+                "merge_no_backup": "En el navegador no hay copia de seguridad. Los datos distintos de este dispositivo se pierden."
             },
             "plan": {
                 "title": "Plan: {{plan}}",

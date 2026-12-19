@@ -52,6 +52,7 @@ extension LinkSyncStatePatterns on LinkSyncState {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(LinkSyncLoading value)? loading,
     TResult Function(LinkSyncReady value)? ready,
+    TResult Function(LinkSyncMergePreview value)? mergePreview,
     TResult Function(LinkSyncOverLimit value)? overLimit,
     TResult Function(LinkSyncWorking value)? working,
     TResult Function(LinkSyncDone value)? done,
@@ -64,6 +65,8 @@ extension LinkSyncStatePatterns on LinkSyncState {
         return loading(_that);
       case LinkSyncReady() when ready != null:
         return ready(_that);
+      case LinkSyncMergePreview() when mergePreview != null:
+        return mergePreview(_that);
       case LinkSyncOverLimit() when overLimit != null:
         return overLimit(_that);
       case LinkSyncWorking() when working != null:
@@ -94,6 +97,7 @@ extension LinkSyncStatePatterns on LinkSyncState {
   TResult map<TResult extends Object?>({
     required TResult Function(LinkSyncLoading value) loading,
     required TResult Function(LinkSyncReady value) ready,
+    required TResult Function(LinkSyncMergePreview value) mergePreview,
     required TResult Function(LinkSyncOverLimit value) overLimit,
     required TResult Function(LinkSyncWorking value) working,
     required TResult Function(LinkSyncDone value) done,
@@ -105,6 +109,8 @@ extension LinkSyncStatePatterns on LinkSyncState {
         return loading(_that);
       case LinkSyncReady():
         return ready(_that);
+      case LinkSyncMergePreview():
+        return mergePreview(_that);
       case LinkSyncOverLimit():
         return overLimit(_that);
       case LinkSyncWorking():
@@ -132,6 +138,7 @@ extension LinkSyncStatePatterns on LinkSyncState {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(LinkSyncLoading value)? loading,
     TResult? Function(LinkSyncReady value)? ready,
+    TResult? Function(LinkSyncMergePreview value)? mergePreview,
     TResult? Function(LinkSyncOverLimit value)? overLimit,
     TResult? Function(LinkSyncWorking value)? working,
     TResult? Function(LinkSyncDone value)? done,
@@ -143,6 +150,8 @@ extension LinkSyncStatePatterns on LinkSyncState {
         return loading(_that);
       case LinkSyncReady() when ready != null:
         return ready(_that);
+      case LinkSyncMergePreview() when mergePreview != null:
+        return mergePreview(_that);
       case LinkSyncOverLimit() when overLimit != null:
         return overLimit(_that);
       case LinkSyncWorking() when working != null:
@@ -172,8 +181,9 @@ extension LinkSyncStatePatterns on LinkSyncState {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loading,
     TResult Function(LinkPlan plan)? ready,
+    TResult Function(MergePreview preview)? mergePreview,
     TResult Function(int activeBirds, int limit)? overLimit,
-    TResult Function(bool adopting, int sent, int total)? working,
+    TResult Function(bool adopting, bool merging, int sent, int total)? working,
     TResult Function(bool pending)? done,
     TResult Function()? failed,
     required TResult orElse(),
@@ -184,10 +194,12 @@ extension LinkSyncStatePatterns on LinkSyncState {
         return loading();
       case LinkSyncReady() when ready != null:
         return ready(_that.plan);
+      case LinkSyncMergePreview() when mergePreview != null:
+        return mergePreview(_that.preview);
       case LinkSyncOverLimit() when overLimit != null:
         return overLimit(_that.activeBirds, _that.limit);
       case LinkSyncWorking() when working != null:
-        return working(_that.adopting, _that.sent, _that.total);
+        return working(_that.adopting, _that.merging, _that.sent, _that.total);
       case LinkSyncDone() when done != null:
         return done(_that.pending);
       case LinkSyncFailed() when failed != null:
@@ -214,8 +226,10 @@ extension LinkSyncStatePatterns on LinkSyncState {
   TResult when<TResult extends Object?>({
     required TResult Function() loading,
     required TResult Function(LinkPlan plan) ready,
+    required TResult Function(MergePreview preview) mergePreview,
     required TResult Function(int activeBirds, int limit) overLimit,
-    required TResult Function(bool adopting, int sent, int total) working,
+    required TResult Function(bool adopting, bool merging, int sent, int total)
+        working,
     required TResult Function(bool pending) done,
     required TResult Function() failed,
   }) {
@@ -225,10 +239,12 @@ extension LinkSyncStatePatterns on LinkSyncState {
         return loading();
       case LinkSyncReady():
         return ready(_that.plan);
+      case LinkSyncMergePreview():
+        return mergePreview(_that.preview);
       case LinkSyncOverLimit():
         return overLimit(_that.activeBirds, _that.limit);
       case LinkSyncWorking():
-        return working(_that.adopting, _that.sent, _that.total);
+        return working(_that.adopting, _that.merging, _that.sent, _that.total);
       case LinkSyncDone():
         return done(_that.pending);
       case LinkSyncFailed():
@@ -252,8 +268,10 @@ extension LinkSyncStatePatterns on LinkSyncState {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loading,
     TResult? Function(LinkPlan plan)? ready,
+    TResult? Function(MergePreview preview)? mergePreview,
     TResult? Function(int activeBirds, int limit)? overLimit,
-    TResult? Function(bool adopting, int sent, int total)? working,
+    TResult? Function(bool adopting, bool merging, int sent, int total)?
+        working,
     TResult? Function(bool pending)? done,
     TResult? Function()? failed,
   }) {
@@ -263,10 +281,12 @@ extension LinkSyncStatePatterns on LinkSyncState {
         return loading();
       case LinkSyncReady() when ready != null:
         return ready(_that.plan);
+      case LinkSyncMergePreview() when mergePreview != null:
+        return mergePreview(_that.preview);
       case LinkSyncOverLimit() when overLimit != null:
         return overLimit(_that.activeBirds, _that.limit);
       case LinkSyncWorking() when working != null:
-        return working(_that.adopting, _that.sent, _that.total);
+        return working(_that.adopting, _that.merging, _that.sent, _that.total);
       case LinkSyncDone() when done != null:
         return done(_that.pending);
       case LinkSyncFailed() when failed != null:
@@ -375,6 +395,71 @@ class _$LinkSyncReadyCopyWithImpl<$Res>
 
 /// @nodoc
 
+class LinkSyncMergePreview implements LinkSyncState {
+  const LinkSyncMergePreview(this.preview);
+
+  final MergePreview preview;
+
+  /// Create a copy of LinkSyncState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $LinkSyncMergePreviewCopyWith<LinkSyncMergePreview> get copyWith =>
+      _$LinkSyncMergePreviewCopyWithImpl<LinkSyncMergePreview>(
+          this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is LinkSyncMergePreview &&
+            (identical(other.preview, preview) || other.preview == preview));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, preview);
+
+  @override
+  String toString() {
+    return 'LinkSyncState.mergePreview(preview: $preview)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $LinkSyncMergePreviewCopyWith<$Res>
+    implements $LinkSyncStateCopyWith<$Res> {
+  factory $LinkSyncMergePreviewCopyWith(LinkSyncMergePreview value,
+          $Res Function(LinkSyncMergePreview) _then) =
+      _$LinkSyncMergePreviewCopyWithImpl;
+  @useResult
+  $Res call({MergePreview preview});
+}
+
+/// @nodoc
+class _$LinkSyncMergePreviewCopyWithImpl<$Res>
+    implements $LinkSyncMergePreviewCopyWith<$Res> {
+  _$LinkSyncMergePreviewCopyWithImpl(this._self, this._then);
+
+  final LinkSyncMergePreview _self;
+  final $Res Function(LinkSyncMergePreview) _then;
+
+  /// Create a copy of LinkSyncState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? preview = null,
+  }) {
+    return _then(LinkSyncMergePreview(
+      null == preview
+          ? _self.preview
+          : preview // ignore: cast_nullable_to_non_nullable
+              as MergePreview,
+    ));
+  }
+}
+
+/// @nodoc
+
 class LinkSyncOverLimit implements LinkSyncState {
   const LinkSyncOverLimit({required this.activeBirds, required this.limit});
 
@@ -448,10 +533,16 @@ class _$LinkSyncOverLimitCopyWithImpl<$Res>
 /// @nodoc
 
 class LinkSyncWorking implements LinkSyncState {
-  const LinkSyncWorking({this.adopting = false, this.sent = 0, this.total = 0});
+  const LinkSyncWorking(
+      {this.adopting = false,
+      this.merging = false,
+      this.sent = 0,
+      this.total = 0});
 
   @JsonKey()
   final bool adopting;
+  @JsonKey()
+  final bool merging;
   @JsonKey()
   final int sent;
   @JsonKey()
@@ -471,16 +562,17 @@ class LinkSyncWorking implements LinkSyncState {
             other is LinkSyncWorking &&
             (identical(other.adopting, adopting) ||
                 other.adopting == adopting) &&
+            (identical(other.merging, merging) || other.merging == merging) &&
             (identical(other.sent, sent) || other.sent == sent) &&
             (identical(other.total, total) || other.total == total));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, adopting, sent, total);
+  int get hashCode => Object.hash(runtimeType, adopting, merging, sent, total);
 
   @override
   String toString() {
-    return 'LinkSyncState.working(adopting: $adopting, sent: $sent, total: $total)';
+    return 'LinkSyncState.working(adopting: $adopting, merging: $merging, sent: $sent, total: $total)';
   }
 }
 
@@ -491,7 +583,7 @@ abstract mixin class $LinkSyncWorkingCopyWith<$Res>
           LinkSyncWorking value, $Res Function(LinkSyncWorking) _then) =
       _$LinkSyncWorkingCopyWithImpl;
   @useResult
-  $Res call({bool adopting, int sent, int total});
+  $Res call({bool adopting, bool merging, int sent, int total});
 }
 
 /// @nodoc
@@ -507,6 +599,7 @@ class _$LinkSyncWorkingCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   $Res call({
     Object? adopting = null,
+    Object? merging = null,
     Object? sent = null,
     Object? total = null,
   }) {
@@ -514,6 +607,10 @@ class _$LinkSyncWorkingCopyWithImpl<$Res>
       adopting: null == adopting
           ? _self.adopting
           : adopting // ignore: cast_nullable_to_non_nullable
+              as bool,
+      merging: null == merging
+          ? _self.merging
+          : merging // ignore: cast_nullable_to_non_nullable
               as bool,
       sent: null == sent
           ? _self.sent

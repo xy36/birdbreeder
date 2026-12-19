@@ -278,7 +278,24 @@
                 "done_pending": "Sync is on. The rest is uploaded in the background once the connection is back.",
                 "failed": "That did not work. Please check your internet connection and try again.",
                 "retry": "Try again",
-                "close": "Done"
+                "close": "Done",
+                "merge_offer": "Merge …",
+                "merge_differing": {
+                    "one": "1 of them differs. Your account's version is kept.",
+                    "other": "{{n}} of them differ. Your account's version is kept for those."
+                },
+                "confirm_merge": "Merge",
+                "merging": "Merging …",
+                "back": "Back",
+                "merge_added": {
+                    "one": "1 record from this device is added to your account's stock.",
+                    "other": "{{n}} records from this device are added to your account's stock."
+                },
+                "merge_matched": {
+                    "one": "1 record is already there, for example a bird with the same ring number or a species with the same name.",
+                    "other": "{{n}} records are already there, for example birds with the same ring number or species with the same name."
+                },
+                "merge_no_backup": "There is no backup in the browser. Differing details on this device are lost."
             },
             "plan": {
                 "title": "Plan: {{plan}}",

@@ -278,7 +278,24 @@
                 "done_pending": "Synchronisatie is ingeschakeld. De rest wordt op de achtergrond geüpload zodra de verbinding terug is.",
                 "failed": "Dat is niet gelukt. Controleer je internetverbinding en probeer het opnieuw.",
                 "retry": "Opnieuw proberen",
-                "close": "Klaar"
+                "close": "Klaar",
+                "merge_offer": "Samenvoegen …",
+                "merge_differing": {
+                    "one": "Bij 1 daarvan wijken gegevens af. Daar blijft de versie in je account gelden.",
+                    "other": "Bij {{n}} daarvan wijken gegevens af. Daar blijft de versie in je account gelden."
+                },
+                "confirm_merge": "Samenvoegen",
+                "merging": "Bezig met samenvoegen …",
+                "back": "Terug",
+                "merge_added": {
+                    "one": "1 item van dit apparaat wordt toegevoegd aan de kweek in je account.",
+                    "other": "{{n}} items van dit apparaat worden toegevoegd aan de kweek in je account."
+                },
+                "merge_matched": {
+                    "one": "1 item staat er al, bijvoorbeeld een vogel met hetzelfde ringnummer of een soort met dezelfde naam.",
+                    "other": "{{n}} items staan er al, bijvoorbeeld vogels met hetzelfde ringnummer of soorten met dezelfde naam."
+                },
+                "merge_no_backup": "In de browser is er geen back-up. Afwijkende gegevens op dit apparaat gaan verloren."
             },
             "plan": {
                 "title": "Abonnement: {{plan}}",
