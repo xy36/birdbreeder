@@ -1,14 +1,23 @@
 ---
 /** The frame around every page of the website. */
-import { isProduction } from '../lib/site';
+import { appUrl, isProduction } from '../lib/site';
+import { nav } from '../lib/nav';
 
 interface Props {
   title: string;
   description: string;
   lang?: 'de' | 'en';
+  /** The same page in the other language; the start page by default. */
+  alternate?: string;
 }
 const { title, description, lang = 'de' } = Astro.props;
-const other = lang === 'de' ? { href: '/en/', label: 'English' } : { href: '/', label: 'Deutsch' };
+const otherLang = lang === 'de' ? 'en' : 'de';
+const other = {
+  href: Astro.props.alternate ?? nav[otherLang].home,
+  label: lang === 'de' ? 'English' : 'Deutsch',
+};
+const links = nav[lang];
+const here = Astro.url.pathname;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -22,11 +31,18 @@ const other = lang === 'de' ? { href: '/en/', label: 'English' } : { href: '/', 
     <meta property="og:type" content="website" />
     {!isProduction && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.png" />
+    <link rel="alternate" hreflang={otherLang} href={other.href} />
   </head>
   <body>
     <header>
-      <a class="brand" href={lang === 'de' ? '/' : '/en/'}>Birdbreeder</a>
-      <a href={other.href} hreflang={lang === 'de' ? 'en' : 'de'}>{other.label}</a>
+      <a class="brand" href={links.home}>Birdbreeder</a>
+      <nav>
+        {links.pages.map(([href, label]) => (
+          <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>
+        ))}
+        {appUrl && <a href={appUrl}>{links.open}</a>}
+        <a href={other.href} hreflang={otherLang} lang={otherLang}>{other.label}</a>
+      </nav>
     </header>
     <main><slot /></main>
     <footer>
@@ -41,7 +57,9 @@ const other = lang === 'de' ? { href: '/en/', label: 'English' } : { href: '/', 
   * { box-sizing: border-box; }
   body { margin: 0; font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--ink); }
   header, main, footer { max-width: 60rem; margin: 0 auto; padding: 1rem 1.25rem; }
-  header, footer { display: flex; gap: 1.25rem; align-items: center; justify-content: space-between; }
+  header, footer { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; justify-content: space-between; }
+  nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+  nav a[aria-current] { font-weight: 700; text-decoration: none; }
   footer { justify-content: flex-start; color: var(--soft); border-top: 1px solid var(--line); margin-top: 3rem; }
   a { color: var(--accent); }
   .brand { font-weight: 800; font-size: 1.2rem; text-decoration: none; }
@@ -52,5 +70,10 @@ const other = lang === 'de' ? { href: '/en/', label: 'English' } : { href: '/', 
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.25rem; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 32px rgba(0,0,0,.08); }
   .card h3 { margin: 0 0 .25rem; }
   .button { display: inline-block; padding: .75rem 1.25rem; border-radius: 12px; background: var(--accent); color: var(--card); font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 40%, transparent); }
+  .price { font-size: 1.75rem; font-weight: 800; margin: .25rem 0 0; }
+  .soft { color: var(--soft); margin: 0 0 .75rem; }
+  .card ul { padding-left: 1.1rem; margin: .5rem 0 0; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .75rem 1rem; margin: .75rem 0; }
+  summary { font-weight: 600; cursor: pointer; }
   .notice { border-left: 4px solid var(--accent); padding: .5rem 1rem; background: var(--card); }
 </style>

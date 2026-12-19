@@ -1,0 +1,39 @@
+---
+/** The pricing page body, shared by the German and English page. */
+import { euro, plans, pricing } from '../lib/pricing';
+
+interface Props { lang: 'de' | 'en' }
+const { lang } = Astro.props;
+const t = pricing[lang];
+---
+<h1>{t.headline}</h1>
+<p class="lead">{t.lead}</p>
+<div class="grid">
+  {plans.map((plan) => (
+    <section class="card">
+      <h3>{t.names[plan.plan]}</h3>
+      <p class="price">
+        {plan.monthly === 0 ? t.free : `${euro(plan.monthly, lang)} ${t.perMonth}`}
+      </p>
+      <p class="soft">{plan.yearly > 0 ? t.perYear(euro(plan.yearly, lang)) : '\u00a0'}</p>
+      <ul>
+        {plan.account ? (
+          <>
+            <li>{t.birds(plan.activeBirds)}</li>
+            <li>{t.images(plan.imagesPerBird)}</li>
+            <li>{t.extras}</li>
+          </>
+        ) : (
+          <>
+            <li>{t.noAccount}</li>
+            <li>{t.noSync}</li>
+            <li>{t.images(plan.imagesPerBird)}</li>
+          </>
+        )}
+      </ul>
+    </section>
+  ))}
+</div>
+<ul>
+  {t.notes.map((note) => <li>{note}</li>)}
+</ul>

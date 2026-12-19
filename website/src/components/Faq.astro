@@ -1,0 +1,14 @@
+---
+/** The FAQ page body, shared by the German and English page. */
+import { faq } from '../lib/faq';
+
+interface Props { lang: 'de' | 'en' }
+const t = faq[Astro.props.lang];
+---
+<h1>{t.headline}</h1>
+{t.items.map(([question, answer]) => (
+  <details>
+    <summary>{question}</summary>
+    <p>{answer}</p>
+  </details>
+))}

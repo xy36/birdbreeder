@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pricing from '../../components/Pricing.astro';
+import { pricing } from '../../lib/pricing';
+---
+<Base title={pricing.en.title} description={pricing.en.description} lang="en" alternate="/preise/">
+  <Pricing lang="en" />
+</Base>

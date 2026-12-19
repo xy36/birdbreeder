@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import { faq } from '../../lib/faq';
+---
+<Base title={faq.en.title} description={faq.en.description} lang="en" alternate="/faq/">
+  <Faq lang="en" />
+</Base>
