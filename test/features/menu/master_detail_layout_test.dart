@@ -15,6 +15,7 @@ Future<void> _pump(
   double width,
   List<String> routes, {
   Set<String> fullWidthRoots = const {},
+  Set<String> dashboardRoots = const {},
 }) {
   tester.view
     ..physicalSize = Size(width, 800)
@@ -28,6 +29,7 @@ Future<void> _pump(
             routes: routes,
             masterFor: _masters,
             fullWidthRoots: fullWidthRoots,
+            dashboardRoots: dashboardRoots,
             navigator: _navigator,
           ),
         ),
@@ -97,6 +99,15 @@ void main() {
     await _pump(tester, 1600, ['Table', 'Bird'], fullWidthRoots: {'Table'});
 
     expect(frameWidth(tester), MasterDetailFrame.maxDetailWidth);
+  });
+
+  testWidgets('a dashboard root gets room for columns, pages above it not',
+      (tester) async {
+    await _pump(tester, 1600, ['Home'], dashboardRoots: {'Home'});
+    expect(frameWidth(tester), MasterDetailFrame.maxDetailWidth);
+
+    await _pump(tester, 1600, ['Home', 'Calendar'], dashboardRoots: {'Home'});
+    expect(frameWidth(tester), MasterDetailFrame.maxColumnWidth);
   });
 
   testWidgets('list and detail use the whole width of a large window',

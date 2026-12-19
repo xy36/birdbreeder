@@ -88,6 +88,7 @@ class MasterDetailFrame extends StatelessWidget {
           ? null
           : _masterFor(root),
       fullWidthRoots: {if (birdsAsTable) BirdsOverviewRoute.name},
+      dashboardRoots: const {HomeRoute.name},
       navigator: navigator,
     );
   }
@@ -103,6 +104,7 @@ class MasterDetailLayout extends StatelessWidget {
     required this.masterFor,
     required this.navigator,
     this.fullWidthRoots = const {},
+    this.dashboardRoots = const {},
     super.key,
   });
 
@@ -119,6 +121,10 @@ class MasterDetailLayout extends StatelessWidget {
   /// them, such as the birds table.
   final Set<String> fullWidthRoots;
 
+  /// Root pages laid out in columns, such as today's overview: they get
+  /// [MasterDetailFrame.maxDetailWidth] while nothing is open above them.
+  final Set<String> dashboardRoots;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
         builder: (context, constraints) {
@@ -127,11 +133,14 @@ class MasterDetailLayout extends StatelessWidget {
               ? null
               : masterFor(routes.first);
           if (master == null) {
-            final overFullWidth = fullWidthRoots.contains(routes.firstOrNull);
+            final root = routes.firstOrNull;
+            final overFullWidth = fullWidthRoots.contains(root);
+            final dashboard = dashboardRoots.contains(root);
             return _Centered(
               maxWidth: switch (routes.length) {
                 1 when overFullWidth => MasterDetailFrame.maxFrameWidth,
                 > 1 when overFullWidth => MasterDetailFrame.maxDetailWidth,
+                1 when dashboard => MasterDetailFrame.maxDetailWidth,
                 _ => MasterDetailFrame.maxColumnWidth,
               },
               child: navigator,

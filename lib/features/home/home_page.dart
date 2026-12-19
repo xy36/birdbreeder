@@ -36,9 +36,6 @@ class HomePage extends StatelessWidget {
       now: DateTime.now(),
       reminderSettings: context.watch<ReminderSettingsCubit>().state,
     );
-    final hasBroods =
-        summary.expectedHatches.isNotEmpty || summary.runningBroods.isNotEmpty;
-
     return Scaffold(
       body: FloatingHeaderScrollView(
         header: SharedAppBarWithDrawer(
@@ -54,54 +51,126 @@ class HomePage extends StatelessWidget {
         slivers: [
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-            sliver: SliverList.list(
-              children: [
-                _Hero(
-                  firstName: resources.contacts.appUser?.firstName,
-                  hatchesThisWeek: summary.hatchesThisWeek,
-                  taskCount: summary.tasks.length,
-                ),
-                const SizedBox(height: 20),
-                if (summary.tasks.isNotEmpty) ...[
-                  _SectionHeader(
-                    icon: AppIcons.reminders,
-                    label: context.tr.home.tasks.title,
+            sliver: SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _Hero(
+                    firstName: resources.contacts.appUser?.firstName,
+                    hatchesThisWeek: summary.hatchesThisWeek,
+                    taskCount: summary.tasks.length,
                   ),
-                  _TaskList(tasks: summary.tasks),
                   const SizedBox(height: 20),
+                  _HomeSections(summary: summary),
                 ],
-                if (!hasBroods) ...[
-                  const _NoBroodsCard(),
-                  const SizedBox(height: 20),
-                ],
-                if (summary.expectedHatches.isNotEmpty) ...[
-                  _SectionHeader(
-                    icon: AppIcons.hatchExpected,
-                    label: context.tr.home.hatches.title,
-                    action: context.tr.home.hatches.calendar,
-                    onAction: () => _openCalendar(context),
-                  ),
-                  _HatchStrip(hatches: summary.expectedHatches),
-                  const SizedBox(height: 20),
-                ],
-                if (summary.runningBroods.isNotEmpty) ...[
-                  _SectionHeader(
-                    icon: AppIcons.menuBreedings,
-                    label: context.tr.home.broods.title,
-                  ),
-                  _BroodList(broods: summary.runningBroods),
-                  const SizedBox(height: 20),
-                ],
-                const _QuickActions(),
-                const SizedBox(height: 20),
-                _StatGrid(summary: summary),
-              ],
+              ),
             ),
           ),
         ],
       ),
     );
   }
+}
+
+/// The sections below the headline: one column on a phone, and on a wide
+/// screen the daily work (tasks, broods) beside the overview (figures,
+/// hatches, shortcuts).
+class _HomeSections extends StatelessWidget {
+  const _HomeSections({required this.summary});
+
+  /// Narrowest width that shows two columns.
+  static const double twoColumnsFrom = 820;
+
+  static const double _gap = 20;
+
+  final HomeSummary summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final hasBroods =
+        summary.expectedHatches.isNotEmpty || summary.runningBroods.isNotEmpty;
+    final tasks = summary.tasks.isEmpty
+        ? null
+        : _Section(
+            header: _SectionHeader(
+              icon: AppIcons.reminders,
+              label: context.tr.home.tasks.title,
+            ),
+            child: _TaskList(tasks: summary.tasks),
+          );
+    final noBroods = hasBroods ? null : const _NoBroodsCard();
+    final hatches = summary.expectedHatches.isEmpty
+        ? null
+        : _Section(
+            header: _SectionHeader(
+              icon: AppIcons.hatchExpected,
+              label: context.tr.home.hatches.title,
+              action: context.tr.home.hatches.calendar,
+              onAction: () => _openCalendar(context),
+            ),
+            child: _HatchStrip(hatches: summary.expectedHatches),
+          );
+    final broods = summary.runningBroods.isEmpty
+        ? null
+        : _Section(
+            header: _SectionHeader(
+              icon: AppIcons.menuBreedings,
+              label: context.tr.home.broods.title,
+            ),
+            child: _BroodList(broods: summary.runningBroods),
+          );
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < twoColumnsFrom) {
+          return _column([
+            tasks,
+            noBroods,
+            hatches,
+            broods,
+            const _QuickActions(),
+            _StatGrid(summary: summary),
+          ]);
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: _gap,
+          children: [
+            Expanded(child: _column([tasks, noBroods, broods])),
+            Expanded(
+              child: _column([
+                _StatGrid(summary: summary, maxColumns: 2),
+                hatches,
+                const _QuickActions(),
+              ]),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  static Widget _column(List<Widget?> sections) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: _gap,
+        children: [
+          for (final section in sections)
+            if (section != null) section,
+        ],
+      );
+}
+
+/// A section header over its content.
+class _Section extends StatelessWidget {
+  const _Section({required this.header, required this.child});
+
+  final Widget header;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [header, child],
+      );
 }
 
 void _openCalendar(BuildContext context) =>
@@ -730,9 +799,12 @@ class _QuickActions extends StatelessWidget {
 }
 
 class _StatGrid extends StatelessWidget {
-  const _StatGrid({required this.summary});
+  const _StatGrid({required this.summary, this.maxColumns = 4});
 
   final HomeSummary summary;
+
+  /// Most tiles in a row; the side column of a wide screen keeps two.
+  final int maxColumns;
 
   @override
   Widget build(BuildContext context) {
@@ -775,7 +847,7 @@ class _StatGrid extends StatelessWidget {
     ];
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = constraints.maxWidth >= 600 ? 4 : 2;
+        final columns = constraints.maxWidth >= 600 ? maxColumns : 2;
         const gap = 12.0;
         final width = (constraints.maxWidth - gap * (columns - 1)) / columns;
         return Wrap(
