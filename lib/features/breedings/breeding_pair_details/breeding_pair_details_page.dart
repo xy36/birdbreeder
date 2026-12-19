@@ -22,6 +22,7 @@ import 'package:birdbreeder/models/egg/entity/egg.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/utils.dart';
+import 'package:birdbreeder/shared/widgets/adaptive_columns.dart';
 import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 import 'package:birdbreeder/shared/widgets/inbreeding_banner.dart';
@@ -106,72 +107,78 @@ class BreedingPairDetailsPage extends StatelessWidget {
             slivers: [
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(12, 16, 12, 110),
-                sliver: SliverList(
-                  delegate: SliverChildListDelegate([
-                    if (inbreeding != null && inbreeding.hasInbreeding) ...[
-                      InbreedingBanner(
-                        result: inbreeding,
-                        onTap: () => showInbreedingDetails(context, inbreeding),
-                      ),
-                      const SizedBox(height: 14),
-                    ],
-                    if (currentBrood != null) ...[
-                      _SectionLabel(
-                        icon: AppIcons.currentBrood,
-                        label: tr.pair_detail.current_brood,
-                        accent: cs.tertiary,
-                      ),
-                      const SizedBox(height: 8),
-                      _CurrentBroodHero(
-                        brood: currentBrood,
-                        pair: pair,
-                        eggs: eggsByBrood[currentBrood.id] ?? [],
-                        onTap: () => onOpenBrood(context, currentBrood),
-                      ),
-                      const SizedBox(height: 14),
-                    ],
-                    _SectionLabel(
-                      icon: AppIcons.history,
-                      label: history.isEmpty
-                          ? tr.pair_detail.history
-                          : '${tr.pair_detail.history} · ${history.length == 1 ? tr.pair_detail.history_count_one(Count: history.length) : tr.pair_detail.history_count_other(Count: history.length)}',
-                      accent: cs.onSurfaceVariant,
-                    ),
-                    const SizedBox(height: 8),
-                    if (history.isEmpty && currentBrood == null)
-                      Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: Center(
-                          child: Text(
-                            tr.brood.empty,
-                            style: TextStyle(color: cs.onSurfaceVariant),
-                          ),
+                sliver: SliverToBoxAdapter(
+                  child: AdaptiveColumns(
+                    spacing: 0,
+                    start: [
+                      if (inbreeding != null && inbreeding.hasInbreeding) ...[
+                        InbreedingBanner(
+                          result: inbreeding,
+                          onTap: () =>
+                              showInbreedingDetails(context, inbreeding),
                         ),
-                      )
-                    else
-                      for (final b in history) ...[
-                        _HistoryBroodCard(
-                          brood: b,
-                          pair: pair,
-                          eggs: eggsByBrood[b.id] ?? [],
-                          onTap: () => onOpenBrood(context, b),
+                        const SizedBox(height: 14),
+                      ],
+                      if (currentBrood != null) ...[
+                        _SectionLabel(
+                          icon: AppIcons.currentBrood,
+                          label: tr.pair_detail.current_brood,
+                          accent: cs.tertiary,
                         ),
                         const SizedBox(height: 8),
+                        _CurrentBroodHero(
+                          brood: currentBrood,
+                          pair: pair,
+                          eggs: eggsByBrood[currentBrood.id] ?? [],
+                          onTap: () => onOpenBrood(context, currentBrood),
+                        ),
+                        const SizedBox(height: 14),
                       ],
-                    if (seasons.isNotEmpty) ...[
-                      const SizedBox(height: 6),
+                      if (seasons.isNotEmpty) ...[
+                        _SectionLabel(
+                          icon: AppIcons.stats,
+                          label: tr.stats.seasons,
+                          accent: cs.onSurfaceVariant,
+                        ),
+                        const SizedBox(height: 8),
+                        for (final season in seasons) ...[
+                          _SeasonCard(season: season),
+                          const SizedBox(height: 8),
+                        ],
+                        const SizedBox(height: 6),
+                      ],
+                    ],
+                    end: [
                       _SectionLabel(
-                        icon: AppIcons.stats,
-                        label: tr.stats.seasons,
+                        icon: AppIcons.history,
+                        label: history.isEmpty
+                            ? tr.pair_detail.history
+                            : '${tr.pair_detail.history} · ${history.length == 1 ? tr.pair_detail.history_count_one(Count: history.length) : tr.pair_detail.history_count_other(Count: history.length)}',
                         accent: cs.onSurfaceVariant,
                       ),
                       const SizedBox(height: 8),
-                      for (final season in seasons) ...[
-                        _SeasonCard(season: season),
-                        const SizedBox(height: 8),
-                      ],
+                      if (history.isEmpty && currentBrood == null)
+                        Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Center(
+                            child: Text(
+                              tr.brood.empty,
+                              style: TextStyle(color: cs.onSurfaceVariant),
+                            ),
+                          ),
+                        )
+                      else
+                        for (final b in history) ...[
+                          _HistoryBroodCard(
+                            brood: b,
+                            pair: pair,
+                            eggs: eggsByBrood[b.id] ?? [],
+                            onTap: () => onOpenBrood(context, b),
+                          ),
+                          const SizedBox(height: 8),
+                        ],
                     ],
-                  ]),
+                  ),
                 ),
               ),
             ],

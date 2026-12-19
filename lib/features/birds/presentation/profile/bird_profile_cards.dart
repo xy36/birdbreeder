@@ -20,6 +20,7 @@ import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/adaptive_columns.dart';
 import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
 import 'package:intl/intl.dart';
@@ -37,7 +38,8 @@ Future<void> openTradeSheet(BuildContext context) => openBirdEditSheet(
       ],
     );
 
-/// The topic cards of the bird profile, each with its own edit sheet.
+/// The topic cards of the bird profile, each with its own edit sheet; two
+/// columns on wide screens.
 class BirdProfileCards extends StatelessWidget {
   const BirdProfileCards({required this.bird, required this.facts, super.key});
 
@@ -46,14 +48,14 @@ class BirdProfileCards extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: 12,
-      children: [
+    return AdaptiveColumns(
+      start: [
         _ProfileCard(bird: bird),
         _LineageCard(bird: bird, facts: facts),
         _BreedingCard(facts: facts),
         _LifeCard(bird: bird),
+      ],
+      end: [
         _HealthCard(bird: bird),
         _TradeCard(bird: bird, facts: facts),
         _NotesCard(bird: bird),

@@ -16,12 +16,13 @@ typedef MasterList = ({Widget list, IconData icon});
 /// Lays out the shell's nested router (B-45).
 ///
 /// On wide screens the birds, breeding pairs and contacts keep their list on
-/// the left while the routed detail fills the right; until a detail is open,
-/// the right side says to pick one. Every other page, and every page on
-/// narrower screens, gets a single centred column.
+/// the left while the routed detail fills the rest of the window; until a
+/// detail is open, the right side says to pick one. Every other page, and
+/// every page on narrower screens, gets a single centred column.
 ///
 /// When the birds are shown as a table, their page takes the full width
-/// instead, and a bird opens as a single column above it.
+/// instead, and a bird opens above it in a column wide enough for its two
+/// columns of cards.
 ///
 /// Details stay ordinary routes on the same stack, so saving, deleting and
 /// the back button behave as on the phone: popping a detail just empties the
@@ -42,11 +43,25 @@ class MasterDetailFrame extends StatelessWidget {
   /// Width of the list on the left.
   static const listWidth = 380.0;
 
+  /// Width of the list on the left from [wideListFrom] on.
+  static const wideListWidth = 440.0;
+
+  /// Frame width from which the list gets [wideListWidth].
+  static const wideListFrom = 1600.0;
+
+  /// The list width for a frame [width] wide.
+  static double listWidthFor(double width) =>
+      width >= wideListFrom ? wideListWidth : listWidth;
+
   /// Widest a single-column page may grow, so forms do not stretch.
   static const maxColumnWidth = 840.0;
 
-  /// Widest both panes together may grow on very large screens.
-  static const maxFrameWidth = 1440.0;
+  /// Widest a detail opened above a full-width page may grow.
+  static const maxDetailWidth = 1280.0;
+
+  /// Widest both panes together may grow, so that cards do not stretch
+  /// endlessly on ultra-wide monitors.
+  static const maxFrameWidth = 2400.0;
 
   static MasterList? _masterFor(String rootRoute) => switch (rootRoute) {
         BirdsOverviewRoute.name => (
@@ -112,22 +127,26 @@ class MasterDetailLayout extends StatelessWidget {
               ? null
               : masterFor(routes.first);
           if (master == null) {
-            final fullWidth =
-                routes.length == 1 && fullWidthRoots.contains(routes.first);
+            final overFullWidth = fullWidthRoots.contains(routes.firstOrNull);
             return _Centered(
-              maxWidth: fullWidth
-                  ? MasterDetailFrame.maxFrameWidth
-                  : MasterDetailFrame.maxColumnWidth,
+              maxWidth: switch (routes.length) {
+                1 when overFullWidth => MasterDetailFrame.maxFrameWidth,
+                > 1 when overFullWidth => MasterDetailFrame.maxDetailWidth,
+                _ => MasterDetailFrame.maxColumnWidth,
+              },
               child: navigator,
             );
           }
+          final frame = constraints.maxWidth
+              .clamp(0, MasterDetailFrame.maxFrameWidth)
+              .toDouble();
           return _Centered(
             maxWidth: MasterDetailFrame.maxFrameWidth,
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SizedBox(
-                  width: MasterDetailFrame.listWidth,
+                  width: MasterDetailFrame.listWidthFor(frame),
                   child: MasterPane(child: master.list),
                 ),
                 const VerticalDivider(width: 1),

@@ -92,10 +92,35 @@ void main() {
     expect(frameWidth(tester), MasterDetailFrame.maxFrameWidth);
   });
 
-  testWidgets('a detail above a full-width root is a single column',
+  testWidgets('a detail above a full-width root has room for two columns',
       (tester) async {
     await _pump(tester, 1600, ['Table', 'Bird'], fullWidthRoots: {'Table'});
 
-    expect(frameWidth(tester), MasterDetailFrame.maxColumnWidth);
+    expect(frameWidth(tester), MasterDetailFrame.maxDetailWidth);
+  });
+
+  testWidgets('list and detail use the whole width of a large window',
+      (tester) async {
+    double listWidth() => tester
+        .getSize(
+          find
+              .ancestor(
+                of: find.byType(MasterPane),
+                matching: find.byType(SizedBox),
+              )
+              .first,
+        )
+        .width;
+
+    await _pump(tester, 1920, ['Birds', 'Bird']);
+    expect(listWidth(), MasterDetailFrame.wideListWidth);
+    expect(
+      tester.getTopLeft(find.byType(MasterPane)).dx,
+      0,
+      reason: 'the frame is no longer centred with empty margins',
+    );
+
+    await _pump(tester, 1200, ['Birds', 'Bird']);
+    expect(listWidth(), MasterDetailFrame.listWidth);
   });
 }
