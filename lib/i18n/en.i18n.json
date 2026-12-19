@@ -117,7 +117,9 @@
             "current_year": "THIS YEAR",
             "from_short": "From",
             "to_short": "To",
-            "pick_date": "Pick date"
+            "pick_date": "Pick date",
+            "previous": "Previous period",
+            "next": "Next period"
         },
         "filter": {
             "bird": "Bird",

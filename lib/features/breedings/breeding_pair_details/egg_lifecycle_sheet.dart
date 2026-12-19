@@ -226,6 +226,8 @@ class _MilestoneRow extends StatelessWidget {
               width: 40,
               child: isSet && onClear != null
                   ? IconButton(
+                      tooltip:
+                          MaterialLocalizations.of(context).deleteButtonTooltip,
                       icon: const Icon(AppIcons.close, size: 18),
                       visualDensity: VisualDensity.compact,
                       onPressed: onClear,

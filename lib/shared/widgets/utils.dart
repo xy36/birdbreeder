@@ -241,6 +241,7 @@ Future<String?> promptTextValue(
                   ),
                   const Spacer(),
                   IconButton(
+                    tooltip: MaterialLocalizations.of(ctx).closeButtonTooltip,
                     icon: const Icon(AppIcons.close),
                     onPressed: () => Navigator.pop(ctx),
                   ),
@@ -297,6 +298,7 @@ Widget moreMenu<T>(
       actions,
 ) {
   return IconButton(
+    tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
     icon: const Icon(AppIcons.more, size: 18),
     onPressed: () async {
       await showModalBottomSheet<void>(

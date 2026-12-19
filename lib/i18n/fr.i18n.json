@@ -117,7 +117,9 @@
             "current_year": "CETTE ANNÉE",
             "from_short": "Du",
             "to_short": "Au",
-            "pick_date": "Choisir une date"
+            "pick_date": "Choisir une date",
+            "previous": "Période précédente",
+            "next": "Période suivante"
         },
         "filter": {
             "bird": "Oiseau",

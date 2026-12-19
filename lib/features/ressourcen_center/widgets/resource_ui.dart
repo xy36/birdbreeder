@@ -84,7 +84,11 @@ class _AppBar extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 4),
         child: Row(
           children: [
-            IconButton(onPressed: onLeading, icon: Icon(leadingIcon)),
+            IconButton(
+              tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+              onPressed: onLeading,
+              icon: Icon(leadingIcon),
+            ),
             const SizedBox(width: 4),
             Expanded(
               child: Column(
@@ -119,6 +123,7 @@ class _AppBar extends StatelessWidget {
             ),
             if (onTrailing != null)
               IconButton(
+                tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
                 onPressed: onTrailing,
                 icon: Icon(trailingIcon, color: trailingColor),
               ),

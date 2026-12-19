@@ -548,6 +548,7 @@ class _MonthHeader extends StatelessWidget {
               child: Row(
                 children: [
                   IconButton(
+                    tooltip: tr.finances.scope.previous,
                     onPressed: onPrev,
                     icon: const Icon(AppIcons.chevronLeft),
                   ),
@@ -584,6 +585,7 @@ class _MonthHeader extends StatelessWidget {
                       ),
                     ),
                   IconButton(
+                    tooltip: tr.finances.scope.next,
                     onPressed: onNext,
                     icon: const Icon(AppIcons.chevronRight),
                   ),

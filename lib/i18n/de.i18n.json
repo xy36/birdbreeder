@@ -117,7 +117,9 @@
             "current_year": "DIESES JAHR",
             "from_short": "Von",
             "to_short": "Bis",
-            "pick_date": "Datum wählen"
+            "pick_date": "Datum wählen",
+            "previous": "Vorheriger Zeitraum",
+            "next": "Nächster Zeitraum"
         },
         "filter": {
             "bird": "Vogel",

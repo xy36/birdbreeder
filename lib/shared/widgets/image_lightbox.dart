@@ -99,6 +99,7 @@ class _ImageLightboxState extends State<ImageLightbox> {
             child: Align(
               alignment: Alignment.topRight,
               child: IconButton(
+                tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                 icon: const Icon(AppIcons.close, color: Colors.white),
                 onPressed: () => Navigator.of(context).pop(),
               ),

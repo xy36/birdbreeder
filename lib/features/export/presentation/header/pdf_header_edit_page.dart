@@ -467,24 +467,29 @@ class _TemplateField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        TextField(
-          controller: controller,
-          decoration: InputDecoration(labelText: label),
-          onChanged: (_) => onChanged(),
-        ),
-        const SizedBox(height: 6),
-        PlaceholderChips(controller: controller),
-        const SizedBox(height: 4),
-        Text(
-          context.tr.export.header.placeholders_hint,
-          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-        ),
-      ],
+    // The floating label sits above the field's box, so it needs room from
+    // the heading or the hint of the field before.
+    return Padding(
+      padding: const EdgeInsets.only(top: 12, bottom: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            controller: controller,
+            decoration: InputDecoration(labelText: label),
+            onChanged: (_) => onChanged(),
+          ),
+          const SizedBox(height: 6),
+          PlaceholderChips(controller: controller),
+          const SizedBox(height: 4),
+          Text(
+            context.tr.export.header.placeholders_hint,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+          ),
+        ],
+      ),
     );
   }
 }

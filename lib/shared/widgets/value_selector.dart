@@ -76,6 +76,8 @@ class _ValueSelectorState<T> extends State<ValueSelector<T>> {
               trailing: [
                 if (searchTerm.isNotEmpty) ...[
                   IconButton(
+                    tooltip:
+                        MaterialLocalizations.of(context).clearButtonTooltip,
                     icon: const Icon(AppIcons.clear),
                     onPressed: searchController.clear,
                   ),

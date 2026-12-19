@@ -127,6 +127,11 @@ class _SectionCardState extends State<SectionCard> {
                           if (widget.collapsible) ...[
                             const SizedBox(width: 4),
                             IconButton(
+                              tooltip: _expanded
+                                  ? MaterialLocalizations.of(context)
+                                      .expandedIconTapHint
+                                  : MaterialLocalizations.of(context)
+                                      .collapsedIconTapHint,
                               visualDensity: VisualDensity.compact,
                               onPressed: () =>
                                   setState(() => _expanded = !_expanded),
