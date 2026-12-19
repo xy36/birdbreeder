@@ -907,7 +907,14 @@
         },
         "swipe_hint": "Desliza para ver mejor",
         "external": "Antepasado externo",
-        "external_from": "Antepasado externo · criador {{breeder}}"
+        "external_from": "Antepasado externo · criador {{breeder}}",
+        "zoom_in": "Acercar",
+        "zoom_out": "Alejar",
+        "fit": "Ajustar a la pantalla",
+        "center_here": "Centrar aquí",
+        "open_profile": "Abrir perfil",
+        "details": "Detalles",
+        "trail": "Aves vistas hasta ahora"
     },
     "inbreeding": {
         "coefficient": "Coeficiente de consanguinidad",

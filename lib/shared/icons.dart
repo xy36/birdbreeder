@@ -113,6 +113,10 @@ abstract final class AppIcons {
   static const IconData backup = _Phosphor.cloudArrowUp;
   static const IconData pedigree = _Phosphor.treeStructure;
   static const IconData depth = _Phosphor.stack;
+  static const IconData zoomIn = _Phosphor.magnifyingGlassPlus;
+  static const IconData zoomOut = _Phosphor.magnifyingGlassMinus;
+  static const IconData fitScreen = _Phosphor.cornersOut;
+  static const IconData centerHere = _Phosphor.crosshair;
   static const IconData brokenImageOutlined = _Phosphor.imageBroken;
   static const IconData check = _Phosphor.check;
   static const IconData checkCircle = _Phosphor.checkCircle;
@@ -280,7 +284,9 @@ abstract final class _Phosphor {
   static const cloudSlash = IconData(0xe1b6, fontFamily: 'PhosphorRegular');
   static const columns = IconData(0xe546, fontFamily: 'PhosphorRegular');
   static const copy = IconData(0xe1ca, fontFamily: 'PhosphorRegular');
+  static const cornersOut = IconData(0xe1d0, fontFamily: 'PhosphorRegular');
   static const cross = IconData(0xe8a0, fontFamily: 'PhosphorRegular');
+  static const crosshair = IconData(0xe1d6, fontFamily: 'PhosphorRegular');
   static const database = IconData(0xe1de, fontFamily: 'PhosphorRegular');
   static const dna = IconData(0xe924, fontFamily: 'PhosphorRegular');
   static const dotsThree = IconData(0xe1fe, fontFamily: 'PhosphorRegular');
@@ -334,6 +340,8 @@ abstract final class _Phosphor {
       IconData(0xe30c, fontFamily: 'PhosphorRegular');
   static const magnifyingGlassMinus =
       IconData(0xe30e, fontFamily: 'PhosphorRegular');
+  static const magnifyingGlassPlus =
+      IconData(0xe310, fontFamily: 'PhosphorRegular');
   static const mailbox = IconData(0xec1e, fontFamily: 'PhosphorRegular');
   static const mapPin = IconData(0xe316, fontFamily: 'PhosphorRegular');
   static const mapPinLine = IconData(0xe318, fontFamily: 'PhosphorRegular');

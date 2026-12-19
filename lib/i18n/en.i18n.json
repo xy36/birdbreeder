@@ -907,7 +907,14 @@
         },
         "swipe_hint": "Swipe for a better overview",
         "external": "External ancestor",
-        "external_from": "External ancestor · breeder {{breeder}}"
+        "external_from": "External ancestor · breeder {{breeder}}",
+        "zoom_in": "Zoom in",
+        "zoom_out": "Zoom out",
+        "fit": "Fit to screen",
+        "center_here": "Center here",
+        "open_profile": "Open profile",
+        "details": "Details",
+        "trail": "Birds viewed so far"
     },
     "inbreeding": {
         "coefficient": "Inbreeding coefficient",

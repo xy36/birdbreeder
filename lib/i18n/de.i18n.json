@@ -907,7 +907,14 @@
         },
         "swipe_hint": "Wischen für mehr Übersicht",
         "external": "Externer Ahne",
-        "external_from": "Externer Ahne · Züchter {{breeder}}"
+        "external_from": "Externer Ahne · Züchter {{breeder}}",
+        "zoom_in": "Vergrößern",
+        "zoom_out": "Verkleinern",
+        "fit": "Einpassen",
+        "center_here": "Hier zentrieren",
+        "open_profile": "Profil öffnen",
+        "details": "Details",
+        "trail": "Bisher angesehene Vögel"
     },
     "inbreeding": {
         "coefficient": "Inzuchtkoeffizient",

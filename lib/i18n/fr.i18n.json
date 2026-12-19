@@ -907,7 +907,14 @@
         },
         "swipe_hint": "Balayez pour une meilleure vue d'ensemble",
         "external": "Ancêtre externe",
-        "external_from": "Ancêtre externe · éleveur {{breeder}}"
+        "external_from": "Ancêtre externe · éleveur {{breeder}}",
+        "zoom_in": "Zoom avant",
+        "zoom_out": "Zoom arrière",
+        "fit": "Ajuster à l'écran",
+        "center_here": "Centrer ici",
+        "open_profile": "Ouvrir le profil",
+        "details": "Détails",
+        "trail": "Oiseaux consultés"
     },
     "inbreeding": {
         "coefficient": "Coefficient de consanguinité",

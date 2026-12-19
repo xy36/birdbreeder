@@ -907,7 +907,14 @@
         },
         "swipe_hint": "Scorri per una visione d'insieme",
         "external": "Antenato esterno",
-        "external_from": "Antenato esterno · allevatore {{breeder}}"
+        "external_from": "Antenato esterno · allevatore {{breeder}}",
+        "zoom_in": "Ingrandisci",
+        "zoom_out": "Riduci",
+        "fit": "Adatta allo schermo",
+        "center_here": "Centra qui",
+        "open_profile": "Apri profilo",
+        "details": "Dettagli",
+        "trail": "Uccelli visti finora"
     },
     "inbreeding": {
         "coefficient": "Coefficiente di consanguineità",
