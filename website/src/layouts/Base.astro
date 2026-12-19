@@ -2,21 +2,18 @@
 /** The frame around every page of the website. */
 import { appUrl, isProduction } from '../lib/site';
 import { nav } from '../lib/nav';
+import { endonyms, href, langs, type Lang, type Page } from '../lib/i18n';
 
 interface Props {
   title: string;
   description: string;
-  lang?: 'de' | 'en';
-  /** The same page in the other language; the start page by default. */
-  alternate?: string;
+  lang?: Lang;
+  /** Which page this is, so the language links land on the same page. */
+  page?: Page;
 }
-const { title, description, lang = 'de' } = Astro.props;
-const otherLang = lang === 'de' ? 'en' : 'de';
-const other = {
-  href: Astro.props.alternate ?? nav[otherLang].home,
-  label: lang === 'de' ? 'English' : 'Deutsch',
-};
-const links = nav[lang];
+const { title, description, lang = 'de', page = 'home' } = Astro.props;
+const others = langs.filter((other) => other !== lang);
+const links = nav(lang);
 const here = Astro.url.pathname;
 ---
 <!doctype html>
@@ -31,7 +28,7 @@ const here = Astro.url.pathname;
     <meta property="og:type" content="website" />
     {!isProduction && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.png" />
-    <link rel="alternate" hreflang={otherLang} href={other.href} />
+    {langs.map((other) => <link rel="alternate" hreflang={other} href={href(page, other)} />)}
   </head>
   <body>
     <header>
@@ -41,13 +38,20 @@ const here = Astro.url.pathname;
           <a href={href} aria-current={here === href ? 'page' : undefined}>{label}</a>
         ))}
         {appUrl && <a href={appUrl}>{links.open}</a>}
-        <a href={other.href} hreflang={otherLang} lang={otherLang}>{other.label}</a>
+        <details class="langs">
+          <summary>{endonyms[lang]}</summary>
+          <ul>
+            {others.map((other) => (
+              <li><a href={href(page, other)} hreflang={other} lang={other}>{endonyms[other]}</a></li>
+            ))}
+          </ul>
+        </details>
       </nav>
     </header>
     <main><slot /></main>
     <footer>
-      <a href="/impressum/">{lang === 'de' ? 'Impressum' : 'Imprint'}</a>
-      <a href="/datenschutz/">{lang === 'de' ? 'Datenschutz' : 'Privacy'}</a>
+      <a href="/impressum/">{links.imprint}</a>
+      <a href="/datenschutz/">{links.privacy}</a>
     </footer>
   </body>
 </html>
@@ -75,5 +79,8 @@ const here = Astro.url.pathname;
   .card ul { padding-left: 1.1rem; margin: .5rem 0 0; }
   details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .75rem 1rem; margin: .75rem 0; }
   summary { font-weight: 600; cursor: pointer; }
+  .langs { position: relative; margin: 0; padding: 0; border: 0; background: none; }
+  .langs summary { font-weight: 400; color: var(--accent); }
+  .langs ul { position: absolute; right: 0; z-index: 1; list-style: none; margin: .25rem 0 0; padding: .5rem .75rem; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.12); }
   .notice { border-left: 4px solid var(--accent); padding: .5rem 1rem; background: var(--card); }
 </style>

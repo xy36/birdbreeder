@@ -18,7 +18,11 @@ Der Webauftritt besteht aus zwei Teilen (B-41):
 - **FAQ und Hilfe:** Sync, Konto löschen, Datenexport, Übergaben.
 - **Rechtliches:** Impressum, Datenschutzerklärung (App + Web), AGB,
   Widerrufshinweise.
-- **Sprachen:** zum Start Deutsch und Englisch, die anderen 4 Sprachen später.
+- **Sprachen:** alle 6 Sprachen der App. Deutsch liegt unter `/`, die anderen
+  unter `/<code>/` mit eigenem Pfad je Seite (`src/lib/i18n.ts`). Stand
+  19.12.2026 (#135): Start, Preise und FAQ in allen 6 Sprachen, Sprachwahl in
+  der Kopfzeile, `hreflang` für alle Sprachen. Impressum und Datenschutz
+  bleiben deutsch.
 - Stand 18.12.2026 (Paket 5.6): Start, Preise (`/preise/`, `/en/pricing/`)
   und FAQ (`/faq/`, `/en/faq/`) auf Deutsch und Englisch, Kopfzeile mit
   „Im Browser öffnen“ (sobald `WEB_APP_URL` gesetzt ist) und Sprachwechsel

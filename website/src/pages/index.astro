@@ -3,6 +3,6 @@ import Base from '../layouts/Base.astro';
 import Home from '../components/Home.astro';
 import { home } from '../lib/home';
 ---
-<Base title={home.de.title} description={home.de.description} lang="de">
+<Base page="home" title={home.de.title} description={home.de.description} lang="de">
   <Home lang="de" />
 </Base>
