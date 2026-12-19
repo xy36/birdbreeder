@@ -907,7 +907,14 @@
         },
         "swipe_hint": "Veeg voor meer overzicht",
         "external": "Externe voorouder",
-        "external_from": "Externe voorouder · fokker {{breeder}}"
+        "external_from": "Externe voorouder · fokker {{breeder}}",
+        "zoom_in": "Inzoomen",
+        "zoom_out": "Uitzoomen",
+        "fit": "Passend maken",
+        "center_here": "Hier centreren",
+        "open_profile": "Profiel openen",
+        "details": "Details",
+        "trail": "Bekeken vogels"
     },
     "inbreeding": {
         "coefficient": "Inteeltcoëfficiënt",

@@ -6,31 +6,35 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/birds_extension.dart';
 import 'package:birdbreeder/core/genetics/inbreeding_calculator.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
+import 'package:birdbreeder/features/birds/presentation/pedigree/pedigree_detail_panel.dart';
+import 'package:birdbreeder/features/birds/presentation/pedigree/pedigree_layout.dart';
+import 'package:birdbreeder/features/birds/presentation/pedigree/pedigree_node.dart';
+import 'package:birdbreeder/features/birds/presentation/pedigree/pedigree_viewport.dart';
 import 'package:birdbreeder/features/export/data/export_file_writer.dart';
-import 'package:birdbreeder/models/bird/bird_filter.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
-import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/services/platform/files/shareable_file.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
-import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_header.dart';
 import 'package:birdbreeder/shared/widgets/inbreeding_banner.dart';
 import 'package:birdbreeder/shared/widgets/inbreeding_details_sheet.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
-import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:flutter/rendering.dart';
 
-/// Ancestor pedigree ("Stammbaum") of a focal bird.
+/// Pedigree ("Stammbaum") of a focal bird: its ancestors or descendants.
 ///
-/// The focal bird sits on the left; each bird branches into its father and
-/// mother to the right. Known parents recurse; a missing parent ends the branch
-/// with an "add parent" card. Tapping a bird opens its detail.
+/// Tapping a bird selects it: its details show beside the tree on wide
+/// screens and in a card at the bottom on narrow ones, and the lines from it
+/// to the focal bird are highlighted. "Center here" makes the selected bird
+/// the new focal bird; a trail above the tree leads back.
 @RoutePage()
 class PedigreePage extends StatefulWidget {
   const PedigreePage({required this.bird, super.key});
 
   final Bird bird;
+
+  /// From this width on the details sit in a panel next to the tree.
+  static const double widePanelBreakpoint = 840;
 
   @override
   State<PedigreePage> createState() => _PedigreePageState();
@@ -50,6 +54,14 @@ class _PedigreePageState extends State<PedigreePage> {
   /// Selected section: 0 = ancestors, 1 = descendants.
   int _tab = 0;
 
+  /// Ids of the birds the user centered on, the current focal bird last.
+  late List<String> _trail = <String>[widget.bird.id];
+
+  /// Bird the user tapped; null means the focal bird.
+  String? _selectedId;
+
+  final GlobalKey _treeKey = GlobalKey();
+
   /// Opens a sheet to choose the displayed pedigree depth.
   Future<void> _pickDepth() async {
     final picked = await openSheet<int>(
@@ -63,106 +75,376 @@ class _PedigreePageState extends State<PedigreePage> {
     if (picked != null) setState(() => _depthLimit = picked);
   }
 
+  /// Makes [bird] the focal bird; a bird already on the trail cuts it back.
+  void _center(Bird bird) => setState(() {
+        final at = _trail.indexOf(bird.id);
+        _trail = at < 0 ? [..._trail, bird.id] : _trail.sublist(0, at + 1);
+        _selectedId = null;
+      });
+
+  void _back() => setState(() {
+        _trail = _trail.sublist(0, _trail.length - 1);
+        _selectedId = null;
+      });
+
+  void _select(Bird? bird) => setState(() => _selectedId = bird?.id);
+
   @override
   Widget build(BuildContext context) {
-    final tr = context.tr;
     return BlocBuilder<BirdBreederCubit, BirdBreederState>(
       builder: (context, state) {
-        final focal = state.birdBreederResources.birds
-                .firstOrNullWhere((b) => b.id == widget.bird.id) ??
-            widget.bird;
-        final cap = _depthLimit;
+        final birds = state.birdBreederResources.birds;
+        Bird? find(String? id) =>
+            id == null ? null : birds.firstOrNullWhere((b) => b.id == id);
+        final focal = find(_trail.last) ?? widget.bird;
+        final selected = find(_selectedId) ?? focal;
+        final isFocal = selected.id == focal.id;
         final stats = _PedigreeStats.of(
           focal,
           generationCap: _allCap,
           descendantCap: _allCap,
         );
-        final ancestorKey = GlobalKey();
-        final descendantKey = GlobalKey();
+        final actions = PedigreeSelectionActions(
+          onCenter: () => _center(selected),
+          onOpenProfile: () => context.router.push(BirdRoute(bird: selected)),
+          onSelect: _select,
+          onClose: () => _select(null),
+        );
+        final tree = PedigreeViewport(
+          key: ValueKey(_tab),
+          repaintKey: _treeKey,
+          fitKey: (focal.id, _depthLimit, _tab),
+          onEscape: () => _select(null),
+          builder: (context, detail) => _TreeCanvas(
+            layout: _tab == 0
+                ? AncestorLayout(
+                    focal,
+                    _depthLimit,
+                    commonAncestorIds: stats.commonAncestorIds,
+                  )
+                : DescendantLayout(focal, _depthLimit),
+            showHeader: _tab == 0,
+            detail: detail,
+            selectedId: isFocal ? null : selected.id,
+            onSelect: _select,
+          ),
+        );
 
-        return Scaffold(
-          appBar: AppBar(
-            leading: const AutoLeadingButton(),
-            titleSpacing: 0,
-            title: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(tr.pedigree.title),
-                Text(
-                  focal.ringNumber ?? '',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontFamily: 'monospace',
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+        return PopScope(
+          canPop: _trail.length == 1,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) _back();
+          },
+          child: Scaffold(
+            appBar: _PedigreeAppBar(
+              focal: focal,
+              depthLabel: _depthLimit == _allCap ? '∞' : '$_depthLimit',
+              onPickDepth: _pickDepth,
+              onShare: () => _shareTree(
+                context,
+                _treeKey,
+                context.tr.pedigree.share_filename(
+                  Ring: focal.ringNumber ?? 'vogel',
+                ),
+              ),
+            ),
+            body: LayoutBuilder(
+              builder: (context, constraints) {
+                final wide =
+                    constraints.maxWidth >= PedigreePage.widePanelBreakpoint;
+                final main = Column(
+                  children: [
+                    _StatsStrip(stats: stats),
+                    if (_trail.length > 1)
+                      _TrailBar(
+                        birds: [for (final id in _trail) find(id)],
+                        onTap: _center,
                       ),
+                    Expanded(child: tree),
+                    if (!wide && _selectedId != null)
+                      PedigreeSelectionCard(
+                        bird: selected,
+                        isFocal: isFocal,
+                        actions: actions,
+                      ),
+                  ],
+                );
+                if (!wide) return main;
+                return Row(
+                  children: [
+                    Expanded(child: main),
+                    const VerticalDivider(width: 1),
+                    SizedBox(
+                      width: 340,
+                      child: PedigreeDetailPanel(
+                        bird: selected,
+                        isFocal: isFocal,
+                        actions: actions,
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+            bottomNavigationBar: NavigationBar(
+              selectedIndex: _tab,
+              onDestinationSelected: (index) => setState(() => _tab = index),
+              destinations: [
+                NavigationDestination(
+                  icon: const Icon(AppIcons.arrowUp),
+                  label: context.tr.pedigree.section_ancestors,
+                ),
+                NavigationDestination(
+                  icon: const Icon(AppIcons.arrowDown),
+                  label: context.tr.pedigree.section_descendants,
                 ),
               ],
             ),
-            actions: [
-              IconButton(
-                tooltip: tr.pedigree.depth,
-                icon: Badge(
-                  label: Text(
-                    _depthLimit == _allCap ? '∞' : '$_depthLimit',
-                  ),
-                  child: const Icon(AppIcons.depth),
-                ),
-                onPressed: _pickDepth,
-              ),
-              IconButton(
-                icon: const Icon(AppIcons.iosShare),
-                tooltip: tr.pedigree.share,
-                onPressed: () => _shareTree(
-                  context,
-                  _tab == 0 ? ancestorKey : descendantKey,
-                  tr.pedigree.share_filename(
-                    Ring: focal.ringNumber ?? 'vogel',
-                  ),
-                ),
-              ),
-            ],
-          ),
-          body: Column(
-            children: [
-              _StatsStrip(stats: stats),
-              Expanded(
-                child: IndexedStack(
-                  index: _tab,
-                  children: [
-                    _AncestorTree(
-                      focal: focal,
-                      maxDepth: cap,
-                      commonAncestorIds: stats.commonAncestorIds,
-                      repaintKey: ancestorKey,
-                    ),
-                    _DescendantTree(
-                      focal: focal,
-                      maxDepth: cap,
-                      repaintKey: descendantKey,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: _tab,
-            onDestinationSelected: (index) => setState(() => _tab = index),
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(AppIcons.arrowUp),
-                label: tr.pedigree.section_ancestors,
-              ),
-              NavigationDestination(
-                icon: const Icon(AppIcons.arrowDown),
-                label: tr.pedigree.section_descendants,
-              ),
-            ],
           ),
         );
       },
     );
   }
+}
+
+class _PedigreeAppBar extends StatelessWidget implements PreferredSizeWidget {
+  const _PedigreeAppBar({
+    required this.focal,
+    required this.depthLabel,
+    required this.onPickDepth,
+    required this.onShare,
+  });
+
+  final Bird focal;
+  final String depthLabel;
+  final VoidCallback onPickDepth;
+  final VoidCallback onShare;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+
+  @override
+  Widget build(BuildContext context) {
+    final tr = context.tr;
+    final theme = Theme.of(context);
+    return AppBar(
+      titleSpacing: 0,
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(tr.pedigree.title),
+          Text(
+            focal.ringNumber ?? '',
+            style: theme.textTheme.bodySmall?.copyWith(
+              fontFamily: 'monospace',
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        IconButton(
+          tooltip: tr.pedigree.depth,
+          icon: Badge(
+            label: Text(depthLabel),
+            child: const Icon(AppIcons.depth),
+          ),
+          onPressed: onPickDepth,
+        ),
+        IconButton(
+          icon: const Icon(AppIcons.iosShare),
+          tooltip: tr.pedigree.share,
+          onPressed: onShare,
+        ),
+      ],
+    );
+  }
+}
+
+/// Trail of the birds the user centered on; tapping one goes back to it.
+class _TrailBar extends StatelessWidget {
+  const _TrailBar({required this.birds, required this.onTap});
+
+  final List<Bird?> birds;
+  final ValueChanged<Bird> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: cs.surfaceContainerLow,
+        border: Border(bottom: BorderSide(color: cs.outlineVariant)),
+      ),
+      child: Semantics(
+        label: context.tr.pedigree.trail,
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          reverse: true,
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+          child: Row(
+            children: [
+              for (final (index, bird) in birds.indexed) ...[
+                if (index > 0)
+                  Icon(
+                    AppIcons.chevronRight,
+                    size: 16,
+                    color: cs.onSurfaceVariant,
+                  ),
+                TextButton(
+                  onPressed: bird == null || index == birds.length - 1
+                      ? null
+                      : () => onTap(bird),
+                  child: Text(bird?.ringNumber ?? '—'),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The laid-out tree: generation headers, connector lines and cards.
+class _TreeCanvas extends StatelessWidget {
+  const _TreeCanvas({
+    required this.layout,
+    required this.showHeader,
+    required this.detail,
+    required this.selectedId,
+    required this.onSelect,
+  });
+
+  final PedigreeLayout layout;
+  final bool showHeader;
+  final PedigreeDetail detail;
+  final String? selectedId;
+  final ValueChanged<Bird> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final selected = selectedId;
+    final path = selected == null ? const <int>{} : layout.pathTo(selected);
+    bool dimmed(PedigreePlacement node) =>
+        path.isNotEmpty && !path.contains(node.index);
+
+    return SizedBox(
+      width: layout.width,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (showHeader) ...[
+            _HeaderRow(depth: layout.maxDepth),
+            const SizedBox(height: 6),
+          ],
+          SizedBox(
+            height: layout.height,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: _EdgePainter(
+                      nodes: layout.nodes,
+                      edges: layout.edges,
+                      path: path,
+                      color: cs.outline,
+                      highlight: cs.primary,
+                    ),
+                  ),
+                ),
+                for (final node in layout.nodes)
+                  Positioned(
+                    left: node.depth * pedigreeColumnStride,
+                    top: node.center * pedigreeRowSlot - pedigreeRowSlot / 2,
+                    width: pedigreeColumnWidth,
+                    height: pedigreeRowSlot,
+                    child: Center(
+                      child: switch (node.bird) {
+                        final bird? => PedigreeNodeCard(
+                            bird: bird,
+                            detail: detail,
+                            focal: node.focal,
+                            commonAncestor: node.commonAncestor,
+                            selected: bird.id == selected,
+                            dimmed: dimmed(node),
+                            onTap: () => onSelect(bird),
+                          ),
+                        null => PedigreeUnknownCard(
+                            assignChild: node.assignChild,
+                            assignSide: node.assignSide,
+                            dimmed: dimmed(node),
+                          ),
+                      },
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Draws the connectors; those on the highlighted path stand out.
+class _EdgePainter extends CustomPainter {
+  const _EdgePainter({
+    required this.nodes,
+    required this.edges,
+    required this.path,
+    required this.color,
+    required this.highlight,
+  });
+
+  final List<PedigreePlacement> nodes;
+  final List<PedigreeEdge> edges;
+  final Set<int> path;
+  final Color color;
+  final Color highlight;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final normal = Paint()
+      ..color = path.isEmpty ? color : color.withValues(alpha: 0.3)
+      ..strokeWidth = 1.5
+      ..style = PaintingStyle.stroke;
+    final marked = Paint()
+      ..color = highlight
+      ..strokeWidth = 3
+      ..style = PaintingStyle.stroke;
+
+    bool onPath(PedigreeEdge edge) =>
+        path.contains(edge.from) && path.contains(edge.to);
+    // Marked lines go last so shared segments show the highlight.
+    final ordered = [
+      ...edges.where((edge) => !onPath(edge)),
+      ...edges.where(onPath),
+    ];
+    for (final edge in ordered) {
+      final from = nodes[edge.from];
+      final to = nodes[edge.to];
+      final fromX = from.depth * pedigreeColumnStride + pedigreeColumnWidth;
+      final toX = to.depth * pedigreeColumnStride;
+      final midX = (fromX + toX) / 2;
+      final fromY = from.center * pedigreeRowSlot;
+      final toY = to.center * pedigreeRowSlot;
+      canvas.drawPath(
+        Path()
+          ..moveTo(fromX, fromY)
+          ..lineTo(midX, fromY)
+          ..lineTo(midX, toY)
+          ..lineTo(toX, toY),
+        onPath(edge) ? marked : normal,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_EdgePainter oldDelegate) => true;
 }
 
 /// Bottom sheet to pick how many generations of the pedigree are shown.
@@ -201,56 +483,6 @@ class _DepthSheet extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Pan + pinch-zoom viewport for large pedigrees. The content sits in a
-/// [RepaintBoundary] keyed by [repaintKey] so it can be exported as an image.
-class _TreeViewport extends StatelessWidget {
-  const _TreeViewport({
-    required this.width,
-    required this.repaintKey,
-    required this.child,
-  });
-
-  final double width;
-  final GlobalKey repaintKey;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return InteractiveViewer(
-      constrained: false,
-      minScale: 0.3,
-      maxScale: 3,
-      boundaryMargin: const EdgeInsets.all(200),
-      child: RepaintBoundary(
-        key: repaintKey,
-        child: ColoredBox(
-          color: Theme.of(context).colorScheme.surfaceContainerLowest,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 8, 14, 24),
-            child: SizedBox(width: width, child: child),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Compact birth/death line for a node, e.g. "* 12.03.24  † 28.05.25".
-///
-/// Returns null when neither date is known. Uses genealogy symbols (`*` born,
-/// `†` died) so no translation is needed.
-String? _lifeDates(BuildContext context, Bird bird) {
-  final born = bird.effectiveBornAt;
-  final died = bird.diedAt;
-  if (born == null && died == null) return null;
-  final format = MaterialLocalizations.of(context).formatShortDate;
-  final parts = [
-    if (born != null) '* ${format(born)}',
-    if (died != null) '† ${format(died)}',
-  ];
-  return parts.join('  ');
 }
 
 /// Number of known ancestor generations above [bird], bounded by [limit].
@@ -447,180 +679,6 @@ class _StatChip extends StatelessWidget {
   }
 }
 
-const double _columnWidth = 180;
-const double _connectorWidth = 28;
-const double _columnStride = _columnWidth + _connectorWidth;
-const double _rowSlot = 86;
-
-/// Ancestor tree of the focal bird. Every known bird sends out two branches
-/// (father on top, mother below). A known parent recurses one generation up; a
-/// missing parent shows an "add parent" leaf card that ends that branch.
-class _AncestorTree extends StatelessWidget {
-  const _AncestorTree({
-    required this.focal,
-    required this.maxDepth,
-    required this.commonAncestorIds,
-    required this.repaintKey,
-  });
-
-  final Bird focal;
-  final int maxDepth;
-  final Set<String> commonAncestorIds;
-  final GlobalKey repaintKey;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final layout = _AncestorLayout(focal, maxDepth, commonAncestorIds);
-    final contentWidth =
-        (layout.maxDepth + 1) * _columnStride - _connectorWidth;
-    final gridHeight = math.max(_rowSlot, layout.totalLeaves * _rowSlot);
-
-    return _TreeViewport(
-      width: contentWidth,
-      repaintKey: repaintKey,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _HeaderRow(depth: layout.maxDepth),
-          const SizedBox(height: 6),
-          SizedBox(
-            height: gridHeight,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: CustomPaint(
-                    painter:
-                        _EdgePainter(edges: layout.edges, color: cs.outline),
-                  ),
-                ),
-                for (final node in layout.nodes)
-                  Positioned(
-                    left: node.depth * _columnStride,
-                    top: node.center * _rowSlot - _rowSlot / 2,
-                    width: _columnWidth,
-                    height: _rowSlot,
-                    child: Center(child: _ancestorNode(context, node)),
-                  ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _ancestorNode(BuildContext context, _AncestorPlaced node) {
-    final bird = node.bird;
-    if (bird != null) {
-      return _PedigreeNode(
-        bird: bird,
-        focal: node.focal,
-        highlightCommon: node.highlightCommon,
-        onTap: () => context.router.push(BirdRoute(bird: bird)),
-      );
-    }
-    return _UnknownNode(
-      assignChild: node.assignChild,
-      assignSide: node.assignSide,
-    );
-  }
-}
-
-/// A node placed by [_AncestorLayout]. Either a real [bird] or, when [bird] is
-/// null, an "add parent" leaf that assigns [assignSide] (0 = father, 1 = mother)
-/// of [assignChild].
-class _AncestorPlaced {
-  const _AncestorPlaced({
-    required this.depth,
-    required this.center,
-    this.bird,
-    this.focal = false,
-    this.highlightCommon = false,
-    this.assignChild,
-    this.assignSide,
-  });
-
-  final int depth;
-  final double center;
-  final Bird? bird;
-  final bool focal;
-  final bool highlightCommon;
-  final Bird? assignChild;
-  final int? assignSide;
-}
-
-/// Tidy layout for the ragged ancestor tree: each bird is centered over its two
-/// parent branches and leaves get sequential vertical slots. Mirrors
-/// [_DescendantLayout] but branches are the two parents and missing parents
-/// become "add parent" leaves that terminate the branch.
-class _AncestorLayout {
-  _AncestorLayout(Bird focal, this._maxDepth, this._commonAncestorIds) {
-    _place(focal, 0, const {}, focal: true);
-  }
-
-  final int _maxDepth;
-  final Set<String> _commonAncestorIds;
-  final List<_AncestorPlaced> nodes = [];
-  final List<_TreeEdge> edges = [];
-  int maxDepth = 0;
-  double totalLeaves = 0;
-
-  double _place(Bird bird, int depth, Set<String> seen, {bool focal = false}) {
-    maxDepth = math.max(maxDepth, depth);
-    final branchCenters = <double>[];
-    // Expand parents unless the depth cap is hit or the bird already appears on
-    // this line (cycle guard). At the cap the bird is a plain leaf.
-    if (depth < _maxDepth && !seen.contains(bird.id)) {
-      final next = {...seen, bird.id};
-      for (var side = 0; side < 2; side++) {
-        final parent = side == 0 ? bird.fatherResolved : bird.motherResolved;
-        branchCenters.add(
-          parent != null && !seen.contains(parent.id)
-              ? _place(parent, depth + 1, next)
-              : _placeLeaf(bird, side, depth + 1),
-        );
-      }
-    }
-
-    final double center;
-    if (branchCenters.isEmpty) {
-      center = totalLeaves + 0.5;
-      totalLeaves += 1;
-    } else {
-      center = (branchCenters.first + branchCenters.last) / 2;
-      for (final cy in branchCenters) {
-        edges.add(_TreeEdge(depth, center, depth + 1, cy));
-      }
-    }
-    nodes.add(
-      _AncestorPlaced(
-        depth: depth,
-        center: center,
-        bird: bird,
-        focal: focal,
-        highlightCommon: _commonAncestorIds.contains(bird.id),
-      ),
-    );
-    return center;
-  }
-
-  double _placeLeaf(Bird child, int side, int depth) {
-    maxDepth = math.max(maxDepth, depth);
-    final center = totalLeaves + 0.5;
-    totalLeaves += 1;
-    nodes.add(
-      _AncestorPlaced(
-        depth: depth,
-        center: center,
-        assignChild: child,
-        assignSide: side,
-      ),
-    );
-    return center;
-  }
-}
-
 /// Generation labels above the ancestor columns (Vogel, Eltern, Großeltern, …).
 class _HeaderRow extends StatelessWidget {
   const _HeaderRow({required this.depth});
@@ -633,7 +691,7 @@ class _HeaderRow extends StatelessWidget {
       children: [
         for (var g = 0; g <= depth; g++)
           SizedBox(
-            width: g == depth ? _columnWidth : _columnStride,
+            width: g == depth ? pedigreeColumnWidth : pedigreeColumnStride,
             child: Text(
               pedigreeGenerationLabel(context, g).toUpperCase(),
               style: TextStyle(
@@ -645,367 +703,6 @@ class _HeaderRow extends StatelessWidget {
             ),
           ),
       ],
-    );
-  }
-}
-
-/// Recursive descendant tree below the focal bird. Birds may have any number
-/// of children, so this renders as an indented list rather than a binary grid.
-/// Descendant tree: focal on the left, children to the right. Birds may have
-/// any number of children, so a tidy layered layout is computed (each node is
-/// vertically centered over its children) and drawn with connector lines.
-class _DescendantTree extends StatelessWidget {
-  const _DescendantTree({
-    required this.focal,
-    required this.maxDepth,
-    required this.repaintKey,
-  });
-
-  final Bird focal;
-  final int maxDepth;
-  final GlobalKey repaintKey;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final layout = _DescendantLayout(focal, maxDepth);
-    final contentWidth =
-        (layout.maxDepth + 1) * _columnStride - _connectorWidth;
-    final gridHeight = math.max(_rowSlot, layout.totalLeaves * _rowSlot);
-
-    return _TreeViewport(
-      width: contentWidth,
-      repaintKey: repaintKey,
-      child: SizedBox(
-        height: gridHeight,
-        child: Stack(
-          children: [
-            Positioned.fill(
-              child: CustomPaint(
-                painter: _EdgePainter(edges: layout.edges, color: cs.outline),
-              ),
-            ),
-            for (final node in layout.nodes)
-              Positioned(
-                left: node.depth * _columnStride,
-                top: node.center * _rowSlot - _rowSlot / 2,
-                width: _columnWidth,
-                height: _rowSlot,
-                child: Center(
-                  child: _PedigreeNode(
-                    bird: node.bird,
-                    focal: node.depth == 0,
-                    onTap: () =>
-                        context.router.push(BirdRoute(bird: node.bird)),
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _PlacedNode {
-  const _PlacedNode(this.bird, this.depth, this.center);
-
-  final Bird bird;
-  final int depth;
-  final double center;
-}
-
-class _TreeEdge {
-  const _TreeEdge(this.parentDepth, this.parentY, this.childDepth, this.childY);
-
-  final int parentDepth;
-  final double parentY;
-  final int childDepth;
-  final double childY;
-}
-
-/// Computes a tidy layout for the descendant tree: leaves get sequential
-/// vertical slots and each parent is centered over its children.
-class _DescendantLayout {
-  _DescendantLayout(Bird focal, this._maxDepth) {
-    _place(focal, 0, {});
-  }
-
-  final int _maxDepth;
-  final List<_PlacedNode> nodes = [];
-  final List<_TreeEdge> edges = [];
-  int maxDepth = 0;
-  double totalLeaves = 0;
-
-  double _place(Bird bird, int depth, Set<String> seen) {
-    maxDepth = math.max(maxDepth, depth);
-    final children = depth >= _maxDepth
-        ? const <Bird>[]
-        : bird.childrenResolved.where((c) => !seen.contains(c.id)).toList();
-
-    final double center;
-    if (children.isEmpty) {
-      center = totalLeaves + 0.5;
-      totalLeaves += 1;
-    } else {
-      final next = {...seen, bird.id};
-      final childCenters = [
-        for (final child in children) _place(child, depth + 1, next),
-      ];
-      center = (childCenters.first + childCenters.last) / 2;
-      for (final cy in childCenters) {
-        edges.add(_TreeEdge(depth, center, depth + 1, cy));
-      }
-    }
-    nodes.add(_PlacedNode(bird, depth, center));
-    return center;
-  }
-}
-
-class _EdgePainter extends CustomPainter {
-  const _EdgePainter({required this.edges, required this.color});
-
-  final List<_TreeEdge> edges;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 1.5
-      ..style = PaintingStyle.stroke;
-
-    for (final e in edges) {
-      final parentX = e.parentDepth * _columnStride + _columnWidth;
-      final childX = e.childDepth * _columnStride;
-      final midX = (parentX + childX) / 2;
-      final py = e.parentY * _rowSlot;
-      final cy = e.childY * _rowSlot;
-      final path = Path()
-        ..moveTo(parentX, py)
-        ..lineTo(midX, py)
-        ..lineTo(midX, cy)
-        ..lineTo(childX, cy);
-      canvas.drawPath(path, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_EdgePainter oldDelegate) =>
-      oldDelegate.edges != edges || oldDelegate.color != color;
-}
-
-class _PedigreeNode extends StatelessWidget {
-  const _PedigreeNode({
-    required this.bird,
-    required this.onTap,
-    this.focal = false,
-    this.highlightCommon = false,
-  });
-
-  final Bird bird;
-  final bool focal;
-  final bool highlightCommon;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final warn = context.appColors.statusWarning;
-    final danger = context.appColors.statusError;
-    final sexColor = bird.sex.colorOf(context);
-    final color = bird.colorResolved;
-    final species = bird.speciesResolved;
-    final isOwn = bird.isOwn;
-    final deceased = bird.diedAt != null;
-    final fg = focal ? cs.onPrimaryContainer : cs.onSurface;
-    final mutedFg = focal
-        ? cs.onPrimaryContainer.withValues(alpha: 0.85)
-        : cs.onSurfaceVariant;
-    final dates = _lifeDates(context, bird);
-
-    final border = highlightCommon
-        ? Border.all(color: warn, width: 2)
-        : focal
-            ? Border.all(color: cs.primary, width: 2)
-            : Border(left: BorderSide(color: sexColor, width: 3));
-
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(10),
-      child: Container(
-        decoration: BoxDecoration(
-          color: focal ? cs.primaryContainer : cs.surface,
-          borderRadius: BorderRadius.circular(10),
-          border: border,
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: BirdTag(
-                    bird: bird,
-                    style: TextStyle(fontSize: 11, color: fg),
-                  ),
-                ),
-                if (highlightCommon)
-                  Tooltip(
-                    message: context.tr.pedigree.common_ancestor,
-                    child: Icon(AppIcons.warning, size: 13, color: warn),
-                  ),
-                if (bird.isExternal) ...[
-                  const SizedBox(width: 3),
-                  Tooltip(
-                    message: bird.originBreeder == null
-                        ? context.tr.pedigree.external
-                        : context.tr.pedigree.external_from(
-                            Breeder: bird.originBreeder!,
-                          ),
-                    child: Icon(
-                      AppIcons.birdExternal,
-                      size: 13,
-                      color: cs.onSurfaceVariant,
-                    ),
-                  ),
-                ] else if (!isOwn) ...[
-                  const SizedBox(width: 3),
-                  Tooltip(
-                    message: context.tr.pedigree.not_own,
-                    child: Icon(
-                      AppIcons.sell,
-                      size: 13,
-                      color: cs.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-                if (deceased) ...[
-                  const SizedBox(width: 3),
-                  Tooltip(
-                    message: context.tr.pedigree.deceased,
-                    child: Text(
-                      '†',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: danger,
-                      ),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-            const SizedBox(height: 3),
-            Text(
-              species?.name ?? '—',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 9, color: mutedFg),
-            ),
-            Text(
-              color?.name ?? '—',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 9, color: mutedFg),
-            ),
-            if (dates != null) ...[
-              const SizedBox(height: 3),
-              Text(
-                dates,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                  fontSize: 9,
-                  color: mutedFg,
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _UnknownNode extends StatelessWidget {
-  const _UnknownNode({this.assignChild, this.assignSide});
-
-  /// The known bird whose parent this empty slot represents; tapping assigns
-  /// its father (side 0) or mother (side 1). Null → not assignable.
-  final Bird? assignChild;
-  final int? assignSide;
-
-  Future<void> _assign(BuildContext context) async {
-    final child = assignChild;
-    final side = assignSide;
-    if (child == null || side == null) return;
-    final cubit = context.read<BirdBreederCubit>();
-    final parentSex = side == 0 ? Sex.male : Sex.female;
-    final picked = await onPickBird(
-      context,
-      birdFilter: BirdFilter(
-        sexes: [parentSex, Sex.unknown],
-        speciesIds: child.speciesId == null ? const [] : [child.speciesId!],
-        saleStatus: SaleStatus.values,
-        showDeceased: true,
-        showExternal: true,
-      ),
-    );
-    if (picked == null) return;
-    await cubit.updateBird(
-      side == 0
-          ? child.copyWith(fatherId: picked.id)
-          : child.copyWith(motherId: picked.id),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    final p = context.tr.pedigree;
-    final canAssign = assignChild != null;
-    final label =
-        canAssign ? (assignSide == 0 ? p.add_father : p.add_mother) : p.unknown;
-
-    return InkWell(
-      onTap: canAssign ? () => _assign(context) : null,
-      borderRadius: BorderRadius.circular(10),
-      child: Container(
-        decoration: BoxDecoration(
-          color: cs.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: canAssign ? cs.primary : cs.outlineVariant,
-          ),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
-        child: Row(
-          children: [
-            Icon(
-              canAssign ? AppIcons.add : AppIcons.sexUnknown,
-              size: 13,
-              color: cs.onSurfaceVariant,
-            ),
-            const SizedBox(width: 5),
-            Flexible(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontStyle: canAssign ? FontStyle.normal : FontStyle.italic,
-                  color: cs.onSurfaceVariant,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
