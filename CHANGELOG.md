@@ -1,5 +1,66 @@
 # Changelog
 
+## [1.19.0](https://github.com/xy36/birdbreeder/compare/v1.18.0...v1.19.0) (2026-12-19)
+
+
+### Features
+
+* **account:** email sign-in, sign-out and account deletion ([#158](https://github.com/xy36/birdbreeder/issues/158)) ([51cb86c](https://github.com/xy36/birdbreeder/commit/51cb86c8e5c894aa3e50d8ac5f9b1aa897121256)), closes [#101](https://github.com/xy36/birdbreeder/issues/101)
+* **account:** export all data straight from the online account card ([#191](https://github.com/xy36/birdbreeder/issues/191)) ([2c42de7](https://github.com/xy36/birdbreeder/commit/2c42de7b3c57f2ff558e6589a499fcbb97c220f9))
+* **backup:** refuse backups whose database is newer than the app ([#152](https://github.com/xy36/birdbreeder/issues/152)) ([9d54644](https://github.com/xy36/birdbreeder/commit/9d54644ec77408dc3fe888724be19024a40ff284)), closes [#97](https://github.com/xy36/birdbreeder/issues/97)
+* **birds:** mark external ancestors and keep them out of lists and counts ([#145](https://github.com/xy36/birdbreeder/issues/145)) ([ce2ff05](https://github.com/xy36/birdbreeder/commit/ce2ff055a2a5ed8fc18be5ddae95d87e40e89f44))
+* **birds:** show every bird with sex, color dot and ring number alike ([#58](https://github.com/xy36/birdbreeder/issues/58)) ([9366bbe](https://github.com/xy36/birdbreeder/commit/9366bbe594bca6a8fe19574cfd13c8b15b30efb9))
+* **birds:** show the birds as a wide, sortable table on large screens ([#148](https://github.com/xy36/birdbreeder/issues/148)) ([531cf13](https://github.com/xy36/birdbreeder/commit/531cf13ab6719e3b8057f859fff26e897d76aa88)), closes [#87](https://github.com/xy36/birdbreeder/issues/87)
+* **data:** file every record under a local Bestand and add a trash mark ([#150](https://github.com/xy36/birdbreeder/issues/150)) ([5191aea](https://github.com/xy36/birdbreeder/commit/5191aeae5c1df4d003267a2b3c10d314a7337370)), closes [#95](https://github.com/xy36/birdbreeder/issues/95)
+* **data:** move deleted records to a 30-day trash with restore ([#151](https://github.com/xy36/birdbreeder/issues/151)) ([fec2e2e](https://github.com/xy36/birdbreeder/commit/fec2e2e3e79f37b6fb0f46a5ca6d5e327769b0e7)), closes [#98](https://github.com/xy36/birdbreeder/issues/98)
+* **data:** repositories report changes and the cubit follows them live ([#137](https://github.com/xy36/birdbreeder/issues/137)) ([0c6d0b5](https://github.com/xy36/birdbreeder/commit/0c6d0b5206cc5eedfd1000f3318f4acf3e9eb7eb)), closes [#84](https://github.com/xy36/birdbreeder/issues/84)
+* **data:** repository stamps created/updated reliably and issues UUIDv7 ids ([#138](https://github.com/xy36/birdbreeder/issues/138)) ([2efaf54](https://github.com/xy36/birdbreeder/commit/2efaf54cc7b664f8a33d0d90a4841069e82fdebe)), closes [#85](https://github.com/xy36/birdbreeder/issues/85)
+* **home:** hatch cards show egg of clutch, incubation progress and pair ([#59](https://github.com/xy36/birdbreeder/issues/59)) ([79aa3a2](https://github.com/xy36/birdbreeder/commit/79aa3a2df9c9602cdd72e8313c0dfd2c5f81691e))
+* **home:** today's nest tasks and brood phases on the start page ([#56](https://github.com/xy36/birdbreeder/issues/56)) ([6fc08c6](https://github.com/xy36/birdbreeder/commit/6fc08c671f2e43952207a7a0996982b103f60dc4))
+* **images:** make list previews of bird photos ([#143](https://github.com/xy36/birdbreeder/issues/143)) ([957fb7f](https://github.com/xy36/birdbreeder/commit/957fb7f3a6df6588912783878ba47c62bc7dc681))
+* **layout:** keep the list beside the detail on wide screens ([#142](https://github.com/xy36/birdbreeder/issues/142)) ([1cca2d2](https://github.com/xy36/birdbreeder/commit/1cca2d2bda02bf3e547040ff3ad2ba2537d60fe9)), closes [#87](https://github.com/xy36/birdbreeder/issues/87)
+* **ops:** health report, alarm workflow and runbook ([#183](https://github.com/xy36/birdbreeder/issues/183)) ([1a6b072](https://github.com/xy36/birdbreeder/commit/1a6b072d4d094e19fa5b7d2577de24a3dc00cfb7))
+* **passport:** hand over birds as passport files and import them with a preview ([#144](https://github.com/xy36/birdbreeder/issues/144)) ([dfd399f](https://github.com/xy36/birdbreeder/commit/dfd399f973347eb95151bbbbb5f97b8ea6e492b9))
+* **platform:** put native-only code behind platform seams so the web build compiles ([#139](https://github.com/xy36/birdbreeder/issues/139)) ([19191a7](https://github.com/xy36/birdbreeder/commit/19191a70452cc6a4d586bc75aa41f466b4b086bf))
+* **server:** apply RevenueCat webhook events to the buyer's plan ([#173](https://github.com/xy36/birdbreeder/issues/173)) ([04f9526](https://github.com/xy36/birdbreeder/commit/04f95264f8e86c814f334474b6f62d3b18902c86))
+* **server:** full schema with plans, usage and Drift parity check ([#156](https://github.com/xy36/birdbreeder/issues/156)) ([56ba887](https://github.com/xy36/birdbreeder/commit/56ba88724a90a7b913880371fd904d8037a2622d))
+* **server:** grant plans by hand and check the account's own limit ([#180](https://github.com/xy36/birdbreeder/issues/180)) ([69443cf](https://github.com/xy36/birdbreeder/commit/69443cf371af169943b6ba65c927efc14844d27e))
+* **server:** schedule plan end, deletion, trash purge and cleanup jobs ([#169](https://github.com/xy36/birdbreeder/issues/169)) ([14d156f](https://github.com/xy36/birdbreeder/commit/14d156ff42a6e7cee4cb10e432a897e121a8e42d))
+* **server:** transfers with storage, expiry and a public lookup ([#157](https://github.com/xy36/birdbreeder/issues/157)) ([33729c0](https://github.com/xy36/birdbreeder/commit/33729c07b5c4c45b1268fd624b43ee09d07be14d))
+* **sync:** link the first and further devices and sign out with a choice ([#164](https://github.com/xy36/birdbreeder/issues/164)) ([6145746](https://github.com/xy36/birdbreeder/commit/61457466876c4981180b455ec569464995747955)), closes [#112](https://github.com/xy36/birdbreeder/issues/112)
+* **sync:** local Supabase and a prototype of the own sync ([#153](https://github.com/xy36/birdbreeder/issues/153)) ([c968a04](https://github.com/xy36/birdbreeder/commit/c968a041cb863a83619e33f22990a7b381a39029))
+* **sync:** pause sync after the grace period and show plan usage ([#166](https://github.com/xy36/birdbreeder/issues/166)) ([c9f6e4e](https://github.com/xy36/birdbreeder/commit/c9f6e4eadf78dcc17940e7c25df2a4d494bee148)), closes [#114](https://github.com/xy36/birdbreeder/issues/114)
+* **sync:** record field changes and run the sync with backoff and status ([#163](https://github.com/xy36/birdbreeder/issues/163)) ([ab8e728](https://github.com/xy36/birdbreeder/commit/ab8e7286cea2a2b93536a150493a6390705c8a50)), closes [#111](https://github.com/xy36/birdbreeder/issues/111)
+* **sync:** refuse apps below the minimum version and ask to update ([#174](https://github.com/xy36/birdbreeder/issues/174)) ([b6a8b70](https://github.com/xy36/birdbreeder/commit/b6a8b70f77342e3694ad5239ccac89e9d02a68e2))
+* **sync:** reload after purged deletions and keep data when the Bestand is gone ([#175](https://github.com/xy36/birdbreeder/issues/175)) ([eb93aff](https://github.com/xy36/birdbreeder/commit/eb93aff9e2ac7e8ca336bc8ce41082fc88f0f5c6))
+* **sync:** sync bird photos with plan limit and storage cleanup ([#165](https://github.com/xy36/birdbreeder/issues/165)) ([3c2d2a7](https://github.com/xy36/birdbreeder/commit/3c2d2a76b35c43c13cc0644392ffb93e91e413ba)), closes [#113](https://github.com/xy36/birdbreeder/issues/113)
+* **sync:** tidy records after sync and merge duplicates ([#168](https://github.com/xy36/birdbreeder/issues/168)) ([41c1bcb](https://github.com/xy36/birdbreeder/commit/41c1bcbde7bb1db3148887864a6bd35bcae63e09)), closes [#120](https://github.com/xy36/birdbreeder/issues/120)
+* **transfer:** apply accepted transfers at app start, sign-in and resume ([#160](https://github.com/xy36/birdbreeder/issues/160)) ([ecede47](https://github.com/xy36/birdbreeder/commit/ecede471f11dd02659864b74adbdba34efce4e6a)), closes [#103](https://github.com/xy36/birdbreeder/issues/103)
+* **transfer:** hand over birds by code and accept them in the app ([#159](https://github.com/xy36/birdbreeder/issues/159)) ([bcc4eca](https://github.com/xy36/birdbreeder/commit/bcc4ecab17d7376def15a93d9e011c7090e02a88)), closes [#103](https://github.com/xy36/birdbreeder/issues/103)
+* **transfer:** open transfer links in the app and scan the QR code ([#162](https://github.com/xy36/birdbreeder/issues/162)) ([4dce3ff](https://github.com/xy36/birdbreeder/commit/4dce3ff28fe57443242d41804f218886d1f1a571)), closes [#105](https://github.com/xy36/birdbreeder/issues/105)
+* **web:** announce new deployments and allow Supabase in the CSP ([#171](https://github.com/xy36/birdbreeder/issues/171)) ([38c09b1](https://github.com/xy36/birdbreeder/commit/38c09b1410efc7863dd2f58e9183e0b1d7a0d9a6))
+* **web:** bundle fonts and database files so the web app starts offline ([#140](https://github.com/xy36/birdbreeder/issues/140)) ([4a8f5d7](https://github.com/xy36/birdbreeder/commit/4a8f5d7d0b6892c5bb2b579fcb8fedf9ad3f725e)), closes [#92](https://github.com/xy36/birdbreeder/issues/92)
+* **web:** download a backup and restore one in the browser ([#184](https://github.com/xy36/birdbreeder/issues/184)) ([bcce9d0](https://github.com/xy36/birdbreeder/commit/bcce9d04207943b75cc8568190e51264a3efaa2b))
+* **web:** exports download in the browser; zips open in the Wasm build ([#186](https://github.com/xy36/birdbreeder/issues/186)) ([180fb01](https://github.com/xy36/birdbreeder/commit/180fb01bb1472fdbf17a1d1677490d3968139958))
+* **web:** keep photos in the browser and download them separately ([#185](https://github.com/xy36/birdbreeder/issues/185)) ([468bf9d](https://github.com/xy36/birdbreeder/commit/468bf9ddc370fecbe9459cd1da797a57327b03ff))
+* **web:** one active tab, persistent storage and a local data reset ([#187](https://github.com/xy36/birdbreeder/issues/187)) ([8fcd1dc](https://github.com/xy36/birdbreeder/commit/8fcd1dc912ebff7b9fa297b67b45a8d4899c93db))
+* **web:** select several birds, keyboard shortcuts and a full manifest ([#188](https://github.com/xy36/birdbreeder/issues/188)) ([b9ab646](https://github.com/xy36/birdbreeder/commit/b9ab646f06203ce07717bd8dffc3697631608f96))
+* **website:** add pricing and FAQ pages in German and English ([#193](https://github.com/xy36/birdbreeder/issues/193)) ([2630ec9](https://github.com/xy36/birdbreeder/commit/2630ec96718efc07556df7cedb83772a2c3868ef))
+* **website:** add the public site with the server-rendered transfer page ([#161](https://github.com/xy36/birdbreeder/issues/161)) ([cb61c71](https://github.com/xy36/birdbreeder/commit/cb61c7108016d1e517eaf392f595cd6206e77c2d))
+* **web:** start offline with a network-first service worker ([#189](https://github.com/xy36/birdbreeder/issues/189)) ([e6aab4a](https://github.com/xy36/birdbreeder/commit/e6aab4a8bd0f46f9e80f847aa622c793417a8b6f))
+
+
+### Bug Fixes
+
+* **app:** open the app after onboarding and offer to switch sync on ([#179](https://github.com/xy36/birdbreeder/issues/179)) ([e6139d6](https://github.com/xy36/birdbreeder/commit/e6139d6f06d22bc6704b9c2275cafab56df0ce1e))
+* **ci:** confirm hosted Supabase changes in the deploy ([#177](https://github.com/xy36/birdbreeder/issues/177)) ([71eef58](https://github.com/xy36/birdbreeder/commit/71eef58b3a2725419d19b394ecf27de610c463c1))
+* **ci:** push migrations to the linked Supabase project ([#176](https://github.com/xy36/birdbreeder/issues/176)) ([9c31910](https://github.com/xy36/birdbreeder/commit/9c3191016e511c07fdbb4f0d4bb75ce1f0419806))
+* **server:** grant reading plan limits to signed-in users ([#178](https://github.com/xy36/birdbreeder/issues/178)) ([3616036](https://github.com/xy36/birdbreeder/commit/36160364478e70ab3ac6fca460a323304d1d24e5))
+* **sync:** finish the sync with the new engine instead of hanging ([#192](https://github.com/xy36/birdbreeder/issues/192)) ([3c461a7](https://github.com/xy36/birdbreeder/commit/3c461a791cfb34109d2322c2e7e4c50a9d6c9ccf))
+* **web:** keep the page title, show a loading screen, add robots.txt ([#190](https://github.com/xy36/birdbreeder/issues/190)) ([d9a9758](https://github.com/xy36/birdbreeder/commit/d9a97581809e17871e4088da550720ecc3a02ed1))
+* **web:** no backup calls in the browser, keep the session, readable rail ([#181](https://github.com/xy36/birdbreeder/issues/181)) ([2158ab4](https://github.com/xy36/birdbreeder/commit/2158ab496cc281f0bbd1fb7a0019523a8744cec3))
+* **web:** no backup calls in the browser, keep the session, readable rail ([#182](https://github.com/xy36/birdbreeder/issues/182)) ([c0882d4](https://github.com/xy36/birdbreeder/commit/c0882d4c1bea2dd14d099798ce2547ed5821d2b6))
+
 ## [1.18.0](https://github.com/xy36/birdbreeder/compare/v1.17.0...v1.18.0) (2026-12-01)
 
 
