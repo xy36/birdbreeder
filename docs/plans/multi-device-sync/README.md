@@ -37,6 +37,7 @@ einem Gerät läuft. Zusätzlich kann man ein Konto anlegen und so:
 | [08 Roadmap](08-roadmap.md) | Phasen, Arbeitspakete, Gates, Releases, Risiken |
 | [09 Tests und Qualität](09-tests-und-qualitaet.md) | Testebenen, Sync-Konvergenz-Test, CI, Release-Checkliste |
 | [10 Web-Betrieb](10-web-betrieb.md) | Umgebungen, Releases, Updates, Tabs, Rollback, Sicherheit, DNS |
+| [11 Kostenmodell](11-kostenmodell.md) | Supabase-Verbrauch und Kosten für 1.000 und 10.000 Konten |
 | [Beschlussprotokoll](beschluesse.md) | Alle Entscheidungen mit Status |
 | [To-dos für dich](todo.md) | Aufgaben, die nur der Inhaber erledigen kann (Einstellungen, Recht, DNS) |
 

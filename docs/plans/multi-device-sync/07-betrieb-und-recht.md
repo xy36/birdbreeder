@@ -89,6 +89,9 @@ mehrsprachig, mindestens DE/EN.
 
 ## Laufende Kosten (Größenordnung, vor dem Start prüfen)
 
+Die Rechnung für 1.000 und 10.000 Konten steht in
+[11 – Kostenmodell](11-kostenmodell.md).
+
 Free-Plan von Supabase (Stand Dezember 2026, vor Nutzung prüfen): 500 MB
 Datenbank, 1 GB Dateispeicher, 5 GB Traffic, keine Backups, Pausierung nach
 einer Woche ohne Zugriffe. Für Entwicklung, R3 und eine kleine Beta reicht das;
