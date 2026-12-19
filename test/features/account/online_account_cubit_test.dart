@@ -112,6 +112,22 @@ void main() {
       expect(calls, ['remove']);
     });
 
+    test('removing the data restarts the app after signing out', () async {
+      final restarting = OnlineAccountCubit(
+        service,
+        leave: ({required removeData}) async =>
+            calls.add(removeData ? 'remove' : 'keep'),
+        restart: () async => calls.add('restart:${service.calls.last}'),
+      );
+
+      await restarting.signOut();
+      expect(calls, ['keep']);
+
+      await restarting.signOut(removeData: true);
+      expect(calls, ['keep', 'remove', 'restart:signOut']);
+      await restarting.close();
+    });
+
     test('the data stays and the account stays signed in if leaving fails',
         () async {
       final failing = OnlineAccountCubit(
