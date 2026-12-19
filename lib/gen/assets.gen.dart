@@ -22,9 +22,21 @@ class $AssetsBrandingGen {
   String get birdbreederSplashSource =>
       'assets/branding/birdbreeder_splash_source.svg';
 
+  /// File path: assets/branding/launcher_background.png
+  AssetGenImage get launcherBackground =>
+      const AssetGenImage('assets/branding/launcher_background.png');
+
+  /// File path: assets/branding/launcher_foreground.png
+  AssetGenImage get launcherForeground =>
+      const AssetGenImage('assets/branding/launcher_foreground.png');
+
   /// File path: assets/branding/launcher_icon_1024.png
   AssetGenImage get launcherIcon1024 =>
       const AssetGenImage('assets/branding/launcher_icon_1024.png');
+
+  /// File path: assets/branding/launcher_monochrome.png
+  AssetGenImage get launcherMonochrome =>
+      const AssetGenImage('assets/branding/launcher_monochrome.png');
 
   /// File path: assets/branding/splash_logo_1024.png
   AssetGenImage get splashLogo1024 =>
@@ -34,7 +46,10 @@ class $AssetsBrandingGen {
   List<dynamic> get values => [
         birdbreederLauncherSource,
         birdbreederSplashSource,
+        launcherBackground,
+        launcherForeground,
         launcherIcon1024,
+        launcherMonochrome,
         splashLogo1024
       ];
 }
@@ -50,6 +65,9 @@ class $AssetsFontsGen {
 
   /// File path: assets/fonts/Roboto_LICENSE.txt
   String get robotoLICENSE => 'assets/fonts/Roboto_LICENSE.txt';
+
+  /// Directory path: assets/fonts/google
+  $AssetsFontsGoogleGen get google => const $AssetsFontsGoogleGen();
 
   /// List of all assets
   List<String> get values => [robotoBold, robotoRegular, robotoLICENSE];
@@ -81,6 +99,54 @@ class $AssetsThemesGen {
   /// List of all assets
   List<String> get values =>
       [appainterThemeBlue, appainterThemeGreen, appainterThemeRed];
+}
+
+class $AssetsFontsGoogleGen {
+  const $AssetsFontsGoogleGen();
+
+  /// File path: assets/fonts/google/Fraunces-SemiBold.ttf
+  String get frauncesSemiBold => 'assets/fonts/google/Fraunces-SemiBold.ttf';
+
+  /// File path: assets/fonts/google/Fraunces_OFL.txt
+  String get frauncesOFL => 'assets/fonts/google/Fraunces_OFL.txt';
+
+  /// File path: assets/fonts/google/Inter-Medium.ttf
+  String get interMedium => 'assets/fonts/google/Inter-Medium.ttf';
+
+  /// File path: assets/fonts/google/Inter-Regular.ttf
+  String get interRegular => 'assets/fonts/google/Inter-Regular.ttf';
+
+  /// File path: assets/fonts/google/Inter_OFL.txt
+  String get interOFL => 'assets/fonts/google/Inter_OFL.txt';
+
+  /// File path: assets/fonts/google/NotoSansSymbols-Regular.ttf
+  String get notoSansSymbolsRegular =>
+      'assets/fonts/google/NotoSansSymbols-Regular.ttf';
+
+  /// File path: assets/fonts/google/NotoSansSymbols2-Regular.ttf
+  String get notoSansSymbols2Regular =>
+      'assets/fonts/google/NotoSansSymbols2-Regular.ttf';
+
+  /// File path: assets/fonts/google/NotoSansSymbols2_OFL.txt
+  String get notoSansSymbols2OFL =>
+      'assets/fonts/google/NotoSansSymbols2_OFL.txt';
+
+  /// File path: assets/fonts/google/NotoSansSymbols_OFL.txt
+  String get notoSansSymbolsOFL =>
+      'assets/fonts/google/NotoSansSymbols_OFL.txt';
+
+  /// List of all assets
+  List<String> get values => [
+        frauncesSemiBold,
+        frauncesOFL,
+        interMedium,
+        interRegular,
+        interOFL,
+        notoSansSymbolsRegular,
+        notoSansSymbols2Regular,
+        notoSansSymbols2OFL,
+        notoSansSymbolsOFL
+      ];
 }
 
 class Assets {

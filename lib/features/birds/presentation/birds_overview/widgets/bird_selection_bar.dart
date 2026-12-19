@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
+import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
@@ -18,6 +20,9 @@ class BirdSelectionBar extends StatelessWidget {
     required this.onClear,
     super.key,
   });
+
+  /// The most birds the comparison shows side by side.
+  static const maxCompared = 6;
 
   /// The selected birds.
   final List<Bird> birds;
@@ -118,6 +123,18 @@ class BirdSelectionBar extends StatelessWidget {
                   label: tr.move_to_cage,
                   onPressed: () => unawaited(_moveToCage(context)),
                 ),
+                if (birds.length >= 2 && birds.length <= maxCompared)
+                  _BarButton(
+                    icon: AppIcons.compare,
+                    label: tr.compare,
+                    onPressed: () => unawaited(
+                      context.router.push(
+                        BirdCompareRoute(
+                          birdIds: [for (final b in birds) b.id],
+                        ),
+                      ),
+                    ),
+                  ),
                 _BarButton(
                   icon: AppIcons.export,
                   label: tr.export,

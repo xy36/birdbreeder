@@ -12,6 +12,7 @@ import 'package:birdbreeder/features/backup/backup_list_page.dart';
 import 'package:birdbreeder/features/bird_passport/presentation/passport_import_page.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/bird_page.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/birds_overview_page.dart';
+import 'package:birdbreeder/features/birds/presentation/compare/bird_compare_page.dart';
 import 'package:birdbreeder/features/birds/presentation/pedigree/pedigree_page.dart';
 import 'package:birdbreeder/features/birds/presentation/photos/bird_photos_page.dart';
 import 'package:birdbreeder/features/breedings/breeding_pair_details/breeding_pair_details_page.dart';
@@ -52,6 +53,7 @@ import 'package:birdbreeder/models/ressources/entity/bird_color.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/models/ressources/entity/species.dart';
 import 'package:birdbreeder/services/server/contracts/server_transfer.dart';
+import 'package:collection/collection.dart';
 
 part 'app_router.gr.dart';
 
@@ -72,6 +74,7 @@ class AppRouter extends RootStackRouter {
             AutoRoute(page: BirdRoute.page, path: 'birds/bird'),
             AutoRoute(page: BirdPhotosRoute.page, path: 'birds/bird/photos'),
             AutoRoute(page: PedigreeRoute.page, path: 'birds/pedigree'),
+            AutoRoute(page: BirdCompareRoute.page, path: 'birds/compare'),
             AutoRoute(page: BirdHealthRoute.page, path: 'birds/health'),
             AutoRoute(page: ContactsRoute.page, path: 'contacts'),
             AutoRoute(page: ContactViewRoute.page, path: 'contacts/view'),

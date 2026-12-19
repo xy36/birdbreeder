@@ -49,6 +49,7 @@ MAPPING = {
     'birdSectionHealth': 'heartbeat',
     'birdSectionLifeStage': 'hourglassMedium',
     'birdAvatar': 'bird',
+    'compare': 'columns',
     'financesTabIncome': 'arrowCircleUp',
     'financesTabExpense': 'arrowCircleDown',
     'financesTabStats': 'chartBar',

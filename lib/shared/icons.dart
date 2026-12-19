@@ -36,6 +36,7 @@ abstract final class AppIcons {
   static const IconData birdSectionHealth = _Phosphor.heartbeat;
   static const IconData birdSectionLifeStage = _Phosphor.hourglassMedium;
   static const IconData birdAvatar = _Phosphor.bird;
+  static const IconData compare = _Phosphor.columns;
   static const IconData contactSectionPersonal = _Phosphor.user;
   static const IconData contactSectionBreederInformation = _Phosphor.bird;
   static const IconData contactSectionContactInformation = _Phosphor.at;
@@ -277,6 +278,7 @@ abstract final class _Phosphor {
   static const cloudArrowUp = IconData(0xe1ae, fontFamily: 'PhosphorRegular');
   static const cloudCheck = IconData(0xe1b0, fontFamily: 'PhosphorRegular');
   static const cloudSlash = IconData(0xe1b6, fontFamily: 'PhosphorRegular');
+  static const columns = IconData(0xe546, fontFamily: 'PhosphorRegular');
   static const copy = IconData(0xe1ca, fontFamily: 'PhosphorRegular');
   static const cross = IconData(0xe8a0, fontFamily: 'PhosphorRegular');
   static const database = IconData(0xe1de, fontFamily: 'PhosphorRegular');

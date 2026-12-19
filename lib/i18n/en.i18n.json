@@ -848,7 +848,11 @@
             "deleted": {
                 "one": "1 bird deleted",
                 "other": "{{n}} birds deleted"
-            }
+            },
+            "compare": "Compare"
+        },
+        "compare": {
+            "title": "Comparison ({{n}})"
         }
     },
     "pedigree": {

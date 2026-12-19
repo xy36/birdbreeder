@@ -848,7 +848,11 @@
             "deleted": {
                 "one": "1 vogel verwijderd",
                 "other": "{{n}} vogels verwijderd"
-            }
+            },
+            "compare": "Vergelijken"
+        },
+        "compare": {
+            "title": "Vergelijking ({{n}})"
         }
     },
     "pedigree": {
