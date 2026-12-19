@@ -848,7 +848,11 @@
             "deleted": {
                 "one": "1 ave eliminada",
                 "other": "{{n}} aves eliminadas"
-            }
+            },
+            "compare": "Comparar"
+        },
+        "compare": {
+            "title": "Comparación ({{n}})"
         }
     },
     "pedigree": {

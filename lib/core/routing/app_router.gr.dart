@@ -125,6 +125,54 @@ class BackupListRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [BirdComparePage]
+class BirdCompareRoute extends PageRouteInfo<BirdCompareRouteArgs> {
+  BirdCompareRoute({
+    required List<String> birdIds,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+          BirdCompareRoute.name,
+          args: BirdCompareRouteArgs(birdIds: birdIds, key: key),
+          initialChildren: children,
+        );
+
+  static const String name = 'BirdCompareRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<BirdCompareRouteArgs>();
+      return BirdComparePage(birdIds: args.birdIds, key: args.key);
+    },
+  );
+}
+
+class BirdCompareRouteArgs {
+  const BirdCompareRouteArgs({required this.birdIds, this.key});
+
+  final List<String> birdIds;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'BirdCompareRouteArgs{birdIds: $birdIds, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! BirdCompareRouteArgs) return false;
+    return const ListEquality<String>().equals(birdIds, other.birdIds) &&
+        key == other.key;
+  }
+
+  @override
+  int get hashCode => const ListEquality<String>().hash(birdIds) ^ key.hashCode;
+}
+
+/// generated route for
 /// [BirdHealthPage]
 class BirdHealthRoute extends PageRouteInfo<BirdHealthRouteArgs> {
   BirdHealthRoute({required Bird bird, Key? key, List<PageRouteInfo>? children})

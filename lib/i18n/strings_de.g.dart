@@ -813,6 +813,8 @@ class TranslationsBirdsDe {
       TranslationsBirdsAgeDe.internal(_root);
   late final TranslationsBirdsSelectionDe selection =
       TranslationsBirdsSelectionDe.internal(_root);
+  late final TranslationsBirdsCompareDe compare =
+      TranslationsBirdsCompareDe.internal(_root);
 }
 
 // Path: pedigree
@@ -3785,6 +3787,21 @@ class TranslationsBirdsSelectionDe {
         one: '1 Vogel gelöscht',
         other: '${N} Vögel gelöscht',
       );
+
+  /// de: 'Vergleichen'
+  String get compare => 'Vergleichen';
+}
+
+// Path: birds.compare
+class TranslationsBirdsCompareDe {
+  TranslationsBirdsCompareDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Vergleich ({{n}})'
+  String title({required Object N}) => 'Vergleich (${N})';
 }
 
 // Path: pedigree.stats

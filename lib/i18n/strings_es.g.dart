@@ -774,6 +774,9 @@ class _TranslationsBirdsEs extends TranslationsBirdsDe {
   @override
   late final _TranslationsBirdsSelectionEs selection =
       _TranslationsBirdsSelectionEs._(_root);
+  @override
+  late final _TranslationsBirdsCompareEs compare =
+      _TranslationsBirdsCompareEs._(_root);
 }
 
 // Path: pedigree
@@ -3416,6 +3419,21 @@ class _TranslationsBirdsSelectionEs extends TranslationsBirdsSelectionDe {
         one: '1 ave eliminada',
         other: '${N} aves eliminadas',
       );
+  @override
+  String get compare => 'Comparar';
+}
+
+// Path: birds.compare
+class _TranslationsBirdsCompareEs extends TranslationsBirdsCompareDe {
+  _TranslationsBirdsCompareEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String title({required Object N}) => 'Comparación (${N})';
 }
 
 // Path: pedigree.stats

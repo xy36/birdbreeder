@@ -848,7 +848,11 @@
             "deleted": {
                 "one": "1 oiseau supprimé",
                 "other": "{{n}} oiseaux supprimés"
-            }
+            },
+            "compare": "Comparer"
+        },
+        "compare": {
+            "title": "Comparaison ({{n}})"
         }
     },
     "pedigree": {

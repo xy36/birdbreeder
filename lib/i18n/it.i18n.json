@@ -848,7 +848,11 @@
             "deleted": {
                 "one": "1 uccello eliminato",
                 "other": "{{n}} uccelli eliminati"
-            }
+            },
+            "compare": "Confronta"
+        },
+        "compare": {
+            "title": "Confronto ({{n}})"
         }
     },
     "pedigree": {
