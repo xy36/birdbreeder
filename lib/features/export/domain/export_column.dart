@@ -76,9 +76,21 @@ class ExportPreset<T> {
     required this.id,
     required this.label,
     required this.columns,
+    this.include,
   });
 
   final String id;
   final String Function(Translations t) label;
   final List<ExportColumn<T>> columns;
+
+  /// Which of the shown rows a template prints, such as only the birds on
+  /// offer for a sale list. Null keeps every row.
+  ///
+  /// It narrows the list the screen shows and never widens it, so the
+  /// screen's own filters still apply.
+  final bool Function(T row)? include;
+
+  /// The rows of [items] this preset exports.
+  List<T> rowsOf(List<T> items) =>
+      include == null ? items : items.where(include!).toList();
 }

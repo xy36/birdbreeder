@@ -43,7 +43,8 @@ class ExportCubit extends Cubit<ExportState>
     required Translations t,
     PdfHeaderProfile? profile,
   }) async {
-    if (request.isEmpty) {
+    final rows = preset.rowsOf(request.items);
+    if (rows.isEmpty) {
       emitPresentation(const ExportCubitEvent.empty());
       return;
     }
@@ -51,9 +52,9 @@ class ExportCubit extends Cubit<ExportState>
     emit(const ExportState.running());
     try {
       final file = switch (format) {
-        ExportFormat.csv => await _writeCsv(preset, request, fileName, t),
+        ExportFormat.csv => await _writeCsv(preset, rows, fileName, t),
         ExportFormat.pdf =>
-          await _writePdf(request, preset, fileName, t, profile),
+          await _writePdf(request, rows, preset, fileName, t, profile),
       };
       final result = await ExportFileWriter.share(file);
       if (!ExportFileWriter.wasShared(result)) return;
@@ -95,13 +96,13 @@ class ExportCubit extends Cubit<ExportState>
 
   Future<XFile> _writeCsv<T>(
     ExportPreset<T> preset,
-    ExportRequest<T> request,
+    List<T> rows,
     String fileName,
     Translations t,
   ) =>
       ExportFileWriter.writeText(
         content: CsvExporter.build(
-          rows: request.items,
+          rows: rows,
           columns: preset.columns,
           t: t,
         ),
@@ -111,6 +112,7 @@ class ExportCubit extends Cubit<ExportState>
 
   Future<XFile> _writePdf<T>(
     ExportRequest<T> request,
+    List<T> rows,
     ExportPreset<T> preset,
     String fileName,
     Translations t,
@@ -118,11 +120,11 @@ class ExportCubit extends Cubit<ExportState>
   ) async {
     final header = profile ?? PdfHeaderProfile.fallback;
     final bytes = await PdfListExporter.build(
-      rows: request.items,
+      rows: rows,
       columns: preset.columns,
       exportContext: ExportContext(
-        listTitle: request.listTitle,
-        rowCount: request.items.length,
+        listTitle: preset.include == null ? request.listTitle : preset.label(t),
+        rowCount: rows.length,
         generatedAt: DateTime.now(),
         breeder: _appUser,
         activeFilters: request.activeFilters,
@@ -131,7 +133,7 @@ class ExportCubit extends Cubit<ExportState>
       fonts: await PdfFonts.load(),
       profile: header,
       logoBytes: await loadLogo(header),
-      summary: request.summary?.call(request.items, t) ?? const [],
+      summary: request.summary?.call(rows, t) ?? const [],
     );
 
     return ExportFileWriter.writeBytes(

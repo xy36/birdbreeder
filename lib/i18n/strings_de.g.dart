@@ -1587,6 +1587,8 @@ class TranslationsDocumentsDe {
   /// de: 'Erstellen'
   String get action => 'Erstellen';
 
+  late final TranslationsDocumentsCageCardsDe cage_cards = TranslationsDocumentsCageCardsDe.internal(_root);
+
   /// de: 'Dokument'
   String get type_label => 'Dokument';
 
@@ -5007,6 +5009,55 @@ class TranslationsExportColumnsDe {
   late final TranslationsExportColumnsFinanceDe finance = TranslationsExportColumnsFinanceDe.internal(_root);
 }
 
+// Path: documents.cage_cards
+class TranslationsDocumentsCageCardsDe {
+  TranslationsDocumentsCageCardsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Käfigkarten'
+  String get title => 'Käfigkarten';
+
+  /// de: 'kaefigkarten'
+  String get file_name => 'kaefigkarten';
+
+  /// de: 'Käfigkarten drucken'
+  String get print => 'Käfigkarten drucken';
+
+  /// de: 'Käfigkarte drucken'
+  String get print_one => 'Käfigkarte drucken';
+
+  /// de: 'Zuchtpaar'
+  String get pair => 'Zuchtpaar';
+
+  /// de: 'Brut seit {{date}}'
+  String brood_since({required Object Date}) => 'Brut seit ${Date}';
+
+  /// de: '(one) {{{count}} Ei} (other) {{{count}} Eier}'
+  String eggs({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${Count} Ei',
+        other: '${Count} Eier',
+      );
+
+  /// de: '{{occupied}} von {{capacity}} Plätzen'
+  String places({required Object Occupied, required Object Capacity}) => '${Occupied} von ${Capacity} Plätzen';
+
+  /// de: 'Vögel'
+  String get birds => 'Vögel';
+
+  /// de: 'Zurzeit leer'
+  String get empty => 'Zurzeit leer';
+
+  /// de: '+ {{count}} weitere'
+  String more({required Object Count}) => '+ ${Count} weitere';
+
+  /// de: 'Notizen'
+  String get notes => 'Notizen';
+}
+
 // Path: documents.types
 class TranslationsDocumentsTypesDe {
   TranslationsDocumentsTypesDe.internal(this._root);
@@ -7176,6 +7227,9 @@ class TranslationsExportPresetsBirdsDe {
 
   /// de: 'Übersicht'
   String get overview => 'Übersicht';
+
+  /// de: 'Verkaufsliste'
+  String get sale => 'Verkaufsliste';
 
   /// de: 'Vollständig'
   String get full => 'Vollständig';

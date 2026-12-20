@@ -1417,6 +1417,8 @@ class _TranslationsDocumentsIt extends TranslationsDocumentsDe {
   @override
   String get action => 'Crea';
   @override
+  late final _TranslationsDocumentsCageCardsIt cage_cards = _TranslationsDocumentsCageCardsIt._(_root);
+  @override
   String get type_label => 'Documento';
   @override
   late final _TranslationsDocumentsTypesIt types = _TranslationsDocumentsTypesIt._(_root);
@@ -4491,6 +4493,45 @@ class _TranslationsExportColumnsIt extends TranslationsExportColumnsDe {
   late final _TranslationsExportColumnsFinanceIt finance = _TranslationsExportColumnsFinanceIt._(_root);
 }
 
+// Path: documents.cage_cards
+class _TranslationsDocumentsCageCardsIt extends TranslationsDocumentsCageCardsDe {
+  _TranslationsDocumentsCageCardsIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Schede gabbia';
+  @override
+  String get file_name => 'schede_gabbia';
+  @override
+  String get print => 'Stampa schede gabbia';
+  @override
+  String get print_one => 'Stampa scheda gabbia';
+  @override
+  String get pair => 'Coppia riproduttiva';
+  @override
+  String brood_since({required Object Date}) => 'Covata dal ${Date}';
+  @override
+  String eggs({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(
+        count,
+        one: '${Count} uovo',
+        other: '${Count} uova',
+      );
+  @override
+  String places({required Object Occupied, required Object Capacity}) => '${Occupied} di ${Capacity} posti';
+  @override
+  String get birds => 'Uccelli';
+  @override
+  String get empty => 'Al momento vuota';
+  @override
+  String more({required Object Count}) => '+ altri ${Count}';
+  @override
+  String get notes => 'Note';
+}
+
 // Path: documents.types
 class _TranslationsDocumentsTypesIt extends TranslationsDocumentsTypesDe {
   _TranslationsDocumentsTypesIt._(TranslationsIt root)
@@ -6361,6 +6402,8 @@ class _TranslationsExportPresetsBirdsIt extends TranslationsExportPresetsBirdsDe
   // Translations
   @override
   String get overview => 'Panoramica';
+  @override
+  String get sale => 'Lista di vendita';
   @override
   String get full => 'Completo';
 }

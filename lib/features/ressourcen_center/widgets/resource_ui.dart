@@ -17,6 +17,7 @@ class ResourceScaffold extends StatelessWidget {
     this.trailingIcon = AppIcons.more,
     this.onTrailing,
     this.trailingColor,
+    this.trailingTooltip,
     this.bottomBar,
   });
 
@@ -27,6 +28,9 @@ class ResourceScaffold extends StatelessWidget {
   final IconData trailingIcon;
   final VoidCallback? onTrailing;
   final Color? trailingColor;
+
+  /// Tooltip of the trailing button; the platform's "more" by default.
+  final String? trailingTooltip;
   final Widget body;
   final Widget? bottomBar;
 
@@ -44,6 +48,7 @@ class ResourceScaffold extends StatelessWidget {
               trailingIcon: trailingIcon,
               onTrailing: onTrailing,
               trailingColor: trailingColor,
+              trailingTooltip: trailingTooltip,
               titleMain: titleMain,
               titleSub: titleSub,
             ),
@@ -63,6 +68,7 @@ class _AppBar extends StatelessWidget {
     required this.trailingIcon,
     required this.onTrailing,
     required this.trailingColor,
+    required this.trailingTooltip,
     required this.titleMain,
     required this.titleSub,
   });
@@ -72,6 +78,7 @@ class _AppBar extends StatelessWidget {
   final IconData trailingIcon;
   final VoidCallback? onTrailing;
   final Color? trailingColor;
+  final String? trailingTooltip;
   final String titleMain;
   final String titleSub;
 
@@ -123,7 +130,8 @@ class _AppBar extends StatelessWidget {
             ),
             if (onTrailing != null)
               IconButton(
-                tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
+                tooltip: trailingTooltip ??
+                    MaterialLocalizations.of(context).moreButtonTooltip,
                 onPressed: onTrailing,
                 icon: Icon(trailingIcon, color: trailingColor),
               ),

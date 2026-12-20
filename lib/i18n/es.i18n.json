@@ -1659,6 +1659,7 @@
         "presets": {
             "birds": {
                 "overview": "Resumen",
+                "sale": "Lista de venta",
                 "full": "Completo"
             },
             "breeding_pairs": {
@@ -1728,6 +1729,23 @@
     "documents": {
         "title": "Crear documento",
         "action": "Crear",
+        "cage_cards": {
+            "title": "Fichas de jaula",
+            "file_name": "fichas_de_jaula",
+            "print": "Imprimir fichas de jaula",
+            "print_one": "Imprimir ficha de jaula",
+            "pair": "Pareja de cría",
+            "brood_since": "Nidada desde el {{date}}",
+            "eggs(param=count)": {
+                "one": "{{count}} huevo",
+                "other": "{{count}} huevos"
+            },
+            "places": "{{occupied}} de {{capacity}} plazas",
+            "birds": "Aves",
+            "empty": "Vacía por ahora",
+            "more": "+ {{count}} más",
+            "notes": "Notas"
+        },
         "type_label": "Documento",
         "types": {
             "profile": {
