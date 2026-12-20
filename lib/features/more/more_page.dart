@@ -14,45 +14,85 @@ class MorePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sections = context.tr.menu.sections;
     return Scaffold(
       body: FloatingHeaderScrollView(
         header: SharedAppBarWithDrawer(title: context.tr.menu.more.title),
-        slivers: [
+        slivers: const [
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-            sliver: SliverList.list(
-              children: [
-                InkWell(
-                  borderRadius: BorderRadius.circular(12),
-                  onTap: () =>
-                      context.read<MenuCubit>().emitMenuState(MenuPage.account),
-                  child: const AppUserCard(),
-                ),
-                const SizedBox(height: 20),
-                _Section(
-                  icon: AppIcons.storage,
-                  label: sections.data,
-                  pages: const [
-                    MenuPage.contacts,
-                    MenuPage.species,
-                    MenuPage.cages,
-                    MenuPage.colors,
-                    MenuPage.financesCategories,
-                    MenuPage.passportImport,
-                    MenuPage.trash,
-                  ],
-                ),
-                _Section(
-                  icon: AppIcons.menuAccount,
-                  label: sections.settings,
-                  pages: const [MenuPage.account],
-                ),
-              ],
-            ),
+            padding: EdgeInsets.fromLTRB(16, 8, 16, 24),
+            sliver: SliverToBoxAdapter(child: MoreMenu()),
           ),
         ],
       ),
+    );
+  }
+}
+
+/// The "More" hub as a menu on the left of a wide screen, beside the page
+/// chosen from it.
+class MoreMenuPane extends StatelessWidget {
+  /// Creates the pane.
+  const MoreMenuPane({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(context.tr.menu.more.title),
+        automaticallyImplyLeading: false,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        children: [
+          MoreMenu(selected: context.watch<MenuCubit>().state.page),
+        ],
+      ),
+    );
+  }
+}
+
+/// The user card and the sections of the "More" hub.
+class MoreMenu extends StatelessWidget {
+  /// Creates the menu; [selected] is highlighted.
+  const MoreMenu({this.selected, super.key});
+
+  /// The page shown beside the menu, if any.
+  final MenuPage? selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final sections = context.tr.menu.sections;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: () =>
+              context.read<MenuCubit>().emitMenuState(MenuPage.account),
+          child: const AppUserCard(),
+        ),
+        const SizedBox(height: 20),
+        _Section(
+          icon: AppIcons.storage,
+          label: sections.data,
+          selected: selected,
+          pages: const [
+            MenuPage.contacts,
+            MenuPage.species,
+            MenuPage.cages,
+            MenuPage.colors,
+            MenuPage.financesCategories,
+            MenuPage.passportImport,
+            MenuPage.trash,
+          ],
+        ),
+        _Section(
+          icon: AppIcons.menuAccount,
+          label: sections.settings,
+          selected: selected,
+          pages: const [MenuPage.account],
+        ),
+      ],
     );
   }
 }
@@ -63,11 +103,13 @@ class _Section extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.pages,
+    this.selected,
   });
 
   final IconData icon;
   final String label;
   final List<MenuPage> pages;
+  final MenuPage? selected;
 
   @override
   Widget build(BuildContext context) {
@@ -82,22 +124,46 @@ class _Section extends StatelessWidget {
             child: Column(
               children: [
                 for (final (index, page) in pages.indexed)
-                  AccountRow(
-                    badge: AccountIconBadge(
-                      icon: page.icon,
-                      background: scheme.primaryContainer,
-                      foreground: scheme.onPrimaryContainer,
+                  _Highlighted(
+                    selected: page == selected,
+                    child: AccountRow(
+                      badge: AccountIconBadge(
+                        icon: page.icon,
+                        background: scheme.primaryContainer,
+                        foreground: scheme.onPrimaryContainer,
+                      ),
+                      title: page.getLabel(context),
+                      subtitle: Text(page.getSubtitle(context)),
+                      trailing: const Icon(AppIcons.chevronRight),
+                      showDivider: index < pages.length - 1,
+                      onTap: () =>
+                          context.read<MenuCubit>().emitMenuState(page),
                     ),
-                    title: page.getLabel(context),
-                    subtitle: Text(page.getSubtitle(context)),
-                    trailing: const Icon(AppIcons.chevronRight),
-                    showDivider: index < pages.length - 1,
-                    onTap: () => context.read<MenuCubit>().emitMenuState(page),
                   ),
               ],
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Tints the row of the page shown beside the menu.
+class _Highlighted extends StatelessWidget {
+  const _Highlighted({required this.selected, required this.child});
+
+  final bool selected;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!selected) return child;
+    return Semantics(
+      selected: true,
+      child: ColoredBox(
+        color: Theme.of(context).colorScheme.secondaryContainer,
+        child: child,
       ),
     );
   }

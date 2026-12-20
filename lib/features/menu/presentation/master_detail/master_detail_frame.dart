@@ -6,6 +6,7 @@ import 'package:birdbreeder/features/birds/presentation/birds_overview/cubit/bir
 import 'package:birdbreeder/features/breedings/breeding_pairs/breeding_pairs_page.dart';
 import 'package:birdbreeder/features/contacts/contacts_page.dart';
 import 'package:birdbreeder/features/menu/presentation/master_detail/master_pane.dart';
+import 'package:birdbreeder/features/more/more_page.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
 
@@ -89,6 +90,18 @@ class MasterDetailFrame extends StatelessWidget {
           : _masterFor(root),
       fullWidthRoots: {if (birdsAsTable) BirdsOverviewRoute.name},
       dashboardRoots: const {HomeRoute.name, FinancesRoute.name},
+      menu: const MoreMenuPane(),
+      menuHub: MoreRoute.name,
+      menuRoots: const {
+        MoreRoute.name,
+        SpeciesTabRoute.name,
+        CagesTabRoute.name,
+        ColorsTabRoute.name,
+        CategoriesTabRoute.name,
+        PassportImportRoute.name,
+        TrashRoute.name,
+        AccountRoute.name,
+      },
       navigator: navigator,
     );
   }
@@ -105,6 +118,9 @@ class MasterDetailLayout extends StatelessWidget {
     required this.navigator,
     this.fullWidthRoots = const {},
     this.dashboardRoots = const {},
+    this.menu,
+    this.menuHub,
+    this.menuRoots = const {},
     super.key,
   });
 
@@ -125,9 +141,28 @@ class MasterDetailLayout extends StatelessWidget {
   /// [MasterDetailFrame.maxDetailWidth] while nothing is open above them.
   final Set<String> dashboardRoots;
 
+  /// The "More" menu, kept on the left while one of [menuRoots] is shown.
+  final Widget? menu;
+
+  /// The root that is the menu itself; beside the menu it shows a hint.
+  final String? menuHub;
+
+  /// Root pages reached through [menu].
+  final Set<String> menuRoots;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
         builder: (context, constraints) {
+          final menu = this.menu;
+          if (menu != null &&
+              constraints.maxWidth >= MasterDetailFrame.minWidth &&
+              menuRoots.contains(routes.firstOrNull)) {
+            return _BesideMenu(
+              menu: menu,
+              showHint: routes.length == 1 && routes.first == menuHub,
+              navigator: navigator,
+            );
+          }
           final master = routes.isEmpty ||
                   constraints.maxWidth < MasterDetailFrame.minWidth
               ? null
@@ -177,6 +212,56 @@ class MasterDetailLayout extends StatelessWidget {
           );
         },
       );
+}
+
+/// The menu on the left and the page chosen from it on the right, as one
+/// centred block no wider than a list beside a single-column page.
+class _BesideMenu extends StatelessWidget {
+  const _BesideMenu({
+    required this.menu,
+    required this.showHint,
+    required this.navigator,
+  });
+
+  final Widget menu;
+  final bool showHint;
+  final Widget navigator;
+
+  @override
+  Widget build(BuildContext context) => _Centered(
+        maxWidth:
+            MasterDetailFrame.listWidth + 1 + MasterDetailFrame.maxColumnWidth,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(width: MasterDetailFrame.listWidth, child: menu),
+            const VerticalDivider(width: 1),
+            Expanded(
+              child: Stack(
+                children: [
+                  BesideMenu(
+                    child: TickerMode(enabled: !showHint, child: navigator),
+                  ),
+                  if (showHint) const _NothingSelected(icon: AppIcons.menuMore),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+}
+
+/// Marks a page shown beside the "More" menu, so it needs no way back to it.
+class BesideMenu extends InheritedWidget {
+  /// Marks [child].
+  const BesideMenu({required super.child, super.key});
+
+  /// Whether [context] lies beside the menu.
+  static bool contains(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<BesideMenu>() != null;
+
+  @override
+  bool updateShouldNotify(BesideMenu oldWidget) => false;
 }
 
 class _Centered extends StatelessWidget {

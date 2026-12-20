@@ -17,6 +17,44 @@ Future<void> _pump(
   Set<String> fullWidthRoots = const {},
   Set<String> dashboardRoots = const {},
 }) {
+  return _pumpLayout(
+    tester,
+    width,
+    MasterDetailLayout(
+      routes: routes,
+      masterFor: _masters,
+      fullWidthRoots: fullWidthRoots,
+      dashboardRoots: dashboardRoots,
+      navigator: _navigator,
+    ),
+  );
+}
+
+const _menu = Text('menu');
+
+Future<void> _pumpMenu(
+  WidgetTester tester,
+  double width,
+  List<String> routes,
+) =>
+    _pumpLayout(
+      tester,
+      width,
+      MasterDetailLayout(
+        routes: routes,
+        masterFor: _masters,
+        menu: _menu,
+        menuHub: 'More',
+        menuRoots: const {'More', 'Cages'},
+        navigator: _navigator,
+      ),
+    );
+
+Future<void> _pumpLayout(
+  WidgetTester tester,
+  double width,
+  MasterDetailLayout layout,
+) {
   tester.view
     ..physicalSize = Size(width, 800)
     ..devicePixelRatio = 1;
@@ -25,13 +63,7 @@ Future<void> _pump(
     TranslationProvider(
       child: MaterialApp(
         home: Scaffold(
-          body: MasterDetailLayout(
-            routes: routes,
-            masterFor: _masters,
-            fullWidthRoots: fullWidthRoots,
-            dashboardRoots: dashboardRoots,
-            navigator: _navigator,
-          ),
+          body: layout,
         ),
       ),
     ),
@@ -133,5 +165,36 @@ void main() {
 
     await _pump(tester, 1200, ['Birds', 'Bird']);
     expect(listWidth(), MasterDetailFrame.listWidth);
+  });
+
+  group('the More menu', () {
+    testWidgets('stays beside a page chosen from it', (tester) async {
+      await _pumpMenu(tester, 1400, ['Cages', 'Cage']);
+
+      expect(find.text('menu'), findsOneWidget);
+      expect(find.text('navigator'), findsOneWidget);
+      expect(
+        find.ancestor(
+          of: find.text('navigator'),
+          matching: find.byType(BesideMenu),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('shows a hint instead of the hub itself', (tester) async {
+      await _pumpMenu(tester, 1400, ['More']);
+
+      expect(find.text(t.menu.detail_pane.title), findsOneWidget);
+    });
+
+    testWidgets('is left out on narrow screens and for other pages',
+        (tester) async {
+      await _pumpMenu(tester, 800, ['Cages']);
+      expect(find.text('menu'), findsNothing);
+
+      await _pumpMenu(tester, 1400, ['Home']);
+      expect(find.text('menu'), findsNothing);
+    });
   });
 }
