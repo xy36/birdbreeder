@@ -89,7 +89,8 @@ extension BirdBreederCubitSpeciesX on BirdBreederCubit {
   }
 
   void _addSpeciesToState(Species species) {
-    final updated = [...state.birdBreederResources.species, species];
+    final updated =
+        _withAdded(state.birdBreederResources.species, species, (e) => e.id);
     _emitUpdatedSpecies(updated);
   }
 

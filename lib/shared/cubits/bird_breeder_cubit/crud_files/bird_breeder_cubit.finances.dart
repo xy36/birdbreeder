@@ -94,7 +94,8 @@ extension BirdBreederCubitFinancesX on BirdBreederCubit {
   }
 
   void _addFinanceToState(Finance finance) {
-    final updated = [...state.birdBreederResources.finances, finance];
+    final updated =
+        _withAdded(state.birdBreederResources.finances, finance, (e) => e.id);
     _emitUpdatedFinances(updated);
   }
 

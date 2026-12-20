@@ -74,10 +74,11 @@ extension BirdBreederCubitFinancesCategoriesX on BirdBreederCubit {
   }
 
   void _addFinanceCategoryToState(FinanceCategory category) {
-    final updated = [
-      ...state.birdBreederResources.financesCategories,
+    final updated = _withAdded(
+      state.birdBreederResources.financesCategories,
       category,
-    ];
+      (e) => e.id,
+    );
     _emitUpdatedFinanceCategories(updated);
   }
 

@@ -67,7 +67,8 @@ extension BirdBreederCubitCagesX on BirdBreederCubit {
   }
 
   void _addCageToState(Cage cage) {
-    final updated = [...state.birdBreederResources.cages, cage];
+    final updated =
+        _withAdded(state.birdBreederResources.cages, cage, (e) => e.id);
     _emitUpdatedCages(updated);
   }
 
