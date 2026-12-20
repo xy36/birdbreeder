@@ -7,6 +7,13 @@ import 'package:birdbreeder/models/breeding/entity/breeding_pair.dart';
 /// Title and text of the notification for one [ReminderDigest].
 typedef ReminderMessage = ({String title, String body});
 
+/// The tasks of one Bestand on one day, with the name it is shown under.
+typedef ReminderSection = ({
+  String label,
+  ReminderDigest digest,
+  BirdBreederResources resources,
+});
+
 /// Writes the notification text for a day's reminders.
 ///
 /// One line per task and pair, so three eggs of the same clutch hatching on
@@ -14,6 +21,37 @@ typedef ReminderMessage = ({String title, String body});
 abstract final class ReminderMessages {
   /// The message for [digest], in the language of [tr].
   static ReminderMessage of(
+    ReminderDigest digest,
+    Translations tr,
+    BirdBreederResources resources,
+  ) {
+    final count = digest.reminders.length;
+    return (
+      title: tr.reminders.title(count: count, Count: count),
+      body: lines(digest, tr, resources).join('\n'),
+    );
+  }
+
+  /// The message for one day whose tasks come from several Bestände (B-93):
+  /// the tasks of each under its label.
+  static ReminderMessage ofSections(
+    List<ReminderSection> sections,
+    Translations tr,
+  ) {
+    final count = sections.fold(0, (n, s) => n + s.digest.reminders.length);
+    return (
+      title: tr.reminders.title(count: count, Count: count),
+      body: [
+        for (final section in sections) ...[
+          tr.reminders.bestand_header(Name: section.label),
+          ...lines(section.digest, tr, section.resources),
+        ],
+      ].join('\n'),
+    );
+  }
+
+  /// One line per task and pair of [digest].
+  static List<String> lines(
     ReminderDigest digest,
     Translations tr,
     BirdBreederResources resources,
@@ -42,11 +80,7 @@ abstract final class ReminderMessages {
         );
       }
     }
-    final count = digest.reminders.length;
-    return (
-      title: tr.reminders.title(count: count, Count: count),
-      body: lines.join('\n'),
-    );
+    return lines;
   }
 
   static String _label(ReminderKind kind, Translations tr) => switch (kind) {

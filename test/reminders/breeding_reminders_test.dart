@@ -167,4 +167,47 @@ void main() {
       'Schieren: ${Sex.male.symbol} A-1 × ${Sex.female.symbol} B-2 · Eier 1, 2',
     );
   });
+
+  test('a day with tasks of several Bestände names each one (B-93)', () async {
+    final tr = await AppLocale.de.build();
+    final own = _resources([_egg(1, laidAt: DateTime(2026, 11, 24))]);
+    final shared = _resources([
+      _egg(1, laidAt: DateTime(2026, 11, 24)),
+      _egg(2, laidAt: DateTime(2026, 11, 26)),
+    ]);
+
+    final planned = ReminderSchedule.build(
+      own,
+      _on,
+      tr,
+      now: _now,
+      shownLabel: 'Mein Bestand',
+      others: [(label: 'Bestand von Anna', resources: shared)],
+    );
+
+    final line =
+        'Schieren: ${Sex.male.symbol} A-1 × ${Sex.female.symbol} B-2 · Ei';
+    final both = planned.firstWhere((n) => n.at.day == 1);
+    expect(both.title, 'Heute stehen 2 Aufgaben am Nest an');
+    expect(
+      both.body,
+      'Mein Bestand:\n$line 1\nBestand von Anna:\n$line 1',
+    );
+    final onlyShared = planned.firstWhere((n) => n.at.day == 3);
+    expect(onlyShared.body, 'Bestand von Anna:\n$line 2');
+    expect(
+      planned.map((n) => n.id).toSet(),
+      hasLength(planned.length),
+      reason: 'one notification per day',
+    );
+  });
+
+  test('without other Bestände the text stays as it was', () async {
+    final tr = await AppLocale.de.build();
+    final own = _resources([_egg(1, laidAt: DateTime(2026, 11, 24))]);
+
+    final planned = ReminderSchedule.build(own, _on, tr, now: _now);
+
+    expect(planned.first.body, isNot(contains(':\n')));
+  });
 }
