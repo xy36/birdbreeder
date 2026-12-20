@@ -695,6 +695,28 @@
             "edit": "Bearbeiten"
         }
     },
+    "breeding_planner": {
+        "title": "Zuchtplanung",
+        "open": "Zuchtplanung",
+        "males": "Hähne",
+        "females": "Hennen",
+        "planned_pairs": "Geplante Paare",
+        "hint": "Zieh Hahn und Henne auf ein Paar oder tippe sie an. Der Inzuchtkoeffizient steht sofort dabei, auch an jedem Vogel für das gewählte Paar.",
+        "new_pair": "Neues Paar",
+        "pair_number": "Paar {{number}}",
+        "drop_male": "Hahn hierher ziehen oder antippen",
+        "drop_female": "Henne hierher ziehen oder antippen",
+        "clear": "Entfernen",
+        "discard": "Verwerfen",
+        "create": "Paar anlegen",
+        "created": "Paar angelegt",
+        "mixed_species": "Hahn und Henne gehören zu verschiedenen Arten.",
+        "in_pair": "im Paar",
+        "planned": "geplant",
+        "all_species": "Alle Arten",
+        "no_candidates": "Keine passenden Vögel im Bestand",
+        "inbreeding": "Inzucht {{value}}"
+    },
     "breeding_pairs": {
         "title": "Zuchtpaar",
         "add": "Zuchtpaar hinzufügen",

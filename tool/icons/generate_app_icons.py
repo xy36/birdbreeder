@@ -50,6 +50,7 @@ MAPPING = {
     'birdSectionLifeStage': 'hourglassMedium',
     'birdAvatar': 'bird',
     'compare': 'columns',
+    'breedingPlanner': 'kanban',
     'financesTabIncome': 'arrowCircleUp',
     'financesTabExpense': 'arrowCircleDown',
     'financesTabStats': 'chartBar',

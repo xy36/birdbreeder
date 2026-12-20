@@ -695,6 +695,28 @@
             "edit": "Modifica"
         }
     },
+    "breeding_planner": {
+        "title": "Piano di allevamento",
+        "open": "Piano di allevamento",
+        "males": "Maschi",
+        "females": "Femmine",
+        "planned_pairs": "Coppie pianificate",
+        "hint": "Trascina un maschio e una femmina su una coppia o toccali. Il coefficiente di consanguineità appare subito, anche su ogni uccello per la coppia scelta.",
+        "new_pair": "Nuova coppia",
+        "pair_number": "Coppia {{number}}",
+        "drop_male": "Trascina o tocca un maschio",
+        "drop_female": "Trascina o tocca una femmina",
+        "clear": "Rimuovi",
+        "discard": "Scarta",
+        "create": "Crea coppia",
+        "created": "Coppia creata",
+        "mixed_species": "Maschio e femmina sono di specie diverse.",
+        "in_pair": "in coppia",
+        "planned": "pianificato",
+        "all_species": "Tutte le specie",
+        "no_candidates": "Nessun uccello adatto nell'allevamento",
+        "inbreeding": "Consanguineità {{value}}"
+    },
     "breeding_pairs": {
         "title": "Coppia riproduttiva",
         "add": "Aggiungi coppia",

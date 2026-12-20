@@ -695,6 +695,28 @@
             "edit": "Editar"
         }
     },
+    "breeding_planner": {
+        "title": "Plan de cría",
+        "open": "Plan de cría",
+        "males": "Machos",
+        "females": "Hembras",
+        "planned_pairs": "Parejas planificadas",
+        "hint": "Arrastra un macho y una hembra a una pareja o tócalos. El coeficiente de consanguinidad aparece al instante, también en cada ave para la pareja elegida.",
+        "new_pair": "Nueva pareja",
+        "pair_number": "Pareja {{number}}",
+        "drop_male": "Arrastra o toca un macho",
+        "drop_female": "Arrastra o toca una hembra",
+        "clear": "Quitar",
+        "discard": "Descartar",
+        "create": "Crear pareja",
+        "created": "Pareja creada",
+        "mixed_species": "El macho y la hembra son de especies distintas.",
+        "in_pair": "en pareja",
+        "planned": "planificado",
+        "all_species": "Todas las especies",
+        "no_candidates": "No hay aves adecuadas en el plantel",
+        "inbreeding": "Consanguinidad {{value}}"
+    },
     "breeding_pairs": {
         "title": "Pareja de cría",
         "add": "Añadir pareja",

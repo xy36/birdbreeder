@@ -51,6 +51,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final TranslationsCagesDe cages = TranslationsCagesDe.internal(_root);
   late final TranslationsSpeciesDe species = TranslationsSpeciesDe.internal(_root);
   late final TranslationsContactsDe contacts = TranslationsContactsDe.internal(_root);
+  late final TranslationsBreedingPlannerDe breeding_planner = TranslationsBreedingPlannerDe.internal(_root);
   late final TranslationsBreedingPairsDe breeding_pairs = TranslationsBreedingPairsDe.internal(_root);
   late final TranslationsResourcesDe resources = TranslationsResourcesDe.internal(_root);
   late final TranslationsBirdsDe birds = TranslationsBirdsDe.internal(_root);
@@ -578,6 +579,76 @@ class TranslationsContactsDe {
   late final TranslationsContactsOverviewDe overview = TranslationsContactsOverviewDe.internal(_root);
   late final TranslationsContactsCardDe card = TranslationsContactsCardDe.internal(_root);
   late final TranslationsContactsDetailDe detail = TranslationsContactsDetailDe.internal(_root);
+}
+
+// Path: breeding_planner
+class TranslationsBreedingPlannerDe {
+  TranslationsBreedingPlannerDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Zuchtplanung'
+  String get title => 'Zuchtplanung';
+
+  /// de: 'Zuchtplanung'
+  String get open => 'Zuchtplanung';
+
+  /// de: 'Hähne'
+  String get males => 'Hähne';
+
+  /// de: 'Hennen'
+  String get females => 'Hennen';
+
+  /// de: 'Geplante Paare'
+  String get planned_pairs => 'Geplante Paare';
+
+  /// de: 'Zieh Hahn und Henne auf ein Paar oder tippe sie an. Der Inzuchtkoeffizient steht sofort dabei, auch an jedem Vogel für das gewählte Paar.'
+  String get hint =>
+      'Zieh Hahn und Henne auf ein Paar oder tippe sie an. Der Inzuchtkoeffizient steht sofort dabei, auch an jedem Vogel für das gewählte Paar.';
+
+  /// de: 'Neues Paar'
+  String get new_pair => 'Neues Paar';
+
+  /// de: 'Paar {{number}}'
+  String pair_number({required Object Number}) => 'Paar ${Number}';
+
+  /// de: 'Hahn hierher ziehen oder antippen'
+  String get drop_male => 'Hahn hierher ziehen oder antippen';
+
+  /// de: 'Henne hierher ziehen oder antippen'
+  String get drop_female => 'Henne hierher ziehen oder antippen';
+
+  /// de: 'Entfernen'
+  String get clear => 'Entfernen';
+
+  /// de: 'Verwerfen'
+  String get discard => 'Verwerfen';
+
+  /// de: 'Paar anlegen'
+  String get create => 'Paar anlegen';
+
+  /// de: 'Paar angelegt'
+  String get created => 'Paar angelegt';
+
+  /// de: 'Hahn und Henne gehören zu verschiedenen Arten.'
+  String get mixed_species => 'Hahn und Henne gehören zu verschiedenen Arten.';
+
+  /// de: 'im Paar'
+  String get in_pair => 'im Paar';
+
+  /// de: 'geplant'
+  String get planned => 'geplant';
+
+  /// de: 'Alle Arten'
+  String get all_species => 'Alle Arten';
+
+  /// de: 'Keine passenden Vögel im Bestand'
+  String get no_candidates => 'Keine passenden Vögel im Bestand';
+
+  /// de: 'Inzucht {{value}}'
+  String inbreeding({required Object Value}) => 'Inzucht ${Value}';
 }
 
 // Path: breeding_pairs

@@ -37,6 +37,7 @@ abstract final class AppIcons {
   static const IconData birdSectionLifeStage = _Phosphor.hourglassMedium;
   static const IconData birdAvatar = _Phosphor.bird;
   static const IconData compare = _Phosphor.columns;
+  static const IconData breedingPlanner = _Phosphor.kanban;
   static const IconData contactSectionPersonal = _Phosphor.user;
   static const IconData contactSectionBreederInformation = _Phosphor.bird;
   static const IconData contactSectionContactInformation = _Phosphor.at;
@@ -334,6 +335,7 @@ abstract final class _Phosphor {
   static const imageBroken = IconData(0xe7a8, fontFamily: 'PhosphorRegular');
   static const images = IconData(0xe836, fontFamily: 'PhosphorRegular');
   static const info = IconData(0xe2ce, fontFamily: 'PhosphorRegular');
+  static const kanban = IconData(0xeb54, fontFamily: 'PhosphorRegular');
   static const layout = IconData(0xe6d6, fontFamily: 'PhosphorRegular');
   static const list = IconData(0xe2f0, fontFamily: 'PhosphorRegular');
   static const magnifyingGlass =

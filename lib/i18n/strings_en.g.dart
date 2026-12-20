@@ -59,6 +59,8 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
   @override
   late final _TranslationsContactsEn contacts = _TranslationsContactsEn._(_root);
   @override
+  late final _TranslationsBreedingPlannerEn breeding_planner = _TranslationsBreedingPlannerEn._(_root);
+  @override
   late final _TranslationsBreedingPairsEn breeding_pairs = _TranslationsBreedingPairsEn._(_root);
   @override
   late final _TranslationsResourcesEn resources = _TranslationsResourcesEn._(_root);
@@ -549,6 +551,58 @@ class _TranslationsContactsEn extends TranslationsContactsDe {
   late final _TranslationsContactsCardEn card = _TranslationsContactsCardEn._(_root);
   @override
   late final _TranslationsContactsDetailEn detail = _TranslationsContactsDetailEn._(_root);
+}
+
+// Path: breeding_planner
+class _TranslationsBreedingPlannerEn extends TranslationsBreedingPlannerDe {
+  _TranslationsBreedingPlannerEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Breeding plan';
+  @override
+  String get open => 'Breeding plan';
+  @override
+  String get males => 'Cocks';
+  @override
+  String get females => 'Hens';
+  @override
+  String get planned_pairs => 'Planned pairs';
+  @override
+  String get hint =>
+      'Drag a cock and a hen onto a pair or tap them. The inbreeding coefficient shows at once, on every bird too for the selected pair.';
+  @override
+  String get new_pair => 'New pair';
+  @override
+  String pair_number({required Object Number}) => 'Pair ${Number}';
+  @override
+  String get drop_male => 'Drag or tap a cock';
+  @override
+  String get drop_female => 'Drag or tap a hen';
+  @override
+  String get clear => 'Remove';
+  @override
+  String get discard => 'Discard';
+  @override
+  String get create => 'Create pair';
+  @override
+  String get created => 'Pair created';
+  @override
+  String get mixed_species => 'Cock and hen are different species.';
+  @override
+  String get in_pair => 'paired';
+  @override
+  String get planned => 'planned';
+  @override
+  String get all_species => 'All species';
+  @override
+  String get no_candidates => 'No matching birds in stock';
+  @override
+  String inbreeding({required Object Value}) => 'Inbreeding ${Value}';
 }
 
 // Path: breeding_pairs

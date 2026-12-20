@@ -695,6 +695,28 @@
             "edit": "Bewerken"
         }
     },
+    "breeding_planner": {
+        "title": "Kweekplanning",
+        "open": "Kweekplanning",
+        "males": "Mannen",
+        "females": "Poppen",
+        "planned_pairs": "Geplande koppels",
+        "hint": "Sleep een man en een pop naar een koppel of tik ze aan. De inteeltcoëfficiënt staat er meteen bij, ook bij elke vogel voor het gekozen koppel.",
+        "new_pair": "Nieuw koppel",
+        "pair_number": "Koppel {{number}}",
+        "drop_male": "Sleep of tik een man",
+        "drop_female": "Sleep of tik een pop",
+        "clear": "Verwijderen",
+        "discard": "Weggooien",
+        "create": "Koppel aanmaken",
+        "created": "Koppel aangemaakt",
+        "mixed_species": "Man en pop zijn van verschillende soorten.",
+        "in_pair": "gekoppeld",
+        "planned": "gepland",
+        "all_species": "Alle soorten",
+        "no_candidates": "Geen passende vogels in de stam",
+        "inbreeding": "Inteelt {{value}}"
+    },
     "breeding_pairs": {
         "title": "Kweekkoppel",
         "add": "Kweekkoppel toevoegen",

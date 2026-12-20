@@ -695,6 +695,28 @@
             "edit": "Edit"
         }
     },
+    "breeding_planner": {
+        "title": "Breeding plan",
+        "open": "Breeding plan",
+        "males": "Cocks",
+        "females": "Hens",
+        "planned_pairs": "Planned pairs",
+        "hint": "Drag a cock and a hen onto a pair or tap them. The inbreeding coefficient shows at once, on every bird too for the selected pair.",
+        "new_pair": "New pair",
+        "pair_number": "Pair {{number}}",
+        "drop_male": "Drag or tap a cock",
+        "drop_female": "Drag or tap a hen",
+        "clear": "Remove",
+        "discard": "Discard",
+        "create": "Create pair",
+        "created": "Pair created",
+        "mixed_species": "Cock and hen are different species.",
+        "in_pair": "paired",
+        "planned": "planned",
+        "all_species": "All species",
+        "no_candidates": "No matching birds in stock",
+        "inbreeding": "Inbreeding {{value}}"
+    },
     "breeding_pairs": {
         "title": "Breeding pair",
         "add": "Add breeding pair",
