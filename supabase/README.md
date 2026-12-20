@@ -100,6 +100,54 @@ select vault.create_secret('https://<ref>.supabase.co', 'project_url');
 select vault.create_secret('<service role key>', 'service_role_key');
 ```
 
+## Backups
+
+`.github/workflows/server-backup.yml` writes a backup of `dev` every night at
+02:17 UTC. A backup of `prod` runs by hand. Each backup holds the data of
+every table, accounts included, and every Storage file. It is encrypted with
+[age](https://age-encryption.org) and stored in a Cloudflare R2 bucket with
+EU jurisdiction; the newest 30 per project are kept (B-57, B-66). Nothing is
+ever stored as an Actions artifact, because the repository is public.
+
+Setup:
+
+1. Create a key pair with `age-keygen -o birdbreeder-backup.key`. Keep the
+   file offline, for example in a password manager. Without it, no backup
+   can be read.
+2. Put the printed public key (`age1…`) into `tool/backup/recipients.txt`.
+3. In Cloudflare, create an R2 bucket with jurisdiction "European Union" and
+   an R2 API token with "Object Read & Write" on that bucket.
+4. In the repository settings, set:
+   - the variable `R2_BUCKET`;
+   - the secrets `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`
+     and `SUPABASE_SERVICE_ROLE_KEY` (`_PROD` for prod).
+   `SUPABASE_URL`, `SUPABASE_ACCESS_TOKEN` and `SUPABASE_DB_PASSWORD` are
+   the ones the deploy already uses.
+
+Until all of this is set, the workflow is skipped with a notice.
+
+Restore, for example the quarterly test into `dev`:
+
+1. Download a backup from the R2 bucket.
+2. Bring the target to the migration named in the backup's
+   `last_migration.txt`; `dev` and `prod` already are after a deploy.
+3. Run, with the target's connection string and keys:
+
+   ```bash
+   DATABASE_URL=postgresql://postgres:<password>@<host>:5432/postgres \
+   SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<key> \
+   tool/backup/server_restore.sh <backup>.tar.gz.age birdbreeder-backup.key
+   ```
+
+   Every table in the backup is replaced in one transaction, then the
+   Storage files are uploaded.
+4. In a new project, store the vault secrets for `storage-cleanup` (see
+   Deploying): Vault is not part of the backup.
+
+Locally the same scripts work against `supabase start`: leave
+`DUMP_TARGET` empty for the backup and use the local `DB_URL` from
+`supabase status -o env` for the restore.
+
 ## Granting a plan by hand
 
 Testers, friends or support cases get a plan without a store purchase in the
