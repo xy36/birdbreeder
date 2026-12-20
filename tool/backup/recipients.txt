@@ -1,0 +1,5 @@
+# age public keys that can read the server backups, one per line.
+# Only the matching private key decrypts them; keep it offline, never in
+# GitHub. Create a pair with `age-keygen -o birdbreeder-backup.key` and put
+# the printed "Public key: age1…" here. Until a key is here, the nightly
+# backup is skipped.
