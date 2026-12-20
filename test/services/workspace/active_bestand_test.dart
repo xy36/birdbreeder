@@ -97,4 +97,11 @@ void main() {
     await active.deleteForgotten((name) async => deleted.add(name));
     expect(deleted, unorderedEquals(['birdbreeder-ws-1', 'birdbreeder-ws-2']));
   });
+
+  test('recognises the database of every Bestand', () {
+    expect(ActiveBestand.isBestandDatabase('birdbreeder'), isTrue);
+    expect(ActiveBestand.isBestandDatabase('birdbreeder-ws-1'), isTrue);
+    expect(ActiveBestand.isBestandDatabase('birdbreeder_images'), isFalse);
+    expect(ActiveBestand.isBestandDatabase('other'), isFalse);
+  });
 }

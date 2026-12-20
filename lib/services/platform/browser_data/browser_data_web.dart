@@ -48,7 +48,7 @@ Future<void> resetBrowserDataIfScheduled() async {
   final session = web.window.sessionStorage;
   if (session.getItem(_resetKey) == null) return;
   session.removeItem(_resetKey);
-  await deleteDatabaseFiles();
+  await deleteAllBestandDatabases();
   await _deleteIndexedDb(IndexedDbBlobStorage().databaseName);
   web.window.localStorage.clear();
   developer.log('Browser data reset', name: 'birdbreeder.storage');
