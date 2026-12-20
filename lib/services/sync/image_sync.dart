@@ -69,6 +69,9 @@ class ImageSync {
   final Future<int?> Function() imageLimit;
 
   /// Uploads what is missing on the server and fetches missing previews.
+  ///
+  /// Up to [parallel] files move at once: one at a time a first sync of a
+  /// large Bestand waits mostly on round trips.
   Future<ImageSyncResult> run() async {
     await _open();
     final limit = await imageLimit();
@@ -77,23 +80,30 @@ class ImageSync {
     var uploaded = 0;
     var downloaded = 0;
     var failed = 0;
-    for (final hash in _allowed(rows, limit)) {
-      if (synced.contains(hash)) continue;
-      try {
-        if (await _upload(hash)) {
-          uploaded++;
-          synced.add(hash);
+    await _eachInParallel(
+      [
+        ...{
+          for (final hash in _allowed(rows, limit))
+            if (!synced.contains(hash)) hash,
+        },
+      ],
+      (hash) async {
+        try {
+          if (await _upload(hash)) uploaded++;
+        } on Object catch (error, stackTrace) {
+          failed++;
+          _log('upload of $hash failed', error, stackTrace);
         }
-      } on Object catch (error, stackTrace) {
-        failed++;
-        _log('upload of $hash failed', error, stackTrace);
-      }
-    }
-    for (final hash in {for (final row in rows) row.hash}) {
-      if (await local.hasPreview(hash)) continue;
+      },
+    );
+    final missing = [
+      for (final hash in {for (final row in rows) row.hash})
+        if (!await local.hasPreview(hash)) hash,
+    ];
+    await _eachInParallel(missing, (hash) async {
       try {
         final bytes = await remote.download(workspaceId, _previewPath(hash));
-        if (bytes == null) continue;
+        if (bytes == null) return;
         await local.putPreview(hash, bytes);
         await _markSynced(hash);
         downloaded++;
@@ -101,8 +111,26 @@ class ImageSync {
         failed++;
         _log('download of $hash failed', error, stackTrace);
       }
-    }
+    });
     return (uploaded: uploaded, downloaded: downloaded, failed: failed);
+  }
+
+  /// Files that move at once in [run].
+  static const parallel = 6;
+
+  /// Runs [action] for every item with at most [parallel] running at once.
+  static Future<void> _eachInParallel(
+    List<String> items,
+    Future<void> Function(String item) action,
+  ) async {
+    final pending = items.iterator;
+    Future<void> worker() async {
+      while (pending.moveNext()) {
+        await action(pending.current);
+      }
+    }
+
+    await Future.wait([for (var i = 0; i < parallel; i++) worker()]);
   }
 
   /// The original of [hash], fetched from the server if it is not on the

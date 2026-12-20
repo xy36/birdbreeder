@@ -245,7 +245,7 @@ einem Gerät.
 | K2 Migration | Erfüllt: Die Datenbank aus dem v1.18-Backup (Schema 8) wird auf Schema 10 gehoben, vollständig hochgeladen und kommt auf einem leeren Gerät Feld für Feld gleich an. |
 | K3 Reaktivität | Erfüllt: Ein Pull schreibt mit `updates: {table}`, Drift-`watch` meldet die neuen Zeilen. |
 | K4 Web | Offen, Paket 0.4. |
-| K5 Leistung | 1.000 Vögel und 3.000 Bilddatensätze (4.000 Zeilen): Upload 3–5 s, Download etwa 1 s. Die Bilddateien selbst sind nicht enthalten (Storage, Phase 4). Akku offen. |
+| K5 Leistung | 1.000 Vögel und 3.000 Bilddatensätze (4.000 Zeilen): Upload 3–5 s, Download etwa 1 s. Die Bilddateien selbst (3.000 Originale à 300 KB und Vorschauen à 20 KB, etwa 1 GB) gegen die lokale Supabase: erster Upload 32 s, Vorschauen auf einem neuen Gerät 6 s, mit sechs Dateien gleichzeitig (nacheinander waren es 148 s und 24 s). Über eine echte Leitung bestimmt die Upload-Bandbreite die Zeit: bei 10 Mbit/s etwa 15 Minuten für 1 GB, im Hintergrund und nach Abbruch fortsetzbar. Akku offen. |
 
 Festgestellt beim Bau: Ohne den Vergleich der lokalen Zeitstempel beim Pull
 würde eine neuere, noch nicht gesendete Änderung überschrieben; ein Test hält

@@ -3,6 +3,7 @@ library;
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:birdbreeder/services/account/supabase_account_service.dart';
@@ -30,8 +31,9 @@ import 'package:uuid/uuid.dart';
 /// Run with `SUPABASE_URL=… SUPABASE_ANON_KEY=… flutter test --tags supabase`.
 final String? _url = Platform.environment['SUPABASE_URL'];
 final String? _anonKey = Platform.environment['SUPABASE_ANON_KEY'];
+final String? _serviceKey = Platform.environment['SUPABASE_SERVICE_ROLE_KEY'];
 
-Future<(SupabaseClient, String)> _account() async {
+Future<(SupabaseClient, String, String)> _account() async {
   final client = SupabaseClient(
     _url!,
     _anonKey!,
@@ -40,12 +42,22 @@ Future<(SupabaseClient, String)> _account() async {
       authFlowType: AuthFlowType.implicit,
     ),
   );
+  final email = 'images-${const Uuid().v4()}@example.com';
   final user = await SupabaseAccountService(client).register(
-    email: 'images-${const Uuid().v4()}@example.com',
+    email: email,
     password: 'long-enough-password',
   );
-  return (client, user!.id);
+  return (client, user!.id, email);
 }
+
+/// Gives the account with [email] the unlimited internal plan.
+Future<void> _grantInternal(String email) => SupabaseClient(
+      _url!,
+      _serviceKey!,
+    ).rpc<void>(
+      'grant_plan',
+      params: {'email': email, 'new_plan': 'internal'},
+    );
 
 /// One device's photo files in memory.
 class _Files implements LocalImages {
@@ -130,7 +142,7 @@ void main() {
   test(
     'photos sync once, previews first, originals on demand',
     () async {
-      final (client, userId) = await _account();
+      final (client, userId, _) = await _account();
       final phone = await device(client);
       final ws = await phone.workspace.id();
       await phone.db.customStatement(
@@ -175,7 +187,7 @@ void main() {
       final original = await tabletImages.original(hashes.first);
       expect(original, phone.files.originals[hashes.first]);
 
-      final (stranger, _) = await _account();
+      final (stranger, _, _) = await _account();
       expect(
         await SupabaseRemoteImages(stranger).download(ws, '${hashes[0]}.jpg'),
         isNull,
@@ -184,4 +196,65 @@ void main() {
     skip: skip,
     timeout: const Timeout(Duration(minutes: 2)),
   );
+
+  test(
+    'first sync of 3,000 photo files (K5)',
+    () async {
+      final (client, userId, email) = await _account();
+      await _grantInternal(email);
+      final phone = await device(client);
+      final ws = await phone.workspace.id();
+      await phone.db.customStatement(
+        'INSERT INTO contacts (id, first_name, is_app_user, workspace_id) '
+        'VALUES (?, ?, 1, ?)',
+        ['me', 'Anna', ws],
+      );
+      final random = Random(7);
+      Uint8List noise(int length) => Uint8List.fromList(
+            List<int>.generate(length, (_) => random.nextInt(256)),
+          );
+      for (var bird = 0; bird < 1000; bird++) {
+        await phone.db.customStatement(
+          'INSERT INTO birds (id, ringnumber, owner, workspace_id) '
+          'VALUES (?, ?, ?, ?)',
+          ['b$bird', 'DE-$bird', 'me', ws],
+        );
+        for (var position = 0; position < 3; position++) {
+          // Sizes of a 1600 px original and a 320 px preview (B-22).
+          final bytes = noise(300 * 1024);
+          final hash = sha256.convert(bytes).toString();
+          phone.files.originals[hash] = bytes;
+          phone.files.previews[hash] = noise(20 * 1024);
+          await phone.db.customStatement(
+            'INSERT INTO bird_images (id, bird, hash, position, workspace_id) '
+            'VALUES (?, ?, ?, ?, ?)',
+            ['i$bird-$position', 'b$bird', hash, position, ws],
+          );
+        }
+      }
+      await phone.linker.upload(userId);
+
+      final upload = Stopwatch()..start();
+      final up = await (await phone.images()).run();
+      upload.stop();
+      final tablet = await device(client);
+      await tablet.linker.adopt(userId);
+      final download = Stopwatch()..start();
+      final down = await (await tablet.images()).run();
+      download.stop();
+
+      // Printed for the G1 record; the bound only guards against regressions.
+      // ignore: avoid_print
+      print('K5 photos: upload ${upload.elapsedMilliseconds} ms, '
+          'previews down ${download.elapsedMilliseconds} ms');
+      expect(up, (uploaded: 3000, downloaded: 0, failed: 0));
+      expect(down, (uploaded: 0, downloaded: 3000, failed: 0));
+      expect(upload.elapsed + download.elapsed, lessThan(_photoBound));
+    },
+    skip: skip ??
+        (_serviceKey == null ? 'needs SUPABASE_SERVICE_ROLE_KEY' : null),
+    timeout: const Timeout(Duration(minutes: 30)),
+  );
 }
+
+const _photoBound = Duration(minutes: 10);
