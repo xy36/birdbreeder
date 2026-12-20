@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/birds_extension.dart';
 import 'package:birdbreeder/core/extensions/contact_extension.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
+import 'package:birdbreeder/features/bird_documents/presentation/print_cage_cards.dart';
 import 'package:birdbreeder/features/home/domain/home_summary.dart';
 import 'package:birdbreeder/features/ressourcen_center/cages/cage_details_sheet.dart';
 import 'package:birdbreeder/features/ressourcen_center/cages/cubit/cages_filter_cubit.dart';
@@ -122,7 +125,18 @@ class _CagesTabView extends StatelessWidget {
 
     return Scaffold(
       body: OverviewScaffoldBody(
-        appBar: SharedAppBarWithDrawer(title: context.tr.cages.title),
+        appBar: SharedAppBarWithDrawer(
+          title: context.tr.cages.title,
+          actions: [
+            IconButton(
+              icon: const Icon(AppIcons.printCageCards),
+              tooltip: context.tr.documents.cage_cards.print,
+              onPressed: filtered.isEmpty
+                  ? null
+                  : () => unawaited(printCageCards(context, filtered)),
+            ),
+          ],
+        ),
         summary: OverviewSummary(
           total: cages.length,
           label: cagesTr.list_title,

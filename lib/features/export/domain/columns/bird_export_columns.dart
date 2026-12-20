@@ -243,6 +243,27 @@ class BirdExportPresets {
     ],
   );
 
+  /// The birds on offer with their price, for handing out or a show stand.
+  ///
+  /// Keeps only listed and reserved birds, so it can be picked on any bird
+  /// list; the status column tells a reserved bird apart.
+  static final sale = ExportPreset<Bird>(
+    id: 'sale',
+    label: (t) => t.export.presets.birds.sale,
+    include: (bird) =>
+        bird.saleStatus == SaleStatus.listed ||
+        bird.saleStatus == SaleStatus.reserved,
+    columns: [
+      BirdExportColumns.ringNumber,
+      BirdExportColumns.species,
+      BirdExportColumns.color,
+      BirdExportColumns.sex,
+      BirdExportColumns.bornAt,
+      BirdExportColumns.saleStatus,
+      BirdExportColumns.askingPrice,
+    ],
+  );
+
   /// Everything — the preset to pick for archiving or re-importing.
   static final full = ExportPreset<Bird>(
     id: 'full',
@@ -250,5 +271,5 @@ class BirdExportPresets {
     columns: BirdExportColumns.all,
   );
 
-  static final List<ExportPreset<Bird>> all = [overview, full];
+  static final List<ExportPreset<Bird>> all = [overview, sale, full];
 }

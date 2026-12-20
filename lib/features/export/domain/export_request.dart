@@ -16,6 +16,7 @@ typedef ExportSummaryBuilder<T> = List<({String label, String value})> Function(
 /// overview the visible list is the product of a filter cubit, a search cubit
 /// and screen-local state (selected year, month scope, kind toggle), so
 /// re-deriving it here would export something other than what the user sees.
+/// A preset may still narrow it, as the sale list keeps only birds on offer.
 class ExportRequest<T> {
   const ExportRequest({
     required this.items,

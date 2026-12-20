@@ -202,6 +202,7 @@ abstract final class AppIcons {
   static const IconData menuPassportImport = _Phosphor.package;
   static const IconData menuTrash = _Phosphor.trash;
   static const IconData menuDashboard = _Phosphor.chartLineUp;
+  static const IconData printCageCards = _Phosphor.printer;
   static const IconData passportHandOver = _Phosphor.identificationCard;
   static const IconData transfers = _Phosphor.arrowsLeftRight;
   static const IconData transferAccept = _Phosphor.package;
@@ -362,6 +363,7 @@ abstract final class _Phosphor {
   static const play = IconData(0xe3d0, fontFamily: 'PhosphorRegular');
   static const playCircle = IconData(0xe3d2, fontFamily: 'PhosphorRegular');
   static const plus = IconData(0xe3d4, fontFamily: 'PhosphorRegular');
+  static const printer = IconData(0xe3dc, fontFamily: 'PhosphorRegular');
   static const qrCode = IconData(0xe3e6, fontFamily: 'PhosphorRegular');
   static const question = IconData(0xe3e8, fontFamily: 'PhosphorRegular');
   static const radioButton = IconData(0xeb08, fontFamily: 'PhosphorRegular');

@@ -1659,6 +1659,7 @@
         "presets": {
             "birds": {
                 "overview": "Overzicht",
+                "sale": "Verkooplijst",
                 "full": "Volledig"
             },
             "breeding_pairs": {
@@ -1728,6 +1729,23 @@
     "documents": {
         "title": "Document aanmaken",
         "action": "Aanmaken",
+        "cage_cards": {
+            "title": "Kooikaarten",
+            "file_name": "kooikaarten",
+            "print": "Kooikaarten afdrukken",
+            "print_one": "Kooikaart afdrukken",
+            "pair": "Kweekpaar",
+            "brood_since": "Broedsel sinds {{date}}",
+            "eggs(param=count)": {
+                "one": "{{count}} ei",
+                "other": "{{count}} eieren"
+            },
+            "places": "{{occupied}} van {{capacity}} plaatsen",
+            "birds": "Vogels",
+            "empty": "Momenteel leeg",
+            "more": "+ {{count}} meer",
+            "notes": "Notities"
+        },
         "type_label": "Document",
         "types": {
             "profile": {

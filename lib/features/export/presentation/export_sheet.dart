@@ -94,7 +94,7 @@ class _ExportSheetState<T> extends State<ExportSheet<T>> {
   Widget build(BuildContext context) {
     final tr = context.tr.export;
     final theme = Theme.of(context);
-    final count = widget.request.items.length;
+    final count = _preset.rowsOf(widget.request.items).length;
 
     return SafeArea(
       child: Column(

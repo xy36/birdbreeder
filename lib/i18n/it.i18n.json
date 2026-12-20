@@ -1659,6 +1659,7 @@
         "presets": {
             "birds": {
                 "overview": "Panoramica",
+                "sale": "Lista di vendita",
                 "full": "Completo"
             },
             "breeding_pairs": {
@@ -1728,6 +1729,23 @@
     "documents": {
         "title": "Crea documento",
         "action": "Crea",
+        "cage_cards": {
+            "title": "Schede gabbia",
+            "file_name": "schede_gabbia",
+            "print": "Stampa schede gabbia",
+            "print_one": "Stampa scheda gabbia",
+            "pair": "Coppia riproduttiva",
+            "brood_since": "Covata dal {{date}}",
+            "eggs(param=count)": {
+                "one": "{{count}} uovo",
+                "other": "{{count}} uova"
+            },
+            "places": "{{occupied}} di {{capacity}} posti",
+            "birds": "Uccelli",
+            "empty": "Al momento vuota",
+            "more": "+ altri {{count}}",
+            "notes": "Note"
+        },
         "type_label": "Documento",
         "types": {
             "profile": {

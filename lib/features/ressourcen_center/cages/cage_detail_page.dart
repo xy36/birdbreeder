@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/birds_extension.dart';
+import 'package:birdbreeder/features/bird_documents/presentation/print_cage_cards.dart';
 import 'package:birdbreeder/features/ressourcen_center/cages/cage_details_sheet.dart';
 import 'package:birdbreeder/features/ressourcen_center/widgets/resource_bird_row.dart';
 import 'package:birdbreeder/features/ressourcen_center/widgets/resource_ui.dart';
@@ -54,6 +57,9 @@ class CageDetailPage extends StatelessWidget {
           ? current.name!
           : cagesTr.detail_title,
       titleSub: current.type?.getDisplayName(context) ?? '',
+      trailingIcon: AppIcons.printCageCards,
+      trailingTooltip: context.tr.documents.cage_cards.print_one,
+      onTrailing: () => unawaited(printCageCards(context, [current])),
       body: SingleChildScrollView(
         child: Column(
           children: [

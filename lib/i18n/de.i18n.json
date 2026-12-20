@@ -1659,6 +1659,7 @@
         "presets": {
             "birds": {
                 "overview": "Übersicht",
+                "sale": "Verkaufsliste",
                 "full": "Vollständig"
             },
             "breeding_pairs": {
@@ -1728,6 +1729,23 @@
     "documents": {
         "title": "Dokument erstellen",
         "action": "Erstellen",
+        "cage_cards": {
+            "title": "Käfigkarten",
+            "file_name": "kaefigkarten",
+            "print": "Käfigkarten drucken",
+            "print_one": "Käfigkarte drucken",
+            "pair": "Zuchtpaar",
+            "brood_since": "Brut seit {{date}}",
+            "eggs(param=count)": {
+                "one": "{{count}} Ei",
+                "other": "{{count}} Eier"
+            },
+            "places": "{{occupied}} von {{capacity}} Plätzen",
+            "birds": "Vögel",
+            "empty": "Zurzeit leer",
+            "more": "+ {{count}} weitere",
+            "notes": "Notizen"
+        },
         "type_label": "Dokument",
         "types": {
             "profile": {

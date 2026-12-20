@@ -1417,6 +1417,8 @@ class _TranslationsDocumentsEn extends TranslationsDocumentsDe {
   @override
   String get action => 'Create';
   @override
+  late final _TranslationsDocumentsCageCardsEn cage_cards = _TranslationsDocumentsCageCardsEn._(_root);
+  @override
   String get type_label => 'Document';
   @override
   late final _TranslationsDocumentsTypesEn types = _TranslationsDocumentsTypesEn._(_root);
@@ -4487,6 +4489,45 @@ class _TranslationsExportColumnsEn extends TranslationsExportColumnsDe {
   late final _TranslationsExportColumnsFinanceEn finance = _TranslationsExportColumnsFinanceEn._(_root);
 }
 
+// Path: documents.cage_cards
+class _TranslationsDocumentsCageCardsEn extends TranslationsDocumentsCageCardsDe {
+  _TranslationsDocumentsCageCardsEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Cage cards';
+  @override
+  String get file_name => 'cage_cards';
+  @override
+  String get print => 'Print cage cards';
+  @override
+  String get print_one => 'Print cage card';
+  @override
+  String get pair => 'Breeding pair';
+  @override
+  String brood_since({required Object Date}) => 'Brood since ${Date}';
+  @override
+  String eggs({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${Count} egg',
+        other: '${Count} eggs',
+      );
+  @override
+  String places({required Object Occupied, required Object Capacity}) => '${Occupied} of ${Capacity} places';
+  @override
+  String get birds => 'Birds';
+  @override
+  String get empty => 'Currently empty';
+  @override
+  String more({required Object Count}) => '+ ${Count} more';
+  @override
+  String get notes => 'Notes';
+}
+
 // Path: documents.types
 class _TranslationsDocumentsTypesEn extends TranslationsDocumentsTypesDe {
   _TranslationsDocumentsTypesEn._(TranslationsEn root)
@@ -6353,6 +6394,8 @@ class _TranslationsExportPresetsBirdsEn extends TranslationsExportPresetsBirdsDe
   // Translations
   @override
   String get overview => 'Overview';
+  @override
+  String get sale => 'Sale list';
   @override
   String get full => 'Complete';
 }

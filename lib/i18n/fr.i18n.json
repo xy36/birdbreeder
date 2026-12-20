@@ -1659,6 +1659,7 @@
         "presets": {
             "birds": {
                 "overview": "Aperçu",
+                "sale": "Liste de vente",
                 "full": "Complet"
             },
             "breeding_pairs": {
@@ -1728,6 +1729,23 @@
     "documents": {
         "title": "Créer un document",
         "action": "Créer",
+        "cage_cards": {
+            "title": "Fiches de cage",
+            "file_name": "fiches_de_cage",
+            "print": "Imprimer les fiches de cage",
+            "print_one": "Imprimer la fiche de cage",
+            "pair": "Couple reproducteur",
+            "brood_since": "Couvée depuis le {{date}}",
+            "eggs(param=count)": {
+                "one": "{{count}} œuf",
+                "other": "{{count}} œufs"
+            },
+            "places": "{{occupied}} sur {{capacity}} places",
+            "birds": "Oiseaux",
+            "empty": "Vide pour l'instant",
+            "more": "+ {{count}} autres",
+            "notes": "Notes"
+        },
         "type_label": "Document",
         "types": {
             "profile": {

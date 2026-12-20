@@ -258,6 +258,7 @@ MAPPING = {
     'menuPassportImport': 'package',
     'menuTrash': 'trash',
     'menuDashboard': 'chartLineUp',
+    'printCageCards': 'printer',
     'passportHandOver': 'identificationCard',
     'transfers': 'arrowsLeftRight',
     'transferAccept': 'package',

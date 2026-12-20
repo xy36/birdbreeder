@@ -1659,6 +1659,7 @@
         "presets": {
             "birds": {
                 "overview": "Overview",
+                "sale": "Sale list",
                 "full": "Complete"
             },
             "breeding_pairs": {
@@ -1728,6 +1729,23 @@
     "documents": {
         "title": "Create document",
         "action": "Create",
+        "cage_cards": {
+            "title": "Cage cards",
+            "file_name": "cage_cards",
+            "print": "Print cage cards",
+            "print_one": "Print cage card",
+            "pair": "Breeding pair",
+            "brood_since": "Brood since {{date}}",
+            "eggs(param=count)": {
+                "one": "{{count}} egg",
+                "other": "{{count}} eggs"
+            },
+            "places": "{{occupied}} of {{capacity}} places",
+            "birds": "Birds",
+            "empty": "Currently empty",
+            "more": "+ {{count}} more",
+            "notes": "Notes"
+        },
         "type_label": "Document",
         "types": {
             "profile": {
