@@ -329,7 +329,9 @@
                     "species": "Species",
                     "color": "Colour"
                 }
-            }
+            },
+            "contact_code": "My contact code",
+            "contact_code_subtitle": "So other breeders can hand birds over to you directly"
         },
         "browser_data": {
             "section": "This browser",
@@ -693,6 +695,26 @@
             "role_bought": "BOUGHT",
             "location": "Location",
             "edit": "Edit"
+        },
+        "account": {
+            "title": "App account",
+            "linked": "Linked to an app account",
+            "linked_hint": "Transfers to this contact arrive directly in their app.",
+            "not_linked": "Not linked",
+            "not_linked_hint": "Link with the breeder's contact code to hand birds over directly into their app.",
+            "link": "Link",
+            "unlink": "Unlink",
+            "link_title": "Link to an app account",
+            "link_body": "Ask the breeder for their contact code. They find it under Account → My contact code.",
+            "code_label": "Contact code",
+            "linked_done": "Contact linked",
+            "unlinked_done": "Link removed",
+            "unlink_title": "Remove the link?",
+            "unlink_body": "Transfers to this contact then go by code or QR code again.",
+            "my_code": "My contact code",
+            "my_code_hint": "Give this code to breeders you get birds from. They then see your name and breeder number and can hand birds over directly into your app.",
+            "copy": "Copy code",
+            "copied": "Code copied"
         }
     },
     "breeding_planner": {
@@ -2049,7 +2071,11 @@
             "delivery_file": "As a file",
             "delivery_link": "By link & QR code",
             "link_hint": "The buyer needs a free account. The bird is marked sold and booked only once they accept.",
-            "action_link": "Create link"
+            "action_link": "Create link",
+            "recipient": "Recipient",
+            "recipient_anyone": "Anyone with the code or QR code",
+            "direct_hint": "The transfer appears directly in the recipient's app. The bird is marked sold and booked only once they accept.",
+            "action_direct": "Send transfer"
         },
         "export": {
             "shared": "Bird passport shared",
@@ -2142,7 +2168,11 @@
             "revoked": "Transfer withdrawn",
             "import_again": "Import",
             "reconciled": "Accepted transfers applied: {{count}}",
-            "unknown_bird": "Bird"
+            "unknown_bird": "Bird",
+            "tab_received_new": "Received ({{count}} new)",
+            "to": "to {{name}}",
+            "from": "from {{name}}",
+            "accept": "Accept"
         },
         "accept": {
             "title": "Accept a transfer",
@@ -2157,7 +2187,8 @@
         },
         "events": {
             "created": "Transfer created",
-            "failed": "The transfer could not be created"
+            "failed": "The transfer could not be created",
+            "created_direct": "Transfer sent. It appears directly in the recipient's app."
         },
         "errors": {
             "rate_limited": "Too many attempts. Please try again later",
@@ -2167,7 +2198,8 @@
             "not_open": "This transfer expired, was withdrawn or was already accepted",
             "not_signed_in": "Please sign in again",
             "network": "The server cannot be reached. Please check your internet connection",
-            "unknown": "That did not work. Please try again"
+            "unknown": "That did not work. Please try again",
+            "not_linked": "This contact is not linked to an app account"
         },
         "scan": {
             "title": "Scan QR code",

@@ -128,6 +128,61 @@ void main() {
   );
 
   test(
+    'a linked contact receives the next transfer directly',
+    () async {
+      final sellerServer = await _account();
+      final buyerServer = await _account();
+      final strangerServer = await _account();
+      await sellerServer
+          .myContactCode((name: 'Anna Ast', breederNumber: 'A-1'));
+      final buyerCode = await buyerServer
+          .myContactCode((name: 'Ben Berg', breederNumber: null));
+
+      await expectLater(
+        buyerServer.linkContact('c-me', buyerCode),
+        _fails(TransferError.ownTransfer),
+      );
+      // Linking works before the account has a Bestand on the server.
+      final shared = await sellerServer.linkContact('c-ben', buyerCode);
+      expect(shared, (name: 'Ben Berg', breederNumber: null));
+      expect(await sellerServer.linkedContacts(), {'c-ben'});
+      await expectLater(
+        sellerServer.create(
+          birdId: 'bird-1',
+          package: await sellerFile(),
+          preview: const {},
+          toContactId: 'c-nobody',
+        ),
+        _fails(TransferError.notLinked),
+      );
+
+      final direct = await sellerServer.create(
+        birdId: 'bird-1',
+        package: await sellerFile(),
+        preview: const {},
+        toContactId: 'c-ben',
+      );
+      expect(direct.toContact, 'c-ben');
+      expect(await strangerServer.incoming(), isEmpty);
+      await expectLater(
+        strangerServer.accept(direct.code),
+        _fails(TransferError.unknownCode),
+      );
+      final incoming = (await buyerServer.incoming()).single;
+      expect(incoming.fromName, 'Anna Ast');
+      expect(incoming.fromBreederNumber, 'A-1');
+      await buyerServer.accept(incoming.code);
+      expect(await buyerServer.incoming(), isEmpty);
+
+      await sellerServer.unlinkContact('c-ben');
+      expect(await sellerServer.linkedContacts(), isEmpty);
+      await sellerServer.linkContactFromTransfer('c-buyer', direct.id);
+      expect(await sellerServer.linkedContacts(), {'c-buyer'});
+    },
+    skip: skip,
+  );
+
+  test(
     'unknown and withdrawn codes are refused',
     () async {
       final sellerServer = await _account();

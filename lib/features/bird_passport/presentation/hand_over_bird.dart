@@ -10,8 +10,10 @@ import 'package:birdbreeder/features/bird_passport/domain/passport_builder.dart'
 import 'package:birdbreeder/features/bird_passport/presentation/passport_export_sheet.dart';
 import 'package:birdbreeder/features/export/data/export_file_writer.dart';
 import 'package:birdbreeder/features/export/domain/export_file_name.dart';
+import 'package:birdbreeder/features/transfer/contact_account_widgets.dart';
 import 'package:birdbreeder/features/transfer/transfer_texts.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
+import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/models/finance/entity/finance.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/images/image_store.dart';
@@ -29,6 +31,25 @@ bool get canHandOverByLink =>
     s1.isRegistered<AccountService>() &&
     s1<AccountService>().current != null;
 
+/// The contacts linked to an app account; none when the server cannot say,
+/// so the hand-over still works by code.
+Future<List<Contact>> _linkedContacts(BirdBreederCubit cubit) async {
+  try {
+    final ids = await s1<TransferService>().linkedContacts();
+    return cubit.state.birdBreederResources.contacts
+        .where((c) => ids.contains(c.id))
+        .toList();
+  } on TransferException catch (error) {
+    developer.log(
+      'Could not load linked contacts',
+      name: 'birdbreeder.transfer',
+      level: 900,
+      error: error,
+    );
+    return [];
+  }
+}
+
 /// Hands [bird] over as a passport file or by link (decisions B-30 to B-39a).
 ///
 /// Asks for the contents. As a file: shares it and, once it left the app,
@@ -42,10 +63,14 @@ Future<void> handOverBird(BuildContext context, Bird bird) async {
   final t = context.tr;
   final snackbar = s1.get<SnackbarService>();
 
+  final linkAvailable = canHandOverByLink;
+  final linked = linkAvailable ? await _linkedContacts(cubit) : <Contact>[];
+  if (!context.mounted) return;
   final choice = await showPassportExportSheet(
     context,
     bird,
-    linkAvailable: canHandOverByLink,
+    linkAvailable: linkAvailable,
+    linkedContacts: linked,
   );
   if (choice == null) return;
 
@@ -66,6 +91,12 @@ Future<void> handOverBird(BuildContext context, Bird bird) async {
     );
     final package = PassportCodec.encode(passport);
     if (choice.byLink) {
+      if (choice.toContactId != null) {
+        // The recipient sees the sender by the name the account shares.
+        await s1<TransferService>().myContactCode(
+          ownProfile(cubit.state.birdBreederResources),
+        );
+      }
       final transfer = await s1<TransferService>().create(
         birdId: bird.id,
         package: package,
@@ -84,9 +115,17 @@ Future<void> handOverBird(BuildContext context, Bird bird) async {
         price: price,
         currency: price == null ? null : currency,
         previewPhoto: await _previewPhoto(passport),
+        toContactId: choice.toContactId,
       );
-      await snackbar.showSuccess(t.transfer.events.created);
-      await router.push(TransferShareRoute(transfer: transfer));
+      await snackbar.showSuccess(
+        choice.toContactId == null
+            ? t.transfer.events.created
+            : t.transfer.events.created_direct,
+      );
+      // A direct transfer shows up in the recipient's app; no code to pass on.
+      if (choice.toContactId == null) {
+        await router.push(TransferShareRoute(transfer: transfer));
+      }
       return;
     }
     final file = await createShareableFile(

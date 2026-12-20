@@ -68,7 +68,48 @@ void main() {
     expect(bird.soldToId, buyer.id);
     expect(buyer.lastName, 'Käufer');
     expect(buyer.number, 'K-7');
+    expect(server.calls, ['outgoing', 'link ${buyer.id} from t1', 'ack t1']);
+    expect(server.links, {buyer.id});
+  });
+
+  test('a direct transfer goes to the linked contact, without a new one',
+      () async {
+    final linked = (await seller.repositories.contacts.create(
+      Contact.create().copyWith(firstName: 'Ben', lastName: 'Berg'),
+    ))
+        .asValue!
+        .value;
+    server.outgoingTransfers = [
+      testTransfer(
+        birdId: birdId,
+        options: actions(),
+        toContact: linked.id,
+        buyerProfile: {'name': 'Benjamin B.', 'breeder_number': 'B-9'},
+      ),
+    ];
+
+    expect(await reconciler.run(), 1);
+
+    final bird =
+        (await seller.repositories.birds.getById(birdId)).asValue!.value;
+    expect(bird.soldToId, linked.id);
+    expect(await all(seller.repositories.contacts), hasLength(1));
     expect(server.calls, ['outgoing', 'ack t1']);
+  });
+
+  test('a failed link does not stop the hand-over', () async {
+    server
+      ..outgoingTransfers = [
+        testTransfer(
+          birdId: birdId,
+          options: actions(),
+          buyerProfile: {'name': 'Karl Käufer'},
+        ),
+      ]
+      ..failLink = true;
+
+    expect(await reconciler.run(), 1);
+    expect(server.calls.last, 'ack t1');
   });
 
   test('a buyer who is already a contact is matched by breeder number',

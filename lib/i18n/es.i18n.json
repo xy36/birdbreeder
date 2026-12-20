@@ -329,7 +329,9 @@
                     "species": "Especie",
                     "color": "Color"
                 }
-            }
+            },
+            "contact_code": "Mi código de contacto",
+            "contact_code_subtitle": "Para que otros criadores te entreguen aves directamente"
         },
         "browser_data": {
             "section": "Este navegador",
@@ -693,6 +695,26 @@
             "role_bought": "COMPRADO",
             "location": "Ubicación",
             "edit": "Editar"
+        },
+        "account": {
+            "title": "Cuenta de la app",
+            "linked": "Vinculado a una cuenta de la app",
+            "linked_hint": "Las transferencias a este contacto llegan directamente a su app.",
+            "not_linked": "No vinculado",
+            "not_linked_hint": "Vincúlalo con el código de contacto del criador para entregarle aves directamente en su app.",
+            "link": "Vincular",
+            "unlink": "Desvincular",
+            "link_title": "Vincular a una cuenta de la app",
+            "link_body": "Pide al criador su código de contacto. Lo encuentra en Cuenta → Mi código de contacto.",
+            "code_label": "Código de contacto",
+            "linked_done": "Contacto vinculado",
+            "unlinked_done": "Vínculo eliminado",
+            "unlink_title": "¿Eliminar el vínculo?",
+            "unlink_body": "Las transferencias a este contacto volverán a hacerse con código o código QR.",
+            "my_code": "Mi código de contacto",
+            "my_code_hint": "Da este código a los criadores de los que recibes aves. Verán tu nombre y tu número de criador y podrán entregarte aves directamente en la app.",
+            "copy": "Copiar código",
+            "copied": "Código copiado"
         }
     },
     "breeding_planner": {
@@ -2049,7 +2071,11 @@
             "delivery_file": "Como archivo",
             "delivery_link": "Por enlace y código QR",
             "link_hint": "El comprador necesita una cuenta gratuita. El ave se marca como vendida y se registra solo cuando acepte.",
-            "action_link": "Crear enlace"
+            "action_link": "Crear enlace",
+            "recipient": "Destinatario",
+            "recipient_anyone": "Cualquiera con el código o código QR",
+            "direct_hint": "La transferencia aparece directamente en la app del destinatario. El ave se marca como vendida y se contabiliza solo cuando la acepta.",
+            "action_direct": "Enviar transferencia"
         },
         "export": {
             "shared": "Pasaporte compartido",
@@ -2142,7 +2168,11 @@
             "revoked": "Transferencia retirada",
             "import_again": "Importar",
             "reconciled": "Transferencias aceptadas aplicadas: {{count}}",
-            "unknown_bird": "Ave"
+            "unknown_bird": "Ave",
+            "tab_received_new": "Recibidas ({{count}} nuevas)",
+            "to": "a {{name}}",
+            "from": "de {{name}}",
+            "accept": "Aceptar"
         },
         "accept": {
             "title": "Aceptar transferencia",
@@ -2157,7 +2187,8 @@
         },
         "events": {
             "created": "Transferencia creada",
-            "failed": "No se pudo crear la transferencia"
+            "failed": "No se pudo crear la transferencia",
+            "created_direct": "Transferencia enviada. Aparece directamente en la app del destinatario."
         },
         "errors": {
             "rate_limited": "Demasiados intentos. Inténtalo más tarde",
@@ -2167,7 +2198,8 @@
             "not_open": "Esta transferencia ha caducado, se ha retirado o ya se ha aceptado",
             "not_signed_in": "Vuelve a iniciar sesión",
             "network": "No se puede acceder al servidor. Comprueba tu conexión a internet",
-            "unknown": "No ha funcionado. Inténtalo de nuevo"
+            "unknown": "No ha funcionado. Inténtalo de nuevo",
+            "not_linked": "Este contacto no está vinculado a ninguna cuenta de la app"
         },
         "scan": {
             "title": "Escanear código QR",

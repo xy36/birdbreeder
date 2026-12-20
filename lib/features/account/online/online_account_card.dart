@@ -11,6 +11,7 @@ import 'package:birdbreeder/features/account/widgets/account_ui.dart';
 import 'package:birdbreeder/features/backup/cubit/backup_cubit.dart';
 import 'package:birdbreeder/features/backup/restore_and_restart.dart';
 import 'package:birdbreeder/features/sync/duplicates_cubit.dart';
+import 'package:birdbreeder/features/transfer/contact_account_widgets.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/server/client_version.dart';
@@ -131,6 +132,13 @@ class OnlineAccountCard extends StatelessWidget {
             title: tr.my_transfers,
             trailing: const Icon(AppIcons.chevronRight),
             onTap: () => context.router.push(const MyTransfersRoute()),
+            showDivider: true,
+          ),
+          AccountRow(
+            badge: const AccountIconBadge(icon: AppIcons.contactCode),
+            title: tr.contact_code,
+            subtitle: Text(tr.contact_code_subtitle),
+            onTap: () => showMyContactCode(context),
             showDivider: true,
           ),
           AccountRow(

@@ -31,6 +31,9 @@ _ServerTransfer _$ServerTransferFromJson(Map<String, dynamic> json) =>
       sellerAckAt: json['seller_ack_at'] == null
           ? null
           : DateTime.parse(json['seller_ack_at'] as String),
+      toContact: json['to_contact'] as String?,
+      fromName: json['from_name'] as String?,
+      fromBreederNumber: json['from_breeder_number'] as String?,
     );
 
 Map<String, dynamic> _$ServerTransferToJson(_ServerTransfer instance) =>
@@ -50,6 +53,9 @@ Map<String, dynamic> _$ServerTransferToJson(_ServerTransfer instance) =>
       'created_at': instance.createdAt?.toIso8601String(),
       'accepted_at': instance.acceptedAt?.toIso8601String(),
       'seller_ack_at': instance.sellerAckAt?.toIso8601String(),
+      'to_contact': instance.toContact,
+      'from_name': instance.fromName,
+      'from_breeder_number': instance.fromBreederNumber,
     };
 
 const _$TransferStatusEnumMap = {

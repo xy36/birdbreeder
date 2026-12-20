@@ -16,6 +16,9 @@ T _$identity<T>(T value) => value;
 mixin _$TransfersState {
   List<ServerTransfer> get outgoing;
   List<ServerTransfer> get received;
+
+  /// Open transfers sent directly to this account (issue #134).
+  List<ServerTransfer> get incoming;
   bool get loading;
   bool get busy;
 
@@ -34,6 +37,7 @@ mixin _$TransfersState {
             other is TransfersState &&
             const DeepCollectionEquality().equals(other.outgoing, outgoing) &&
             const DeepCollectionEquality().equals(other.received, received) &&
+            const DeepCollectionEquality().equals(other.incoming, incoming) &&
             (identical(other.loading, loading) || other.loading == loading) &&
             (identical(other.busy, busy) || other.busy == busy));
   }
@@ -43,12 +47,13 @@ mixin _$TransfersState {
       runtimeType,
       const DeepCollectionEquality().hash(outgoing),
       const DeepCollectionEquality().hash(received),
+      const DeepCollectionEquality().hash(incoming),
       loading,
       busy);
 
   @override
   String toString() {
-    return 'TransfersState(outgoing: $outgoing, received: $received, loading: $loading, busy: $busy)';
+    return 'TransfersState(outgoing: $outgoing, received: $received, incoming: $incoming, loading: $loading, busy: $busy)';
   }
 }
 
@@ -61,6 +66,7 @@ abstract mixin class $TransfersStateCopyWith<$Res> {
   $Res call(
       {List<ServerTransfer> outgoing,
       List<ServerTransfer> received,
+      List<ServerTransfer> incoming,
       bool loading,
       bool busy});
 }
@@ -80,6 +86,7 @@ class _$TransfersStateCopyWithImpl<$Res>
   $Res call({
     Object? outgoing = null,
     Object? received = null,
+    Object? incoming = null,
     Object? loading = null,
     Object? busy = null,
   }) {
@@ -91,6 +98,10 @@ class _$TransfersStateCopyWithImpl<$Res>
       received: null == received
           ? _self.received
           : received // ignore: cast_nullable_to_non_nullable
+              as List<ServerTransfer>,
+      incoming: null == incoming
+          ? _self.incoming
+          : incoming // ignore: cast_nullable_to_non_nullable
               as List<ServerTransfer>,
       loading: null == loading
           ? _self.loading
@@ -197,16 +208,20 @@ extension TransfersStatePatterns on TransfersState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(List<ServerTransfer> outgoing,
-            List<ServerTransfer> received, bool loading, bool busy)?
+    TResult Function(
+            List<ServerTransfer> outgoing,
+            List<ServerTransfer> received,
+            List<ServerTransfer> incoming,
+            bool loading,
+            bool busy)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _TransfersState() when $default != null:
-        return $default(
-            _that.outgoing, _that.received, _that.loading, _that.busy);
+        return $default(_that.outgoing, _that.received, _that.incoming,
+            _that.loading, _that.busy);
       case _:
         return orElse();
     }
@@ -227,15 +242,19 @@ extension TransfersStatePatterns on TransfersState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(List<ServerTransfer> outgoing,
-            List<ServerTransfer> received, bool loading, bool busy)
+    TResult Function(
+            List<ServerTransfer> outgoing,
+            List<ServerTransfer> received,
+            List<ServerTransfer> incoming,
+            bool loading,
+            bool busy)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _TransfersState():
-        return $default(
-            _that.outgoing, _that.received, _that.loading, _that.busy);
+        return $default(_that.outgoing, _that.received, _that.incoming,
+            _that.loading, _that.busy);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -255,15 +274,19 @@ extension TransfersStatePatterns on TransfersState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(List<ServerTransfer> outgoing,
-            List<ServerTransfer> received, bool loading, bool busy)?
+    TResult? Function(
+            List<ServerTransfer> outgoing,
+            List<ServerTransfer> received,
+            List<ServerTransfer> incoming,
+            bool loading,
+            bool busy)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _TransfersState() when $default != null:
-        return $default(
-            _that.outgoing, _that.received, _that.loading, _that.busy);
+        return $default(_that.outgoing, _that.received, _that.incoming,
+            _that.loading, _that.busy);
       case _:
         return null;
     }
@@ -276,10 +299,12 @@ class _TransfersState implements TransfersState {
   const _TransfersState(
       {final List<ServerTransfer> outgoing = const <ServerTransfer>[],
       final List<ServerTransfer> received = const <ServerTransfer>[],
+      final List<ServerTransfer> incoming = const <ServerTransfer>[],
       this.loading = false,
       this.busy = false})
       : _outgoing = outgoing,
-        _received = received;
+        _received = received,
+        _incoming = incoming;
 
   final List<ServerTransfer> _outgoing;
   @override
@@ -297,6 +322,18 @@ class _TransfersState implements TransfersState {
     if (_received is EqualUnmodifiableListView) return _received;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_received);
+  }
+
+  /// Open transfers sent directly to this account (issue #134).
+  final List<ServerTransfer> _incoming;
+
+  /// Open transfers sent directly to this account (issue #134).
+  @override
+  @JsonKey()
+  List<ServerTransfer> get incoming {
+    if (_incoming is EqualUnmodifiableListView) return _incoming;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_incoming);
   }
 
   @override
@@ -321,6 +358,7 @@ class _TransfersState implements TransfersState {
             other is _TransfersState &&
             const DeepCollectionEquality().equals(other._outgoing, _outgoing) &&
             const DeepCollectionEquality().equals(other._received, _received) &&
+            const DeepCollectionEquality().equals(other._incoming, _incoming) &&
             (identical(other.loading, loading) || other.loading == loading) &&
             (identical(other.busy, busy) || other.busy == busy));
   }
@@ -330,12 +368,13 @@ class _TransfersState implements TransfersState {
       runtimeType,
       const DeepCollectionEquality().hash(_outgoing),
       const DeepCollectionEquality().hash(_received),
+      const DeepCollectionEquality().hash(_incoming),
       loading,
       busy);
 
   @override
   String toString() {
-    return 'TransfersState(outgoing: $outgoing, received: $received, loading: $loading, busy: $busy)';
+    return 'TransfersState(outgoing: $outgoing, received: $received, incoming: $incoming, loading: $loading, busy: $busy)';
   }
 }
 
@@ -350,6 +389,7 @@ abstract mixin class _$TransfersStateCopyWith<$Res>
   $Res call(
       {List<ServerTransfer> outgoing,
       List<ServerTransfer> received,
+      List<ServerTransfer> incoming,
       bool loading,
       bool busy});
 }
@@ -369,6 +409,7 @@ class __$TransfersStateCopyWithImpl<$Res>
   $Res call({
     Object? outgoing = null,
     Object? received = null,
+    Object? incoming = null,
     Object? loading = null,
     Object? busy = null,
   }) {
@@ -380,6 +421,10 @@ class __$TransfersStateCopyWithImpl<$Res>
       received: null == received
           ? _self._received
           : received // ignore: cast_nullable_to_non_nullable
+              as List<ServerTransfer>,
+      incoming: null == incoming
+          ? _self._incoming
+          : incoming // ignore: cast_nullable_to_non_nullable
               as List<ServerTransfer>,
       loading: null == loading
           ? _self.loading

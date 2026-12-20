@@ -30,6 +30,13 @@ mixin _$ServerTransfer {
   DateTime? get acceptedAt;
   DateTime? get sellerAckAt;
 
+  /// The linked contact a direct transfer goes to.
+  String? get toContact;
+
+  /// Name and breeder number the seller shares, on incoming transfers.
+  String? get fromName;
+  String? get fromBreederNumber;
+
   /// Create a copy of ServerTransfer
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -68,7 +75,13 @@ mixin _$ServerTransfer {
             (identical(other.acceptedAt, acceptedAt) ||
                 other.acceptedAt == acceptedAt) &&
             (identical(other.sellerAckAt, sellerAckAt) ||
-                other.sellerAckAt == sellerAckAt));
+                other.sellerAckAt == sellerAckAt) &&
+            (identical(other.toContact, toContact) ||
+                other.toContact == toContact) &&
+            (identical(other.fromName, fromName) ||
+                other.fromName == fromName) &&
+            (identical(other.fromBreederNumber, fromBreederNumber) ||
+                other.fromBreederNumber == fromBreederNumber));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -89,11 +102,14 @@ mixin _$ServerTransfer {
       const DeepCollectionEquality().hash(buyerProfile),
       createdAt,
       acceptedAt,
-      sellerAckAt);
+      sellerAckAt,
+      toContact,
+      fromName,
+      fromBreederNumber);
 
   @override
   String toString() {
-    return 'ServerTransfer(id: $id, code: $code, birdId: $birdId, status: $status, expiresAt: $expiresAt, packagePath: $packagePath, previewPath: $previewPath, options: $options, preview: $preview, price: $price, currency: $currency, buyerProfile: $buyerProfile, createdAt: $createdAt, acceptedAt: $acceptedAt, sellerAckAt: $sellerAckAt)';
+    return 'ServerTransfer(id: $id, code: $code, birdId: $birdId, status: $status, expiresAt: $expiresAt, packagePath: $packagePath, previewPath: $previewPath, options: $options, preview: $preview, price: $price, currency: $currency, buyerProfile: $buyerProfile, createdAt: $createdAt, acceptedAt: $acceptedAt, sellerAckAt: $sellerAckAt, toContact: $toContact, fromName: $fromName, fromBreederNumber: $fromBreederNumber)';
   }
 }
 
@@ -118,7 +134,10 @@ abstract mixin class $ServerTransferCopyWith<$Res> {
       Map<String, dynamic>? buyerProfile,
       DateTime? createdAt,
       DateTime? acceptedAt,
-      DateTime? sellerAckAt});
+      DateTime? sellerAckAt,
+      String? toContact,
+      String? fromName,
+      String? fromBreederNumber});
 }
 
 /// @nodoc
@@ -149,6 +168,9 @@ class _$ServerTransferCopyWithImpl<$Res>
     Object? createdAt = freezed,
     Object? acceptedAt = freezed,
     Object? sellerAckAt = freezed,
+    Object? toContact = freezed,
+    Object? fromName = freezed,
+    Object? fromBreederNumber = freezed,
   }) {
     return _then(_self.copyWith(
       id: null == id
@@ -211,6 +233,18 @@ class _$ServerTransferCopyWithImpl<$Res>
           ? _self.sellerAckAt
           : sellerAckAt // ignore: cast_nullable_to_non_nullable
               as DateTime?,
+      toContact: freezed == toContact
+          ? _self.toContact
+          : toContact // ignore: cast_nullable_to_non_nullable
+              as String?,
+      fromName: freezed == fromName
+          ? _self.fromName
+          : fromName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      fromBreederNumber: freezed == fromBreederNumber
+          ? _self.fromBreederNumber
+          : fromBreederNumber // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -323,7 +357,10 @@ extension ServerTransferPatterns on ServerTransfer {
             Map<String, dynamic>? buyerProfile,
             DateTime? createdAt,
             DateTime? acceptedAt,
-            DateTime? sellerAckAt)?
+            DateTime? sellerAckAt,
+            String? toContact,
+            String? fromName,
+            String? fromBreederNumber)?
         $default, {
     required TResult orElse(),
   }) {
@@ -345,7 +382,10 @@ extension ServerTransferPatterns on ServerTransfer {
             _that.buyerProfile,
             _that.createdAt,
             _that.acceptedAt,
-            _that.sellerAckAt);
+            _that.sellerAckAt,
+            _that.toContact,
+            _that.fromName,
+            _that.fromBreederNumber);
       case _:
         return orElse();
     }
@@ -381,7 +421,10 @@ extension ServerTransferPatterns on ServerTransfer {
             Map<String, dynamic>? buyerProfile,
             DateTime? createdAt,
             DateTime? acceptedAt,
-            DateTime? sellerAckAt)
+            DateTime? sellerAckAt,
+            String? toContact,
+            String? fromName,
+            String? fromBreederNumber)
         $default,
   ) {
     final _that = this;
@@ -402,7 +445,10 @@ extension ServerTransferPatterns on ServerTransfer {
             _that.buyerProfile,
             _that.createdAt,
             _that.acceptedAt,
-            _that.sellerAckAt);
+            _that.sellerAckAt,
+            _that.toContact,
+            _that.fromName,
+            _that.fromBreederNumber);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -437,7 +483,10 @@ extension ServerTransferPatterns on ServerTransfer {
             Map<String, dynamic>? buyerProfile,
             DateTime? createdAt,
             DateTime? acceptedAt,
-            DateTime? sellerAckAt)?
+            DateTime? sellerAckAt,
+            String? toContact,
+            String? fromName,
+            String? fromBreederNumber)?
         $default,
   ) {
     final _that = this;
@@ -458,7 +507,10 @@ extension ServerTransferPatterns on ServerTransfer {
             _that.buyerProfile,
             _that.createdAt,
             _that.acceptedAt,
-            _that.sellerAckAt);
+            _that.sellerAckAt,
+            _that.toContact,
+            _that.fromName,
+            _that.fromBreederNumber);
       case _:
         return null;
     }
@@ -484,7 +536,10 @@ class _ServerTransfer implements ServerTransfer {
       final Map<String, dynamic>? buyerProfile,
       this.createdAt,
       this.acceptedAt,
-      this.sellerAckAt})
+      this.sellerAckAt,
+      this.toContact,
+      this.fromName,
+      this.fromBreederNumber})
       : _options = options,
         _preview = preview,
         _buyerProfile = buyerProfile;
@@ -544,6 +599,16 @@ class _ServerTransfer implements ServerTransfer {
   @override
   final DateTime? sellerAckAt;
 
+  /// The linked contact a direct transfer goes to.
+  @override
+  final String? toContact;
+
+  /// Name and breeder number the seller shares, on incoming transfers.
+  @override
+  final String? fromName;
+  @override
+  final String? fromBreederNumber;
+
   /// Create a copy of ServerTransfer
   /// with the given fields replaced by the non-null parameter values.
   @override
@@ -586,7 +651,13 @@ class _ServerTransfer implements ServerTransfer {
             (identical(other.acceptedAt, acceptedAt) ||
                 other.acceptedAt == acceptedAt) &&
             (identical(other.sellerAckAt, sellerAckAt) ||
-                other.sellerAckAt == sellerAckAt));
+                other.sellerAckAt == sellerAckAt) &&
+            (identical(other.toContact, toContact) ||
+                other.toContact == toContact) &&
+            (identical(other.fromName, fromName) ||
+                other.fromName == fromName) &&
+            (identical(other.fromBreederNumber, fromBreederNumber) ||
+                other.fromBreederNumber == fromBreederNumber));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -607,11 +678,14 @@ class _ServerTransfer implements ServerTransfer {
       const DeepCollectionEquality().hash(_buyerProfile),
       createdAt,
       acceptedAt,
-      sellerAckAt);
+      sellerAckAt,
+      toContact,
+      fromName,
+      fromBreederNumber);
 
   @override
   String toString() {
-    return 'ServerTransfer(id: $id, code: $code, birdId: $birdId, status: $status, expiresAt: $expiresAt, packagePath: $packagePath, previewPath: $previewPath, options: $options, preview: $preview, price: $price, currency: $currency, buyerProfile: $buyerProfile, createdAt: $createdAt, acceptedAt: $acceptedAt, sellerAckAt: $sellerAckAt)';
+    return 'ServerTransfer(id: $id, code: $code, birdId: $birdId, status: $status, expiresAt: $expiresAt, packagePath: $packagePath, previewPath: $previewPath, options: $options, preview: $preview, price: $price, currency: $currency, buyerProfile: $buyerProfile, createdAt: $createdAt, acceptedAt: $acceptedAt, sellerAckAt: $sellerAckAt, toContact: $toContact, fromName: $fromName, fromBreederNumber: $fromBreederNumber)';
   }
 }
 
@@ -638,7 +712,10 @@ abstract mixin class _$ServerTransferCopyWith<$Res>
       Map<String, dynamic>? buyerProfile,
       DateTime? createdAt,
       DateTime? acceptedAt,
-      DateTime? sellerAckAt});
+      DateTime? sellerAckAt,
+      String? toContact,
+      String? fromName,
+      String? fromBreederNumber});
 }
 
 /// @nodoc
@@ -669,6 +746,9 @@ class __$ServerTransferCopyWithImpl<$Res>
     Object? createdAt = freezed,
     Object? acceptedAt = freezed,
     Object? sellerAckAt = freezed,
+    Object? toContact = freezed,
+    Object? fromName = freezed,
+    Object? fromBreederNumber = freezed,
   }) {
     return _then(_ServerTransfer(
       id: null == id
@@ -731,6 +811,18 @@ class __$ServerTransferCopyWithImpl<$Res>
           ? _self.sellerAckAt
           : sellerAckAt // ignore: cast_nullable_to_non_nullable
               as DateTime?,
+      toContact: freezed == toContact
+          ? _self.toContact
+          : toContact // ignore: cast_nullable_to_non_nullable
+              as String?,
+      fromName: freezed == fromName
+          ? _self.fromName
+          : fromName // ignore: cast_nullable_to_non_nullable
+              as String?,
+      fromBreederNumber: freezed == fromBreederNumber
+          ? _self.fromBreederNumber
+          : fromBreederNumber // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }

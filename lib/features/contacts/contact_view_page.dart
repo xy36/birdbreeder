@@ -2,7 +2,9 @@ import 'package:auto_route/auto_route.dart';
 import 'package:awesome_extensions/awesome_extensions.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
+import 'package:birdbreeder/features/bird_passport/presentation/hand_over_bird.dart';
 import 'package:birdbreeder/features/ressourcen_center/widgets/resource_bird_row.dart';
+import 'package:birdbreeder/features/transfer/contact_account_widgets.dart';
 import 'package:birdbreeder/models/contact/contact_actions.dart';
 import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
@@ -73,7 +75,16 @@ class ContactViewPage extends StatelessWidget {
                   children: [
                     AdaptiveColumns(
                       spacing: 0,
-                      start: [_ContactMethods(contact: current)],
+                      start: [
+                        _ContactMethods(contact: current),
+                        if (!current.isAppUser && canHandOverByLink) ...[
+                          _SectionLabel(
+                            icon: AppIcons.contactLinked,
+                            label: context.tr.contacts.account.title,
+                          ),
+                          ContactAccountSection(contact: current),
+                        ],
+                      ],
                       end: [_LinkedBirds(contact: current)],
                     ),
                     const SizedBox(height: 16),

@@ -103,7 +103,11 @@ class TransferReconciler {
     // The seller may have deleted the bird meanwhile; still acknowledge.
     if (bird == null) return;
     final actions = _sellerActions(transfer.options);
-    final buyerId = await _buyerContact(transfer.buyerProfile);
+    final buyerId = await _directContact(transfer.toContact) ??
+        await _buyerContact(transfer.buyerProfile);
+    if (buyerId != null && transfer.toContact == null) {
+      await _link(buyerId, transfer.id);
+    }
     final soldAt = transfer.acceptedAt ?? DateTime.now();
     final updated = switch (bird.saleStatus) {
       SaleStatus.sold => bird.copyWith(soldToId: bird.soldToId ?? buyerId),
@@ -117,6 +121,25 @@ class TransferReconciler {
     };
     if (updated != bird) _value(await birds.update(bird.id, updated));
     await _bookIncome(transfer, actions, soldAt);
+  }
+
+  /// The linked contact a direct transfer went to, if it still exists.
+  Future<String?> _directContact(String? id) async =>
+      id == null ? null : (await contacts.getById(id)).asValue?.value.id;
+
+  /// Links the buyer contact to the buyer's account, so the next transfer
+  /// can go there directly (issue #134). A failure only costs that comfort.
+  Future<void> _link(String contactId, String transferId) async {
+    try {
+      await transfers.linkContactFromTransfer(contactId, transferId);
+    } on TransferException catch (error) {
+      developer.log(
+        'Could not link the buyer contact of transfer $transferId',
+        name: 'birdbreeder.transfer',
+        level: 900,
+        error: error,
+      );
+    }
   }
 
   Future<String?> _buyerContact(Map<String, dynamic>? profile) async {

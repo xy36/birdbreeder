@@ -329,7 +329,9 @@
                     "species": "Specie",
                     "color": "Colore"
                 }
-            }
+            },
+            "contact_code": "Il mio codice contatto",
+            "contact_code_subtitle": "Così altri allevatori possono consegnarti uccelli direttamente"
         },
         "browser_data": {
             "section": "Questo browser",
@@ -693,6 +695,26 @@
             "role_bought": "ACQUISTATO",
             "location": "Posizione",
             "edit": "Modifica"
+        },
+        "account": {
+            "title": "Account dell'app",
+            "linked": "Collegato a un account dell'app",
+            "linked_hint": "I trasferimenti a questo contatto arrivano direttamente nella sua app.",
+            "not_linked": "Non collegato",
+            "not_linked_hint": "Collegalo con il codice contatto dell'allevatore per consegnargli uccelli direttamente nell'app.",
+            "link": "Collega",
+            "unlink": "Scollega",
+            "link_title": "Collega a un account dell'app",
+            "link_body": "Chiedi all'allevatore il suo codice contatto. Lo trova in Account → Il mio codice contatto.",
+            "code_label": "Codice contatto",
+            "linked_done": "Contatto collegato",
+            "unlinked_done": "Collegamento rimosso",
+            "unlink_title": "Rimuovere il collegamento?",
+            "unlink_body": "I trasferimenti a questo contatto torneranno a passare per codice o codice QR.",
+            "my_code": "Il mio codice contatto",
+            "my_code_hint": "Dai questo codice agli allevatori da cui ricevi uccelli. Vedranno il tuo nome e il tuo numero di allevatore e potranno consegnarti uccelli direttamente nell'app.",
+            "copy": "Copia codice",
+            "copied": "Codice copiato"
         }
     },
     "breeding_planner": {
@@ -2049,7 +2071,11 @@
             "delivery_file": "Come file",
             "delivery_link": "Tramite link e codice QR",
             "link_hint": "L’acquirente ha bisogno di un account gratuito. L’uccello viene segnato come venduto e registrato solo quando accetta.",
-            "action_link": "Crea link"
+            "action_link": "Crea link",
+            "recipient": "Destinatario",
+            "recipient_anyone": "Chiunque abbia il codice o il codice QR",
+            "direct_hint": "Il trasferimento appare direttamente nell'app del destinatario. L'uccello viene segnato come venduto e registrato solo quando lo accetta.",
+            "action_direct": "Invia trasferimento"
         },
         "export": {
             "shared": "Passaporto condiviso",
@@ -2142,7 +2168,11 @@
             "revoked": "Trasferimento ritirato",
             "import_again": "Importa",
             "reconciled": "Trasferimenti accettati applicati: {{count}}",
-            "unknown_bird": "Uccello"
+            "unknown_bird": "Uccello",
+            "tab_received_new": "Ricevuti ({{count}} nuovi)",
+            "to": "a {{name}}",
+            "from": "da {{name}}",
+            "accept": "Accetta"
         },
         "accept": {
             "title": "Accetta un trasferimento",
@@ -2157,7 +2187,8 @@
         },
         "events": {
             "created": "Trasferimento creato",
-            "failed": "Impossibile creare il trasferimento"
+            "failed": "Impossibile creare il trasferimento",
+            "created_direct": "Trasferimento inviato. Appare direttamente nell'app del destinatario."
         },
         "errors": {
             "rate_limited": "Troppi tentativi. Riprova più tardi",
@@ -2167,7 +2198,8 @@
             "not_open": "Questo trasferimento è scaduto, ritirato o già accettato",
             "not_signed_in": "Accedi di nuovo",
             "network": "Il server non è raggiungibile. Controlla la connessione a internet",
-            "unknown": "Non ha funzionato. Riprova"
+            "unknown": "Non ha funzionato. Riprova",
+            "not_linked": "Questo contatto non è collegato a nessun account dell'app"
         },
         "scan": {
             "title": "Scansiona codice QR",
