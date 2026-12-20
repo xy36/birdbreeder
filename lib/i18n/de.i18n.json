@@ -1914,6 +1914,7 @@
             "other": "Heute stehen {{count}} Aufgaben am Nest an"
         },
         "line": "{{task}}: {{pair}} · {{eggs}}",
+        "bestand_header": "{{name}}:",
         "eggs(param=count)": {
             "one": "Ei {{numbers}}",
             "other": "Eier {{numbers}}"

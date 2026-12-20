@@ -3,10 +3,15 @@ import 'dart:async';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/reminders/cubit/reminder_settings_cubit.dart';
+import 'package:birdbreeder/features/reminders/data/bestand_reminder_sources.dart';
 import 'package:birdbreeder/features/reminders/domain/reminder_schedule.dart';
 import 'package:birdbreeder/features/reminders/domain/reminder_settings.dart';
+import 'package:birdbreeder/i18n/strings.g.dart';
+import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/services/injection.dart';
+import 'package:birdbreeder/services/logging_service.dart';
 import 'package:birdbreeder/services/notifications/notification_service.dart';
+import 'package:birdbreeder/services/workspace/active_bestand.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 
 /// Keeps the scheduled breeding reminders in step with the stock, the
@@ -34,6 +39,10 @@ class _ReminderSchedulerState extends State<ReminderScheduler> {
   final NotificationService _notifications = s1<NotificationService>();
   StreamSubscription<void>? _taps;
   Timer? _debounce;
+
+  /// The Bestände on this device that are not shown; read once, as they
+  /// change only while shown (B-93).
+  late final Future<List<OtherBestand>> _others = _readOthers();
 
   @override
   void initState() {
@@ -67,21 +76,57 @@ class _ReminderSchedulerState extends State<ReminderScheduler> {
 
   Future<void> _schedule() async {
     if (!mounted) return;
+    final others = await _others;
+    if (!mounted) return;
     final tr = context.tr;
     final settings = context.read<ReminderSettingsCubit>().state;
     final resources =
         context.read<BirdBreederCubit>().state.birdBreederResources;
+    final shared =
+        s1.isRegistered<ActiveBestand>() && s1<ActiveBestand>().isShared;
     final planned = ReminderSchedule.build(
       resources,
       settings,
       tr,
       now: DateTime.now(),
+      shownLabel: shared
+          ? _ownerLabel(_appUserName(resources.contacts), tr)
+          : tr.bestands.own,
+      others: [
+        for (final other in others)
+          (
+            label: other.sharedId == null
+                ? tr.bestands.own
+                : _ownerLabel(other.ownerName, tr),
+            resources: other.resources,
+          ),
+      ],
     );
     await _notifications.replaceAll(
       planned,
       channelName: tr.reminders.channel_name,
       channelDescription: tr.reminders.channel_description,
     );
+  }
+
+  static Future<List<OtherBestand>> _readOthers() async {
+    if (!s1.isRegistered<ActiveBestand>()) return const [];
+    return BestandReminderSources(
+      active: s1<ActiveBestand>(),
+      logging: s1<LoggingService>(),
+    ).read();
+  }
+
+  static String _ownerLabel(String? name, Translations tr) =>
+      tr.bestands.of_owner(Name: name ?? tr.bestands.someone);
+
+  static String? _appUserName(List<Contact> contacts) {
+    final me = contacts.where((c) => c.isAppUser).firstOrNull;
+    final name = [me?.firstName, me?.lastName]
+        .whereType<String>()
+        .where((part) => part.trim().isNotEmpty)
+        .join(' ');
+    return name.isEmpty ? null : name;
   }
 
   @override

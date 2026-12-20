@@ -1914,6 +1914,7 @@
             "other": "Vandaag {{count}} taken bij het nest"
         },
         "line": "{{task}}: {{pair}} · {{eggs}}",
+        "bestand_header": "{{name}}:",
         "eggs(param=count)": {
             "one": "ei {{numbers}}",
             "other": "eieren {{numbers}}"

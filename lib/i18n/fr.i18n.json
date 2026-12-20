@@ -1914,6 +1914,7 @@
             "other": "{{count}} tâches au nid aujourd'hui"
         },
         "line": "{{task}} : {{pair}} · {{eggs}}",
+        "bestand_header": "{{name}} :",
         "eggs(param=count)": {
             "one": "œuf {{numbers}}",
             "other": "œufs {{numbers}}"

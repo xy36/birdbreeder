@@ -165,6 +165,7 @@ auf Kontakte; „eigener Vogel“ heißt: Besitzer ist dieser Kontakt.
 | B-90 | Beitreten | Der Inhaber erzeugt einen Einladungscode (10 Zeichen, 7 Tage gültig, einmal einlösbar), der andere gibt ihn ein. Gleiches Muster wie bei Übergaben, keine Suche nach E-Mail-Adressen. | beschlossen | 20.12.2026 |
 | B-91 | Mehrere Bestände je Konto | Ein Konto kann mehreren Beständen angehören und wechselt zwischen ihnen. Der eigene Bestand bleibt unangetastet. Auf dem Gerät liegt jeder Bestand in einer eigenen lokalen Datenbank. | beschlossen | 20.12.2026 |
 | B-92 | Abo im gemeinsamen Bestand | Es gelten das Abo und die Limits des Inhabers. Mitglieder brauchen kein eigenes Abo. | beschlossen | 20.12.2026 |
+| B-93 | Erinnerungen aller Bestände | Das Gerät plant die Zuchterinnerungen aus allen Beständen, die auf ihm liegen: dem eigenen und jedem gemeinsamen, egal welcher angezeigt wird. Pro Tag bleibt es eine Benachrichtigung. Kommen Aufgaben aus mehr als dem angezeigten Bestand, stehen sie unter dem Namen ihres Bestands („Mein Bestand“, „Bestand von Anna“). | beschlossen | 20.12.2026 |
 
 ## Offene Punkte mit Frist
 
