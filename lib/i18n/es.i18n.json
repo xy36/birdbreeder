@@ -1453,6 +1453,7 @@
     "menu": {
         "sections": {
             "main": "Secciones principales",
+            "insights": "Análisis",
             "data": "Datos maestros",
             "settings": "Ajustes"
         },
@@ -1505,6 +1506,10 @@
         "home": {
             "title": "Hoy",
             "description": "Resumen de aves y nidadas"
+        },
+        "dashboard": {
+            "title": "Análisis",
+            "description": "Cría, población y finanzas a lo largo de los años"
         },
         "more": {
             "title": "Más",
@@ -1919,6 +1924,34 @@
         "empty": {
             "title": "Aún no hay puestas",
             "body": "En cuanto registres crías con huevos, verás aquí el éxito de tus parejas."
+        }
+    },
+    "dashboard": {
+        "title": "Análisis",
+        "open": "Abrir el análisis por años",
+        "breeding": "Éxito de cría",
+        "breeding_chart": "Crías volantonas por año",
+        "stock": "Evolución de la población",
+        "stock_chart": "Población a fin de año",
+        "stock_note": "Población a 31 de diciembre; en el año en curso, la de hoy. Las aves compradas cuentan desde la compra, las propias desde la eclosión.",
+        "money": "Finanzas",
+        "money_chart": "Saldo por año",
+        "chart_years": "Gráfico: los últimos {{count}} años",
+        "no_rows": "Nada registrado en estos años.",
+        "column": {
+            "year": "Año",
+            "bred": "Cría propia",
+            "bought": "Compradas",
+            "sold": "Vendidas",
+            "died": "Muertas",
+            "stock": "Población",
+            "income": "Ingresos",
+            "expense": "Gastos",
+            "balance": "Saldo"
+        },
+        "empty": {
+            "title": "Aún no hay nada que analizar",
+            "body": "En cuanto registres aves, nidadas o movimientos, verás aquí cómo evoluciona tu cría a lo largo de los años."
         }
     },
     "health": {

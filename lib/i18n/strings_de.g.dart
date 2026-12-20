@@ -75,6 +75,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final TranslationsCalendarDe calendar = TranslationsCalendarDe.internal(_root);
   late final TranslationsRemindersDe reminders = TranslationsRemindersDe.internal(_root);
   late final TranslationsStatsDe stats = TranslationsStatsDe.internal(_root);
+  late final TranslationsDashboardDe dashboard = TranslationsDashboardDe.internal(_root);
   late final TranslationsHealthDe health = TranslationsHealthDe.internal(_root);
   late final TranslationsPassportDe passport = TranslationsPassportDe.internal(_root);
   late final TranslationsTrashDe trash = TranslationsTrashDe.internal(_root);
@@ -1454,6 +1455,7 @@ class TranslationsMenuDe {
   String get add_bird => 'Vogel hinzufügen';
 
   late final TranslationsMenuHomeDe home = TranslationsMenuHomeDe.internal(_root);
+  late final TranslationsMenuDashboardDe dashboard = TranslationsMenuDashboardDe.internal(_root);
   late final TranslationsMenuMoreDe more = TranslationsMenuMoreDe.internal(_root);
   late final TranslationsMenuDetailPaneDe detail_pane = TranslationsMenuDetailPaneDe.internal(_root);
   late final TranslationsMenuPassportImportDe passport_import = TranslationsMenuPassportImportDe.internal(_root);
@@ -1760,6 +1762,52 @@ class TranslationsStatsDe {
       'Quoten zählen nur Eier, deren Ausgang feststeht. Eier, die noch bebrütet werden, und Küken im Nest zählen erst mit, wenn klar ist, wie es ausgeht. Ein geschlüpftes Ei gilt als befruchtet, ein in den Bestand übernommenes Küken als ausgeflogen, auch ohne eingetragenes Datum.';
 
   late final TranslationsStatsEmptyDe empty = TranslationsStatsEmptyDe.internal(_root);
+}
+
+// Path: dashboard
+class TranslationsDashboardDe {
+  TranslationsDashboardDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Auswertung'
+  String get title => 'Auswertung';
+
+  /// de: 'Auswertung über die Jahre öffnen'
+  String get open => 'Auswertung über die Jahre öffnen';
+
+  /// de: 'Bruterfolg'
+  String get breeding => 'Bruterfolg';
+
+  /// de: 'Ausgeflogene Junge pro Jahr'
+  String get breeding_chart => 'Ausgeflogene Junge pro Jahr';
+
+  /// de: 'Bestandsentwicklung'
+  String get stock => 'Bestandsentwicklung';
+
+  /// de: 'Bestand am Jahresende'
+  String get stock_chart => 'Bestand am Jahresende';
+
+  /// de: 'Bestand am 31. Dezember; im laufenden Jahr der heutige Stand. Gekaufte Vögel zählen ab dem Kaufdatum, eigene ab dem Schlupf.'
+  String get stock_note =>
+      'Bestand am 31. Dezember; im laufenden Jahr der heutige Stand. Gekaufte Vögel zählen ab dem Kaufdatum, eigene ab dem Schlupf.';
+
+  /// de: 'Finanzen'
+  String get money => 'Finanzen';
+
+  /// de: 'Saldo pro Jahr'
+  String get money_chart => 'Saldo pro Jahr';
+
+  /// de: 'Diagramm: die letzten {{count}} Jahre'
+  String chart_years({required Object Count}) => 'Diagramm: die letzten ${Count} Jahre';
+
+  /// de: 'In diesen Jahren nichts erfasst.'
+  String get no_rows => 'In diesen Jahren nichts erfasst.';
+
+  late final TranslationsDashboardColumnDe column = TranslationsDashboardColumnDe.internal(_root);
+  late final TranslationsDashboardEmptyDe empty = TranslationsDashboardEmptyDe.internal(_root);
 }
 
 // Path: health
@@ -4385,6 +4433,9 @@ class TranslationsMenuSectionsDe {
   /// de: 'Hauptbereiche'
   String get main => 'Hauptbereiche';
 
+  /// de: 'Auswertung'
+  String get insights => 'Auswertung';
+
   /// de: 'Stammdaten'
   String get data => 'Stammdaten';
 
@@ -4573,6 +4624,21 @@ class TranslationsMenuHomeDe {
 
   /// de: 'Überblick über Bestand und Bruten'
   String get description => 'Überblick über Bestand und Bruten';
+}
+
+// Path: menu.dashboard
+class TranslationsMenuDashboardDe {
+  TranslationsMenuDashboardDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Auswertung'
+  String get title => 'Auswertung';
+
+  /// de: 'Brut, Bestand und Finanzen über die Jahre'
+  String get description => 'Brut, Bestand und Finanzen über die Jahre';
 }
 
 // Path: menu.more
@@ -5344,6 +5410,57 @@ class TranslationsStatsEmptyDe {
 
   /// de: 'Sobald Bruten mit Eiern erfasst sind, siehst du hier, wie erfolgreich deine Paare sind.'
   String get body => 'Sobald Bruten mit Eiern erfasst sind, siehst du hier, wie erfolgreich deine Paare sind.';
+}
+
+// Path: dashboard.column
+class TranslationsDashboardColumnDe {
+  TranslationsDashboardColumnDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Jahr'
+  String get year => 'Jahr';
+
+  /// de: 'Nachzucht'
+  String get bred => 'Nachzucht';
+
+  /// de: 'Zukauf'
+  String get bought => 'Zukauf';
+
+  /// de: 'Verkauft'
+  String get sold => 'Verkauft';
+
+  /// de: 'Gestorben'
+  String get died => 'Gestorben';
+
+  /// de: 'Bestand'
+  String get stock => 'Bestand';
+
+  /// de: 'Einnahmen'
+  String get income => 'Einnahmen';
+
+  /// de: 'Ausgaben'
+  String get expense => 'Ausgaben';
+
+  /// de: 'Saldo'
+  String get balance => 'Saldo';
+}
+
+// Path: dashboard.empty
+class TranslationsDashboardEmptyDe {
+  TranslationsDashboardEmptyDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Noch nichts auszuwerten'
+  String get title => 'Noch nichts auszuwerten';
+
+  /// de: 'Sobald Vögel, Bruten oder Buchungen erfasst sind, siehst du hier, wie sich deine Zucht über die Jahre entwickelt.'
+  String get body => 'Sobald Vögel, Bruten oder Buchungen erfasst sind, siehst du hier, wie sich deine Zucht über die Jahre entwickelt.';
 }
 
 // Path: health.kind

@@ -23,6 +23,7 @@ import 'package:birdbreeder/features/contacts/contact_details_page.dart';
 import 'package:birdbreeder/features/contacts/contact_view_page.dart';
 import 'package:birdbreeder/features/contacts/contacts_page.dart';
 import 'package:birdbreeder/features/csv_import/csv_import_page.dart';
+import 'package:birdbreeder/features/dashboard/dashboard_page.dart';
 import 'package:birdbreeder/features/export/presentation/header/pdf_header_edit_page.dart';
 import 'package:birdbreeder/features/export/presentation/header/pdf_header_list_page.dart';
 import 'package:birdbreeder/features/finances/finances_page.dart';
@@ -126,6 +127,7 @@ class AppRouter extends RootStackRouter {
               path: 'passport-import',
             ),
             AutoRoute(page: TrashRoute.page, path: 'trash'),
+            AutoRoute(page: DashboardRoute.page, path: 'dashboard'),
             AutoRoute(page: CagesTabRoute.page, path: 'resources/cages'),
             AutoRoute(page: ColorsTabRoute.page, path: 'resources/colors'),
             AutoRoute(page: SpeciesTabRoute.page, path: 'resources/species'),

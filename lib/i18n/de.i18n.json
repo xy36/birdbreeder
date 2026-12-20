@@ -1453,6 +1453,7 @@
     "menu": {
         "sections": {
             "main": "Hauptbereiche",
+            "insights": "Auswertung",
             "data": "Stammdaten",
             "settings": "Einstellungen"
         },
@@ -1505,6 +1506,10 @@
         "home": {
             "title": "Heute",
             "description": "Überblick über Bestand und Bruten"
+        },
+        "dashboard": {
+            "title": "Auswertung",
+            "description": "Brut, Bestand und Finanzen über die Jahre"
         },
         "more": {
             "title": "Mehr",
@@ -1919,6 +1924,34 @@
         "empty": {
             "title": "Noch keine Gelege",
             "body": "Sobald Bruten mit Eiern erfasst sind, siehst du hier, wie erfolgreich deine Paare sind."
+        }
+    },
+    "dashboard": {
+        "title": "Auswertung",
+        "open": "Auswertung über die Jahre öffnen",
+        "breeding": "Bruterfolg",
+        "breeding_chart": "Ausgeflogene Junge pro Jahr",
+        "stock": "Bestandsentwicklung",
+        "stock_chart": "Bestand am Jahresende",
+        "stock_note": "Bestand am 31. Dezember; im laufenden Jahr der heutige Stand. Gekaufte Vögel zählen ab dem Kaufdatum, eigene ab dem Schlupf.",
+        "money": "Finanzen",
+        "money_chart": "Saldo pro Jahr",
+        "chart_years": "Diagramm: die letzten {{count}} Jahre",
+        "no_rows": "In diesen Jahren nichts erfasst.",
+        "column": {
+            "year": "Jahr",
+            "bred": "Nachzucht",
+            "bought": "Zukauf",
+            "sold": "Verkauft",
+            "died": "Gestorben",
+            "stock": "Bestand",
+            "income": "Einnahmen",
+            "expense": "Ausgaben",
+            "balance": "Saldo"
+        },
+        "empty": {
+            "title": "Noch nichts auszuwerten",
+            "body": "Sobald Vögel, Bruten oder Buchungen erfasst sind, siehst du hier, wie sich deine Zucht über die Jahre entwickelt."
         }
     },
     "health": {

@@ -107,6 +107,8 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
   @override
   late final _TranslationsStatsNl stats = _TranslationsStatsNl._(_root);
   @override
+  late final _TranslationsDashboardNl dashboard = _TranslationsDashboardNl._(_root);
+  @override
   late final _TranslationsHealthNl health = _TranslationsHealthNl._(_root);
   @override
   late final _TranslationsPassportNl passport = _TranslationsPassportNl._(_root);
@@ -1283,6 +1285,8 @@ class _TranslationsMenuNl extends TranslationsMenuDe {
   @override
   late final _TranslationsMenuHomeNl home = _TranslationsMenuHomeNl._(_root);
   @override
+  late final _TranslationsMenuDashboardNl dashboard = _TranslationsMenuDashboardNl._(_root);
+  @override
   late final _TranslationsMenuMoreNl more = _TranslationsMenuMoreNl._(_root);
   @override
   late final _TranslationsMenuDetailPaneNl detail_pane = _TranslationsMenuDetailPaneNl._(_root);
@@ -1581,6 +1585,44 @@ class _TranslationsStatsNl extends TranslationsStatsDe {
       'Percentages tellen alleen eieren waarvan de uitkomst bekend is. Eieren die nog bebroed worden en jongen in het nest tellen mee zodra duidelijk is hoe het afloopt. Een uitgekomen ei telt als bevrucht en een jong dat in het bestand is opgenomen als uitgevlogen, ook zonder ingevoerde datum.';
   @override
   late final _TranslationsStatsEmptyNl empty = _TranslationsStatsEmptyNl._(_root);
+}
+
+// Path: dashboard
+class _TranslationsDashboardNl extends TranslationsDashboardDe {
+  _TranslationsDashboardNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Analyse';
+  @override
+  String get open => 'Analyse per jaar openen';
+  @override
+  String get breeding => 'Kweeksucces';
+  @override
+  String get breeding_chart => 'Uitgevlogen jongen per jaar';
+  @override
+  String get stock => 'Bestandsontwikkeling';
+  @override
+  String get stock_chart => 'Bestand aan het jaareinde';
+  @override
+  String get stock_note =>
+      'Bestand op 31 december; voor het lopende jaar de stand van vandaag. Gekochte vogels tellen vanaf de aankoop, eigen kweek vanaf het uitkomen.';
+  @override
+  String get money => 'Financiën';
+  @override
+  String get money_chart => 'Saldo per jaar';
+  @override
+  String chart_years({required Object Count}) => 'Grafiek: de laatste ${Count} jaar';
+  @override
+  String get no_rows => 'In deze jaren niets geregistreerd.';
+  @override
+  late final _TranslationsDashboardColumnNl column = _TranslationsDashboardColumnNl._(_root);
+  @override
+  late final _TranslationsDashboardEmptyNl empty = _TranslationsDashboardEmptyNl._(_root);
 }
 
 // Path: health
@@ -3911,6 +3953,8 @@ class _TranslationsMenuSectionsNl extends TranslationsMenuSectionsDe {
   @override
   String get main => 'Hoofdonderdelen';
   @override
+  String get insights => 'Analyse';
+  @override
   String get data => 'Stamgegevens';
   @override
   String get settings => 'Instellingen';
@@ -4096,6 +4140,21 @@ class _TranslationsMenuHomeNl extends TranslationsMenuHomeDe {
   String get title => 'Vandaag';
   @override
   String get description => 'Overzicht van bestand en broedsels';
+}
+
+// Path: menu.dashboard
+class _TranslationsMenuDashboardNl extends TranslationsMenuDashboardDe {
+  _TranslationsMenuDashboardNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Analyse';
+  @override
+  String get description => 'Kweek, bestand en financiën door de jaren heen';
 }
 
 // Path: menu.more
@@ -4800,6 +4859,50 @@ class _TranslationsStatsEmptyNl extends TranslationsStatsEmptyDe {
   String get title => 'Nog geen legsels';
   @override
   String get body => 'Zodra broedsels met eieren zijn vastgelegd, zie je hier hoe succesvol je koppels zijn.';
+}
+
+// Path: dashboard.column
+class _TranslationsDashboardColumnNl extends TranslationsDashboardColumnDe {
+  _TranslationsDashboardColumnNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get year => 'Jaar';
+  @override
+  String get bred => 'Eigen kweek';
+  @override
+  String get bought => 'Gekocht';
+  @override
+  String get sold => 'Verkocht';
+  @override
+  String get died => 'Gestorven';
+  @override
+  String get stock => 'Bestand';
+  @override
+  String get income => 'Inkomsten';
+  @override
+  String get expense => 'Uitgaven';
+  @override
+  String get balance => 'Saldo';
+}
+
+// Path: dashboard.empty
+class _TranslationsDashboardEmptyNl extends TranslationsDashboardEmptyDe {
+  _TranslationsDashboardEmptyNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Nog niets te analyseren';
+  @override
+  String get body => 'Zodra er vogels, broedsels of boekingen zijn vastgelegd, zie je hier hoe je kweek zich door de jaren heen ontwikkelt.';
 }
 
 // Path: health.kind

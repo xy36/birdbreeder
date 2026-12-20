@@ -1453,6 +1453,7 @@
     "menu": {
         "sections": {
             "main": "Main areas",
+            "insights": "Insights",
             "data": "Master data",
             "settings": "Settings"
         },
@@ -1505,6 +1506,10 @@
         "home": {
             "title": "Today",
             "description": "Overview of stock and broods"
+        },
+        "dashboard": {
+            "title": "Insights",
+            "description": "Breeding, stock and finances over the years"
         },
         "more": {
             "title": "More",
@@ -1919,6 +1924,34 @@
         "empty": {
             "title": "No clutches yet",
             "body": "Once broods with eggs are recorded, you can see here how successful your pairs are."
+        }
+    },
+    "dashboard": {
+        "title": "Insights",
+        "open": "Open insights over the years",
+        "breeding": "Breeding success",
+        "breeding_chart": "Young fledged per year",
+        "stock": "Stock development",
+        "stock_chart": "Stock at year end",
+        "stock_note": "Stock on 31 December; for the running year, as of today. Bought birds count from their purchase date, bred ones from hatching.",
+        "money": "Finances",
+        "money_chart": "Balance per year",
+        "chart_years": "Chart: the last {{count}} years",
+        "no_rows": "Nothing recorded in these years.",
+        "column": {
+            "year": "Year",
+            "bred": "Bred",
+            "bought": "Bought",
+            "sold": "Sold",
+            "died": "Died",
+            "stock": "Stock",
+            "income": "Income",
+            "expense": "Expenses",
+            "balance": "Balance"
+        },
+        "empty": {
+            "title": "Nothing to evaluate yet",
+            "body": "Once birds, broods or bookings are recorded, you will see here how your breeding develops over the years."
         }
     },
     "health": {

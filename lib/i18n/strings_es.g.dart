@@ -107,6 +107,8 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
   @override
   late final _TranslationsStatsEs stats = _TranslationsStatsEs._(_root);
   @override
+  late final _TranslationsDashboardEs dashboard = _TranslationsDashboardEs._(_root);
+  @override
   late final _TranslationsHealthEs health = _TranslationsHealthEs._(_root);
   @override
   late final _TranslationsPassportEs passport = _TranslationsPassportEs._(_root);
@@ -1283,6 +1285,8 @@ class _TranslationsMenuEs extends TranslationsMenuDe {
   @override
   late final _TranslationsMenuHomeEs home = _TranslationsMenuHomeEs._(_root);
   @override
+  late final _TranslationsMenuDashboardEs dashboard = _TranslationsMenuDashboardEs._(_root);
+  @override
   late final _TranslationsMenuMoreEs more = _TranslationsMenuMoreEs._(_root);
   @override
   late final _TranslationsMenuDetailPaneEs detail_pane = _TranslationsMenuDetailPaneEs._(_root);
@@ -1581,6 +1585,44 @@ class _TranslationsStatsEs extends TranslationsStatsDe {
       'Las tasas solo cuentan huevos cuyo resultado se conoce. Los huevos aún en incubación y los pollos aún en el nido cuentan cuando se sabe cómo terminan. Un huevo eclosionado cuenta como fértil y un pollo pasado al plantel como volantón, aunque no se haya anotado la fecha.';
   @override
   late final _TranslationsStatsEmptyEs empty = _TranslationsStatsEmptyEs._(_root);
+}
+
+// Path: dashboard
+class _TranslationsDashboardEs extends TranslationsDashboardDe {
+  _TranslationsDashboardEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Análisis';
+  @override
+  String get open => 'Abrir el análisis por años';
+  @override
+  String get breeding => 'Éxito de cría';
+  @override
+  String get breeding_chart => 'Crías volantonas por año';
+  @override
+  String get stock => 'Evolución de la población';
+  @override
+  String get stock_chart => 'Población a fin de año';
+  @override
+  String get stock_note =>
+      'Población a 31 de diciembre; en el año en curso, la de hoy. Las aves compradas cuentan desde la compra, las propias desde la eclosión.';
+  @override
+  String get money => 'Finanzas';
+  @override
+  String get money_chart => 'Saldo por año';
+  @override
+  String chart_years({required Object Count}) => 'Gráfico: los últimos ${Count} años';
+  @override
+  String get no_rows => 'Nada registrado en estos años.';
+  @override
+  late final _TranslationsDashboardColumnEs column = _TranslationsDashboardColumnEs._(_root);
+  @override
+  late final _TranslationsDashboardEmptyEs empty = _TranslationsDashboardEmptyEs._(_root);
 }
 
 // Path: health
@@ -3909,6 +3951,8 @@ class _TranslationsMenuSectionsEs extends TranslationsMenuSectionsDe {
   @override
   String get main => 'Secciones principales';
   @override
+  String get insights => 'Análisis';
+  @override
   String get data => 'Datos maestros';
   @override
   String get settings => 'Ajustes';
@@ -4094,6 +4138,21 @@ class _TranslationsMenuHomeEs extends TranslationsMenuHomeDe {
   String get title => 'Hoy';
   @override
   String get description => 'Resumen de aves y nidadas';
+}
+
+// Path: menu.dashboard
+class _TranslationsMenuDashboardEs extends TranslationsMenuDashboardDe {
+  _TranslationsMenuDashboardEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Análisis';
+  @override
+  String get description => 'Cría, población y finanzas a lo largo de los años';
 }
 
 // Path: menu.more
@@ -4800,6 +4859,50 @@ class _TranslationsStatsEmptyEs extends TranslationsStatsEmptyDe {
   String get title => 'Aún no hay puestas';
   @override
   String get body => 'En cuanto registres crías con huevos, verás aquí el éxito de tus parejas.';
+}
+
+// Path: dashboard.column
+class _TranslationsDashboardColumnEs extends TranslationsDashboardColumnDe {
+  _TranslationsDashboardColumnEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get year => 'Año';
+  @override
+  String get bred => 'Cría propia';
+  @override
+  String get bought => 'Compradas';
+  @override
+  String get sold => 'Vendidas';
+  @override
+  String get died => 'Muertas';
+  @override
+  String get stock => 'Población';
+  @override
+  String get income => 'Ingresos';
+  @override
+  String get expense => 'Gastos';
+  @override
+  String get balance => 'Saldo';
+}
+
+// Path: dashboard.empty
+class _TranslationsDashboardEmptyEs extends TranslationsDashboardEmptyDe {
+  _TranslationsDashboardEmptyEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Aún no hay nada que analizar';
+  @override
+  String get body => 'En cuanto registres aves, nidadas o movimientos, verás aquí cómo evoluciona tu cría a lo largo de los años.';
 }
 
 // Path: health.kind

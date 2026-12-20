@@ -16,6 +16,7 @@ enum MenuPage {
   csvImport(),
   passportImport(),
   trash(),
+  dashboard(),
   account(),
   more();
 
@@ -52,6 +53,7 @@ enum MenuPage {
         MenuPage.csvImport => AppIcons.menuCsvImport,
         MenuPage.passportImport => AppIcons.menuPassportImport,
         MenuPage.trash => AppIcons.menuTrash,
+        MenuPage.dashboard => AppIcons.menuDashboard,
         MenuPage.account => AppIcons.menuAccount,
         MenuPage.more => AppIcons.menuMore,
       };
@@ -80,6 +82,7 @@ enum MenuPage {
       MenuPage.csvImport => context.tr.menu.csv_import.title,
       MenuPage.passportImport => context.tr.menu.passport_import.title,
       MenuPage.trash => context.tr.menu.trash.title,
+      MenuPage.dashboard => context.tr.menu.dashboard.title,
       MenuPage.account => context.tr.menu.account.title,
       MenuPage.more => context.tr.menu.more.title,
     };
@@ -107,6 +110,7 @@ enum MenuPage {
       MenuPage.csvImport => context.tr.menu.csv_import.description,
       MenuPage.passportImport => context.tr.menu.passport_import.description,
       MenuPage.trash => context.tr.menu.trash.description,
+      MenuPage.dashboard => context.tr.menu.dashboard.description,
       MenuPage.account => context.tr.menu.account.description,
       MenuPage.more => context.tr.menu.more.description,
     };
@@ -128,6 +132,7 @@ enum MenuPage {
       MenuPage.csvImport => const CsvImportRoute(),
       MenuPage.passportImport => PassportImportRoute(),
       MenuPage.trash => const TrashRoute(),
+      MenuPage.dashboard => const DashboardRoute(),
       MenuPage.more => const MoreRoute(),
     };
   }

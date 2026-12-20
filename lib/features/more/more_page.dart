@@ -73,6 +73,12 @@ class MoreMenu extends StatelessWidget {
         ),
         const SizedBox(height: 20),
         _Section(
+          icon: AppIcons.menuDashboard,
+          label: sections.insights,
+          selected: selected,
+          pages: const [MenuPage.dashboard],
+        ),
+        _Section(
           icon: AppIcons.storage,
           label: sections.data,
           selected: selected,

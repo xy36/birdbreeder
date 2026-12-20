@@ -100,6 +100,7 @@ class MasterDetailFrame extends StatelessWidget {
         CategoriesTabRoute.name,
         PassportImportRoute.name,
         TrashRoute.name,
+        DashboardRoute.name,
         AccountRoute.name,
       },
       navigator: navigator,

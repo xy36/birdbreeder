@@ -1453,6 +1453,7 @@
     "menu": {
         "sections": {
             "main": "Sezioni principali",
+            "insights": "Analisi",
             "data": "Dati anagrafici",
             "settings": "Impostazioni"
         },
@@ -1505,6 +1506,10 @@
         "home": {
             "title": "Oggi",
             "description": "Panoramica di soggetti e covate"
+        },
+        "dashboard": {
+            "title": "Analisi",
+            "description": "Allevamento, effettivo e finanze negli anni"
         },
         "more": {
             "title": "Altro",
@@ -1919,6 +1924,34 @@
         "empty": {
             "title": "Ancora nessuna covata",
             "body": "Appena registri covate con uova, qui vedi il successo delle tue coppie."
+        }
+    },
+    "dashboard": {
+        "title": "Analisi",
+        "open": "Apri l'analisi per anno",
+        "breeding": "Successo riproduttivo",
+        "breeding_chart": "Giovani involati per anno",
+        "stock": "Andamento dell'effettivo",
+        "stock_chart": "Effettivo a fine anno",
+        "stock_note": "Effettivo al 31 dicembre; per l'anno in corso, quello di oggi. Gli uccelli acquistati contano dalla data d'acquisto, quelli allevati dalla schiusa.",
+        "money": "Finanze",
+        "money_chart": "Saldo per anno",
+        "chart_years": "Grafico: gli ultimi {{count}} anni",
+        "no_rows": "Nulla registrato in questi anni.",
+        "column": {
+            "year": "Anno",
+            "bred": "Allevati",
+            "bought": "Acquistati",
+            "sold": "Venduti",
+            "died": "Morti",
+            "stock": "Effettivo",
+            "income": "Entrate",
+            "expense": "Uscite",
+            "balance": "Saldo"
+        },
+        "empty": {
+            "title": "Ancora nulla da analizzare",
+            "body": "Appena registri uccelli, covate o movimenti, qui vedrai come si sviluppa il tuo allevamento negli anni."
         }
     },
     "health": {
