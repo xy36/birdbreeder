@@ -337,6 +337,7 @@
             "bestands_shared": "Affiché : un cheptel partagé",
             "switch_first_title": "Revenez d'abord à votre cheptel",
             "switch_first_body": "Vous consultez un cheptel partagé. Revenez à votre propre cheptel avant de vous déconnecter.",
+            "switch_first_delete_body": "Vous consultez un cheptel partagé. Revenez à votre propre cheptel avant de supprimer votre compte.",
             "switch_first_action": "Vers mon cheptel"
         },
         "browser_data": {

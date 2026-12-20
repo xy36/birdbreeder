@@ -2653,6 +2653,9 @@ class _TranslationsAccountOnlineEn extends TranslationsAccountOnlineDe {
   String get switch_first_body =>
       'You are looking at a shared stock. Switch to your own stock before you sign out.';
   @override
+  String get switch_first_delete_body =>
+      'You are looking at a shared stock. Switch to your own stock before you delete your account.';
+  @override
   String get switch_first_action => 'To my own stock';
 }
 

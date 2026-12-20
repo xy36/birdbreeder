@@ -337,6 +337,7 @@
             "bestands_shared": "Angezeigt: ein gemeinsamer Bestand",
             "switch_first_title": "Zuerst zum eigenen Bestand wechseln",
             "switch_first_body": "Du siehst gerade einen gemeinsamen Bestand. Wechsle zu deinem eigenen Bestand, bevor du dich abmeldest.",
+            "switch_first_delete_body": "Du siehst gerade einen gemeinsamen Bestand. Wechsle zu deinem eigenen Bestand, bevor du dein Konto löschst.",
             "switch_first_action": "Zum eigenen Bestand"
         },
         "browser_data": {

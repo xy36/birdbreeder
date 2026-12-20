@@ -67,4 +67,34 @@ void main() {
     expect(SyncLink(prefs, sharedBestand: 'ws-1').linkedUser, 'me-too');
     expect(SyncLink(prefs, sharedBestand: 'ws-2').linkedUser, isNull);
   });
+
+  test('lists the shared Bestände on this device, not forgotten ones',
+      () async {
+    final active = ActiveBestand(prefs);
+    await SyncLink(prefs, sharedBestand: 'ws-1').setLinkedUser('u');
+    await SyncLink(prefs, sharedBestand: 'ws-2').setLinkedUser('u');
+    await SyncLink(prefs).setLinkedUser('u');
+    await active.select('ws-3');
+    expect(active.sharedOnDevice, {'ws-1', 'ws-2', 'ws-3'});
+
+    await active.forget('ws-2');
+    expect(active.sharedOnDevice, {'ws-1', 'ws-3'});
+  });
+
+  test('signing out forgets and unlinks every shared Bestand', () async {
+    final active = ActiveBestand(prefs);
+    await SyncLink(prefs, sharedBestand: 'ws-1').setLinkedUser('u');
+    await SyncLink(prefs).setLinkedUser('u');
+    await active.select('ws-2');
+
+    await active.forgetAllShared();
+
+    expect(active.sharedOnDevice, isEmpty);
+    expect(active.isShared, isFalse);
+    expect(SyncLink(prefs, sharedBestand: 'ws-1').linkedUser, isNull);
+    expect(SyncLink(prefs).linkedUser, 'u', reason: 'the own link stays');
+    final deleted = <String>[];
+    await active.deleteForgotten((name) async => deleted.add(name));
+    expect(deleted, unorderedEquals(['birdbreeder-ws-1', 'birdbreeder-ws-2']));
+  });
 }

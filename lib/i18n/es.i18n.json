@@ -337,6 +337,7 @@
             "bestands_shared": "Mostrado: un plantel compartido",
             "switch_first_title": "Cambia primero a tu plantel",
             "switch_first_body": "Estás viendo un plantel compartido. Cambia a tu propio plantel antes de cerrar sesión.",
+            "switch_first_delete_body": "Estás viendo un plantel compartido. Cambia a tu propio plantel antes de eliminar tu cuenta.",
             "switch_first_action": "A mi plantel"
         },
         "browser_data": {

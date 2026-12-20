@@ -2662,6 +2662,9 @@ class _TranslationsAccountOnlineIt extends TranslationsAccountOnlineDe {
   String get switch_first_body =>
       'Stai guardando un allevamento condiviso. Passa al tuo allevamento prima di uscire.';
   @override
+  String get switch_first_delete_body =>
+      'Stai guardando un allevamento condiviso. Passa al tuo allevamento prima di eliminare il tuo account.';
+  @override
   String get switch_first_action => 'Al mio allevamento';
 }
 

@@ -337,6 +337,7 @@
             "bestands_shared": "Mostrato: un allevamento condiviso",
             "switch_first_title": "Passa prima al tuo allevamento",
             "switch_first_body": "Stai guardando un allevamento condiviso. Passa al tuo allevamento prima di uscire.",
+            "switch_first_delete_body": "Stai guardando un allevamento condiviso. Passa al tuo allevamento prima di eliminare il tuo account.",
             "switch_first_action": "Al mio allevamento"
         },
         "browser_data": {

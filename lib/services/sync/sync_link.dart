@@ -12,7 +12,10 @@ class SyncLink {
   SyncLink(this.prefs, {String? sharedBestand})
       : _userKey = sharedBestand == null
             ? 'sync_linked_user'
-            : 'sync_linked_user:$sharedBestand';
+            : '$sharedUserKeyPrefix$sharedBestand';
+
+  /// The start of the preference key that links a shared Bestand.
+  static const sharedUserKeyPrefix = 'sync_linked_user:';
 
   /// The device's preferences.
   final SharedPreferences prefs;

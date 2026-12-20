@@ -2991,6 +2991,10 @@ class TranslationsAccountOnlineDe {
   String get switch_first_body =>
       'Du siehst gerade einen gemeinsamen Bestand. Wechsle zu deinem eigenen Bestand, bevor du dich abmeldest.';
 
+  /// de: 'Du siehst gerade einen gemeinsamen Bestand. Wechsle zu deinem eigenen Bestand, bevor du dein Konto löschst.'
+  String get switch_first_delete_body =>
+      'Du siehst gerade einen gemeinsamen Bestand. Wechsle zu deinem eigenen Bestand, bevor du dein Konto löschst.';
+
   /// de: 'Zum eigenen Bestand'
   String get switch_first_action => 'Zum eigenen Bestand';
 }
