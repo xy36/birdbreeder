@@ -142,3 +142,14 @@ Jedes Paket kommt erst in der Phase dazu, die es braucht.
     Kontingent-Berechnung, Zustandsautomat des Syncs.
   - Widget-Tests für Paywall, Sync-Karte und Import-Vorschau.
   - Integrationstest gegen die lokale Supabase-Instanz für Übergabe und Sync.
+
+## Gemeinsame Bestände (#133, B-89 bis B-92)
+
+- **Eine Datenbank je Bestand.** Der eigene Bestand bleibt in `birdbreeder`, ein gemeinsamer liegt in `birdbreeder-<id>`. `ActiveBestand` merkt sich in den Einstellungen, welcher angezeigt wird. Ein Wechsel startet die App neu.
+- **Beitreten.** Mit dem Einladungscode tritt das Konto auf dem Server bei. `SharedBestandLoader` lädt den Bestand dann in seine eigene Datenbank, noch bevor die App wechselt. So startet sie nie auf einem leeren Bestand.
+- **Verknüpfung je Bestand.** `SyncLink` speichert sie unter einem eigenen Schlüssel. Sync, Fotos und Abo-Anzeige folgen dem angezeigten Bestand; es gilt das Abo des Inhabers.
+- **Gehört zum eigenen Bestand:**
+  - Übergaben, Kontakt-Code und Kontakt-Verknüpfungen. Sie sind in einem gemeinsamen Bestand ausgeblendet, und angenommene Übergaben werden dort nicht eingespielt.
+  - Backups: Sie sichern immer den eigenen Bestand, und eine Wiederherstellung zeigt danach den eigenen an.
+  - Abmelden: Vorher wechselt die App zum eigenen Bestand.
+- **Ende der Mitgliedschaft.** Verlässt man einen Bestand oder wird entfernt, vergisst das Gerät ihn. Seine Datenbank wird beim nächsten Start gelöscht.

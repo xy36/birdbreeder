@@ -7,14 +7,18 @@ import 'package:uuid/uuid.dart';
 /// Bestand downloaded (package 4.2). Until then the device keeps its data to
 /// itself, even while an account is signed in.
 class SyncLink {
-  /// Creates the store on [prefs].
-  SyncLink(this.prefs);
+  /// Creates the store on [prefs]; [sharedBestand] names the shared Bestand
+  /// whose link it keeps, `null` for the own one (B-91).
+  SyncLink(this.prefs, {String? sharedBestand})
+      : _userKey = sharedBestand == null
+            ? 'sync_linked_user'
+            : 'sync_linked_user:$sharedBestand';
 
   /// The device's preferences.
   final SharedPreferences prefs;
 
   static const _deviceKey = 'sync_device_id';
-  static const _userKey = 'sync_linked_user';
+  final String _userKey;
 
   /// The id this device signs its changes with; created on first use.
   String deviceId() {

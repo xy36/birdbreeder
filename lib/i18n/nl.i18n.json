@@ -331,7 +331,13 @@
                 }
             },
             "contact_code": "Mijn contactcode",
-            "contact_code_subtitle": "Zodat andere kwekers je vogels direct kunnen overdragen"
+            "contact_code_subtitle": "Zodat andere kwekers je vogels direct kunnen overdragen",
+            "bestands": "Gedeelde bestanden",
+            "bestands_own": "Getoond: je eigen bestand",
+            "bestands_shared": "Getoond: een gedeeld bestand",
+            "switch_first_title": "Eerst naar je eigen bestand",
+            "switch_first_body": "Je bekijkt een gedeeld bestand. Wissel naar je eigen bestand voordat je uitlogt.",
+            "switch_first_action": "Naar mijn bestand"
         },
         "browser_data": {
             "section": "Deze browser",
@@ -2221,5 +2227,50 @@
         "yielded_title": "Geopend in een ander tabblad",
         "yielded_body": "BirdBreeder wordt nu in een ander tabblad gebruikt. Hier is de app gepauzeerd.",
         "use_here": "Hier gebruiken"
+    },
+    "bestands": {
+        "title": "Gedeelde bestanden",
+        "intro": "Deel je bestand met familie of kweekvrienden. Elk bestand heeft zijn eigen gegevens; je wisselt ertussen en je eigen bestand blijft ongewijzigd.",
+        "own": "Mijn bestand",
+        "of_owner": "Bestand van {{name}}",
+        "someone": "Onbekend",
+        "shown": "getoond",
+        "open": "Openen",
+        "join": "Deelnemen met code",
+        "join_body": "Voer de uitnodigingscode in die je van de eigenaar hebt gekregen.",
+        "join_action": "Deelnemen",
+        "code_label": "Uitnodigingscode",
+        "leave": "Verlaten",
+        "leave_title": "Dit bestand verlaten?",
+        "leave_body": "De gegevens van dit bestand worden van dit apparaat verwijderd. De eigenaar houdt ze en kan je opnieuw uitnodigen.",
+        "left": "Je hebt het bestand verlaten.",
+        "members_title": "Leden van mijn bestand",
+        "sync_first": "Zet eerst synchronisatie aan, zodat je bestand op de server staat. Daarna kun je anderen uitnodigen.",
+        "sync_first_shared": "Wissel naar je eigen bestand en zet daar synchronisatie aan. Daarna kun je anderen uitnodigen.",
+        "role_owner": "Eigenaar",
+        "role_member": "Lid",
+        "you": "jij",
+        "remove": "Verwijderen",
+        "remove_title": "{{name}} verwijderen?",
+        "remove_body": "Het lid ziet je bestand daarna niet meer. Je kunt het later opnieuw uitnodigen.",
+        "removed": "Lid verwijderd.",
+        "invite": "Uitnodigingscode maken",
+        "invite_hint": "Geef deze code aan de persoon die mee moet doen. Hij werkt tot {{date}} en maar één keer.",
+        "copy": "Kopiëren",
+        "copied": "Code gekopieerd.",
+        "revoke": "Intrekken",
+        "errors": {
+            "unknown_code": "Deze code bestaat niet.",
+            "not_open": "De code is al gebruikt of verlopen.",
+            "own": "Dit is een code voor je eigen bestand.",
+            "not_owner": "Alleen de eigenaar mag dit.",
+            "rate_limited": "Te veel pogingen. Wacht even.",
+            "network": "Geen verbinding met de server.",
+            "unknown": "Dat is niet gelukt. Probeer het opnieuw."
+        },
+        "members_count": {
+            "one": "1 lid",
+            "other": "{{count}} leden"
+        }
     }
 }

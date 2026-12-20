@@ -1094,6 +1094,22 @@ class PedigreeRouteArgs {
 }
 
 /// generated route for
+/// [SharedBestandsPage]
+class SharedBestandsRoute extends PageRouteInfo<void> {
+  const SharedBestandsRoute({List<PageRouteInfo>? children})
+      : super(SharedBestandsRoute.name, initialChildren: children);
+
+  static const String name = 'SharedBestandsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const SharedBestandsPage();
+    },
+  );
+}
+
+/// generated route for
 /// [SpeciesDetailPage]
 class SpeciesDetailRoute extends PageRouteInfo<SpeciesDetailRouteArgs> {
   SpeciesDetailRoute({

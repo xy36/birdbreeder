@@ -1,3 +1,5 @@
+import 'dart:async';
+
 // ──────────────────────────────────────────
 // Local mode (Drift/SQLite)
 // ──────────────────────────────────────────
@@ -30,18 +32,24 @@ import 'package:birdbreeder/services/authentication/i_authentication_service.dar
 import 'package:birdbreeder/services/authentication/local_authentication_service.dart';
 import 'package:birdbreeder/services/database/app_database.dart' as local_db;
 import 'package:birdbreeder/services/injection.dart';
+import 'package:birdbreeder/services/platform/database/database_connection.dart';
 import 'package:birdbreeder/services/sync/sync_tracker.dart';
 import 'package:birdbreeder/services/trash/trash_service.dart';
+import 'package:birdbreeder/services/workspace/active_bestand.dart';
 import 'package:birdbreeder/services/workspace/workspace_service.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
 import 'package:birdbreeder/shared/repositories/local_resource_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void registerLocal() {
-  final db = local_db.AppDatabase();
+  final active = ActiveBestand(s1<SharedPreferences>());
+  final db = local_db.AppDatabase(active.databaseName);
+  unawaited(active.deleteForgotten(deleteDatabaseNamed));
   final workspace = WorkspaceService(db);
   final tracker = SyncTracker(db);
   s1
+    ..registerSingleton(active)
     ..registerSingleton(db)
     ..registerSingleton(workspace)
     ..registerSingleton(tracker, dispose: (t) => t.dispose())

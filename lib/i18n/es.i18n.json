@@ -331,7 +331,13 @@
                 }
             },
             "contact_code": "Mi código de contacto",
-            "contact_code_subtitle": "Para que otros criadores te entreguen aves directamente"
+            "contact_code_subtitle": "Para que otros criadores te entreguen aves directamente",
+            "bestands": "Plantel compartido",
+            "bestands_own": "Mostrado: tu propio plantel",
+            "bestands_shared": "Mostrado: un plantel compartido",
+            "switch_first_title": "Cambia primero a tu plantel",
+            "switch_first_body": "Estás viendo un plantel compartido. Cambia a tu propio plantel antes de cerrar sesión.",
+            "switch_first_action": "A mi plantel"
         },
         "browser_data": {
             "section": "Este navegador",
@@ -2221,5 +2227,50 @@
         "yielded_title": "Abierto en otra pestaña",
         "yielded_body": "BirdBreeder se está usando ahora en otra pestaña. Aquí la app está en pausa.",
         "use_here": "Usar aquí"
+    },
+    "bestands": {
+        "title": "Plantel compartido",
+        "intro": "Comparte tu plantel con familia o amigos criadores. Cada plantel tiene sus propios datos; cambias entre ellos y el tuyo no se modifica.",
+        "own": "Mi plantel",
+        "of_owner": "Plantel de {{name}}",
+        "someone": "Desconocido",
+        "shown": "mostrado",
+        "open": "Abrir",
+        "join": "Unirse con código",
+        "join_body": "Introduce el código de invitación que te dio el propietario.",
+        "join_action": "Unirse",
+        "code_label": "Código de invitación",
+        "leave": "Salir",
+        "leave_title": "¿Salir de este plantel?",
+        "leave_body": "Los datos de este plantel se eliminan de este dispositivo. El propietario los conserva y puede invitarte de nuevo.",
+        "left": "Has salido del plantel.",
+        "members_title": "Miembros de mi plantel",
+        "sync_first": "Activa primero la sincronización para que tu plantel esté en el servidor. Después podrás invitar a otros.",
+        "sync_first_shared": "Cambia a tu propio plantel y activa allí la sincronización. Después podrás invitar a otros.",
+        "role_owner": "Propietario",
+        "role_member": "Miembro",
+        "you": "tú",
+        "remove": "Quitar",
+        "remove_title": "¿Quitar a {{name}}?",
+        "remove_body": "El miembro dejará de ver tu plantel. Puedes invitarlo de nuevo más tarde.",
+        "removed": "Miembro quitado.",
+        "invite": "Crear código de invitación",
+        "invite_hint": "Da este código a la persona que debe unirse. Vale hasta el {{date}} y solo una vez.",
+        "copy": "Copiar",
+        "copied": "Código copiado.",
+        "revoke": "Retirar",
+        "errors": {
+            "unknown_code": "Este código no existe.",
+            "not_open": "El código ya se usó o ha caducado.",
+            "own": "Este código es de tu propio plantel.",
+            "not_owner": "Solo el propietario puede hacerlo.",
+            "rate_limited": "Demasiados intentos. Espera un momento.",
+            "network": "Sin conexión con el servidor.",
+            "unknown": "No ha funcionado. Inténtalo de nuevo."
+        },
+        "members_count": {
+            "one": "1 miembro",
+            "other": "{{count}} miembros"
+        }
     }
 }

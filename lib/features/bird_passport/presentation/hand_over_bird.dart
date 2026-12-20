@@ -21,12 +21,14 @@ import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/platform/files/shareable_file.dart';
 import 'package:birdbreeder/services/transfer/transfer_reconciler.dart';
 import 'package:birdbreeder/services/transfer/transfer_service.dart';
+import 'package:birdbreeder/services/workspace/active_bestand.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/cubits/currency_cubit/currency_cubit.dart';
 
-/// Whether this device can hand over by link: a server and a signed-in
-/// account.
+/// Whether this device can hand over by link: a server, a signed-in
+/// account and the own Bestand shown; transfers belong to the own Bestand.
 bool get canHandOverByLink =>
+    !(s1.isRegistered<ActiveBestand>() && s1<ActiveBestand>().isShared) &&
     s1.isRegistered<TransferService>() &&
     s1.isRegistered<AccountService>() &&
     s1<AccountService>().current != null;

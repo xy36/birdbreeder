@@ -146,6 +146,9 @@ class TranslationsIt extends Translations
       _TranslationsWebUpdateIt._(_root);
   @override
   late final _TranslationsWebTabsIt web_tabs = _TranslationsWebTabsIt._(_root);
+  @override
+  late final _TranslationsBestandsIt bestands =
+      _TranslationsBestandsIt._(_root);
 }
 
 // Path: app
@@ -2039,6 +2042,94 @@ class _TranslationsWebTabsIt extends TranslationsWebTabsDe {
   String get use_here => 'Usa qui';
 }
 
+// Path: bestands
+class _TranslationsBestandsIt extends TranslationsBestandsDe {
+  _TranslationsBestandsIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Allevamenti condivisi';
+  @override
+  String get intro =>
+      'Condividi il tuo allevamento con familiari o amici allevatori. Ogni allevamento ha i propri dati; passi dall\'uno all\'altro e il tuo resta invariato.';
+  @override
+  String get own => 'Il mio allevamento';
+  @override
+  String of_owner({required Object Name}) => 'Allevamento di ${Name}';
+  @override
+  String get someone => 'Sconosciuto';
+  @override
+  String get shown => 'mostrato';
+  @override
+  String get open => 'Apri';
+  @override
+  String get join => 'Unisciti con un codice';
+  @override
+  String get join_body =>
+      'Inserisci il codice di invito ricevuto dal proprietario.';
+  @override
+  String get join_action => 'Unisciti';
+  @override
+  String get code_label => 'Codice di invito';
+  @override
+  String get leave => 'Esci';
+  @override
+  String get leave_title => 'Uscire da questo allevamento?';
+  @override
+  String get leave_body =>
+      'I dati di questo allevamento vengono rimossi da questo dispositivo. Il proprietario li conserva e può invitarti di nuovo.';
+  @override
+  String get left => 'Sei uscito dall\'allevamento.';
+  @override
+  String get members_title => 'Membri del mio allevamento';
+  @override
+  String get sync_first =>
+      'Attiva prima la sincronizzazione, così il tuo allevamento sarà sul server. Poi potrai invitare altri.';
+  @override
+  String get sync_first_shared =>
+      'Passa al tuo allevamento e attiva lì la sincronizzazione. Poi potrai invitare altri.';
+  @override
+  String get role_owner => 'Proprietario';
+  @override
+  String get role_member => 'Membro';
+  @override
+  String get you => 'tu';
+  @override
+  String get remove => 'Rimuovi';
+  @override
+  String remove_title({required Object Name}) => 'Rimuovere ${Name}?';
+  @override
+  String get remove_body =>
+      'Il membro non vedrà più il tuo allevamento. Potrai invitarlo di nuovo più tardi.';
+  @override
+  String get removed => 'Membro rimosso.';
+  @override
+  String get invite => 'Crea codice di invito';
+  @override
+  String invite_hint({required Object Date}) =>
+      'Dai questo codice alla persona che deve unirsi. Vale fino al ${Date} e una sola volta.';
+  @override
+  String get copy => 'Copia';
+  @override
+  String get copied => 'Codice copiato.';
+  @override
+  String get revoke => 'Ritira';
+  @override
+  late final _TranslationsBestandsErrorsIt errors =
+      _TranslationsBestandsErrorsIt._(_root);
+  @override
+  String members_count({required num n, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(
+        n,
+        one: '1 membro',
+        other: '${Count} membri',
+      );
+}
+
 // Path: finances.categories
 class _TranslationsFinancesCategoriesIt
     extends TranslationsFinancesCategoriesDe {
@@ -2559,6 +2650,19 @@ class _TranslationsAccountOnlineIt extends TranslationsAccountOnlineDe {
   @override
   String get contact_code_subtitle =>
       'Così altri allevatori possono consegnarti uccelli direttamente';
+  @override
+  String get bestands => 'Allevamenti condivisi';
+  @override
+  String get bestands_own => 'Mostrato: il tuo allevamento';
+  @override
+  String get bestands_shared => 'Mostrato: un allevamento condiviso';
+  @override
+  String get switch_first_title => 'Passa prima al tuo allevamento';
+  @override
+  String get switch_first_body =>
+      'Stai guardando un allevamento condiviso. Passa al tuo allevamento prima di uscire.';
+  @override
+  String get switch_first_action => 'Al mio allevamento';
 }
 
 // Path: account.browser_data
@@ -5847,6 +5951,31 @@ class _TranslationsTransferLinkIt extends TranslationsTransferLinkDe {
   @override
   String get no_account =>
       'I trasferimenti tramite codice richiedono un account online. Scarica l’uccello come file dalla pagina del trasferimento.';
+}
+
+// Path: bestands.errors
+class _TranslationsBestandsErrorsIt extends TranslationsBestandsErrorsDe {
+  _TranslationsBestandsErrorsIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get unknown_code => 'Questo codice non esiste.';
+  @override
+  String get not_open => 'Il codice è già stato usato o è scaduto.';
+  @override
+  String get own => 'Questo codice è per il tuo allevamento.';
+  @override
+  String get not_owner => 'Solo il proprietario può farlo.';
+  @override
+  String get rate_limited => 'Troppi tentativi. Attendi un momento.';
+  @override
+  String get network => 'Nessuna connessione al server.';
+  @override
+  String get unknown => 'Non ha funzionato. Riprova.';
 }
 
 // Path: finances.categories.filters

@@ -344,7 +344,9 @@ class Workspaces extends Table {
   ],
 )
 class AppDatabase extends _$AppDatabase {
-  AppDatabase() : super(openDatabaseConnection());
+  /// Opens the database [name]; every Bestand has one of its own (B-91).
+  AppDatabase([String name = 'birdbreeder'])
+      : super(openDatabaseConnection(name));
 
   /// Connects to an explicit executor. Used by migration tests.
   AppDatabase.forTesting(super.e);

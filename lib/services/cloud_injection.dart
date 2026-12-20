@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:developer' as developer;
 
+import 'package:birdbreeder/features/backup/restore_and_restart.dart';
 import 'package:birdbreeder/features/sync/duplicates_cubit.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/contact/entity/contact.dart';
@@ -29,6 +30,10 @@ import 'package:birdbreeder/services/transfer/supabase_transfer_service.dart';
 import 'package:birdbreeder/services/transfer/transfer_auto_reconcile.dart';
 import 'package:birdbreeder/services/transfer/transfer_reconciler.dart';
 import 'package:birdbreeder/services/transfer/transfer_service.dart';
+import 'package:birdbreeder/services/workspace/active_bestand.dart';
+import 'package:birdbreeder/services/workspace/shared_bestand_loader.dart';
+import 'package:birdbreeder/services/workspace/shared_bestand_service.dart';
+import 'package:birdbreeder/services/workspace/supabase_shared_bestand_service.dart';
 import 'package:birdbreeder/services/workspace/workspace_service.dart';
 import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
 import 'package:flutter/foundation.dart';
@@ -83,15 +88,17 @@ Future<void> registerCloud(
         ),
       )
       ..registerSingleton<TransferAutoReconcile>(
-        TransferAutoReconcile(
-          account: locator<AccountService>(),
-          reconciler: locator<TransferReconciler>(),
-        )..start(),
+        _autoReconcile(locator),
         // A backup restore resets the locator; the old trigger must stop
         // before it writes into the replaced database.
         dispose: (trigger) => trigger.dispose(),
       )
-      ..registerSingleton(SyncLink(locator<SharedPreferences>()))
+      ..registerSingleton(
+        SyncLink(
+          locator<SharedPreferences>(),
+          sharedBestand: locator<ActiveBestand>().sharedId,
+        ),
+      )
       ..registerSingleton(ImageSyncHub())
       ..registerSingleton(
         SyncCleanup(
@@ -121,21 +128,47 @@ Future<void> registerCloud(
             await _syncPhotos(locator, client, engine);
           },
           reload: (userId) => locator<SyncLinker>().reload(userId),
-          onGone: () => locator<SyncLinker>().detach(),
+          onGone: () => _leaveGone(locator),
         ),
         // Stops before a backup restore replaces the database it writes to.
         dispose: (sync) => sync.close(),
       )
       ..registerSingleton(
-        PlanUsageCubit(() => _planUsage(client)),
+        PlanUsageCubit(
+          () => _planUsage(client, locator<ActiveBestand>().sharedId),
+        ),
         dispose: (usage) => usage.close(),
+      );
+    locator
+      ..registerSingleton<SharedBestandService>(
+        SupabaseSharedBestandService(client),
+      )
+      ..registerSingleton(
+        SharedBestandLoader(
+          prefs: locator<SharedPreferences>(),
+          linkerFor: (database, workspace, link, id) => SyncLinker(
+            database: database,
+            workspace: workspace,
+            link: link,
+            server: SupabaseSyncServerInfo(client, sharedBestand: id),
+            engineFor: (workspaceId) => SyncEngine(
+              db: database,
+              transport: _transport(config, client, clientVersion),
+              workspaceId: workspaceId,
+              deviceId: link.deviceId(),
+            ),
+          ),
+        ),
       );
     locator.registerSingleton(
       SyncLinker(
         database: locator<AppDatabase>(),
         workspace: locator<WorkspaceService>(),
         link: locator<SyncLink>(),
-        server: SupabaseSyncServerInfo(client),
+        server: SupabaseSyncServerInfo(
+          client,
+          sharedBestand: locator<ActiveBestand>().sharedId,
+        ),
         engineFor: (workspaceId) => SyncEngine(
           db: locator<AppDatabase>(),
           transport: _transport(config, client, clientVersion),
@@ -178,6 +211,28 @@ Future<SyncEngine?> _connectSync(
   return engine;
 }
 
+/// Imports accepted transfers into the own Bestand; a shared Bestand gets
+/// none, since transfers belong to the account's own Bestand (B-91).
+TransferAutoReconcile _autoReconcile(GetIt locator) {
+  final trigger = TransferAutoReconcile(
+    account: locator<AccountService>(),
+    reconciler: locator<TransferReconciler>(),
+  );
+  if (!locator<ActiveBestand>().isShared) trigger.start();
+  return trigger;
+}
+
+/// Separates this device from a Bestand the server no longer serves it: the
+/// own one stays as a Bestand of its own, a shared one is forgotten and the
+/// app starts again on the own Bestand.
+Future<void> _leaveGone(GetIt locator) async {
+  final shared = locator<ActiveBestand>().sharedId;
+  if (shared == null) return locator<SyncLinker>().detach();
+  await locator<SharedBestandLoader>().forget(shared);
+  // Outside the sync's own call chain, which the restart closes.
+  unawaited(Future(restartApp));
+}
+
 SyncTransport _transport(
   ServerConfig config,
   SupabaseClient client,
@@ -212,10 +267,10 @@ Future<void> _syncPhotos(
   await images.run();
 }
 
-/// The plan usage of the signed-in account, `null` without a Bestand.
-Future<PlanUsage?> _planUsage(SupabaseClient client) async {
+/// The plan usage of the Bestand shown, `null` without one.
+Future<PlanUsage?> _planUsage(SupabaseClient client, String? shared) async {
   if (client.auth.currentSession == null) return null;
-  final answer = await client.rpc<dynamic>('get_my_workspace');
+  final answer = await SupabaseSyncServerInfo.readBestand(client, shared);
   return answer is Map<String, dynamic>
       ? PlanUsage.fromWorkspace(answer)
       : null;

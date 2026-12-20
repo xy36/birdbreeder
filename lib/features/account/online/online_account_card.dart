@@ -17,6 +17,7 @@ import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/server/client_version.dart';
 import 'package:birdbreeder/services/sync/plan_usage.dart';
 import 'package:birdbreeder/services/sync/sync_cubit.dart';
+import 'package:birdbreeder/services/workspace/active_bestand.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:flutter/foundation.dart';
 
@@ -128,26 +129,39 @@ class OnlineAccountCard extends StatelessWidget {
               showDivider: true,
             ),
           AccountRow(
-            badge: const AccountIconBadge(icon: AppIcons.transfers),
-            title: tr.my_transfers,
+            badge: const AccountIconBadge(icon: AppIcons.bestands),
+            title: tr.bestands,
+            subtitle: Text(
+              _showsShared ? tr.bestands_shared : tr.bestands_own,
+            ),
             trailing: const Icon(AppIcons.chevronRight),
-            onTap: () => context.router.push(const MyTransfersRoute()),
+            onTap: () => context.router.push(const SharedBestandsRoute()),
             showDivider: true,
           ),
-          AccountRow(
-            badge: const AccountIconBadge(icon: AppIcons.contactCode),
-            title: tr.contact_code,
-            subtitle: Text(tr.contact_code_subtitle),
-            onTap: () => showMyContactCode(context),
-            showDivider: true,
-          ),
-          AccountRow(
-            badge: const AccountIconBadge(icon: AppIcons.transferAccept),
-            title: tr.accept_transfer,
-            trailing: const Icon(AppIcons.chevronRight),
-            onTap: () => context.router.push(AcceptTransferRoute()),
-            showDivider: true,
-          ),
+          // Transfers and the contact code belong to the own Bestand.
+          if (!_showsShared) ...[
+            AccountRow(
+              badge: const AccountIconBadge(icon: AppIcons.transfers),
+              title: tr.my_transfers,
+              trailing: const Icon(AppIcons.chevronRight),
+              onTap: () => context.router.push(const MyTransfersRoute()),
+              showDivider: true,
+            ),
+            AccountRow(
+              badge: const AccountIconBadge(icon: AppIcons.contactCode),
+              title: tr.contact_code,
+              subtitle: Text(tr.contact_code_subtitle),
+              onTap: () => showMyContactCode(context),
+              showDivider: true,
+            ),
+            AccountRow(
+              badge: const AccountIconBadge(icon: AppIcons.transferAccept),
+              title: tr.accept_transfer,
+              trailing: const Icon(AppIcons.chevronRight),
+              onTap: () => context.router.push(AcceptTransferRoute()),
+              showDivider: true,
+            ),
+          ],
           AccountRow(
             badge: const AccountIconBadge(icon: AppIcons.signOut),
             title: tr.sign_out,
@@ -174,8 +188,24 @@ class OnlineAccountCard extends StatelessWidget {
     );
   }
 
+  /// Whether a shared Bestand is shown instead of the own one (B-91).
+  static bool get _showsShared =>
+      s1.isRegistered<ActiveBestand>() && s1<ActiveBestand>().isShared;
+
   Future<void> _confirmSignOut(BuildContext context) async {
     final tr = context.tr;
+    // Signing out separates the Bestand that is open; that must be the own
+    // one, so a shared Bestand is never kept as local data by mistake.
+    if (_showsShared) {
+      final switchNow = await _confirm(
+        context,
+        title: tr.account.online.switch_first_title,
+        body: tr.account.online.switch_first_body,
+        action: tr.account.online.switch_first_action,
+      );
+      if (switchNow) await switchBestand(null);
+      return;
+    }
     final cubit = context.read<OnlineAccountCubit>();
     final user = cubit.state.user;
     if (user != null && isLinkedTo(user.id)) {

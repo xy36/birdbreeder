@@ -1,0 +1,70 @@
+import 'package:birdbreeder/services/sync/sync_link.dart';
+import 'package:birdbreeder/services/workspace/active_bestand.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  late SharedPreferences prefs;
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    prefs = await SharedPreferences.getInstance();
+  });
+
+  test('the own Bestand keeps the database it always had', () {
+    final active = ActiveBestand(prefs);
+    expect(active.isShared, isFalse);
+    expect(active.databaseName, 'birdbreeder');
+  });
+
+  test('a shared Bestand opens a database of its own', () async {
+    final active = ActiveBestand(prefs);
+    await active.select('ws-1');
+    expect(active.sharedId, 'ws-1');
+    expect(active.databaseName, 'birdbreeder-ws-1');
+    await active.select(null);
+    expect(active.isShared, isFalse);
+  });
+
+  test('a forgotten Bestand is deleted on a later start', () async {
+    final active = ActiveBestand(prefs);
+    await active.select('ws-1');
+    await active.forget('ws-1');
+    await active.forget('ws-2');
+    expect(active.isShared, isFalse, reason: 'forgetting the shown one');
+
+    final deleted = <String>[];
+    await active.deleteForgotten((name) async => deleted.add(name));
+    expect(deleted, ['birdbreeder-ws-1', 'birdbreeder-ws-2']);
+    deleted.clear();
+    await active.deleteForgotten((name) async => deleted.add(name));
+    expect(deleted, isEmpty);
+  });
+
+  test('joining again keeps a forgotten Bestand', () async {
+    final active = ActiveBestand(prefs);
+    await active.forget('ws-1');
+    await active.select('ws-1');
+    await active.select(null);
+    final deleted = <String>[];
+    await active.deleteForgotten((name) async => deleted.add(name));
+    expect(deleted, isEmpty);
+  });
+
+  test('a failed deletion is tried again', () async {
+    final active = ActiveBestand(prefs);
+    await active.forget('ws-1');
+    await active.deleteForgotten((_) async => throw Exception('busy'));
+    final deleted = <String>[];
+    await active.deleteForgotten((name) async => deleted.add(name));
+    expect(deleted, ['birdbreeder-ws-1']);
+  });
+
+  test('every Bestand remembers its own account link', () async {
+    await SyncLink(prefs).setLinkedUser('me');
+    await SyncLink(prefs, sharedBestand: 'ws-1').setLinkedUser('me-too');
+    expect(SyncLink(prefs).linkedUser, 'me');
+    expect(SyncLink(prefs, sharedBestand: 'ws-1').linkedUser, 'me-too');
+    expect(SyncLink(prefs, sharedBestand: 'ws-2').linkedUser, isNull);
+  });
+}

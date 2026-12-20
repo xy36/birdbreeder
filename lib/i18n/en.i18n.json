@@ -331,7 +331,13 @@
                 }
             },
             "contact_code": "My contact code",
-            "contact_code_subtitle": "So other breeders can hand birds over to you directly"
+            "contact_code_subtitle": "So other breeders can hand birds over to you directly",
+            "bestands": "Shared stocks",
+            "bestands_own": "Shown: your own stock",
+            "bestands_shared": "Shown: a shared stock",
+            "switch_first_title": "Switch to your own stock first",
+            "switch_first_body": "You are looking at a shared stock. Switch to your own stock before you sign out.",
+            "switch_first_action": "To my own stock"
         },
         "browser_data": {
             "section": "This browser",
@@ -2221,5 +2227,50 @@
         "yielded_title": "Open in another tab",
         "yielded_body": "BirdBreeder is now being used in another tab. The app is paused here.",
         "use_here": "Use here"
+    },
+    "bestands": {
+        "title": "Shared stocks",
+        "intro": "Share your stock with family or breeding friends. Each stock keeps its own data; you switch between them and your own stays unchanged.",
+        "own": "My stock",
+        "of_owner": "{{name}}'s stock",
+        "someone": "Unknown",
+        "shown": "shown",
+        "open": "Open",
+        "join": "Join with a code",
+        "join_body": "Enter the invitation code the owner gave you.",
+        "join_action": "Join",
+        "code_label": "Invitation code",
+        "leave": "Leave",
+        "leave_title": "Leave this stock?",
+        "leave_body": "This stock's data is removed from this device. The owner keeps it and can invite you again.",
+        "left": "You left the stock.",
+        "members_title": "Members of my stock",
+        "sync_first": "Turn on sync first so your stock is on the server. Then you can invite others.",
+        "sync_first_shared": "Switch to your own stock and turn on sync there. Then you can invite others.",
+        "role_owner": "Owner",
+        "role_member": "Member",
+        "you": "you",
+        "remove": "Remove",
+        "remove_title": "Remove {{name}}?",
+        "remove_body": "The member will no longer see your stock. You can invite them again later.",
+        "removed": "Member removed.",
+        "invite": "Create invitation code",
+        "invite_hint": "Give this code to the person who should join. It works until {{date}} and only once.",
+        "copy": "Copy",
+        "copied": "Code copied.",
+        "revoke": "Withdraw",
+        "errors": {
+            "unknown_code": "This code does not exist.",
+            "not_open": "This code was already used or has expired.",
+            "own": "This code is for your own stock.",
+            "not_owner": "Only the owner can do this.",
+            "rate_limited": "Too many attempts. Please wait a moment.",
+            "network": "No connection to the server.",
+            "unknown": "That did not work. Please try again."
+        },
+        "members_count": {
+            "one": "1 member",
+            "other": "{{count}} members"
+        }
     }
 }
