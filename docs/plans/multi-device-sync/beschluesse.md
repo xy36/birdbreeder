@@ -155,6 +155,17 @@ auf Kontakte; „eigener Vogel“ heißt: Besitzer ist dieser Kontakt.
 | B-85 | Sicherheits-Header | Strenge CSP ohne fremde Quellen, HSTS und weitere Header wie in Kapitel 10. Kein Cookie-Banner nötig. | beschlossen | 12.12.2026 |
 | B-86 | Web-Umgebungen | Vorschau pro PR und `dev` gegen Supabase `dev`, `prod` nur per Release-Tag. | beschlossen | 12.12.2026 |
 
+## Kontakte und gemeinsame Bestände (Phase 6)
+
+| Nr. | Thema | Entscheidung | Status | Datum |
+|---|---|---|---|---|
+| B-87 | Kontakt mit App-Konto | Ein verknüpfter Kontakt bekommt Übergaben direkt in seine App (ohne Link oder QR-Code). Name und Züchternummer kommen aus seinem Konto. Konto-IDs verlassen den Server nicht. | beschlossen | 20.12.2026 |
+| B-88 | Weg der Verknüpfung | Automatisch beim Annehmen einer Übergabe, zusätzlich per persönlichem Kontakt-Code (Konto → Mein Kontakt-Code). Keine Suche nach E-Mail-Adressen. | beschlossen | 20.12.2026 |
+| B-89 | Rollen im gemeinsamen Bestand | Zwei Rollen: **Inhaber** (alles, dazu Mitglieder einladen und entfernen, Abo, Bestand löschen) und **Mitglied** (alle Daten lesen und bearbeiten). Keine Nur-Lese-Rolle. | beschlossen | 20.12.2026 |
+| B-90 | Beitreten | Der Inhaber erzeugt einen Einladungscode (10 Zeichen, 7 Tage gültig, einmal einlösbar), der andere gibt ihn ein. Gleiches Muster wie bei Übergaben, keine Suche nach E-Mail-Adressen. | beschlossen | 20.12.2026 |
+| B-91 | Mehrere Bestände je Konto | Ein Konto kann mehreren Beständen angehören und wechselt zwischen ihnen. Der eigene Bestand bleibt unangetastet. Auf dem Gerät liegt jeder Bestand in einer eigenen lokalen Datenbank. | beschlossen | 20.12.2026 |
+| B-92 | Abo im gemeinsamen Bestand | Es gelten das Abo und die Limits des Inhabers. Mitglieder brauchen kein eigenes Abo. | beschlossen | 20.12.2026 |
+
 ## Offene Punkte mit Frist
 
 | Punkt | Frist |
