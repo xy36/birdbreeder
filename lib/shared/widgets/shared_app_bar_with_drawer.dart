@@ -1,5 +1,6 @@
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/features/menu/presentation/cubit/menu_cubit.dart';
+import 'package:birdbreeder/features/menu/presentation/master_detail/master_detail_frame.dart';
 import 'package:birdbreeder/models/routing/menu_pages.dart';
 import 'package:birdbreeder/shared/icons.dart';
 
@@ -33,7 +34,9 @@ class SharedAppBarWithDrawer extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     final page = context.watch<MenuCubit?>()?.state.page;
-    final showBack = !hideMenuButton && (page?.isUnderMore ?? false);
+    final showBack = !hideMenuButton &&
+        (page?.isUnderMore ?? false) &&
+        !BesideMenu.contains(context);
     return AppBar(
       title: titleWidget ?? Text(title ?? ''),
       actions: actions,
