@@ -88,7 +88,7 @@ class MasterDetailFrame extends StatelessWidget {
           ? null
           : _masterFor(root),
       fullWidthRoots: {if (birdsAsTable) BirdsOverviewRoute.name},
-      dashboardRoots: const {HomeRoute.name},
+      dashboardRoots: const {HomeRoute.name, FinancesRoute.name},
       navigator: navigator,
     );
   }

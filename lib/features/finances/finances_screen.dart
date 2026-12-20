@@ -9,6 +9,7 @@ import 'package:birdbreeder/features/export/presentation/export_sheet.dart';
 import 'package:birdbreeder/features/finances/cubit/finances_filter_cubit.dart';
 import 'package:birdbreeder/features/finances/widgets/add_finances_sheet.dart';
 import 'package:birdbreeder/features/finances/widgets/category_filter_sheet.dart';
+import 'package:birdbreeder/features/finances/widgets/finance_overview_panel.dart';
 import 'package:birdbreeder/models/finance/entity/finance.dart';
 import 'package:birdbreeder/models/finance/entity/finance_category.dart';
 import 'package:birdbreeder/models/finance/finance_category_kind.dart';
@@ -160,183 +161,211 @@ class _FinancesScreenState extends State<FinancesScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: BirdBreederWrapper(
-        child: BlocBuilder<BirdBreederCubit, BirdBreederState>(
-          builder: (context, state) {
-            final res = state.birdBreederResources;
-            final allFinances = res.finances;
-            final categories = res.financesCategories;
-            return BlocBuilder<FinancesFilterCubit, FinanceFilter>(
-              builder: (context, filter) {
-                final globallyFiltered =
-                    context.read<FinancesFilterCubit>().filterFinances(
-                          allFinances,
-                        );
-                final range = _scopeRange();
-                final inMonth = range == null
-                    ? globallyFiltered
-                    : globallyFiltered.where((f) {
-                        final d = f.date ?? f.created;
-                        if (d == null) return false;
-                        return !d.isBefore(range.from) && !d.isAfter(range.to);
-                      }).toList();
-                final kindFiltered = switch (_kindFilter) {
-                  _KindFilter.all => inMonth,
-                  _KindFilter.income => inMonth
-                      .where(
-                        (f) =>
-                            f.categoryResolved?.kind ==
-                            FinanceCategoryKind.income,
-                      )
-                      .toList(),
-                  _KindFilter.expense => inMonth
-                      .where(
-                        (f) =>
-                            f.categoryResolved?.kind ==
-                            FinanceCategoryKind.expense,
-                      )
-                      .toList(),
-                };
-                final visible = _selectedCategories.isEmpty
-                    ? kindFiltered
-                    : kindFiltered
-                        .where(
-                          (f) => _selectedCategories.contains(f.categoryId),
-                        )
-                        .toList();
-
-                context.read<FinanceSearchCubit>().setItems(visible);
-                return BlocBuilder<FinanceSearchCubit, Query>(
-                  builder: (context, _) {
-                    final searched =
-                        context.read<FinanceSearchCubit>().searchedItems;
-                    final income = searched.income;
-                    final expense = searched.expense;
-                    final net = searched.net;
-                    final grouped = _buildGroups(searched);
-                    return Stack(
-                      children: [
-                        Positioned.fill(
-                          child: FloatingHeaderScrollView(
-                            header: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                SharedAppBarWithDrawer(
-                                  title: context.tr.finances.title,
-                                  actions: [
-                                    IconButton(
-                                      icon: const Icon(AppIcons.export),
-                                      tooltip: context.tr.export.title,
-                                      onPressed: () =>
-                                          unawaited(exportFinances()),
-                                    ),
-                                  ],
-                                ),
-                                _MonthHeader(
-                                  month: _month,
-                                  scope: _scope,
-                                  isCurrentMonth: _isCurrentMonth,
-                                  isCurrentYear: _isCurrentYear,
-                                  onScopeChange: (s) =>
-                                      setState(() => _scope = s),
-                                  onPrev: () => _changeNav(-1),
-                                  onNext: () => _changeNav(1),
-                                  income: income,
-                                  expense: expense,
-                                  net: net,
-                                  inMonth: inMonth,
-                                  categories: categories,
-                                  kindFilter: _kindFilter,
-                                  onKindFilter: (k) =>
-                                      setState(() => _kindFilter = k),
-                                  selectedCategories: _selectedCategories,
-                                  onRemoveCategory: (id) => setState(
-                                    () => _selectedCategories.remove(id),
-                                  ),
-                                  onOpenCategoryFilter: () async {
-                                    final result = await openSheet<Set<String>>(
-                                      context,
-                                      CategoryFilterSheet(
-                                        initial: _selectedCategories,
-                                        categories: categories,
-                                      ),
-                                    );
-                                    if (result != null) {
-                                      setState(() {
-                                        _selectedCategories
-                                          ..clear()
-                                          ..addAll(result);
-                                      });
-                                    }
-                                  },
-                                  customFrom: _customFrom,
-                                  customTo: _customTo,
-                                  onPickFrom: _pickFrom,
-                                  onPickTo: _pickTo,
-                                ),
-                              ],
-                            ),
-                            slivers: [
-                              if (grouped.isEmpty)
-                                SliverFillRemaining(
-                                  hasScrollBody: false,
-                                  child: EmptyState(
-                                    icon: AppIcons.menuFinances,
-                                    title: context.tr.finances.view.empty,
-                                    message:
-                                        context.tr.finances.view.empty_message,
-                                    actionLabel:
-                                        context.tr.home.actions.add_booking,
-                                    onAction: () => openSheet<void>(
-                                      context,
-                                      const AddFinancesSheet(finances: null),
-                                    ),
-                                  ),
-                                )
-                              else
-                                SliverPadding(
-                                  padding: const EdgeInsets.fromLTRB(
-                                    10,
-                                    6,
-                                    10,
-                                    BottomSearchBar.listPadding,
-                                  ),
-                                  sliver: SliverList(
-                                    delegate: SliverChildBuilderDelegate(
-                                      (_, i) => _DayGroup(group: grouped[i]),
-                                      childCount: grouped.length,
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                        Positioned(
-                          left: 0,
-                          right: 0,
-                          bottom: 0,
-                          child: BottomSearchBar(
-                            hint: context.tr.common.search_in.bookings,
-                            onSearch: (q) =>
-                                context.read<FinanceSearchCubit>().setSearch(q),
-                            onAdd: () async {
-                              await openSheet<void>(
-                                context,
-                                const AddFinancesSheet(finances: null),
-                              );
-                            },
-                          ),
-                        ),
-                      ],
-                    );
-                  },
-                );
-              },
-            );
-          },
+        child: LayoutBuilder(
+          builder: (context, constraints) => _buildBody(
+            context,
+            wide: constraints.maxWidth >= overviewFrom,
+          ),
         ),
       ),
     );
   }
+
+  /// Narrowest width that shows [FinanceOverviewPanel] beside the list.
+  static const double overviewFrom = 1000;
+
+  Widget _buildBody(BuildContext context, {required bool wide}) {
+    return BlocBuilder<BirdBreederCubit, BirdBreederState>(
+      builder: (context, state) {
+        final res = state.birdBreederResources;
+        final allFinances = res.finances;
+        final categories = res.financesCategories;
+        return BlocBuilder<FinancesFilterCubit, FinanceFilter>(
+          builder: (context, filter) {
+            final globallyFiltered =
+                context.read<FinancesFilterCubit>().filterFinances(
+                      allFinances,
+                    );
+            final range = _scopeRange();
+            final inMonth = range == null
+                ? globallyFiltered
+                : globallyFiltered.where((f) {
+                    final d = f.date ?? f.created;
+                    if (d == null) return false;
+                    return !d.isBefore(range.from) && !d.isAfter(range.to);
+                  }).toList();
+            final kindFiltered = switch (_kindFilter) {
+              _KindFilter.all => inMonth,
+              _KindFilter.income => inMonth
+                  .where(
+                    (f) =>
+                        f.categoryResolved?.kind == FinanceCategoryKind.income,
+                  )
+                  .toList(),
+              _KindFilter.expense => inMonth
+                  .where(
+                    (f) =>
+                        f.categoryResolved?.kind == FinanceCategoryKind.expense,
+                  )
+                  .toList(),
+            };
+            final visible = _selectedCategories.isEmpty
+                ? kindFiltered
+                : kindFiltered
+                    .where(
+                      (f) => _selectedCategories.contains(f.categoryId),
+                    )
+                    .toList();
+
+            context.read<FinanceSearchCubit>().setItems(visible);
+            return BlocBuilder<FinanceSearchCubit, Query>(
+              builder: (context, _) {
+                final searched =
+                    context.read<FinanceSearchCubit>().searchedItems;
+                final income = searched.income;
+                final expense = searched.expense;
+                final net = searched.net;
+                final grouped = _buildGroups(searched);
+                final list = Stack(
+                  children: [
+                    Positioned.fill(
+                      child: FloatingHeaderScrollView(
+                        header: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SharedAppBarWithDrawer(
+                              title: context.tr.finances.title,
+                              actions: [
+                                IconButton(
+                                  icon: const Icon(AppIcons.export),
+                                  tooltip: context.tr.export.title,
+                                  onPressed: () => unawaited(exportFinances()),
+                                ),
+                              ],
+                            ),
+                            _MonthHeader(
+                              month: _month,
+                              scope: _scope,
+                              isCurrentMonth: _isCurrentMonth,
+                              isCurrentYear: _isCurrentYear,
+                              onScopeChange: (s) => setState(() => _scope = s),
+                              onPrev: () => _changeNav(-1),
+                              onNext: () => _changeNav(1),
+                              income: income,
+                              expense: expense,
+                              net: net,
+                              showTotals: !wide,
+                              inMonth: inMonth,
+                              categories: categories,
+                              kindFilter: _kindFilter,
+                              onKindFilter: (k) =>
+                                  setState(() => _kindFilter = k),
+                              selectedCategories: _selectedCategories,
+                              onRemoveCategory: (id) => setState(
+                                () => _selectedCategories.remove(id),
+                              ),
+                              onOpenCategoryFilter: () async {
+                                final result = await openSheet<Set<String>>(
+                                  context,
+                                  CategoryFilterSheet(
+                                    initial: _selectedCategories,
+                                    categories: categories,
+                                  ),
+                                );
+                                if (result != null) {
+                                  setState(() {
+                                    _selectedCategories
+                                      ..clear()
+                                      ..addAll(result);
+                                  });
+                                }
+                              },
+                              customFrom: _customFrom,
+                              customTo: _customTo,
+                              onPickFrom: _pickFrom,
+                              onPickTo: _pickTo,
+                            ),
+                          ],
+                        ),
+                        slivers: [
+                          if (grouped.isEmpty)
+                            SliverFillRemaining(
+                              hasScrollBody: false,
+                              child: EmptyState(
+                                icon: AppIcons.menuFinances,
+                                title: context.tr.finances.view.empty,
+                                message: context.tr.finances.view.empty_message,
+                                actionLabel:
+                                    context.tr.home.actions.add_booking,
+                                onAction: () => openSheet<void>(
+                                  context,
+                                  const AddFinancesSheet(finances: null),
+                                ),
+                              ),
+                            )
+                          else
+                            SliverPadding(
+                              padding: const EdgeInsets.fromLTRB(
+                                10,
+                                6,
+                                10,
+                                BottomSearchBar.listPadding,
+                              ),
+                              sliver: SliverList(
+                                delegate: SliverChildBuilderDelegate(
+                                  (_, i) => _DayGroup(group: grouped[i]),
+                                  childCount: grouped.length,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      child: BottomSearchBar(
+                        hint: context.tr.common.search_in.bookings,
+                        onSearch: (q) =>
+                            context.read<FinanceSearchCubit>().setSearch(q),
+                        onAdd: () async {
+                          await openSheet<void>(
+                            context,
+                            const AddFinancesSheet(finances: null),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                );
+                if (!wide) return list;
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: list),
+                    const VerticalDivider(width: 1),
+                    SizedBox(
+                      width: FinanceOverviewPanel.width,
+                      child: FinanceOverviewPanel(
+                        finances: inMonth,
+                        selectedCategories: _selectedCategories,
+                        onToggleCategory: _toggleCategory,
+                      ),
+                    ),
+                  ],
+                );
+              },
+            );
+          },
+        );
+      },
+    );
+  }
+
+  void _toggleCategory(String id) => setState(() {
+        if (!_selectedCategories.remove(id)) _selectedCategories.add(id);
+      });
 
   List<_DayGroupData> _buildGroups(List<Finance> finances) {
     switch (_scope) {
@@ -424,7 +453,12 @@ class _MonthHeader extends StatelessWidget {
     required this.customTo,
     required this.onPickFrom,
     required this.onPickTo,
+    this.showTotals = true,
   });
+
+  /// Whether the balance and the income/expense cards show here; on a wide
+  /// screen they move to the overview beside the list.
+  final bool showTotals;
 
   final DateTime month;
   final _ScopeMode scope;
@@ -592,71 +626,73 @@ class _MonthHeader extends StatelessWidget {
                 ],
               ),
             ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(14, 0, 14, 4),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
-              children: [
-                Text(
-                  tr.finances.summary.net_label,
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 0.5,
-                    color: cs.onSurfaceVariant,
+          if (showTotals) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 0, 14, 4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Text(
+                    tr.finances.summary.net_label,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 0.5,
+                      color: cs.onSurfaceVariant,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  '${net >= 0 ? '+' : '−'}${context.money.amount(net.abs())}',
-                  style: TextStyle(
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                    fontSize: 28,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.5,
-                    height: 1,
-                    color: net >= 0
-                        ? context.appColors.income
-                        : context.appColors.expense,
+                  const SizedBox(width: 8),
+                  Text(
+                    '${net >= 0 ? '+' : '−'}${context.money.amount(net.abs())}',
+                    style: TextStyle(
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                      fontSize: 28,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.5,
+                      height: 1,
+                      color: net >= 0
+                          ? context.appColors.income
+                          : context.appColors.expense,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 4),
-                Text(
-                  context.money.symbol,
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: cs.onSurfaceVariant,
-                    fontWeight: FontWeight.w600,
+                  const SizedBox(width: 4),
+                  Text(
+                    context.money.symbol,
+                    style: TextStyle(
+                      fontSize: 18,
+                      color: cs.onSurfaceVariant,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(14, 6, 14, 10),
-            child: Row(
-              children: [
-                Expanded(
-                  child: _SplitCard(
-                    label: tr.finances.summary.income_label,
-                    amount: income,
-                    color: context.appColors.income,
-                    sign: '+',
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 6, 14, 10),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: _SplitCard(
+                      label: tr.finances.summary.income_label,
+                      amount: income,
+                      color: context.appColors.income,
+                      sign: '+',
+                    ),
                   ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: _SplitCard(
-                    label: tr.finances.summary.expense_label,
-                    amount: expense,
-                    color: context.appColors.expense,
-                    sign: '−',
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _SplitCard(
+                      label: tr.finances.summary.expense_label,
+                      amount: expense,
+                      color: context.appColors.expense,
+                      sign: '−',
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
+          ],
           SizedBox(
             height: 36,
             child: ListView(
