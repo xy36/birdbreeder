@@ -59,6 +59,8 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
   @override
   late final _TranslationsContactsEs contacts = _TranslationsContactsEs._(_root);
   @override
+  late final _TranslationsBreedingPlannerEs breeding_planner = _TranslationsBreedingPlannerEs._(_root);
+  @override
   late final _TranslationsBreedingPairsEs breeding_pairs = _TranslationsBreedingPairsEs._(_root);
   @override
   late final _TranslationsResourcesEs resources = _TranslationsResourcesEs._(_root);
@@ -549,6 +551,58 @@ class _TranslationsContactsEs extends TranslationsContactsDe {
   late final _TranslationsContactsCardEs card = _TranslationsContactsCardEs._(_root);
   @override
   late final _TranslationsContactsDetailEs detail = _TranslationsContactsDetailEs._(_root);
+}
+
+// Path: breeding_planner
+class _TranslationsBreedingPlannerEs extends TranslationsBreedingPlannerDe {
+  _TranslationsBreedingPlannerEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Plan de cría';
+  @override
+  String get open => 'Plan de cría';
+  @override
+  String get males => 'Machos';
+  @override
+  String get females => 'Hembras';
+  @override
+  String get planned_pairs => 'Parejas planificadas';
+  @override
+  String get hint =>
+      'Arrastra un macho y una hembra a una pareja o tócalos. El coeficiente de consanguinidad aparece al instante, también en cada ave para la pareja elegida.';
+  @override
+  String get new_pair => 'Nueva pareja';
+  @override
+  String pair_number({required Object Number}) => 'Pareja ${Number}';
+  @override
+  String get drop_male => 'Arrastra o toca un macho';
+  @override
+  String get drop_female => 'Arrastra o toca una hembra';
+  @override
+  String get clear => 'Quitar';
+  @override
+  String get discard => 'Descartar';
+  @override
+  String get create => 'Crear pareja';
+  @override
+  String get created => 'Pareja creada';
+  @override
+  String get mixed_species => 'El macho y la hembra son de especies distintas.';
+  @override
+  String get in_pair => 'en pareja';
+  @override
+  String get planned => 'planificado';
+  @override
+  String get all_species => 'Todas las especies';
+  @override
+  String get no_candidates => 'No hay aves adecuadas en el plantel';
+  @override
+  String inbreeding({required Object Value}) => 'Consanguinidad ${Value}';
 }
 
 // Path: breeding_pairs

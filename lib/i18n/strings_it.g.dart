@@ -59,6 +59,8 @@ class TranslationsIt extends Translations with BaseTranslations<AppLocale, Trans
   @override
   late final _TranslationsContactsIt contacts = _TranslationsContactsIt._(_root);
   @override
+  late final _TranslationsBreedingPlannerIt breeding_planner = _TranslationsBreedingPlannerIt._(_root);
+  @override
   late final _TranslationsBreedingPairsIt breeding_pairs = _TranslationsBreedingPairsIt._(_root);
   @override
   late final _TranslationsResourcesIt resources = _TranslationsResourcesIt._(_root);
@@ -549,6 +551,58 @@ class _TranslationsContactsIt extends TranslationsContactsDe {
   late final _TranslationsContactsCardIt card = _TranslationsContactsCardIt._(_root);
   @override
   late final _TranslationsContactsDetailIt detail = _TranslationsContactsDetailIt._(_root);
+}
+
+// Path: breeding_planner
+class _TranslationsBreedingPlannerIt extends TranslationsBreedingPlannerDe {
+  _TranslationsBreedingPlannerIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Piano di allevamento';
+  @override
+  String get open => 'Piano di allevamento';
+  @override
+  String get males => 'Maschi';
+  @override
+  String get females => 'Femmine';
+  @override
+  String get planned_pairs => 'Coppie pianificate';
+  @override
+  String get hint =>
+      'Trascina un maschio e una femmina su una coppia o toccali. Il coefficiente di consanguineità appare subito, anche su ogni uccello per la coppia scelta.';
+  @override
+  String get new_pair => 'Nuova coppia';
+  @override
+  String pair_number({required Object Number}) => 'Coppia ${Number}';
+  @override
+  String get drop_male => 'Trascina o tocca un maschio';
+  @override
+  String get drop_female => 'Trascina o tocca una femmina';
+  @override
+  String get clear => 'Rimuovi';
+  @override
+  String get discard => 'Scarta';
+  @override
+  String get create => 'Crea coppia';
+  @override
+  String get created => 'Coppia creata';
+  @override
+  String get mixed_species => 'Maschio e femmina sono di specie diverse.';
+  @override
+  String get in_pair => 'in coppia';
+  @override
+  String get planned => 'pianificato';
+  @override
+  String get all_species => 'Tutte le specie';
+  @override
+  String get no_candidates => 'Nessun uccello adatto nell\'allevamento';
+  @override
+  String inbreeding({required Object Value}) => 'Consanguineità ${Value}';
 }
 
 // Path: breeding_pairs

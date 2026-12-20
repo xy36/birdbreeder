@@ -695,6 +695,28 @@
             "edit": "Modifier"
         }
     },
+    "breeding_planner": {
+        "title": "Plan d'élevage",
+        "open": "Plan d'élevage",
+        "males": "Mâles",
+        "females": "Femelles",
+        "planned_pairs": "Couples prévus",
+        "hint": "Fais glisser un mâle et une femelle sur un couple ou touche-les. Le coefficient de consanguinité s'affiche aussitôt, aussi sur chaque oiseau pour le couple choisi.",
+        "new_pair": "Nouveau couple",
+        "pair_number": "Couple {{number}}",
+        "drop_male": "Glisse ou touche un mâle",
+        "drop_female": "Glisse ou touche une femelle",
+        "clear": "Retirer",
+        "discard": "Abandonner",
+        "create": "Créer le couple",
+        "created": "Couple créé",
+        "mixed_species": "Le mâle et la femelle sont d'espèces différentes.",
+        "in_pair": "en couple",
+        "planned": "prévu",
+        "all_species": "Toutes les espèces",
+        "no_candidates": "Aucun oiseau correspondant dans l'effectif",
+        "inbreeding": "Consanguinité {{value}}"
+    },
     "breeding_pairs": {
         "title": "Couple reproducteur",
         "add": "Ajouter un couple",

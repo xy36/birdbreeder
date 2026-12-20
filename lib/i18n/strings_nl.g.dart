@@ -59,6 +59,8 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
   @override
   late final _TranslationsContactsNl contacts = _TranslationsContactsNl._(_root);
   @override
+  late final _TranslationsBreedingPlannerNl breeding_planner = _TranslationsBreedingPlannerNl._(_root);
+  @override
   late final _TranslationsBreedingPairsNl breeding_pairs = _TranslationsBreedingPairsNl._(_root);
   @override
   late final _TranslationsResourcesNl resources = _TranslationsResourcesNl._(_root);
@@ -549,6 +551,58 @@ class _TranslationsContactsNl extends TranslationsContactsDe {
   late final _TranslationsContactsCardNl card = _TranslationsContactsCardNl._(_root);
   @override
   late final _TranslationsContactsDetailNl detail = _TranslationsContactsDetailNl._(_root);
+}
+
+// Path: breeding_planner
+class _TranslationsBreedingPlannerNl extends TranslationsBreedingPlannerDe {
+  _TranslationsBreedingPlannerNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Kweekplanning';
+  @override
+  String get open => 'Kweekplanning';
+  @override
+  String get males => 'Mannen';
+  @override
+  String get females => 'Poppen';
+  @override
+  String get planned_pairs => 'Geplande koppels';
+  @override
+  String get hint =>
+      'Sleep een man en een pop naar een koppel of tik ze aan. De inteeltcoëfficiënt staat er meteen bij, ook bij elke vogel voor het gekozen koppel.';
+  @override
+  String get new_pair => 'Nieuw koppel';
+  @override
+  String pair_number({required Object Number}) => 'Koppel ${Number}';
+  @override
+  String get drop_male => 'Sleep of tik een man';
+  @override
+  String get drop_female => 'Sleep of tik een pop';
+  @override
+  String get clear => 'Verwijderen';
+  @override
+  String get discard => 'Weggooien';
+  @override
+  String get create => 'Koppel aanmaken';
+  @override
+  String get created => 'Koppel aangemaakt';
+  @override
+  String get mixed_species => 'Man en pop zijn van verschillende soorten.';
+  @override
+  String get in_pair => 'gekoppeld';
+  @override
+  String get planned => 'gepland';
+  @override
+  String get all_species => 'Alle soorten';
+  @override
+  String get no_candidates => 'Geen passende vogels in de stam';
+  @override
+  String inbreeding({required Object Value}) => 'Inteelt ${Value}';
 }
 
 // Path: breeding_pairs

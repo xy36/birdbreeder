@@ -67,7 +67,8 @@ extension BirdBreederCubitColorsX on BirdBreederCubit {
   }
 
   void _addColorToState(BirdColor color) {
-    final updated = [...state.birdBreederResources.colors, color];
+    final updated =
+        _withAdded(state.birdBreederResources.colors, color, (e) => e.id);
     _emitUpdatedColors(updated);
   }
 

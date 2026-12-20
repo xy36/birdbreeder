@@ -17,6 +17,7 @@ import 'package:birdbreeder/features/birds/presentation/pedigree/pedigree_page.d
 import 'package:birdbreeder/features/birds/presentation/photos/bird_photos_page.dart';
 import 'package:birdbreeder/features/breedings/breeding_pair_details/breeding_pair_details_page.dart';
 import 'package:birdbreeder/features/breedings/breeding_pairs/breeding_pairs_page.dart';
+import 'package:birdbreeder/features/breedings/planner/breeding_planner_page.dart';
 import 'package:birdbreeder/features/breedings/stats/breeding_stats_page.dart';
 import 'package:birdbreeder/features/contacts/contact_details_page.dart';
 import 'package:birdbreeder/features/contacts/contact_view_page.dart';
@@ -87,6 +88,10 @@ class AppRouter extends RootStackRouter {
             AutoRoute(
               page: BreedingStatsRoute.page,
               path: 'breedingPairs/stats',
+            ),
+            AutoRoute(
+              page: BreedingPlannerRoute.page,
+              path: 'breedingPairs/planner',
             ),
             AutoRoute(page: FinancesRoute.page, path: 'finances'),
             AutoRoute(page: AccountRoute.page, path: 'account'),

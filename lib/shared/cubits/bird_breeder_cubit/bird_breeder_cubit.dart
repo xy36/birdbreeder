@@ -356,3 +356,16 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
     return species;
   }
 }
+
+/// [list] with [item] added, or with the entry of the same id replaced.
+///
+/// The repository watch may report a new record before the create call
+/// returns; appending it again would show it twice until the next reload.
+List<T> _withAdded<T>(List<T> list, T item, String Function(T) idOf) {
+  final id = idOf(item);
+  if (!list.any((e) => idOf(e) == id)) return [...list, item];
+  return [
+    for (final e in list)
+      if (idOf(e) == id) item else e,
+  ];
+}

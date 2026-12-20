@@ -88,7 +88,8 @@ extension BirdBreederCubitContactsX on BirdBreederCubit {
   }
 
   void _addContactToState(Contact contact) {
-    final updated = [...state.birdBreederResources.contacts, contact];
+    final updated =
+        _withAdded(state.birdBreederResources.contacts, contact, (e) => e.id);
     _emitUpdatedContacts(updated);
   }
 

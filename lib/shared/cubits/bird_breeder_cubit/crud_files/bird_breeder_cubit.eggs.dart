@@ -90,7 +90,8 @@ extension BirdBreederCubitEggsX on BirdBreederCubit {
   }
 
   void _addEggToState(Egg egg) {
-    final updated = [...state.birdBreederResources.eggs, egg];
+    final updated =
+        _withAdded(state.birdBreederResources.eggs, egg, (e) => e.id);
     _emitUpdatedEggs(updated);
   }
 
