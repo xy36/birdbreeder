@@ -26,6 +26,11 @@ class ActiveBestand {
   /// Whether a shared Bestand is shown.
   bool get isShared => sharedId != null;
 
+  /// Whether [name] is the database of a Bestand of this app, the own one
+  /// or a shared one.
+  static bool isBestandDatabase(String name) =>
+      name == ownDatabaseName || name.startsWith('$ownDatabaseName-');
+
   /// The shared Bestände whose database is on this device and not
   /// forgotten: the one shown and every one still linked to an account.
   Set<String> get sharedOnDevice {

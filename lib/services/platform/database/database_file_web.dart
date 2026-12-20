@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:birdbreeder/services/database/app_database.dart';
 import 'package:birdbreeder/services/platform/database/database_connection_web.dart';
+import 'package:birdbreeder/services/workspace/active_bestand.dart';
 import 'package:drift/wasm.dart';
 
 Future<WasmProbeResult> _probe() => WasmDatabase.probe(
@@ -56,5 +57,18 @@ Future<void> deleteDatabaseFiles() async {
   final probe = await _probe();
   for (final database in _existing(probe)) {
     await probe.deleteDatabase(database);
+  }
+}
+
+/// Deletes the databases of every Bestand in this browser: the own one and
+/// each shared one (B-91), whose data belongs to others.
+///
+/// Only safe while no database of this page is open.
+Future<void> deleteAllBestandDatabases() async {
+  final probe = await _probe();
+  for (final database in probe.existingDatabases) {
+    if (ActiveBestand.isBestandDatabase(database.$2)) {
+      await probe.deleteDatabase(database);
+    }
   }
 }
