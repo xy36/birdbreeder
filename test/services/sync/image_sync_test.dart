@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:birdbreeder/services/database/app_database.dart';
@@ -12,10 +13,18 @@ class _Remote implements RemoteImages {
   final files = <String, Uint8List>{};
   final uploads = <String>[];
   String? failOn;
+  Duration latency = Duration.zero;
+  int _inFlight = 0;
+
+  /// The most uploads that ran at the same time.
+  int peak = 0;
 
   @override
   Future<void> upload(String workspaceId, String path, Uint8List bytes) async {
     if (failOn != null && path.contains(failOn!)) throw Exception('offline');
+    peak = max(peak, ++_inFlight);
+    await Future<void>.delayed(latency);
+    _inFlight--;
     uploads.add('$workspaceId/$path');
     files.putIfAbsent('$workspaceId/$path', () => bytes);
   }
@@ -125,6 +134,16 @@ void main() {
     expect(remote.files, hasLength(1000));
     expect(tabletFiles.previews, hasLength(500));
     expect(tabletFiles.originals, isEmpty, reason: 'originals on demand');
+  });
+
+  test('photos move several at once, never more than the cap', () async {
+    remote.latency = const Duration(milliseconds: 5);
+    final (phone, _) = await device({
+      for (var b = 0; b < 20; b++) 'bird-$b': ['$b'],
+    });
+
+    expect((await phone.run()).uploaded, 20);
+    expect(remote.peak, ImageSync.parallel);
   });
 
   test('a photo on two birds goes up once', () async {
