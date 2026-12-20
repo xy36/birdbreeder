@@ -18,6 +18,7 @@
     },
     "finances": {
         "title": "Finanzas",
+        "overview": "Resumen",
         "categories": {
             "title": "Categorías",
             "category": "Categoría",

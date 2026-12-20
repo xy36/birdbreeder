@@ -18,6 +18,7 @@
     },
     "finances": {
         "title": "Finanze",
+        "overview": "Panoramica",
         "categories": {
             "title": "Categorie",
             "category": "Categoria",
