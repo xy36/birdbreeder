@@ -1453,6 +1453,7 @@
     "menu": {
         "sections": {
             "main": "Hoofdonderdelen",
+            "insights": "Analyse",
             "data": "Stamgegevens",
             "settings": "Instellingen"
         },
@@ -1505,6 +1506,10 @@
         "home": {
             "title": "Vandaag",
             "description": "Overzicht van bestand en broedsels"
+        },
+        "dashboard": {
+            "title": "Analyse",
+            "description": "Kweek, bestand en financiën door de jaren heen"
         },
         "more": {
             "title": "Meer",
@@ -1919,6 +1924,34 @@
         "empty": {
             "title": "Nog geen legsels",
             "body": "Zodra broedsels met eieren zijn vastgelegd, zie je hier hoe succesvol je koppels zijn."
+        }
+    },
+    "dashboard": {
+        "title": "Analyse",
+        "open": "Analyse per jaar openen",
+        "breeding": "Kweeksucces",
+        "breeding_chart": "Uitgevlogen jongen per jaar",
+        "stock": "Bestandsontwikkeling",
+        "stock_chart": "Bestand aan het jaareinde",
+        "stock_note": "Bestand op 31 december; voor het lopende jaar de stand van vandaag. Gekochte vogels tellen vanaf de aankoop, eigen kweek vanaf het uitkomen.",
+        "money": "Financiën",
+        "money_chart": "Saldo per jaar",
+        "chart_years": "Grafiek: de laatste {{count}} jaar",
+        "no_rows": "In deze jaren niets geregistreerd.",
+        "column": {
+            "year": "Jaar",
+            "bred": "Eigen kweek",
+            "bought": "Gekocht",
+            "sold": "Verkocht",
+            "died": "Gestorven",
+            "stock": "Bestand",
+            "income": "Inkomsten",
+            "expense": "Uitgaven",
+            "balance": "Saldo"
+        },
+        "empty": {
+            "title": "Nog niets te analyseren",
+            "body": "Zodra er vogels, broedsels of boekingen zijn vastgelegd, zie je hier hoe je kweek zich door de jaren heen ontwikkelt."
         }
     },
     "health": {

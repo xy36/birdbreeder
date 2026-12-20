@@ -201,6 +201,7 @@ abstract final class AppIcons {
   static const IconData healthCare = _Phosphor.sparkle;
   static const IconData menuPassportImport = _Phosphor.package;
   static const IconData menuTrash = _Phosphor.trash;
+  static const IconData menuDashboard = _Phosphor.chartLineUp;
   static const IconData passportHandOver = _Phosphor.identificationCard;
   static const IconData transfers = _Phosphor.arrowsLeftRight;
   static const IconData transferAccept = _Phosphor.package;

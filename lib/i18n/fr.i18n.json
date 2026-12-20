@@ -1453,6 +1453,7 @@
     "menu": {
         "sections": {
             "main": "Sections principales",
+            "insights": "Analyse",
             "data": "Données de référence",
             "settings": "Paramètres"
         },
@@ -1505,6 +1506,10 @@
         "home": {
             "title": "Aujourd'hui",
             "description": "Aperçu du cheptel et des couvées"
+        },
+        "dashboard": {
+            "title": "Analyse",
+            "description": "Élevage, effectif et finances au fil des ans"
         },
         "more": {
             "title": "Plus",
@@ -1919,6 +1924,34 @@
         "empty": {
             "title": "Pas encore de ponte",
             "body": "Dès que des nichées avec des œufs sont saisies, tu vois ici la réussite de tes couples."
+        }
+    },
+    "dashboard": {
+        "title": "Analyse",
+        "open": "Ouvrir l'analyse par année",
+        "breeding": "Réussite de l'élevage",
+        "breeding_chart": "Jeunes sevrés par an",
+        "stock": "Évolution de l'effectif",
+        "stock_chart": "Effectif en fin d'année",
+        "stock_note": "Effectif au 31 décembre ; pour l'année en cours, celui d'aujourd'hui. Les oiseaux achetés comptent dès l'achat, ceux élevés dès l'éclosion.",
+        "money": "Finances",
+        "money_chart": "Solde par an",
+        "chart_years": "Graphique : les {{count}} dernières années",
+        "no_rows": "Rien d'enregistré ces années-là.",
+        "column": {
+            "year": "Année",
+            "bred": "Élevés",
+            "bought": "Achetés",
+            "sold": "Vendus",
+            "died": "Morts",
+            "stock": "Effectif",
+            "income": "Recettes",
+            "expense": "Dépenses",
+            "balance": "Solde"
+        },
+        "empty": {
+            "title": "Rien à analyser pour l'instant",
+            "body": "Dès que des oiseaux, des couvées ou des écritures sont saisis, tu verras ici comment ton élevage évolue au fil des ans."
         }
     },
     "health": {

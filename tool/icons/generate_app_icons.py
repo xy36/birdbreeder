@@ -257,6 +257,7 @@ MAPPING = {
     'healthCare': 'sparkle',
     'menuPassportImport': 'package',
     'menuTrash': 'trash',
+    'menuDashboard': 'chartLineUp',
     'passportHandOver': 'identificationCard',
     'transfers': 'arrowsLeftRight',
     'transferAccept': 'package',
