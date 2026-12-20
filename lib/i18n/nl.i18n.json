@@ -329,7 +329,9 @@
                     "species": "Soort",
                     "color": "Kleur"
                 }
-            }
+            },
+            "contact_code": "Mijn contactcode",
+            "contact_code_subtitle": "Zodat andere kwekers je vogels direct kunnen overdragen"
         },
         "browser_data": {
             "section": "Deze browser",
@@ -693,6 +695,26 @@
             "role_bought": "GEKOCHT",
             "location": "Locatie",
             "edit": "Bewerken"
+        },
+        "account": {
+            "title": "App-account",
+            "linked": "Gekoppeld aan een app-account",
+            "linked_hint": "Overdrachten aan dit contact komen direct in zijn app aan.",
+            "not_linked": "Niet gekoppeld",
+            "not_linked_hint": "Koppel met de contactcode van de kweker om vogels direct in zijn app over te dragen.",
+            "link": "Koppelen",
+            "unlink": "Ontkoppelen",
+            "link_title": "Koppelen aan een app-account",
+            "link_body": "Vraag de kweker om zijn contactcode. Hij vindt die onder Account → Mijn contactcode.",
+            "code_label": "Contactcode",
+            "linked_done": "Contact gekoppeld",
+            "unlinked_done": "Koppeling verwijderd",
+            "unlink_title": "Koppeling verwijderen?",
+            "unlink_body": "Overdrachten aan dit contact lopen dan weer via code of QR-code.",
+            "my_code": "Mijn contactcode",
+            "my_code_hint": "Geef deze code aan kwekers van wie je vogels krijgt. Zij zien dan je naam en kwekersnummer en kunnen vogels direct in je app overdragen.",
+            "copy": "Code kopiëren",
+            "copied": "Code gekopieerd"
         }
     },
     "breeding_planner": {
@@ -2049,7 +2071,11 @@
             "delivery_file": "Als bestand",
             "delivery_link": "Via link en QR-code",
             "link_hint": "De koper heeft een gratis account nodig. De vogel wordt pas als verkocht gemarkeerd en geboekt als hij de overdracht accepteert.",
-            "action_link": "Link maken"
+            "action_link": "Link maken",
+            "recipient": "Ontvanger",
+            "recipient_anyone": "Iedereen met de code of QR-code",
+            "direct_hint": "De overdracht verschijnt direct in de app van de ontvanger. Als verkocht gemarkeerd en geboekt wordt pas als hij die accepteert.",
+            "action_direct": "Overdracht verzenden"
         },
         "export": {
             "shared": "Vogelpaspoort gedeeld",
@@ -2142,7 +2168,11 @@
             "revoked": "Overdracht ingetrokken",
             "import_again": "Importeren",
             "reconciled": "Geaccepteerde overdrachten verwerkt: {{count}}",
-            "unknown_bird": "Vogel"
+            "unknown_bird": "Vogel",
+            "tab_received_new": "Ontvangen ({{count}} nieuw)",
+            "to": "aan {{name}}",
+            "from": "van {{name}}",
+            "accept": "Accepteren"
         },
         "accept": {
             "title": "Overdracht accepteren",
@@ -2157,7 +2187,8 @@
         },
         "events": {
             "created": "Overdracht gemaakt",
-            "failed": "De overdracht kon niet worden gemaakt"
+            "failed": "De overdracht kon niet worden gemaakt",
+            "created_direct": "Overdracht verzonden. Die verschijnt direct in de app van de ontvanger."
         },
         "errors": {
             "rate_limited": "Te veel pogingen. Probeer het later opnieuw",
@@ -2167,7 +2198,8 @@
             "not_open": "Deze overdracht is verlopen, ingetrokken of al geaccepteerd",
             "not_signed_in": "Log opnieuw in",
             "network": "De server is niet bereikbaar. Controleer je internetverbinding",
-            "unknown": "Dat is niet gelukt. Probeer het opnieuw"
+            "unknown": "Dat is niet gelukt. Probeer het opnieuw",
+            "not_linked": "Dit contact is aan geen app-account gekoppeld"
         },
         "scan": {
             "title": "QR-code scannen",

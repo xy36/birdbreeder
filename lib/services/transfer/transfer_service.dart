@@ -13,8 +13,12 @@ enum TransferError {
   /// No transfer has this code.
   unknownCode,
 
-  /// The seller tried to accept their own transfer.
+  /// The seller tried to accept their own transfer, or a breeder entered
+  /// their own contact code.
   ownTransfer,
+
+  /// A direct transfer named a contact that is not linked to an account.
+  notLinked,
 
   /// The transfer was revoked, expired or taken by someone else.
   notOpen,
@@ -54,7 +58,8 @@ typedef BuyerProfile = ({String name, String? breederNumber});
 abstract class TransferService {
   /// Creates a transfer for [birdId] and uploads [package] and the optional
   /// [previewPhoto] (JPEG). [options] may carry the seller's own choices
-  /// under `seller`; the buyer never acts on them.
+  /// under `seller`; the buyer never acts on them. With [toContactId] the
+  /// transfer goes directly to the account that contact is linked to.
   Future<ServerTransfer> create({
     required String birdId,
     required Uint8List package,
@@ -63,6 +68,7 @@ abstract class TransferService {
     double? price,
     String? currency,
     Uint8List? previewPhoto,
+    String? toContactId,
   });
 
   /// The seller's open and accepted transfers, newest first.
@@ -70,6 +76,9 @@ abstract class TransferService {
 
   /// Transfers this account accepted in the app, newest first.
   Future<List<ServerTransfer>> received();
+
+  /// Open transfers sent directly to this account, newest first.
+  Future<List<ServerTransfer>> incoming();
 
   /// Withdraws an open transfer.
   Future<void> revoke(String id);
@@ -82,4 +91,21 @@ abstract class TransferService {
 
   /// Tells the server the seller's app has handled the acceptance (B-38a).
   Future<void> acknowledge(String id);
+
+  /// This account's contact code; [profile] is what breeders see after
+  /// entering it.
+  Future<String> myContactCode(BuyerProfile profile);
+
+  /// Links [contactId] to the account with contact [code] and returns what
+  /// that account shares.
+  Future<BuyerProfile> linkContact(String contactId, String code);
+
+  /// Links [contactId] to the account that accepted transfer [transferId].
+  Future<void> linkContactFromTransfer(String contactId, String transferId);
+
+  /// Removes the link of [contactId].
+  Future<void> unlinkContact(String contactId);
+
+  /// Ids of the contacts linked to an account.
+  Future<Set<String>> linkedContacts();
 }

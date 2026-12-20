@@ -329,7 +329,9 @@
                     "species": "Espèce",
                     "color": "Couleur"
                 }
-            }
+            },
+            "contact_code": "Mon code contact",
+            "contact_code_subtitle": "Pour que d'autres éleveurs vous remettent des oiseaux directement"
         },
         "browser_data": {
             "section": "Ce navigateur",
@@ -693,6 +695,26 @@
             "role_bought": "ACHETÉ",
             "location": "Emplacement",
             "edit": "Modifier"
+        },
+        "account": {
+            "title": "Compte de l'app",
+            "linked": "Lié à un compte de l'app",
+            "linked_hint": "Les transferts vers ce contact arrivent directement dans son app.",
+            "not_linked": "Non lié",
+            "not_linked_hint": "Liez-le avec le code contact de l'éleveur pour lui remettre des oiseaux directement dans son app.",
+            "link": "Lier",
+            "unlink": "Délier",
+            "link_title": "Lier à un compte de l'app",
+            "link_body": "Demandez à l'éleveur son code contact. Il le trouve sous Compte → Mon code contact.",
+            "code_label": "Code contact",
+            "linked_done": "Contact lié",
+            "unlinked_done": "Lien supprimé",
+            "unlink_title": "Supprimer le lien ?",
+            "unlink_body": "Les transferts vers ce contact repasseront par code ou code QR.",
+            "my_code": "Mon code contact",
+            "my_code_hint": "Donnez ce code aux éleveurs dont vous recevez des oiseaux. Ils verront votre nom et votre numéro d'éleveur et pourront vous remettre des oiseaux directement dans l'app.",
+            "copy": "Copier le code",
+            "copied": "Code copié"
         }
     },
     "breeding_planner": {
@@ -2049,7 +2071,11 @@
             "delivery_file": "En fichier",
             "delivery_link": "Par lien et QR code",
             "link_hint": "L’acheteur a besoin d’un compte gratuit. L’oiseau est marqué vendu et comptabilisé seulement quand il accepte.",
-            "action_link": "Créer le lien"
+            "action_link": "Créer le lien",
+            "recipient": "Destinataire",
+            "recipient_anyone": "Toute personne ayant le code ou le code QR",
+            "direct_hint": "Le transfert apparaît directement dans l'app du destinataire. L'oiseau n'est marqué vendu et comptabilisé qu'après son acceptation.",
+            "action_direct": "Envoyer le transfert"
         },
         "export": {
             "shared": "Passeport partagé",
@@ -2142,7 +2168,11 @@
             "revoked": "Transfert retiré",
             "import_again": "Importer",
             "reconciled": "Transferts acceptés pris en compte : {{count}}",
-            "unknown_bird": "Oiseau"
+            "unknown_bird": "Oiseau",
+            "tab_received_new": "Reçus ({{count}} nouveaux)",
+            "to": "à {{name}}",
+            "from": "de {{name}}",
+            "accept": "Accepter"
         },
         "accept": {
             "title": "Accepter un transfert",
@@ -2157,7 +2187,8 @@
         },
         "events": {
             "created": "Transfert créé",
-            "failed": "Le transfert n’a pas pu être créé"
+            "failed": "Le transfert n’a pas pu être créé",
+            "created_direct": "Transfert envoyé. Il apparaît directement dans l'app du destinataire."
         },
         "errors": {
             "rate_limited": "Trop de tentatives. Veuillez réessayer plus tard",
@@ -2167,7 +2198,8 @@
             "not_open": "Ce transfert a expiré, a été retiré ou a déjà été accepté",
             "not_signed_in": "Veuillez vous reconnecter",
             "network": "Le serveur est injoignable. Vérifiez votre connexion internet",
-            "unknown": "Cela n’a pas fonctionné. Veuillez réessayer"
+            "unknown": "Cela n’a pas fonctionné. Veuillez réessayer",
+            "not_linked": "Ce contact n'est lié à aucun compte de l'app"
         },
         "scan": {
             "title": "Scanner le code QR",

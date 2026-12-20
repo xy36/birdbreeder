@@ -268,6 +268,9 @@ MAPPING = {
     'onlineAccount': 'userCircle',
     'viewTable': 'table',
     'qrScan': 'qrCode',
+    'contactCode': 'qrCode',
+    'contactLinked': 'linkSimple',
+    'contactUnlink': 'linkBreak',
 }
 
 # Navigation destinations get a two-layer glyph when selected.

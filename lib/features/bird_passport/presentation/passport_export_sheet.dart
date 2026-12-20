@@ -1,6 +1,7 @@
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/features/bird_passport/domain/bird_passport.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
+import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/models/finance/entity/finance_category.dart';
 import 'package:birdbreeder/models/finance/finance_category_kind.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
@@ -18,22 +19,31 @@ typedef PassportExportChoice = ({
 
   /// Hand over by link and QR code instead of a file (package 3.5).
   bool byLink,
+
+  /// With [byLink], the linked contact whose account receives the transfer
+  /// directly; null for anyone with the code (issue #134).
+  String? toContactId,
 });
 
 /// Asks what a passport for [bird] carries; null if the seller backs out.
 ///
-/// With [linkAvailable] the seller may hand over by link instead of a file.
+/// With [linkAvailable] the seller may hand over by link instead of a file,
+/// and directly to one of the [linkedContacts].
 Future<PassportExportChoice?> showPassportExportSheet(
   BuildContext context,
   Bird bird, {
   bool linkAvailable = false,
+  List<Contact> linkedContacts = const [],
 }) =>
     showModalBottomSheet<PassportExportChoice>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
-      builder: (_) =>
-          PassportExportSheet(bird: bird, linkAvailable: linkAvailable),
+      builder: (_) => PassportExportSheet(
+        bird: bird,
+        linkAvailable: linkAvailable,
+        linkedContacts: linkedContacts,
+      ),
     );
 
 /// Options of a bird passport: contents, ancestors and sale.
@@ -42,6 +52,7 @@ class PassportExportSheet extends StatefulWidget {
   const PassportExportSheet({
     required this.bird,
     this.linkAvailable = false,
+    this.linkedContacts = const [],
     super.key,
   });
 
@@ -50,6 +61,9 @@ class PassportExportSheet extends StatefulWidget {
 
   /// Whether a signed-in account can hand over by link.
   final bool linkAvailable;
+
+  /// Contacts linked to an app account, who can receive a transfer directly.
+  final List<Contact> linkedContacts;
 
   @override
   State<PassportExportSheet> createState() => _PassportExportSheetState();
@@ -62,6 +76,7 @@ class _PassportExportSheetState extends State<PassportExportSheet> {
   bool _bookIncome = false;
   bool _byLink = false;
   String? _category;
+  String? _recipient;
 
   @override
   void initState() {
@@ -73,6 +88,8 @@ class _PassportExportSheetState extends State<PassportExportSheet> {
           : asking.toStringAsFixed(2);
     }
     _category = _incomeCategories.firstOrNull?.id;
+    final buyer = widget.bird.soldToId;
+    if (widget.linkedContacts.any((c) => c.id == buyer)) _recipient = buyer;
   }
 
   @override
@@ -132,10 +149,34 @@ class _PassportExportSheetState extends State<PassportExportSheet> {
                             setState(() => _byLink = selection.first),
                       ),
                     ),
+                  if (_byLink && widget.linkedContacts.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                      child: DropdownButtonFormField<String?>(
+                        initialValue: _recipient,
+                        decoration: InputDecoration(
+                          labelText: tr.recipient,
+                          isDense: true,
+                        ),
+                        items: [
+                          DropdownMenuItem(child: Text(tr.recipient_anyone)),
+                          for (final contact in widget.linkedContacts)
+                            DropdownMenuItem(
+                              value: contact.id,
+                              child: Text(contact.fullName),
+                            ),
+                        ],
+                        onChanged: (id) => setState(() => _recipient = id),
+                      ),
+                    ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                     child: Text(
-                      _byLink ? tr.link_hint : tr.subtitle,
+                      !_byLink
+                          ? tr.subtitle
+                          : _recipient == null
+                              ? tr.link_hint
+                              : tr.direct_hint,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -220,7 +261,11 @@ class _PassportExportSheetState extends State<PassportExportSheet> {
               ),
             ),
             BottomSheetFooter(
-              primaryButtonLabel: _byLink ? tr.action_link : tr.action,
+              primaryButtonLabel: !_byLink
+                  ? tr.action
+                  : _recipient == null
+                      ? tr.action_link
+                      : tr.action_direct,
               onPrimaryButton: () => Navigator.of(context).pop(
                 (
                   options: _options,
@@ -228,6 +273,7 @@ class _PassportExportSheetState extends State<PassportExportSheet> {
                   markSold: _markSold,
                   incomeCategoryId: hasPrice && _bookIncome ? _category : null,
                   byLink: _byLink,
+                  toContactId: _byLink ? _recipient : null,
                 ),
               ),
             ),

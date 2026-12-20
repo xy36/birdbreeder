@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
+import 'package:birdbreeder/core/extensions/contact_extension.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/transfer/transfer_texts.dart';
 import 'package:birdbreeder/features/transfer/transfers_cubit.dart';
@@ -8,6 +9,7 @@ import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/server/contracts/server_transfer.dart';
 import 'package:birdbreeder/services/transfer/transfer_reconciler.dart';
 import 'package:birdbreeder/services/transfer/transfer_service.dart';
+import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
 
@@ -46,10 +48,20 @@ class MyTransfersView extends StatelessWidget {
         appBar: AppBar(
           title: Text(tr.title),
           bottom: TabBar(
-            tabs: [Tab(text: tr.tab_outgoing), Tab(text: tr.tab_received)],
+            tabs: [
+              Tab(text: tr.tab_outgoing),
+              Tab(
+                text: state.incoming.isEmpty
+                    ? tr.tab_received
+                    : tr.tab_received_new(Count: state.incoming.length),
+              ),
+            ],
           ),
         ),
-        body: state.loading && state.outgoing.isEmpty && state.received.isEmpty
+        body: state.loading &&
+                state.outgoing.isEmpty &&
+                state.received.isEmpty &&
+                state.incoming.isEmpty
             ? const Center(child: CircularProgressIndicator())
             : TabBarView(
                 children: [
@@ -59,7 +71,7 @@ class MyTransfersView extends StatelessWidget {
                     outgoing: true,
                   ),
                   _TransferList(
-                    transfers: state.received,
+                    transfers: [...state.incoming, ...state.received],
                     empty: tr.empty_received,
                     outgoing: false,
                   ),
@@ -119,6 +131,7 @@ class _TransferTile extends StatelessWidget {
     final tr = context.tr.transfer.list;
     final busy = context.select((TransfersCubit c) => c.state.busy);
     final open = transfer.status == TransferStatus.open;
+    final incoming = open && !outgoing;
     final status = open
         ? tr.status_open(
             Date: context.formatDate(transfer.expiresAt.toLocal()),
@@ -126,35 +139,62 @@ class _TransferTile extends StatelessWidget {
         : tr.status_accepted(
             Date: context.formatDate(transfer.acceptedAt?.toLocal()),
           );
+    final party = outgoing
+        ? _recipientName(context, transfer.toContact)
+        : transfer.fromName;
     return ListTile(
       leading: Icon(open ? AppIcons.transfers : AppIcons.transferAccept),
       title: Text(transferTitle(transfer.preview, tr.unknown_bird)),
-      subtitle: Text(status),
-      trailing: outgoing
-          ? (open
-              ? Wrap(
-                  children: [
-                    IconButton(
-                      tooltip: tr.show_code,
-                      icon: const Icon(AppIcons.share),
-                      onPressed: () => context.router
-                          .push(TransferShareRoute(transfer: transfer)),
-                    ),
-                    IconButton(
-                      tooltip: tr.revoke,
-                      icon: const Icon(AppIcons.deleteOutline),
-                      onPressed: busy ? null : () => _confirmRevoke(context),
-                    ),
-                  ],
-                )
-              : null)
-          : TextButton(
-              onPressed: busy
-                  ? null
-                  : () => context.read<TransfersCubit>().importAgain(transfer),
-              child: Text(tr.import_again),
-            ),
+      subtitle: Text(
+        party == null || party.isEmpty
+            ? status
+            : '$status · ${outgoing ? tr.to(Name: party) : tr.from(Name: party)}',
+      ),
+      trailing: incoming
+          ? FilledButton.tonal(
+              onPressed: () =>
+                  context.router.push(AcceptTransferRoute(code: transfer.code)),
+              child: Text(tr.accept),
+            )
+          : outgoing
+              ? (open
+                  ? Wrap(
+                      children: [
+                        IconButton(
+                          tooltip: tr.show_code,
+                          icon: const Icon(AppIcons.share),
+                          onPressed: () => context.router
+                              .push(TransferShareRoute(transfer: transfer)),
+                        ),
+                        IconButton(
+                          tooltip: tr.revoke,
+                          icon: const Icon(AppIcons.deleteOutline),
+                          onPressed:
+                              busy ? null : () => _confirmRevoke(context),
+                        ),
+                      ],
+                    )
+                  : null)
+              : TextButton(
+                  onPressed: busy
+                      ? null
+                      : () =>
+                          context.read<TransfersCubit>().importAgain(transfer),
+                  child: Text(tr.import_again),
+                ),
     );
+  }
+
+  /// The name of the linked contact a direct transfer went to.
+  static String? _recipientName(BuildContext context, String? contactId) {
+    if (contactId == null) return null;
+    return context
+        .read<BirdBreederCubit>()
+        .state
+        .birdBreederResources
+        .contacts
+        .findById(contactId)
+        ?.fullName;
   }
 
   Future<void> _confirmRevoke(BuildContext context) async {

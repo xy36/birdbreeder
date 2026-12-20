@@ -19,7 +19,8 @@ enum TransferStatus {
 }
 
 /// A transfer as the RPCs `create_transfer`, `accept_transfer`,
-/// `list_my_transfers` and `list_received_transfers` return it.
+/// `list_my_transfers`, `list_received_transfers` and
+/// `list_incoming_transfers` return it.
 @freezed
 abstract class ServerTransfer with _$ServerTransfer {
   /// Creates a transfer snapshot.
@@ -42,6 +43,13 @@ abstract class ServerTransfer with _$ServerTransfer {
     DateTime? createdAt,
     DateTime? acceptedAt,
     DateTime? sellerAckAt,
+
+    /// The linked contact a direct transfer goes to.
+    String? toContact,
+
+    /// Name and breeder number the seller shares, on incoming transfers.
+    String? fromName,
+    String? fromBreederNumber,
   }) = _ServerTransfer;
 
   /// Reads the JSON the server returns.

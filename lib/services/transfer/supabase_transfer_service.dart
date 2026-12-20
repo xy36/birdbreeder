@@ -27,12 +27,10 @@ class SupabaseTransferService implements TransferService {
     double? price,
     String? currency,
     Uint8List? previewPhoto,
+    String? toContactId,
   }) =>
       _guard(() async {
-        await _client.rpc<dynamic>(
-          'ensure_my_workspace',
-          params: {'ws': await localWorkspaceId()},
-        );
+        await _ensureWorkspace();
         final transfer = _transfer(
           await _client.rpc<dynamic>(
             'create_transfer',
@@ -42,6 +40,7 @@ class SupabaseTransferService implements TransferService {
               'price': price,
               'currency': currency,
               'preview': preview,
+              if (toContactId != null) 'to_contact': toContactId,
             },
           ),
         );
@@ -61,6 +60,13 @@ class SupabaseTransferService implements TransferService {
         return transfer;
       });
 
+  /// Links contacts and transfers need a Bestand on the server; an account
+  /// without sync gets the local one (see `ensure_my_workspace`).
+  Future<void> _ensureWorkspace() async => _client.rpc<dynamic>(
+        'ensure_my_workspace',
+        params: {'ws': await localWorkspaceId()},
+      );
+
   Future<void> _upload(String path, Uint8List bytes, String type) =>
       _client.storage.from(_bucket).uploadBinary(
             path,
@@ -77,6 +83,12 @@ class SupabaseTransferService implements TransferService {
   Future<List<ServerTransfer>> received() => _guard(
         () async =>
             _list(await _client.rpc<dynamic>('list_received_transfers')),
+      );
+
+  @override
+  Future<List<ServerTransfer>> incoming() => _guard(
+        () async =>
+            _list(await _client.rpc<dynamic>('list_incoming_transfers')),
       );
 
   @override
@@ -111,6 +123,59 @@ class SupabaseTransferService implements TransferService {
   Future<void> acknowledge(String id) => _guard(
         () => _client.rpc<dynamic>('ack_transfer', params: {'id': id}),
       );
+
+  @override
+  Future<String> myContactCode(BuyerProfile profile) => _guard(
+        () async => (await _client.rpc<dynamic>(
+          'my_contact_code',
+          params: {
+            'display_name': profile.name,
+            'breeder_number': profile.breederNumber,
+          },
+        ))! as String,
+      );
+
+  @override
+  Future<BuyerProfile> linkContact(String contactId, String code) =>
+      _guard(() async {
+        await _ensureWorkspace();
+        final json = Map<String, dynamic>.from(
+          (await _client.rpc<dynamic>(
+            'link_contact',
+            params: {'contact_id': contactId, 'code': code.trim()},
+          ))! as Map,
+        );
+        return (
+          name: json['name'] as String? ?? '',
+          breederNumber: json['breeder_number'] as String?,
+        );
+      });
+
+  @override
+  Future<void> linkContactFromTransfer(String contactId, String transferId) =>
+      _guard(
+        () => _client.rpc<dynamic>(
+          'link_contact_from_transfer',
+          params: {'contact_id': contactId, 'transfer_id': transferId},
+        ),
+      );
+
+  @override
+  Future<void> unlinkContact(String contactId) => _guard(
+        () => _client.rpc<dynamic>(
+          'unlink_contact',
+          params: {'contact_id': contactId},
+        ),
+      );
+
+  @override
+  Future<Set<String>> linkedContacts() => _guard(() async {
+        final json = await _client.rpc<dynamic>('list_contact_links');
+        return {
+          for (final link in json! as List)
+            (link as Map)['contact_id'] as String,
+        };
+      });
 
   static ServerTransfer _transfer(Object? json) =>
       ServerTransfer.fromJson(Map<String, dynamic>.from(json! as Map));
@@ -154,6 +219,7 @@ class SupabaseTransferService implements TransferService {
         'unknown' => TransferError.unknownCode,
         'own' => TransferError.ownTransfer,
         'not_open' => TransferError.notOpen,
+        'not_linked' => TransferError.notLinked,
         _ when error.code == '42501' || error.code == 'PGRST301' =>
           TransferError.notSignedIn,
         _ => TransferError.unknown,

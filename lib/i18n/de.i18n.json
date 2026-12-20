@@ -329,7 +329,9 @@
                     "species": "Art",
                     "color": "Farbe"
                 }
-            }
+            },
+            "contact_code": "Mein Kontakt-Code",
+            "contact_code_subtitle": "Damit dir andere Züchter Vögel direkt übergeben können"
         },
         "browser_data": {
             "section": "Dieser Browser",
@@ -693,6 +695,26 @@
             "role_bought": "GEKAUFT",
             "location": "Standort",
             "edit": "Bearbeiten"
+        },
+        "account": {
+            "title": "App-Konto",
+            "linked": "Mit einem App-Konto verknüpft",
+            "linked_hint": "Übergaben an diesen Kontakt kommen direkt in seiner App an.",
+            "not_linked": "Nicht verknüpft",
+            "not_linked_hint": "Mit dem Kontakt-Code des Züchters verknüpfen, um Vögel direkt in seine App zu übergeben.",
+            "link": "Verknüpfen",
+            "unlink": "Verknüpfung lösen",
+            "link_title": "Mit App-Konto verknüpfen",
+            "link_body": "Frag den Züchter nach seinem Kontakt-Code. Er findet ihn unter Konto → Mein Kontakt-Code.",
+            "code_label": "Kontakt-Code",
+            "linked_done": "Kontakt verknüpft",
+            "unlinked_done": "Verknüpfung gelöst",
+            "unlink_title": "Verknüpfung lösen?",
+            "unlink_body": "Übergaben an diesen Kontakt laufen dann wieder über Code oder QR-Code.",
+            "my_code": "Mein Kontakt-Code",
+            "my_code_hint": "Gib diesen Code an Züchter weiter, von denen du Vögel bekommst. Sie sehen dann deinen Namen und deine Züchternummer und können dir Vögel direkt in die App übergeben.",
+            "copy": "Code kopieren",
+            "copied": "Code kopiert"
         }
     },
     "breeding_planner": {
@@ -2049,7 +2071,11 @@
             "delivery_file": "Als Datei",
             "delivery_link": "Per Link & QR-Code",
             "link_hint": "Der Käufer braucht ein kostenloses Konto. Als verkauft markiert und gebucht wird erst, wenn er die Übergabe annimmt.",
-            "action_link": "Link erstellen"
+            "action_link": "Link erstellen",
+            "recipient": "Empfänger",
+            "recipient_anyone": "Jeder mit Code oder QR-Code",
+            "direct_hint": "Die Übergabe erscheint direkt in der App des Empfängers. Als verkauft markiert und gebucht wird erst, wenn er sie annimmt.",
+            "action_direct": "Übergabe senden"
         },
         "export": {
             "shared": "Vogelpass geteilt",
@@ -2142,7 +2168,11 @@
             "revoked": "Übergabe zurückgezogen",
             "import_again": "Importieren",
             "reconciled": "Angenommene Übergaben übernommen: {{count}}",
-            "unknown_bird": "Vogel"
+            "unknown_bird": "Vogel",
+            "tab_received_new": "Erhalten ({{count}} neu)",
+            "to": "an {{name}}",
+            "from": "von {{name}}",
+            "accept": "Annehmen"
         },
         "accept": {
             "title": "Übergabe annehmen",
@@ -2157,7 +2187,8 @@
         },
         "events": {
             "created": "Übergabe erstellt",
-            "failed": "Die Übergabe konnte nicht erstellt werden"
+            "failed": "Die Übergabe konnte nicht erstellt werden",
+            "created_direct": "Übergabe gesendet. Sie erscheint direkt in der App des Empfängers."
         },
         "errors": {
             "rate_limited": "Zu viele Versuche. Bitte versuche es später noch einmal",
@@ -2167,7 +2198,8 @@
             "not_open": "Diese Übergabe ist abgelaufen, zurückgezogen oder schon angenommen",
             "not_signed_in": "Bitte melde dich erneut an",
             "network": "Der Server ist nicht erreichbar. Bitte prüfe deine Internetverbindung",
-            "unknown": "Das hat nicht geklappt. Bitte versuche es noch einmal"
+            "unknown": "Das hat nicht geklappt. Bitte versuche es noch einmal",
+            "not_linked": "Dieser Kontakt ist mit keinem App-Konto verknüpft"
         },
         "scan": {
             "title": "QR-Code scannen",

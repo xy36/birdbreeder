@@ -16,6 +16,9 @@ abstract class TransfersState with _$TransfersState {
   const factory TransfersState({
     @Default(<ServerTransfer>[]) List<ServerTransfer> outgoing,
     @Default(<ServerTransfer>[]) List<ServerTransfer> received,
+
+    /// Open transfers sent directly to this account (issue #134).
+    @Default(<ServerTransfer>[]) List<ServerTransfer> incoming,
     @Default(false) bool loading,
     @Default(false) bool busy,
   }) = _TransfersState;
@@ -49,7 +52,7 @@ class TransfersCubit extends Cubit<TransfersState>
   final TransferService _service;
   final TransferReconciler? _reconciler;
 
-  /// Applies accepted transfers, then loads both lists.
+  /// Applies accepted transfers, then loads all lists.
   Future<void> load() async {
     emit(state.copyWith(loading: true));
     try {
@@ -57,7 +60,14 @@ class TransfersCubit extends Cubit<TransfersState>
       if (handled > 0) emitPresentation(TransfersEvent.reconciled(handled));
       final outgoing = await _service.outgoing();
       final received = await _service.received();
-      emit(state.copyWith(outgoing: outgoing, received: received));
+      final incoming = await _service.incoming();
+      emit(
+        state.copyWith(
+          outgoing: outgoing,
+          received: received,
+          incoming: incoming,
+        ),
+      );
     } on TransferException catch (error) {
       emitPresentation(TransfersEvent.failed(error.error));
     } finally {

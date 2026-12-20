@@ -12,6 +12,8 @@ ServerTransfer testTransfer({
   Map<String, dynamic> options = const {},
   Map<String, dynamic>? buyerProfile,
   DateTime? sellerAckAt,
+  String? toContact,
+  String? fromName,
 }) =>
     ServerTransfer(
       id: id,
@@ -28,6 +30,8 @@ ServerTransfer testTransfer({
       acceptedAt:
           status == TransferStatus.accepted ? DateTime.utc(2026, 12, 14) : null,
       sellerAckAt: sellerAckAt,
+      toContact: toContact,
+      fromName: fromName,
     );
 
 /// An in-memory transfer service that records calls.
@@ -38,11 +42,23 @@ class FakeTransferService implements TransferService {
   /// The buyer's received transfers.
   List<ServerTransfer> receivedTransfers = [];
 
+  /// Open transfers sent directly to this account.
+  List<ServerTransfer> incomingTransfers = [];
+
+  /// Ids of linked contacts.
+  final links = <String>{};
+
+  /// What `linkContact` returns for a known code.
+  BuyerProfile linkedProfile = (name: 'Ben', breederNumber: 'B-7');
+
   /// Calls in order.
   final calls = <String>[];
 
   /// When set, the next call throws this error once.
   TransferError? failWith;
+
+  /// When true, `linkContactFromTransfer` fails.
+  bool failLink = false;
 
   /// Package bytes `download` returns.
   Uint8List package = Uint8List.fromList([1, 2, 3]);
@@ -63,8 +79,9 @@ class FakeTransferService implements TransferService {
     double? price,
     String? currency,
     Uint8List? previewPhoto,
+    String? toContactId,
   }) async {
-    _call('create $birdId');
+    _call('create $birdId${toContactId == null ? '' : ' to $toContactId'}');
     return testTransfer(birdId: birdId, status: TransferStatus.open);
   }
 
@@ -78,6 +95,12 @@ class FakeTransferService implements TransferService {
   Future<List<ServerTransfer>> received() async {
     _call('received');
     return receivedTransfers;
+  }
+
+  @override
+  Future<List<ServerTransfer>> incoming() async {
+    _call('incoming');
+    return incomingTransfers;
   }
 
   @override
@@ -103,5 +126,40 @@ class FakeTransferService implements TransferService {
       for (final t in outgoingTransfers)
         if (t.id == id) t.copyWith(sellerAckAt: handled) else t,
     ];
+  }
+
+  @override
+  Future<String> myContactCode(BuyerProfile profile) async {
+    _call('code ${profile.name}');
+    return 'KLMNPQRSTV';
+  }
+
+  @override
+  Future<BuyerProfile> linkContact(String contactId, String code) async {
+    _call('link $contactId $code');
+    links.add(contactId);
+    return linkedProfile;
+  }
+
+  @override
+  Future<void> linkContactFromTransfer(
+    String contactId,
+    String transferId,
+  ) async {
+    _call('link $contactId from $transferId');
+    if (failLink) throw const TransferException(TransferError.network);
+    links.add(contactId);
+  }
+
+  @override
+  Future<void> unlinkContact(String contactId) async {
+    _call('unlink $contactId');
+    links.remove(contactId);
+  }
+
+  @override
+  Future<Set<String>> linkedContacts() async {
+    _call('links');
+    return {...links};
   }
 }

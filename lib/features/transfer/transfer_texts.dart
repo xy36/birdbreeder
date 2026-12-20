@@ -10,6 +10,7 @@ String transferErrorText(Translations tr, TransferError error) {
     TransferError.unknownCode => errors.unknown_code,
     TransferError.ownTransfer => errors.own_transfer,
     TransferError.notOpen => errors.not_open,
+    TransferError.notLinked => errors.not_linked,
     TransferError.notSignedIn => errors.not_signed_in,
     TransferError.network => errors.network,
     TransferError.unknown => errors.unknown,

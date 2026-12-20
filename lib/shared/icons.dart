@@ -212,6 +212,9 @@ abstract final class AppIcons {
   static const IconData onlineAccount = _Phosphor.userCircle;
   static const IconData viewTable = _Phosphor.table;
   static const IconData qrScan = _Phosphor.qrCode;
+  static const IconData contactCode = _Phosphor.qrCode;
+  static const IconData contactLinked = _Phosphor.linkSimple;
+  static const IconData contactUnlink = _Phosphor.linkBreak;
 
   // Selected navigation destinations, see DuotoneIcon.
   static const DuotoneIconData menuHomeSelected = (
@@ -339,6 +342,8 @@ abstract final class _Phosphor {
   static const info = IconData(0xe2ce, fontFamily: 'PhosphorRegular');
   static const kanban = IconData(0xeb54, fontFamily: 'PhosphorRegular');
   static const layout = IconData(0xe6d6, fontFamily: 'PhosphorRegular');
+  static const linkBreak = IconData(0xe2e4, fontFamily: 'PhosphorRegular');
+  static const linkSimple = IconData(0xe2e6, fontFamily: 'PhosphorRegular');
   static const list = IconData(0xe2f0, fontFamily: 'PhosphorRegular');
   static const magnifyingGlass =
       IconData(0xe30c, fontFamily: 'PhosphorRegular');
