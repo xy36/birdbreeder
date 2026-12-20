@@ -5,6 +5,7 @@ import 'package:birdbreeder/services/sync/image_sync_hub.dart';
 import 'package:birdbreeder/services/sync/sync_cubit.dart';
 import 'package:birdbreeder/services/sync/sync_link.dart';
 import 'package:birdbreeder/services/sync/sync_linker.dart';
+import 'package:birdbreeder/services/workspace/active_bestand.dart';
 
 /// Whether this device syncs with the account [userId].
 bool isLinkedTo(String userId) =>
@@ -19,6 +20,10 @@ LeaveAccount? leaveAccount() {
   return ({required removeData}) async {
     s1<SyncCubit>().disconnect();
     if (s1.isRegistered<ImageSyncHub>()) s1<ImageSyncHub>().active = null;
+    // The shared Bestände hold others' data, which must not stay (B-91).
+    if (s1.isRegistered<ActiveBestand>()) {
+      await s1<ActiveBestand>().forgetAllShared();
+    }
     final linker = s1<SyncLinker>();
     if (!removeData) return linker.detach();
     await linker.remove();

@@ -2660,6 +2660,9 @@ class _TranslationsAccountOnlineNl extends TranslationsAccountOnlineDe {
   String get switch_first_body =>
       'Je bekijkt een gedeeld bestand. Wissel naar je eigen bestand voordat je uitlogt.';
   @override
+  String get switch_first_delete_body =>
+      'Je bekijkt een gedeeld bestand. Wissel naar je eigen bestand voordat je je account verwijdert.';
+  @override
   String get switch_first_action => 'Naar mijn bestand';
 }
 

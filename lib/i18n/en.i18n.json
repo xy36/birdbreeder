@@ -337,6 +337,7 @@
             "bestands_shared": "Shown: a shared stock",
             "switch_first_title": "Switch to your own stock first",
             "switch_first_body": "You are looking at a shared stock. Switch to your own stock before you sign out.",
+            "switch_first_delete_body": "You are looking at a shared stock. Switch to your own stock before you delete your account.",
             "switch_first_action": "To my own stock"
         },
         "browser_data": {

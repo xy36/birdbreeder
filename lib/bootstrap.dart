@@ -119,8 +119,9 @@ Future<void> _keepBrowserData() async {
 Future<void> _collectOrphanImages() async {
   final logger = s1.get<LoggingService>().logger;
   try {
-    final deleted =
-        await ImageStore.gc(await ImageReferenceResolver.referencedHashes());
+    final deleted = await ImageStore.gc(
+      await ImageReferenceResolver.referencedHashesOnDevice(),
+    );
     if (deleted > 0) logger.i('Deleted $deleted unused photos');
   } on Object catch (e, st) {
     logger.w('Photo clean-up failed: $e', error: e, stackTrace: st);
@@ -152,7 +153,7 @@ Future<void> _maybeAutoSnapshot() async {
       // during restore). Blobs of the kept snapshots stay, so restoring one
       // still finds its photos.
       await ImageStore.gc({
-        ...await ImageReferenceResolver.referencedHashes(),
+        ...await ImageReferenceResolver.referencedHashesOnDevice(),
         ...await BackupService.imageHashesInSnapshots(),
       });
     }

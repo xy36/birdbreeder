@@ -2663,6 +2663,9 @@ class _TranslationsAccountOnlineEs extends TranslationsAccountOnlineDe {
   String get switch_first_body =>
       'Estás viendo un plantel compartido. Cambia a tu propio plantel antes de cerrar sesión.';
   @override
+  String get switch_first_delete_body =>
+      'Estás viendo un plantel compartido. Cambia a tu propio plantel antes de eliminar tu cuenta.';
+  @override
   String get switch_first_action => 'A mi plantel';
 }
 

@@ -337,6 +337,7 @@
             "bestands_shared": "Getoond: een gedeeld bestand",
             "switch_first_title": "Eerst naar je eigen bestand",
             "switch_first_body": "Je bekijkt een gedeeld bestand. Wissel naar je eigen bestand voordat je uitlogt.",
+            "switch_first_delete_body": "Je bekijkt een gedeeld bestand. Wissel naar je eigen bestand voordat je je account verwijdert.",
             "switch_first_action": "Naar mijn bestand"
         },
         "browser_data": {

@@ -2665,6 +2665,9 @@ class _TranslationsAccountOnlineFr extends TranslationsAccountOnlineDe {
   String get switch_first_body =>
       'Vous consultez un cheptel partagé. Revenez à votre propre cheptel avant de vous déconnecter.';
   @override
+  String get switch_first_delete_body =>
+      'Vous consultez un cheptel partagé. Revenez à votre propre cheptel avant de supprimer votre compte.';
+  @override
   String get switch_first_action => 'Vers mon cheptel';
 }
 

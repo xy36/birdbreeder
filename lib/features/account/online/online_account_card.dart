@@ -232,6 +232,16 @@ class OnlineAccountCard extends StatelessWidget {
 
   Future<void> _confirmDelete(BuildContext context) async {
     final tr = context.tr;
+    if (_showsShared) {
+      final switchNow = await _confirm(
+        context,
+        title: tr.account.online.switch_first_title,
+        body: tr.account.online.switch_first_delete_body,
+        action: tr.account.online.switch_first_action,
+      );
+      if (switchNow) await switchBestand(null);
+      return;
+    }
     final cubit = context.read<OnlineAccountCubit>();
     final confirmed = await _confirm(
       context,

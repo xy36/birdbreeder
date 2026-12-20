@@ -1,3 +1,4 @@
+import 'package:birdbreeder/services/sync/sync_link.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Remembers which Bestand this device shows: its own or a shared one
@@ -25,6 +26,18 @@ class ActiveBestand {
   /// Whether a shared Bestand is shown.
   bool get isShared => sharedId != null;
 
+  /// The shared Bestände whose database is on this device and not
+  /// forgotten: the one shown and every one still linked to an account.
+  Set<String> get sharedOnDevice {
+    const prefix = SyncLink.sharedUserKeyPrefix;
+    final forgotten = {...?prefs.getStringList(_forgottenKey)};
+    return {
+      if (sharedId case final id?) id,
+      for (final key in prefs.getKeys())
+        if (key.startsWith(prefix)) key.substring(prefix.length),
+    }.difference(forgotten);
+  }
+
   /// The name of the database to open now.
   String get databaseName => databaseNameFor(sharedId);
 
@@ -51,6 +64,15 @@ class ActiveBestand {
     if (sharedId == id) await select(null);
     final forgotten = {...?prefs.getStringList(_forgottenKey), id};
     await prefs.setStringList(_forgottenKey, forgotten.toList());
+  }
+
+  /// Forgets every shared Bestand on this device and unlinks it, as when
+  /// the account signs out here.
+  Future<void> forgetAllShared() async {
+    for (final id in sharedOnDevice) {
+      await SyncLink(prefs, sharedBestand: id).setLinkedUser(null);
+      await forget(id);
+    }
   }
 
   /// Deletes the databases of forgotten Bestände with [delete], except the
