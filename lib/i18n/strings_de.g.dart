@@ -109,6 +109,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
       TranslationsWebUpdateDe.internal(_root);
   late final TranslationsWebTabsDe web_tabs =
       TranslationsWebTabsDe.internal(_root);
+  late final TranslationsBestandsDe bestands =
+      TranslationsBestandsDe.internal(_root);
 }
 
 // Path: app
@@ -2250,6 +2252,123 @@ class TranslationsWebTabsDe {
   String get use_here => 'Hier verwenden';
 }
 
+// Path: bestands
+class TranslationsBestandsDe {
+  TranslationsBestandsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Gemeinsame Bestände'
+  String get title => 'Gemeinsame Bestände';
+
+  /// de: 'Teile deinen Bestand mit Familie oder Zuchtfreunden. Jeder Bestand hat seine eigenen Daten; du wechselst zwischen ihnen, dein eigener bleibt unverändert.'
+  String get intro =>
+      'Teile deinen Bestand mit Familie oder Zuchtfreunden. Jeder Bestand hat seine eigenen Daten; du wechselst zwischen ihnen, dein eigener bleibt unverändert.';
+
+  /// de: 'Mein Bestand'
+  String get own => 'Mein Bestand';
+
+  /// de: 'Bestand von {{name}}'
+  String of_owner({required Object Name}) => 'Bestand von ${Name}';
+
+  /// de: 'Unbekannt'
+  String get someone => 'Unbekannt';
+
+  /// de: 'angezeigt'
+  String get shown => 'angezeigt';
+
+  /// de: 'Öffnen'
+  String get open => 'Öffnen';
+
+  /// de: 'Mit Code beitreten'
+  String get join => 'Mit Code beitreten';
+
+  /// de: 'Gib den Einladungscode ein, den du vom Inhaber bekommen hast.'
+  String get join_body =>
+      'Gib den Einladungscode ein, den du vom Inhaber bekommen hast.';
+
+  /// de: 'Beitreten'
+  String get join_action => 'Beitreten';
+
+  /// de: 'Einladungscode'
+  String get code_label => 'Einladungscode';
+
+  /// de: 'Verlassen'
+  String get leave => 'Verlassen';
+
+  /// de: 'Bestand verlassen?'
+  String get leave_title => 'Bestand verlassen?';
+
+  /// de: 'Die Daten dieses Bestands werden von diesem Gerät entfernt. Der Inhaber behält sie und kann dich wieder einladen.'
+  String get leave_body =>
+      'Die Daten dieses Bestands werden von diesem Gerät entfernt. Der Inhaber behält sie und kann dich wieder einladen.';
+
+  /// de: 'Du hast den Bestand verlassen.'
+  String get left => 'Du hast den Bestand verlassen.';
+
+  /// de: 'Mitglieder meines Bestands'
+  String get members_title => 'Mitglieder meines Bestands';
+
+  /// de: 'Schalte zuerst die Synchronisierung ein, damit dein Bestand auf dem Server liegt. Dann kannst du andere einladen.'
+  String get sync_first =>
+      'Schalte zuerst die Synchronisierung ein, damit dein Bestand auf dem Server liegt. Dann kannst du andere einladen.';
+
+  /// de: 'Wechsle zu deinem eigenen Bestand und schalte dort die Synchronisierung ein. Dann kannst du andere einladen.'
+  String get sync_first_shared =>
+      'Wechsle zu deinem eigenen Bestand und schalte dort die Synchronisierung ein. Dann kannst du andere einladen.';
+
+  /// de: 'Inhaber'
+  String get role_owner => 'Inhaber';
+
+  /// de: 'Mitglied'
+  String get role_member => 'Mitglied';
+
+  /// de: 'du'
+  String get you => 'du';
+
+  /// de: 'Entfernen'
+  String get remove => 'Entfernen';
+
+  /// de: '{{name}} entfernen?'
+  String remove_title({required Object Name}) => '${Name} entfernen?';
+
+  /// de: 'Das Mitglied sieht deinen Bestand danach nicht mehr. Du kannst es später wieder einladen.'
+  String get remove_body =>
+      'Das Mitglied sieht deinen Bestand danach nicht mehr. Du kannst es später wieder einladen.';
+
+  /// de: 'Mitglied entfernt.'
+  String get removed => 'Mitglied entfernt.';
+
+  /// de: 'Einladungscode erstellen'
+  String get invite => 'Einladungscode erstellen';
+
+  /// de: 'Gib diesen Code an die Person weiter, die mitarbeiten soll. Er gilt bis {{date}} und nur einmal.'
+  String invite_hint({required Object Date}) =>
+      'Gib diesen Code an die Person weiter, die mitarbeiten soll. Er gilt bis ${Date} und nur einmal.';
+
+  /// de: 'Kopieren'
+  String get copy => 'Kopieren';
+
+  /// de: 'Code kopiert.'
+  String get copied => 'Code kopiert.';
+
+  /// de: 'Zurückziehen'
+  String get revoke => 'Zurückziehen';
+
+  late final TranslationsBestandsErrorsDe errors =
+      TranslationsBestandsErrorsDe.internal(_root);
+
+  /// de: '(one) {1 Mitglied} (other) {{{count}} Mitglieder}'
+  String members_count({required num n, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        n,
+        one: '1 Mitglied',
+        other: '${Count} Mitglieder',
+      );
+}
+
 // Path: finances.categories
 class TranslationsFinancesCategoriesDe {
   TranslationsFinancesCategoriesDe.internal(this._root);
@@ -2855,6 +2974,25 @@ class TranslationsAccountOnlineDe {
   /// de: 'Damit dir andere Züchter Vögel direkt übergeben können'
   String get contact_code_subtitle =>
       'Damit dir andere Züchter Vögel direkt übergeben können';
+
+  /// de: 'Gemeinsame Bestände'
+  String get bestands => 'Gemeinsame Bestände';
+
+  /// de: 'Angezeigt: dein eigener Bestand'
+  String get bestands_own => 'Angezeigt: dein eigener Bestand';
+
+  /// de: 'Angezeigt: ein gemeinsamer Bestand'
+  String get bestands_shared => 'Angezeigt: ein gemeinsamer Bestand';
+
+  /// de: 'Zuerst zum eigenen Bestand wechseln'
+  String get switch_first_title => 'Zuerst zum eigenen Bestand wechseln';
+
+  /// de: 'Du siehst gerade einen gemeinsamen Bestand. Wechsle zu deinem eigenen Bestand, bevor du dich abmeldest.'
+  String get switch_first_body =>
+      'Du siehst gerade einen gemeinsamen Bestand. Wechsle zu deinem eigenen Bestand, bevor du dich abmeldest.';
+
+  /// de: 'Zum eigenen Bestand'
+  String get switch_first_action => 'Zum eigenen Bestand';
 }
 
 // Path: account.browser_data
@@ -6541,6 +6679,37 @@ class TranslationsTransferLinkDe {
   /// de: 'Übergaben per Code brauchen ein Online-Konto. Lade den Vogel auf der Übergabe-Seite als Datei herunter.'
   String get no_account =>
       'Übergaben per Code brauchen ein Online-Konto. Lade den Vogel auf der Übergabe-Seite als Datei herunter.';
+}
+
+// Path: bestands.errors
+class TranslationsBestandsErrorsDe {
+  TranslationsBestandsErrorsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Diesen Code gibt es nicht.'
+  String get unknown_code => 'Diesen Code gibt es nicht.';
+
+  /// de: 'Der Code wurde schon benutzt oder ist abgelaufen.'
+  String get not_open => 'Der Code wurde schon benutzt oder ist abgelaufen.';
+
+  /// de: 'Das ist ein Code für deinen eigenen Bestand.'
+  String get own => 'Das ist ein Code für deinen eigenen Bestand.';
+
+  /// de: 'Das darf nur der Inhaber.'
+  String get not_owner => 'Das darf nur der Inhaber.';
+
+  /// de: 'Zu viele Versuche. Bitte warte etwas.'
+  String get rate_limited => 'Zu viele Versuche. Bitte warte etwas.';
+
+  /// de: 'Keine Verbindung zum Server.'
+  String get network => 'Keine Verbindung zum Server.';
+
+  /// de: 'Das hat nicht geklappt. Bitte versuche es noch einmal.'
+  String get unknown =>
+      'Das hat nicht geklappt. Bitte versuche es noch einmal.';
 }
 
 // Path: finances.categories.filters

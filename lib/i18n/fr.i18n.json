@@ -331,7 +331,13 @@
                 }
             },
             "contact_code": "Mon code contact",
-            "contact_code_subtitle": "Pour que d'autres éleveurs vous remettent des oiseaux directement"
+            "contact_code_subtitle": "Pour que d'autres éleveurs vous remettent des oiseaux directement",
+            "bestands": "Cheptels partagés",
+            "bestands_own": "Affiché : votre propre cheptel",
+            "bestands_shared": "Affiché : un cheptel partagé",
+            "switch_first_title": "Revenez d'abord à votre cheptel",
+            "switch_first_body": "Vous consultez un cheptel partagé. Revenez à votre propre cheptel avant de vous déconnecter.",
+            "switch_first_action": "Vers mon cheptel"
         },
         "browser_data": {
             "section": "Ce navigateur",
@@ -2221,5 +2227,50 @@
         "yielded_title": "Ouvert dans un autre onglet",
         "yielded_body": "BirdBreeder est maintenant utilisé dans un autre onglet. Ici, l'application est en pause.",
         "use_here": "Utiliser ici"
+    },
+    "bestands": {
+        "title": "Cheptels partagés",
+        "intro": "Partagez votre cheptel avec votre famille ou des amis éleveurs. Chaque cheptel a ses propres données ; vous passez de l'un à l'autre et le vôtre reste inchangé.",
+        "own": "Mon cheptel",
+        "of_owner": "Cheptel de {{name}}",
+        "someone": "Inconnu",
+        "shown": "affiché",
+        "open": "Ouvrir",
+        "join": "Rejoindre avec un code",
+        "join_body": "Saisissez le code d'invitation reçu du propriétaire.",
+        "join_action": "Rejoindre",
+        "code_label": "Code d'invitation",
+        "leave": "Quitter",
+        "leave_title": "Quitter ce cheptel ?",
+        "leave_body": "Les données de ce cheptel sont retirées de cet appareil. Le propriétaire les conserve et peut vous réinviter.",
+        "left": "Vous avez quitté le cheptel.",
+        "members_title": "Membres de mon cheptel",
+        "sync_first": "Activez d'abord la synchronisation pour que votre cheptel soit sur le serveur. Vous pourrez ensuite inviter d'autres personnes.",
+        "sync_first_shared": "Revenez à votre propre cheptel et activez-y la synchronisation. Vous pourrez ensuite inviter d'autres personnes.",
+        "role_owner": "Propriétaire",
+        "role_member": "Membre",
+        "you": "vous",
+        "remove": "Retirer",
+        "remove_title": "Retirer {{name}} ?",
+        "remove_body": "Le membre ne verra plus votre cheptel. Vous pourrez l'inviter de nouveau plus tard.",
+        "removed": "Membre retiré.",
+        "invite": "Créer un code d'invitation",
+        "invite_hint": "Donnez ce code à la personne qui doit rejoindre. Il est valable jusqu'au {{date}} et une seule fois.",
+        "copy": "Copier",
+        "copied": "Code copié.",
+        "revoke": "Retirer le code",
+        "errors": {
+            "unknown_code": "Ce code n'existe pas.",
+            "not_open": "Ce code a déjà été utilisé ou a expiré.",
+            "own": "Ce code concerne votre propre cheptel.",
+            "not_owner": "Seul le propriétaire peut le faire.",
+            "rate_limited": "Trop de tentatives. Patientez un instant.",
+            "network": "Pas de connexion au serveur.",
+            "unknown": "Cela n'a pas fonctionné. Veuillez réessayer."
+        },
+        "members_count": {
+            "one": "1 membre",
+            "other": "{{count}} membres"
+        }
     }
 }

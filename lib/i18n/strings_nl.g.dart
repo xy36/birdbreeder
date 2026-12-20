@@ -146,6 +146,9 @@ class TranslationsNl extends Translations
       _TranslationsWebUpdateNl._(_root);
   @override
   late final _TranslationsWebTabsNl web_tabs = _TranslationsWebTabsNl._(_root);
+  @override
+  late final _TranslationsBestandsNl bestands =
+      _TranslationsBestandsNl._(_root);
 }
 
 // Path: app
@@ -2039,6 +2042,94 @@ class _TranslationsWebTabsNl extends TranslationsWebTabsDe {
   String get use_here => 'Hier gebruiken';
 }
 
+// Path: bestands
+class _TranslationsBestandsNl extends TranslationsBestandsDe {
+  _TranslationsBestandsNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Gedeelde bestanden';
+  @override
+  String get intro =>
+      'Deel je bestand met familie of kweekvrienden. Elk bestand heeft zijn eigen gegevens; je wisselt ertussen en je eigen bestand blijft ongewijzigd.';
+  @override
+  String get own => 'Mijn bestand';
+  @override
+  String of_owner({required Object Name}) => 'Bestand van ${Name}';
+  @override
+  String get someone => 'Onbekend';
+  @override
+  String get shown => 'getoond';
+  @override
+  String get open => 'Openen';
+  @override
+  String get join => 'Deelnemen met code';
+  @override
+  String get join_body =>
+      'Voer de uitnodigingscode in die je van de eigenaar hebt gekregen.';
+  @override
+  String get join_action => 'Deelnemen';
+  @override
+  String get code_label => 'Uitnodigingscode';
+  @override
+  String get leave => 'Verlaten';
+  @override
+  String get leave_title => 'Dit bestand verlaten?';
+  @override
+  String get leave_body =>
+      'De gegevens van dit bestand worden van dit apparaat verwijderd. De eigenaar houdt ze en kan je opnieuw uitnodigen.';
+  @override
+  String get left => 'Je hebt het bestand verlaten.';
+  @override
+  String get members_title => 'Leden van mijn bestand';
+  @override
+  String get sync_first =>
+      'Zet eerst synchronisatie aan, zodat je bestand op de server staat. Daarna kun je anderen uitnodigen.';
+  @override
+  String get sync_first_shared =>
+      'Wissel naar je eigen bestand en zet daar synchronisatie aan. Daarna kun je anderen uitnodigen.';
+  @override
+  String get role_owner => 'Eigenaar';
+  @override
+  String get role_member => 'Lid';
+  @override
+  String get you => 'jij';
+  @override
+  String get remove => 'Verwijderen';
+  @override
+  String remove_title({required Object Name}) => '${Name} verwijderen?';
+  @override
+  String get remove_body =>
+      'Het lid ziet je bestand daarna niet meer. Je kunt het later opnieuw uitnodigen.';
+  @override
+  String get removed => 'Lid verwijderd.';
+  @override
+  String get invite => 'Uitnodigingscode maken';
+  @override
+  String invite_hint({required Object Date}) =>
+      'Geef deze code aan de persoon die mee moet doen. Hij werkt tot ${Date} en maar één keer.';
+  @override
+  String get copy => 'Kopiëren';
+  @override
+  String get copied => 'Code gekopieerd.';
+  @override
+  String get revoke => 'Intrekken';
+  @override
+  late final _TranslationsBestandsErrorsNl errors =
+      _TranslationsBestandsErrorsNl._(_root);
+  @override
+  String members_count({required num n, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        n,
+        one: '1 lid',
+        other: '${Count} leden',
+      );
+}
+
 // Path: finances.categories
 class _TranslationsFinancesCategoriesNl
     extends TranslationsFinancesCategoriesDe {
@@ -2557,6 +2648,19 @@ class _TranslationsAccountOnlineNl extends TranslationsAccountOnlineDe {
   @override
   String get contact_code_subtitle =>
       'Zodat andere kwekers je vogels direct kunnen overdragen';
+  @override
+  String get bestands => 'Gedeelde bestanden';
+  @override
+  String get bestands_own => 'Getoond: je eigen bestand';
+  @override
+  String get bestands_shared => 'Getoond: een gedeeld bestand';
+  @override
+  String get switch_first_title => 'Eerst naar je eigen bestand';
+  @override
+  String get switch_first_body =>
+      'Je bekijkt een gedeeld bestand. Wissel naar je eigen bestand voordat je uitlogt.';
+  @override
+  String get switch_first_action => 'Naar mijn bestand';
 }
 
 // Path: account.browser_data
@@ -5846,6 +5950,31 @@ class _TranslationsTransferLinkNl extends TranslationsTransferLinkDe {
   @override
   String get no_account =>
       'Overdrachten met een code vereisen een online account. Download de vogel als bestand op de overdrachtspagina.';
+}
+
+// Path: bestands.errors
+class _TranslationsBestandsErrorsNl extends TranslationsBestandsErrorsDe {
+  _TranslationsBestandsErrorsNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get unknown_code => 'Deze code bestaat niet.';
+  @override
+  String get not_open => 'De code is al gebruikt of verlopen.';
+  @override
+  String get own => 'Dit is een code voor je eigen bestand.';
+  @override
+  String get not_owner => 'Alleen de eigenaar mag dit.';
+  @override
+  String get rate_limited => 'Te veel pogingen. Wacht even.';
+  @override
+  String get network => 'Geen verbinding met de server.';
+  @override
+  String get unknown => 'Dat is niet gelukt. Probeer het opnieuw.';
 }
 
 // Path: finances.categories.filters

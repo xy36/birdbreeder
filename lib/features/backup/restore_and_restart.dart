@@ -6,10 +6,12 @@ import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
 import 'package:birdbreeder/services/database/app_database.dart';
+import 'package:birdbreeder/services/initialization_service.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/platform/database/database_file.dart';
 import 'package:birdbreeder/services/platform/reload/page_reload.dart';
 import 'package:birdbreeder/services/snackbar_service.dart';
+import 'package:birdbreeder/services/workspace/active_bestand.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
@@ -28,6 +30,7 @@ import 'package:flutter/widgets.dart';
 /// database is in place; embedded photos come out of the bundle itself.
 Future<void> restoreAndRestart(File file) async {
   await BackupService.validateBackup(file);
+  await _showOwnBestand();
   final externalHashes = await CloudBackupManager.imageHashesFromBundle(file);
 
   if (s1.isRegistered<AppDatabase>()) {
@@ -50,8 +53,7 @@ Future<void> restoreAndRestart(File file) async {
     );
   }
 
-  await initializeDependencyInjection();
-  runApp(TranslationProvider(child: const App()));
+  await _startAgain();
 
   if (failure != null) {
     final message =
@@ -76,8 +78,20 @@ Future<void> restartApp() async {
     await s1.get<AppDatabase>().close();
   }
   await s1.reset();
+  await _startAgain();
+}
+
+/// Registers every service again, preferences first, and shows the app.
+Future<void> _startAgain() async {
+  await InitializationService.initialize();
   await initializeDependencyInjection();
   runApp(TranslationProvider(child: const App()));
+}
+
+/// Shows the shared Bestand [id], or the own one, after a restart (B-91).
+Future<void> switchBestand(String? id) async {
+  await s1<ActiveBestand>().select(id);
+  await restartApp();
 }
 
 /// Replaces the browser's data with the backup [bytes] and reloads the page.
@@ -91,6 +105,7 @@ Future<void> restoreInBrowser(List<int> bytes) async {
   // Photos first: should the database step fail, unused ones are cleaned up
   // on a later start, while a restored database never lacks its photos.
   await BackupService.restoreImagesOf(bytes);
+  await _showOwnBestand();
   if (s1.isRegistered<AppDatabase>()) {
     await s1.get<AppDatabase>().close();
   }
@@ -106,6 +121,11 @@ Future<void> restoreInBrowser(List<int> bytes) async {
     );
   }
   reloadPage();
+}
+
+/// A backup always holds the own Bestand, so a restore shows it afterwards.
+Future<void> _showOwnBestand() async {
+  if (s1.isRegistered<ActiveBestand>()) await s1<ActiveBestand>().select(null);
 }
 
 /// The part of a restore error worth showing: a rejected file explains itself

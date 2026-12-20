@@ -9,6 +9,7 @@ import 'package:birdbreeder/features/account/account_page.dart';
 import 'package:birdbreeder/features/account/account_section.dart';
 import 'package:birdbreeder/features/account/online/online_sign_in_page.dart';
 import 'package:birdbreeder/features/backup/backup_list_page.dart';
+import 'package:birdbreeder/features/bestands/shared_bestands_page.dart';
 import 'package:birdbreeder/features/bird_passport/presentation/passport_import_page.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/bird_page.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/birds_overview_page.dart';
@@ -99,6 +100,7 @@ class AppRouter extends RootStackRouter {
             AutoRoute(page: BackupListRoute.page, path: 'account/backups'),
             AutoRoute(page: OnlineSignInRoute.page, path: 'account/sign-in'),
             AutoRoute(page: MyTransfersRoute.page, path: 'transfers'),
+            AutoRoute(page: SharedBestandsRoute.page, path: 'bestands'),
             AutoRoute(page: SyncLinkRoute.page, path: 'sync/link'),
             AutoRoute(page: DuplicatesRoute.page, path: 'sync/duplicates'),
             AutoRoute(page: AcceptTransferRoute.page, path: 'transfers/accept'),

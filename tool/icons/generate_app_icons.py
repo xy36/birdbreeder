@@ -17,6 +17,13 @@ import sys
 
 # AppIcons name -> Phosphor glyph. A "fill:" prefix draws the filled style.
 MAPPING = {
+    'bestands': 'usersThree',
+    'bestandActive': 'checkCircle',
+    'bestandJoin': 'signIn',
+    'bestandLeave': 'signOut',
+    'bestandMember': 'user',
+    'bestandMemberRemove': 'userMinus',
+    'bestandInvite': 'userPlus',
     'breedingPairStatusPaused': 'pause',
     'breedingPairStatusFinished': 'stop',
     'breedingPairStatusActive': 'play',

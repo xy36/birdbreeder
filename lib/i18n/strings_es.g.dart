@@ -146,6 +146,9 @@ class TranslationsEs extends Translations
       _TranslationsWebUpdateEs._(_root);
   @override
   late final _TranslationsWebTabsEs web_tabs = _TranslationsWebTabsEs._(_root);
+  @override
+  late final _TranslationsBestandsEs bestands =
+      _TranslationsBestandsEs._(_root);
 }
 
 // Path: app
@@ -2038,6 +2041,94 @@ class _TranslationsWebTabsEs extends TranslationsWebTabsDe {
   String get use_here => 'Usar aquí';
 }
 
+// Path: bestands
+class _TranslationsBestandsEs extends TranslationsBestandsDe {
+  _TranslationsBestandsEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Plantel compartido';
+  @override
+  String get intro =>
+      'Comparte tu plantel con familia o amigos criadores. Cada plantel tiene sus propios datos; cambias entre ellos y el tuyo no se modifica.';
+  @override
+  String get own => 'Mi plantel';
+  @override
+  String of_owner({required Object Name}) => 'Plantel de ${Name}';
+  @override
+  String get someone => 'Desconocido';
+  @override
+  String get shown => 'mostrado';
+  @override
+  String get open => 'Abrir';
+  @override
+  String get join => 'Unirse con código';
+  @override
+  String get join_body =>
+      'Introduce el código de invitación que te dio el propietario.';
+  @override
+  String get join_action => 'Unirse';
+  @override
+  String get code_label => 'Código de invitación';
+  @override
+  String get leave => 'Salir';
+  @override
+  String get leave_title => '¿Salir de este plantel?';
+  @override
+  String get leave_body =>
+      'Los datos de este plantel se eliminan de este dispositivo. El propietario los conserva y puede invitarte de nuevo.';
+  @override
+  String get left => 'Has salido del plantel.';
+  @override
+  String get members_title => 'Miembros de mi plantel';
+  @override
+  String get sync_first =>
+      'Activa primero la sincronización para que tu plantel esté en el servidor. Después podrás invitar a otros.';
+  @override
+  String get sync_first_shared =>
+      'Cambia a tu propio plantel y activa allí la sincronización. Después podrás invitar a otros.';
+  @override
+  String get role_owner => 'Propietario';
+  @override
+  String get role_member => 'Miembro';
+  @override
+  String get you => 'tú';
+  @override
+  String get remove => 'Quitar';
+  @override
+  String remove_title({required Object Name}) => '¿Quitar a ${Name}?';
+  @override
+  String get remove_body =>
+      'El miembro dejará de ver tu plantel. Puedes invitarlo de nuevo más tarde.';
+  @override
+  String get removed => 'Miembro quitado.';
+  @override
+  String get invite => 'Crear código de invitación';
+  @override
+  String invite_hint({required Object Date}) =>
+      'Da este código a la persona que debe unirse. Vale hasta el ${Date} y solo una vez.';
+  @override
+  String get copy => 'Copiar';
+  @override
+  String get copied => 'Código copiado.';
+  @override
+  String get revoke => 'Retirar';
+  @override
+  late final _TranslationsBestandsErrorsEs errors =
+      _TranslationsBestandsErrorsEs._(_root);
+  @override
+  String members_count({required num n, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        n,
+        one: '1 miembro',
+        other: '${Count} miembros',
+      );
+}
+
 // Path: finances.categories
 class _TranslationsFinancesCategoriesEs
     extends TranslationsFinancesCategoriesDe {
@@ -2560,6 +2651,19 @@ class _TranslationsAccountOnlineEs extends TranslationsAccountOnlineDe {
   @override
   String get contact_code_subtitle =>
       'Para que otros criadores te entreguen aves directamente';
+  @override
+  String get bestands => 'Plantel compartido';
+  @override
+  String get bestands_own => 'Mostrado: tu propio plantel';
+  @override
+  String get bestands_shared => 'Mostrado: un plantel compartido';
+  @override
+  String get switch_first_title => 'Cambia primero a tu plantel';
+  @override
+  String get switch_first_body =>
+      'Estás viendo un plantel compartido. Cambia a tu propio plantel antes de cerrar sesión.';
+  @override
+  String get switch_first_action => 'A mi plantel';
 }
 
 // Path: account.browser_data
@@ -5850,6 +5954,31 @@ class _TranslationsTransferLinkEs extends TranslationsTransferLinkDe {
   @override
   String get no_account =>
       'Las transferencias por código necesitan una cuenta en línea. Descarga el ave como archivo en la página de la transferencia.';
+}
+
+// Path: bestands.errors
+class _TranslationsBestandsErrorsEs extends TranslationsBestandsErrorsDe {
+  _TranslationsBestandsErrorsEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get unknown_code => 'Este código no existe.';
+  @override
+  String get not_open => 'El código ya se usó o ha caducado.';
+  @override
+  String get own => 'Este código es de tu propio plantel.';
+  @override
+  String get not_owner => 'Solo el propietario puede hacerlo.';
+  @override
+  String get rate_limited => 'Demasiados intentos. Espera un momento.';
+  @override
+  String get network => 'Sin conexión con el servidor.';
+  @override
+  String get unknown => 'No ha funcionado. Inténtalo de nuevo.';
 }
 
 // Path: finances.categories.filters

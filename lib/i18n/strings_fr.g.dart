@@ -146,6 +146,9 @@ class TranslationsFr extends Translations
       _TranslationsWebUpdateFr._(_root);
   @override
   late final _TranslationsWebTabsFr web_tabs = _TranslationsWebTabsFr._(_root);
+  @override
+  late final _TranslationsBestandsFr bestands =
+      _TranslationsBestandsFr._(_root);
 }
 
 // Path: app
@@ -2039,6 +2042,94 @@ class _TranslationsWebTabsFr extends TranslationsWebTabsDe {
   String get use_here => 'Utiliser ici';
 }
 
+// Path: bestands
+class _TranslationsBestandsFr extends TranslationsBestandsDe {
+  _TranslationsBestandsFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Cheptels partagés';
+  @override
+  String get intro =>
+      'Partagez votre cheptel avec votre famille ou des amis éleveurs. Chaque cheptel a ses propres données ; vous passez de l\'un à l\'autre et le vôtre reste inchangé.';
+  @override
+  String get own => 'Mon cheptel';
+  @override
+  String of_owner({required Object Name}) => 'Cheptel de ${Name}';
+  @override
+  String get someone => 'Inconnu';
+  @override
+  String get shown => 'affiché';
+  @override
+  String get open => 'Ouvrir';
+  @override
+  String get join => 'Rejoindre avec un code';
+  @override
+  String get join_body =>
+      'Saisissez le code d\'invitation reçu du propriétaire.';
+  @override
+  String get join_action => 'Rejoindre';
+  @override
+  String get code_label => 'Code d\'invitation';
+  @override
+  String get leave => 'Quitter';
+  @override
+  String get leave_title => 'Quitter ce cheptel ?';
+  @override
+  String get leave_body =>
+      'Les données de ce cheptel sont retirées de cet appareil. Le propriétaire les conserve et peut vous réinviter.';
+  @override
+  String get left => 'Vous avez quitté le cheptel.';
+  @override
+  String get members_title => 'Membres de mon cheptel';
+  @override
+  String get sync_first =>
+      'Activez d\'abord la synchronisation pour que votre cheptel soit sur le serveur. Vous pourrez ensuite inviter d\'autres personnes.';
+  @override
+  String get sync_first_shared =>
+      'Revenez à votre propre cheptel et activez-y la synchronisation. Vous pourrez ensuite inviter d\'autres personnes.';
+  @override
+  String get role_owner => 'Propriétaire';
+  @override
+  String get role_member => 'Membre';
+  @override
+  String get you => 'vous';
+  @override
+  String get remove => 'Retirer';
+  @override
+  String remove_title({required Object Name}) => 'Retirer ${Name} ?';
+  @override
+  String get remove_body =>
+      'Le membre ne verra plus votre cheptel. Vous pourrez l\'inviter de nouveau plus tard.';
+  @override
+  String get removed => 'Membre retiré.';
+  @override
+  String get invite => 'Créer un code d\'invitation';
+  @override
+  String invite_hint({required Object Date}) =>
+      'Donnez ce code à la personne qui doit rejoindre. Il est valable jusqu\'au ${Date} et une seule fois.';
+  @override
+  String get copy => 'Copier';
+  @override
+  String get copied => 'Code copié.';
+  @override
+  String get revoke => 'Retirer le code';
+  @override
+  late final _TranslationsBestandsErrorsFr errors =
+      _TranslationsBestandsErrorsFr._(_root);
+  @override
+  String members_count({required num n, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(
+        n,
+        one: '1 membre',
+        other: '${Count} membres',
+      );
+}
+
 // Path: finances.categories
 class _TranslationsFinancesCategoriesFr
     extends TranslationsFinancesCategoriesDe {
@@ -2562,6 +2653,19 @@ class _TranslationsAccountOnlineFr extends TranslationsAccountOnlineDe {
   @override
   String get contact_code_subtitle =>
       'Pour que d\'autres éleveurs vous remettent des oiseaux directement';
+  @override
+  String get bestands => 'Cheptels partagés';
+  @override
+  String get bestands_own => 'Affiché : votre propre cheptel';
+  @override
+  String get bestands_shared => 'Affiché : un cheptel partagé';
+  @override
+  String get switch_first_title => 'Revenez d\'abord à votre cheptel';
+  @override
+  String get switch_first_body =>
+      'Vous consultez un cheptel partagé. Revenez à votre propre cheptel avant de vous déconnecter.';
+  @override
+  String get switch_first_action => 'Vers mon cheptel';
 }
 
 // Path: account.browser_data
@@ -5855,6 +5959,31 @@ class _TranslationsTransferLinkFr extends TranslationsTransferLinkDe {
   @override
   String get no_account =>
       'Les transferts par code nécessitent un compte en ligne. Télécharge l’oiseau sous forme de fichier sur la page du transfert.';
+}
+
+// Path: bestands.errors
+class _TranslationsBestandsErrorsFr extends TranslationsBestandsErrorsDe {
+  _TranslationsBestandsErrorsFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get unknown_code => 'Ce code n\'existe pas.';
+  @override
+  String get not_open => 'Ce code a déjà été utilisé ou a expiré.';
+  @override
+  String get own => 'Ce code concerne votre propre cheptel.';
+  @override
+  String get not_owner => 'Seul le propriétaire peut le faire.';
+  @override
+  String get rate_limited => 'Trop de tentatives. Patientez un instant.';
+  @override
+  String get network => 'Pas de connexion au serveur.';
+  @override
+  String get unknown => 'Cela n\'a pas fonctionné. Veuillez réessayer.';
 }
 
 // Path: finances.categories.filters

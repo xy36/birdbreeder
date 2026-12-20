@@ -331,7 +331,13 @@
                 }
             },
             "contact_code": "Il mio codice contatto",
-            "contact_code_subtitle": "Così altri allevatori possono consegnarti uccelli direttamente"
+            "contact_code_subtitle": "Così altri allevatori possono consegnarti uccelli direttamente",
+            "bestands": "Allevamenti condivisi",
+            "bestands_own": "Mostrato: il tuo allevamento",
+            "bestands_shared": "Mostrato: un allevamento condiviso",
+            "switch_first_title": "Passa prima al tuo allevamento",
+            "switch_first_body": "Stai guardando un allevamento condiviso. Passa al tuo allevamento prima di uscire.",
+            "switch_first_action": "Al mio allevamento"
         },
         "browser_data": {
             "section": "Questo browser",
@@ -2221,5 +2227,50 @@
         "yielded_title": "Aperto in un'altra scheda",
         "yielded_body": "BirdBreeder ora viene usato in un'altra scheda. Qui l'app è in pausa.",
         "use_here": "Usa qui"
+    },
+    "bestands": {
+        "title": "Allevamenti condivisi",
+        "intro": "Condividi il tuo allevamento con familiari o amici allevatori. Ogni allevamento ha i propri dati; passi dall'uno all'altro e il tuo resta invariato.",
+        "own": "Il mio allevamento",
+        "of_owner": "Allevamento di {{name}}",
+        "someone": "Sconosciuto",
+        "shown": "mostrato",
+        "open": "Apri",
+        "join": "Unisciti con un codice",
+        "join_body": "Inserisci il codice di invito ricevuto dal proprietario.",
+        "join_action": "Unisciti",
+        "code_label": "Codice di invito",
+        "leave": "Esci",
+        "leave_title": "Uscire da questo allevamento?",
+        "leave_body": "I dati di questo allevamento vengono rimossi da questo dispositivo. Il proprietario li conserva e può invitarti di nuovo.",
+        "left": "Sei uscito dall'allevamento.",
+        "members_title": "Membri del mio allevamento",
+        "sync_first": "Attiva prima la sincronizzazione, così il tuo allevamento sarà sul server. Poi potrai invitare altri.",
+        "sync_first_shared": "Passa al tuo allevamento e attiva lì la sincronizzazione. Poi potrai invitare altri.",
+        "role_owner": "Proprietario",
+        "role_member": "Membro",
+        "you": "tu",
+        "remove": "Rimuovi",
+        "remove_title": "Rimuovere {{name}}?",
+        "remove_body": "Il membro non vedrà più il tuo allevamento. Potrai invitarlo di nuovo più tardi.",
+        "removed": "Membro rimosso.",
+        "invite": "Crea codice di invito",
+        "invite_hint": "Dai questo codice alla persona che deve unirsi. Vale fino al {{date}} e una sola volta.",
+        "copy": "Copia",
+        "copied": "Codice copiato.",
+        "revoke": "Ritira",
+        "errors": {
+            "unknown_code": "Questo codice non esiste.",
+            "not_open": "Il codice è già stato usato o è scaduto.",
+            "own": "Questo codice è per il tuo allevamento.",
+            "not_owner": "Solo il proprietario può farlo.",
+            "rate_limited": "Troppi tentativi. Attendi un momento.",
+            "network": "Nessuna connessione al server.",
+            "unknown": "Non ha funzionato. Riprova."
+        },
+        "members_count": {
+            "one": "1 membro",
+            "other": "{{count}} membri"
+        }
     }
 }

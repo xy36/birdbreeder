@@ -7,6 +7,13 @@ import 'package:flutter/widgets.dart';
 /// Widgets use these semantic names and never a glyph directly, so a
 /// glyph can be swapped here without touching feature code.
 abstract final class AppIcons {
+  static const IconData bestands = _Phosphor.usersThree;
+  static const IconData bestandActive = _Phosphor.checkCircle;
+  static const IconData bestandJoin = _Phosphor.signIn;
+  static const IconData bestandLeave = _Phosphor.signOut;
+  static const IconData bestandMember = _Phosphor.user;
+  static const IconData bestandMemberRemove = _Phosphor.userMinus;
+  static const IconData bestandInvite = _Phosphor.userPlus;
   static const IconData breedingPairStatusPaused = _Phosphor.pause;
   static const IconData breedingPairStatusFinished = _Phosphor.stop;
   static const IconData breedingPairStatusActive = _Phosphor.play;
@@ -376,6 +383,7 @@ abstract final class _Phosphor {
   static const scales = IconData(0xe750, fontFamily: 'PhosphorRegular');
   static const shoppingBag = IconData(0xe416, fontFamily: 'PhosphorRegular');
   static const sidebarSimple = IconData(0xec24, fontFamily: 'PhosphorRegular');
+  static const signIn = IconData(0xe428, fontFamily: 'PhosphorRegular');
   static const signOut = IconData(0xe42a, fontFamily: 'PhosphorRegular');
   static const sortAscending = IconData(0xe444, fontFamily: 'PhosphorRegular');
   static const sparkle = IconData(0xe6a2, fontFamily: 'PhosphorRegular');
@@ -397,6 +405,8 @@ abstract final class _Phosphor {
   static const uploadSimple = IconData(0xe4c0, fontFamily: 'PhosphorRegular');
   static const user = IconData(0xe4c2, fontFamily: 'PhosphorRegular');
   static const userCircle = IconData(0xe4c4, fontFamily: 'PhosphorRegular');
+  static const userMinus = IconData(0xe4ce, fontFamily: 'PhosphorRegular');
+  static const userPlus = IconData(0xe4d0, fontFamily: 'PhosphorRegular');
   static const users = IconData(0xe4d6, fontFamily: 'PhosphorRegular');
   static const usersThree = IconData(0xe68e, fontFamily: 'PhosphorRegular');
   static const wallet = IconData(0xe68a, fontFamily: 'PhosphorRegular');

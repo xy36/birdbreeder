@@ -331,7 +331,13 @@
                 }
             },
             "contact_code": "Mein Kontakt-Code",
-            "contact_code_subtitle": "Damit dir andere Züchter Vögel direkt übergeben können"
+            "contact_code_subtitle": "Damit dir andere Züchter Vögel direkt übergeben können",
+            "bestands": "Gemeinsame Bestände",
+            "bestands_own": "Angezeigt: dein eigener Bestand",
+            "bestands_shared": "Angezeigt: ein gemeinsamer Bestand",
+            "switch_first_title": "Zuerst zum eigenen Bestand wechseln",
+            "switch_first_body": "Du siehst gerade einen gemeinsamen Bestand. Wechsle zu deinem eigenen Bestand, bevor du dich abmeldest.",
+            "switch_first_action": "Zum eigenen Bestand"
         },
         "browser_data": {
             "section": "Dieser Browser",
@@ -2221,5 +2227,50 @@
         "yielded_title": "In einem anderen Tab geöffnet",
         "yielded_body": "BirdBreeder wird jetzt in einem anderen Tab verwendet. Hier ist die App pausiert.",
         "use_here": "Hier verwenden"
+    },
+    "bestands": {
+        "title": "Gemeinsame Bestände",
+        "intro": "Teile deinen Bestand mit Familie oder Zuchtfreunden. Jeder Bestand hat seine eigenen Daten; du wechselst zwischen ihnen, dein eigener bleibt unverändert.",
+        "own": "Mein Bestand",
+        "of_owner": "Bestand von {{name}}",
+        "someone": "Unbekannt",
+        "shown": "angezeigt",
+        "open": "Öffnen",
+        "join": "Mit Code beitreten",
+        "join_body": "Gib den Einladungscode ein, den du vom Inhaber bekommen hast.",
+        "join_action": "Beitreten",
+        "code_label": "Einladungscode",
+        "leave": "Verlassen",
+        "leave_title": "Bestand verlassen?",
+        "leave_body": "Die Daten dieses Bestands werden von diesem Gerät entfernt. Der Inhaber behält sie und kann dich wieder einladen.",
+        "left": "Du hast den Bestand verlassen.",
+        "members_title": "Mitglieder meines Bestands",
+        "sync_first": "Schalte zuerst die Synchronisierung ein, damit dein Bestand auf dem Server liegt. Dann kannst du andere einladen.",
+        "sync_first_shared": "Wechsle zu deinem eigenen Bestand und schalte dort die Synchronisierung ein. Dann kannst du andere einladen.",
+        "role_owner": "Inhaber",
+        "role_member": "Mitglied",
+        "you": "du",
+        "remove": "Entfernen",
+        "remove_title": "{{name}} entfernen?",
+        "remove_body": "Das Mitglied sieht deinen Bestand danach nicht mehr. Du kannst es später wieder einladen.",
+        "removed": "Mitglied entfernt.",
+        "invite": "Einladungscode erstellen",
+        "invite_hint": "Gib diesen Code an die Person weiter, die mitarbeiten soll. Er gilt bis {{date}} und nur einmal.",
+        "copy": "Kopieren",
+        "copied": "Code kopiert.",
+        "revoke": "Zurückziehen",
+        "errors": {
+            "unknown_code": "Diesen Code gibt es nicht.",
+            "not_open": "Der Code wurde schon benutzt oder ist abgelaufen.",
+            "own": "Das ist ein Code für deinen eigenen Bestand.",
+            "not_owner": "Das darf nur der Inhaber.",
+            "rate_limited": "Zu viele Versuche. Bitte warte etwas.",
+            "network": "Keine Verbindung zum Server.",
+            "unknown": "Das hat nicht geklappt. Bitte versuche es noch einmal."
+        },
+        "members_count": {
+            "one": "1 Mitglied",
+            "other": "{{count}} Mitglieder"
+        }
     }
 }

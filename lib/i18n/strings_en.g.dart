@@ -146,6 +146,9 @@ class TranslationsEn extends Translations
       _TranslationsWebUpdateEn._(_root);
   @override
   late final _TranslationsWebTabsEn web_tabs = _TranslationsWebTabsEn._(_root);
+  @override
+  late final _TranslationsBestandsEn bestands =
+      _TranslationsBestandsEn._(_root);
 }
 
 // Path: app
@@ -2034,6 +2037,93 @@ class _TranslationsWebTabsEn extends TranslationsWebTabsDe {
   String get use_here => 'Use here';
 }
 
+// Path: bestands
+class _TranslationsBestandsEn extends TranslationsBestandsDe {
+  _TranslationsBestandsEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Shared stocks';
+  @override
+  String get intro =>
+      'Share your stock with family or breeding friends. Each stock keeps its own data; you switch between them and your own stays unchanged.';
+  @override
+  String get own => 'My stock';
+  @override
+  String of_owner({required Object Name}) => '${Name}\'s stock';
+  @override
+  String get someone => 'Unknown';
+  @override
+  String get shown => 'shown';
+  @override
+  String get open => 'Open';
+  @override
+  String get join => 'Join with a code';
+  @override
+  String get join_body => 'Enter the invitation code the owner gave you.';
+  @override
+  String get join_action => 'Join';
+  @override
+  String get code_label => 'Invitation code';
+  @override
+  String get leave => 'Leave';
+  @override
+  String get leave_title => 'Leave this stock?';
+  @override
+  String get leave_body =>
+      'This stock\'s data is removed from this device. The owner keeps it and can invite you again.';
+  @override
+  String get left => 'You left the stock.';
+  @override
+  String get members_title => 'Members of my stock';
+  @override
+  String get sync_first =>
+      'Turn on sync first so your stock is on the server. Then you can invite others.';
+  @override
+  String get sync_first_shared =>
+      'Switch to your own stock and turn on sync there. Then you can invite others.';
+  @override
+  String get role_owner => 'Owner';
+  @override
+  String get role_member => 'Member';
+  @override
+  String get you => 'you';
+  @override
+  String get remove => 'Remove';
+  @override
+  String remove_title({required Object Name}) => 'Remove ${Name}?';
+  @override
+  String get remove_body =>
+      'The member will no longer see your stock. You can invite them again later.';
+  @override
+  String get removed => 'Member removed.';
+  @override
+  String get invite => 'Create invitation code';
+  @override
+  String invite_hint({required Object Date}) =>
+      'Give this code to the person who should join. It works until ${Date} and only once.';
+  @override
+  String get copy => 'Copy';
+  @override
+  String get copied => 'Code copied.';
+  @override
+  String get revoke => 'Withdraw';
+  @override
+  late final _TranslationsBestandsErrorsEn errors =
+      _TranslationsBestandsErrorsEn._(_root);
+  @override
+  String members_count({required num n, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        n,
+        one: '1 member',
+        other: '${Count} members',
+      );
+}
+
 // Path: finances.categories
 class _TranslationsFinancesCategoriesEn
     extends TranslationsFinancesCategoriesDe {
@@ -2551,6 +2641,19 @@ class _TranslationsAccountOnlineEn extends TranslationsAccountOnlineDe {
   @override
   String get contact_code_subtitle =>
       'So other breeders can hand birds over to you directly';
+  @override
+  String get bestands => 'Shared stocks';
+  @override
+  String get bestands_own => 'Shown: your own stock';
+  @override
+  String get bestands_shared => 'Shown: a shared stock';
+  @override
+  String get switch_first_title => 'Switch to your own stock first';
+  @override
+  String get switch_first_body =>
+      'You are looking at a shared stock. Switch to your own stock before you sign out.';
+  @override
+  String get switch_first_action => 'To my own stock';
 }
 
 // Path: account.browser_data
@@ -5829,6 +5932,31 @@ class _TranslationsTransferLinkEn extends TranslationsTransferLinkDe {
   @override
   String get no_account =>
       'Transfers by code need an online account. Download the bird as a file on the transfer page.';
+}
+
+// Path: bestands.errors
+class _TranslationsBestandsErrorsEn extends TranslationsBestandsErrorsDe {
+  _TranslationsBestandsErrorsEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get unknown_code => 'This code does not exist.';
+  @override
+  String get not_open => 'This code was already used or has expired.';
+  @override
+  String get own => 'This code is for your own stock.';
+  @override
+  String get not_owner => 'Only the owner can do this.';
+  @override
+  String get rate_limited => 'Too many attempts. Please wait a moment.';
+  @override
+  String get network => 'No connection to the server.';
+  @override
+  String get unknown => 'That did not work. Please try again.';
 }
 
 // Path: finances.categories.filters
