@@ -688,7 +688,7 @@ class _PairStatusRow extends StatelessWidget {
         _BroodStatusChip(
           count: finished,
           label: status.finished,
-          color: cs.outline,
+          color: cs.onSurfaceVariant,
         ),
       ],
     );
@@ -723,7 +723,7 @@ class _BroodStatusChip extends StatelessWidget {
             width: 7,
             height: 7,
             decoration: BoxDecoration(
-              color: isZero ? cs.outline : color,
+              color: isZero ? cs.onSurfaceVariant : color,
               shape: BoxShape.circle,
             ),
           ),
@@ -984,6 +984,7 @@ class _PairCard extends StatelessWidget {
               hatched: hatched,
               fledged: fledged,
               expanded: true,
+              boxed: false,
             ),
           ],
         ),

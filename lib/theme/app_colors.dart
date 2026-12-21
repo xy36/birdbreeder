@@ -27,9 +27,9 @@ class AppColors extends ThemeExtension<AppColors> {
   static const AppColors light = AppColors(
     income: Color(0xff2e6b3f),
     expense: Color(0xffa33d24),
-    sexMale: Color(0xff3b6a9e),
+    sexMale: Color(0xff34618f),
     sexFemale: Color(0xffa3385e),
-    sexUnknown: Color(0xff5c6a61),
+    sexUnknown: Color(0xff525e57),
     statusSuccess: Color(0xff3f6b4e),
     statusWarning: Color(0xff875a0c),
     statusError: Color(0xffa8261e),
@@ -52,7 +52,7 @@ class AppColors extends ThemeExtension<AppColors> {
   ///
   /// A mid red that keeps at least 3:1 against both the light and the dark
   /// sheet background, the minimum for icons.
-  static const Color destructive = Color(0xffc0392b);
+  static const Color destructive = Color(0xffad3224);
 
   @override
   AppColors copyWith({
