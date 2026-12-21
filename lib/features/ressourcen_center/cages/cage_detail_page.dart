@@ -140,7 +140,7 @@ class CageDetailPage extends StatelessWidget {
                                   ],
                                   fontSize: 20,
                                   fontWeight: FontWeight.w500,
-                                  color: cs.outline,
+                                  color: cs.onSurfaceVariant,
                                 ),
                               ),
                             ),

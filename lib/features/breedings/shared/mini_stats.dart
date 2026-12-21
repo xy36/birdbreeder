@@ -9,6 +9,7 @@ class MiniStats extends StatelessWidget {
     required this.fledged,
     super.key,
     this.expanded = false,
+    this.boxed = true,
   });
 
   final int laid;
@@ -16,6 +17,10 @@ class MiniStats extends StatelessWidget {
   final int hatched;
   final int fledged;
   final bool expanded;
+
+  /// Whether each count sits on its own tinted box; left off inside a card
+  /// that already sits in a group, so boxes do not nest three deep.
+  final bool boxed;
 
   /// Width per cell from which the full stage names fit.
   static const _fullLabelWidth = 80.0;
@@ -34,24 +39,28 @@ class MiniStats extends StatelessWidget {
             label: pick(names.abbr.laid, names.label.laid),
             tooltip: names.label.laid,
             value: laid,
+            boxed: boxed,
             color: stageColor(context, EggStatus.laid),
           ),
           MiniStat(
             label: pick(names.abbr.fertilized, names.label.fertilized),
             tooltip: names.label.fertilized,
             value: fertilized,
+            boxed: boxed,
             color: stageColor(context, EggStatus.fertilized),
           ),
           MiniStat(
             label: pick(names.abbr.hatched, names.label.hatched),
             tooltip: names.label.hatched,
             value: hatched,
+            boxed: boxed,
             color: stageColor(context, EggStatus.hatched),
           ),
           MiniStat(
             label: pick(names.abbr.fledged, names.label.fledged),
             tooltip: names.label.fledged,
             value: fledged,
+            boxed: boxed,
             color: stageColor(context, EggStatus.fledged),
           ),
         ];
@@ -80,6 +89,7 @@ class MiniStat extends StatelessWidget {
     required this.color,
     super.key,
     this.tooltip,
+    this.boxed = true,
   });
 
   final String label;
@@ -89,6 +99,9 @@ class MiniStat extends StatelessWidget {
   /// Full stage name, read by screen readers and shown on long press.
   final String? tooltip;
 
+  /// Whether the count sits on a tinted box.
+  final bool boxed;
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
@@ -96,10 +109,12 @@ class MiniStat extends StatelessWidget {
     final cell = Container(
       constraints: const BoxConstraints(minWidth: 30),
       padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
-      decoration: BoxDecoration(
-        color: cs.surfaceContainer,
-        borderRadius: BorderRadius.circular(6),
-      ),
+      decoration: boxed
+          ? BoxDecoration(
+              color: cs.surfaceContainer,
+              borderRadius: BorderRadius.circular(6),
+            )
+          : null,
       child: Column(
         children: [
           Text(
