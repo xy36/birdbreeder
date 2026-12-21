@@ -10,6 +10,7 @@ import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/inbreeding_presentation.dart';
+import 'package:birdbreeder/shared/layout/breakpoints.dart';
 import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/shared/widgets/inbreeding_details_sheet.dart';
 
@@ -27,7 +28,7 @@ class PlannerDrafts extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         const gap = 12.0;
-        final columns = constraints.maxWidth >= 760 ? 2 : 1;
+        final columns = constraints.maxWidth >= Breakpoints.twoColumns ? 2 : 1;
         final cardWidth =
             (constraints.maxWidth - 32 - gap * (columns - 1)) / columns;
         return ListView(
