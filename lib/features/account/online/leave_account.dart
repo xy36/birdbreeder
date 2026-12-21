@@ -1,8 +1,15 @@
+import 'dart:async';
+
 import 'package:birdbreeder/features/account/online/online_account_cubit.dart';
+import 'package:birdbreeder/services/database/app_database.dart'
+    show AppDatabase;
+import 'package:birdbreeder/services/images/device_local_images.dart';
 import 'package:birdbreeder/services/images/image_store.dart';
 import 'package:birdbreeder/services/injection.dart';
+import 'package:birdbreeder/services/sync/image_sync.dart';
 import 'package:birdbreeder/services/sync/image_sync_hub.dart';
 import 'package:birdbreeder/services/sync/sync_cubit.dart';
+import 'package:birdbreeder/services/sync/sync_engine.dart';
 import 'package:birdbreeder/services/sync/sync_link.dart';
 import 'package:birdbreeder/services/sync/sync_linker.dart';
 import 'package:birdbreeder/services/workspace/active_bestand.dart';
@@ -11,7 +18,7 @@ import 'package:birdbreeder/services/workspace/active_bestand.dart';
 bool isLinkedTo(String userId) =>
     s1.isRegistered<SyncLink>() && s1<SyncLink>().linkedUser == userId;
 
-/// Separates the device from the account before signing out (B-18).
+/// Separates the device from the account before signing out.
 ///
 /// Also a device that never synced gets a new Bestand id, so another
 /// account can link its data later.
@@ -30,5 +37,23 @@ LeaveAccount? leaveAccount() {
     // Nothing references the photos any more; without the grace window
     // they go now instead of on a later start.
     await ImageStore.gc(const {}, grace: Duration.zero);
+  };
+}
+
+/// Syncs a last time before signing out and tells what still only exists on
+/// this device; `null` in builds without a server.
+FinalSync? finalSync() {
+  if (!s1.isRegistered<SyncCubit>()) return null;
+  return () async {
+    try {
+      await s1<SyncCubit>().syncNow().timeout(const Duration(seconds: 30));
+    } on TimeoutException {
+      // What did not make it is counted below.
+    }
+    final database = s1<AppDatabase>();
+    return (
+      changes: await SyncEngine.pendingIn(database),
+      photos: await ImageSync.notUploaded(database, const DeviceLocalImages()),
+    );
   };
 }

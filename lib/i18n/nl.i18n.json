@@ -12,9 +12,7 @@
         "breeder_number_required": "Voer een kwekernummer in.",
         "save": "Profiel opslaan",
         "or": "of",
-        "restore_backup": "Back-up terugzetten",
-        "sign_in_with_account": "Aanmelden met een account",
-        "account_without_bestand": "Je account heeft nog geen kweek. Maak eerst je kwekersprofiel aan. Schakel daarna de synchronisatie in onder Account → Online account."
+        "restore_backup": "Back-up terugzetten"
     },
     "finances": {
         "title": "Financiën",
@@ -195,20 +193,16 @@
         "online": {
             "section": "Online account",
             "sign_in_title": "Inloggen of registreren",
-            "sign_in_subtitle": "Optioneel: voor overdrachten via een link en later voor synchronisatie tussen apparaten. Je gegevens blijven op dit apparaat.",
+            "sign_in_subtitle": "Zodat je gegevens bewaard zijn en op al je apparaten hetzelfde.",
             "signed_in_as": "Ingelogd als {{email}}",
             "email_unconfirmed": "E-mailadres nog niet bevestigd",
             "resend_confirmation": "Bevestigingsmail opnieuw sturen",
             "sign_out": "Uitloggen",
             "sign_out_title": "Uitloggen?",
             "sign_out_body": "Je wordt op dit apparaat uitgelogd. Je gegevens op het apparaat blijven ongewijzigd.",
-            "sign_out_choice_body": "Dit apparaat synchroniseert met je account. Moeten de gegevens op het apparaat blijven? Bewaarde gegevens worden losgekoppeld van het account en niet meer gesynchroniseerd. In je account blijft alles bewaard.",
-            "sign_out_web_body": "De gegevens worden uit deze browser verwijderd. In je account blijft alles bewaard.",
-            "sign_out_keep": "Gegevens bewaren",
-            "sign_out_remove": "Van apparaat verwijderen",
             "delete": "Account verwijderen",
             "delete_title": "Account definitief verwijderen?",
-            "delete_body": "Je online account en alle gegevens op de server worden verwijderd, ook open overdrachten. Dit kan niet ongedaan worden gemaakt. Je gegevens op dit apparaat blijven bewaard; exporteer ze eerst voor de zekerheid. Een abonnement via de App Store of Google Play zeg je daar op.",
+            "delete_body": "Je account en alle gegevens worden verwijderd, op de server en op dit apparaat, ook openstaande overdrachten. Dit kan niet ongedaan worden gemaakt. Exporteer eerst je gegevens als je ze wilt bewaren. Een abonnement in de App Store of op Google Play zeg je daar op.",
             "delete_confirm": "Definitief verwijderen",
             "export": "Gegevens exporteren",
             "export_subtitle": "Alle gegevens met foto's als back-upbestand",
@@ -224,7 +218,7 @@
             "forgot_password": "Wachtwoord vergeten?",
             "submit_sign_in": "Inloggen",
             "submit_register": "Account aanmaken",
-            "register_hint": "Het account is gratis. Je gegevens blijven op dit apparaat tot je later synchronisatie inschakelt.",
+            "register_hint": "Het account is gratis. Je gegevens worden automatisch gesynchroniseerd.",
             "events": {
                 "signed_in": "Ingelogd",
                 "signed_out": "Uitgelogd",
@@ -295,7 +289,10 @@
                     "one": "1 item staat er al, bijvoorbeeld een vogel met hetzelfde ringnummer of een soort met dezelfde naam.",
                     "other": "{{n}} items staan er al, bijvoorbeeld vogels met hetzelfde ringnummer of soorten met dezelfde naam."
                 },
-                "merge_no_backup": "In de browser is er geen back-up. Afwijkende gegevens op dit apparaat gaan verloren."
+                "merge_no_backup": "In de browser is er geen back-up. Afwijkende gegevens op dit apparaat gaan verloren.",
+                "overwrite_body": "De gegevens op dit apparaat zijn een andere versie van je bestand, bijvoorbeeld uit een back-up. Welke versie moet gelden? Items die alleen in je account staan, blijven in beide gevallen bewaard.",
+                "confirm_overwrite": "Versie van dit apparaat",
+                "keep_account": "Versie uit het account"
             },
             "plan": {
                 "title": "Abonnement: {{plan}}",
@@ -337,7 +334,11 @@
             "switch_first_title": "Eerst naar je eigen bestand",
             "switch_first_body": "Je bekijkt een gedeeld bestand. Wissel naar je eigen bestand voordat je uitlogt.",
             "switch_first_delete_body": "Je bekijkt een gedeeld bestand. Wissel naar je eigen bestand voordat je je account verwijdert.",
-            "switch_first_action": "Naar mijn bestand"
+            "switch_first_action": "Naar mijn bestand",
+            "sign_out_linked_body": "De app synchroniseert nog één keer en verwijdert daarna de gegevens van dit apparaat. In je account blijft alles bewaard.",
+            "sign_out_loss_title": "Niet alles is bewaard",
+            "sign_out_loss_body": "Nog niet in je account: {{changes}} wijzigingen, {{photos}} foto's. Ze gaan verloren als je nu uitlogt. Controleer je internetverbinding of exporteer eerst je gegevens.",
+            "sign_out_anyway": "Toch uitloggen"
         },
         "browser_data": {
             "section": "Deze browser",
@@ -2274,5 +2275,22 @@
             "one": "1 lid",
             "other": "{{count}} leden"
         }
+    },
+    "gate": {
+        "title": "Je kweek, op al je apparaten",
+        "subtitle": "Met een gratis account zijn je gegevens bewaard en hetzelfde op telefoon, tablet en in de browser. Na het inloggen werk je ook zonder internet verder.",
+        "register": "Gratis account maken",
+        "sign_in": "Ik heb al een account",
+        "demo": "Eerst rondkijken (demo)",
+        "demo_breeder": "Demo-kweker",
+        "demo_banner": "Demo met voorbeeldgegevens. Wat je invoert, blijft niet bewaard.",
+        "demo_leave": "Demo beëindigen",
+        "backup_hint": "Heb je een back-up? Log in en zet hem daarna terug.",
+        "linking_title": "Bestand verbinden",
+        "later": "Later",
+        "foreign_title": "Gegevens van een ander account",
+        "foreign_body": "Op dit apparaat staan de gegevens van een ander account. Log in met dat account om ermee verder te werken. Of verwijder de gegevens van dit apparaat en ga verder met het huidige account. Nog niet gesynchroniseerde wijzigingen gaan verloren.",
+        "foreign_sign_out": "Inloggen met het andere account",
+        "foreign_remove": "Gegevens verwijderen en doorgaan"
     }
 }

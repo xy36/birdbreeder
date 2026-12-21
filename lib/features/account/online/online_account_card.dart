@@ -37,6 +37,7 @@ class OnlineAccountSection extends StatelessWidget {
         s1<AccountService>(),
         leave: leaveAccount(),
         restart: restartApp,
+        finalSync: finalSync(),
       ),
       child: OnlineAccountListener(
         child: Column(
@@ -209,8 +210,28 @@ class OnlineAccountCard extends StatelessWidget {
     final cubit = context.read<OnlineAccountCubit>();
     final user = cubit.state.user;
     if (user != null && isLinkedTo(user.id)) {
-      final removeData = await _chooseSignOut(context);
-      if (removeData != null) await cubit.signOut(removeData: removeData);
+      final confirmed = await _confirm(
+        context,
+        title: tr.account.online.sign_out_title,
+        body: tr.account.online.sign_out_linked_body,
+        action: tr.account.online.sign_out,
+      );
+      if (!confirmed) return;
+      await cubit.signOut(
+        removeData: true,
+        confirmLoss: (lost) async =>
+            context.mounted &&
+            await _confirm(
+              context,
+              title: tr.account.online.sign_out_loss_title,
+              body: tr.account.online.sign_out_loss_body(
+                Changes: lost.changes,
+                Photos: lost.photos,
+              ),
+              action: tr.account.online.sign_out_anyway,
+              destructive: true,
+            ),
+      );
       return;
     }
     final confirmed = await _confirm(
@@ -250,34 +271,10 @@ class OnlineAccountCard extends StatelessWidget {
       action: tr.account.online.delete_confirm,
       destructive: true,
     );
-    if (confirmed) await cubit.deleteAccount();
-  }
-
-  /// Asks whether the synced data stays on the device; `true` removes it,
-  /// `null` cancels. The web always removes (B-18).
-  static Future<bool?> _chooseSignOut(BuildContext context) {
-    final tr = context.tr.account.online;
-    return showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(tr.sign_out_title),
-        content: Text(kIsWeb ? tr.sign_out_web_body : tr.sign_out_choice_body),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(dialogContext.tr.common.cancel),
-          ),
-          if (!kIsWeb)
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: Text(tr.sign_out_keep),
-            ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(kIsWeb ? tr.sign_out : tr.sign_out_remove),
-          ),
-        ],
-      ),
+    if (!confirmed) return;
+    final user = cubit.state.user;
+    await cubit.deleteAccount(
+      removeData: user != null && isLinkedTo(user.id),
     );
   }
 

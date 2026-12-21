@@ -12,9 +12,7 @@
         "breeder_number_required": "Inserisci un numero allevatore.",
         "save": "Salva profilo",
         "or": "oppure",
-        "restore_backup": "Ripristina backup",
-        "sign_in_with_account": "Accedi con un account",
-        "account_without_bestand": "Il tuo account non ha ancora un allevamento. Crea prima il tuo profilo di allevatore. Poi attiva la sincronizzazione in Account → Account online."
+        "restore_backup": "Ripristina backup"
     },
     "finances": {
         "title": "Finanze",
@@ -195,20 +193,16 @@
         "online": {
             "section": "Account online",
             "sign_in_title": "Accedi o registrati",
-            "sign_in_subtitle": "Facoltativo: per i trasferimenti tramite link e, più avanti, per la sincronizzazione tra dispositivi. I tuoi dati restano su questo dispositivo.",
+            "sign_in_subtitle": "Così i tuoi dati sono salvati e uguali su tutti i dispositivi.",
             "signed_in_as": "Accesso come {{email}}",
             "email_unconfirmed": "Indirizzo e-mail non ancora confermato",
             "resend_confirmation": "Invia di nuovo l’e-mail di conferma",
             "sign_out": "Esci",
             "sign_out_title": "Uscire?",
             "sign_out_body": "Verrai disconnesso su questo dispositivo. I dati sul dispositivo restano invariati.",
-            "sign_out_choice_body": "Questo dispositivo si sincronizza con il tuo account. I dati devono restare sul dispositivo? I dati conservati vengono separati dall'account e non più sincronizzati. Nel tuo account resta tutto.",
-            "sign_out_web_body": "I dati vengono rimossi da questo browser. Nel tuo account resta tutto.",
-            "sign_out_keep": "Mantieni i dati",
-            "sign_out_remove": "Rimuovi dal dispositivo",
             "delete": "Elimina account",
             "delete_title": "Eliminare definitivamente l’account?",
-            "delete_body": "Il tuo account online e tutti i dati sul server verranno eliminati, compresi i trasferimenti aperti. L’operazione è irreversibile. I dati su questo dispositivo restano; esportali prima per sicurezza. Un abbonamento App Store o Google Play si disdice nello store.",
+            "delete_body": "Il tuo account e tutti i dati verranno eliminati, sul server e su questo dispositivo, compresi i passaggi aperti. L'operazione non si può annullare. Esporta prima i dati se vuoi conservarli. Un abbonamento nell'App Store o su Google Play si disdice lì.",
             "delete_confirm": "Elimina definitivamente",
             "export": "Esporta dati",
             "export_subtitle": "Tutti i dati con foto come file di backup",
@@ -224,7 +218,7 @@
             "forgot_password": "Password dimenticata?",
             "submit_sign_in": "Accedi",
             "submit_register": "Crea account",
-            "register_hint": "L’account è gratuito. I tuoi dati restano su questo dispositivo finché non attivi la sincronizzazione.",
+            "register_hint": "L'account è gratuito. I tuoi dati si sincronizzano automaticamente.",
             "events": {
                 "signed_in": "Accesso effettuato",
                 "signed_out": "Disconnesso",
@@ -295,7 +289,10 @@
                     "one": "1 voce è già presente, ad esempio un uccello con lo stesso numero di anello o una specie con lo stesso nome.",
                     "other": "{{n}} voci sono già presenti, ad esempio uccelli con lo stesso numero di anello o specie con lo stesso nome."
                 },
-                "merge_no_backup": "Nel browser non c’è un backup. I dati diversi su questo dispositivo vanno persi."
+                "merge_no_backup": "Nel browser non c’è un backup. I dati diversi su questo dispositivo vanno persi.",
+                "overwrite_body": "I dati su questo dispositivo sono un'altra versione del tuo allevamento, ad esempio da un backup. Quale versione deve valere? Le voci che esistono solo nel tuo account restano in entrambi i casi.",
+                "confirm_overwrite": "Versione di questo dispositivo",
+                "keep_account": "Versione dell'account"
             },
             "plan": {
                 "title": "Piano: {{plan}}",
@@ -337,7 +334,11 @@
             "switch_first_title": "Passa prima al tuo allevamento",
             "switch_first_body": "Stai guardando un allevamento condiviso. Passa al tuo allevamento prima di uscire.",
             "switch_first_delete_body": "Stai guardando un allevamento condiviso. Passa al tuo allevamento prima di eliminare il tuo account.",
-            "switch_first_action": "Al mio allevamento"
+            "switch_first_action": "Al mio allevamento",
+            "sign_out_linked_body": "L'app sincronizza un'ultima volta e poi rimuove i dati da questo dispositivo. Nel tuo account resta tutto.",
+            "sign_out_loss_title": "Non tutto è salvato",
+            "sign_out_loss_body": "Non ancora nel tuo account: {{changes}} modifiche, {{photos}} foto. Andranno perse se esci ora. Controlla la connessione a internet o esporta prima i tuoi dati.",
+            "sign_out_anyway": "Esci comunque"
         },
         "browser_data": {
             "section": "Questo browser",
@@ -2274,5 +2275,22 @@
             "one": "1 membro",
             "other": "{{count}} membri"
         }
+    },
+    "gate": {
+        "title": "Il tuo allevamento, su tutti i dispositivi",
+        "subtitle": "Con un account gratuito i tuoi dati sono salvati e uguali su telefono, tablet e browser. Dopo l'accesso puoi continuare a lavorare anche senza internet.",
+        "register": "Crea un account gratuito",
+        "sign_in": "Ho già un account",
+        "demo": "Prima dai un'occhiata (demo)",
+        "demo_breeder": "Allevatore demo",
+        "demo_banner": "Demo con dati di esempio. Ciò che inserisci non viene conservato.",
+        "demo_leave": "Esci dalla demo",
+        "backup_hint": "Hai un backup? Accedi e poi ripristinalo.",
+        "linking_title": "Collegamento dell'allevamento",
+        "later": "Più tardi",
+        "foreign_title": "Dati di un altro account",
+        "foreign_body": "Questo dispositivo contiene i dati di un altro account. Accedi con quell'account per continuare a usarli. Oppure rimuovi i dati dal dispositivo e continua con l'account attuale. Le modifiche non ancora sincronizzate andranno perse.",
+        "foreign_sign_out": "Accedi con l'altro account",
+        "foreign_remove": "Rimuovi i dati e continua"
     }
 }

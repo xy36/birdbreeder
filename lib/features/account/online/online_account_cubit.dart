@@ -43,9 +43,15 @@ sealed class OnlineAccountEvent with _$OnlineAccountEvent {
   const factory OnlineAccountEvent.deleted() = OnlineAccountDeleted;
 }
 
-/// Separates the local data from the account before signing out (B-18):
-/// keeps it as a Bestand of its own, or with [removeData] empties the device.
+/// Separates this device from the account before signing out: with
+/// [removeData] it empties the device (B-98), else the data stays.
 typedef LeaveAccount = Future<void> Function({required bool removeData});
+
+/// What only exists on this device and is lost when it is emptied.
+typedef UnsyncedData = ({int changes, int photos});
+
+/// Syncs a last time and tells what still did not reach the server.
+typedef FinalSync = Future<UnsyncedData> Function();
 
 /// Drives registration, sign-in, sign-out and deletion of the online account.
 class OnlineAccountCubit extends Cubit<OnlineAccountState>
@@ -58,7 +64,9 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
     this._service, {
     LeaveAccount? leave,
     Future<void> Function()? restart,
+    FinalSync? finalSync,
   })  : _leave = leave,
+        _finalSync = finalSync,
         _restart = restart,
         super(OnlineAccountState(user: _service.current)) {
     _subscription = _service.changes.listen(
@@ -68,6 +76,7 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
 
   final AccountService _service;
   final LeaveAccount? _leave;
+  final FinalSync? _finalSync;
   final Future<void> Function()? _restart;
   late final StreamSubscription<AccountUser?> _subscription;
 
@@ -101,9 +110,23 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
         emitPresentation(OnlineAccountEvent.confirmationSent(email.trim()));
       });
 
-  /// Signs out on this device. The local data stays as a Bestand of its own,
-  /// or with [removeData] it is removed from the device (B-18).
-  Future<void> signOut({bool removeData = false}) => _run(() async {
+  /// Signs out on this device. With [removeData] the data leaves the device
+  /// after a last sync (B-98); if something did not reach the server,
+  /// [confirmLoss] decides. Otherwise the data stays, for a device whose
+  /// Bestand never reached the account.
+  Future<void> signOut({
+    bool removeData = false,
+    Future<bool> Function(UnsyncedData lost)? confirmLoss,
+  }) =>
+      _run(() async {
+        if (removeData) {
+          final lost = await _finalSync?.call();
+          if (lost != null &&
+              lost.changes + lost.photos > 0 &&
+              !(await confirmLoss?.call(lost) ?? false)) {
+            return;
+          }
+        }
         await _leave?.call(removeData: removeData);
         await _service.signOut();
         final restart = _restart;
@@ -112,10 +135,13 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
         emitPresentation(const OnlineAccountEvent.signedOut());
       });
 
-  /// Deletes the account with all of its server data.
-  Future<void> deleteAccount() => _run(() async {
+  /// Deletes the account with all of its server data and, with
+  /// [removeData], the copy on this device (B-98).
+  Future<void> deleteAccount({bool removeData = false}) => _run(() async {
         await _service.deleteAccount();
-        await _leave?.call(removeData: false);
+        await _leave?.call(removeData: removeData);
+        final restart = _restart;
+        if (removeData && restart != null) return restart();
         emit(state.copyWith(user: null));
         emitPresentation(const OnlineAccountEvent.deleted());
       });

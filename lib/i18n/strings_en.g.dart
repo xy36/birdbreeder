@@ -122,6 +122,8 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsWebTabsEn web_tabs = _TranslationsWebTabsEn._(_root);
   @override
   late final _TranslationsBestandsEn bestands = _TranslationsBestandsEn._(_root);
+  @override
+  late final _TranslationsGateEn gate = _TranslationsGateEn._(_root);
 }
 
 // Path: app
@@ -166,11 +168,6 @@ class _TranslationsOnboardingEn extends TranslationsOnboardingDe {
   String get or => 'or';
   @override
   String get restore_backup => 'Restore backup';
-  @override
-  String get sign_in_with_account => 'Sign in with an account';
-  @override
-  String get account_without_bestand =>
-      'Your account has no stock yet. Create your breeder first. After that, turn on sync under Account → Online account.';
 }
 
 // Path: finances
@@ -1896,6 +1893,49 @@ class _TranslationsBestandsEn extends TranslationsBestandsDe {
       );
 }
 
+// Path: gate
+class _TranslationsGateEn extends TranslationsGateDe {
+  _TranslationsGateEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Your breeding, on every device';
+  @override
+  String get subtitle =>
+      'With a free account your data is saved and the same on phone, tablet and in the browser. Once signed in, you can keep working without internet.';
+  @override
+  String get register => 'Create a free account';
+  @override
+  String get sign_in => 'I already have an account';
+  @override
+  String get demo => 'Look around first (demo)';
+  @override
+  String get demo_breeder => 'Demo breeder';
+  @override
+  String get demo_banner => 'Demo with sample data. What you enter is not kept.';
+  @override
+  String get demo_leave => 'End demo';
+  @override
+  String get backup_hint => 'Have a backup? Sign in first, then restore it.';
+  @override
+  String get linking_title => 'Connecting your flock';
+  @override
+  String get later => 'Later';
+  @override
+  String get foreign_title => 'Data of another account';
+  @override
+  String get foreign_body =>
+      'This device holds the data of another account. Sign in with that account to go on with it. Or remove the data from this device and continue with the current account. Changes that were not synced yet will be lost.';
+  @override
+  String get foreign_sign_out => 'Sign in with the other account';
+  @override
+  String get foreign_remove => 'Remove data and continue';
+}
+
 // Path: finances.categories
 class _TranslationsFinancesCategoriesEn extends TranslationsFinancesCategoriesDe {
   _TranslationsFinancesCategoriesEn._(TranslationsEn root)
@@ -2306,7 +2346,7 @@ class _TranslationsAccountOnlineEn extends TranslationsAccountOnlineDe {
   @override
   String get sign_in_title => 'Sign in or create an account';
   @override
-  String get sign_in_subtitle => 'Optional: for transfers by link and, later, sync between devices. Your data stays on this device.';
+  String get sign_in_subtitle => 'So your data is saved and the same on all devices.';
   @override
   String signed_in_as({required Object Email}) => 'Signed in as ${Email}';
   @override
@@ -2320,21 +2360,12 @@ class _TranslationsAccountOnlineEn extends TranslationsAccountOnlineDe {
   @override
   String get sign_out_body => 'You will be signed out on this device. Your data on this device stays as it is.';
   @override
-  String get sign_out_choice_body =>
-      'This device syncs with your account. Should the data stay on the device? Kept data is separated from the account and no longer synced. Everything stays in your account.';
-  @override
-  String get sign_out_web_body => 'The data is removed from this browser. Everything stays in your account.';
-  @override
-  String get sign_out_keep => 'Keep data';
-  @override
-  String get sign_out_remove => 'Remove from device';
-  @override
   String get delete => 'Delete account';
   @override
   String get delete_title => 'Delete account for good?';
   @override
   String get delete_body =>
-      'Your online account and all data on the server will be deleted, including open transfers. This cannot be undone. Your data on this device stays; export it first to be safe. Cancel any App Store or Google Play subscription in the store.';
+      'Your account and all data will be deleted, on the server and on this device, including open transfers. This cannot be undone. Export your data first if you want to keep it. Cancel a subscription in the App Store or on Google Play there.';
   @override
   String get delete_confirm => 'Delete for good';
   @override
@@ -2366,7 +2397,7 @@ class _TranslationsAccountOnlineEn extends TranslationsAccountOnlineDe {
   @override
   String get submit_register => 'Create account';
   @override
-  String get register_hint => 'The account is free. Your data stays on this device until you turn on sync later.';
+  String get register_hint => 'The account is free. Your data syncs automatically.';
   @override
   late final _TranslationsAccountOnlineEventsEn events = _TranslationsAccountOnlineEventsEn._(_root);
   @override
@@ -2401,6 +2432,15 @@ class _TranslationsAccountOnlineEn extends TranslationsAccountOnlineDe {
   String get switch_first_delete_body => 'You are looking at a shared stock. Switch to your own stock before you delete your account.';
   @override
   String get switch_first_action => 'To my own stock';
+  @override
+  String get sign_out_linked_body => 'The app syncs one last time and then removes the data from this device. Everything stays in your account.';
+  @override
+  String get sign_out_loss_title => 'Not everything is saved';
+  @override
+  String sign_out_loss_body({required Object Changes, required Object Photos}) =>
+      'Not in your account yet: ${Changes} changes, ${Photos} photos. They are lost if you sign out now. Check your internet connection or export your data first.';
+  @override
+  String get sign_out_anyway => 'Sign out anyway';
 }
 
 // Path: account.browser_data
@@ -5842,6 +5882,13 @@ class _TranslationsAccountOnlineLinkEn extends TranslationsAccountOnlineLinkDe {
       );
   @override
   String get merge_no_backup => 'There is no backup in the browser. Differing details on this device are lost.';
+  @override
+  String get overwrite_body =>
+      'The data on this device is another version of your records, for example from a backup. Which version should count? Entries that exist only in your account are kept either way.';
+  @override
+  String get confirm_overwrite => 'Version on this device';
+  @override
+  String get keep_account => 'Version in the account';
 }
 
 // Path: account.online.plan

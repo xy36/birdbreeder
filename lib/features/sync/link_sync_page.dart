@@ -28,7 +28,22 @@ class SyncLinkPage extends StatelessWidget {
 /// The page body, separate so tests can provide the cubit.
 class SyncLinkView extends StatelessWidget {
   /// Creates the view; [hasBackup] says whether a backup precedes changes.
-  const SyncLinkView({required this.hasBackup, super.key});
+  const SyncLinkView({
+    required this.hasBackup,
+    this.title,
+    this.onDone,
+    this.onFailed,
+    super.key,
+  });
+
+  /// The page title; the one for switching on the sync if null.
+  final String? title;
+
+  /// Runs when the user closes the finished page; pops it if null.
+  final VoidCallback? onDone;
+
+  /// A way out after a failure, next to trying again.
+  final ({String label, VoidCallback run})? onFailed;
 
   /// Whether the platform saves a backup first (not on the web).
   final bool hasBackup;
@@ -40,7 +55,7 @@ class SyncLinkView extends StatelessWidget {
     final cubit = context.read<LinkSyncCubit>();
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(tr.title)),
+      appBar: AppBar(title: Text(title ?? tr.title)),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -59,6 +74,7 @@ class SyncLinkView extends StatelessWidget {
                   const SizedBox(height: 16),
                   Text(
                     switch (plan) {
+                      LinkUpload(overwrites: true) => tr.overwrite_body,
                       LinkUpload(:final activeBirds, :final records) =>
                         tr.upload_body(Birds: activeBirds, Records: records),
                       LinkAdopt(localRecords: 0) => tr.adopt_body_empty,
@@ -86,9 +102,20 @@ class SyncLinkView extends StatelessWidget {
                   FilledButton(
                     onPressed: cubit.confirm,
                     child: Text(
-                      plan is LinkAdopt ? tr.confirm_adopt : tr.confirm_upload,
+                      switch (plan) {
+                        LinkUpload(overwrites: true) => tr.confirm_overwrite,
+                        LinkUpload() => tr.confirm_upload,
+                        LinkAdopt() => tr.confirm_adopt,
+                      },
                     ),
                   ),
+                  if (plan case LinkUpload(overwrites: true)) ...[
+                    const SizedBox(height: 12),
+                    OutlinedButton(
+                      onPressed: cubit.keepAccount,
+                      child: Text(tr.keep_account),
+                    ),
+                  ],
                   if (plan is LinkAdopt && plan.localRecords > 0) ...[
                     const SizedBox(height: 12),
                     OutlinedButton(
@@ -130,7 +157,7 @@ class SyncLinkView extends StatelessWidget {
                   Text(pending ? tr.done_pending : tr.done),
                   const SizedBox(height: 24),
                   FilledButton(
-                    onPressed: () => Navigator.of(context).maybePop(),
+                    onPressed: onDone ?? () => Navigator.of(context).maybePop(),
                     child: Text(tr.close),
                   ),
                 ],
@@ -141,6 +168,10 @@ class SyncLinkView extends StatelessWidget {
                   ),
                   const SizedBox(height: 24),
                   FilledButton(onPressed: cubit.load, child: Text(tr.retry)),
+                  if (onFailed case (:final label, :final run)) ...[
+                    const SizedBox(height: 12),
+                    TextButton(onPressed: run, child: Text(label)),
+                  ],
                 ],
             },
           ),

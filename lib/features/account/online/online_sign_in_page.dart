@@ -10,11 +10,18 @@ const minimumPasswordLength = 8;
 
 final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
-/// Sign in to or register the optional online account (package 3.3).
+/// Sign in to or register the online account (package 3.3, B-96).
 @RoutePage()
 class OnlineSignInPage extends StatelessWidget {
   /// Creates the page.
-  const OnlineSignInPage({this.onSignedIn, super.key});
+  const OnlineSignInPage({
+    this.onSignedIn,
+    this.register = false,
+    super.key,
+  });
+
+  /// Whether the page opens on creating an account.
+  final bool register;
 
   /// Runs after signing in; closes the page if null.
   final VoidCallback? onSignedIn;
@@ -25,7 +32,7 @@ class OnlineSignInPage extends StatelessWidget {
         child: Builder(
           builder: (context) => OnlineAccountListener(
             onSignedIn: onSignedIn ?? () => context.router.maybePop(),
-            child: const OnlineSignInView(),
+            child: OnlineSignInView(register: register),
           ),
         ),
       );
@@ -35,13 +42,17 @@ class OnlineSignInPage extends StatelessWidget {
 /// cubit.
 class OnlineSignInView extends StatelessWidget {
   /// Creates the view.
-  const OnlineSignInView({super.key});
+  const OnlineSignInView({this.register = false, super.key});
+
+  /// Whether the view opens on creating an account.
+  final bool register;
 
   @override
   Widget build(BuildContext context) {
     final tr = context.tr.account.online;
     return DefaultTabController(
       length: 2,
+      initialIndex: register ? 1 : 0,
       child: Scaffold(
         appBar: AppBar(
           title: Text(tr.page_title),

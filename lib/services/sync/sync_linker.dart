@@ -34,6 +34,10 @@ sealed class LinkPlan with _$LinkPlan {
     required int activeBirds,
     required int records,
     int? birdLimit,
+
+    /// Whether the account already holds this very Bestand, as after
+    /// restoring a backup of it: uploading then overwrites newer values.
+    @Default(false) bool overwrites,
   }) = LinkUpload;
 
   /// The account's Bestand comes down and replaces the local one (B-17).
@@ -101,14 +105,15 @@ class SyncLinker {
   Future<LinkPlan> plan() async {
     final local = await workspace.id();
     final bestand = await server.myBestand();
-    if (bestand != null &&
-        bestand.id != local &&
-        !await _serverIsEmpty(bestand.id)) {
-      return LinkPlan.adopt(localRecords: await _records());
+    final filled = bestand != null && !await _serverIsEmpty(bestand.id);
+    final records = await _records();
+    if (filled && (bestand.id != local || records == 0)) {
+      return LinkPlan.adopt(localRecords: records);
     }
     return LinkPlan.upload(
+      overwrites: filled,
       activeBirds: await _activeBirds(),
-      records: await _records(),
+      records: records,
       birdLimit:
           bestand == null ? await server.birdLimit() : bestand.maxActiveBirds,
     );

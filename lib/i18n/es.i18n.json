@@ -12,9 +12,7 @@
         "breeder_number_required": "Introduce un número de criador.",
         "save": "Guardar perfil",
         "or": "o",
-        "restore_backup": "Restaurar copia de seguridad",
-        "sign_in_with_account": "Iniciar sesión con una cuenta",
-        "account_without_bestand": "Tu cuenta aún no tiene una colección. Crea primero tu perfil de criador. Después activa la sincronización en Cuenta → Cuenta en línea."
+        "restore_backup": "Restaurar copia de seguridad"
     },
     "finances": {
         "title": "Finanzas",
@@ -195,20 +193,16 @@
         "online": {
             "section": "Cuenta en línea",
             "sign_in_title": "Iniciar sesión o registrarse",
-            "sign_in_subtitle": "Opcional: para transferencias por enlace y, más adelante, para sincronizar entre dispositivos. Tus datos se quedan en este dispositivo.",
+            "sign_in_subtitle": "Para que tus datos estén guardados y sean iguales en todos los dispositivos.",
             "signed_in_as": "Sesión iniciada como {{email}}",
             "email_unconfirmed": "Correo electrónico aún sin confirmar",
             "resend_confirmation": "Reenviar correo de confirmación",
             "sign_out": "Cerrar sesión",
             "sign_out_title": "¿Cerrar sesión?",
             "sign_out_body": "Se cerrará la sesión en este dispositivo. Tus datos en el dispositivo no cambian.",
-            "sign_out_choice_body": "Este dispositivo se sincroniza con tu cuenta. ¿Quieres conservar los datos en el dispositivo? Los datos conservados se separan de la cuenta y ya no se sincronizan. En tu cuenta se conserva todo.",
-            "sign_out_web_body": "Los datos se eliminan de este navegador. En tu cuenta se conserva todo.",
-            "sign_out_keep": "Conservar datos",
-            "sign_out_remove": "Eliminar del dispositivo",
             "delete": "Eliminar cuenta",
             "delete_title": "¿Eliminar la cuenta definitivamente?",
-            "delete_body": "Se eliminarán tu cuenta en línea y todos los datos del servidor, también las transferencias abiertas. No se puede deshacer. Tus datos en este dispositivo se conservan; expórtalos antes si quieres ir sobre seguro. Una suscripción de App Store o Google Play se cancela en la tienda.",
+            "delete_body": "Tu cuenta y todos los datos se eliminarán, en el servidor y en este dispositivo, incluidas las entregas abiertas. No se puede deshacer. Exporta antes tus datos si quieres conservarlos. Una suscripción en el App Store o en Google Play se cancela allí.",
             "delete_confirm": "Eliminar definitivamente",
             "export": "Exportar datos",
             "export_subtitle": "Todos los datos con fotos como archivo de copia",
@@ -224,7 +218,7 @@
             "forgot_password": "¿Olvidaste la contraseña?",
             "submit_sign_in": "Iniciar sesión",
             "submit_register": "Crear cuenta",
-            "register_hint": "La cuenta es gratuita. Tus datos se quedan en este dispositivo hasta que actives la sincronización.",
+            "register_hint": "La cuenta es gratuita. Tus datos se sincronizan automáticamente.",
             "events": {
                 "signed_in": "Sesión iniciada",
                 "signed_out": "Sesión cerrada",
@@ -295,7 +289,10 @@
                     "one": "1 registro ya está allí, por ejemplo un ave con el mismo número de anilla o una especie con el mismo nombre.",
                     "other": "{{n}} registros ya están allí, por ejemplo aves con el mismo número de anilla o especies con el mismo nombre."
                 },
-                "merge_no_backup": "En el navegador no hay copia de seguridad. Los datos distintos de este dispositivo se pierden."
+                "merge_no_backup": "En el navegador no hay copia de seguridad. Los datos distintos de este dispositivo se pierden.",
+                "overwrite_body": "Los datos de este dispositivo son otra versión de tu criadero, por ejemplo de una copia de seguridad. ¿Qué versión debe valer? Las entradas que solo existen en tu cuenta se conservan en ambos casos.",
+                "confirm_overwrite": "Versión de este dispositivo",
+                "keep_account": "Versión de la cuenta"
             },
             "plan": {
                 "title": "Plan: {{plan}}",
@@ -337,7 +334,11 @@
             "switch_first_title": "Cambia primero a tu plantel",
             "switch_first_body": "Estás viendo un plantel compartido. Cambia a tu propio plantel antes de cerrar sesión.",
             "switch_first_delete_body": "Estás viendo un plantel compartido. Cambia a tu propio plantel antes de eliminar tu cuenta.",
-            "switch_first_action": "A mi plantel"
+            "switch_first_action": "A mi plantel",
+            "sign_out_linked_body": "La app sincroniza una última vez y después elimina los datos de este dispositivo. En tu cuenta se conserva todo.",
+            "sign_out_loss_title": "No todo está guardado",
+            "sign_out_loss_body": "Aún no están en tu cuenta: {{changes}} cambios, {{photos}} fotos. Se perderán si cierras la sesión ahora. Comprueba tu conexión a internet o exporta antes tus datos.",
+            "sign_out_anyway": "Cerrar sesión de todos modos"
         },
         "browser_data": {
             "section": "Este navegador",
@@ -2274,5 +2275,22 @@
             "one": "1 miembro",
             "other": "{{count}} miembros"
         }
+    },
+    "gate": {
+        "title": "Tu criadero, en todos tus dispositivos",
+        "subtitle": "Con una cuenta gratuita tus datos están guardados y son los mismos en el móvil, la tableta y el navegador. Una vez iniciada la sesión, puedes seguir trabajando sin internet.",
+        "register": "Crear una cuenta gratuita",
+        "sign_in": "Ya tengo una cuenta",
+        "demo": "Echar un vistazo primero (demo)",
+        "demo_breeder": "Criador de demo",
+        "demo_banner": "Demo con datos de ejemplo. Lo que introduzcas no se conserva.",
+        "demo_leave": "Salir de la demo",
+        "backup_hint": "¿Tienes una copia de seguridad? Inicia sesión y restáurala después.",
+        "linking_title": "Conectar tu criadero",
+        "later": "Más tarde",
+        "foreign_title": "Datos de otra cuenta",
+        "foreign_body": "Este dispositivo contiene los datos de otra cuenta. Inicia sesión con esa cuenta para seguir con ellos. O elimina los datos de este dispositivo y continúa con la cuenta actual. Los cambios aún no sincronizados se perderán.",
+        "foreign_sign_out": "Iniciar sesión con la otra cuenta",
+        "foreign_remove": "Eliminar datos y continuar"
     }
 }

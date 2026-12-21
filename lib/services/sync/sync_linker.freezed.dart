@@ -134,14 +134,17 @@ extension LinkPlanPatterns on LinkPlan {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(int activeBirds, int records, int? birdLimit)? upload,
+    TResult Function(
+            int activeBirds, int records, int? birdLimit, bool overwrites)?
+        upload,
     TResult Function(int localRecords)? adopt,
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case LinkUpload() when upload != null:
-        return upload(_that.activeBirds, _that.records, _that.birdLimit);
+        return upload(_that.activeBirds, _that.records, _that.birdLimit,
+            _that.overwrites);
       case LinkAdopt() when adopt != null:
         return adopt(_that.localRecords);
       case _:
@@ -164,14 +167,16 @@ extension LinkPlanPatterns on LinkPlan {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(int activeBirds, int records, int? birdLimit)
+    required TResult Function(
+            int activeBirds, int records, int? birdLimit, bool overwrites)
         upload,
     required TResult Function(int localRecords) adopt,
   }) {
     final _that = this;
     switch (_that) {
       case LinkUpload():
-        return upload(_that.activeBirds, _that.records, _that.birdLimit);
+        return upload(_that.activeBirds, _that.records, _that.birdLimit,
+            _that.overwrites);
       case LinkAdopt():
         return adopt(_that.localRecords);
     }
@@ -191,13 +196,16 @@ extension LinkPlanPatterns on LinkPlan {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(int activeBirds, int records, int? birdLimit)? upload,
+    TResult? Function(
+            int activeBirds, int records, int? birdLimit, bool overwrites)?
+        upload,
     TResult? Function(int localRecords)? adopt,
   }) {
     final _that = this;
     switch (_that) {
       case LinkUpload() when upload != null:
-        return upload(_that.activeBirds, _that.records, _that.birdLimit);
+        return upload(_that.activeBirds, _that.records, _that.birdLimit,
+            _that.overwrites);
       case LinkAdopt() when adopt != null:
         return adopt(_that.localRecords);
       case _:
@@ -210,11 +218,19 @@ extension LinkPlanPatterns on LinkPlan {
 
 class LinkUpload implements LinkPlan {
   const LinkUpload(
-      {required this.activeBirds, required this.records, this.birdLimit});
+      {required this.activeBirds,
+      required this.records,
+      this.birdLimit,
+      this.overwrites = false});
 
   final int activeBirds;
   final int records;
   final int? birdLimit;
+
+  /// Whether the account already holds this very Bestand, as after
+  /// restoring a backup of it: uploading then overwrites newer values.
+  @JsonKey()
+  final bool overwrites;
 
   /// Create a copy of LinkPlan
   /// with the given fields replaced by the non-null parameter values.
@@ -232,15 +248,18 @@ class LinkUpload implements LinkPlan {
                 other.activeBirds == activeBirds) &&
             (identical(other.records, records) || other.records == records) &&
             (identical(other.birdLimit, birdLimit) ||
-                other.birdLimit == birdLimit));
+                other.birdLimit == birdLimit) &&
+            (identical(other.overwrites, overwrites) ||
+                other.overwrites == overwrites));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, activeBirds, records, birdLimit);
+  int get hashCode =>
+      Object.hash(runtimeType, activeBirds, records, birdLimit, overwrites);
 
   @override
   String toString() {
-    return 'LinkPlan.upload(activeBirds: $activeBirds, records: $records, birdLimit: $birdLimit)';
+    return 'LinkPlan.upload(activeBirds: $activeBirds, records: $records, birdLimit: $birdLimit, overwrites: $overwrites)';
   }
 }
 
@@ -251,7 +270,7 @@ abstract mixin class $LinkUploadCopyWith<$Res>
           LinkUpload value, $Res Function(LinkUpload) _then) =
       _$LinkUploadCopyWithImpl;
   @useResult
-  $Res call({int activeBirds, int records, int? birdLimit});
+  $Res call({int activeBirds, int records, int? birdLimit, bool overwrites});
 }
 
 /// @nodoc
@@ -268,6 +287,7 @@ class _$LinkUploadCopyWithImpl<$Res> implements $LinkUploadCopyWith<$Res> {
     Object? activeBirds = null,
     Object? records = null,
     Object? birdLimit = freezed,
+    Object? overwrites = null,
   }) {
     return _then(LinkUpload(
       activeBirds: null == activeBirds
@@ -282,6 +302,10 @@ class _$LinkUploadCopyWithImpl<$Res> implements $LinkUploadCopyWith<$Res> {
           ? _self.birdLimit
           : birdLimit // ignore: cast_nullable_to_non_nullable
               as int?,
+      overwrites: null == overwrites
+          ? _self.overwrites
+          : overwrites // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }

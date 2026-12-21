@@ -1,16 +1,14 @@
 import 'package:awesome_extensions/awesome_extensions.dart';
 import 'package:birdbreeder/common_imports.dart';
-import 'package:birdbreeder/features/account/online/online_sign_in_page.dart';
+import 'package:birdbreeder/features/account/online/online_account_listener.dart';
 import 'package:birdbreeder/features/account/widgets/restore_sheet.dart';
 import 'package:birdbreeder/features/backup/browser_restore.dart';
 import 'package:birdbreeder/features/backup/cubit/backup_list_cubit.dart';
 import 'package:birdbreeder/features/backup/cubit/backup_list_listener.dart';
-import 'package:birdbreeder/features/sync/link_sync_page.dart';
 import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/platform/app_platform.dart';
-import 'package:birdbreeder/services/sync/sync_linker.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
@@ -88,58 +86,13 @@ class _OnboardingFormState extends State<_OnboardingForm> {
     );
   }
 
-  /// Whether an account is signed in, asking for one if not.
-  ///
-  /// A session survives a reload, so the web app may already be signed in
-  /// when the user comes back to onboarding before taking the Bestand over.
-  Future<bool> _ensureSignedIn(NavigatorState navigator) async {
-    if (s1.isRegistered<AccountService>() &&
-        s1<AccountService>().current != null) {
-      return true;
-    }
-    final signedIn = await navigator.push<bool>(
-      MaterialPageRoute(
-        builder: (context) => OnlineSignInPage(
-          onSignedIn: () => Navigator.of(context).pop(true),
-        ),
-      ),
-    );
-    return signedIn ?? false;
-  }
-
-  /// Signs in to the online account (B-26). An account with a Bestand
-  /// loads it, and the app opens as soon as its own breeder has arrived;
-  /// an account without one first needs the own breeder created here.
-  Future<void> _signInWithAccount() async {
-    if (_saving) return;
-    final navigator = Navigator.of(context);
-    if (!await _ensureSignedIn(navigator) || !mounted) return;
-    final LinkPlan plan;
+  Future<void> _signOut() async {
     try {
-      plan = await s1<SyncLinker>().plan();
-    } on Object {
-      if (mounted) context.snackError(context.tr.account.online.link.failed);
-      return;
+      await s1<AccountService>().signOut();
+    } on AccountException catch (error) {
+      if (!mounted) return;
+      context.snackError(accountErrorText(context.tr, error.error));
     }
-    if (!mounted) return;
-    if (plan is LinkAdopt) {
-      await navigator.push(
-        MaterialPageRoute<void>(builder: (_) => const SyncLinkPage()),
-      );
-      return;
-    }
-    await showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        content: Text(dialogContext.tr.onboarding.account_without_bestand),
-        actions: [
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(dialogContext.tr.common.ok),
-          ),
-        ],
-      ),
-    );
   }
 
   @override
@@ -243,12 +196,12 @@ class _OnboardingFormState extends State<_OnboardingForm> {
                     icon: const Icon(AppIcons.restore),
                     label: Text(tr.restore_backup),
                   ),
-                  if (s1.isRegistered<SyncLinker>()) ...[
+                  if (s1.isRegistered<AccountService>() &&
+                      s1<AccountService>().current != null) ...[
                     const SizedBox(height: 12),
-                    OutlinedButton.icon(
-                      onPressed: _saving ? null : _signInWithAccount,
-                      icon: const Icon(AppIcons.onlineAccount),
-                      label: Text(tr.sign_in_with_account),
+                    TextButton(
+                      onPressed: _saving ? null : _signOut,
+                      child: Text(context.tr.account.online.sign_out),
                     ),
                   ],
                 ],

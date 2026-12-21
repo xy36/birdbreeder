@@ -164,6 +164,22 @@ class SyncEngine {
     return row.data['n'] as int;
   }
 
+  /// Number of changes [db] still holds for the server; none on a device
+  /// that never synced.
+  static Future<int> pendingIn(AppDatabase db) async {
+    final table = await db
+        .customSelect(
+          "SELECT 1 FROM sqlite_master WHERE type = 'table' "
+          "AND name = 'sync_outbox'",
+        )
+        .get();
+    if (table.isEmpty) return 0;
+    final row = await db
+        .customSelect('SELECT COUNT(*) AS n FROM sync_outbox')
+        .getSingle();
+    return row.read<int>('n');
+  }
+
   /// Sends the outbox in batches and empties it.
   ///
   /// [onProgress] hears after every batch how many changes are sent of how
