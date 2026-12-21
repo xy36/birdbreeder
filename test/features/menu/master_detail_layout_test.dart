@@ -188,6 +188,25 @@ void main() {
       expect(find.text(t.menu.detail_pane.title), findsOneWidget);
     });
 
+    testWidgets('opens a page beside the hub when asked to', (tester) async {
+      var opened = 0;
+      await _pumpLayout(
+        tester,
+        1400,
+        MasterDetailLayout(
+          routes: const ['More'],
+          masterFor: _masters,
+          menu: _menu,
+          menuHub: 'More',
+          menuRoots: const {'More', 'Cages'},
+          onMenuHub: () => opened++,
+          navigator: _navigator,
+        ),
+      );
+      await tester.pump();
+      expect(opened, 1);
+    });
+
     testWidgets('is left out on narrow screens and for other pages',
         (tester) async {
       await _pumpMenu(tester, 800, ['Cages']);

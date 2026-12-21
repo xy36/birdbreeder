@@ -5,8 +5,10 @@ import 'package:birdbreeder/features/birds/presentation/birds_overview/birds_ove
 import 'package:birdbreeder/features/birds/presentation/birds_overview/cubit/birds_table_view_cubit.dart';
 import 'package:birdbreeder/features/breedings/breeding_pairs/breeding_pairs_page.dart';
 import 'package:birdbreeder/features/contacts/contacts_page.dart';
+import 'package:birdbreeder/features/menu/presentation/cubit/menu_cubit.dart';
 import 'package:birdbreeder/features/menu/presentation/master_detail/master_pane.dart';
 import 'package:birdbreeder/features/more/more_page.dart';
+import 'package:birdbreeder/models/routing/menu_pages.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/layout/breakpoints.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
@@ -90,6 +92,8 @@ class MasterDetailFrame extends StatelessWidget {
       dashboardRoots: const {HomeRoute.name, FinancesRoute.name},
       menu: const MoreMenuPane(),
       menuHub: MoreRoute.name,
+      onMenuHub: () =>
+          context.read<MenuCubit>().emitMenuState(MenuPage.account),
       menuRoots: const {
         MoreRoute.name,
         SpeciesTabRoute.name,
@@ -119,6 +123,7 @@ class MasterDetailLayout extends StatelessWidget {
     this.dashboardRoots = const {},
     this.menu,
     this.menuHub,
+    this.onMenuHub,
     this.menuRoots = const {},
     super.key,
   });
@@ -146,6 +151,11 @@ class MasterDetailLayout extends StatelessWidget {
   /// The root that is the menu itself; beside the menu it shows a hint.
   final String? menuHub;
 
+  /// Opens a page beside the menu when the menu itself is shown, so a wide
+  /// screen does not keep half of itself empty; without it, a hint says to
+  /// pick an entry.
+  final VoidCallback? onMenuHub;
+
   /// Root pages reached through [menu].
   final Set<String> menuRoots;
 
@@ -159,6 +169,7 @@ class MasterDetailLayout extends StatelessWidget {
             return _BesideMenu(
               menu: menu,
               showHint: routes.length == 1 && routes.first == menuHub,
+              onHub: onMenuHub,
               navigator: navigator,
             );
           }
@@ -220,14 +231,24 @@ class _BesideMenu extends StatelessWidget {
     required this.menu,
     required this.showHint,
     required this.navigator,
+    this.onHub,
   });
 
   final Widget menu;
   final bool showHint;
+  final VoidCallback? onHub;
   final Widget navigator;
 
   @override
-  Widget build(BuildContext context) => _Centered(
+  Widget build(BuildContext context) {
+    final onHub = this.onHub;
+    if (showHint && onHub != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => onHub());
+    }
+    return _layout(context);
+  }
+
+  Widget _layout(BuildContext context) => _Centered(
         maxWidth:
             MasterDetailFrame.listWidth + 1 + MasterDetailFrame.maxColumnWidth,
         child: Row(
