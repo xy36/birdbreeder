@@ -33,51 +33,61 @@ class SyncStatusRow extends StatelessWidget {
   static void _openStore(Uri url) =>
       unawaited(launchUrl(url, mode: LaunchMode.externalApplication));
 
+  /// The icon, the sentence and whether it is a problem, for [state];
+  /// [web] says to reload the page instead of updating from a store.
+  static (IconData, String, bool) describe(
+    BuildContext context,
+    SyncState state, {
+    required bool web,
+  }) {
+    final tr = context.tr.account.online.sync;
+    String time(DateTime at) => MaterialLocalizations.of(context)
+        .formatTimeOfDay(TimeOfDay.fromDateTime(at.toLocal()));
+    return switch (state) {
+      SyncNotLinked(gone: true) => (AppIcons.warning, tr.gone, true),
+      SyncOff() || SyncNotLinked() => (
+          AppIcons.cloud,
+          tr.not_linked,
+          false,
+        ),
+      SyncSyncing() => (AppIcons.cloudSync, tr.syncing, false),
+      SyncIdle(:final lastSync) => (
+          AppIcons.cloudDone,
+          lastSync == null ? tr.up_to_date : tr.synced_at(Time: time(lastSync)),
+          false,
+        ),
+      SyncFailed(:final retryAt) => (
+          AppIcons.warning,
+          tr.failed(Time: time(retryAt)),
+          true,
+        ),
+      SyncSignInRequired() => (
+          AppIcons.warning,
+          tr.sign_in_required,
+          true,
+        ),
+      SyncPaused() => (AppIcons.cloudOff, tr.paused, true),
+      SyncResyncRequired() => (
+          AppIcons.warning,
+          tr.resync_required,
+          true,
+        ),
+      SyncOutdated() => (
+          AppIcons.warning,
+          web ? tr.outdated_web : tr.outdated,
+          true,
+        ),
+    };
+  }
+
   @override
   Widget build(BuildContext context) => BlocBuilder<SyncCubit, SyncState>(
         bloc: sync,
         builder: (context, state) {
           final tr = context.tr.account.online.sync;
           final error = Theme.of(context).colorScheme.error;
-          String time(DateTime at) => MaterialLocalizations.of(context)
-              .formatTimeOfDay(TimeOfDay.fromDateTime(at.toLocal()));
-          final (icon, text, failed) = switch (state) {
-            SyncNotLinked(gone: true) => (AppIcons.warning, tr.gone, true),
-            SyncOff() || SyncNotLinked() => (
-                AppIcons.cloud,
-                tr.not_linked,
-                false,
-              ),
-            SyncSyncing() => (AppIcons.cloudSync, tr.syncing, false),
-            SyncIdle(:final lastSync) => (
-                AppIcons.cloudDone,
-                lastSync == null
-                    ? tr.up_to_date
-                    : tr.synced_at(Time: time(lastSync)),
-                false,
-              ),
-            SyncFailed(:final retryAt) => (
-                AppIcons.warning,
-                tr.failed(Time: time(retryAt)),
-                true,
-              ),
-            SyncSignInRequired() => (
-                AppIcons.warning,
-                tr.sign_in_required,
-                true,
-              ),
-            SyncPaused() => (AppIcons.cloudOff, tr.paused, true),
-            SyncResyncRequired() => (
-                AppIcons.warning,
-                tr.resync_required,
-                true,
-              ),
-            SyncOutdated() => (
-                AppIcons.warning,
-                storeUrl == null ? tr.outdated_web : tr.outdated,
-                true,
-              ),
-          };
+          final (icon, text, failed) =
+              describe(context, state, web: storeUrl == null);
           final canSync = state is! SyncOff &&
               state is! SyncNotLinked &&
               state is! SyncSyncing &&
