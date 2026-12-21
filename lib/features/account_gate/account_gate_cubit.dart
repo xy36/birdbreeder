@@ -73,6 +73,14 @@ class AccountGateCubit extends Cubit<AccountGateState> {
     emit(_decide());
   }
 
+  /// Decides anew after the records on this device changed.
+  ///
+  /// Only while signed out: when signing out empties the device, the account
+  /// is still there for a moment and must not load everything back.
+  void recordsChanged() {
+    if (account?.current == null) refresh();
+  }
+
   /// Opens the app without connecting the Bestand; the next start tries
   /// again.
   void postpone() {

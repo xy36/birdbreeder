@@ -105,106 +105,109 @@ class _OnboardingFormState extends State<_OnboardingForm> {
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Icon(
-                    AppIcons.accountCircleOutlined,
-                    size: 72,
-                    color: theme.colorScheme.primary,
-                  ),
-                  const SizedBox(height: 24),
-                  Text(
-                    tr.title,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.headlineSmall
-                        ?.copyWith(fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    tr.subtitle,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                  const SizedBox(height: 32),
-                  TextFormField(
-                    controller: _firstNameCtrl,
-                    textCapitalization: TextCapitalization.words,
-                    autofillHints: const [AutofillHints.givenName],
-                    decoration: InputDecoration(
-                      labelText: tr.first_name,
-                      prefixIcon: const Icon(AppIcons.firstname),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 440),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Icon(
+                      AppIcons.accountCircleOutlined,
+                      size: 72,
+                      color: theme.colorScheme.primary,
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    controller: _lastNameCtrl,
-                    autovalidateMode: AutovalidateMode.onUserInteraction,
-                    textCapitalization: TextCapitalization.words,
-                    autofillHints: const [AutofillHints.familyName],
-                    decoration: InputDecoration(
-                      labelText: tr.last_name,
-                      prefixIcon: const Icon(AppIcons.lastname),
+                    const SizedBox(height: 24),
+                    Text(
+                      tr.title,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.bold),
                     ),
-                    validator: FormBuilderValidators.required(
-                      errorText: tr.last_name_required,
+                    const SizedBox(height: 8),
+                    Text(
+                      tr.subtitle,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium,
                     ),
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    controller: _numberCtrl,
-                    autovalidateMode: AutovalidateMode.onUserInteraction,
-                    decoration: InputDecoration(
-                      labelText: tr.breeder_number,
-                      prefixIcon: const Icon(AppIcons.breederNumber),
-                    ),
-                    validator: FormBuilderValidators.required(
-                      errorText: tr.breeder_number_required,
-                    ),
-                  ),
-                  const SizedBox(height: 32),
-                  FilledButton.icon(
-                    onPressed: _saving ? null : _save,
-                    icon: _saving
-                        ? const SizedBox.square(
-                            dimension: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(AppIcons.accept),
-                    label: Text(tr.save),
-                  ),
-                  const SizedBox(height: 24),
-                  Row(
-                    children: [
-                      const Expanded(child: Divider()),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Text(
-                          tr.or,
-                          style: theme.textTheme.bodySmall,
-                        ),
+                    const SizedBox(height: 32),
+                    TextFormField(
+                      controller: _firstNameCtrl,
+                      textCapitalization: TextCapitalization.words,
+                      autofillHints: const [AutofillHints.givenName],
+                      decoration: InputDecoration(
+                        labelText: tr.first_name,
+                        prefixIcon: const Icon(AppIcons.firstname),
                       ),
-                      const Expanded(child: Divider()),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  OutlinedButton.icon(
-                    onPressed: _saving ? null : _restoreBackup,
-                    icon: const Icon(AppIcons.restore),
-                    label: Text(tr.restore_backup),
-                  ),
-                  if (s1.isRegistered<AccountService>() &&
-                      s1<AccountService>().current != null) ...[
-                    const SizedBox(height: 12),
-                    TextButton(
-                      onPressed: _saving ? null : _signOut,
-                      child: Text(context.tr.account.online.sign_out),
                     ),
+                    const SizedBox(height: 16),
+                    TextFormField(
+                      controller: _lastNameCtrl,
+                      autovalidateMode: AutovalidateMode.onUserInteraction,
+                      textCapitalization: TextCapitalization.words,
+                      autofillHints: const [AutofillHints.familyName],
+                      decoration: InputDecoration(
+                        labelText: tr.last_name,
+                        prefixIcon: const Icon(AppIcons.lastname),
+                      ),
+                      validator: FormBuilderValidators.required(
+                        errorText: tr.last_name_required,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    TextFormField(
+                      controller: _numberCtrl,
+                      autovalidateMode: AutovalidateMode.onUserInteraction,
+                      decoration: InputDecoration(
+                        labelText: tr.breeder_number,
+                        prefixIcon: const Icon(AppIcons.breederNumber),
+                      ),
+                      validator: FormBuilderValidators.required(
+                        errorText: tr.breeder_number_required,
+                      ),
+                    ),
+                    const SizedBox(height: 32),
+                    FilledButton.icon(
+                      onPressed: _saving ? null : _save,
+                      icon: _saving
+                          ? const SizedBox.square(
+                              dimension: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(AppIcons.accept),
+                      label: Text(tr.save),
+                    ),
+                    const SizedBox(height: 24),
+                    Row(
+                      children: [
+                        const Expanded(child: Divider()),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: Text(
+                            tr.or,
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ),
+                        const Expanded(child: Divider()),
+                      ],
+                    ),
+                    const SizedBox(height: 24),
+                    OutlinedButton.icon(
+                      onPressed: _saving ? null : _restoreBackup,
+                      icon: const Icon(AppIcons.restore),
+                      label: Text(tr.restore_backup),
+                    ),
+                    if (s1.isRegistered<AccountService>() &&
+                        s1<AccountService>().current != null) ...[
+                      const SizedBox(height: 12),
+                      TextButton(
+                        onPressed: _saving ? null : _signOut,
+                        child: Text(context.tr.account.online.sign_out),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),

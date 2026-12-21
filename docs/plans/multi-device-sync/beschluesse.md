@@ -178,6 +178,9 @@ auf Kontakte; „eigener Vogel“ heißt: Besitzer ist dieser Kontakt.
 | B-97 | Nach dem Ende eines Abos | Das Konto fällt auf Gratis zurück, der Server-Bestand bleibt ohne Frist erhalten. Die Löschung nach 12 Monaten entfällt, weil es keinen eigenen lokalen Bestand mehr gibt, der sie auffangen würde. Ersetzt B-05. | vorgeschlagen | 21.12.2026 |
 | B-98 | Abmelden mit Konto-Pflicht | Beim Abmelden synchronisiert die App ein letztes Mal, dann verlassen die Daten das Gerät. Ersetzt B-18. | beschlossen | 21.12.2026 |
 | B-99 | Übergang für bestehende Nutzer | Beim Update auf demselben Gerät bleiben alle Daten; der Nutzer legt ein Konto an, die App lädt alles hoch. Auf einem neuen Gerät: anmelden, dann Backup wiederherstellen. Nach dem Update geht es 30 Tage ohne Konto weiter, danach ohne Konto nur noch Ansehen und Exportieren. Der Nutzer von v1.13.0 (B-19a) wird bei mehr als 10 Vögeln dauerhaft freigeschaltet (`grant_plan`). | beschlossen | 21.12.2026 |
+| B-100 | Demo ohne Konto | Der Startbildschirm bietet einen Beispielbestand ohne Konto an, auch für die Prüfung im App Store. Er liegt nur auf dem Gerät; „Demo beenden“ oder eine Anmeldung löscht ihn, er gelangt nie in ein Konto. | beschlossen | 21.12.2026 |
+| B-101 | Automatisch verknüpfen | Nach der Anmeldung lädt die App den Bestand ohne Rückfrage hoch oder herunter. Sie fragt nur, wenn beide Seiten Einträge haben (übernehmen oder zusammenführen) und nach dem Einspielen eines Backups des eigenen Bestands (welcher Stand gilt). Daten eines anderen Kontos mischt sie nie dazu. | vorgeschlagen | 21.12.2026 |
+| B-102 | Konto löschen | Mit dem Konto verschwinden auch die Daten auf dem Gerät; der Dialog verweist vorher auf den Export. | vorgeschlagen | 21.12.2026 |
 
 ## Offene Punkte mit Frist
 

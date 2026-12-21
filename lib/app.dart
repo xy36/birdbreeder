@@ -111,6 +111,7 @@ class _AppShellState extends State<_AppShell> {
               if (state is BirdBreederLoaded && !_initialLoadComplete) {
                 setState(() => _initialLoadComplete = true);
               }
+              _gate?.recordsChanged();
             },
             builder: (context, state) {
               // Until the first load completes we can't tell whether an app-user

@@ -137,15 +137,13 @@ SQL-Migrationen auf dem Server. Damit beide nicht auseinanderlaufen:
 ### Zustände eines Geräts
 
 ```
-lokal ──Konto anlegen/anmelden──► verbunden_ohne_sync
-                                     │  Kontingent ok
-                                     ▼
-                                  synchronisiert ◄──► pausiert
-                                     │                (Limit, Abo-Ende,
-                                     │                 Fehler, offline)
-                                     ▼
-                         abgemeldet → „behalten“ → lokal
-                                    → „entfernen“ → leer (Onboarding)
+Willkommen ──anmelden/registrieren──► Bestand verbinden (B-101)
+   │  ▲                                  │
+   ▼  │ Demo beenden                     ▼
+  Demo (B-100)                        synchronisiert ◄──► wartet
+                                         │                (Fehler, offline)
+                                         ▼
+                    abmelden: letzter Sync, Gerät leer (B-98) → Willkommen
 ```
 
 ### Erstes Gerät verknüpfen

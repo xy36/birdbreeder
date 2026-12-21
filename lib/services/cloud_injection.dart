@@ -59,7 +59,8 @@ Future<void> registerCloud(
 }) async {
   if (!config.isConfigured || locator.isRegistered<AccountService>()) return;
   try {
-    final clientVersion = version ?? await ClientVersion.load();
+    final clientVersion =
+        version ?? await ClientVersion.load(locator<SharedPreferences>());
     // A backup restore resets the locator and registers again; the SDK itself
     // may only be initialised once per process.
     if (!_supabaseInitialized) {

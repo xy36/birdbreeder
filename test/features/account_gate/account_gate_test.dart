@@ -77,6 +77,26 @@ void main() {
       expect(gate().state, const AccountGateState.open());
     });
 
+    test('emptying the device leads back to the welcome screen', () async {
+      hasData = true;
+      await link.setLinkedUser('u1');
+      account.emit(anna);
+      final cubit = gate();
+
+      hasData = false;
+      await link.setLinkedUser(null);
+      cubit.recordsChanged();
+      expect(
+        cubit.state,
+        const AccountGateState.open(),
+        reason: 'still signed in: must not load everything back',
+      );
+
+      account.emit(null);
+      cubit.recordsChanged();
+      expect(cubit.state, const AccountGateState.welcome());
+    });
+
     test('an expired session does not lock a linked device', () async {
       await link.setLinkedUser('u1');
       expect(gate().state, const AccountGateState.open());
