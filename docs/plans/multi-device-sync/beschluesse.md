@@ -167,6 +167,7 @@ auf Kontakte; „eigener Vogel“ heißt: Besitzer ist dieser Kontakt.
 | B-92 | Abo im gemeinsamen Bestand | Es gelten das Abo und die Limits des Inhabers. Mitglieder brauchen kein eigenes Abo. | beschlossen | 20.12.2026 |
 | B-93 | Erinnerungen aller Bestände | Das Gerät plant die Zuchterinnerungen aus allen Beständen, die auf ihm liegen: dem eigenen und jedem gemeinsamen, egal welcher angezeigt wird. Pro Tag bleibt es eine Benachrichtigung. Kommen Aufgaben aus mehr als dem angezeigten Bestand, stehen sie unter dem Namen ihres Bestands („Mein Bestand“, „Bestand von Anna“). | beschlossen | 20.12.2026 |
 | B-94 | Speicher für den Backup-Export | Der nächtliche verschlüsselte Export (B-57) liegt im Hetzner Object Storage (S3, Deutschland, fester Monatspreis von ca. 6 € inkl. 1 TB). Der Workflow ist anbieterneutral: Endpunkt, Region, Bucket und Schlüssel stehen in den GitHub-Einstellungen, ein Wechsel braucht keinen Umbau. Verschlüsselt wird mit einem Post-Quantum-age-Schlüssel, darum installiert der Workflow age 1.3. | beschlossen | 21.12.2026 |
+| B-95 | Dateien im Backup-Export | Die Datenbank wird jede Nacht vollständig gesichert (30 Stände), jede Datei aus dem Supabase-Speicher nur einmal, einzeln verschlüsselt. Neue Dateien kommen dazu; auf dem Server gelöschte bleiben, bis der letzte Stand wegfällt, der sie enthält. Grund: Alle Fotos jede Nacht zu laden, würde den Traffic von Supabase aufbrauchen. Fotos bleiben in Supabase Storage (B-66). | beschlossen | 21.12.2026 |
 
 ## Offene Punkte mit Frist
 

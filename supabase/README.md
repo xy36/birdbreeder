@@ -107,8 +107,15 @@ select vault.create_secret('<service role key>', 'service_role_key');
 every table, accounts included, and every Storage file. It is encrypted with
 [age](https://age-encryption.org) and stored in an S3-compatible bucket in
 the EU, Hetzner Object Storage today; the newest 30 per project are kept
-(B-57, B-66). Any other S3 service works by changing the settings below. Nothing is
-ever stored as an Actions artifact, because the repository is public.
+(B-57, B-66). Any other S3 service works by changing the settings below.
+Nothing is ever stored as an Actions artifact, because the repository is
+public.
+
+The database is stored whole each time. Storage files are stored once, each
+encrypted on its own, and only new ones are downloaded: fetching every photo
+every night would use up the project's traffic. A file deleted on the server
+stays until the last backup that lists it is gone (B-95). File paths are
+readable in the bucket; they hold ids and hashes, no names.
 
 Setup:
 
@@ -136,11 +143,15 @@ Restore, for example the quarterly test into `dev`:
 1. Download a backup from the bucket.
 2. Bring the target to the migration named in the backup's
    `last_migration.txt`; `dev` and `prod` already are after a deploy.
-3. Run, with the target's connection string and keys:
+3. Run, with the target's connection string and keys, the `BACKUP_*` values
+   from the setup, the AWS CLI and age installed:
 
    ```bash
    DATABASE_URL=postgresql://postgres:<password>@<host>:5432/postgres \
    SUPABASE_URL=https://<ref>.supabase.co SUPABASE_SERVICE_ROLE_KEY=<key> \
+   BACKUP_BUCKET=<bucket> BACKUP_S3_ENDPOINT=<endpoint> \
+   AWS_DEFAULT_REGION=<region> AWS_ACCESS_KEY_ID=<key> \
+   AWS_SECRET_ACCESS_KEY=<secret> \
    tool/backup/server_restore.sh <backup>.tar.gz.age birdbreeder-backup.key
    ```
 
