@@ -3,7 +3,7 @@ export const home = {
   de: {
     title: 'Birdbreeder – Zuchtverwaltung für Vogelzüchter',
     description:
-      'Bestand, Zuchtpaare, Bruten, Stammbaum, Gesundheit und Finanzen – lokal auf dem Gerät oder mit Konto auf allen Geräten.',
+      'Bestand, Zuchtpaare, Bruten, Stammbaum, Gesundheit und Finanzen – mit einem kostenlosen Konto auf allen Geräten.',
     headline: 'Deine Zucht. Übersichtlich, auf jedem Gerät.',
     open: 'Im Browser öffnen',
     soon: 'Bald im App Store und bei Google Play.',
@@ -16,10 +16,10 @@ export const home = {
       ['Finanzen', 'Einnahmen und Ausgaben, Auswertungen und Export.'],
       ['Übergabe', 'Vogel samt Ahnen und Fotos per Code an Käufer übergeben.'],
     ],
-    modesTitle: 'Lokal oder mit Konto',
+    modesTitle: 'Ein Konto, alle Geräte',
     modes: [
-      ['Lokal, kostenlos', 'Alle Daten bleiben auf deinem Gerät. Kein Konto nötig.'],
-      ['Mit Konto', 'Sync zwischen Handy, Tablet und Browser. Gratis bis 10 aktive Vögel, darüber ab 2,99 € im Monat.'],
+      ['Kostenlos starten', 'Alle Funktionen, bis 10 aktive Vögel gratis. Mehr Vögel ab 2,99 € im Monat.'],
+      ['Immer dabei', 'Handy, Tablet und Browser gleichen sich von selbst ab. Auch ohne Internet arbeitest du weiter.'],
     ],
     pricingLink: 'Alle Preise und Stufen',
     faqLink: 'Fragen und Antworten',
@@ -27,7 +27,7 @@ export const home = {
   en: {
     title: 'Birdbreeder – breeding records for bird breeders',
     description:
-      'Birds, pairs, clutches, pedigree, health and finances – on your device or, with an account, on all your devices.',
+      'Birds, pairs, clutches, pedigree, health and finances – on all your devices with a free account.',
     headline: 'Your breeding records. Clear, on every device.',
     open: 'Open in the browser',
     soon: 'Coming soon to the App Store and Google Play.',
@@ -40,10 +40,10 @@ export const home = {
       ['Finances', 'Income and expenses, reports and export.'],
       ['Hand over', 'Pass a bird with ancestors and photos to a buyer by code.'],
     ],
-    modesTitle: 'Local or with an account',
+    modesTitle: 'One account, all devices',
     modes: [
-      ['Local, free', 'All data stays on your device. No account needed.'],
-      ['With an account', 'Sync between phone, tablet and browser. Free up to 10 active birds, from €2.99 a month beyond.'],
+      ['Start for free', 'All features, free up to 10 active birds. More birds from €2.99 a month.'],
+      ['Always with you', 'Phone, tablet and browser stay in sync by themselves. You keep working without internet, too.'],
     ],
     pricingLink: 'All plans and prices',
     faqLink: 'Questions and answers',
@@ -51,7 +51,7 @@ export const home = {
   es: {
     title: 'Birdbreeder – gestión de cría para criadores de aves',
     description:
-      'Aves, parejas, nidadas, pedigrí, salud y finanzas: en tu dispositivo o, con una cuenta, en todos tus dispositivos.',
+      'Aves, parejas, nidadas, pedigrí, salud y finanzas: en todos tus dispositivos con una cuenta gratuita.',
     headline: 'Tu cría. Clara, en cada dispositivo.',
     open: 'Abrir en el navegador',
     soon: 'Pronto en el App Store y en Google Play.',
@@ -64,10 +64,10 @@ export const home = {
       ['Finanzas', 'Ingresos y gastos, informes y exportación.'],
       ['Entrega', 'Entrega un ave con sus ancestros y fotos a un comprador mediante un código.'],
     ],
-    modesTitle: 'Local o con cuenta',
+    modesTitle: 'Una cuenta, todos los dispositivos',
     modes: [
-      ['Local, gratis', 'Todos los datos se quedan en tu dispositivo. No necesitas cuenta.'],
-      ['Con cuenta', 'Sincronización entre móvil, tableta y navegador. Gratis hasta 10 aves activas; por encima, desde 2,99 € al mes.'],
+      ['Empieza gratis', 'Todas las funciones, gratis hasta 10 aves activas. Más aves desde 2,99 € al mes.'],
+      ['Siempre contigo', 'Móvil, tableta y navegador se sincronizan solos. También sigues trabajando sin internet.'],
     ],
     pricingLink: 'Todos los planes y precios',
     faqLink: 'Preguntas y respuestas',
@@ -75,7 +75,7 @@ export const home = {
   fr: {
     title: 'Birdbreeder – gestion d’élevage pour éleveurs d’oiseaux',
     description:
-      'Oiseaux, couples, couvées, pedigree, santé et finances – sur votre appareil ou, avec un compte, sur tous vos appareils.',
+      'Oiseaux, couples, couvées, pedigree, santé et finances – sur tous vos appareils avec un compte gratuit.',
     headline: 'Votre élevage. Clair, sur chaque appareil.',
     open: 'Ouvrir dans le navigateur',
     soon: 'Bientôt sur l’App Store et Google Play.',
@@ -88,10 +88,10 @@ export const home = {
       ['Finances', 'Recettes et dépenses, bilans et export.'],
       ['Cession', 'Cédez un oiseau avec ses ancêtres et ses photos à un acheteur grâce à un code.'],
     ],
-    modesTitle: 'En local ou avec un compte',
+    modesTitle: 'Un compte, tous vos appareils',
     modes: [
-      ['En local, gratuit', 'Toutes les données restent sur votre appareil. Aucun compte nécessaire.'],
-      ['Avec un compte', 'Synchronisation entre téléphone, tablette et navigateur. Gratuit jusqu’à 10 oiseaux actifs, au-delà à partir de 2,99 € par mois.'],
+      ['Commencer gratuitement', 'Toutes les fonctions, gratuit jusqu’à 10 oiseaux actifs. Davantage d’oiseaux à partir de 2,99 € par mois.'],
+      ['Toujours avec vous', 'Téléphone, tablette et navigateur se synchronisent d’eux-mêmes. Vous continuez aussi à travailler sans internet.'],
     ],
     pricingLink: 'Tous les forfaits et tarifs',
     faqLink: 'Questions et réponses',
@@ -99,7 +99,7 @@ export const home = {
   it: {
     title: 'Birdbreeder – gestione dell’allevamento per allevatori di uccelli',
     description:
-      'Uccelli, coppie, covate, pedigree, salute e finanze – sul tuo dispositivo o, con un account, su tutti i tuoi dispositivi.',
+      'Uccelli, coppie, covate, pedigree, salute e finanze – su tutti i tuoi dispositivi con un account gratuito.',
     headline: 'Il tuo allevamento. Chiaro, su ogni dispositivo.',
     open: 'Apri nel browser',
     soon: 'Presto su App Store e Google Play.',
@@ -112,10 +112,10 @@ export const home = {
       ['Finanze', 'Entrate e uscite, resoconti ed esportazione.'],
       ['Cessione', 'Cedi un uccello con antenati e foto a un acquirente tramite un codice.'],
     ],
-    modesTitle: 'In locale o con un account',
+    modesTitle: 'Un account, tutti i dispositivi',
     modes: [
-      ['In locale, gratis', 'Tutti i dati restano sul tuo dispositivo. Nessun account necessario.'],
-      ['Con un account', 'Sincronizzazione tra smartphone, tablet e browser. Gratis fino a 10 uccelli attivi, oltre da 2,99 € al mese.'],
+      ['Inizia gratis', 'Tutte le funzioni, gratis fino a 10 uccelli attivi. Più uccelli da 2,99 € al mese.'],
+      ['Sempre con te', 'Smartphone, tablet e browser si sincronizzano da soli. Continui a lavorare anche senza internet.'],
     ],
     pricingLink: 'Tutti i piani e i prezzi',
     faqLink: 'Domande e risposte',
@@ -123,7 +123,7 @@ export const home = {
   nl: {
     title: 'Birdbreeder – kweekadministratie voor vogelkwekers',
     description:
-      'Vogels, kweekparen, legsels, stamboom, gezondheid en financiën – op je apparaat of, met een account, op al je apparaten.',
+      'Vogels, kweekparen, legsels, stamboom, gezondheid en financiën – op al je apparaten met een gratis account.',
     headline: 'Je kweek. Overzichtelijk, op elk apparaat.',
     open: 'Openen in de browser',
     soon: 'Binnenkort in de App Store en Google Play.',
@@ -136,10 +136,10 @@ export const home = {
       ['Financiën', 'Inkomsten en uitgaven, overzichten en export.'],
       ['Overdracht', 'Draag een vogel met voorouders en foto’s via een code over aan een koper.'],
     ],
-    modesTitle: 'Lokaal of met een account',
+    modesTitle: 'Eén account, alle apparaten',
     modes: [
-      ['Lokaal, gratis', 'Alle gegevens blijven op je apparaat. Geen account nodig.'],
-      ['Met een account', 'Synchronisatie tussen telefoon, tablet en browser. Gratis tot 10 actieve vogels, daarboven vanaf € 2,99 per maand.'],
+      ['Gratis beginnen', 'Alle functies, gratis tot 10 actieve vogels. Meer vogels vanaf € 2,99 per maand.'],
+      ['Altijd bij je', 'Telefoon, tablet en browser synchroniseren vanzelf. Ook zonder internet werk je verder.'],
     ],
     pricingLink: 'Alle abonnementen en prijzen',
     faqLink: 'Vragen en antwoorden',

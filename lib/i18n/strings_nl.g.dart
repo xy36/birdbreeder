@@ -1936,6 +1936,18 @@ class _TranslationsGateNl extends TranslationsGateDe {
   String get foreign_sign_out => 'Inloggen met het andere account';
   @override
   String get foreign_remove => 'Gegevens verwijderen en doorgaan';
+  @override
+  String grace_banner({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        count,
+        one: 'Birdbreeder heeft nu een gratis account nodig. Zonder account kun je nog 1 dag doorwerken.',
+        other: 'Birdbreeder heeft nu een gratis account nodig. Zonder account kun je nog ${Count} dagen doorwerken.',
+      );
+  @override
+  String get grace_register => 'Account aanmaken';
+  @override
+  String get locked_banner => 'Zonder account kun je je gegevens alleen nog bekijken en exporteren.';
+  @override
+  String get locked_refused => 'Niet opgeslagen. Maak een gratis account aan om door te werken.';
 }
 
 // Path: finances.categories

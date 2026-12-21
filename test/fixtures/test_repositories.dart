@@ -25,6 +25,7 @@ import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/models/ressources/entity/species.dart';
 import 'package:birdbreeder/services/database/app_database.dart' as db;
 import 'package:birdbreeder/services/logging_service.dart';
+import 'package:birdbreeder/services/write_lock.dart';
 import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
 import 'package:birdbreeder/shared/repositories/local_resource_repository.dart';
 
@@ -32,10 +33,13 @@ import 'package:birdbreeder/shared/repositories/local_resource_repository.dart';
 /// `registerLocal`, for tests that need real tables.
 class TestRepositories {
   /// Creates the repositories for [database].
-  TestRepositories(this.database);
+  TestRepositories(this.database, {this.lock});
 
   /// The database all repositories write to.
   final db.AppDatabase database;
+
+  /// Refuses writes while locked.
+  final WriteLock? lock;
 
   LocalResourceRepository<M, D> _repo<M, D>(
     String table,
@@ -54,6 +58,7 @@ class TestRepositories {
         fromDto: fromDto,
         toDto: toDto,
         boolColumns: boolColumns,
+        lock: lock,
       );
 
   /// Contacts.

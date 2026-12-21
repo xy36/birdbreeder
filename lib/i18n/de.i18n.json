@@ -2291,6 +2291,13 @@
         "foreign_title": "Daten eines anderen Kontos",
         "foreign_body": "Auf diesem Gerät liegt der Bestand eines anderen Kontos. Melde dich mit dem anderen Konto an, um damit weiterzuarbeiten. Oder entferne die Daten von diesem Gerät und fahre mit dem jetzigen Konto fort. Noch nicht synchronisierte Änderungen gehen dabei verloren.",
         "foreign_sign_out": "Mit anderem Konto anmelden",
-        "foreign_remove": "Daten entfernen und fortfahren"
+        "foreign_remove": "Daten entfernen und fortfahren",
+        "grace_banner(param=count)": {
+            "one": "Birdbreeder braucht jetzt ein kostenloses Konto. Ohne Konto kannst du noch 1 Tag weiterarbeiten.",
+            "other": "Birdbreeder braucht jetzt ein kostenloses Konto. Ohne Konto kannst du noch {{count}} Tage weiterarbeiten."
+        },
+        "grace_register": "Konto erstellen",
+        "locked_banner": "Ohne Konto kannst du deine Daten nur noch ansehen und exportieren.",
+        "locked_refused": "Nicht gespeichert. Erstelle ein kostenloses Konto, um weiterzuarbeiten."
     }
 }

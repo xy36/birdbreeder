@@ -2171,6 +2171,22 @@ class TranslationsGateDe {
 
   /// de: 'Daten entfernen und fortfahren'
   String get foreign_remove => 'Daten entfernen und fortfahren';
+
+  /// de: '(one) {Birdbreeder braucht jetzt ein kostenloses Konto. Ohne Konto kannst du noch 1 Tag weiterarbeiten.} (other) {Birdbreeder braucht jetzt ein kostenloses Konto. Ohne Konto kannst du noch {{count}} Tage weiterarbeiten.}'
+  String grace_banner({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: 'Birdbreeder braucht jetzt ein kostenloses Konto. Ohne Konto kannst du noch 1 Tag weiterarbeiten.',
+        other: 'Birdbreeder braucht jetzt ein kostenloses Konto. Ohne Konto kannst du noch ${Count} Tage weiterarbeiten.',
+      );
+
+  /// de: 'Konto erstellen'
+  String get grace_register => 'Konto erstellen';
+
+  /// de: 'Ohne Konto kannst du deine Daten nur noch ansehen und exportieren.'
+  String get locked_banner => 'Ohne Konto kannst du deine Daten nur noch ansehen und exportieren.';
+
+  /// de: 'Nicht gespeichert. Erstelle ein kostenloses Konto, um weiterzuarbeiten.'
+  String get locked_refused => 'Nicht gespeichert. Erstelle ein kostenloses Konto, um weiterzuarbeiten.';
 }
 
 // Path: finances.categories

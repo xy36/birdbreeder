@@ -1936,6 +1936,18 @@ class _TranslationsGateEs extends TranslationsGateDe {
   String get foreign_sign_out => 'Iniciar sesión con la otra cuenta';
   @override
   String get foreign_remove => 'Eliminar datos y continuar';
+  @override
+  String grace_banner({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        count,
+        one: 'Birdbreeder necesita ahora una cuenta gratuita. Puedes seguir trabajando sin ella 1 día más.',
+        other: 'Birdbreeder necesita ahora una cuenta gratuita. Puedes seguir trabajando sin ella ${Count} días más.',
+      );
+  @override
+  String get grace_register => 'Crear cuenta';
+  @override
+  String get locked_banner => 'Sin una cuenta solo puedes ver y exportar tus datos.';
+  @override
+  String get locked_refused => 'No se ha guardado. Crea una cuenta gratuita para seguir trabajando.';
 }
 
 // Path: finances.categories

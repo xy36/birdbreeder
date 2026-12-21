@@ -2291,6 +2291,13 @@
         "foreign_title": "Dati di un altro account",
         "foreign_body": "Questo dispositivo contiene i dati di un altro account. Accedi con quell'account per continuare a usarli. Oppure rimuovi i dati dal dispositivo e continua con l'account attuale. Le modifiche non ancora sincronizzate andranno perse.",
         "foreign_sign_out": "Accedi con l'altro account",
-        "foreign_remove": "Rimuovi i dati e continua"
+        "foreign_remove": "Rimuovi i dati e continua",
+        "grace_banner(param=count)": {
+            "one": "Birdbreeder ora richiede un account gratuito. Puoi continuare a lavorare senza ancora per 1 giorno.",
+            "other": "Birdbreeder ora richiede un account gratuito. Puoi continuare a lavorare senza ancora per {{count}} giorni."
+        },
+        "grace_register": "Crea account",
+        "locked_banner": "Senza un account puoi solo vedere ed esportare i tuoi dati.",
+        "locked_refused": "Non salvato. Crea un account gratuito per continuare a lavorare."
     }
 }

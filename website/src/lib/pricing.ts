@@ -5,25 +5,24 @@ import { locales, type Lang } from './i18n';
  *
  * `plan` is the server's name in `plan_limits`; a test checks the limits
  * against the migrations, so the page never promises more than the server
- * syncs. Prices are in euro cents, VAT included.
+ * allows. Prices are in euro cents, VAT included.
  */
 export interface Plan {
-  plan: 'local' | 'free' | 'sync_s' | 'sync_m' | 'sync_l';
-  /** Active birds the sync carries; `null` means no limit, `0` no sync. */
+  plan: 'free' | 'sync_s' | 'sync_m' | 'sync_l';
+  /** Active birds a user can have before adding more needs a bigger plan;
+   *  `null` means no limit. */
   activeBirds: number | null;
-  /** Photos per bird in the sync; `null` means no limit. */
-  imagesPerBird: number | null;
+  /** Photos per bird in the sync. */
+  imagesPerBird: number;
   monthly: number;
   yearly: number;
-  account: boolean;
 }
 
 export const plans: readonly Plan[] = [
-  { plan: 'local', activeBirds: 0, imagesPerBird: null, monthly: 0, yearly: 0, account: false },
-  { plan: 'free', activeBirds: 10, imagesPerBird: 1, monthly: 0, yearly: 0, account: true },
-  { plan: 'sync_s', activeBirds: 50, imagesPerBird: 3, monthly: 299, yearly: 2999, account: true },
-  { plan: 'sync_m', activeBirds: 200, imagesPerBird: 5, monthly: 499, yearly: 4999, account: true },
-  { plan: 'sync_l', activeBirds: null, imagesPerBird: 10, monthly: 899, yearly: 8999, account: true },
+  { plan: 'free', activeBirds: 10, imagesPerBird: 1, monthly: 0, yearly: 0 },
+  { plan: 'sync_s', activeBirds: 50, imagesPerBird: 3, monthly: 299, yearly: 2999 },
+  { plan: 'sync_m', activeBirds: 200, imagesPerBird: 5, monthly: 499, yearly: 4999 },
+  { plan: 'sync_l', activeBirds: null, imagesPerBird: 10, monthly: 899, yearly: 8999 },
 ];
 
 /** Days of the free trial, once per user and plan (B-09a). */
@@ -41,133 +40,121 @@ export function euro(cents: number, lang: Lang): string {
 export const pricing = {
   de: {
     title: 'Preise – Birdbreeder',
-    description: 'Lokal kostenlos, mit Konto gratis bis 10 aktive Vögel, Abos ab 2,99 € im Monat.',
+    description: 'Gratis bis 10 aktive Vögel, Abos ab 2,99 € im Monat. Alle Funktionen in jeder Stufe.',
     headline: 'Preise',
-    lead: 'Alle Funktionen der App sind in jeder Stufe enthalten. Die Stufen unterscheiden sich nur darin, wie viel der Sync zwischen deinen Geräten trägt.',
-    names: { local: 'Lokal', free: 'Gratis-Konto', sync_s: 'Abo S', sync_m: 'Abo M', sync_l: 'Abo L' },
+    lead: 'Alle Funktionen der App sind in jeder Stufe enthalten, auch der Abgleich zwischen deinen Geräten. Die Stufen unterscheiden sich nur darin, wie viele aktive Vögel und Fotos pro Vogel dazugehören.',
+    names: { free: 'Gratis-Konto', sync_s: 'Abo S', sync_m: 'Abo M', sync_l: 'Abo L' },
     free: 'kostenlos',
     perMonth: 'im Monat',
     perYear: (amount: string) => `oder ${amount} im Jahr`,
-    noAccount: 'Ohne Konto, alle Daten bleiben auf dem Gerät',
-    noSync: 'Kein Sync, Übergaben per Datei',
-    birds: (n: number | null) => (n === null ? 'Sync ohne Grenze für aktive Vögel' : `Sync bis ${n} aktive Vögel`),
-    images: (n: number | null) => (n === null ? 'Fotos unbegrenzt auf dem Gerät' : n === 1 ? '1 Foto pro Vogel im Sync' : `${n} Fotos pro Vogel im Sync`),
+    birds: (n: number | null) => (n === null ? 'Aktive Vögel ohne Grenze' : `Bis ${n} aktive Vögel`),
+    images: (n: number) => (n === 1 ? '1 Foto pro Vogel im Sync' : `${n} Fotos pro Vogel im Sync`),
     extras: 'Web-App, Übergaben per Link und QR-Code, Server-Backup',
     notes: [
       'Preise inklusive Mehrwertsteuer. Das Jahresabo kostet etwa zehn Monatsbeiträge.',
       `Jede Abo-Stufe kannst du einmal ${trialDays} Tage kostenlos testen.`,
       'Aktiv sind Vögel, die weder verstorben noch verkauft oder abgegeben sind. Externe Ahnen zählen nicht.',
-      'Kündigst du, bleiben deine Daten auf allen Geräten. Der Bestand auf dem Server bleibt 12 Monate erhalten.',
+      'Kündigst du, bleibt alles erhalten: Du siehst und bearbeitest weiter jeden Vogel. Neue aktive Vögel legst du dann erst wieder an, wenn du unter 10 bist.',
       'Die Abos starten mit den Store-Versionen. Bis dahin gibt es das Gratis-Konto.',
     ],
   },
   en: {
     title: 'Pricing – Birdbreeder',
-    description: 'Free on your device, free account up to 10 active birds, plans from €2.99 a month.',
+    description: 'Free up to 10 active birds, plans from €2.99 a month. All features in every plan.',
     headline: 'Pricing',
-    lead: 'Every plan has all features of the app. The plans only differ in how much the sync between your devices carries.',
-    names: { local: 'Local', free: 'Free account', sync_s: 'Plan S', sync_m: 'Plan M', sync_l: 'Plan L' },
+    lead: 'Every plan has all features of the app, including the sync between your devices. The plans only differ in how many active birds and photos per bird are included.',
+    names: { free: 'Free account', sync_s: 'Plan S', sync_m: 'Plan M', sync_l: 'Plan L' },
     free: 'free',
     perMonth: 'a month',
     perYear: (amount: string) => `or ${amount} a year`,
-    noAccount: 'No account, all data stays on the device',
-    noSync: 'No sync, hand over by file',
-    birds: (n: number | null) => (n === null ? 'Sync with no limit on active birds' : `Sync up to ${n} active birds`),
-    images: (n: number | null) => (n === null ? 'Unlimited photos on the device' : n === 1 ? '1 photo per bird in the sync' : `${n} photos per bird in the sync`),
+    birds: (n: number | null) => (n === null ? 'No limit on active birds' : `Up to ${n} active birds`),
+    images: (n: number) => (n === 1 ? '1 photo per bird in the sync' : `${n} photos per bird in the sync`),
     extras: 'Web app, hand over by link and QR code, server backup',
     notes: [
       'Prices include VAT. The yearly plan costs about ten monthly fees.',
       `You can try every paid plan once for ${trialDays} days for free.`,
       'Active birds are those neither dead nor sold or given away. External ancestors do not count.',
-      'If you cancel, your data stays on all your devices. The server copy is kept for 12 months.',
+      'If you cancel, everything stays: you can still view and edit every bird. You can only add new active birds again once you have fewer than 10.',
       'Paid plans start with the store versions. Until then the free account is available.',
     ],
   },
   es: {
     title: 'Precios – Birdbreeder',
-    description: 'Gratis en tu dispositivo, cuenta gratuita hasta 10 aves activas, planes desde 2,99 € al mes.',
+    description: 'Gratis hasta 10 aves activas, planes desde 2,99 € al mes. Todas las funciones en cada plan.',
     headline: 'Precios',
-    lead: 'Todos los planes incluyen todas las funciones de la app. Solo se diferencian en cuánto lleva la sincronización entre tus dispositivos.',
-    names: { local: 'Local', free: 'Cuenta gratuita', sync_s: 'Plan S', sync_m: 'Plan M', sync_l: 'Plan L' },
+    lead: 'Todos los planes incluyen todas las funciones de la app, también la sincronización entre tus dispositivos. Solo se diferencian en cuántas aves activas y fotos por ave incluyen.',
+    names: { free: 'Cuenta gratuita', sync_s: 'Plan S', sync_m: 'Plan M', sync_l: 'Plan L' },
     free: 'gratis',
     perMonth: 'al mes',
     perYear: (amount: string) => `o ${amount} al año`,
-    noAccount: 'Sin cuenta, todos los datos se quedan en el dispositivo',
-    noSync: 'Sin sincronización, entrega mediante archivo',
-    birds: (n: number | null) => (n === null ? 'Sincronización sin límite de aves activas' : `Sincronización de hasta ${n} aves activas`),
-    images: (n: number | null) => (n === null ? 'Fotos ilimitadas en el dispositivo' : n === 1 ? '1 foto por ave en la sincronización' : `${n} fotos por ave en la sincronización`),
+    birds: (n: number | null) => (n === null ? 'Aves activas sin límite' : `Hasta ${n} aves activas`),
+    images: (n: number) => (n === 1 ? '1 foto por ave en la sincronización' : `${n} fotos por ave en la sincronización`),
     extras: 'App web, entrega por enlace y código QR, copia de seguridad en el servidor',
     notes: [
       'Precios con IVA incluido. El plan anual cuesta unas diez cuotas mensuales.',
       `Puedes probar cada plan de pago una vez durante ${trialDays} días gratis.`,
       'Son activas las aves que no han muerto ni se han vendido o cedido. Los ancestros externos no cuentan.',
-      'Si cancelas, tus datos se quedan en todos tus dispositivos. La copia del servidor se conserva 12 meses.',
+      'Si cancelas, todo se conserva: sigues viendo y editando cada ave. Solo podrás añadir nuevas aves activas cuando tengas menos de 10.',
       'Los planes de pago empiezan con las versiones de las tiendas. Hasta entonces está disponible la cuenta gratuita.',
     ],
   },
   fr: {
     title: 'Tarifs – Birdbreeder',
-    description: 'Gratuit sur votre appareil, compte gratuit jusqu’à 10 oiseaux actifs, forfaits à partir de 2,99 € par mois.',
+    description: 'Gratuit jusqu’à 10 oiseaux actifs, forfaits à partir de 2,99 € par mois. Toutes les fonctions dans chaque forfait.',
     headline: 'Tarifs',
-    lead: 'Chaque forfait comprend toutes les fonctions de l’app. Les forfaits ne diffèrent que par ce que la synchronisation entre vos appareils prend en charge.',
-    names: { local: 'Local', free: 'Compte gratuit', sync_s: 'Forfait S', sync_m: 'Forfait M', sync_l: 'Forfait L' },
+    lead: 'Chaque forfait comprend toutes les fonctions de l’app, y compris la synchronisation entre vos appareils. Les forfaits ne diffèrent que par le nombre d’oiseaux actifs et de photos par oiseau.',
+    names: { free: 'Compte gratuit', sync_s: 'Forfait S', sync_m: 'Forfait M', sync_l: 'Forfait L' },
     free: 'gratuit',
     perMonth: 'par mois',
     perYear: (amount: string) => `ou ${amount} par an`,
-    noAccount: 'Sans compte, toutes les données restent sur l’appareil',
-    noSync: 'Pas de synchronisation, cession par fichier',
-    birds: (n: number | null) => (n === null ? 'Synchronisation sans limite d’oiseaux actifs' : `Synchronisation jusqu’à ${n} oiseaux actifs`),
-    images: (n: number | null) => (n === null ? 'Photos illimitées sur l’appareil' : n === 1 ? '1 photo par oiseau dans la synchronisation' : `${n} photos par oiseau dans la synchronisation`),
+    birds: (n: number | null) => (n === null ? 'Oiseaux actifs sans limite' : `Jusqu’à ${n} oiseaux actifs`),
+    images: (n: number) => (n === 1 ? '1 photo par oiseau dans la synchronisation' : `${n} photos par oiseau dans la synchronisation`),
     extras: 'App web, cession par lien et QR code, sauvegarde sur le serveur',
     notes: [
       'Prix TTC. Le forfait annuel coûte environ dix mensualités.',
       `Vous pouvez essayer chaque forfait payant une fois gratuitement pendant ${trialDays} jours.`,
       'Sont actifs les oiseaux qui ne sont ni morts, ni vendus, ni cédés. Les ancêtres externes ne comptent pas.',
-      'Si vous résiliez, vos données restent sur tous vos appareils. La copie sur le serveur est conservée 12 mois.',
+      'Si vous résiliez, tout est conservé : vous pouvez toujours consulter et modifier chaque oiseau. Vous ne pourrez ajouter de nouveaux oiseaux actifs que lorsque vous en aurez moins de 10.',
       'Les forfaits payants démarrent avec les versions des stores. D’ici là, le compte gratuit est disponible.',
     ],
   },
   it: {
     title: 'Prezzi – Birdbreeder',
-    description: 'Gratis sul tuo dispositivo, account gratuito fino a 10 uccelli attivi, piani da 2,99 € al mese.',
+    description: 'Gratis fino a 10 uccelli attivi, piani da 2,99 € al mese. Tutte le funzioni in ogni piano.',
     headline: 'Prezzi',
-    lead: 'Ogni piano include tutte le funzioni dell’app. I piani differiscono solo per quanto porta la sincronizzazione tra i tuoi dispositivi.',
-    names: { local: 'Locale', free: 'Account gratuito', sync_s: 'Piano S', sync_m: 'Piano M', sync_l: 'Piano L' },
+    lead: 'Ogni piano include tutte le funzioni dell’app, compresa la sincronizzazione tra i tuoi dispositivi. I piani differiscono solo per il numero di uccelli attivi e di foto per uccello.',
+    names: { free: 'Account gratuito', sync_s: 'Piano S', sync_m: 'Piano M', sync_l: 'Piano L' },
     free: 'gratis',
     perMonth: 'al mese',
     perYear: (amount: string) => `o ${amount} all’anno`,
-    noAccount: 'Senza account, tutti i dati restano sul dispositivo',
-    noSync: 'Nessuna sincronizzazione, cessione tramite file',
-    birds: (n: number | null) => (n === null ? 'Sincronizzazione senza limiti di uccelli attivi' : `Sincronizzazione fino a ${n} uccelli attivi`),
-    images: (n: number | null) => (n === null ? 'Foto illimitate sul dispositivo' : n === 1 ? '1 foto per uccello nella sincronizzazione' : `${n} foto per uccello nella sincronizzazione`),
+    birds: (n: number | null) => (n === null ? 'Uccelli attivi senza limiti' : `Fino a ${n} uccelli attivi`),
+    images: (n: number) => (n === 1 ? '1 foto per uccello nella sincronizzazione' : `${n} foto per uccello nella sincronizzazione`),
     extras: 'App web, cessione tramite link e codice QR, backup sul server',
     notes: [
       'Prezzi IVA inclusa. Il piano annuale costa circa dieci mensilità.',
       `Puoi provare gratis ogni piano a pagamento una volta per ${trialDays} giorni.`,
       'Sono attivi gli uccelli che non sono morti né venduti o ceduti. Gli antenati esterni non contano.',
-      'Se disdici, i tuoi dati restano su tutti i tuoi dispositivi. La copia sul server viene conservata per 12 mesi.',
+      'Se disdici, tutto resta: puoi ancora vedere e modificare ogni uccello. Potrai aggiungere nuovi uccelli attivi solo quando ne avrai meno di 10.',
       'I piani a pagamento partono con le versioni negli store. Fino ad allora è disponibile l’account gratuito.',
     ],
   },
   nl: {
     title: 'Prijzen – Birdbreeder',
-    description: 'Gratis op je apparaat, gratis account tot 10 actieve vogels, abonnementen vanaf € 2,99 per maand.',
+    description: 'Gratis tot 10 actieve vogels, abonnementen vanaf € 2,99 per maand. Alle functies in elk abonnement.',
     headline: 'Prijzen',
-    lead: 'Elk abonnement bevat alle functies van de app. De abonnementen verschillen alleen in hoeveel de synchronisatie tussen je apparaten meeneemt.',
-    names: { local: 'Lokaal', free: 'Gratis account', sync_s: 'Abonnement S', sync_m: 'Abonnement M', sync_l: 'Abonnement L' },
+    lead: 'Elk abonnement bevat alle functies van de app, ook de synchronisatie tussen je apparaten. De abonnementen verschillen alleen in hoeveel actieve vogels en foto’s per vogel erbij horen.',
+    names: { free: 'Gratis account', sync_s: 'Abonnement S', sync_m: 'Abonnement M', sync_l: 'Abonnement L' },
     free: 'gratis',
     perMonth: 'per maand',
     perYear: (amount: string) => `of ${amount} per jaar`,
-    noAccount: 'Geen account, alle gegevens blijven op het apparaat',
-    noSync: 'Geen synchronisatie, overdracht via bestand',
-    birds: (n: number | null) => (n === null ? 'Synchronisatie zonder limiet op actieve vogels' : `Synchronisatie tot ${n} actieve vogels`),
-    images: (n: number | null) => (n === null ? 'Onbeperkt foto’s op het apparaat' : n === 1 ? '1 foto per vogel in de synchronisatie' : `${n} foto’s per vogel in de synchronisatie`),
+    birds: (n: number | null) => (n === null ? 'Onbeperkt actieve vogels' : `Tot ${n} actieve vogels`),
+    images: (n: number) => (n === 1 ? '1 foto per vogel in de synchronisatie' : `${n} foto’s per vogel in de synchronisatie`),
     extras: 'Web-app, overdracht via link en QR-code, back-up op de server',
     notes: [
       'Prijzen inclusief btw. Het jaarabonnement kost ongeveer tien maandbedragen.',
       `Elk betaald abonnement kun je één keer ${trialDays} dagen gratis proberen.`,
       'Actief zijn vogels die niet overleden, verkocht of weggegeven zijn. Externe voorouders tellen niet mee.',
-      'Zeg je op, dan blijven je gegevens op al je apparaten. De kopie op de server blijft 12 maanden bewaard.',
+      'Zeg je op, dan blijft alles bewaard: je kunt elke vogel blijven bekijken en bewerken. Nieuwe actieve vogels voeg je pas weer toe als je er minder dan 10 hebt.',
       'Betaalde abonnementen starten met de versies in de stores. Tot dan is het gratis account beschikbaar.',
     ],
   },

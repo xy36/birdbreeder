@@ -1,5 +1,6 @@
 import 'package:birdbreeder/services/database/app_database.dart';
 import 'package:birdbreeder/services/sync/sync_tracker.dart';
+import 'package:birdbreeder/services/write_lock.dart';
 import 'package:drift/drift.dart';
 
 /// What the trash holds as one entry (B-16b).
@@ -43,8 +44,12 @@ typedef TrashEntry = ({
 /// while an entry deleted on its own earlier stays in the trash.
 class TrashService {
   /// Works on [database]; [clock] is replaceable for tests.
-  TrashService(this.database, {DateTime Function()? clock, this.tracker})
-      : _clock = clock ?? DateTime.now;
+  TrashService(
+    this.database, {
+    DateTime Function()? clock,
+    this.tracker,
+    this.lock,
+  }) : _clock = clock ?? DateTime.now;
 
   /// The database whose records this moves.
   final AppDatabase database;
@@ -52,6 +57,13 @@ class TrashService {
   /// Hands trashed and restored rows to the sync. Purging is not passed on:
   /// every device empties its own trash once the deletion has synced.
   final SyncTracker? tracker;
+
+  /// Refuses changes by the user while records may only be viewed.
+  final WriteLock? lock;
+
+  void _checkLock() {
+    if (lock?.refuses() ?? false) throw const RecordsLockedException();
+  }
 
   Future<void> _tracked(
     String table,
@@ -108,7 +120,11 @@ class TrashService {
       };
 
   /// Moves the [kind] record [id] and its live dependents into the trash.
-  Future<void> trash(TrashKind kind, String id) {
+  ///
+  /// Throws a [RecordsLockedException] while the records are locked, as do
+  /// [restore] and [purge].
+  Future<void> trash(TrashKind kind, String id) async {
+    _checkLock();
     final now = stamp(_clock());
     return _write(kind, (table, where) async {
       await _tracked(
@@ -127,6 +143,7 @@ class TrashService {
   /// Brings the [kind] record [id] back with what was trashed together with
   /// it.
   Future<void> restore(TrashKind kind, String id) async {
+    _checkLock();
     final deleted = await _deletedOf(kind, id);
     if (deleted == null) return;
     final now = stamp(_clock());
@@ -146,6 +163,7 @@ class TrashService {
 
   /// Removes the trashed [kind] record [id] and what went with it for good.
   Future<void> purge(TrashKind kind, String id) async {
+    _checkLock();
     final deleted = await _deletedOf(kind, id);
     if (deleted == null) return;
     if (kind == TrashKind.bird) await _forgetBirds('id = ?', [Variable(id)]);

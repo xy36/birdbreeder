@@ -1,4 +1,6 @@
+import 'package:birdbreeder/features/account_gate/account_gate_banner.dart';
 import 'package:birdbreeder/features/account_gate/account_gate_cubit.dart';
+import 'package:birdbreeder/features/account_gate/account_grace.dart';
 import 'package:birdbreeder/features/account_gate/auto_link_page.dart';
 import 'package:birdbreeder/features/account_gate/demo_mode.dart';
 import 'package:birdbreeder/features/sync/link_sync_cubit.dart';
@@ -6,6 +8,7 @@ import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/sync/sync_link.dart';
 import 'package:birdbreeder/services/sync/sync_linker.dart';
+import 'package:birdbreeder/services/write_lock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,6 +31,9 @@ void main() {
   late FakeAccountService account;
   late bool hasData;
   late int demosLeft;
+  late DateTime now;
+  late WriteLock lock;
+  var registered = 0;
 
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
@@ -37,6 +43,8 @@ void main() {
     account = FakeAccountService();
     hasData = false;
     demosLeft = 0;
+    now = DateTime(2027);
+    lock = WriteLock();
   });
   tearDown(() => account.dispose());
 
@@ -45,6 +53,8 @@ void main() {
       account: server ? account : null,
       link: server ? link : null,
       demo: demo,
+      grace: AccountGrace(prefs, clock: () => now),
+      lock: lock,
       hasLocalData: () => hasData,
       leaveDemo: () async => demosLeft++,
       showsShared: shared,
@@ -72,9 +82,38 @@ void main() {
       expect(cubit.state, const AccountGateState.open());
     });
 
-    test('leaves existing data usable without an account', () {
+    test('leaves existing data usable for 30 days without an account', () {
       hasData = true;
-      expect(gate().state, const AccountGateState.open());
+      final cubit = gate();
+      expect(cubit.state, const AccountGateState.open(daysLeft: 30));
+      expect(lock.isLocked, isFalse);
+
+      now = now.add(const Duration(days: 29, hours: 1));
+      cubit.recordsChanged();
+      expect(cubit.state, const AccountGateState.open(daysLeft: 1));
+      expect(lock.isLocked, isFalse);
+    });
+
+    test('after that the data can only be viewed until signing in', () async {
+      hasData = true;
+      gate();
+      now = now.add(const Duration(days: 31));
+      final cubit = gate();
+      expect(cubit.state, const AccountGateState.open(daysLeft: 0));
+      expect(lock.isLocked, isTrue);
+
+      account.emit(anna);
+      await pumpEventQueue();
+      expect(cubit.state, const AccountGateState.linking('u1'));
+      expect(lock.isLocked, isFalse);
+    });
+
+    test('a build without a server never locks', () {
+      hasData = true;
+      gate(server: false);
+      now = now.add(const Duration(days: 365));
+      expect(gate(server: false).state, const AccountGateState.open());
+      expect(lock.isLocked, isFalse);
     });
 
     test('emptying the device leads back to the welcome screen', () async {
@@ -131,6 +170,50 @@ void main() {
       await pumpEventQueue();
       expect(demosLeft, 1);
       expect(cubit.state, const AccountGateState.open(demo: true));
+    });
+  });
+
+  group('banner', () {
+    Future<void> show(WidgetTester tester, AccountGateOpen gate) =>
+        tester.pumpWidget(
+          TranslationProvider(
+            child: MaterialApp(
+              home: Scaffold(
+                body: AccountGateBanner(
+                  gate: gate,
+                  lock: lock,
+                  onLeaveDemo: () {},
+                  onRegister: () => registered++,
+                  child: const Text('app'),
+                ),
+              ),
+            ),
+          ),
+        );
+
+    testWidgets('counts down and can be closed', (tester) async {
+      await show(tester, const AccountGateOpen(daysLeft: 12));
+      await tester.tap(find.text(t.gate.grace_register));
+      expect(registered, 1);
+
+      await tester.tap(find.byTooltip('Close'));
+      await tester.pump();
+      expect(
+        find.text(t.gate.grace_banner(count: 12, Count: 12)),
+        findsNothing,
+      );
+      expect(find.text('app'), findsOneWidget);
+    });
+
+    testWidgets('stays once the data is locked', (tester) async {
+      await show(tester, const AccountGateOpen(daysLeft: 0));
+      expect(find.text(t.gate.locked_banner), findsOneWidget);
+      expect(find.byTooltip('Close'), findsNothing);
+    });
+
+    testWidgets('shows nothing with an account', (tester) async {
+      await show(tester, const AccountGateOpen());
+      expect(find.byType(FilledButton), findsNothing);
     });
   });
 

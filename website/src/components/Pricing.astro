@@ -18,19 +18,9 @@ const t = pricing[lang];
       </p>
       <p class="soft">{plan.yearly > 0 ? t.perYear(euro(plan.yearly, lang)) : '\u00a0'}</p>
       <ul>
-        {plan.account ? (
-          <>
-            <li>{t.birds(plan.activeBirds)}</li>
-            <li>{t.images(plan.imagesPerBird)}</li>
-            <li>{t.extras}</li>
-          </>
-        ) : (
-          <>
-            <li>{t.noAccount}</li>
-            <li>{t.noSync}</li>
-            <li>{t.images(plan.imagesPerBird)}</li>
-          </>
-        )}
+        <li>{t.birds(plan.activeBirds)}</li>
+        <li>{t.images(plan.imagesPerBird)}</li>
+        <li>{t.extras}</li>
       </ul>
     </section>
   ))}
