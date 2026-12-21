@@ -19,6 +19,7 @@ import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.
 import 'package:birdbreeder/shared/cubits/currency_cubit/currency_cubit.dart';
 import 'package:birdbreeder/shared/cubits/generic_search_cubit/generic_search_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/layout/breakpoints.dart';
 import 'package:birdbreeder/shared/utils/formatter/money_formatter.dart';
 import 'package:birdbreeder/shared/widgets/app_filter_chip.dart';
 import 'package:birdbreeder/shared/widgets/bird_breeder_wrapper.dart';
@@ -172,7 +173,7 @@ class _FinancesScreenState extends State<FinancesScreen> {
   }
 
   /// Narrowest width that shows [FinanceOverviewPanel] beside the list.
-  static const double overviewFrom = 1000;
+  static const double overviewFrom = Breakpoints.sidePanel;
 
   Widget _buildBody(BuildContext context, {required bool wide}) {
     return BlocBuilder<BirdBreederCubit, BirdBreederState>(

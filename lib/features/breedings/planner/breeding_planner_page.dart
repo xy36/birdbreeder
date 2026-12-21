@@ -11,6 +11,7 @@ import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/models/breeding/entity/breeding_pair_status.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
+import 'package:birdbreeder/shared/layout/breakpoints.dart';
 
 /// The breeding planning board (B-47).
 ///
@@ -40,7 +41,7 @@ class _PlannerView extends StatefulWidget {
 
 class _PlannerViewState extends State<_PlannerView> {
   /// Narrowest width that shows both lists beside the pairs.
-  static const double boardFrom = 900;
+  static const double boardFrom = Breakpoints.besideDetail;
 
   final _inbreeding = <(String, String), InbreedingResult>{};
   List<Bird>? _cachedFor;

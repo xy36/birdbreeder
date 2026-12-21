@@ -8,6 +8,7 @@ import 'package:birdbreeder/features/contacts/contacts_page.dart';
 import 'package:birdbreeder/features/menu/presentation/master_detail/master_pane.dart';
 import 'package:birdbreeder/features/more/more_page.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/layout/breakpoints.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
 
 /// A list page that keeps its list beside the detail on wide screens, and
@@ -36,10 +37,7 @@ class MasterDetailFrame extends StatelessWidget {
   final Widget navigator;
 
   /// Narrowest content width that shows list and detail side by side.
-  ///
-  /// An iPad in landscape gets both; in portrait the single column stays,
-  /// because the detail would be squeezed below a readable width.
-  static const minWidth = 900.0;
+  static const double minWidth = Breakpoints.besideDetail;
 
   /// Width of the list on the left.
   static const listWidth = 380.0;
@@ -48,7 +46,7 @@ class MasterDetailFrame extends StatelessWidget {
   static const wideListWidth = 440.0;
 
   /// Frame width from which the list gets [wideListWidth].
-  static const wideListFrom = 1600.0;
+  static const double wideListFrom = Breakpoints.extraLarge;
 
   /// The list width for a frame [width] wide.
   static double listWidthFor(double width) =>

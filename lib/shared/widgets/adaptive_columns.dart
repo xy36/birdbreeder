@@ -1,3 +1,4 @@
+import 'package:birdbreeder/shared/layout/breakpoints.dart';
 import 'package:flutter/material.dart';
 
 /// Shows [start] and [end] side by side once there is room, and stacked
@@ -17,7 +18,7 @@ class AdaptiveColumns extends StatelessWidget {
 
   /// Narrowest width that shows two columns: each stays about as wide as a
   /// phone.
-  static const double defaultBreakpoint = 820;
+  static const double defaultBreakpoint = Breakpoints.twoColumns;
 
   final List<Widget> start;
   final List<Widget> end;

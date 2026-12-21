@@ -15,6 +15,7 @@ import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/services/platform/files/shareable_file.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/layout/breakpoints.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_header.dart';
 import 'package:birdbreeder/shared/widgets/inbreeding_banner.dart';
 import 'package:birdbreeder/shared/widgets/inbreeding_details_sheet.dart';
@@ -34,7 +35,7 @@ class PedigreePage extends StatefulWidget {
   final Bird bird;
 
   /// From this width on the details sit in a panel next to the tree.
-  static const double widePanelBreakpoint = 840;
+  static const double widePanelBreakpoint = Breakpoints.expanded;
 
   @override
   State<PedigreePage> createState() => _PedigreePageState();

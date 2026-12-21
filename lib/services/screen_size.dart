@@ -1,18 +1,19 @@
+import 'package:birdbreeder/shared/layout/breakpoints.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 
 enum ScreenSize {
-  /// Extra small devices (smarterwatches, 600px and down)
-  xs(0, 600),
+  /// Phones, below [Breakpoints.medium].
+  xs(0, Breakpoints.medium),
 
-  /// Small devices (portrait tablets and large phones, 600px and up)
-  sm(601, 960),
+  /// Tablets in portrait and large phones in landscape.
+  sm(Breakpoints.medium, Breakpoints.expanded),
 
-  /// Medium devices (landscape tablets, 960px and up)
-  md(961, 1440),
+  /// Tablets in landscape and small laptops.
+  md(Breakpoints.expanded, Breakpoints.large),
 
-  /// Large devices (large laptops and desktops, 1920px and up)
-  lg(1440, 10000);
+  /// Laptops and desktops.
+  lg(Breakpoints.large, double.infinity);
 
   const ScreenSize(this.minWidth, this.maxWidth);
 

@@ -1,4 +1,5 @@
 import 'package:birdbreeder/common_imports.dart';
+import 'package:birdbreeder/shared/layout/breakpoints.dart';
 
 /// Places children in 1 column on narrow screens and 2 columns otherwise.
 class SectionGrid extends StatelessWidget {
@@ -6,7 +7,7 @@ class SectionGrid extends StatelessWidget {
     required this.children,
     super.key,
     this.gap = 12,
-    this.breakpoint = 600,
+    this.breakpoint = Breakpoints.medium,
   });
 
   final List<Widget> children;
