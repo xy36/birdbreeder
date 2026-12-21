@@ -88,9 +88,20 @@ jobs:
         with:
           version: 3.6.0
 
+      # Ubuntu ships age 1.1, which cannot encrypt to post-quantum
+      # (age1pq1…) keys; 1.3 can.
       - name: Install age
         if: steps.config.outputs.ref
-        run: sudo apt-get install -y age
+        env:
+          AGE_VERSION: v1.3.1
+          AGE_SHA256: bdc69c09cbdd6cf8b1f333d372a1f58247b3a33146406333e30c0f26e8f51377
+        run: |
+          curl -fsSL -o /tmp/age.tgz \
+            "https://github.com/FiloSottile/age/releases/download/$AGE_VERSION/age-$AGE_VERSION-linux-amd64.tar.gz"
+          echo "$AGE_SHA256  /tmp/age.tgz" | sha256sum -c -
+          tar -xzf /tmp/age.tgz -C /tmp
+          sudo install /tmp/age/age /tmp/age/age-keygen /usr/local/bin/
+          age --version
 
       - name: Export
         if: steps.config.outputs.ref

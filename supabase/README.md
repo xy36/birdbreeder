@@ -113,7 +113,9 @@ Setup:
 
 1. Create a key pair with `age-keygen -o birdbreeder-backup.key`. Keep the
    file offline, for example in a password manager. Without it, no backup
-   can be read.
+   can be read. Recent age versions create a post-quantum key
+   (`age1pq1…`); reading or writing such a backup needs age 1.3 or newer,
+   which the workflow installs.
 2. Put the printed public key (`age1…`) into `tool/backup/recipients.txt`.
 3. In Cloudflare, create an R2 bucket with jurisdiction "European Union" and
    an R2 API token with "Object Read & Write" on that bucket.
