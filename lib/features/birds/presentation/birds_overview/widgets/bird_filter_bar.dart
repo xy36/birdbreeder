@@ -5,6 +5,7 @@ import 'package:birdbreeder/models/bird/bird_filter.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/app_filter_chip.dart';
+import 'package:birdbreeder/shared/widgets/scroll_edge_fade.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 
 /// Always-visible inline filter bar for the birds overview.
@@ -67,48 +68,50 @@ class BirdFilterBar extends StatelessWidget {
 
     return SizedBox(
       height: 48,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        children: [
-          Center(
-            child: Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: Icon(
-                AppIcons.filter,
-                size: 20,
-                color: cs.onSurfaceVariant,
-              ),
-            ),
-          ),
-          for (final d in dimensions)
-            Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: Center(
-                child: _FilterDropdownChip(
-                  label: d.label,
-                  count: d.count,
-                  active: d.active,
-                  onTap: () => _openDimension(context, d.dimension),
-                ),
-              ),
-            ),
-          if (f != def)
+      child: ScrollEdgeFade(
+        child: ListView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          children: [
             Center(
-              child: ActionChip(
-                avatar: Icon(
-                  AppIcons.filterAltOff,
-                  size: 18,
-                  color: cs.onErrorContainer,
+              child: Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: Icon(
+                  AppIcons.filter,
+                  size: 20,
+                  color: cs.onSurfaceVariant,
                 ),
-                label: Text(context.tr.common.reset),
-                backgroundColor: cs.errorContainer,
-                labelStyle: TextStyle(color: cs.onErrorContainer),
-                side: BorderSide(color: cs.outlineVariant),
-                onPressed: cubit.resetFilter,
               ),
             ),
-        ],
+            for (final d in dimensions)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: Center(
+                  child: _FilterDropdownChip(
+                    label: d.label,
+                    count: d.count,
+                    active: d.active,
+                    onTap: () => _openDimension(context, d.dimension),
+                  ),
+                ),
+              ),
+            if (f != def)
+              Center(
+                child: ActionChip(
+                  avatar: Icon(
+                    AppIcons.filterAltOff,
+                    size: 18,
+                    color: cs.onErrorContainer,
+                  ),
+                  label: Text(context.tr.common.reset),
+                  backgroundColor: cs.errorContainer,
+                  labelStyle: TextStyle(color: cs.onErrorContainer),
+                  side: BorderSide(color: cs.outlineVariant),
+                  onPressed: cubit.resetFilter,
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

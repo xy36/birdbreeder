@@ -68,24 +68,41 @@ class BirdTag extends StatelessWidget {
             _ColorDot(color: dot, size: fontSize * _dotSize),
             SizedBox(width: fontSize * _dotGap),
           ],
+          // A ring number is the bird's identity: where room is short it
+          // shrinks rather than losing its last digits to an ellipsis.
           Flexible(
-            child: Text(
-              ringText,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: hasRing
-                  ? base.copyWith(
-                      fontFamily: 'monospace',
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.3,
-                    )
-                  : base,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                ringText,
+                maxLines: 1,
+                softWrap: false,
+                style: hasRing
+                    ? BirdTag.ringNumberStyle(context, base)
+                        .copyWith(fontWeight: FontWeight.w600)
+                    : base,
+              ),
             ),
           ),
         ],
       ),
     );
   }
+
+  /// The style a ring number is set in, on top of [base].
+  ///
+  /// Tabular figures keep the digits of stacked numbers in line. The body
+  /// font is used even inside a serif heading, and never a generic
+  /// `monospace`: the browser build has no such font loaded and fell back
+  /// to one with wide, uneven digits.
+  static TextStyle ringNumberStyle(BuildContext context, TextStyle base) =>
+      base.copyWith(
+        fontFamily: Theme.of(context).textTheme.bodyMedium?.fontFamily,
+        fontFamilyFallback:
+            Theme.of(context).textTheme.bodyMedium?.fontFamilyFallback,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      );
 
   /// How far the ring number of [bird] sits from the tag's start at
   /// [fontSize], so a line below can begin in the same column.

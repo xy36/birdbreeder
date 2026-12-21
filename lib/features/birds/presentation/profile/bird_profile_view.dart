@@ -8,13 +8,16 @@ import 'package:birdbreeder/features/birds/domain/bird_profile_facts.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/general/keeping_section.dart';
 import 'package:birdbreeder/features/birds/presentation/profile/bird_edit_sheet.dart';
 import 'package:birdbreeder/features/birds/presentation/profile/bird_profile_cards.dart';
+import 'package:birdbreeder/features/menu/presentation/master_detail/master_pane.dart';
 import 'package:birdbreeder/models/bird/bird_actions.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/shared/widgets/hash_image.dart';
 import 'package:birdbreeder/shared/widgets/image_lightbox.dart';
 import 'package:birdbreeder/shared/widgets/navigate_back_button.dart';
+import 'package:birdbreeder/shared/widgets/scroll_edge_fade.dart';
 
 /// Read view of a saved bird: who it is at a glance, then one card per topic.
 ///
@@ -36,7 +39,10 @@ class BirdProfileView extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: hero.background,
         foregroundColor: hero.foreground,
-        leading: const NavigateBackButton(discardDialogEnabled: false),
+        automaticallyImplyLeading: false,
+        leading: DetailPane.isFirstDetail(context)
+            ? null
+            : const NavigateBackButton(discardDialogEnabled: false),
         actions: [
           BirdActions.buildMenu(
             context,
@@ -124,12 +130,22 @@ class _Hero extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      (ring?.isNotEmpty ?? false) ? ring! : tr.summary.unknown,
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        fontFamily: 'monospace',
-                        fontWeight: FontWeight.w600,
-                        color: colors.foreground,
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        (ring?.isNotEmpty ?? false)
+                            ? ring!
+                            : tr.summary.unknown,
+                        maxLines: 1,
+                        softWrap: false,
+                        style: BirdTag.ringNumberStyle(
+                          context,
+                          theme.textTheme.titleLarge!,
+                        ).copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: colors.foreground,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -416,19 +432,21 @@ class _QuickActions extends StatelessWidget {
     ];
     return SizedBox(
       height: 64,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-        itemCount: actions.length,
-        separatorBuilder: (context, index) => const SizedBox(width: 8),
-        itemBuilder: (context, index) {
-          final (icon, label, onTap) = actions[index];
-          return ActionChip(
-            avatar: Icon(icon, size: 18),
-            label: Text(label),
-            onPressed: () => unawaited(onTap()),
-          );
-        },
+      child: ScrollEdgeFade(
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+          itemCount: actions.length,
+          separatorBuilder: (context, index) => const SizedBox(width: 8),
+          itemBuilder: (context, index) {
+            final (icon, label, onTap) = actions[index];
+            return ActionChip(
+              avatar: Icon(icon, size: 18),
+              label: Text(label),
+              onPressed: () => unawaited(onTap()),
+            );
+          },
+        ),
       ),
     );
   }

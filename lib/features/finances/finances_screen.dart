@@ -25,9 +25,11 @@ import 'package:birdbreeder/shared/widgets/bird_breeder_wrapper.dart';
 import 'package:birdbreeder/shared/widgets/bottom_search_bar.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
 import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
+import 'package:birdbreeder/shared/widgets/scroll_edge_fade.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
+import 'package:intl/intl.dart';
 
 class FinancesScreen extends StatefulWidget {
   const FinancesScreen({super.key});
@@ -695,61 +697,63 @@ class _MonthHeader extends StatelessWidget {
           ],
           SizedBox(
             height: 36,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              children: [
-                _KindChip(
-                  label: tr.finances.view.all,
-                  active: kindFilter == _KindFilter.all,
-                  count: inMonth.length,
-                  onTap: () => onKindFilter(_KindFilter.all),
-                ),
-                const SizedBox(width: 6),
-                _KindChip(
-                  label: tr.finances.kind.income,
-                  active: kindFilter == _KindFilter.income,
-                  color: context.appColors.income,
-                  count: inMonth
-                      .where(
-                        (f) =>
-                            f.categoryResolved?.kind ==
-                            FinanceCategoryKind.income,
-                      )
-                      .length,
-                  onTap: () => onKindFilter(_KindFilter.income),
-                ),
-                const SizedBox(width: 6),
-                _KindChip(
-                  label: tr.finances.kind.expense,
-                  active: kindFilter == _KindFilter.expense,
-                  color: context.appColors.expense,
-                  count: inMonth
-                      .where(
-                        (f) =>
-                            f.categoryResolved?.kind ==
-                            FinanceCategoryKind.expense,
-                      )
-                      .length,
-                  onTap: () => onKindFilter(_KindFilter.expense),
-                ),
-                Container(
-                  width: 1,
-                  height: 16,
-                  margin: const EdgeInsets.symmetric(horizontal: 10),
-                  color: cs.outlineVariant,
-                ),
-                for (final id in selectedCategories)
-                  for (final cat in categories.where((c) => c.id == id))
-                    Padding(
-                      padding: const EdgeInsets.only(right: 6),
-                      child: _ActiveCategoryChip(
-                        category: cat,
-                        onRemove: () => onRemoveCategory(id),
+            child: ScrollEdgeFade(
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                children: [
+                  _KindChip(
+                    label: tr.finances.view.all,
+                    active: kindFilter == _KindFilter.all,
+                    count: inMonth.length,
+                    onTap: () => onKindFilter(_KindFilter.all),
+                  ),
+                  const SizedBox(width: 6),
+                  _KindChip(
+                    label: tr.finances.kind.income,
+                    active: kindFilter == _KindFilter.income,
+                    color: context.appColors.income,
+                    count: inMonth
+                        .where(
+                          (f) =>
+                              f.categoryResolved?.kind ==
+                              FinanceCategoryKind.income,
+                        )
+                        .length,
+                    onTap: () => onKindFilter(_KindFilter.income),
+                  ),
+                  const SizedBox(width: 6),
+                  _KindChip(
+                    label: tr.finances.kind.expense,
+                    active: kindFilter == _KindFilter.expense,
+                    color: context.appColors.expense,
+                    count: inMonth
+                        .where(
+                          (f) =>
+                              f.categoryResolved?.kind ==
+                              FinanceCategoryKind.expense,
+                        )
+                        .length,
+                    onTap: () => onKindFilter(_KindFilter.expense),
+                  ),
+                  Container(
+                    width: 1,
+                    height: 16,
+                    margin: const EdgeInsets.symmetric(horizontal: 10),
+                    color: cs.outlineVariant,
+                  ),
+                  for (final id in selectedCategories)
+                    for (final cat in categories.where((c) => c.id == id))
+                      Padding(
+                        padding: const EdgeInsets.only(right: 6),
+                        child: _ActiveCategoryChip(
+                          category: cat,
+                          onRemove: () => onRemoveCategory(id),
+                        ),
                       ),
-                    ),
-                _AddFilterChip(onTap: onOpenCategoryFilter),
-              ],
+                  _AddFilterChip(onTap: onOpenCategoryFilter),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 6),
@@ -1034,11 +1038,10 @@ class _DayGroup extends StatelessWidget {
     }
   }
 
-  String _weekday(BuildContext context, DateTime d) {
-    final names = MaterialLocalizations.of(context).narrowWeekdays;
-    final wd = d.weekday % 7;
-    return names[wd];
-  }
+  // The abbreviated name ("Mi."), not the one-letter one: "M" stood for
+  // both Monday and Wednesday.
+  String _weekday(BuildContext context, DateTime d) =>
+      DateFormat.E(Localizations.localeOf(context).toLanguageTag()).format(d);
 
   String? _relative(BuildContext context, DateTime d) {
     final now = DateTime.now();

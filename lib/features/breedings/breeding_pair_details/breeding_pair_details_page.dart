@@ -10,6 +10,7 @@ import 'package:birdbreeder/features/breedings/breeding_pair_details/broods_tab/
 import 'package:birdbreeder/features/breedings/shared/mini_stats.dart';
 import 'package:birdbreeder/features/breedings/stats/domain/breeding_stats.dart';
 import 'package:birdbreeder/features/breedings/stats/widgets/tally_rates.dart';
+import 'package:birdbreeder/features/menu/presentation/master_detail/master_pane.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/models/breeding/breeding_pair_actions.dart';
@@ -90,8 +91,10 @@ class BreedingPairDetailsPage extends StatelessWidget {
                 AppBar(
                   title: Text(tr.breeding_pairs.title),
                   centerTitle: false,
-                  leading:
-                      const NavigateBackButton(discardDialogEnabled: false),
+                  automaticallyImplyLeading: false,
+                  leading: DetailPane.isFirstDetail(context)
+                      ? null
+                      : const NavigateBackButton(discardDialogEnabled: false),
                   actions: [BreedingPairActions.buildMenu(context, pair)],
                 ),
                 _IdentityHeader(
@@ -813,15 +816,20 @@ class _EggMiniTile extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           if (egg.ringnumber != null)
-            Text(
-              egg.ringnumber!,
-              style: TextStyle(
-                fontFamily: 'monospace',
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: cs.onSurface,
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                egg.ringnumber!,
+                maxLines: 1,
+                softWrap: false,
+                style: TextStyle(
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: cs.onSurface,
+                ),
               ),
-              overflow: TextOverflow.ellipsis,
             ),
           if (egg.colorResolved != null) ...[
             const SizedBox(height: 2),
@@ -888,7 +896,7 @@ class _MiniDate extends StatelessWidget {
         Text(
           '${date.day.toString().padLeft(2, '0')}.${date.month.toString().padLeft(2, '0')}',
           style: TextStyle(
-            fontFamily: 'monospace',
+            fontFeatures: const [FontFeature.tabularFigures()],
             fontSize: 9,
             color: cs.onSurfaceVariant,
             letterSpacing: 0.2,
