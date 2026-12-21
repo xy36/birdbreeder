@@ -105,8 +105,9 @@ select vault.create_secret('<service role key>', 'service_role_key');
 `.github/workflows/server-backup.yml` writes a backup of `dev` every night at
 02:17 UTC. A backup of `prod` runs by hand. Each backup holds the data of
 every table, accounts included, and every Storage file. It is encrypted with
-[age](https://age-encryption.org) and stored in a Cloudflare R2 bucket with
-EU jurisdiction; the newest 30 per project are kept (B-57, B-66). Nothing is
+[age](https://age-encryption.org) and stored in an S3-compatible bucket in
+the EU, Hetzner Object Storage today; the newest 30 per project are kept
+(B-57, B-66). Any other S3 service works by changing the settings below. Nothing is
 ever stored as an Actions artifact, because the repository is public.
 
 Setup:
@@ -117,11 +118,13 @@ Setup:
    (`age1pq1…`); reading or writing such a backup needs age 1.3 or newer,
    which the workflow installs.
 2. Put the printed public key (`age1…`) into `tool/backup/recipients.txt`.
-3. In Cloudflare, create an R2 bucket with jurisdiction "European Union" and
-   an R2 API token with "Object Read & Write" on that bucket.
+3. In the Hetzner Cloud Console, create an Object Storage bucket (private)
+   and S3 credentials for the project.
 4. In the repository settings, set:
-   - the variable `R2_BUCKET`;
-   - the secrets `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`
+   - the variables `BACKUP_S3_ENDPOINT` (for example
+     `https://fsn1.your-objectstorage.com`), `BACKUP_S3_REGION` (`fsn1`) and
+     `BACKUP_BUCKET`;
+   - the secrets `BACKUP_S3_ACCESS_KEY_ID`, `BACKUP_S3_SECRET_ACCESS_KEY`
      and `SUPABASE_SERVICE_ROLE_KEY` (`_PROD` for prod).
    `SUPABASE_URL`, `SUPABASE_ACCESS_TOKEN` and `SUPABASE_DB_PASSWORD` are
    the ones the deploy already uses.
@@ -130,7 +133,7 @@ Until all of this is set, the workflow is skipped with a notice.
 
 Restore, for example the quarterly test into `dev`:
 
-1. Download a backup from the R2 bucket.
+1. Download a backup from the bucket.
 2. Bring the target to the migration named in the backup's
    `last_migration.txt`; `dev` and `prod` already are after a deploy.
 3. Run, with the target's connection string and keys:

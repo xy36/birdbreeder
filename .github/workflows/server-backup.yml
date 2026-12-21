@@ -1,6 +1,7 @@
 name: Server backup
 
-# Nightly encrypted export of a Supabase project to Cloudflare R2 (EU):
+# Nightly encrypted export of a Supabase project to S3-compatible storage
+# in the EU (Hetzner Object Storage, any other S3 service works too):
 # every table's data and every Storage file (B-57, B-66). Only the age
 # public keys in tool/backup/recipients.txt can read it.
 #
@@ -9,8 +10,9 @@ name: Server backup
 # Needs, per target (prod names end in _PROD):
 #   variable SUPABASE_URL, secrets SUPABASE_ACCESS_TOKEN,
 #   SUPABASE_DB_PASSWORD and SUPABASE_SERVICE_ROLE_KEY;
-#   for R2: variable R2_BUCKET, secrets R2_ACCOUNT_ID, R2_ACCESS_KEY_ID and
-#   R2_SECRET_ACCESS_KEY.
+#   for the storage: variables BACKUP_S3_ENDPOINT, BACKUP_S3_REGION and
+#   BACKUP_BUCKET, secrets BACKUP_S3_ACCESS_KEY_ID and
+#   BACKUP_S3_SECRET_ACCESS_KEY.
 # Skipped with a notice until all of them and a public key are set.
 
 on:
@@ -53,11 +55,14 @@ jobs:
         ${{ (inputs.target || 'dev') == 'prod'
             && secrets.SUPABASE_SERVICE_ROLE_KEY_PROD
             || secrets.SUPABASE_SERVICE_ROLE_KEY }}
-      R2_BUCKET: ${{ vars.R2_BUCKET }}
-      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-      AWS_DEFAULT_REGION: auto
+      BACKUP_BUCKET: ${{ vars.BACKUP_BUCKET }}
+      BACKUP_S3_ENDPOINT: ${{ vars.BACKUP_S3_ENDPOINT }}
+      AWS_DEFAULT_REGION: ${{ vars.BACKUP_S3_REGION }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.BACKUP_S3_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.BACKUP_S3_SECRET_ACCESS_KEY }}
+      # Newer AWS CLIs add checksums that not every S3 service accepts.
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -69,8 +74,8 @@ jobs:
             | sed -nE 's#^https://([a-z0-9]+)\.supabase\.co/?$#\1#p')
           missing=""
           for name in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD \
-            SUPABASE_SERVICE_ROLE_KEY R2_BUCKET R2_ACCOUNT_ID \
-            AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY; do
+            SUPABASE_SERVICE_ROLE_KEY BACKUP_BUCKET BACKUP_S3_ENDPOINT \
+            AWS_DEFAULT_REGION AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY; do
             [ -n "${!name}" ] || missing="$missing $name"
           done
           [ -n "$ref" ] || missing="$missing SUPABASE_URL"
@@ -111,19 +116,19 @@ jobs:
           echo "NAME=$name" >> "$GITHUB_ENV"
           DUMP_TARGET=--remote tool/backup/server_backup.sh "$RUNNER_TEMP/$name"
 
-      - name: Upload to R2
+      - name: Upload
         if: steps.config.outputs.ref
         run: |
-          endpoint="https://$R2_ACCOUNT_ID.eu.r2.cloudflarestorage.com"
-          aws s3 cp "$RUNNER_TEMP/$NAME" "s3://$R2_BUCKET/$TARGET/$NAME" \
+          endpoint="$BACKUP_S3_ENDPOINT"
+          aws s3 cp "$RUNNER_TEMP/$NAME" "s3://$BACKUP_BUCKET/$TARGET/$NAME" \
             --endpoint-url "$endpoint" --only-show-errors
           rm "$RUNNER_TEMP/$NAME"
           # Names start with the date, so sorting them sorts by age.
-          old=$(aws s3 ls "s3://$R2_BUCKET/$TARGET/" --endpoint-url "$endpoint" \
+          old=$(aws s3 ls "s3://$BACKUP_BUCKET/$TARGET/" --endpoint-url "$endpoint" \
             | awk '{print $4}' | sort | head -n "-$KEEP")
           for file in $old; do
-            aws s3 rm "s3://$R2_BUCKET/$TARGET/$file" \
+            aws s3 rm "s3://$BACKUP_BUCKET/$TARGET/$file" \
               --endpoint-url "$endpoint" --only-show-errors
           done
-          echo "Backup $NAME stored in R2 ($R2_BUCKET/$TARGET)." \
+          echo "Backup $NAME stored in $BACKUP_BUCKET/$TARGET." \
             >> "$GITHUB_STEP_SUMMARY"
