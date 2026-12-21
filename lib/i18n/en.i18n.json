@@ -1193,7 +1193,8 @@
             "fledged": "Fledged"
         },
         "new_brood": "New brood",
-        "since(date)": "since {{date}}"
+        "since(date)": "since {{date}}",
+        "empty_hint": "Add the first brood once the pair lays its first eggs."
     },
     "brood": {
         "name": "Clutch",

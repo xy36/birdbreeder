@@ -1193,7 +1193,8 @@
             "fledged": "Involate"
         },
         "new_brood": "Nuova covata",
-        "since(date)": "dal {{date}}"
+        "since(date)": "dal {{date}}",
+        "empty_hint": "Aggiungi la prima covata quando la coppia depone le prime uova."
     },
     "brood": {
         "name": "Deposizione",

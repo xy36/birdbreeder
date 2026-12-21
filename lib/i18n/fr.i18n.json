@@ -1193,7 +1193,8 @@
             "fledged": "Envolés"
         },
         "new_brood": "Nouvelle nichée",
-        "since(date)": "depuis le {{date}}"
+        "since(date)": "depuis le {{date}}",
+        "empty_hint": "Ajoutez la première couvée dès que le couple pond ses premiers œufs."
     },
     "brood": {
         "name": "Ponte",

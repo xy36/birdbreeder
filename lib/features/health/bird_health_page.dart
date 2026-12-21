@@ -9,6 +9,7 @@ import 'package:birdbreeder/models/health/entity/health_record.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/app_filter_chip.dart';
+import 'package:birdbreeder/shared/widgets/buttons/detail_add_action.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
 import 'package:intl/intl.dart';
@@ -46,6 +47,8 @@ class _BirdHealthPageState extends State<BirdHealthPage> {
     final kinds = {for (final r in health.records) r.kind};
     final filter = kinds.contains(_filter) ? _filter : null;
     final ring = widget.bird.ringNumber;
+    final add =
+        health.isEmpty ? null : DetailAddAction(label: tr.add, onPressed: _add);
     return Scaffold(
       appBar: AppBar(
         title: Column(
@@ -56,14 +59,11 @@ class _BirdHealthPageState extends State<BirdHealthPage> {
               Text(ring, style: Theme.of(context).textTheme.bodySmall),
           ],
         ),
+        actions: [
+          if (add?.header(context) case final header?) header,
+        ],
       ),
-      floatingActionButton: health.isEmpty
-          ? null
-          : FloatingActionButton.extended(
-              onPressed: _add,
-              icon: const Icon(AppIcons.add),
-              label: Text(tr.add),
-            ),
+      floatingActionButton: add?.floating(context),
       body: health.isEmpty
           ? EmptyState(
               icon: AppIcons.health,

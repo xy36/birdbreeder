@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/birds_extension.dart';
@@ -25,6 +27,7 @@ import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/utils.dart';
 import 'package:birdbreeder/shared/widgets/adaptive_columns.dart';
 import 'package:birdbreeder/shared/widgets/bird_tag.dart';
+import 'package:birdbreeder/shared/widgets/buttons/detail_add_action.dart';
 import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 import 'package:birdbreeder/shared/widgets/inbreeding_banner.dart';
 import 'package:birdbreeder/shared/widgets/inbreeding_details_sheet.dart';
@@ -83,6 +86,19 @@ class BreedingPairDetailsPage extends StatelessWidget {
             ? inbreedingForPair(father, mother)
             : null;
 
+        final noBroods = history.isEmpty && currentBrood == null;
+        Future<void> addBrood() async {
+          await openSheet<Brood>(context, AddBroodSheet(breedingPair: pair));
+        }
+
+        // An empty history offers the first brood itself.
+        final add = noBroods
+            ? null
+            : DetailAddAction(
+                label: tr.pair_detail.new_brood,
+                onPressed: () => unawaited(addBrood()),
+              );
+
         return Scaffold(
           body: FloatingHeaderScrollView(
             header: Column(
@@ -95,7 +111,10 @@ class BreedingPairDetailsPage extends StatelessWidget {
                   leading: DetailPane.isFirstDetail(context)
                       ? null
                       : const NavigateBackButton(discardDialogEnabled: false),
-                  actions: [BreedingPairActions.buildMenu(context, pair)],
+                  actions: [
+                    if (add?.header(context) case final header?) header,
+                    BreedingPairActions.buildMenu(context, pair),
+                  ],
                 ),
                 _IdentityHeader(
                   pair: pair,
@@ -113,6 +132,7 @@ class BreedingPairDetailsPage extends StatelessWidget {
                 sliver: SliverToBoxAdapter(
                   child: AdaptiveColumns(
                     spacing: 0,
+                    columnGap: 12,
                     start: [
                       if (inbreeding != null && inbreeding.hasInbreeding) ...[
                         InbreedingBanner(
@@ -160,16 +180,8 @@ class BreedingPairDetailsPage extends StatelessWidget {
                         accent: cs.onSurfaceVariant,
                       ),
                       const SizedBox(height: 8),
-                      if (history.isEmpty && currentBrood == null)
-                        Padding(
-                          padding: const EdgeInsets.all(24),
-                          child: Center(
-                            child: Text(
-                              tr.brood.empty,
-                              style: TextStyle(color: cs.onSurfaceVariant),
-                            ),
-                          ),
-                        )
+                      if (noBroods)
+                        _NoBroods(onAdd: () => unawaited(addBrood()))
                       else
                         for (final b in history) ...[
                           _HistoryBroodCard(
@@ -186,16 +198,7 @@ class BreedingPairDetailsPage extends StatelessWidget {
               ),
             ],
           ),
-          floatingActionButton: FloatingActionButton.extended(
-            onPressed: () async {
-              await openSheet<Brood>(
-                context,
-                AddBroodSheet(breedingPair: pair),
-              );
-            },
-            icon: const Icon(AppIcons.add),
-            label: Text(tr.pair_detail.new_brood),
-          ),
+          floatingActionButton: add?.floating(context),
         );
       },
     );
@@ -340,6 +343,50 @@ class _IdentityHeader extends StatelessWidget {
     final totalMonths = years * 12 + months;
     if (totalMonths < 12) return '${totalMonths}M';
     return '${(totalMonths / 12).floor()}J';
+  }
+}
+
+/// The history of a pair without broods: says so and offers the first.
+class _NoBroods extends StatelessWidget {
+  const _NoBroods({required this.onAdd});
+
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tr = context.tr;
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          children: [
+            Icon(
+              AppIcons.history,
+              size: 32,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+            const SizedBox(height: 12),
+            Text(tr.brood.empty, style: theme.textTheme.titleSmall),
+            const SizedBox(height: 4),
+            Text(
+              tr.pair_detail.empty_hint,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: onAdd,
+              icon: const Icon(AppIcons.add),
+              label: Text(tr.pair_detail.new_brood),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 

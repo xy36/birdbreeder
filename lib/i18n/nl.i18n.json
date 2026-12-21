@@ -1193,7 +1193,8 @@
             "fledged": "Uitgevl."
         },
         "new_brood": "Nieuw broedsel",
-        "since(date)": "sinds {{date}}"
+        "since(date)": "sinds {{date}}",
+        "empty_hint": "Voeg het eerste broedsel toe zodra het koppel de eerste eieren legt."
     },
     "brood": {
         "name": "Legsel",

@@ -1193,7 +1193,8 @@
             "fledged": "Ausgefl."
         },
         "new_brood": "Neue Brut",
-        "since(date)": "seit {{date}}"
+        "since(date)": "seit {{date}}",
+        "empty_hint": "Lege die erste Brut an, sobald das Paar die ersten Eier legt."
     },
     "brood": {
         "name": "Gelege",

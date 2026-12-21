@@ -1193,7 +1193,8 @@
             "fledged": "Volant."
         },
         "new_brood": "Nueva nidada",
-        "since(date)": "desde el {{date}}"
+        "since(date)": "desde el {{date}}",
+        "empty_hint": "Añade la primera nidada cuando la pareja ponga los primeros huevos."
     },
     "brood": {
         "name": "Puesta",
