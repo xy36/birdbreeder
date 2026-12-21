@@ -23,9 +23,9 @@ function serverLimits(): Map<string, [number | null, number | null]> {
 }
 
 describe('pricing page', () => {
-  it('promises exactly the limits the server syncs', () => {
+  it('promises exactly the limits the server allows', () => {
     const server = serverLimits();
-    for (const plan of plans.filter((p) => p.account)) {
+    for (const plan of plans) {
       expect(server.get(plan.plan), plan.plan).toEqual([
         plan.activeBirds,
         plan.imagesPerBird,
