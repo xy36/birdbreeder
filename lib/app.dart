@@ -1,3 +1,5 @@
+import 'dart:ui' show PointerDeviceKind;
+
 import 'package:birdbreeder/app_config.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/contact_extension.dart';
@@ -214,6 +216,11 @@ class _RouterApp extends StatelessWidget {
         theme: theme.light(context),
         darkTheme: theme.dark(context),
         themeMode: themeMode,
+        // Rows of chips scroll sideways; with a mouse they can then be
+        // dragged as with a finger, not only with shift and the wheel.
+        scrollBehavior: const MaterialScrollBehavior().copyWith(
+          dragDevices: PointerDeviceKind.values.toSet(),
+        ),
         builder: (context, child) => WebUpdateBanner(
           updates: _webUpdates(),
           child: PopScope(

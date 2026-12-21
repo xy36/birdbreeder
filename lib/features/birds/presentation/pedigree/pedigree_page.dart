@@ -238,7 +238,7 @@ class _PedigreeAppBar extends StatelessWidget implements PreferredSizeWidget {
           Text(
             focal.ringNumber ?? '',
             style: theme.textTheme.bodySmall?.copyWith(
-              fontFamily: 'monospace',
+              fontFeatures: const [FontFeature.tabularFigures()],
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),

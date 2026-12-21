@@ -3,6 +3,7 @@ import 'package:awesome_extensions/awesome_extensions.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/bird_passport/presentation/hand_over_bird.dart';
+import 'package:birdbreeder/features/menu/presentation/master_detail/master_pane.dart';
 import 'package:birdbreeder/features/ressourcen_center/widgets/resource_bird_row.dart';
 import 'package:birdbreeder/features/transfer/contact_account_widgets.dart';
 import 'package:birdbreeder/models/contact/contact_actions.dart';
@@ -35,6 +36,7 @@ class ContactViewPage extends StatelessWidget {
 
         return Scaffold(
           appBar: AppBar(
+            automaticallyImplyLeading: !DetailPane.isFirstDetail(context),
             centerTitle: false,
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -214,7 +216,7 @@ class _MetaPill extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              fontFamily: mono ? 'monospace' : null,
+              fontFeatures: mono ? const [FontFeature.tabularFigures()] : null,
               fontSize: 11,
               fontWeight: FontWeight.w600,
               color: cs.onSurfaceVariant,
@@ -544,7 +546,8 @@ class _MethodRow extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontFamily: mono ? 'monospace' : null,
+                      fontFeatures:
+                          mono ? const [FontFeature.tabularFigures()] : null,
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                       color: cs.onSurface,

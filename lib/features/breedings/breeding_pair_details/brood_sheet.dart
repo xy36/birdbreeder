@@ -290,7 +290,7 @@ class _EggCard extends StatelessWidget {
                       Text(
                         egg.ringnumber!,
                         style: TextStyle(
-                          fontFamily: 'monospace',
+                          fontFeatures: const [FontFeature.tabularFigures()],
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: cs.onSurface,

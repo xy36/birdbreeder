@@ -19,6 +19,30 @@ class MasterPane extends InheritedWidget {
   bool updateShouldNotify(MasterPane oldWidget) => false;
 }
 
+/// Marks the detail side of a list shown beside its detail.
+class DetailPane extends InheritedWidget {
+  /// Marks [child], the nested navigator, as the detail side.
+  const DetailPane({required super.child, super.key});
+
+  /// Whether the page of [context] is the first detail opened beside its
+  /// list.
+  ///
+  /// Such a page needs no back button: the list it would return to is
+  /// already on screen, and picking another entry there replaces it. A page
+  /// opened on top of it, such as a pedigree, keeps its back button.
+  static bool isFirstDetail(BuildContext context) {
+    if (context.getInheritedWidgetOfExactType<DetailPane>() == null) {
+      return false;
+    }
+    final stack = context.router.stackData;
+    final mine = context.routeData;
+    return stack.length > 1 && stack[1].key == mine.key;
+  }
+
+  @override
+  bool updateShouldNotify(DetailPane oldWidget) => false;
+}
+
 /// Opens [route] as the detail of the list that [context] belongs to.
 ///
 /// Beside a list, the new detail replaces the open one instead of stacking
