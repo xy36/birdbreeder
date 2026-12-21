@@ -5,9 +5,9 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/contact_extension.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/account_gate/account_gate_actions.dart';
+import 'package:birdbreeder/features/account_gate/account_gate_banner.dart';
 import 'package:birdbreeder/features/account_gate/account_gate_cubit.dart';
 import 'package:birdbreeder/features/account_gate/auto_link_page.dart';
-import 'package:birdbreeder/features/account_gate/demo_banner.dart';
 import 'package:birdbreeder/features/account_gate/foreign_data_page.dart';
 import 'package:birdbreeder/features/account_gate/welcome_page.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/cubit/birds_filter_cubit.dart';
@@ -26,6 +26,7 @@ import 'package:birdbreeder/services/authentication/i_authentication_service.dar
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/notifications/notification_service.dart';
 import 'package:birdbreeder/services/web_update/web_update_cubit.dart';
+import 'package:birdbreeder/services/write_lock.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/cubits/currency_cubit/currency_cubit.dart';
 import 'package:birdbreeder/shared/cubits/generic_search_cubit/generic_search_cubit.dart';
@@ -92,8 +93,20 @@ class _AppShellState extends State<_AppShell> {
   /// Created once the data is loaded: it asks whether there is any.
   AccountGateCubit? _gate;
 
+  /// Days pass while the app is in the background.
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      onResume: () => _gate?.recordsChanged(),
+    );
+  }
+
   @override
   void dispose() {
+    _lifecycle.dispose();
     _gate?.close();
     super.dispose();
   }
@@ -166,7 +179,7 @@ class _AppShellState extends State<_AppShell> {
       theme: theme,
       themeMode: themeMode,
       appRouter: _appRouter,
-      demo: gate is AccountGateOpen && gate.demo,
+      gate: gate is AccountGateOpen ? gate : const AccountGateOpen(),
     );
   }
 }
@@ -232,11 +245,11 @@ class _RouterApp extends StatelessWidget {
     required this.theme,
     required this.themeMode,
     required this.appRouter,
-    required this.demo,
+    required this.gate,
   });
 
-  /// Whether the example Bestand is shown.
-  final bool demo;
+  /// Whether the demo or data without an account is shown.
+  final AccountGateOpen gate;
 
   final MaterialTheme theme;
   final ThemeMode themeMode;
@@ -292,8 +305,12 @@ class _RouterApp extends StatelessWidget {
                   appRouter: appRouter,
                   child: TransferLinkListener(
                     appRouter: appRouter,
-                    child: DemoBanner(
-                      onLeave: demo ? leaveDemo : null,
+                    child: AccountGateBanner(
+                      gate: gate,
+                      lock: s1<WriteLock>(),
+                      onLeaveDemo: leaveDemo,
+                      onRegister: () =>
+                          appRouter.push(OnlineSignInRoute(register: true)),
                       child: child ?? const SizedBox.shrink(),
                     ),
                   ),

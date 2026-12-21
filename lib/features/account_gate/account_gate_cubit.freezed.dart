@@ -153,7 +153,7 @@ extension AccountGateStatePatterns on AccountGateState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(bool demo)? open,
+    TResult Function(bool demo, int? daysLeft)? open,
     TResult Function()? welcome,
     TResult Function(String userId)? linking,
     TResult Function()? foreignData,
@@ -162,7 +162,7 @@ extension AccountGateStatePatterns on AccountGateState {
     final _that = this;
     switch (_that) {
       case AccountGateOpen() when open != null:
-        return open(_that.demo);
+        return open(_that.demo, _that.daysLeft);
       case AccountGateWelcome() when welcome != null:
         return welcome();
       case AccountGateLinking() when linking != null:
@@ -189,7 +189,7 @@ extension AccountGateStatePatterns on AccountGateState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(bool demo) open,
+    required TResult Function(bool demo, int? daysLeft) open,
     required TResult Function() welcome,
     required TResult Function(String userId) linking,
     required TResult Function() foreignData,
@@ -197,7 +197,7 @@ extension AccountGateStatePatterns on AccountGateState {
     final _that = this;
     switch (_that) {
       case AccountGateOpen():
-        return open(_that.demo);
+        return open(_that.demo, _that.daysLeft);
       case AccountGateWelcome():
         return welcome();
       case AccountGateLinking():
@@ -221,7 +221,7 @@ extension AccountGateStatePatterns on AccountGateState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(bool demo)? open,
+    TResult? Function(bool demo, int? daysLeft)? open,
     TResult? Function()? welcome,
     TResult? Function(String userId)? linking,
     TResult? Function()? foreignData,
@@ -229,7 +229,7 @@ extension AccountGateStatePatterns on AccountGateState {
     final _that = this;
     switch (_that) {
       case AccountGateOpen() when open != null:
-        return open(_that.demo);
+        return open(_that.demo, _that.daysLeft);
       case AccountGateWelcome() when welcome != null:
         return welcome();
       case AccountGateLinking() when linking != null:
@@ -245,10 +245,11 @@ extension AccountGateStatePatterns on AccountGateState {
 /// @nodoc
 
 class AccountGateOpen implements AccountGateState {
-  const AccountGateOpen({this.demo = false});
+  const AccountGateOpen({this.demo = false, this.daysLeft});
 
   @JsonKey()
   final bool demo;
+  final int? daysLeft;
 
   /// Create a copy of AccountGateState
   /// with the given fields replaced by the non-null parameter values.
@@ -262,15 +263,17 @@ class AccountGateOpen implements AccountGateState {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is AccountGateOpen &&
-            (identical(other.demo, demo) || other.demo == demo));
+            (identical(other.demo, demo) || other.demo == demo) &&
+            (identical(other.daysLeft, daysLeft) ||
+                other.daysLeft == daysLeft));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, demo);
+  int get hashCode => Object.hash(runtimeType, demo, daysLeft);
 
   @override
   String toString() {
-    return 'AccountGateState.open(demo: $demo)';
+    return 'AccountGateState.open(demo: $demo, daysLeft: $daysLeft)';
   }
 }
 
@@ -281,7 +284,7 @@ abstract mixin class $AccountGateOpenCopyWith<$Res>
           AccountGateOpen value, $Res Function(AccountGateOpen) _then) =
       _$AccountGateOpenCopyWithImpl;
   @useResult
-  $Res call({bool demo});
+  $Res call({bool demo, int? daysLeft});
 }
 
 /// @nodoc
@@ -297,12 +300,17 @@ class _$AccountGateOpenCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   $Res call({
     Object? demo = null,
+    Object? daysLeft = freezed,
   }) {
     return _then(AccountGateOpen(
       demo: null == demo
           ? _self.demo
           : demo // ignore: cast_nullable_to_non_nullable
               as bool,
+      daysLeft: freezed == daysLeft
+          ? _self.daysLeft
+          : daysLeft // ignore: cast_nullable_to_non_nullable
+              as int?,
     ));
   }
 }

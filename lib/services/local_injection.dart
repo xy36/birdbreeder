@@ -38,6 +38,7 @@ import 'package:birdbreeder/services/sync/sync_tracker.dart';
 import 'package:birdbreeder/services/trash/trash_service.dart';
 import 'package:birdbreeder/services/workspace/active_bestand.dart';
 import 'package:birdbreeder/services/workspace/workspace_service.dart';
+import 'package:birdbreeder/services/write_lock.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
 import 'package:birdbreeder/shared/repositories/local_resource_repository.dart';
@@ -49,12 +50,14 @@ void registerLocal() {
   unawaited(active.deleteForgotten(deleteDatabaseNamed));
   final workspace = WorkspaceService(db);
   final tracker = SyncTracker(db);
+  final lock = WriteLock();
   s1
     ..registerSingleton(active)
     ..registerSingleton(db)
     ..registerSingleton(workspace)
     ..registerSingleton(tracker, dispose: (t) => t.dispose())
-    ..registerSingleton(TrashService(db, tracker: tracker))
+    ..registerSingleton(lock, dispose: (l) => l.dispose())
+    ..registerSingleton(TrashService(db, tracker: tracker, lock: lock))
     ..registerLazySingleton<IAuthenticationService>(
       LocalAuthenticationService.new,
     );
@@ -78,6 +81,7 @@ void registerLocal() {
       boolColumns: boolColumns,
       workspace: workspace,
       tracker: tracker,
+      lock: lock,
     );
   }
 

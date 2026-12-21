@@ -117,7 +117,7 @@ class _TrashTile extends StatelessWidget {
   Future<void> _restore(BuildContext context, TrashCubit cubit) async {
     final messenger = ScaffoldMessenger.of(context);
     final message = context.tr.trash.restored;
-    await cubit.restore(entry);
+    if (!await cubit.restore(entry)) return;
     messenger.showSnackBar(SnackBar(content: Text(message)));
   }
 

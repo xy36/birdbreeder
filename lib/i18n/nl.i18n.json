@@ -2291,6 +2291,13 @@
         "foreign_title": "Gegevens van een ander account",
         "foreign_body": "Op dit apparaat staan de gegevens van een ander account. Log in met dat account om ermee verder te werken. Of verwijder de gegevens van dit apparaat en ga verder met het huidige account. Nog niet gesynchroniseerde wijzigingen gaan verloren.",
         "foreign_sign_out": "Inloggen met het andere account",
-        "foreign_remove": "Gegevens verwijderen en doorgaan"
+        "foreign_remove": "Gegevens verwijderen en doorgaan",
+        "grace_banner(param=count)": {
+            "one": "Birdbreeder heeft nu een gratis account nodig. Zonder account kun je nog 1 dag doorwerken.",
+            "other": "Birdbreeder heeft nu een gratis account nodig. Zonder account kun je nog {{count}} dagen doorwerken."
+        },
+        "grace_register": "Account aanmaken",
+        "locked_banner": "Zonder account kun je je gegevens alleen nog bekijken en exporteren.",
+        "locked_refused": "Niet opgeslagen. Maak een gratis account aan om door te werken."
     }
 }

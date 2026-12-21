@@ -181,6 +181,7 @@ auf Kontakte; „eigener Vogel“ heißt: Besitzer ist dieser Kontakt.
 | B-100 | Demo ohne Konto | Der Startbildschirm bietet einen Beispielbestand ohne Konto an, auch für die Prüfung im App Store. Er liegt nur auf dem Gerät; „Demo beenden“ oder eine Anmeldung löscht ihn, er gelangt nie in ein Konto. | beschlossen | 21.12.2026 |
 | B-101 | Automatisch verknüpfen | Nach der Anmeldung lädt die App den Bestand ohne Rückfrage hoch oder herunter. Sie fragt nur, wenn beide Seiten Einträge haben (übernehmen oder zusammenführen) und nach dem Einspielen eines Backups des eigenen Bestands (welcher Stand gilt). Daten eines anderen Kontos mischt sie nie dazu. | vorgeschlagen | 21.12.2026 |
 | B-102 | Konto löschen | Mit dem Konto verschwinden auch die Daten auf dem Gerät; der Dialog verweist vorher auf den Export. | vorgeschlagen | 21.12.2026 |
+| B-99a | Umsetzung des Übergangs | Die 30 Tage zählen ab dem ersten Start der neuen Version mit vorhandenen Daten, nicht ab der Veröffentlichung. Ein Hinweis unten zeigt die restlichen Tage und lässt sich bis zum nächsten Start schließen. Danach weist jede Änderung an Datensätzen und am Papierkorb auf das Konto hin; Ansehen, Exporte, Backups, PDF-Kopfzeilen und Drucken gehen weiter. Eine Anmeldung hebt die Sperre sofort auf. Builds ohne Server sperren nie. | vorgeschlagen | 21.12.2026 |
 
 ## Offene Punkte mit Frist
 

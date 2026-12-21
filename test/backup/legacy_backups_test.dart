@@ -2,11 +2,19 @@ import 'dart:io';
 
 import 'package:archive/archive.dart';
 import 'package:birdbreeder/core/extensions/contact_extension.dart';
+import 'package:birdbreeder/features/account_gate/account_gate_actions.dart';
+import 'package:birdbreeder/features/account_gate/account_gate_cubit.dart';
+import 'package:birdbreeder/features/account_gate/account_grace.dart';
+import 'package:birdbreeder/features/account_gate/demo_mode.dart';
+import 'package:birdbreeder/features/sync/link_sync_cubit.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
+import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/database/app_database.dart'
     show AppDatabase;
 import 'package:birdbreeder/services/images/image_store.dart';
+import 'package:birdbreeder/services/sync/sync_link.dart';
+import 'package:birdbreeder/services/write_lock.dart';
 import 'package:drift/drift.dart' show Variable;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,6 +24,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 import '../fixtures/test_repositories.dart';
+import '../services/account/fake_account_service.dart';
+import '../services/sync/link_fixtures.dart';
 
 /// Backups written by the real code of earlier releases (B-19a).
 ///
@@ -176,5 +186,89 @@ void main() {
     expect(resources.eggs.single.birdId, 'young');
     expect(resources.finances.single.amount, 45);
     expect(resources.birdImages.single.birdId, 'young');
+  });
+
+  // The way of the user who still runs v1.13 (B-99): the update keeps the
+  // database file, so opening it is the update.
+  test('an updated v1.13 device moves into an account', () async {
+    final archive = ZipDecoder()
+        .decodeBytes(File(_backups['v1.13']!.file).readAsBytesSync());
+    final installed = File('${documents.path}/birdbreeder.sqlite')
+      ..writeAsBytesSync(
+        archive.findFile('db/birdbreeder.sqlite')!.content as List<int>,
+      );
+    final database = AppDatabase.forTesting(NativeDatabase(installed));
+    final prefs = await SharedPreferences.getInstance();
+    final lock = WriteLock();
+    final account = FakeAccountService();
+    addTearDown(account.dispose);
+    final before = await TestRepositories(database).load();
+    var now = DateTime(2027);
+
+    final gate = AccountGateCubit(
+      account: account,
+      link: SyncLink(prefs),
+      demo: DemoMode(prefs),
+      grace: AccountGrace(prefs, clock: () => now),
+      lock: lock,
+      hasLocalData: () => holdsRecords(before),
+      leaveDemo: () async => fail('real data is not the demo'),
+    );
+    addTearDown(gate.close);
+    expect(gate.state, const AccountGateState.open(daysLeft: 30));
+
+    now = now.add(const Duration(days: 40));
+    gate.refresh();
+    expect(lock.isLocked, isTrue);
+    final locked = TestRepositories(database, lock: lock);
+    expect((await locked.birds.delete('young')).isError, isTrue);
+    expect((await locked.load()).birds, hasLength(before.birds.length));
+
+    account.emit(
+      const AccountUser(
+        id: 'u1',
+        email: 'alt@example.com',
+        emailConfirmed: true,
+      ),
+    );
+    await pumpEventQueue();
+    expect(gate.state, const AccountGateState.linking('u1'));
+
+    final server = LinkAccount();
+    final phone = LinkDevice(server, prefs, database: database);
+    addTearDown(phone.close);
+    final upload = LinkSyncCubit(
+      linker: phone.linker,
+      userId: 'u1',
+      onLinked: gate.refresh,
+      automatic: true,
+    );
+    addTearDown(upload.close);
+    await upload.load();
+    expect(upload.state, const LinkSyncState.done());
+    expect(gate.state, const AccountGateState.open());
+    expect(lock.isLocked, isFalse);
+
+    SharedPreferences.setMockInitialValues({});
+    final tablet = LinkDevice(server, await SharedPreferences.getInstance());
+    addTearDown(tablet.close);
+    final download = LinkSyncCubit(
+      linker: tablet.linker,
+      userId: 'u1',
+      onLinked: () {},
+      automatic: true,
+    );
+    addTearDown(download.close);
+    await download.load();
+
+    for (final table in _tables) {
+      expect(await tablet.ids(table), await phone.ids(table), reason: table);
+    }
+    final there = await TestRepositories(tablet.db).load();
+    Bird young(List<Bird> birds) => birds.firstWhere((b) => b.id == 'young');
+    expect(young(there.birds).finalPrice, 45);
+    expect(young(there.birds).fatherId, 'father');
+    expect(young(there.birds).hatchedAt, young(before.birds).hatchedAt);
+    expect(there.contacts.appUser?.number, 'DE-V113');
   });
 }

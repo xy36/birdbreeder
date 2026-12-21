@@ -47,8 +47,8 @@ class LinkAccount implements SyncServerInfo, SyncTransport {
 
 /// One device with its own database.
 class LinkDevice {
-  LinkDevice(this.account, this.prefs)
-      : db = AppDatabase.forTesting(NativeDatabase.memory()) {
+  LinkDevice(this.account, this.prefs, {AppDatabase? database})
+      : db = database ?? AppDatabase.forTesting(NativeDatabase.memory()) {
     workspace = WorkspaceService(db);
     linker = SyncLinker(
       database: db,

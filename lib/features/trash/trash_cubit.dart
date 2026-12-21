@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:developer' as developer;
 
 import 'package:birdbreeder/services/trash/trash_service.dart';
+import 'package:birdbreeder/services/write_lock.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// The entries of the trash; `null` until the first read arrives.
@@ -24,11 +25,24 @@ class TrashCubit extends Cubit<List<TrashEntry>?> {
   late final StreamSubscription<List<TrashEntry>> _subscription;
 
   /// Brings [entry] back with what was deleted together with it.
-  Future<void> restore(TrashEntry entry) =>
-      _trash.restore(entry.kind, entry.id);
+  ///
+  /// Returns `false` while the records may only be viewed.
+  Future<bool> restore(TrashEntry entry) =>
+      _unlessLocked(() => _trash.restore(entry.kind, entry.id));
 
   /// Removes [entry] and what went with it for good.
-  Future<void> purge(TrashEntry entry) => _trash.purge(entry.kind, entry.id);
+  Future<bool> purge(TrashEntry entry) =>
+      _unlessLocked(() => _trash.purge(entry.kind, entry.id));
+
+  /// The lock itself tells the user why nothing happened.
+  static Future<bool> _unlessLocked(Future<void> Function() change) async {
+    try {
+      await change();
+      return true;
+    } on RecordsLockedException {
+      return false;
+    }
+  }
 
   /// Days until [entry] is removed for good, rounded up and at least zero,
   /// so a record deleted just now shows the full 30 days.

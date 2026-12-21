@@ -3,6 +3,7 @@ import 'package:birdbreeder/services/database/app_database.dart';
 import 'package:birdbreeder/services/logging_service.dart';
 import 'package:birdbreeder/services/sync/sync_tracker.dart';
 import 'package:birdbreeder/services/workspace/workspace_service.dart';
+import 'package:birdbreeder/services/write_lock.dart';
 import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
@@ -22,9 +23,11 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
     DateTime Function()? clock,
     WorkspaceService? workspace,
     SyncTracker? tracker,
+    WriteLock? lock,
   })  : _clock = clock ?? DateTime.now,
         _workspace = workspace ?? WorkspaceService(database),
-        _tracker = tracker;
+        _tracker = tracker,
+        _lock = lock;
 
   final AppDatabase database;
   final String tableName;
@@ -48,6 +51,13 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
 
   /// Hands changed fields to the sync; without one, writes stay local.
   final SyncTracker? _tracker;
+
+  /// Refuses changes while the records may only be viewed.
+  final WriteLock? _lock;
+
+  Result<T>? _refused<T>() => (_lock?.refuses() ?? false)
+      ? Result.error(const RecordsLockedException())
+      : null;
 
   Future<T> _tracked<T>(String id, Future<T> Function() write) =>
       _tracker?.recordRow(tableName, id, write) ?? write();
@@ -199,6 +209,7 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
 
   @override
   Future<Result<TModel>> create(TModel obj) async {
+    if (_refused<TModel>() case final refused?) return refused;
     try {
       final dto = toDto(obj);
       final json = _cleanJson(toJson(dto));
@@ -235,6 +246,7 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
 
   @override
   Future<Result<TModel>> update(String id, TModel obj) async {
+    if (_refused<TModel>() case final refused?) return refused;
     try {
       final json = _cleanJson(toJson(toDto(obj)))
         ..['id'] = id
@@ -270,6 +282,7 @@ class LocalResourceRepository<TModel, TDto> implements ICrudRepository<TModel> {
   /// record for good after `TrashService.keep`.
   @override
   Future<Result<void>> delete(String id) async {
+    if (_refused<void>() case final refused?) return refused;
     try {
       final now = _timestamp();
       await _tracked(

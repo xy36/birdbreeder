@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:birdbreeder/features/account_gate/account_grace.dart';
 import 'package:birdbreeder/features/account_gate/demo_mode.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/sync/sync_link.dart';
+import 'package:birdbreeder/services/write_lock.dart';
 import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
@@ -12,8 +14,13 @@ part 'account_gate_cubit.freezed.dart';
 @freezed
 sealed class AccountGateState with _$AccountGateState {
   /// Nothing; with [demo], the example Bestand is shown.
-  const factory AccountGateState.open({@Default(false) bool demo}) =
-      AccountGateOpen;
+  ///
+  /// [daysLeft] is set while data from before the account requirement is
+  /// used without an account; at `0` it can only be viewed and exported.
+  const factory AccountGateState.open({
+    @Default(false) bool demo,
+    int? daysLeft,
+  }) = AccountGateOpen;
 
   /// No account and no data: sign in, register or look at the demo.
   const factory AccountGateState.welcome() = AccountGateWelcome;
@@ -29,8 +36,8 @@ sealed class AccountGateState with _$AccountGateState {
 /// Bestand this device shows.
 ///
 /// Never locks anybody out of data that is on the device: without an
-/// account it stays open for it, and connecting can be put off while the
-/// server is out of reach.
+/// account it stays open for it, read-only once [AccountGrace] is over, and
+/// connecting can be put off while the server is out of reach.
 class AccountGateCubit extends Cubit<AccountGateState> {
   /// Creates the gate and follows [account]. Without a server both
   /// [account] and [link] are `null` and it stays open.
@@ -38,6 +45,8 @@ class AccountGateCubit extends Cubit<AccountGateState> {
     required this.account,
     required this.link,
     required this.demo,
+    required this.grace,
+    required this.lock,
     required this.hasLocalData,
     required this.leaveDemo,
     this.showsShared = false,
@@ -55,7 +64,13 @@ class AccountGateCubit extends Cubit<AccountGateState> {
   /// Whether the example Bestand is shown.
   final DemoMode demo;
 
-  /// Whether the user's own breeder is on this device.
+  /// How long existing data stays editable without an account.
+  final AccountGrace grace;
+
+  /// Closed while the data can only be viewed.
+  final WriteLock lock;
+
+  /// Whether the user's own records are on this device.
   final bool Function() hasLocalData;
 
   /// Removes the example Bestand and starts the app again.
@@ -70,7 +85,9 @@ class AccountGateCubit extends Cubit<AccountGateState> {
   /// Decides anew, for example after the Bestand was connected.
   void refresh() {
     if (isClosed) return;
-    emit(_decide());
+    final next = _decide();
+    lock.isLocked = next is AccountGateOpen && next.daysLeft == 0;
+    emit(next);
   }
 
   /// Decides anew after the records on this device changed.
@@ -98,8 +115,9 @@ class AccountGateCubit extends Cubit<AccountGateState> {
     }
     final linked = link?.linkedUser;
     if (user == null) {
-      return linked != null || hasLocalData()
-          ? const AccountGateState.open()
+      if (linked != null) return const AccountGateState.open();
+      return hasLocalData()
+          ? AccountGateState.open(daysLeft: grace.daysLeft())
           : const AccountGateState.welcome();
     }
     if (linked == user.id || _postponed) return const AccountGateState.open();

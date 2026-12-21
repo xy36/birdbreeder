@@ -2291,6 +2291,13 @@
         "foreign_title": "Data of another account",
         "foreign_body": "This device holds the data of another account. Sign in with that account to go on with it. Or remove the data from this device and continue with the current account. Changes that were not synced yet will be lost.",
         "foreign_sign_out": "Sign in with the other account",
-        "foreign_remove": "Remove data and continue"
+        "foreign_remove": "Remove data and continue",
+        "grace_banner(param=count)": {
+            "one": "Birdbreeder now needs a free account. You can keep working without one for 1 more day.",
+            "other": "Birdbreeder now needs a free account. You can keep working without one for {{count}} more days."
+        },
+        "grace_register": "Create account",
+        "locked_banner": "Without an account you can only view and export your data.",
+        "locked_refused": "Not saved. Create a free account to keep working."
     }
 }

@@ -1934,6 +1934,18 @@ class _TranslationsGateEn extends TranslationsGateDe {
   String get foreign_sign_out => 'Sign in with the other account';
   @override
   String get foreign_remove => 'Remove data and continue';
+  @override
+  String grace_banner({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'Birdbreeder now needs a free account. You can keep working without one for 1 more day.',
+        other: 'Birdbreeder now needs a free account. You can keep working without one for ${Count} more days.',
+      );
+  @override
+  String get grace_register => 'Create account';
+  @override
+  String get locked_banner => 'Without an account you can only view and export your data.';
+  @override
+  String get locked_refused => 'Not saved. Create a free account to keep working.';
 }
 
 // Path: finances.categories
