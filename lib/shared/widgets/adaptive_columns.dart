@@ -12,6 +12,7 @@ class AdaptiveColumns extends StatelessWidget {
     required this.start,
     required this.end,
     this.spacing = 12,
+    this.columnGap,
     this.breakpoint = defaultBreakpoint,
     super.key,
   });
@@ -23,6 +24,9 @@ class AdaptiveColumns extends StatelessWidget {
   final List<Widget> start;
   final List<Widget> end;
   final double spacing;
+
+  /// Gap between the two columns; [spacing] when not given.
+  final double? columnGap;
   final double breakpoint;
 
   @override
@@ -38,7 +42,7 @@ class AdaptiveColumns extends StatelessWidget {
           }
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: spacing,
+            spacing: columnGap ?? spacing,
             children: [
               Expanded(child: column(start)),
               Expanded(child: column(end)),
