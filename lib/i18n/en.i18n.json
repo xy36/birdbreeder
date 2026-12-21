@@ -12,9 +12,7 @@
         "breeder_number_required": "Please enter a breeder number.",
         "save": "Save profile",
         "or": "or",
-        "restore_backup": "Restore backup",
-        "sign_in_with_account": "Sign in with an account",
-        "account_without_bestand": "Your account has no stock yet. Create your breeder first. After that, turn on sync under Account → Online account."
+        "restore_backup": "Restore backup"
     },
     "finances": {
         "title": "Finances",
@@ -195,20 +193,16 @@
         "online": {
             "section": "Online account",
             "sign_in_title": "Sign in or create an account",
-            "sign_in_subtitle": "Optional: for transfers by link and, later, sync between devices. Your data stays on this device.",
+            "sign_in_subtitle": "So your data is saved and the same on all devices.",
             "signed_in_as": "Signed in as {{email}}",
             "email_unconfirmed": "Email address not confirmed yet",
             "resend_confirmation": "Resend confirmation email",
             "sign_out": "Sign out",
             "sign_out_title": "Sign out?",
             "sign_out_body": "You will be signed out on this device. Your data on this device stays as it is.",
-            "sign_out_choice_body": "This device syncs with your account. Should the data stay on the device? Kept data is separated from the account and no longer synced. Everything stays in your account.",
-            "sign_out_web_body": "The data is removed from this browser. Everything stays in your account.",
-            "sign_out_keep": "Keep data",
-            "sign_out_remove": "Remove from device",
             "delete": "Delete account",
             "delete_title": "Delete account for good?",
-            "delete_body": "Your online account and all data on the server will be deleted, including open transfers. This cannot be undone. Your data on this device stays; export it first to be safe. Cancel any App Store or Google Play subscription in the store.",
+            "delete_body": "Your account and all data will be deleted, on the server and on this device, including open transfers. This cannot be undone. Export your data first if you want to keep it. Cancel a subscription in the App Store or on Google Play there.",
             "delete_confirm": "Delete for good",
             "export": "Export data",
             "export_subtitle": "All data with photos as a backup file",
@@ -224,7 +218,7 @@
             "forgot_password": "Forgot password?",
             "submit_sign_in": "Sign in",
             "submit_register": "Create account",
-            "register_hint": "The account is free. Your data stays on this device until you turn on sync later.",
+            "register_hint": "The account is free. Your data syncs automatically.",
             "events": {
                 "signed_in": "Signed in",
                 "signed_out": "Signed out",
@@ -295,7 +289,10 @@
                     "one": "1 record is already there, for example a bird with the same ring number or a species with the same name.",
                     "other": "{{n}} records are already there, for example birds with the same ring number or species with the same name."
                 },
-                "merge_no_backup": "There is no backup in the browser. Differing details on this device are lost."
+                "merge_no_backup": "There is no backup in the browser. Differing details on this device are lost.",
+                "overwrite_body": "The data on this device is another version of your records, for example from a backup. Which version should count? Entries that exist only in your account are kept either way.",
+                "confirm_overwrite": "Version on this device",
+                "keep_account": "Version in the account"
             },
             "plan": {
                 "title": "Plan: {{plan}}",
@@ -337,7 +334,11 @@
             "switch_first_title": "Switch to your own stock first",
             "switch_first_body": "You are looking at a shared stock. Switch to your own stock before you sign out.",
             "switch_first_delete_body": "You are looking at a shared stock. Switch to your own stock before you delete your account.",
-            "switch_first_action": "To my own stock"
+            "switch_first_action": "To my own stock",
+            "sign_out_linked_body": "The app syncs one last time and then removes the data from this device. Everything stays in your account.",
+            "sign_out_loss_title": "Not everything is saved",
+            "sign_out_loss_body": "Not in your account yet: {{changes}} changes, {{photos}} photos. They are lost if you sign out now. Check your internet connection or export your data first.",
+            "sign_out_anyway": "Sign out anyway"
         },
         "browser_data": {
             "section": "This browser",
@@ -2274,5 +2275,22 @@
             "one": "1 member",
             "other": "{{count}} members"
         }
+    },
+    "gate": {
+        "title": "Your breeding, on every device",
+        "subtitle": "With a free account your data is saved and the same on phone, tablet and in the browser. Once signed in, you can keep working without internet.",
+        "register": "Create a free account",
+        "sign_in": "I already have an account",
+        "demo": "Look around first (demo)",
+        "demo_breeder": "Demo breeder",
+        "demo_banner": "Demo with sample data. What you enter is not kept.",
+        "demo_leave": "End demo",
+        "backup_hint": "Have a backup? Sign in first, then restore it.",
+        "linking_title": "Connecting your flock",
+        "later": "Later",
+        "foreign_title": "Data of another account",
+        "foreign_body": "This device holds the data of another account. Sign in with that account to go on with it. Or remove the data from this device and continue with the current account. Changes that were not synced yet will be lost.",
+        "foreign_sign_out": "Sign in with the other account",
+        "foreign_remove": "Remove data and continue"
     }
 }

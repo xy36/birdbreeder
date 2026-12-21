@@ -1,5 +1,8 @@
+import 'dart:developer' as developer;
+
 import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// The App Store id of the iOS app, set at build time.
 const appStoreId = String.fromEnvironment('BIRDBREEDER_APP_STORE_ID');
@@ -13,10 +16,33 @@ class ClientVersion {
   const ClientVersion({required this.version, required this.platform});
 
   /// Reads the installed app's version.
-  static Future<ClientVersion> load() async {
-    final info = await PackageInfo.fromPlatform();
-    return ClientVersion(version: info.version, platform: currentPlatform());
+  ///
+  /// The browser asks the server for it, which fails offline; the version of
+  /// the last start in [prefs] stands in then, so the app still knows its
+  /// account and records changes for the next sync.
+  static Future<ClientVersion> load(
+    SharedPreferences prefs, {
+    Future<PackageInfo> Function() read = PackageInfo.fromPlatform,
+  }) async {
+    var version = '';
+    try {
+      version = (await read()).version;
+    } on Object catch (error) {
+      developer.log(
+        'App version unreadable, using the last known one',
+        name: 'birdbreeder.cloud',
+        error: error,
+      );
+    }
+    if (version.isEmpty) {
+      version = prefs.getString(_versionKey) ?? '';
+    } else {
+      await prefs.setString(_versionKey, version);
+    }
+    return ClientVersion(version: version, platform: currentPlatform());
   }
+
+  static const _versionKey = 'last_app_version';
 
   /// The platform name the server's `min_version` uses.
   static String currentPlatform() => kIsWeb

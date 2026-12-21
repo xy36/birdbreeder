@@ -2,6 +2,7 @@ import 'dart:developer' as developer;
 import 'dart:io';
 
 import 'package:birdbreeder/app.dart';
+import 'package:birdbreeder/features/account_gate/demo_mode.dart';
 import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
@@ -11,6 +12,7 @@ import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/platform/database/database_file.dart';
 import 'package:birdbreeder/services/platform/reload/page_reload.dart';
 import 'package:birdbreeder/services/snackbar_service.dart';
+import 'package:birdbreeder/services/sync/sync_link.dart';
 import 'package:birdbreeder/services/workspace/active_bestand.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
@@ -30,7 +32,7 @@ import 'package:flutter/widgets.dart';
 /// database is in place; embedded photos come out of the bundle itself.
 Future<void> restoreAndRestart(File file) async {
   await BackupService.validateBackup(file);
-  await _showOwnBestand();
+  await _prepareRestore();
   final externalHashes = await CloudBackupManager.imageHashesFromBundle(file);
 
   if (s1.isRegistered<AppDatabase>()) {
@@ -105,7 +107,7 @@ Future<void> restoreInBrowser(List<int> bytes) async {
   // Photos first: should the database step fail, unused ones are cleaned up
   // on a later start, while a restored database never lacks its photos.
   await BackupService.restoreImagesOf(bytes);
-  await _showOwnBestand();
+  await _prepareRestore();
   if (s1.isRegistered<AppDatabase>()) {
     await s1.get<AppDatabase>().close();
   }
@@ -124,8 +126,14 @@ Future<void> restoreInBrowser(List<int> bytes) async {
 }
 
 /// A backup always holds the own Bestand, so a restore shows it afterwards.
-Future<void> _showOwnBestand() async {
-  if (s1.isRegistered<ActiveBestand>()) await s1<ActiveBestand>().select(null);
+/// It no longer counts as synced or as the demo: the next start connects it
+/// with the account and asks which version wins.
+Future<void> _prepareRestore() async {
+  if (!s1.isRegistered<ActiveBestand>()) return;
+  await s1<ActiveBestand>().select(null);
+  final prefs = s1<ActiveBestand>().prefs;
+  await SyncLink(prefs).setLinkedUser(null);
+  await DemoMode(prefs).setActive(active: false);
 }
 
 /// The part of a restore error worth showing: a rejected file explains itself

@@ -122,6 +122,8 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsWebTabsNl web_tabs = _TranslationsWebTabsNl._(_root);
   @override
   late final _TranslationsBestandsNl bestands = _TranslationsBestandsNl._(_root);
+  @override
+  late final _TranslationsGateNl gate = _TranslationsGateNl._(_root);
 }
 
 // Path: app
@@ -166,11 +168,6 @@ class _TranslationsOnboardingNl extends TranslationsOnboardingDe {
   String get or => 'of';
   @override
   String get restore_backup => 'Back-up terugzetten';
-  @override
-  String get sign_in_with_account => 'Aanmelden met een account';
-  @override
-  String get account_without_bestand =>
-      'Je account heeft nog geen kweek. Maak eerst je kwekersprofiel aan. Schakel daarna de synchronisatie in onder Account → Online account.';
 }
 
 // Path: finances
@@ -1898,6 +1895,49 @@ class _TranslationsBestandsNl extends TranslationsBestandsDe {
       );
 }
 
+// Path: gate
+class _TranslationsGateNl extends TranslationsGateDe {
+  _TranslationsGateNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Je kweek, op al je apparaten';
+  @override
+  String get subtitle =>
+      'Met een gratis account zijn je gegevens bewaard en hetzelfde op telefoon, tablet en in de browser. Na het inloggen werk je ook zonder internet verder.';
+  @override
+  String get register => 'Gratis account maken';
+  @override
+  String get sign_in => 'Ik heb al een account';
+  @override
+  String get demo => 'Eerst rondkijken (demo)';
+  @override
+  String get demo_breeder => 'Demo-kweker';
+  @override
+  String get demo_banner => 'Demo met voorbeeldgegevens. Wat je invoert, blijft niet bewaard.';
+  @override
+  String get demo_leave => 'Demo beëindigen';
+  @override
+  String get backup_hint => 'Heb je een back-up? Log in en zet hem daarna terug.';
+  @override
+  String get linking_title => 'Bestand verbinden';
+  @override
+  String get later => 'Later';
+  @override
+  String get foreign_title => 'Gegevens van een ander account';
+  @override
+  String get foreign_body =>
+      'Op dit apparaat staan de gegevens van een ander account. Log in met dat account om ermee verder te werken. Of verwijder de gegevens van dit apparaat en ga verder met het huidige account. Nog niet gesynchroniseerde wijzigingen gaan verloren.';
+  @override
+  String get foreign_sign_out => 'Inloggen met het andere account';
+  @override
+  String get foreign_remove => 'Gegevens verwijderen en doorgaan';
+}
+
 // Path: finances.categories
 class _TranslationsFinancesCategoriesNl extends TranslationsFinancesCategoriesDe {
   _TranslationsFinancesCategoriesNl._(TranslationsNl root)
@@ -2310,8 +2350,7 @@ class _TranslationsAccountOnlineNl extends TranslationsAccountOnlineDe {
   @override
   String get sign_in_title => 'Inloggen of registreren';
   @override
-  String get sign_in_subtitle =>
-      'Optioneel: voor overdrachten via een link en later voor synchronisatie tussen apparaten. Je gegevens blijven op dit apparaat.';
+  String get sign_in_subtitle => 'Zodat je gegevens bewaard zijn en op al je apparaten hetzelfde.';
   @override
   String signed_in_as({required Object Email}) => 'Ingelogd als ${Email}';
   @override
@@ -2325,21 +2364,12 @@ class _TranslationsAccountOnlineNl extends TranslationsAccountOnlineDe {
   @override
   String get sign_out_body => 'Je wordt op dit apparaat uitgelogd. Je gegevens op het apparaat blijven ongewijzigd.';
   @override
-  String get sign_out_choice_body =>
-      'Dit apparaat synchroniseert met je account. Moeten de gegevens op het apparaat blijven? Bewaarde gegevens worden losgekoppeld van het account en niet meer gesynchroniseerd. In je account blijft alles bewaard.';
-  @override
-  String get sign_out_web_body => 'De gegevens worden uit deze browser verwijderd. In je account blijft alles bewaard.';
-  @override
-  String get sign_out_keep => 'Gegevens bewaren';
-  @override
-  String get sign_out_remove => 'Van apparaat verwijderen';
-  @override
   String get delete => 'Account verwijderen';
   @override
   String get delete_title => 'Account definitief verwijderen?';
   @override
   String get delete_body =>
-      'Je online account en alle gegevens op de server worden verwijderd, ook open overdrachten. Dit kan niet ongedaan worden gemaakt. Je gegevens op dit apparaat blijven bewaard; exporteer ze eerst voor de zekerheid. Een abonnement via de App Store of Google Play zeg je daar op.';
+      'Je account en alle gegevens worden verwijderd, op de server en op dit apparaat, ook openstaande overdrachten. Dit kan niet ongedaan worden gemaakt. Exporteer eerst je gegevens als je ze wilt bewaren. Een abonnement in de App Store of op Google Play zeg je daar op.';
   @override
   String get delete_confirm => 'Definitief verwijderen';
   @override
@@ -2371,7 +2401,7 @@ class _TranslationsAccountOnlineNl extends TranslationsAccountOnlineDe {
   @override
   String get submit_register => 'Account aanmaken';
   @override
-  String get register_hint => 'Het account is gratis. Je gegevens blijven op dit apparaat tot je later synchronisatie inschakelt.';
+  String get register_hint => 'Het account is gratis. Je gegevens worden automatisch gesynchroniseerd.';
   @override
   late final _TranslationsAccountOnlineEventsNl events = _TranslationsAccountOnlineEventsNl._(_root);
   @override
@@ -2406,6 +2436,16 @@ class _TranslationsAccountOnlineNl extends TranslationsAccountOnlineDe {
   String get switch_first_delete_body => 'Je bekijkt een gedeeld bestand. Wissel naar je eigen bestand voordat je je account verwijdert.';
   @override
   String get switch_first_action => 'Naar mijn bestand';
+  @override
+  String get sign_out_linked_body =>
+      'De app synchroniseert nog één keer en verwijdert daarna de gegevens van dit apparaat. In je account blijft alles bewaard.';
+  @override
+  String get sign_out_loss_title => 'Niet alles is bewaard';
+  @override
+  String sign_out_loss_body({required Object Changes, required Object Photos}) =>
+      'Nog niet in je account: ${Changes} wijzigingen, ${Photos} foto\'s. Ze gaan verloren als je nu uitlogt. Controleer je internetverbinding of exporteer eerst je gegevens.';
+  @override
+  String get sign_out_anyway => 'Toch uitloggen';
 }
 
 // Path: account.browser_data
@@ -5852,6 +5892,13 @@ class _TranslationsAccountOnlineLinkNl extends TranslationsAccountOnlineLinkDe {
       );
   @override
   String get merge_no_backup => 'In de browser is er geen back-up. Afwijkende gegevens op dit apparaat gaan verloren.';
+  @override
+  String get overwrite_body =>
+      'De gegevens op dit apparaat zijn een andere versie van je bestand, bijvoorbeeld uit een back-up. Welke versie moet gelden? Items die alleen in je account staan, blijven in beide gevallen bewaard.';
+  @override
+  String get confirm_overwrite => 'Versie van dit apparaat';
+  @override
+  String get keep_account => 'Versie uit het account';
 }
 
 // Path: account.online.plan

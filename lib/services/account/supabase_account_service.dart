@@ -52,7 +52,24 @@ class SupabaseAccountService implements AccountService {
       });
 
   @override
-  Future<void> signOut() => _guard(() => _auth.signOut());
+  Future<void> signOut() => _guard(_endSession);
+
+  /// Ends the session on this device.
+  ///
+  /// The SDK forgets it first and then tells the server; without a
+  /// connection that last call fails, but the device is signed out.
+  Future<void> _endSession() async {
+    try {
+      await _auth.signOut();
+    } on Exception catch (error) {
+      if (_auth.currentSession != null) rethrow;
+      developer.log(
+        'Signed out without telling the server',
+        name: 'birdbreeder.account',
+        error: error,
+      );
+    }
+  }
 
   @override
   Future<void> sendPasswordReset(String email) =>
@@ -70,8 +87,8 @@ class SupabaseAccountService implements AccountService {
         }
         await _client.functions.invoke('account-delete');
         // The server already removed the user, so only the local session is
-        // left to clear; the default local scope makes no server call.
-        await _auth.signOut();
+        // left to clear.
+        await _endSession();
       });
 
   static AccountUser? _toAccount(User? user) {

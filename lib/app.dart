@@ -4,6 +4,12 @@ import 'package:birdbreeder/app_config.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/contact_extension.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
+import 'package:birdbreeder/features/account_gate/account_gate_actions.dart';
+import 'package:birdbreeder/features/account_gate/account_gate_cubit.dart';
+import 'package:birdbreeder/features/account_gate/auto_link_page.dart';
+import 'package:birdbreeder/features/account_gate/demo_banner.dart';
+import 'package:birdbreeder/features/account_gate/foreign_data_page.dart';
+import 'package:birdbreeder/features/account_gate/welcome_page.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/cubit/birds_filter_cubit.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/cubit/birds_table_view_cubit.dart';
 import 'package:birdbreeder/features/breedings/breeding_pairs/cubit/breeding_pairs_filter_cubit.dart';
@@ -15,6 +21,7 @@ import 'package:birdbreeder/features/reminders/cubit/reminder_settings_cubit.dar
 import 'package:birdbreeder/features/reminders/widgets/reminder_scheduler.dart';
 import 'package:birdbreeder/features/transfer/transfer_link_listener.dart';
 import 'package:birdbreeder/i18n/strings.g.dart';
+import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/authentication/i_authentication_service.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/notifications/notification_service.dart';
@@ -82,6 +89,15 @@ class _AppShellState extends State<_AppShell> {
   // existing resources, so the router stays mounted and keeps its stack.
   bool _initialLoadComplete = false;
 
+  /// Created once the data is loaded: it asks whether there is any.
+  AccountGateCubit? _gate;
+
+  @override
+  void dispose() {
+    _gate?.close();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     const theme = MaterialTheme();
@@ -95,6 +111,7 @@ class _AppShellState extends State<_AppShell> {
               if (state is BirdBreederLoaded && !_initialLoadComplete) {
                 setState(() => _initialLoadComplete = true);
               }
+              _gate?.recordsChanged();
             },
             builder: (context, state) {
               // Until the first load completes we can't tell whether an app-user
@@ -103,21 +120,53 @@ class _AppShellState extends State<_AppShell> {
                 return _LoadingApp(theme: theme, themeMode: themeMode);
               }
 
-              // No contact flagged as the app user — block on onboarding until
-              // one is created. The gate re-evaluates once the contact is saved.
-              if (state.birdBreederResources.contacts.appUser == null) {
-                return _OnboardingApp(theme: theme, themeMode: themeMode);
-              }
-
-              return _RouterApp(
-                theme: theme,
-                themeMode: themeMode,
-                appRouter: _appRouter,
+              return BlocProvider.value(
+                value: _gate ??= createAccountGate(),
+                child: BlocBuilder<AccountGateCubit, AccountGateState>(
+                  builder: (context, gate) =>
+                      _gated(gate, state, theme, themeMode),
+                ),
               );
             },
           );
         },
       ),
+    );
+  }
+
+  Widget _gated(
+    AccountGateState gate,
+    BirdBreederState state,
+    MaterialTheme theme,
+    ThemeMode themeMode,
+  ) {
+    final home = switch (gate) {
+      AccountGateWelcome() => const WelcomePage(),
+      AccountGateLinking(:final userId) => AutoLinkPage(userId: userId),
+      AccountGateForeignData() => ForeignDataPage(
+          signOut: s1<AccountService>().signOut,
+          removeData: removeForeignData,
+        ),
+      // No contact flagged as the app user: block on onboarding until one is
+      // created. The shell re-evaluates once the contact is saved.
+      AccountGateOpen(demo: false)
+          when state.birdBreederResources.contacts.appUser == null =>
+        const OnboardingScreen(),
+      AccountGateOpen() => null,
+    };
+    if (home != null) {
+      return _GateApp(
+        key: ValueKey('app-gate-${gate.runtimeType}'),
+        theme: theme,
+        themeMode: themeMode,
+        home: home,
+      );
+    }
+    return _RouterApp(
+      theme: theme,
+      themeMode: themeMode,
+      appRouter: _appRouter,
+      demo: gate is AccountGateOpen && gate.demo,
     );
   }
 }
@@ -144,8 +193,16 @@ class _LoadingApp extends StatelessWidget {
   }
 }
 
-class _OnboardingApp extends StatelessWidget {
-  const _OnboardingApp({required this.theme, required this.themeMode});
+/// Shows one screen in front of the app: welcome, connecting or onboarding.
+class _GateApp extends StatelessWidget {
+  const _GateApp({
+    required this.theme,
+    required this.themeMode,
+    required this.home,
+    super.key,
+  });
+
+  final Widget home;
 
   final MaterialTheme theme;
   final ThemeMode themeMode;
@@ -153,7 +210,6 @@ class _OnboardingApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      key: const ValueKey('app-onboarding'),
       title: _title,
       scaffoldMessengerKey: s1.get<SnackbarService>().messengerKey,
       theme: theme.light(context),
@@ -166,7 +222,7 @@ class _OnboardingApp extends StatelessWidget {
         updates: _webUpdates(),
         child: child ?? const SizedBox.shrink(),
       ),
-      home: const OnboardingScreen(),
+      home: home,
     );
   }
 }
@@ -176,7 +232,11 @@ class _RouterApp extends StatelessWidget {
     required this.theme,
     required this.themeMode,
     required this.appRouter,
+    required this.demo,
   });
+
+  /// Whether the example Bestand is shown.
+  final bool demo;
 
   final MaterialTheme theme;
   final ThemeMode themeMode;
@@ -232,7 +292,10 @@ class _RouterApp extends StatelessWidget {
                   appRouter: appRouter,
                   child: TransferLinkListener(
                     appRouter: appRouter,
-                    child: child ?? const SizedBox.shrink(),
+                    child: DemoBanner(
+                      onLeave: demo ? leaveDemo : null,
+                      child: child ?? const SizedBox.shrink(),
+                    ),
                   ),
                 ),
               ),

@@ -891,11 +891,16 @@ class MyTransfersRoute extends PageRouteInfo<void> {
 class OnlineSignInRoute extends PageRouteInfo<OnlineSignInRouteArgs> {
   OnlineSignInRoute({
     VoidCallback? onSignedIn,
+    bool register = false,
     Key? key,
     List<PageRouteInfo>? children,
   }) : super(
           OnlineSignInRoute.name,
-          args: OnlineSignInRouteArgs(onSignedIn: onSignedIn, key: key),
+          args: OnlineSignInRouteArgs(
+            onSignedIn: onSignedIn,
+            register: register,
+            key: key,
+          ),
           initialChildren: children,
         );
 
@@ -907,32 +912,44 @@ class OnlineSignInRoute extends PageRouteInfo<OnlineSignInRouteArgs> {
       final args = data.argsAs<OnlineSignInRouteArgs>(
         orElse: () => const OnlineSignInRouteArgs(),
       );
-      return OnlineSignInPage(onSignedIn: args.onSignedIn, key: args.key);
+      return OnlineSignInPage(
+        onSignedIn: args.onSignedIn,
+        register: args.register,
+        key: args.key,
+      );
     },
   );
 }
 
 class OnlineSignInRouteArgs {
-  const OnlineSignInRouteArgs({this.onSignedIn, this.key});
+  const OnlineSignInRouteArgs({
+    this.onSignedIn,
+    this.register = false,
+    this.key,
+  });
 
   final VoidCallback? onSignedIn;
+
+  final bool register;
 
   final Key? key;
 
   @override
   String toString() {
-    return 'OnlineSignInRouteArgs{onSignedIn: $onSignedIn, key: $key}';
+    return 'OnlineSignInRouteArgs{onSignedIn: $onSignedIn, register: $register, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! OnlineSignInRouteArgs) return false;
-    return onSignedIn == other.onSignedIn && key == other.key;
+    return onSignedIn == other.onSignedIn &&
+        register == other.register &&
+        key == other.key;
   }
 
   @override
-  int get hashCode => onSignedIn.hashCode ^ key.hashCode;
+  int get hashCode => onSignedIn.hashCode ^ register.hashCode ^ key.hashCode;
 }
 
 /// generated route for

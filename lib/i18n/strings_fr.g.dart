@@ -122,6 +122,8 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
   late final _TranslationsWebTabsFr web_tabs = _TranslationsWebTabsFr._(_root);
   @override
   late final _TranslationsBestandsFr bestands = _TranslationsBestandsFr._(_root);
+  @override
+  late final _TranslationsGateFr gate = _TranslationsGateFr._(_root);
 }
 
 // Path: app
@@ -166,11 +168,6 @@ class _TranslationsOnboardingFr extends TranslationsOnboardingDe {
   String get or => 'ou';
   @override
   String get restore_backup => 'Restaurer une sauvegarde';
-  @override
-  String get sign_in_with_account => 'Se connecter avec un compte';
-  @override
-  String get account_without_bestand =>
-      'Votre compte n\'a pas encore d\'élevage. Créez d\'abord votre profil d\'éleveur. Activez ensuite la synchronisation sous Compte → Compte en ligne.';
 }
 
 // Path: finances
@@ -1900,6 +1897,49 @@ class _TranslationsBestandsFr extends TranslationsBestandsDe {
       );
 }
 
+// Path: gate
+class _TranslationsGateFr extends TranslationsGateDe {
+  _TranslationsGateFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Votre élevage, sur tous vos appareils';
+  @override
+  String get subtitle =>
+      'Avec un compte gratuit, vos données sont enregistrées et identiques sur téléphone, tablette et navigateur. Une fois connecté, vous pouvez continuer sans internet.';
+  @override
+  String get register => 'Créer un compte gratuit';
+  @override
+  String get sign_in => 'J\'ai déjà un compte';
+  @override
+  String get demo => 'D\'abord découvrir (démo)';
+  @override
+  String get demo_breeder => 'Éleveur démo';
+  @override
+  String get demo_banner => 'Démo avec des données d\'exemple. Vos saisies ne sont pas conservées.';
+  @override
+  String get demo_leave => 'Quitter la démo';
+  @override
+  String get backup_hint => 'Vous avez une sauvegarde ? Connectez-vous, puis restaurez-la.';
+  @override
+  String get linking_title => 'Connexion de votre élevage';
+  @override
+  String get later => 'Plus tard';
+  @override
+  String get foreign_title => 'Données d\'un autre compte';
+  @override
+  String get foreign_body =>
+      'Cet appareil contient les données d\'un autre compte. Connectez-vous avec cet autre compte pour continuer. Ou supprimez les données de cet appareil et continuez avec le compte actuel. Les modifications non encore synchronisées seront perdues.';
+  @override
+  String get foreign_sign_out => 'Se connecter avec l\'autre compte';
+  @override
+  String get foreign_remove => 'Supprimer les données et continuer';
+}
+
 // Path: finances.categories
 class _TranslationsFinancesCategoriesFr extends TranslationsFinancesCategoriesDe {
   _TranslationsFinancesCategoriesFr._(TranslationsFr root)
@@ -2311,8 +2351,7 @@ class _TranslationsAccountOnlineFr extends TranslationsAccountOnlineDe {
   @override
   String get sign_in_title => 'Se connecter ou créer un compte';
   @override
-  String get sign_in_subtitle =>
-      'Facultatif : pour les transferts par lien et, plus tard, la synchronisation entre appareils. Vos données restent sur cet appareil.';
+  String get sign_in_subtitle => 'Pour que vos données soient enregistrées et identiques sur tous vos appareils.';
   @override
   String signed_in_as({required Object Email}) => 'Connecté en tant que ${Email}';
   @override
@@ -2326,21 +2365,12 @@ class _TranslationsAccountOnlineFr extends TranslationsAccountOnlineDe {
   @override
   String get sign_out_body => 'Vous serez déconnecté sur cet appareil. Vos données sur l’appareil restent inchangées.';
   @override
-  String get sign_out_choice_body =>
-      'Cet appareil se synchronise avec votre compte. Les données doivent-elles rester sur l\'appareil ? Les données conservées sont séparées du compte et ne sont plus synchronisées. Tout reste dans votre compte.';
-  @override
-  String get sign_out_web_body => 'Les données sont supprimées de ce navigateur. Tout reste dans votre compte.';
-  @override
-  String get sign_out_keep => 'Garder les données';
-  @override
-  String get sign_out_remove => 'Supprimer de l\'appareil';
-  @override
   String get delete => 'Supprimer le compte';
   @override
   String get delete_title => 'Supprimer définitivement le compte ?';
   @override
   String get delete_body =>
-      'Votre compte en ligne et toutes les données du serveur seront supprimés, y compris les transferts ouverts. Action irréversible. Vos données sur cet appareil sont conservées ; exportez-les d’abord par sécurité. Un abonnement App Store ou Google Play se résilie dans le store.';
+      'Votre compte et toutes les données seront supprimés, sur le serveur et sur cet appareil, y compris les transferts en cours. Cette action est irréversible. Exportez d\'abord vos données si vous voulez les conserver. Un abonnement App Store ou Google Play se résilie là-bas.';
   @override
   String get delete_confirm => 'Supprimer définitivement';
   @override
@@ -2372,7 +2402,7 @@ class _TranslationsAccountOnlineFr extends TranslationsAccountOnlineDe {
   @override
   String get submit_register => 'Créer un compte';
   @override
-  String get register_hint => 'Le compte est gratuit. Vos données restent sur cet appareil jusqu’à ce que vous activiez la synchronisation.';
+  String get register_hint => 'Le compte est gratuit. Vos données sont synchronisées automatiquement.';
   @override
   late final _TranslationsAccountOnlineEventsFr events = _TranslationsAccountOnlineEventsFr._(_root);
   @override
@@ -2407,6 +2437,16 @@ class _TranslationsAccountOnlineFr extends TranslationsAccountOnlineDe {
   String get switch_first_delete_body => 'Vous consultez un cheptel partagé. Revenez à votre propre cheptel avant de supprimer votre compte.';
   @override
   String get switch_first_action => 'Vers mon cheptel';
+  @override
+  String get sign_out_linked_body =>
+      'L\'application synchronise une dernière fois, puis supprime les données de cet appareil. Tout reste dans votre compte.';
+  @override
+  String get sign_out_loss_title => 'Tout n\'est pas enregistré';
+  @override
+  String sign_out_loss_body({required Object Changes, required Object Photos}) =>
+      'Pas encore dans votre compte : ${Changes} modifications, ${Photos} photos. Elles seront perdues si vous vous déconnectez maintenant. Vérifiez votre connexion internet ou exportez d\'abord vos données.';
+  @override
+  String get sign_out_anyway => 'Se déconnecter quand même';
 }
 
 // Path: account.browser_data
@@ -5858,6 +5898,13 @@ class _TranslationsAccountOnlineLinkFr extends TranslationsAccountOnlineLinkDe {
       );
   @override
   String get merge_no_backup => 'Il n’y a pas de sauvegarde dans le navigateur. Les informations divergentes de cet appareil sont perdues.';
+  @override
+  String get overwrite_body =>
+      'Les données de cet appareil sont une autre version de votre élevage, par exemple issue d\'une sauvegarde. Quelle version faut-il retenir ? Les entrées qui n\'existent que dans votre compte sont conservées dans les deux cas.';
+  @override
+  String get confirm_overwrite => 'Version de cet appareil';
+  @override
+  String get keep_account => 'Version du compte';
 }
 
 // Path: account.online.plan

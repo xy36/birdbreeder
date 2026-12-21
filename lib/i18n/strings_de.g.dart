@@ -83,6 +83,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final TranslationsWebUpdateDe web_update = TranslationsWebUpdateDe.internal(_root);
   late final TranslationsWebTabsDe web_tabs = TranslationsWebTabsDe.internal(_root);
   late final TranslationsBestandsDe bestands = TranslationsBestandsDe.internal(_root);
+  late final TranslationsGateDe gate = TranslationsGateDe.internal(_root);
 }
 
 // Path: app
@@ -134,13 +135,6 @@ class TranslationsOnboardingDe {
 
   /// de: 'Backup einspielen'
   String get restore_backup => 'Backup einspielen';
-
-  /// de: 'Mit Konto anmelden'
-  String get sign_in_with_account => 'Mit Konto anmelden';
-
-  /// de: 'Zu deinem Konto gibt es noch keinen Bestand. Lege zuerst deinen Züchter an. Danach schaltest du den Sync unter Konto → Online-Konto ein.'
-  String get account_without_bestand =>
-      'Zu deinem Konto gibt es noch keinen Bestand. Lege zuerst deinen Züchter an. Danach schaltest du den Sync unter Konto → Online-Konto ein.';
 }
 
 // Path: finances
@@ -2123,6 +2117,62 @@ class TranslationsBestandsDe {
       );
 }
 
+// Path: gate
+class TranslationsGateDe {
+  TranslationsGateDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Deine Zucht, auf allen Geräten'
+  String get title => 'Deine Zucht, auf allen Geräten';
+
+  /// de: 'Mit einem kostenlosen Konto sind deine Daten gesichert und auf Handy, Tablet und im Browser gleich. Nach der Anmeldung arbeitest du auch ohne Internet weiter.'
+  String get subtitle =>
+      'Mit einem kostenlosen Konto sind deine Daten gesichert und auf Handy, Tablet und im Browser gleich. Nach der Anmeldung arbeitest du auch ohne Internet weiter.';
+
+  /// de: 'Kostenloses Konto erstellen'
+  String get register => 'Kostenloses Konto erstellen';
+
+  /// de: 'Ich habe schon ein Konto'
+  String get sign_in => 'Ich habe schon ein Konto';
+
+  /// de: 'Erst mal umsehen (Demo)'
+  String get demo => 'Erst mal umsehen (Demo)';
+
+  /// de: 'Demo-Züchter'
+  String get demo_breeder => 'Demo-Züchter';
+
+  /// de: 'Demo mit Beispieldaten. Deine Eingaben bleiben nicht erhalten.'
+  String get demo_banner => 'Demo mit Beispieldaten. Deine Eingaben bleiben nicht erhalten.';
+
+  /// de: 'Demo beenden'
+  String get demo_leave => 'Demo beenden';
+
+  /// de: 'Du hast ein Backup? Melde dich an und spiele es danach ein.'
+  String get backup_hint => 'Du hast ein Backup? Melde dich an und spiele es danach ein.';
+
+  /// de: 'Bestand verbinden'
+  String get linking_title => 'Bestand verbinden';
+
+  /// de: 'Später'
+  String get later => 'Später';
+
+  /// de: 'Daten eines anderen Kontos'
+  String get foreign_title => 'Daten eines anderen Kontos';
+
+  /// de: 'Auf diesem Gerät liegt der Bestand eines anderen Kontos. Melde dich mit dem anderen Konto an, um damit weiterzuarbeiten. Oder entferne die Daten von diesem Gerät und fahre mit dem jetzigen Konto fort. Noch nicht synchronisierte Änderungen gehen dabei verloren.'
+  String get foreign_body =>
+      'Auf diesem Gerät liegt der Bestand eines anderen Kontos. Melde dich mit dem anderen Konto an, um damit weiterzuarbeiten. Oder entferne die Daten von diesem Gerät und fahre mit dem jetzigen Konto fort. Noch nicht synchronisierte Änderungen gehen dabei verloren.';
+
+  /// de: 'Mit anderem Konto anmelden'
+  String get foreign_sign_out => 'Mit anderem Konto anmelden';
+
+  /// de: 'Daten entfernen und fortfahren'
+  String get foreign_remove => 'Daten entfernen und fortfahren';
+}
+
 // Path: finances.categories
 class TranslationsFinancesCategoriesDe {
   TranslationsFinancesCategoriesDe.internal(this._root);
@@ -2593,8 +2643,8 @@ class TranslationsAccountOnlineDe {
   /// de: 'Anmelden oder registrieren'
   String get sign_in_title => 'Anmelden oder registrieren';
 
-  /// de: 'Optional: für Übergaben per Link und später für den Sync zwischen Geräten. Deine Daten bleiben auf diesem Gerät.'
-  String get sign_in_subtitle => 'Optional: für Übergaben per Link und später für den Sync zwischen Geräten. Deine Daten bleiben auf diesem Gerät.';
+  /// de: 'Damit deine Daten gesichert und auf allen Geräten gleich sind.'
+  String get sign_in_subtitle => 'Damit deine Daten gesichert und auf allen Geräten gleich sind.';
 
   /// de: 'Angemeldet als {{email}}'
   String signed_in_as({required Object Email}) => 'Angemeldet als ${Email}';
@@ -2614,28 +2664,15 @@ class TranslationsAccountOnlineDe {
   /// de: 'Du wirst auf diesem Gerät abgemeldet. Deine Daten auf dem Gerät bleiben unverändert.'
   String get sign_out_body => 'Du wirst auf diesem Gerät abgemeldet. Deine Daten auf dem Gerät bleiben unverändert.';
 
-  /// de: 'Dieses Gerät synchronisiert mit deinem Konto. Sollen die Daten auf dem Gerät bleiben? Behaltene Daten sind danach vom Konto getrennt und werden nicht mehr synchronisiert. Im Konto bleibt alles erhalten.'
-  String get sign_out_choice_body =>
-      'Dieses Gerät synchronisiert mit deinem Konto. Sollen die Daten auf dem Gerät bleiben? Behaltene Daten sind danach vom Konto getrennt und werden nicht mehr synchronisiert. Im Konto bleibt alles erhalten.';
-
-  /// de: 'Die Daten werden aus diesem Browser entfernt. In deinem Konto bleibt alles erhalten.'
-  String get sign_out_web_body => 'Die Daten werden aus diesem Browser entfernt. In deinem Konto bleibt alles erhalten.';
-
-  /// de: 'Daten behalten'
-  String get sign_out_keep => 'Daten behalten';
-
-  /// de: 'Vom Gerät entfernen'
-  String get sign_out_remove => 'Vom Gerät entfernen';
-
   /// de: 'Konto löschen'
   String get delete => 'Konto löschen';
 
   /// de: 'Konto endgültig löschen?'
   String get delete_title => 'Konto endgültig löschen?';
 
-  /// de: 'Dein Online-Konto und alle Daten auf dem Server werden gelöscht, auch offene Übergaben. Das lässt sich nicht rückgängig machen. Deine Daten auf diesem Gerät bleiben erhalten; exportiere sie vorher, wenn du sicher gehen willst. Ein Abo im App Store oder bei Google Play kündigst du dort.'
+  /// de: 'Dein Konto und alle Daten werden gelöscht, auf dem Server und auf diesem Gerät, auch offene Übergaben. Das lässt sich nicht rückgängig machen. Exportiere deine Daten vorher, wenn du sie behalten willst. Ein Abo im App Store oder bei Google Play kündigst du dort.'
   String get delete_body =>
-      'Dein Online-Konto und alle Daten auf dem Server werden gelöscht, auch offene Übergaben. Das lässt sich nicht rückgängig machen. Deine Daten auf diesem Gerät bleiben erhalten; exportiere sie vorher, wenn du sicher gehen willst. Ein Abo im App Store oder bei Google Play kündigst du dort.';
+      'Dein Konto und alle Daten werden gelöscht, auf dem Server und auf diesem Gerät, auch offene Übergaben. Das lässt sich nicht rückgängig machen. Exportiere deine Daten vorher, wenn du sie behalten willst. Ein Abo im App Store oder bei Google Play kündigst du dort.';
 
   /// de: 'Endgültig löschen'
   String get delete_confirm => 'Endgültig löschen';
@@ -2682,8 +2719,8 @@ class TranslationsAccountOnlineDe {
   /// de: 'Konto erstellen'
   String get submit_register => 'Konto erstellen';
 
-  /// de: 'Das Konto ist kostenlos. Deine Daten bleiben auf diesem Gerät, bis du später den Sync einschaltest.'
-  String get register_hint => 'Das Konto ist kostenlos. Deine Daten bleiben auf diesem Gerät, bis du später den Sync einschaltest.';
+  /// de: 'Das Konto ist kostenlos. Dein Bestand wird automatisch synchronisiert.'
+  String get register_hint => 'Das Konto ist kostenlos. Dein Bestand wird automatisch synchronisiert.';
 
   late final TranslationsAccountOnlineEventsDe events = TranslationsAccountOnlineEventsDe.internal(_root);
   late final TranslationsAccountOnlineErrorsDe errors = TranslationsAccountOnlineErrorsDe.internal(_root);
@@ -2726,6 +2763,20 @@ class TranslationsAccountOnlineDe {
 
   /// de: 'Zum eigenen Bestand'
   String get switch_first_action => 'Zum eigenen Bestand';
+
+  /// de: 'Die App synchronisiert ein letztes Mal und entfernt die Daten dann von diesem Gerät. In deinem Konto bleibt alles erhalten.'
+  String get sign_out_linked_body =>
+      'Die App synchronisiert ein letztes Mal und entfernt die Daten dann von diesem Gerät. In deinem Konto bleibt alles erhalten.';
+
+  /// de: 'Nicht alles ist gesichert'
+  String get sign_out_loss_title => 'Nicht alles ist gesichert';
+
+  /// de: 'Nicht im Konto angekommen: {{changes}} Änderungen, {{photos}} Fotos. Sie gehen verloren, wenn du dich jetzt abmeldest. Prüfe deine Internetverbindung oder exportiere deine Daten vorher.'
+  String sign_out_loss_body({required Object Changes, required Object Photos}) =>
+      'Nicht im Konto angekommen: ${Changes} Änderungen, ${Photos} Fotos. Sie gehen verloren, wenn du dich jetzt abmeldest. Prüfe deine Internetverbindung oder exportiere deine Daten vorher.';
+
+  /// de: 'Trotzdem abmelden'
+  String get sign_out_anyway => 'Trotzdem abmelden';
 }
 
 // Path: account.browser_data
@@ -6645,6 +6696,16 @@ class TranslationsAccountOnlineLinkDe {
 
   /// de: 'Im Browser gibt es kein Backup. Abweichende Angaben auf diesem Gerät gehen dabei verloren.'
   String get merge_no_backup => 'Im Browser gibt es kein Backup. Abweichende Angaben auf diesem Gerät gehen dabei verloren.';
+
+  /// de: 'Die Daten auf diesem Gerät sind ein anderer Stand deines Bestands, zum Beispiel aus einem Backup. Welcher Stand soll gelten? Einträge, die es nur im Konto gibt, bleiben in beiden Fällen erhalten.'
+  String get overwrite_body =>
+      'Die Daten auf diesem Gerät sind ein anderer Stand deines Bestands, zum Beispiel aus einem Backup. Welcher Stand soll gelten? Einträge, die es nur im Konto gibt, bleiben in beiden Fällen erhalten.';
+
+  /// de: 'Stand von diesem Gerät'
+  String get confirm_overwrite => 'Stand von diesem Gerät';
+
+  /// de: 'Stand aus dem Konto'
+  String get keep_account => 'Stand aus dem Konto';
 }
 
 // Path: account.online.plan

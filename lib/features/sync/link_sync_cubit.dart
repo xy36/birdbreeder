@@ -37,11 +37,13 @@ sealed class LinkSyncState with _$LinkSyncState {
 
 /// Shows what linking would do, runs it and reports progress.
 class LinkSyncCubit extends Cubit<LinkSyncState> {
-  /// Creates the cubit for [userId]; [onLinked] starts the sync.
+  /// Creates the cubit for [userId]; [onLinked] starts the sync. With
+  /// [automatic], it links without asking unless data could be lost (B-96).
   LinkSyncCubit({
     required SyncLinker linker,
     required String userId,
     required void Function() onLinked,
+    this.automatic = false,
   })  : _linker = linker,
         _userId = userId,
         _onLinked = onLinked,
@@ -51,22 +53,41 @@ class LinkSyncCubit extends Cubit<LinkSyncState> {
   final String _userId;
   final void Function() _onLinked;
 
+  /// Whether a plan that loses nothing runs without a question.
+  final bool automatic;
+
   /// Works out the plan.
   Future<void> load() async {
     emit(const LinkSyncState.loading());
     try {
       final plan = await _linker.plan();
       emit(LinkSyncState.ready(plan));
+      if (automatic && !_needsAnswer(plan)) await confirm();
     } on Object catch (error, stackTrace) {
       _fail(error, stackTrace);
     }
   }
 
+  /// Whether running [plan] could replace something the user wants to keep.
+  static bool _needsAnswer(LinkPlan plan) => switch (plan) {
+        LinkUpload(:final overwrites) => overwrites,
+        LinkAdopt(:final localRecords) => localRecords > 0,
+      };
+
   /// Runs the confirmed plan.
   Future<void> confirm() async {
     final current = state;
     if (current is! LinkSyncReady) return;
-    final adopting = current.plan is LinkAdopt;
+    await _link(adopting: current.plan is LinkAdopt);
+  }
+
+  /// Takes the account's Bestand instead of overwriting it with the one on
+  /// this device.
+  Future<void> keepAccount() async {
+    if (state is LinkSyncReady) await _link(adopting: true);
+  }
+
+  Future<void> _link({required bool adopting}) async {
     emit(LinkSyncState.working(adopting: adopting));
     try {
       if (adopting) {

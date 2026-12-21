@@ -156,6 +156,25 @@ class ImageSync {
     };
   }
 
+  /// How many photos of [database] are on this device but not on the server.
+  static Future<int> notUploaded(
+    AppDatabase database,
+    LocalImages local,
+  ) async {
+    await database.customStatement(_createSynced);
+    final rows = await database
+        .customSelect(
+          'SELECT DISTINCT hash FROM bird_images WHERE deleted IS NULL '
+          'AND hash NOT IN (SELECT hash FROM sync_images)',
+        )
+        .get();
+    var count = 0;
+    for (final row in rows) {
+      if (await local.original(row.read<String>('hash')) != null) count++;
+    }
+    return count;
+  }
+
   Future<bool> _upload(String hash) async {
     final original = await local.original(hash);
     if (original == null) return false;
@@ -193,11 +212,11 @@ class ImageSync {
     }
   }
 
-  Future<void> _open() => database.customStatement(
-        'CREATE TABLE IF NOT EXISTS sync_images ( '
-        'workspace_id TEXT NOT NULL, hash TEXT NOT NULL, '
-        'PRIMARY KEY (workspace_id, hash))',
-      );
+  static const _createSynced = 'CREATE TABLE IF NOT EXISTS sync_images ( '
+      'workspace_id TEXT NOT NULL, hash TEXT NOT NULL, '
+      'PRIMARY KEY (workspace_id, hash))';
+
+  Future<void> _open() => database.customStatement(_createSynced);
 
   Future<Set<String>> _synced() async => {
         for (final row in await database.customSelect(

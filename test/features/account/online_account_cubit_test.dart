@@ -152,4 +152,33 @@ void main() {
       expect(calls, ['keep']);
     });
   });
+
+  test('signing out asks before unsynced data is lost (B-98)', () async {
+    final calls = <String>[];
+    var lost = (changes: 2, photos: 1);
+    final cubit = OnlineAccountCubit(
+      service,
+      leave: ({required removeData}) async => calls.add('leave'),
+      finalSync: () async {
+        calls.add('sync');
+        return lost;
+      },
+    );
+    addTearDown(cubit.close);
+
+    await cubit.signOut(
+      removeData: true,
+      confirmLoss: (data) async {
+        expect(data, lost);
+        return false;
+      },
+    );
+    expect(calls, ['sync']);
+    expect(service.calls, isNot(contains('signOut')));
+
+    lost = (changes: 0, photos: 0);
+    await cubit.signOut(removeData: true);
+    expect(calls, ['sync', 'sync', 'leave']);
+    expect(service.calls.last, 'signOut');
+  });
 }
