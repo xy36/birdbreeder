@@ -108,27 +108,10 @@ jobs:
           sudo install /tmp/age/age /tmp/age/age-keygen /usr/local/bin/
           age --version
 
-      - name: Export
+      - name: Back up
         if: steps.config.outputs.ref
         run: |
+          set -o pipefail
           supabase link --project-ref "${{ steps.config.outputs.ref }}"
-          name="$TARGET-$(date -u +%Y-%m-%dT%H%MZ).tar.gz.age"
-          echo "NAME=$name" >> "$GITHUB_ENV"
-          DUMP_TARGET=--remote tool/backup/server_backup.sh "$RUNNER_TEMP/$name"
-
-      - name: Upload
-        if: steps.config.outputs.ref
-        run: |
-          endpoint="$BACKUP_S3_ENDPOINT"
-          aws s3 cp "$RUNNER_TEMP/$NAME" "s3://$BACKUP_BUCKET/$TARGET/$NAME" \
-            --endpoint-url "$endpoint" --only-show-errors
-          rm "$RUNNER_TEMP/$NAME"
-          # Names start with the date, so sorting them sorts by age.
-          old=$(aws s3 ls "s3://$BACKUP_BUCKET/$TARGET/" --endpoint-url "$endpoint" \
-            | awk '{print $4}' | sort | head -n "-$KEEP")
-          for file in $old; do
-            aws s3 rm "s3://$BACKUP_BUCKET/$TARGET/$file" \
-              --endpoint-url "$endpoint" --only-show-errors
-          done
-          echo "Backup $NAME stored in $BACKUP_BUCKET/$TARGET." \
-            >> "$GITHUB_STEP_SUMMARY"
+          DUMP_TARGET=--remote tool/backup/server_backup.sh "$TARGET" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
