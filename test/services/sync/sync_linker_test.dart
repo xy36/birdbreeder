@@ -47,17 +47,15 @@ void main() {
     expect(phone.backups, 1);
   });
 
-  test('a Bestand over the free limit is not uploaded (B-06)', () async {
+  test('a Bestand over the free limit is uploaded too (B-96)', () async {
     account.limit = 1;
     final phone = await device();
     await phone.breeder('anna', birds: 2);
 
-    await expectLater(
-      phone.linker.upload('u1'),
-      throwsA(isA<LinkOverLimitException>()),
-    );
-    expect(account.bestand, isNull);
-    expect(phone.linker.link.linkedUser, isNull);
+    await phone.linker.upload('u1');
+
+    expect(account.rows.rows(account.bestand!, 'birds'), hasLength(2));
+    expect(phone.linker.link.linkedUser, 'u1');
   });
 
   test('a further device takes over the Bestand after a backup (B-17)',
@@ -142,15 +140,13 @@ void main() {
       expect(tablet.backups, 1);
     });
 
-    test('refuses a merge over the plan limit and changes nothing', () async {
+    test('merges over the plan limit too (B-96)', () async {
       account.limit = 2;
 
-      await expectLater(
-        tablet.linker.merge('u1'),
-        throwsA(isA<LinkOverLimitException>()),
-      );
-      expect(await tablet.ids('birds'), ['tablet-0', 'tablet-new']);
-      expect(tablet.linker.link.linkedUser, isNull);
+      await tablet.linker.merge('u1');
+
+      expect((await tablet.ids('birds')).length, greaterThan(2));
+      expect(tablet.linker.link.linkedUser, 'u1');
     });
   });
 

@@ -163,7 +163,7 @@ void main() {
   );
 
   test(
-    'the free plan refuses a Bestand over its bird limit',
+    'the free plan takes a Bestand over its bird limit (B-96)',
     () async {
       final (client, userId) = await _account();
       final phone = await device(client);
@@ -171,11 +171,8 @@ void main() {
       expect(limit, isNotNull);
       await phone.breeder('big', birds: limit! + 1);
 
-      await expectLater(
-        phone.linker.upload(userId),
-        throwsA(isA<LinkOverLimitException>()),
-      );
-      expect(await SupabaseSyncServerInfo(client).myBestand(), isNull);
+      await phone.linker.upload(userId);
+      expect(await SupabaseSyncServerInfo(client).myBestand(), isNotNull);
     },
     skip: skip,
   );

@@ -40,18 +40,6 @@ sealed class LinkPlan with _$LinkPlan {
   const factory LinkPlan.adopt({required int localRecords}) = LinkAdopt;
 }
 
-/// Linking is refused because the plan allows fewer active birds (B-06).
-class LinkOverLimitException implements Exception {
-  /// Creates the exception.
-  const LinkOverLimitException(this.activeBirds, this.limit);
-
-  /// Active birds in the local Bestand.
-  final int activeBirds;
-
-  /// What the plan allows.
-  final int limit;
-}
-
 /// What merging this device's records into the account's Bestand would do.
 typedef MergePreview = ({
   MergeCounts counts,
@@ -136,10 +124,6 @@ class SyncLinker {
   }) async {
     final plan = await this.plan();
     if (plan is! LinkUpload) throw StateError('The account has a Bestand');
-    final limit = plan.birdLimit;
-    if (limit != null && plan.activeBirds > limit) {
-      throw LinkOverLimitException(plan.activeBirds, limit);
-    }
     if (plan.records > 0) await backup?.call();
     // Into the account's empty Bestand if it has one, and with every record
     // that still lacks a Bestand.
@@ -235,10 +219,6 @@ class SyncLinker {
         birdLimit: bestand.maxActiveBirds,
       );
       if (identical(commit, _noCommit)) throw _Preview(preview);
-      final limit = preview.birdLimit;
-      if (limit != null && preview.activeBirds > limit) {
-        throw LinkOverLimitException(preview.activeBirds, limit);
-      }
       await commit(engine);
     });
   }

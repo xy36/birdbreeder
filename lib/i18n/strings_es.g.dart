@@ -5763,8 +5763,6 @@ class _TranslationsAccountOnlineSyncEs extends TranslationsAccountOnlineSyncDe {
   @override
   String get turn_on => 'Activar';
   @override
-  String get paused => 'En pausa: demasiadas aves activas para tu plan';
-  @override
   String get outdated => 'Esta versión de la app ya no es compatible. Actualiza la app; tus cambios se conservan.';
   @override
   String get outdated_web => 'Se necesita una versión nueva: vuelve a cargar la página. Tus cambios se conservan.';
@@ -5809,7 +5807,7 @@ class _TranslationsAccountOnlineLinkEs extends TranslationsAccountOnlineLinkDe {
   String get confirm_adopt => 'Cargar colección';
   @override
   String over_limit({required Object Birds, required Object Limit}) =>
-      'Tu colección tiene ${Birds} aves activas; la cuenta gratuita permite ${Limit}. Para sincronizar necesitas una suscripción. Las suscripciones llegarán en una de las próximas actualizaciones.';
+      'Tu colección tiene ${Birds} aves activas; tu plan incluye ${Limit}. Todo se sincroniza y se puede editar; para añadir nuevas aves activas necesitas un plan mayor.';
   @override
   String uploading({required Object Sent, required Object Total}) => 'Subiendo … ${Sent} de ${Total}';
   @override
@@ -5870,12 +5868,12 @@ class _TranslationsAccountOnlinePlanEs extends TranslationsAccountOnlinePlanDe {
   @override
   String active_unlimited({required Object Count}) => '${Count} aves activas';
   @override
-  String over_limit({required Object Date}) =>
-      'Por encima del límite. La sincronización se pausa el ${Date} si tu plantel no vuelve al límite antes.';
-  @override
-  String get paused => 'Sincronización en pausa. Vende o elimina aves o cambia de plan. En este dispositivo sigues trabajando con normalidad.';
+  String get limit_reached =>
+      'Límite alcanzado: podrás añadir nuevas aves activas con un plan mayor o después de vender o eliminar aves. Todo lo demás funciona como siempre.';
   @override
   late final _TranslationsAccountOnlinePlanNamesEs names = _TranslationsAccountOnlinePlanNamesEs._(_root);
+  @override
+  String bird_blocked({required Object Limit}) => 'Tu plan permite ${Limit} aves activas. Vende o elimina aves o cambia de plan para añadir nuevas.';
 }
 
 // Path: account.online.duplicates

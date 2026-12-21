@@ -53,7 +53,6 @@ extension LinkSyncStatePatterns on LinkSyncState {
     TResult Function(LinkSyncLoading value)? loading,
     TResult Function(LinkSyncReady value)? ready,
     TResult Function(LinkSyncMergePreview value)? mergePreview,
-    TResult Function(LinkSyncOverLimit value)? overLimit,
     TResult Function(LinkSyncWorking value)? working,
     TResult Function(LinkSyncDone value)? done,
     TResult Function(LinkSyncFailed value)? failed,
@@ -67,8 +66,6 @@ extension LinkSyncStatePatterns on LinkSyncState {
         return ready(_that);
       case LinkSyncMergePreview() when mergePreview != null:
         return mergePreview(_that);
-      case LinkSyncOverLimit() when overLimit != null:
-        return overLimit(_that);
       case LinkSyncWorking() when working != null:
         return working(_that);
       case LinkSyncDone() when done != null:
@@ -98,7 +95,6 @@ extension LinkSyncStatePatterns on LinkSyncState {
     required TResult Function(LinkSyncLoading value) loading,
     required TResult Function(LinkSyncReady value) ready,
     required TResult Function(LinkSyncMergePreview value) mergePreview,
-    required TResult Function(LinkSyncOverLimit value) overLimit,
     required TResult Function(LinkSyncWorking value) working,
     required TResult Function(LinkSyncDone value) done,
     required TResult Function(LinkSyncFailed value) failed,
@@ -111,8 +107,6 @@ extension LinkSyncStatePatterns on LinkSyncState {
         return ready(_that);
       case LinkSyncMergePreview():
         return mergePreview(_that);
-      case LinkSyncOverLimit():
-        return overLimit(_that);
       case LinkSyncWorking():
         return working(_that);
       case LinkSyncDone():
@@ -139,7 +133,6 @@ extension LinkSyncStatePatterns on LinkSyncState {
     TResult? Function(LinkSyncLoading value)? loading,
     TResult? Function(LinkSyncReady value)? ready,
     TResult? Function(LinkSyncMergePreview value)? mergePreview,
-    TResult? Function(LinkSyncOverLimit value)? overLimit,
     TResult? Function(LinkSyncWorking value)? working,
     TResult? Function(LinkSyncDone value)? done,
     TResult? Function(LinkSyncFailed value)? failed,
@@ -152,8 +145,6 @@ extension LinkSyncStatePatterns on LinkSyncState {
         return ready(_that);
       case LinkSyncMergePreview() when mergePreview != null:
         return mergePreview(_that);
-      case LinkSyncOverLimit() when overLimit != null:
-        return overLimit(_that);
       case LinkSyncWorking() when working != null:
         return working(_that);
       case LinkSyncDone() when done != null:
@@ -182,7 +173,6 @@ extension LinkSyncStatePatterns on LinkSyncState {
     TResult Function()? loading,
     TResult Function(LinkPlan plan)? ready,
     TResult Function(MergePreview preview)? mergePreview,
-    TResult Function(int activeBirds, int limit)? overLimit,
     TResult Function(bool adopting, bool merging, int sent, int total)? working,
     TResult Function(bool pending)? done,
     TResult Function()? failed,
@@ -196,8 +186,6 @@ extension LinkSyncStatePatterns on LinkSyncState {
         return ready(_that.plan);
       case LinkSyncMergePreview() when mergePreview != null:
         return mergePreview(_that.preview);
-      case LinkSyncOverLimit() when overLimit != null:
-        return overLimit(_that.activeBirds, _that.limit);
       case LinkSyncWorking() when working != null:
         return working(_that.adopting, _that.merging, _that.sent, _that.total);
       case LinkSyncDone() when done != null:
@@ -227,7 +215,6 @@ extension LinkSyncStatePatterns on LinkSyncState {
     required TResult Function() loading,
     required TResult Function(LinkPlan plan) ready,
     required TResult Function(MergePreview preview) mergePreview,
-    required TResult Function(int activeBirds, int limit) overLimit,
     required TResult Function(bool adopting, bool merging, int sent, int total)
         working,
     required TResult Function(bool pending) done,
@@ -241,8 +228,6 @@ extension LinkSyncStatePatterns on LinkSyncState {
         return ready(_that.plan);
       case LinkSyncMergePreview():
         return mergePreview(_that.preview);
-      case LinkSyncOverLimit():
-        return overLimit(_that.activeBirds, _that.limit);
       case LinkSyncWorking():
         return working(_that.adopting, _that.merging, _that.sent, _that.total);
       case LinkSyncDone():
@@ -269,7 +254,6 @@ extension LinkSyncStatePatterns on LinkSyncState {
     TResult? Function()? loading,
     TResult? Function(LinkPlan plan)? ready,
     TResult? Function(MergePreview preview)? mergePreview,
-    TResult? Function(int activeBirds, int limit)? overLimit,
     TResult? Function(bool adopting, bool merging, int sent, int total)?
         working,
     TResult? Function(bool pending)? done,
@@ -283,8 +267,6 @@ extension LinkSyncStatePatterns on LinkSyncState {
         return ready(_that.plan);
       case LinkSyncMergePreview() when mergePreview != null:
         return mergePreview(_that.preview);
-      case LinkSyncOverLimit() when overLimit != null:
-        return overLimit(_that.activeBirds, _that.limit);
       case LinkSyncWorking() when working != null:
         return working(_that.adopting, _that.merging, _that.sent, _that.total);
       case LinkSyncDone() when done != null:
@@ -454,78 +436,6 @@ class _$LinkSyncMergePreviewCopyWithImpl<$Res>
           ? _self.preview
           : preview // ignore: cast_nullable_to_non_nullable
               as MergePreview,
-    ));
-  }
-}
-
-/// @nodoc
-
-class LinkSyncOverLimit implements LinkSyncState {
-  const LinkSyncOverLimit({required this.activeBirds, required this.limit});
-
-  final int activeBirds;
-  final int limit;
-
-  /// Create a copy of LinkSyncState
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $LinkSyncOverLimitCopyWith<LinkSyncOverLimit> get copyWith =>
-      _$LinkSyncOverLimitCopyWithImpl<LinkSyncOverLimit>(this, _$identity);
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is LinkSyncOverLimit &&
-            (identical(other.activeBirds, activeBirds) ||
-                other.activeBirds == activeBirds) &&
-            (identical(other.limit, limit) || other.limit == limit));
-  }
-
-  @override
-  int get hashCode => Object.hash(runtimeType, activeBirds, limit);
-
-  @override
-  String toString() {
-    return 'LinkSyncState.overLimit(activeBirds: $activeBirds, limit: $limit)';
-  }
-}
-
-/// @nodoc
-abstract mixin class $LinkSyncOverLimitCopyWith<$Res>
-    implements $LinkSyncStateCopyWith<$Res> {
-  factory $LinkSyncOverLimitCopyWith(
-          LinkSyncOverLimit value, $Res Function(LinkSyncOverLimit) _then) =
-      _$LinkSyncOverLimitCopyWithImpl;
-  @useResult
-  $Res call({int activeBirds, int limit});
-}
-
-/// @nodoc
-class _$LinkSyncOverLimitCopyWithImpl<$Res>
-    implements $LinkSyncOverLimitCopyWith<$Res> {
-  _$LinkSyncOverLimitCopyWithImpl(this._self, this._then);
-
-  final LinkSyncOverLimit _self;
-  final $Res Function(LinkSyncOverLimit) _then;
-
-  /// Create a copy of LinkSyncState
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? activeBirds = null,
-    Object? limit = null,
-  }) {
-    return _then(LinkSyncOverLimit(
-      activeBirds: null == activeBirds
-          ? _self.activeBirds
-          : activeBirds // ignore: cast_nullable_to_non_nullable
-              as int,
-      limit: null == limit
-          ? _self.limit
-          : limit // ignore: cast_nullable_to_non_nullable
-              as int,
     ));
   }
 }

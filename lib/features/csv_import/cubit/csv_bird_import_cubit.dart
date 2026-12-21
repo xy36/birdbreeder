@@ -439,13 +439,16 @@ class CsvBirdImportCubit extends Cubit<CsvBirdImportState> {
       notes: row.notes,
     );
 
-    final createdBird = await birdBreederCubit.addBird(bird);
+    final hasRoom = birdBreederCubit.hasRoomFor(bird);
+    final createdBird = hasRoom ? await birdBreederCubit.addBird(bird) : null;
 
     if (createdBird == null) {
       return CsvImportResult(
         rowIndex: row.rowIndex,
         ringNumber: row.ringNumber ?? '',
-        errorMessage: t.csv_import.errors.could_not_create_bird,
+        errorMessage: hasRoom
+            ? t.csv_import.errors.could_not_create_bird
+            : t.account.online.plan.limit_reached,
         speciesCreated: speciesCreated,
         colorCreated: colorCreated,
         cageCreated: cageCreated,

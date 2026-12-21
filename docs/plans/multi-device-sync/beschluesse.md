@@ -169,6 +169,16 @@ auf Kontakte; „eigener Vogel“ heißt: Besitzer ist dieser Kontakt.
 | B-94 | Speicher für den Backup-Export | Der nächtliche verschlüsselte Export (B-57) liegt im Hetzner Object Storage (S3, Deutschland, fester Monatspreis von ca. 6 € inkl. 1 TB). Der Workflow ist anbieterneutral: Endpunkt, Region, Bucket und Schlüssel stehen in den GitHub-Einstellungen, ein Wechsel braucht keinen Umbau. Verschlüsselt wird mit einem Post-Quantum-age-Schlüssel, darum installiert der Workflow age 1.3. | beschlossen | 21.12.2026 |
 | B-95 | Dateien im Backup-Export | Die Datenbank wird jede Nacht vollständig gesichert (30 Stände), jede Datei aus dem Supabase-Speicher nur einmal, einzeln verschlüsselt. Neue Dateien kommen dazu; auf dem Server gelöschte bleiben, bis der letzte Stand wegfällt, der sie enthält. Grund: Alle Fotos jede Nacht zu laden, würde den Traffic von Supabase aufbrauchen. Fotos bleiben in Supabase Storage (B-66). | beschlossen | 21.12.2026 |
 
+## Konto für alle (Stand 21.12.2026)
+
+| Nr. | Thema | Entscheidung | Status | Datum |
+|---|---|---|---|---|
+| B-96 | Konto ist Pflicht | Es gibt keine reine Lokal-Nutzung mehr: Wer die App nutzt, meldet sich an, und der Bestand synchronisiert automatisch. Das Gratis-Konto bleibt. Der Sync pausiert nie wegen des Limits; ein voller Tarif verhindert nur, neue aktive Vögel **anzulegen** (auch über Import und Vogelpass-Datei). Alles Vorhandene bleibt sichtbar und bearbeitbar, auch nach dem Ende eines Abos. Offline arbeiten geht weiter, Internet braucht nur die erste Anmeldung. Ersetzt B-01, B-06, B-08 und die Wege „Lokal starten“ in B-26; in B-13 ist der Sync nicht mehr optional, die lokale Datenbank bleibt aber die Quelle. | beschlossen | 21.12.2026 |
+| B-96a | Angenommene Übergaben über dem Limit | Eine Übergabe per Link oder Kontakt kommt auch bei vollem Tarif im Bestand an, damit kein schon abgegebener Vogel verloren geht. | vorgeschlagen | 21.12.2026 |
+| B-97 | Nach dem Ende eines Abos | Das Konto fällt auf Gratis zurück, der Server-Bestand bleibt ohne Frist erhalten. Die Löschung nach 12 Monaten entfällt, weil es keinen eigenen lokalen Bestand mehr gibt, der sie auffangen würde. Ersetzt B-05. | vorgeschlagen | 21.12.2026 |
+| B-98 | Abmelden mit Konto-Pflicht | Beim Abmelden synchronisiert die App ein letztes Mal, dann verlassen die Daten das Gerät. Ersetzt B-18. | beschlossen | 21.12.2026 |
+| B-99 | Übergang für bestehende Nutzer | Beim Update auf demselben Gerät bleiben alle Daten; der Nutzer legt ein Konto an, die App lädt alles hoch. Auf einem neuen Gerät: anmelden, dann Backup wiederherstellen. Nach dem Update geht es 30 Tage ohne Konto weiter, danach ohne Konto nur noch Ansehen und Exportieren. Der Nutzer von v1.13.0 (B-19a) wird bei mehr als 10 Vögeln dauerhaft freigeschaltet (`grant_plan`). | beschlossen | 21.12.2026 |
+
 ## Offene Punkte mit Frist
 
 | Punkt | Frist |

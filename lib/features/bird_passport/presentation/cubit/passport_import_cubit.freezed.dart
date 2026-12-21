@@ -477,6 +477,7 @@ extension PassportImportEventPatterns on PassportImportEvent {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(PassportImported value)? imported,
     TResult Function(PassportImportFailed value)? failed,
+    TResult Function(PassportImportLimitReached value)? limitReached,
     required TResult orElse(),
   }) {
     final _that = this;
@@ -485,6 +486,8 @@ extension PassportImportEventPatterns on PassportImportEvent {
         return imported(_that);
       case PassportImportFailed() when failed != null:
         return failed(_that);
+      case PassportImportLimitReached() when limitReached != null:
+        return limitReached(_that);
       case _:
         return orElse();
     }
@@ -507,6 +510,7 @@ extension PassportImportEventPatterns on PassportImportEvent {
   TResult map<TResult extends Object?>({
     required TResult Function(PassportImported value) imported,
     required TResult Function(PassportImportFailed value) failed,
+    required TResult Function(PassportImportLimitReached value) limitReached,
   }) {
     final _that = this;
     switch (_that) {
@@ -514,6 +518,8 @@ extension PassportImportEventPatterns on PassportImportEvent {
         return imported(_that);
       case PassportImportFailed():
         return failed(_that);
+      case PassportImportLimitReached():
+        return limitReached(_that);
     }
   }
 
@@ -533,6 +539,7 @@ extension PassportImportEventPatterns on PassportImportEvent {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(PassportImported value)? imported,
     TResult? Function(PassportImportFailed value)? failed,
+    TResult? Function(PassportImportLimitReached value)? limitReached,
   }) {
     final _that = this;
     switch (_that) {
@@ -540,6 +547,8 @@ extension PassportImportEventPatterns on PassportImportEvent {
         return imported(_that);
       case PassportImportFailed() when failed != null:
         return failed(_that);
+      case PassportImportLimitReached() when limitReached != null:
+        return limitReached(_that);
       case _:
         return null;
     }
@@ -561,6 +570,7 @@ extension PassportImportEventPatterns on PassportImportEvent {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(Bird bird)? imported,
     TResult Function()? failed,
+    TResult Function()? limitReached,
     required TResult orElse(),
   }) {
     final _that = this;
@@ -569,6 +579,8 @@ extension PassportImportEventPatterns on PassportImportEvent {
         return imported(_that.bird);
       case PassportImportFailed() when failed != null:
         return failed();
+      case PassportImportLimitReached() when limitReached != null:
+        return limitReached();
       case _:
         return orElse();
     }
@@ -591,6 +603,7 @@ extension PassportImportEventPatterns on PassportImportEvent {
   TResult when<TResult extends Object?>({
     required TResult Function(Bird bird) imported,
     required TResult Function() failed,
+    required TResult Function() limitReached,
   }) {
     final _that = this;
     switch (_that) {
@@ -598,6 +611,8 @@ extension PassportImportEventPatterns on PassportImportEvent {
         return imported(_that.bird);
       case PassportImportFailed():
         return failed();
+      case PassportImportLimitReached():
+        return limitReached();
     }
   }
 
@@ -617,6 +632,7 @@ extension PassportImportEventPatterns on PassportImportEvent {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(Bird bird)? imported,
     TResult? Function()? failed,
+    TResult? Function()? limitReached,
   }) {
     final _that = this;
     switch (_that) {
@@ -624,6 +640,8 @@ extension PassportImportEventPatterns on PassportImportEvent {
         return imported(_that.bird);
       case PassportImportFailed() when failed != null:
         return failed();
+      case PassportImportLimitReached() when limitReached != null:
+        return limitReached();
       case _:
         return null;
     }
@@ -723,6 +741,27 @@ class PassportImportFailed implements PassportImportEvent {
   @override
   String toString() {
     return 'PassportImportEvent.failed()';
+  }
+}
+
+/// @nodoc
+
+class PassportImportLimitReached implements PassportImportEvent {
+  const PassportImportLimitReached();
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is PassportImportLimitReached);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  String toString() {
+    return 'PassportImportEvent.limitReached()';
   }
 }
 

@@ -5764,8 +5764,6 @@ class _TranslationsAccountOnlineSyncIt extends TranslationsAccountOnlineSyncDe {
   @override
   String get turn_on => 'Attiva';
   @override
-  String get paused => 'In pausa: troppi uccelli attivi per il tuo piano';
-  @override
   String get outdated => 'Questa versione dell\'app non è più supportata. Aggiorna l\'app; le tue modifiche restano salvate.';
   @override
   String get outdated_web => 'Serve una nuova versione: ricarica la pagina. Le tue modifiche restano salvate.';
@@ -5810,7 +5808,7 @@ class _TranslationsAccountOnlineLinkIt extends TranslationsAccountOnlineLinkDe {
   String get confirm_adopt => 'Carica allevamento';
   @override
   String over_limit({required Object Birds, required Object Limit}) =>
-      'Il tuo allevamento ha ${Birds} uccelli attivi; l\'account gratuito ne consente ${Limit}. Per sincronizzare serve un abbonamento. Gli abbonamenti arriveranno con uno dei prossimi aggiornamenti.';
+      'Il tuo allevamento ha ${Birds} uccelli attivi; il tuo piano ne include ${Limit}. Tutto viene sincronizzato e resta modificabile; per aggiungere nuovi uccelli attivi serve un piano superiore.';
   @override
   String uploading({required Object Sent, required Object Total}) => 'Caricamento … ${Sent} di ${Total}';
   @override
@@ -5871,12 +5869,13 @@ class _TranslationsAccountOnlinePlanIt extends TranslationsAccountOnlinePlanDe {
   @override
   String active_unlimited({required Object Count}) => '${Count} uccelli attivi';
   @override
-  String over_limit({required Object Date}) =>
-      'Oltre il limite. La sincronizzazione si interrompe il ${Date} se l’allevamento non rientra nel limite entro allora.';
-  @override
-  String get paused => 'Sincronizzazione in pausa. Vendi o rimuovi uccelli o cambia piano. Su questo dispositivo continui a lavorare normalmente.';
+  String get limit_reached =>
+      'Limite raggiunto: potrai aggiungere nuovi uccelli attivi con un piano superiore o dopo aver venduto o rimosso degli uccelli. Tutto il resto funziona come sempre.';
   @override
   late final _TranslationsAccountOnlinePlanNamesIt names = _TranslationsAccountOnlinePlanNamesIt._(_root);
+  @override
+  String bird_blocked({required Object Limit}) =>
+      'Il tuo piano consente ${Limit} uccelli attivi. Vendi o rimuovi uccelli o cambia piano per aggiungerne di nuovi.';
 }
 
 // Path: account.online.duplicates

@@ -255,7 +255,6 @@
                 "sign_in_required": "Please sign in again",
                 "sync_now": "Sync now",
                 "turn_on": "Turn on",
-                "paused": "Paused: too many active birds for your plan",
                 "outdated": "This app version is no longer supported. Please update the app; your changes are kept.",
                 "outdated_web": "A new version is required: please reload the page. Your changes are kept.",
                 "update": "Update",
@@ -272,7 +271,7 @@
                 "no_backup_warning": "There is no backup in the browser. The data in this browser will be lost.",
                 "confirm_upload": "Upload and turn on",
                 "confirm_adopt": "Load stock",
-                "over_limit": "Your stock has {{birds}} active birds; the free account allows {{limit}}. Sync needs a subscription. Subscriptions are coming in one of the next updates.",
+                "over_limit": "Your stock has {{birds}} active birds; your plan includes {{limit}}. Everything syncs and stays editable; adding new active birds needs a bigger plan.",
                 "uploading": "Uploading … {{sent}} of {{total}}",
                 "adopting": "Loading stock …",
                 "done": "Sync is on.",
@@ -302,15 +301,15 @@
                 "title": "Plan: {{plan}}",
                 "active_of": "{{count}} of {{max}} active birds",
                 "active_unlimited": "{{count}} active birds",
-                "over_limit": "Over the limit. Sync pauses on {{date}} unless your stock is back within the limit by then.",
-                "paused": "Sync paused. Sell or remove birds or change your plan. You keep working on this device as usual.",
+                "limit_reached": "Limit reached: you can add new active birds again with a bigger plan, or after selling or removing birds. Everything else works as usual.",
                 "names": {
                     "free": "Free",
                     "s": "Plan S",
                     "m": "Plan M",
                     "l": "Plan L",
                     "internal": "Internal"
-                }
+                },
+                "bird_blocked": "Your plan allows {{limit}} active birds. Sell or remove birds or change your plan to add new ones."
             },
             "duplicates": {
                 "title": "Possible duplicates",

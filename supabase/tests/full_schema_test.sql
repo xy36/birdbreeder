@@ -2,7 +2,7 @@
 -- usage, the grace period over the bird limit, rate limits and access.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(22);
+select plan(20);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'a@test.local'),
@@ -104,23 +104,11 @@ select public.sync_push(jsonb_build_array(
 select is(
   (public.get_my_workspace()->'usage'->>'active_birds')::int, 10,
   'sold, dead, external, trashed and foreign birds do not count');
-select is(
-  public.get_my_workspace()->>'over_limit_since', null,
-  'ten active birds stay within the free plan');
-
 select public.sync_push(jsonb_build_array(
   pg_temp.change('birds', 'own11', '{"owner": "me"}')));
-select isnt(
-  public.get_my_workspace()->>'over_limit_since', null,
-  'the eleventh bird starts the grace period');
-
-select public.sync_push(jsonb_build_array(jsonb_build_object(
-  'table', 'birds', 'workspace_id', '22222222-2222-2222-2222-222222222222',
-  'id', 'own11', 'fields', '{"sale_status": "sold"}'::jsonb,
-  'ts', '{"sale_status": "000000000000002:00000:a"}'::jsonb)));
 select is(
-  public.get_my_workspace()->>'over_limit_since', null,
-  'selling a bird ends the grace period');
+  (public.get_my_workspace()->'usage'->>'active_birds')::int, 11,
+  'a Bestand over the free limit still syncs (B-96)');
 
 select public.sync_push(jsonb_build_array(
   pg_temp.change('bird_images', 'i1', '{"bird": "own1", "hash": "x"}'),

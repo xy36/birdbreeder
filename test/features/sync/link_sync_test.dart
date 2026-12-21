@@ -46,17 +46,36 @@ void main() {
       await sync.close();
     });
 
-    test('stops at the bird limit before anything changes', () async {
+    test('a Bestand over the bird limit is uploaded all the same', () async {
       account.limit = 1;
       final sync = cubit();
       await sync.load();
+      await sync.confirm();
+
+      expect(sync.state, const LinkSyncState.done());
+      await sync.close();
+    });
+
+    testWidgets('says what being over the bird limit means', (tester) async {
+      account.limit = 1;
+      final sync = cubit();
+      addTearDown(sync.close);
+      await tester.runAsync(sync.load);
+      await tester.pumpWidget(
+        TranslationProvider(
+          child: MaterialApp(
+            home: BlocProvider.value(
+              value: sync,
+              child: const SyncLinkView(hasBackup: true),
+            ),
+          ),
+        ),
+      );
 
       expect(
-        sync.state,
-        const LinkSyncState.overLimit(activeBirds: 2, limit: 1),
+        find.text(t.account.online.link.over_limit(Birds: 2, Limit: 1)),
+        findsOneWidget,
       );
-      expect(account.bestand, isNull);
-      await sync.close();
     });
 
     test('a lost connection after queueing leaves the rest to the sync',
@@ -169,18 +188,6 @@ void main() {
       expect(sync.state, const LinkSyncState.done());
       expect(await tablet.ids('birds'), ['anna-0', 'anna-1', 'tablet-2']);
       expect(started, 1);
-      await sync.close();
-    });
-
-    test('the preview stops at the bird limit', () async {
-      account.limit = 2;
-      final sync = tabletCubit();
-      await sync.previewMerge();
-
-      expect(
-        sync.state,
-        const LinkSyncState.overLimit(activeBirds: 3, limit: 2),
-      );
       await sync.close();
     });
 

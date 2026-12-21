@@ -1,14 +1,14 @@
+import 'package:birdbreeder/services/sync/bird_limit.dart';
 import 'package:birdbreeder/services/sync/plan_usage.dart';
+import 'package:birdbreeder/services/sync/sync_link.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   test('reads the answer of get_my_workspace', () {
     final usage = PlanUsage.fromWorkspace({
       'id': 'w1',
       'plan': 'free',
-      'sync_paused': false,
-      'over_limit_since': '2026-12-01T10:00:00+00:00',
-      'grace_ends_at': '2026-12-15T10:00:00+00:00',
       'limits': {'max_active_birds': 10, 'max_images_per_bird': 1},
       'usage': {'active_birds': 11, 'max_images_on_a_bird': 1},
     });
@@ -16,9 +16,7 @@ void main() {
     expect(usage.plan, 'free');
     expect(usage.activeBirds, 11);
     expect(usage.maxActiveBirds, 10);
-    expect(usage.graceEndsAt, DateTime.utc(2026, 12, 15, 10));
-    expect(usage.overLimit, isTrue);
-    expect(usage.paused, isFalse);
+    expect(usage.limitReached, isTrue);
   });
 
   test('an unlimited plan is never over its limit', () {
@@ -29,7 +27,7 @@ void main() {
     });
 
     expect(usage.maxActiveBirds, isNull);
-    expect(usage.overLimit, isFalse);
+    expect(usage.limitReached, isFalse);
   });
 
   test('a failed refresh keeps the last usage', () async {
@@ -45,5 +43,32 @@ void main() {
     await cubit.refresh();
 
     expect(cubit.state?.activeBirds, 3);
+  });
+
+  test('the bird limit stays known offline while linked', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final link = SyncLink(prefs);
+    final limit = BirdLimit(prefs, link);
+    await link.setLinkedUser('u1');
+    expect(limit.max, isNull);
+
+    int? max = 10;
+    final cubit = PlanUsageCubit(
+      () async => PlanUsage(plan: 'x', activeBirds: 3, maxActiveBirds: max),
+      limit: limit,
+    );
+    addTearDown(cubit.close);
+    await cubit.refresh();
+    expect(BirdLimit(prefs, link).max, 10);
+    expect(BirdLimit(prefs, link, sharedBestand: 's1').max, isNull);
+
+    await link.setLinkedUser(null);
+    expect(limit.max, isNull);
+
+    await link.setLinkedUser('u1');
+    max = null;
+    await cubit.refresh();
+    expect(limit.max, isNull);
   });
 }

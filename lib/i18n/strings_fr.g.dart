@@ -5771,8 +5771,6 @@ class _TranslationsAccountOnlineSyncFr extends TranslationsAccountOnlineSyncDe {
   @override
   String get turn_on => 'Activer';
   @override
-  String get paused => 'En pause : trop d’oiseaux actifs pour votre formule';
-  @override
   String get outdated => 'Cette version de l\'app n\'est plus prise en charge. Mets l\'app à jour ; tes modifications sont conservées.';
   @override
   String get outdated_web => 'Une nouvelle version est nécessaire : recharge la page. Tes modifications sont conservées.';
@@ -5817,7 +5815,7 @@ class _TranslationsAccountOnlineLinkFr extends TranslationsAccountOnlineLinkDe {
   String get confirm_adopt => 'Charger l\'élevage';
   @override
   String over_limit({required Object Birds, required Object Limit}) =>
-      'Votre élevage compte ${Birds} oiseaux actifs ; le compte gratuit en autorise ${Limit}. La synchronisation nécessite un abonnement. Les abonnements arrivent dans une prochaine mise à jour.';
+      'Votre élevage compte ${Birds} oiseaux actifs ; votre formule en inclut ${Limit}. Tout est synchronisé et reste modifiable ; pour ajouter de nouveaux oiseaux actifs, il faut une formule supérieure.';
   @override
   String uploading({required Object Sent, required Object Total}) => 'Envoi … ${Sent} sur ${Total}';
   @override
@@ -5878,13 +5876,13 @@ class _TranslationsAccountOnlinePlanFr extends TranslationsAccountOnlinePlanDe {
   @override
   String active_unlimited({required Object Count}) => '${Count} oiseaux actifs';
   @override
-  String over_limit({required Object Date}) =>
-      'Au-delà de la limite. La synchronisation sera suspendue le ${Date} si votre élevage n’est pas revenu dans la limite d’ici là.';
-  @override
-  String get paused =>
-      'Synchronisation suspendue. Vendez ou retirez des oiseaux ou changez de formule. Sur cet appareil, vous continuez à travailler normalement.';
+  String get limit_reached =>
+      'Limite atteinte : vous pourrez ajouter de nouveaux oiseaux actifs avec une formule supérieure, ou après avoir vendu ou retiré des oiseaux. Tout le reste fonctionne comme d’habitude.';
   @override
   late final _TranslationsAccountOnlinePlanNamesFr names = _TranslationsAccountOnlinePlanNamesFr._(_root);
+  @override
+  String bird_blocked({required Object Limit}) =>
+      'Votre formule autorise ${Limit} oiseaux actifs. Vendez ou retirez des oiseaux ou changez de formule pour en ajouter.';
 }
 
 // Path: account.online.duplicates

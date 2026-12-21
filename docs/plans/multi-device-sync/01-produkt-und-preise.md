@@ -30,25 +30,16 @@ Euro-Preis abgeleitet und gerundet.
   verkauft/abgegeben sind. Externe Ahnen zählen nicht.
   Verstorbene und abgegebene Vögel werden trotzdem synchronisiert, damit
   Ahnentafeln, Statistiken und Finanzen vollständig bleiben (B-09b).
-- **Über dem Limit (B-06, B-08):**
-  - Gratis-Konto mit mehr als 10 aktiven Vögeln: Der Sync startet gar nicht
-    erst. Die App zeigt einen Hinweis auf das Abo.
-  - Abo, Limit überschritten: Zuerst ein Hinweis. 14 Tage lang synchronisiert
-    die App weiter (Kulanz), danach pausiert der Sync. Lokal geht alles weiter.
-    Sobald man wieder unter dem Limit liegt oder upgradet, läuft der Sync sofort
-    weiter.
+- **Am Limit (B-96):** Der Sync läuft immer. Ist der Tarif voll, lassen sich
+  nur keine neuen aktiven Vögel anlegen; alles Vorhandene bleibt bearbeitbar.
+  Ein verkaufter oder verstorbener Vogel macht sofort Platz.
 - **Bilder über dem Limit (B-23):** Werden nicht hochgeladen und bleiben lokal,
   gekennzeichnet mit „nur auf diesem Gerät“. Welche Bilder synchronisiert
   werden, bestimmt die Reihenfolge (`position`): die ersten N.
-- **Kündigung (B-05):** Läuft bis zum Ende des bezahlten Zeitraums.
-  - Danach gilt das Gratis-Konto. Liegt der Bestand über 10 aktiven Vögeln,
-    pausiert der Sync.
-  - Der Server-Bestand bleibt 12 Monate erhalten. Erinnerungsmails gehen 30 und
-    7 Tage vor dem Löschen raus.
-  - Lokale Daten bleiben auf jedem Gerät.
-  - Im Web ist ein pausierter Bestand nur lesbar, weil es dort keine lokale
-    Nutzung gibt.
-- **Downgrade (z. B. M → S):** Wie „über dem Limit“. Bilder über dem neuen
+- **Kündigung (B-97):** Läuft bis zum Ende des bezahlten Zeitraums.
+  - Danach gilt das Gratis-Konto mit seinem Limit für neue Vögel (B-96).
+  - Der Server-Bestand bleibt ohne Frist erhalten (B-97).
+- **Downgrade (z. B. M → S):** Wie „am Limit“. Bilder über dem neuen
   Limit bleiben auf dem Server, werden aber nicht mehr geändert. Neue Bilder
   über dem Limit werden nicht hochgeladen.
 

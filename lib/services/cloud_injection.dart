@@ -14,6 +14,7 @@ import 'package:birdbreeder/services/database/app_database.dart'
 import 'package:birdbreeder/services/images/device_local_images.dart';
 import 'package:birdbreeder/services/server/client_version.dart';
 import 'package:birdbreeder/services/server/server_config.dart';
+import 'package:birdbreeder/services/sync/bird_limit.dart';
 import 'package:birdbreeder/services/sync/image_sync.dart';
 import 'package:birdbreeder/services/sync/image_sync_hub.dart';
 import 'package:birdbreeder/services/sync/plan_usage.dart';
@@ -99,6 +100,13 @@ Future<void> registerCloud(
           sharedBestand: locator<ActiveBestand>().sharedId,
         ),
       )
+      ..registerSingleton(
+        BirdLimit(
+          locator<SharedPreferences>(),
+          locator<SyncLink>(),
+          sharedBestand: locator<ActiveBestand>().sharedId,
+        ),
+      )
       ..registerSingleton(ImageSyncHub())
       ..registerSingleton(
         SyncCleanup(
@@ -125,6 +133,7 @@ Future<void> registerCloud(
             // Records first: a merged or trashed bird changes which photos
             // the photo sync moves.
             await locator<SyncCleanup>().run();
+            await locator<PlanUsageCubit>().refresh();
             await _syncPhotos(locator, client, engine);
           },
           reload: (userId) => locator<SyncLinker>().reload(userId),
@@ -136,6 +145,7 @@ Future<void> registerCloud(
       ..registerSingleton(
         PlanUsageCubit(
           () => _planUsage(client, locator<ActiveBestand>().sharedId),
+          limit: locator<BirdLimit>(),
         ),
         dispose: (usage) => usage.close(),
       );

@@ -255,7 +255,6 @@
                 "sign_in_required": "Bitte melde dich erneut an",
                 "sync_now": "Jetzt synchronisieren",
                 "turn_on": "Einschalten",
-                "paused": "Pausiert: zu viele aktive Vögel für deinen Tarif",
                 "outdated": "Diese App-Version wird nicht mehr unterstützt. Bitte aktualisiere die App, deine Änderungen bleiben gespeichert.",
                 "outdated_web": "Neue Version nötig: Bitte lade die Seite neu. Deine Änderungen bleiben gespeichert.",
                 "update": "Aktualisieren",
@@ -272,7 +271,7 @@
                 "no_backup_warning": "Im Browser gibt es kein Backup. Die Daten in diesem Browser gehen dabei verloren.",
                 "confirm_upload": "Hochladen und einschalten",
                 "confirm_adopt": "Bestand übernehmen",
-                "over_limit": "Dein Bestand hat {{birds}} aktive Vögel, das kostenlose Konto erlaubt {{limit}}. Für den Sync brauchst du ein Abo. Abos kommen mit einem der nächsten Updates.",
+                "over_limit": "Dein Bestand hat {{birds}} aktive Vögel, dein Tarif enthält {{limit}}. Alles wird synchronisiert und bleibt bearbeitbar; neue aktive Vögel kannst du erst mit einem größeren Tarif anlegen.",
                 "uploading": "Wird hochgeladen … {{sent}} von {{total}}",
                 "adopting": "Bestand wird geladen …",
                 "done": "Der Sync ist eingeschaltet.",
@@ -302,15 +301,15 @@
                 "title": "Tarif: {{plan}}",
                 "active_of": "{{count}} von {{max}} aktiven Vögeln",
                 "active_unlimited": "{{count}} aktive Vögel",
-                "over_limit": "Über dem Limit. Der Sync pausiert am {{date}}, wenn der Bestand bis dahin nicht wieder ins Limit passt.",
-                "paused": "Sync pausiert. Verkaufe oder entferne Vögel oder wechsle den Tarif. Auf diesem Gerät arbeitest du normal weiter.",
+                "limit_reached": "Limit erreicht: Neue aktive Vögel kannst du erst wieder mit einem größeren Tarif anlegen, oder wenn du Vögel verkaufst oder entfernst. Alles andere bleibt wie gewohnt.",
                 "names": {
                     "free": "Gratis",
                     "s": "Abo S",
                     "m": "Abo M",
                     "l": "Abo L",
                     "internal": "Intern"
-                }
+                },
+                "bird_blocked": "Dein Tarif erlaubt {{limit}} aktive Vögel. Verkaufe oder entferne Vögel oder wechsle den Tarif, um neue anzulegen."
             },
             "duplicates": {
                 "title": "Mögliche Dubletten",

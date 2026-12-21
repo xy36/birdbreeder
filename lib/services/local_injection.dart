@@ -33,6 +33,7 @@ import 'package:birdbreeder/services/authentication/local_authentication_service
 import 'package:birdbreeder/services/database/app_database.dart' as local_db;
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/platform/database/database_connection.dart';
+import 'package:birdbreeder/services/sync/bird_limit.dart';
 import 'package:birdbreeder/services/sync/sync_tracker.dart';
 import 'package:birdbreeder/services/trash/trash_service.dart';
 import 'package:birdbreeder/services/workspace/active_bestand.dart';
@@ -226,6 +227,8 @@ void registerLocal() {
         s1<ICrudRepository<BirdImage>>(),
         s1<ICrudRepository<HealthRecord>>(),
         trash: s1<TrashService>(),
+        birdLimit: () =>
+            s1.isRegistered<BirdLimit>() ? s1<BirdLimit>().max : null,
       )..initialLoad(),
       // Ends the cubit's database watches when a restore resets the locator.
       dispose: (cubit) => cubit.close(),

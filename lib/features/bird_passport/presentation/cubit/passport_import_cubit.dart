@@ -24,6 +24,7 @@ class PassportImportCubit extends Cubit<PassportImportState>
     required this.resources,
     required this.ownContactId,
     required this.importer,
+    this.hasRoom,
   }) : super(const PassportImportState.idle());
 
   /// Lets the buyer choose a file.
@@ -34,6 +35,10 @@ class PassportImportCubit extends Cubit<PassportImportState>
 
   /// The buyer's own contact, who becomes the owner.
   final String? Function() ownContactId;
+
+  /// Whether the plan has room for one more own bird (B-96); it does by
+  /// default.
+  final bool Function()? hasRoom;
 
   /// Writes the import.
   final PassportImporter importer;
@@ -106,6 +111,10 @@ class PassportImportCubit extends Cubit<PassportImportState>
     final preview = state;
     if (preview is! PassportImportPreview || preview.importing) return;
     if (preview.plan.isAlreadyImported) return;
+    if (!(hasRoom?.call() ?? true)) {
+      emitPresentation(const PassportImportEvent.limitReached());
+      return;
+    }
     emit(preview.copyWith(importing: true));
     try {
       final bird = await importer.run(

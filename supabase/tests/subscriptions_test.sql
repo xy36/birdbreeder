@@ -70,10 +70,10 @@ select is(public.apply_subscription_event(
     pg_temp.event('e5', 'EXPIRATION', null)),
   'applied', 'an expiry is applied');
 select is(pg_temp.plan_of_a(), 'free', 'an expired subscription falls to free');
-select ok((select deletion_due_at > now() + interval '11 months'
+select ok((select deletion_due_at is null
     from public.workspaces
     where id = '44444444-4444-4444-4444-444444444444'),
-  'the Bestand is kept 12 months after the subscription ends (B-05)');
+  'the Bestand stays after the subscription ends (B-97)');
 
 select is(public.apply_subscription_event(
     pg_temp.event('e6', 'INITIAL_PURCHASE', 'sync_s', 30, '0 minutes',

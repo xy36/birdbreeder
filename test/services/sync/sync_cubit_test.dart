@@ -369,34 +369,6 @@ void main() {
     });
   });
 
-  test('a paused Bestand waits for a change instead of backing off', () {
-    run((async) {
-      server.failures.add(
-        const SyncTransportException(
-          'sync_push',
-          400,
-          '{"code":"P0001","message":"sync paused for w-u1"}',
-        ),
-      );
-      final sync = cubit()..start(followLifecycle: false);
-      async.flushMicrotasks();
-      expect(sync.state, const SyncState.paused());
-      final before = server.rounds;
-      final pushes = server.pushes;
-
-      async.elapse(const Duration(minutes: 1));
-      expect(server.rounds, before, reason: 'no backoff retries');
-
-      writeBird('sold');
-      async
-        ..flushMicrotasks()
-        ..elapse(const Duration(seconds: 3));
-      expect(server.pushes, pushes + 1, reason: 'a local change tries again');
-      expect(sync.state, isA<SyncIdle>());
-      sync.close();
-    });
-  });
-
   test('signing out stops recording and switches off', () {
     run((async) {
       final sync = cubit()..start(followLifecycle: false);

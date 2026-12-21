@@ -28,12 +28,12 @@ update public.workspaces set plan_expires_at = now() - interval '1 hour'
 where id = '44444444-4444-4444-4444-444444444444';
 select is(public.end_expired_plans(), 1, 'an expired plan ends');
 select is((pg_temp.ws()).plan, 'free', 'and falls back to free');
-select ok((pg_temp.ws()).deletion_due_at
-    between now() + interval '12 months' - interval '1 minute'
-        and now() + interval '12 months' + interval '1 minute',
-  'the Bestand is due for deletion in 12 months');
+select is((pg_temp.ws()).deletion_due_at, null,
+  'the Bestand stays: the free plan goes on (B-97)');
 select is(public.end_expired_plans(), 0, 'running the job twice changes nothing');
 
+update public.workspaces set deletion_due_at = now() + interval '1 year'
+where id = '44444444-4444-4444-4444-444444444444';
 update public.workspaces set plan = 'sync_m'
 where id = '44444444-4444-4444-4444-444444444444';
 select is((pg_temp.ws()).deletion_due_at, null,
@@ -106,8 +106,8 @@ select is(
   (select count(*)::int from cron.job where jobname in (
     'end-expired-plans', 'queue-deletion-reminders', 'delete-due-workspaces',
     'purge-old-deletions', 'clear-rate-limits', 'call-storage-cleanup',
-    'pause-over-limit', 'queue-orphaned-bird-images', 'expire-transfers')),
-  9, 'every job is scheduled');
+    'queue-orphaned-bird-images', 'expire-transfers')),
+  8, 'every job is scheduled');
 
 select * from finish();
 rollback;

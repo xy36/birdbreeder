@@ -255,7 +255,6 @@
                 "sign_in_required": "Accedi di nuovo",
                 "sync_now": "Sincronizza ora",
                 "turn_on": "Attiva",
-                "paused": "In pausa: troppi uccelli attivi per il tuo piano",
                 "outdated": "Questa versione dell'app non è più supportata. Aggiorna l'app; le tue modifiche restano salvate.",
                 "outdated_web": "Serve una nuova versione: ricarica la pagina. Le tue modifiche restano salvate.",
                 "update": "Aggiorna",
@@ -272,7 +271,7 @@
                 "no_backup_warning": "Nel browser non c'è backup. I dati di questo browser andranno persi.",
                 "confirm_upload": "Carica e attiva",
                 "confirm_adopt": "Carica allevamento",
-                "over_limit": "Il tuo allevamento ha {{birds}} uccelli attivi; l'account gratuito ne consente {{limit}}. Per sincronizzare serve un abbonamento. Gli abbonamenti arriveranno con uno dei prossimi aggiornamenti.",
+                "over_limit": "Il tuo allevamento ha {{birds}} uccelli attivi; il tuo piano ne include {{limit}}. Tutto viene sincronizzato e resta modificabile; per aggiungere nuovi uccelli attivi serve un piano superiore.",
                 "uploading": "Caricamento … {{sent}} di {{total}}",
                 "adopting": "Caricamento allevamento …",
                 "done": "La sincronizzazione è attiva.",
@@ -302,15 +301,15 @@
                 "title": "Piano: {{plan}}",
                 "active_of": "{{count}} di {{max}} uccelli attivi",
                 "active_unlimited": "{{count}} uccelli attivi",
-                "over_limit": "Oltre il limite. La sincronizzazione si interrompe il {{date}} se l’allevamento non rientra nel limite entro allora.",
-                "paused": "Sincronizzazione in pausa. Vendi o rimuovi uccelli o cambia piano. Su questo dispositivo continui a lavorare normalmente.",
+                "limit_reached": "Limite raggiunto: potrai aggiungere nuovi uccelli attivi con un piano superiore o dopo aver venduto o rimosso degli uccelli. Tutto il resto funziona come sempre.",
                 "names": {
                     "free": "Gratis",
                     "s": "Piano S",
                     "m": "Piano M",
                     "l": "Piano L",
                     "internal": "Interno"
-                }
+                },
+                "bird_blocked": "Il tuo piano consente {{limit}} uccelli attivi. Vendi o rimuovi uccelli o cambia piano per aggiungerne di nuovi."
             },
             "duplicates": {
                 "title": "Possibili duplicati",

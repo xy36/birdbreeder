@@ -255,7 +255,6 @@
                 "sign_in_required": "Veuillez vous reconnecter",
                 "sync_now": "Synchroniser maintenant",
                 "turn_on": "Activer",
-                "paused": "En pause : trop d’oiseaux actifs pour votre formule",
                 "outdated": "Cette version de l'app n'est plus prise en charge. Mets l'app à jour ; tes modifications sont conservées.",
                 "outdated_web": "Une nouvelle version est nécessaire : recharge la page. Tes modifications sont conservées.",
                 "update": "Mettre à jour",
@@ -272,7 +271,7 @@
                 "no_backup_warning": "Il n'y a pas de sauvegarde dans le navigateur. Les données de ce navigateur seront perdues.",
                 "confirm_upload": "Envoyer et activer",
                 "confirm_adopt": "Charger l'élevage",
-                "over_limit": "Votre élevage compte {{birds}} oiseaux actifs ; le compte gratuit en autorise {{limit}}. La synchronisation nécessite un abonnement. Les abonnements arrivent dans une prochaine mise à jour.",
+                "over_limit": "Votre élevage compte {{birds}} oiseaux actifs ; votre formule en inclut {{limit}}. Tout est synchronisé et reste modifiable ; pour ajouter de nouveaux oiseaux actifs, il faut une formule supérieure.",
                 "uploading": "Envoi … {{sent}} sur {{total}}",
                 "adopting": "Chargement de l'élevage …",
                 "done": "La synchronisation est activée.",
@@ -302,15 +301,15 @@
                 "title": "Formule : {{plan}}",
                 "active_of": "{{count}} sur {{max}} oiseaux actifs",
                 "active_unlimited": "{{count}} oiseaux actifs",
-                "over_limit": "Au-delà de la limite. La synchronisation sera suspendue le {{date}} si votre élevage n’est pas revenu dans la limite d’ici là.",
-                "paused": "Synchronisation suspendue. Vendez ou retirez des oiseaux ou changez de formule. Sur cet appareil, vous continuez à travailler normalement.",
+                "limit_reached": "Limite atteinte : vous pourrez ajouter de nouveaux oiseaux actifs avec une formule supérieure, ou après avoir vendu ou retiré des oiseaux. Tout le reste fonctionne comme d’habitude.",
                 "names": {
                     "free": "Gratuit",
                     "s": "Formule S",
                     "m": "Formule M",
                     "l": "Formule L",
                     "internal": "Interne"
-                }
+                },
+                "bird_blocked": "Votre formule autorise {{limit}} oiseaux actifs. Vendez ou retirez des oiseaux ou changez de formule pour en ajouter."
             },
             "duplicates": {
                 "title": "Doublons possibles",

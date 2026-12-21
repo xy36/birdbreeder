@@ -66,6 +66,11 @@ class SyncLinkView extends StatelessWidget {
                         tr.adopt_body(Records: localRecords),
                     },
                   ),
+                  if (plan is LinkUpload)
+                    _LimitNote(
+                      activeBirds: plan.activeBirds,
+                      limit: plan.birdLimit,
+                    ),
                   const SizedBox(height: 12),
                   if (plan is LinkUpload ||
                       plan is LinkAdopt && plan.localRecords > 0)
@@ -94,15 +99,6 @@ class SyncLinkView extends StatelessWidget {
                 ],
               LinkSyncMergePreview(:final preview) => [
                   _MergePreview(preview: preview, hasBackup: hasBackup),
-                ],
-              LinkSyncOverLimit(:final activeBirds, :final limit) => [
-                  Icon(
-                    AppIcons.warning,
-                    size: 48,
-                    color: theme.colorScheme.error,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(tr.over_limit(Birds: activeBirds, Limit: limit)),
                 ],
               LinkSyncWorking(
                 :final adopting,
@@ -183,6 +179,10 @@ class _MergePreview extends StatelessWidget {
           const SizedBox(height: 8),
           Text(tr.merge_differing(n: differing, N: differing)),
         ],
+        _LimitNote(
+          activeBirds: preview.activeBirds,
+          limit: preview.birdLimit,
+        ),
         const SizedBox(height: 12),
         Text(
           hasBackup ? tr.backup_note : tr.merge_no_backup,
@@ -198,6 +198,27 @@ class _MergePreview extends StatelessWidget {
         const SizedBox(height: 12),
         TextButton(onPressed: cubit.load, child: Text(tr.back)),
       ],
+    );
+  }
+}
+
+/// Says what a Bestand over the plan's limit means; empty within it (B-96).
+class _LimitNote extends StatelessWidget {
+  const _LimitNote({required this.activeBirds, required this.limit});
+
+  final int activeBirds;
+  final int? limit;
+
+  @override
+  Widget build(BuildContext context) {
+    final max = limit;
+    if (max == null || activeBirds <= max) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Text(
+        context.tr.account.online.link
+            .over_limit(Birds: activeBirds, Limit: max),
+      ),
     );
   }
 }

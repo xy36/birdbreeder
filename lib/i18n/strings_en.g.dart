@@ -5756,8 +5756,6 @@ class _TranslationsAccountOnlineSyncEn extends TranslationsAccountOnlineSyncDe {
   @override
   String get turn_on => 'Turn on';
   @override
-  String get paused => 'Paused: too many active birds for your plan';
-  @override
   String get outdated => 'This app version is no longer supported. Please update the app; your changes are kept.';
   @override
   String get outdated_web => 'A new version is required: please reload the page. Your changes are kept.';
@@ -5801,7 +5799,7 @@ class _TranslationsAccountOnlineLinkEn extends TranslationsAccountOnlineLinkDe {
   String get confirm_adopt => 'Load stock';
   @override
   String over_limit({required Object Birds, required Object Limit}) =>
-      'Your stock has ${Birds} active birds; the free account allows ${Limit}. Sync needs a subscription. Subscriptions are coming in one of the next updates.';
+      'Your stock has ${Birds} active birds; your plan includes ${Limit}. Everything syncs and stays editable; adding new active birds needs a bigger plan.';
   @override
   String uploading({required Object Sent, required Object Total}) => 'Uploading … ${Sent} of ${Total}';
   @override
@@ -5862,11 +5860,12 @@ class _TranslationsAccountOnlinePlanEn extends TranslationsAccountOnlinePlanDe {
   @override
   String active_unlimited({required Object Count}) => '${Count} active birds';
   @override
-  String over_limit({required Object Date}) => 'Over the limit. Sync pauses on ${Date} unless your stock is back within the limit by then.';
-  @override
-  String get paused => 'Sync paused. Sell or remove birds or change your plan. You keep working on this device as usual.';
+  String get limit_reached =>
+      'Limit reached: you can add new active birds again with a bigger plan, or after selling or removing birds. Everything else works as usual.';
   @override
   late final _TranslationsAccountOnlinePlanNamesEn names = _TranslationsAccountOnlinePlanNamesEn._(_root);
+  @override
+  String bird_blocked({required Object Limit}) => 'Your plan allows ${Limit} active birds. Sell or remove birds or change your plan to add new ones.';
 }
 
 // Path: account.online.duplicates

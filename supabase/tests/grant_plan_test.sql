@@ -47,9 +47,9 @@ select is((select plan from public.workspaces
 
 select lives_ok($$ select public.grant_plan('tester@test.local', 'free') $$,
   'a granted plan can be taken back');
-select ok((select deletion_due_at is not null from public.workspaces
+select ok((select deletion_due_at is null from public.workspaces
     where id = '44444444-4444-4444-4444-444444444444'),
-  'taking it back starts the 12-month retention');
+  'taking it back keeps the Bestand (B-97)');
 
 select throws_ok($$ select public.grant_plan('nobody@test.local', 'sync_s') $$,
   'P0001', 'no account with the email nobody@test.local',

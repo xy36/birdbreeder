@@ -84,6 +84,8 @@ Jedes Paket kommt erst in der Phase dazu, die es braucht.
     mit aktiven Vögeln gegen das Limit, über dem Limit mit dem Tag, an dem
     der Sync pausiert, und bei Pause mit dem Weg zurück. Der Sync zeigt
     „Pausiert“ und versucht es ohne Backoff bei der nächsten Änderung neu.
+    Seit 21.12.2026 (B-96) gibt es die Pause nicht mehr: Am Limit lassen sich
+    nur keine neuen aktiven Vögel anlegen.
   - Stand 14.12.2026 (Paket 4.6): Eine angenommene Übergabe importiert die
     App wie bisher (B-39a). Der Import schreibt über die Repositories, also
     merkt der Sync jede Zeile vor und lädt sie zwei Sekunden später hoch,
