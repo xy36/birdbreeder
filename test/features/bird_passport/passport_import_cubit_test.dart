@@ -16,7 +16,9 @@ void main() {
   });
   tearDown(() => buyer.database.close());
 
-  PassportImportCubit cubit({List<int>? file}) => PassportImportCubit(
+  PassportImportCubit cubit({List<int>? file, bool hasRoom = true}) =>
+      PassportImportCubit(
+        hasRoom: () => hasRoom,
         pickFile: () async => file,
         resources: () => current,
         ownContactId: () => null,
@@ -36,6 +38,20 @@ void main() {
     final subject = cubit();
     await subject.choose();
     expect(subject.state, const PassportImportState.idle());
+  });
+
+  test('a full plan keeps the preview and imports nothing (B-96)', () async {
+    final subject = cubit(file: await sellerFile(), hasRoom: false);
+    final events = <PassportImportEvent>[];
+    final listener = subject.presentation.listen(events.add);
+    addTearDown(listener.cancel);
+    await subject.choose();
+    await subject.confirm();
+    await Future<void>.delayed(Duration.zero);
+
+    expect(events, [const PassportImportEvent.limitReached()]);
+    expect(subject.state, isA<PassportImportPreview>());
+    expect((await buyer.resources()).birds, isEmpty);
   });
 
   test('a passport previews with a new seller and imports on confirm',

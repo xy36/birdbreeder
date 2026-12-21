@@ -255,7 +255,6 @@
                 "sign_in_required": "Vuelve a iniciar sesión",
                 "sync_now": "Sincronizar ahora",
                 "turn_on": "Activar",
-                "paused": "En pausa: demasiadas aves activas para tu plan",
                 "outdated": "Esta versión de la app ya no es compatible. Actualiza la app; tus cambios se conservan.",
                 "outdated_web": "Se necesita una versión nueva: vuelve a cargar la página. Tus cambios se conservan.",
                 "update": "Actualizar",
@@ -272,7 +271,7 @@
                 "no_backup_warning": "En el navegador no hay copia de seguridad. Los datos de este navegador se perderán.",
                 "confirm_upload": "Subir y activar",
                 "confirm_adopt": "Cargar colección",
-                "over_limit": "Tu colección tiene {{birds}} aves activas; la cuenta gratuita permite {{limit}}. Para sincronizar necesitas una suscripción. Las suscripciones llegarán en una de las próximas actualizaciones.",
+                "over_limit": "Tu colección tiene {{birds}} aves activas; tu plan incluye {{limit}}. Todo se sincroniza y se puede editar; para añadir nuevas aves activas necesitas un plan mayor.",
                 "uploading": "Subiendo … {{sent}} de {{total}}",
                 "adopting": "Cargando colección …",
                 "done": "La sincronización está activada.",
@@ -302,15 +301,15 @@
                 "title": "Plan: {{plan}}",
                 "active_of": "{{count}} de {{max}} aves activas",
                 "active_unlimited": "{{count}} aves activas",
-                "over_limit": "Por encima del límite. La sincronización se pausa el {{date}} si tu plantel no vuelve al límite antes.",
-                "paused": "Sincronización en pausa. Vende o elimina aves o cambia de plan. En este dispositivo sigues trabajando con normalidad.",
+                "limit_reached": "Límite alcanzado: podrás añadir nuevas aves activas con un plan mayor o después de vender o eliminar aves. Todo lo demás funciona como siempre.",
                 "names": {
                     "free": "Gratis",
                     "s": "Plan S",
                     "m": "Plan M",
                     "l": "Plan L",
                     "internal": "Interno"
-                }
+                },
+                "bird_blocked": "Tu plan permite {{limit}} aves activas. Vende o elimina aves o cambia de plan para añadir nuevas."
             },
             "duplicates": {
                 "title": "Posibles duplicados",

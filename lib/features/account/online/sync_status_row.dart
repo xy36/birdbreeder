@@ -66,7 +66,6 @@ class SyncStatusRow extends StatelessWidget {
           tr.sign_in_required,
           true,
         ),
-      SyncPaused() => (AppIcons.cloudOff, tr.paused, true),
       SyncResyncRequired() => (
           AppIcons.warning,
           tr.resync_required,

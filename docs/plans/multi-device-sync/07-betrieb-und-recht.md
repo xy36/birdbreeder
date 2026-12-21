@@ -56,7 +56,7 @@ mehrsprachig, mindestens DE/EN.
 - **Kontakte des Züchters** (Käufer, Verkäufer) sind Daten Dritter. Der Nutzer
   ist dafür verantwortlich, wir verarbeiten sie im Auftrag. Das gehört in die
   AGB/Datenschutzerklärung.
-- **Fristen:** Server-Bestand 12 Monate nach Abo-Ende (B-05). Übergabe-Pakete
+- **Fristen:** Server-Bestand, solange das Konto besteht (B-97). Übergabe-Pakete
   7 Tage. Logs und Fehlerberichte 30–90 Tage.
 
 ## Store-Regeln

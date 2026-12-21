@@ -5765,8 +5765,6 @@ class _TranslationsAccountOnlineSyncNl extends TranslationsAccountOnlineSyncDe {
   @override
   String get turn_on => 'Inschakelen';
   @override
-  String get paused => 'Gepauzeerd: te veel actieve vogels voor je abonnement';
-  @override
   String get outdated => 'Deze appversie wordt niet meer ondersteund. Werk de app bij; je wijzigingen blijven bewaard.';
   @override
   String get outdated_web => 'Een nieuwe versie is nodig: laad de pagina opnieuw. Je wijzigingen blijven bewaard.';
@@ -5811,7 +5809,7 @@ class _TranslationsAccountOnlineLinkNl extends TranslationsAccountOnlineLinkDe {
   String get confirm_adopt => 'Kweek laden';
   @override
   String over_limit({required Object Birds, required Object Limit}) =>
-      'Je kweek heeft ${Birds} actieve vogels; het gratis account staat er ${Limit} toe. Voor synchronisatie heb je een abonnement nodig. Abonnementen komen in een van de volgende updates.';
+      'Je kweek heeft ${Birds} actieve vogels; je abonnement bevat er ${Limit}. Alles wordt gesynchroniseerd en blijft bewerkbaar; voor nieuwe actieve vogels heb je een groter abonnement nodig.';
   @override
   String uploading({required Object Sent, required Object Total}) => 'Uploaden … ${Sent} van ${Total}';
   @override
@@ -5872,12 +5870,13 @@ class _TranslationsAccountOnlinePlanNl extends TranslationsAccountOnlinePlanDe {
   @override
   String active_unlimited({required Object Count}) => '${Count} actieve vogels';
   @override
-  String over_limit({required Object Date}) =>
-      'Boven de limiet. De synchronisatie pauzeert op ${Date} als je bestand dan niet weer binnen de limiet valt.';
-  @override
-  String get paused => 'Synchronisatie gepauzeerd. Verkoop of verwijder vogels of kies een ander abonnement. Op dit apparaat werk je gewoon verder.';
+  String get limit_reached =>
+      'Limiet bereikt: nieuwe actieve vogels kun je weer toevoegen met een groter abonnement, of nadat je vogels hebt verkocht of verwijderd. Al het andere werkt zoals altijd.';
   @override
   late final _TranslationsAccountOnlinePlanNamesNl names = _TranslationsAccountOnlinePlanNamesNl._(_root);
+  @override
+  String bird_blocked({required Object Limit}) =>
+      'Je abonnement staat ${Limit} actieve vogels toe. Verkoop of verwijder vogels of kies een ander abonnement om nieuwe toe te voegen.';
 }
 
 // Path: account.online.duplicates

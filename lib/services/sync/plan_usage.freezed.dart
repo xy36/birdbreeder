@@ -17,8 +17,6 @@ mixin _$PlanUsage {
   String get plan;
   int get activeBirds;
   int? get maxActiveBirds;
-  DateTime? get graceEndsAt;
-  bool get paused;
 
   /// Create a copy of PlanUsage
   /// with the given fields replaced by the non-null parameter values.
@@ -36,19 +34,16 @@ mixin _$PlanUsage {
             (identical(other.activeBirds, activeBirds) ||
                 other.activeBirds == activeBirds) &&
             (identical(other.maxActiveBirds, maxActiveBirds) ||
-                other.maxActiveBirds == maxActiveBirds) &&
-            (identical(other.graceEndsAt, graceEndsAt) ||
-                other.graceEndsAt == graceEndsAt) &&
-            (identical(other.paused, paused) || other.paused == paused));
+                other.maxActiveBirds == maxActiveBirds));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, plan, activeBirds, maxActiveBirds, graceEndsAt, paused);
+  int get hashCode =>
+      Object.hash(runtimeType, plan, activeBirds, maxActiveBirds);
 
   @override
   String toString() {
-    return 'PlanUsage(plan: $plan, activeBirds: $activeBirds, maxActiveBirds: $maxActiveBirds, graceEndsAt: $graceEndsAt, paused: $paused)';
+    return 'PlanUsage(plan: $plan, activeBirds: $activeBirds, maxActiveBirds: $maxActiveBirds)';
   }
 }
 
@@ -57,12 +52,7 @@ abstract mixin class $PlanUsageCopyWith<$Res> {
   factory $PlanUsageCopyWith(PlanUsage value, $Res Function(PlanUsage) _then) =
       _$PlanUsageCopyWithImpl;
   @useResult
-  $Res call(
-      {String plan,
-      int activeBirds,
-      int? maxActiveBirds,
-      DateTime? graceEndsAt,
-      bool paused});
+  $Res call({String plan, int activeBirds, int? maxActiveBirds});
 }
 
 /// @nodoc
@@ -80,8 +70,6 @@ class _$PlanUsageCopyWithImpl<$Res> implements $PlanUsageCopyWith<$Res> {
     Object? plan = null,
     Object? activeBirds = null,
     Object? maxActiveBirds = freezed,
-    Object? graceEndsAt = freezed,
-    Object? paused = null,
   }) {
     return _then(_self.copyWith(
       plan: null == plan
@@ -96,14 +84,6 @@ class _$PlanUsageCopyWithImpl<$Res> implements $PlanUsageCopyWith<$Res> {
           ? _self.maxActiveBirds
           : maxActiveBirds // ignore: cast_nullable_to_non_nullable
               as int?,
-      graceEndsAt: freezed == graceEndsAt
-          ? _self.graceEndsAt
-          : graceEndsAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      paused: null == paused
-          ? _self.paused
-          : paused // ignore: cast_nullable_to_non_nullable
-              as bool,
     ));
   }
 }
@@ -201,16 +181,14 @@ extension PlanUsagePatterns on PlanUsage {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(String plan, int activeBirds, int? maxActiveBirds,
-            DateTime? graceEndsAt, bool paused)?
+    TResult Function(String plan, int activeBirds, int? maxActiveBirds)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _PlanUsage() when $default != null:
-        return $default(_that.plan, _that.activeBirds, _that.maxActiveBirds,
-            _that.graceEndsAt, _that.paused);
+        return $default(_that.plan, _that.activeBirds, _that.maxActiveBirds);
       case _:
         return orElse();
     }
@@ -231,15 +209,13 @@ extension PlanUsagePatterns on PlanUsage {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(String plan, int activeBirds, int? maxActiveBirds,
-            DateTime? graceEndsAt, bool paused)
+    TResult Function(String plan, int activeBirds, int? maxActiveBirds)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _PlanUsage():
-        return $default(_that.plan, _that.activeBirds, _that.maxActiveBirds,
-            _that.graceEndsAt, _that.paused);
+        return $default(_that.plan, _that.activeBirds, _that.maxActiveBirds);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -259,15 +235,13 @@ extension PlanUsagePatterns on PlanUsage {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(String plan, int activeBirds, int? maxActiveBirds,
-            DateTime? graceEndsAt, bool paused)?
+    TResult? Function(String plan, int activeBirds, int? maxActiveBirds)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _PlanUsage() when $default != null:
-        return $default(_that.plan, _that.activeBirds, _that.maxActiveBirds,
-            _that.graceEndsAt, _that.paused);
+        return $default(_that.plan, _that.activeBirds, _that.maxActiveBirds);
       case _:
         return null;
     }
@@ -278,11 +252,7 @@ extension PlanUsagePatterns on PlanUsage {
 
 class _PlanUsage extends PlanUsage {
   const _PlanUsage(
-      {required this.plan,
-      required this.activeBirds,
-      this.maxActiveBirds,
-      this.graceEndsAt,
-      this.paused = false})
+      {required this.plan, required this.activeBirds, this.maxActiveBirds})
       : super._();
 
   @override
@@ -291,11 +261,6 @@ class _PlanUsage extends PlanUsage {
   final int activeBirds;
   @override
   final int? maxActiveBirds;
-  @override
-  final DateTime? graceEndsAt;
-  @override
-  @JsonKey()
-  final bool paused;
 
   /// Create a copy of PlanUsage
   /// with the given fields replaced by the non-null parameter values.
@@ -314,19 +279,16 @@ class _PlanUsage extends PlanUsage {
             (identical(other.activeBirds, activeBirds) ||
                 other.activeBirds == activeBirds) &&
             (identical(other.maxActiveBirds, maxActiveBirds) ||
-                other.maxActiveBirds == maxActiveBirds) &&
-            (identical(other.graceEndsAt, graceEndsAt) ||
-                other.graceEndsAt == graceEndsAt) &&
-            (identical(other.paused, paused) || other.paused == paused));
+                other.maxActiveBirds == maxActiveBirds));
   }
 
   @override
-  int get hashCode => Object.hash(
-      runtimeType, plan, activeBirds, maxActiveBirds, graceEndsAt, paused);
+  int get hashCode =>
+      Object.hash(runtimeType, plan, activeBirds, maxActiveBirds);
 
   @override
   String toString() {
-    return 'PlanUsage(plan: $plan, activeBirds: $activeBirds, maxActiveBirds: $maxActiveBirds, graceEndsAt: $graceEndsAt, paused: $paused)';
+    return 'PlanUsage(plan: $plan, activeBirds: $activeBirds, maxActiveBirds: $maxActiveBirds)';
   }
 }
 
@@ -338,12 +300,7 @@ abstract mixin class _$PlanUsageCopyWith<$Res>
       __$PlanUsageCopyWithImpl;
   @override
   @useResult
-  $Res call(
-      {String plan,
-      int activeBirds,
-      int? maxActiveBirds,
-      DateTime? graceEndsAt,
-      bool paused});
+  $Res call({String plan, int activeBirds, int? maxActiveBirds});
 }
 
 /// @nodoc
@@ -361,8 +318,6 @@ class __$PlanUsageCopyWithImpl<$Res> implements _$PlanUsageCopyWith<$Res> {
     Object? plan = null,
     Object? activeBirds = null,
     Object? maxActiveBirds = freezed,
-    Object? graceEndsAt = freezed,
-    Object? paused = null,
   }) {
     return _then(_PlanUsage(
       plan: null == plan
@@ -377,14 +332,6 @@ class __$PlanUsageCopyWithImpl<$Res> implements _$PlanUsageCopyWith<$Res> {
           ? _self.maxActiveBirds
           : maxActiveBirds // ignore: cast_nullable_to_non_nullable
               as int?,
-      graceEndsAt: freezed == graceEndsAt
-          ? _self.graceEndsAt
-          : graceEndsAt // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      paused: null == paused
-          ? _self.paused
-          : paused // ignore: cast_nullable_to_non_nullable
-              as bool,
     ));
   }
 }

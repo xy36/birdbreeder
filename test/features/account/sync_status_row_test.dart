@@ -108,14 +108,6 @@ void main() {
     expect(find.text(sync.sign_in_required), findsOneWidget);
   });
 
-  testWidgets('a paused Bestand says so and can be retried', (tester) async {
-    final stub = await pump(tester, const SyncState.paused());
-
-    expect(find.text(sync.paused), findsOneWidget);
-    await tester.tap(find.byTooltip(sync.sync_now));
-    expect(stub.requests, 1);
-  });
-
   testWidgets('an outdated app leads to the store', (tester) async {
     final opened = <Uri>[];
     final store = Uri.parse('https://play.google.com/store/apps/details');

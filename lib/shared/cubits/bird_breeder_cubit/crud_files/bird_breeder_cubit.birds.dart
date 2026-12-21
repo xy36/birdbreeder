@@ -14,7 +14,31 @@ extension BirdBreederCubitBirdsX on BirdBreederCubit {
     emitLoaded(birds: birds);
   }
 
+  /// Whether the account's plan has room for [bird] as a new bird (B-96).
+  ///
+  /// Only birds that count as active need room: own, alive, not sold and
+  /// not external.
+  bool hasRoomFor(Bird bird) {
+    final limit = _birdLimit?.call();
+    final me = state.birdBreederResources.contacts.appUser?.id;
+    bool isActive(Bird b) =>
+        b.ownerId == me &&
+        !b.isExternal &&
+        b.diedAt == null &&
+        b.saleStatus != SaleStatus.sold;
+    if (limit == null || me == null || !isActive(bird)) return true;
+    return birds.where(isActive).length < limit;
+  }
+
+  bool _refuseOverLimit(Bird bird) {
+    if (hasRoomFor(bird)) return false;
+    presentBirdLimitReached(_birdLimit!()!);
+    return true;
+  }
+
+  /// Adds [bird]; `null` when it failed or the plan has no room for it.
   Future<Bird?> addBird(Bird bird) async {
+    if (_refuseOverLimit(bird)) return null;
     push(loading());
 
     final result = await _birdsRepository.create(bird);
@@ -66,6 +90,7 @@ extension BirdBreederCubitBirdsX on BirdBreederCubit {
   }
 
   Future<void> duplicateBird(Bird bird) async {
+    if (_refuseOverLimit(bird)) return;
     push(loading());
 
     final result = await _birdsRepository.create(

@@ -19,12 +19,6 @@ sealed class LinkSyncState with _$LinkSyncState {
   const factory LinkSyncState.mergePreview(MergePreview preview) =
       LinkSyncMergePreview;
 
-  /// The plan allows fewer active birds than the Bestand has (B-06).
-  const factory LinkSyncState.overLimit({
-    required int activeBirds,
-    required int limit,
-  }) = LinkSyncOverLimit;
-
   /// Uploading ([sent] of [total]) or taking over the account's Bestand.
   const factory LinkSyncState.working({
     @Default(false) bool adopting,
@@ -62,16 +56,6 @@ class LinkSyncCubit extends Cubit<LinkSyncState> {
     emit(const LinkSyncState.loading());
     try {
       final plan = await _linker.plan();
-      final limit = plan is LinkUpload ? plan.birdLimit : null;
-      if (plan is LinkUpload && limit != null && plan.activeBirds > limit) {
-        emit(
-          LinkSyncState.overLimit(
-            activeBirds: plan.activeBirds,
-            limit: limit,
-          ),
-        );
-        return;
-      }
       emit(LinkSyncState.ready(plan));
     } on Object catch (error, stackTrace) {
       _fail(error, stackTrace);
@@ -97,8 +81,6 @@ class LinkSyncCubit extends Cubit<LinkSyncState> {
       }
       _onLinked();
       emit(const LinkSyncState.done());
-    } on LinkOverLimitException catch (e) {
-      emit(LinkSyncState.overLimit(activeBirds: e.activeBirds, limit: e.limit));
     } on Object catch (error, stackTrace) {
       if (_linker.link.linkedUser == _userId) {
         // Every record is queued; the sync finishes the upload.
@@ -116,16 +98,6 @@ class LinkSyncCubit extends Cubit<LinkSyncState> {
     emit(const LinkSyncState.loading());
     try {
       final preview = await _linker.previewMerge();
-      final limit = preview.birdLimit;
-      if (limit != null && preview.activeBirds > limit) {
-        emit(
-          LinkSyncState.overLimit(
-            activeBirds: preview.activeBirds,
-            limit: limit,
-          ),
-        );
-        return;
-      }
       emit(LinkSyncState.mergePreview(preview));
     } on Object catch (error, stackTrace) {
       _fail(error, stackTrace);
@@ -140,8 +112,6 @@ class LinkSyncCubit extends Cubit<LinkSyncState> {
       await _linker.merge(_userId);
       _onLinked();
       emit(const LinkSyncState.done());
-    } on LinkOverLimitException catch (e) {
-      emit(LinkSyncState.overLimit(activeBirds: e.activeBirds, limit: e.limit));
     } on Object catch (error, stackTrace) {
       if (_linker.link.linkedUser == _userId) {
         // The records are merged and queued; the sync sends the rest.

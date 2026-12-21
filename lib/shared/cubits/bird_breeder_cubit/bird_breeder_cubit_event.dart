@@ -11,4 +11,8 @@ class BirdBreederCubitEvent with _$BirdBreederCubitEvent {
       BirdbreederEventDuplicateFailed;
   const factory BirdBreederCubitEvent.deleteFailed() =
       BirdbreederEventDeleteFailed;
+
+  /// The plan allows no active bird beyond [limit] (B-96).
+  const factory BirdBreederCubitEvent.birdLimitReached(int limit) =
+      BirdbreederEventBirdLimitReached;
 }

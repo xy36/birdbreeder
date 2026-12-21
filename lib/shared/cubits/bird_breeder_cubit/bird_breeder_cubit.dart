@@ -55,7 +55,9 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
     this._birdImagesRepository,
     this._healthRecordsRepository, {
     TrashService? trash,
+    int? Function()? birdLimit,
   })  : _trash = trash,
+        _birdLimit = birdLimit,
         super(
           initialState(),
         );
@@ -95,6 +97,9 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
   /// the record itself.
   final TrashService? _trash;
 
+  /// How many active birds the account's plan allows, `null` for no limit.
+  final int? Function()? _birdLimit;
+
   /// Live subscriptions to the repositories, see [_watchResources].
   final List<StreamSubscription<void>> _watches = [];
 
@@ -113,6 +118,9 @@ class BirdBreederCubit extends Cubit<BirdBreederState>
       emitPresentation(const BirdBreederCubitEvent.deleteFailed());
   void presentDuplicateFailed() =>
       emitPresentation(const BirdBreederCubitEvent.duplicateFailed());
+
+  void presentBirdLimitReached(int limit) =>
+      emitPresentation(BirdBreederCubitEvent.birdLimitReached(limit));
 
   Future<void> reset() async {
     await _cancelWatches();

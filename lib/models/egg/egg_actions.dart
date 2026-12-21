@@ -154,7 +154,8 @@ class _EggActionHelper {
     );
     final created = await cubit.addBird(bird);
     if (created == null) {
-      if (!context.mounted) return;
+      // The full plan already has a message of its own.
+      if (!context.mounted || !cubit.hasRoomFor(bird)) return;
       s1.get<SnackbarService>().showError(context.tr.error.message);
       return;
     }

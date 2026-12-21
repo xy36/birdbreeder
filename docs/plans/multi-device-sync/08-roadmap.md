@@ -137,6 +137,14 @@ R5 ist der öffentliche Start: Sync + Abo + Web für alle.
   als Tafel, Dashboard, Druckvorlagen (Käfigkarten, Verkaufslisten),
   Vergleich mehrerer Vögel.
 
+## Konto für alle (B-96 bis B-99)
+
+1. Sync läuft immer, der Tarif begrenzt nur neue aktive Vögel. **Fertig.**
+2. Anmeldung vor dem Start, Bestand wird automatisch verknüpft, Abmelden
+   entfernt die Daten vom Gerät.
+3. Übergang für bestehende Nutzer, Test von v1.13.0 bis ins Konto.
+4. Webseite, Preise und FAQ in 6 Sprachen.
+
 ## Releases
 
 | Release | Inhalt | Für Nutzer sichtbar |

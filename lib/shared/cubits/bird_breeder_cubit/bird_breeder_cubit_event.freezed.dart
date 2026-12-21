@@ -55,6 +55,7 @@ extension BirdBreederCubitEventPatterns on BirdBreederCubitEvent {
     TResult Function(BirdbreederEventAddFailed value)? addFailed,
     TResult Function(BirdbreederEventDuplicateFailed value)? duplicateFailed,
     TResult Function(BirdbreederEventDeleteFailed value)? deleteFailed,
+    TResult Function(BirdbreederEventBirdLimitReached value)? birdLimitReached,
     required TResult orElse(),
   }) {
     final _that = this;
@@ -67,6 +68,8 @@ extension BirdBreederCubitEventPatterns on BirdBreederCubitEvent {
         return duplicateFailed(_that);
       case BirdbreederEventDeleteFailed() when deleteFailed != null:
         return deleteFailed(_that);
+      case BirdbreederEventBirdLimitReached() when birdLimitReached != null:
+        return birdLimitReached(_that);
       case _:
         return orElse();
     }
@@ -92,6 +95,8 @@ extension BirdBreederCubitEventPatterns on BirdBreederCubitEvent {
     required TResult Function(BirdbreederEventDuplicateFailed value)
         duplicateFailed,
     required TResult Function(BirdbreederEventDeleteFailed value) deleteFailed,
+    required TResult Function(BirdbreederEventBirdLimitReached value)
+        birdLimitReached,
   }) {
     final _that = this;
     switch (_that) {
@@ -103,6 +108,8 @@ extension BirdBreederCubitEventPatterns on BirdBreederCubitEvent {
         return duplicateFailed(_that);
       case BirdbreederEventDeleteFailed():
         return deleteFailed(_that);
+      case BirdbreederEventBirdLimitReached():
+        return birdLimitReached(_that);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -126,6 +133,7 @@ extension BirdBreederCubitEventPatterns on BirdBreederCubitEvent {
     TResult? Function(BirdbreederEventAddFailed value)? addFailed,
     TResult? Function(BirdbreederEventDuplicateFailed value)? duplicateFailed,
     TResult? Function(BirdbreederEventDeleteFailed value)? deleteFailed,
+    TResult? Function(BirdbreederEventBirdLimitReached value)? birdLimitReached,
   }) {
     final _that = this;
     switch (_that) {
@@ -137,6 +145,8 @@ extension BirdBreederCubitEventPatterns on BirdBreederCubitEvent {
         return duplicateFailed(_that);
       case BirdbreederEventDeleteFailed() when deleteFailed != null:
         return deleteFailed(_that);
+      case BirdbreederEventBirdLimitReached() when birdLimitReached != null:
+        return birdLimitReached(_that);
       case _:
         return null;
     }
@@ -160,6 +170,7 @@ extension BirdBreederCubitEventPatterns on BirdBreederCubitEvent {
     TResult Function()? addFailed,
     TResult Function()? duplicateFailed,
     TResult Function()? deleteFailed,
+    TResult Function(int limit)? birdLimitReached,
     required TResult orElse(),
   }) {
     final _that = this;
@@ -172,6 +183,8 @@ extension BirdBreederCubitEventPatterns on BirdBreederCubitEvent {
         return duplicateFailed();
       case BirdbreederEventDeleteFailed() when deleteFailed != null:
         return deleteFailed();
+      case BirdbreederEventBirdLimitReached() when birdLimitReached != null:
+        return birdLimitReached(_that.limit);
       case _:
         return orElse();
     }
@@ -196,6 +209,7 @@ extension BirdBreederCubitEventPatterns on BirdBreederCubitEvent {
     required TResult Function() addFailed,
     required TResult Function() duplicateFailed,
     required TResult Function() deleteFailed,
+    required TResult Function(int limit) birdLimitReached,
   }) {
     final _that = this;
     switch (_that) {
@@ -207,6 +221,8 @@ extension BirdBreederCubitEventPatterns on BirdBreederCubitEvent {
         return duplicateFailed();
       case BirdbreederEventDeleteFailed():
         return deleteFailed();
+      case BirdbreederEventBirdLimitReached():
+        return birdLimitReached(_that.limit);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -230,6 +246,7 @@ extension BirdBreederCubitEventPatterns on BirdBreederCubitEvent {
     TResult? Function()? addFailed,
     TResult? Function()? duplicateFailed,
     TResult? Function()? deleteFailed,
+    TResult? Function(int limit)? birdLimitReached,
   }) {
     final _that = this;
     switch (_that) {
@@ -241,6 +258,8 @@ extension BirdBreederCubitEventPatterns on BirdBreederCubitEvent {
         return duplicateFailed();
       case BirdbreederEventDeleteFailed() when deleteFailed != null:
         return deleteFailed();
+      case BirdbreederEventBirdLimitReached() when birdLimitReached != null:
+        return birdLimitReached(_that.limit);
       case _:
         return null;
     }
@@ -328,6 +347,72 @@ class BirdbreederEventDeleteFailed implements BirdBreederCubitEvent {
   @override
   String toString() {
     return 'BirdBreederCubitEvent.deleteFailed()';
+  }
+}
+
+/// @nodoc
+
+class BirdbreederEventBirdLimitReached implements BirdBreederCubitEvent {
+  const BirdbreederEventBirdLimitReached(this.limit);
+
+  final int limit;
+
+  /// Create a copy of BirdBreederCubitEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $BirdbreederEventBirdLimitReachedCopyWith<BirdbreederEventBirdLimitReached>
+      get copyWith => _$BirdbreederEventBirdLimitReachedCopyWithImpl<
+          BirdbreederEventBirdLimitReached>(this, _$identity);
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is BirdbreederEventBirdLimitReached &&
+            (identical(other.limit, limit) || other.limit == limit));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, limit);
+
+  @override
+  String toString() {
+    return 'BirdBreederCubitEvent.birdLimitReached(limit: $limit)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $BirdbreederEventBirdLimitReachedCopyWith<$Res>
+    implements $BirdBreederCubitEventCopyWith<$Res> {
+  factory $BirdbreederEventBirdLimitReachedCopyWith(
+          BirdbreederEventBirdLimitReached value,
+          $Res Function(BirdbreederEventBirdLimitReached) _then) =
+      _$BirdbreederEventBirdLimitReachedCopyWithImpl;
+  @useResult
+  $Res call({int limit});
+}
+
+/// @nodoc
+class _$BirdbreederEventBirdLimitReachedCopyWithImpl<$Res>
+    implements $BirdbreederEventBirdLimitReachedCopyWith<$Res> {
+  _$BirdbreederEventBirdLimitReachedCopyWithImpl(this._self, this._then);
+
+  final BirdbreederEventBirdLimitReached _self;
+  final $Res Function(BirdbreederEventBirdLimitReached) _then;
+
+  /// Create a copy of BirdBreederCubitEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? limit = null,
+  }) {
+    return _then(BirdbreederEventBirdLimitReached(
+      null == limit
+          ? _self.limit
+          : limit // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
   }
 }
 

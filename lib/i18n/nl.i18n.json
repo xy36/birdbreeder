@@ -255,7 +255,6 @@
                 "sign_in_required": "Meld je opnieuw aan",
                 "sync_now": "Nu synchroniseren",
                 "turn_on": "Inschakelen",
-                "paused": "Gepauzeerd: te veel actieve vogels voor je abonnement",
                 "outdated": "Deze appversie wordt niet meer ondersteund. Werk de app bij; je wijzigingen blijven bewaard.",
                 "outdated_web": "Een nieuwe versie is nodig: laad de pagina opnieuw. Je wijzigingen blijven bewaard.",
                 "update": "Bijwerken",
@@ -272,7 +271,7 @@
                 "no_backup_warning": "In de browser is er geen back-up. De gegevens in deze browser gaan verloren.",
                 "confirm_upload": "Uploaden en inschakelen",
                 "confirm_adopt": "Kweek laden",
-                "over_limit": "Je kweek heeft {{birds}} actieve vogels; het gratis account staat er {{limit}} toe. Voor synchronisatie heb je een abonnement nodig. Abonnementen komen in een van de volgende updates.",
+                "over_limit": "Je kweek heeft {{birds}} actieve vogels; je abonnement bevat er {{limit}}. Alles wordt gesynchroniseerd en blijft bewerkbaar; voor nieuwe actieve vogels heb je een groter abonnement nodig.",
                 "uploading": "Uploaden … {{sent}} van {{total}}",
                 "adopting": "Kweek wordt geladen …",
                 "done": "Synchronisatie is ingeschakeld.",
@@ -302,15 +301,15 @@
                 "title": "Abonnement: {{plan}}",
                 "active_of": "{{count}} van {{max}} actieve vogels",
                 "active_unlimited": "{{count}} actieve vogels",
-                "over_limit": "Boven de limiet. De synchronisatie pauzeert op {{date}} als je bestand dan niet weer binnen de limiet valt.",
-                "paused": "Synchronisatie gepauzeerd. Verkoop of verwijder vogels of kies een ander abonnement. Op dit apparaat werk je gewoon verder.",
+                "limit_reached": "Limiet bereikt: nieuwe actieve vogels kun je weer toevoegen met een groter abonnement, of nadat je vogels hebt verkocht of verwijderd. Al het andere werkt zoals altijd.",
                 "names": {
                     "free": "Gratis",
                     "s": "Abonnement S",
                     "m": "Abonnement M",
                     "l": "Abonnement L",
                     "internal": "Intern"
-                }
+                },
+                "bird_blocked": "Je abonnement staat {{limit}} actieve vogels toe. Verkoop of verwijder vogels of kies een ander abonnement om nieuwe toe te voegen."
             },
             "duplicates": {
                 "title": "Mogelijke dubbele items",

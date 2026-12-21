@@ -90,9 +90,7 @@ workspaces (
   owner_id          uuid not null references auth.users,
   plan              text not null default 'free', -- free | sync_s | sync_m | sync_l
   plan_expires_at   timestamptz,
-  over_limit_since  timestamptz,               -- Start der Kulanz (B-08)
-  sync_paused       boolean not null default false,
-  deletion_due_at   timestamptz,               -- 12 Monate nach Abo-Ende (B-05)
+  deletion_due_at   timestamptz,               -- seit B-97 nicht mehr gesetzt
   deletion_notified jsonb not null default '{}', -- welche Erinnerungen raus sind
   created_at        timestamptz default now()
 )
@@ -192,15 +190,9 @@ und verlassen sich auf RLS. Beides wird mit pgTAP getestet.
 ## Trigger (SQL)
 
 - `set_updated_at` auf allen fachlichen Tabellen.
-- `enforce_bird_quota` auf `birds`: Setzt nach Insert/Update
-  `over_limit_since` bzw. setzt es zurück. Die Pause selbst setzt der tägliche
-  Job (14 Tage Kulanz, B-08).
-  Stand 14.12.2026 (Paket 4.4): Job `pause_over_limit` täglich um 02:41 UTC.
-  Ein pausierter Bestand nimmt einen Push nur an, wenn er danach wieder im
-  Limit liegt: Verkaufen oder Entfernen hebt die Pause sofort auf, andere
-  Änderungen werden zurückgerollt. Ziehen (`sync_pull`) geht weiter. Ein
-  Tarifwechsel prüft das Limit sofort neu (Trigger `plan_changed`).
-  `get_my_workspace` liefert zusätzlich `grace_ends_at`.
+- Das Vogel-Limit prüft der Server nicht (B-96): Der Sync läuft immer, die App
+  verhindert neue aktive Vögel. Kulanz, Pause und `enforce_bird_quota` sind
+  seit `20261221210000_sync_never_pauses.sql` entfernt.
 - `enforce_image_quota` auf `bird_images`: Lehnt Bilder über dem Bild-Limit ab
   (B-21, zweite Sicherung zu B-23). **Noch nicht gebaut:** Ein Fehler in
   `sync_push` würde den ganzen Push abbrechen und die Outbox blockieren;
@@ -215,8 +207,7 @@ und verlassen sich auf RLS. Beides wird mit pgTAP getestet.
 | Job | Wann | Wie |
 |---|---|---|
 | Übergaben ablaufen lassen | stündlich | SQL: `open` + abgelaufen → `expired`, Pfade unter `transfers/<id>/` kommen in `storage_cleanup` |
-| Kulanz/Pause | täglich | SQL: `over_limit_since` älter als 14 Tage → `sync_paused = true` |
-| Abo-Ende | täglich | SQL: `plan_expires_at` überschritten → `plan = free`, `deletion_due_at = +12 Monate` |
+| Abo-Ende | täglich | SQL: `plan_expires_at` überschritten → `plan = free` (B-97: keine Löschfrist mehr) |
 | Lösch-Erinnerungen | täglich | SQL wählt Bestände 30/7 Tage vor `deletion_due_at`, `pg_net` ruft `send-mail` auf |
 | Bestände löschen | täglich | SQL löscht fachliche Daten fälliger Bestände. Bilder kommen in `storage_cleanup`. |
 | Verwaiste Bilder | wöchentlich | SQL findet Hashes ohne `bird_images`-Verweis → `storage_cleanup` |
@@ -287,7 +278,7 @@ Alle Tabellen haben RLS aktiviert. `is_member(ws uuid)` prüft
 
 | Tabelle | Lesen | Schreiben |
 |---|---|---|
-| fachliche Tabellen | `is_member(workspace_id)` | `is_member(workspace_id)` und nicht `sync_paused` |
+| fachliche Tabellen | `is_member(workspace_id)` | `is_member(workspace_id)` |
 | `workspaces` | Mitglieder | nur RPC/Trigger/Webhook |
 | `workspace_members` | eigene Zeilen | nur RPC |
 | `profiles`, `devices` | eigene | eigene |
@@ -358,7 +349,6 @@ Eigener Sync (B-15a): `sync_push` und `sync_pull` als RPC-Funktionen in SQL
   Abos, Erstattungen und Gratis-Abos (Promotional Entitlement).
 - `supabase/admin/*.sql` mit dokumentierten Abfragen, zum Beispiel:
   - Nutzer nach E-Mail finden: Bestand, Plan, Nutzung, letzte Geräte
-  - Warum ist der Sync pausiert?
   - Offene Übergaben eines Nutzers
   - Plan manuell setzen (nur als Ausnahme, sonst über RevenueCat)
   - `fremdbesitz.sql` (B-28): Bestände mit auffällig vielen lebenden Vögeln

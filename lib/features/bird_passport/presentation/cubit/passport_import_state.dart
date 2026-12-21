@@ -29,4 +29,7 @@ sealed class PassportImportEvent with _$PassportImportEvent {
 
   /// The import failed and was rolled back.
   const factory PassportImportEvent.failed() = PassportImportFailed;
+
+  /// The plan has no room for the bird (B-96).
+  const factory PassportImportEvent.limitReached() = PassportImportLimitReached;
 }

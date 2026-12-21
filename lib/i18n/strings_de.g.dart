@@ -6530,9 +6530,6 @@ class TranslationsAccountOnlineSyncDe {
   /// de: 'Einschalten'
   String get turn_on => 'Einschalten';
 
-  /// de: 'Pausiert: zu viele aktive Vögel für deinen Tarif'
-  String get paused => 'Pausiert: zu viele aktive Vögel für deinen Tarif';
-
   /// de: 'Diese App-Version wird nicht mehr unterstützt. Bitte aktualisiere die App, deine Änderungen bleiben gespeichert.'
   String get outdated => 'Diese App-Version wird nicht mehr unterstützt. Bitte aktualisiere die App, deine Änderungen bleiben gespeichert.';
 
@@ -6588,9 +6585,9 @@ class TranslationsAccountOnlineLinkDe {
   /// de: 'Bestand übernehmen'
   String get confirm_adopt => 'Bestand übernehmen';
 
-  /// de: 'Dein Bestand hat {{birds}} aktive Vögel, das kostenlose Konto erlaubt {{limit}}. Für den Sync brauchst du ein Abo. Abos kommen mit einem der nächsten Updates.'
+  /// de: 'Dein Bestand hat {{birds}} aktive Vögel, dein Tarif enthält {{limit}}. Alles wird synchronisiert und bleibt bearbeitbar; neue aktive Vögel kannst du erst mit einem größeren Tarif anlegen.'
   String over_limit({required Object Birds, required Object Limit}) =>
-      'Dein Bestand hat ${Birds} aktive Vögel, das kostenlose Konto erlaubt ${Limit}. Für den Sync brauchst du ein Abo. Abos kommen mit einem der nächsten Updates.';
+      'Dein Bestand hat ${Birds} aktive Vögel, dein Tarif enthält ${Limit}. Alles wird synchronisiert und bleibt bearbeitbar; neue aktive Vögel kannst du erst mit einem größeren Tarif anlegen.';
 
   /// de: 'Wird hochgeladen … {{sent}} von {{total}}'
   String uploading({required Object Sent, required Object Total}) => 'Wird hochgeladen … ${Sent} von ${Total}';
@@ -6667,14 +6664,15 @@ class TranslationsAccountOnlinePlanDe {
   /// de: '{{count}} aktive Vögel'
   String active_unlimited({required Object Count}) => '${Count} aktive Vögel';
 
-  /// de: 'Über dem Limit. Der Sync pausiert am {{date}}, wenn der Bestand bis dahin nicht wieder ins Limit passt.'
-  String over_limit({required Object Date}) =>
-      'Über dem Limit. Der Sync pausiert am ${Date}, wenn der Bestand bis dahin nicht wieder ins Limit passt.';
-
-  /// de: 'Sync pausiert. Verkaufe oder entferne Vögel oder wechsle den Tarif. Auf diesem Gerät arbeitest du normal weiter.'
-  String get paused => 'Sync pausiert. Verkaufe oder entferne Vögel oder wechsle den Tarif. Auf diesem Gerät arbeitest du normal weiter.';
+  /// de: 'Limit erreicht: Neue aktive Vögel kannst du erst wieder mit einem größeren Tarif anlegen, oder wenn du Vögel verkaufst oder entfernst. Alles andere bleibt wie gewohnt.'
+  String get limit_reached =>
+      'Limit erreicht: Neue aktive Vögel kannst du erst wieder mit einem größeren Tarif anlegen, oder wenn du Vögel verkaufst oder entfernst. Alles andere bleibt wie gewohnt.';
 
   late final TranslationsAccountOnlinePlanNamesDe names = TranslationsAccountOnlinePlanNamesDe.internal(_root);
+
+  /// de: 'Dein Tarif erlaubt {{limit}} aktive Vögel. Verkaufe oder entferne Vögel oder wechsle den Tarif, um neue anzulegen.'
+  String bird_blocked({required Object Limit}) =>
+      'Dein Tarif erlaubt ${Limit} aktive Vögel. Verkaufe oder entferne Vögel oder wechsle den Tarif, um neue anzulegen.';
 }
 
 // Path: account.online.duplicates

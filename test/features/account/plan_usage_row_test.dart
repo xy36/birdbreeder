@@ -70,33 +70,14 @@ void main() {
     expect(find.text(plan.active_unlimited(Count: 420)), findsOneWidget);
   });
 
-  testWidgets('over the limit names the day the sync pauses', (tester) async {
-    await pump(
-      tester,
-      PlanUsage(
-        plan: 'free',
-        activeBirds: 11,
-        maxActiveBirds: 10,
-        graceEndsAt: DateTime(2026, 12, 28, 12),
-      ),
-    );
-
-    expect(find.text(plan.over_limit(Date: 'Dec 28, 2026')), findsOneWidget);
-  });
-
-  testWidgets('a paused Bestand explains how to lift the pause',
+  testWidgets('a full plan says that only new birds are blocked',
       (tester) async {
     await pump(
       tester,
-      const PlanUsage(
-        plan: 'free',
-        activeBirds: 11,
-        maxActiveBirds: 10,
-        paused: true,
-      ),
+      const PlanUsage(plan: 'free', activeBirds: 10, maxActiveBirds: 10),
     );
 
-    expect(find.text(plan.paused), findsOneWidget);
+    expect(find.text(plan.limit_reached), findsOneWidget);
   });
 
   testWidgets('shows nothing without a Bestand and reloads after a sync',

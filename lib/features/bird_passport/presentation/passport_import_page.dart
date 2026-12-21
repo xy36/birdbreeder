@@ -49,6 +49,11 @@ class PassportImportPage extends StatelessWidget {
       resources: () => records.state.birdBreederResources,
       ownContactId: () =>
           records.state.birdBreederResources.contacts.appUser?.id,
+      hasRoom: () => records.hasRoomFor(
+        Bird.create().copyWith(
+          ownerId: records.state.birdBreederResources.contacts.appUser?.id,
+        ),
+      ),
       importer: PassportImporter(
         repositories: PassportRepositories(
           birds: s1<ICrudRepository<Bird>>(),

@@ -5,10 +5,9 @@ import 'package:birdbreeder/features/account/widgets/account_ui.dart';
 import 'package:birdbreeder/services/sync/plan_usage.dart';
 import 'package:birdbreeder/services/sync/sync_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
-import 'package:intl/intl.dart';
 
-/// Shows the plan, the active birds against its limit, and the grace period
-/// or pause when the Bestand is over it (B-08).
+/// Shows the plan, the active birds against its limit, and what the limit
+/// means once it is reached (B-96).
 class PlanUsageRow extends StatefulWidget {
   /// Creates the row; it refreshes [usage] when shown and after each sync
   /// of [sync].
@@ -34,8 +33,7 @@ class _PlanUsageRowState extends State<PlanUsageRow> {
   @override
   Widget build(BuildContext context) => BlocListener<SyncCubit, SyncState>(
         bloc: widget.sync,
-        listenWhen: (previous, current) =>
-            current is SyncIdle || current is SyncPaused,
+        listenWhen: (previous, current) => current is SyncIdle,
         listener: (context, state) => unawaited(widget.usage.refresh()),
         child: BlocBuilder<PlanUsageCubit, PlanUsage?>(
           bloc: widget.usage,
@@ -58,16 +56,7 @@ class _Row extends StatelessWidget {
     final count = max == null
         ? tr.active_unlimited(Count: usage.activeBirds)
         : tr.active_of(Count: usage.activeBirds, Max: max);
-    final graceEndsAt = usage.graceEndsAt;
-    final warning = usage.paused
-        ? tr.paused
-        : usage.overLimit && graceEndsAt != null
-            ? tr.over_limit(
-                Date: DateFormat.yMMMd(
-                  Localizations.localeOf(context).toLanguageTag(),
-                ).format(graceEndsAt.toLocal()),
-              )
-            : null;
+    final warning = usage.limitReached ? tr.limit_reached : null;
     return AccountRow(
       badge: AccountIconBadge(
         icon: warning == null ? AppIcons.planUsage : AppIcons.warning,

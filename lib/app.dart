@@ -24,6 +24,7 @@ import 'package:birdbreeder/shared/cubits/currency_cubit/currency_cubit.dart';
 import 'package:birdbreeder/shared/cubits/generic_search_cubit/generic_search_cubit.dart';
 import 'package:birdbreeder/shared/cubits/locale_cubit/locale_cubit.dart';
 import 'package:birdbreeder/shared/cubits/theme_cubit/theme_cubit.dart';
+import 'package:birdbreeder/shared/widgets/bird_limit_listener.dart';
 import 'package:birdbreeder/shared/widgets/web_update_banner.dart';
 import 'package:birdbreeder/theme.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -226,11 +227,13 @@ class _RouterApp extends StatelessWidget {
           child: PopScope(
             canPop: false,
             child: ExportListener(
-              child: ReminderScheduler(
-                appRouter: appRouter,
-                child: TransferLinkListener(
+              child: BirdLimitListener(
+                child: ReminderScheduler(
                   appRouter: appRouter,
-                  child: child ?? const SizedBox.shrink(),
+                  child: TransferLinkListener(
+                    appRouter: appRouter,
+                    child: child ?? const SizedBox.shrink(),
+                  ),
                 ),
               ),
             ),

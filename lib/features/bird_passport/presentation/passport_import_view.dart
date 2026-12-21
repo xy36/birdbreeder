@@ -27,6 +27,8 @@ class PassportImportView extends StatelessWidget {
             await context.router.push(BirdRoute(bird: bird));
           case PassportImportFailed():
             context.snackError(tr.failed);
+          case PassportImportLimitReached():
+            context.snackError(context.tr.account.online.plan.limit_reached);
         }
       },
       child: Scaffold(
