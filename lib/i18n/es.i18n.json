@@ -224,7 +224,8 @@
                 "signed_out": "Sesión cerrada",
                 "deleted": "Tu cuenta se ha eliminado",
                 "confirmation_sent": "Te hemos enviado un correo de confirmación a {{email}}",
-                "password_reset_sent": "Te hemos enviado un enlace para restablecerla a {{email}}"
+                "password_reset_sent": "Hemos enviado el código",
+                "password_changed": "Tu nueva contraseña se ha guardado"
             },
             "errors": {
                 "invalid_credentials": "El correo o la contraseña no son correctos",
@@ -235,7 +236,8 @@
                 "rate_limited": "Demasiados intentos. Inténtalo más tarde",
                 "network": "No se puede acceder al servidor. Comprueba tu conexión a internet",
                 "not_signed_in": "Vuelve a iniciar sesión",
-                "unknown": "No ha funcionado. Inténtalo de nuevo"
+                "unknown": "No ha funcionado. Inténtalo de nuevo",
+                "invalid_code": "El código es incorrecto o ha caducado"
             },
             "my_transfers": "Mis transferencias",
             "accept_transfer": "Aceptar transferencia",
@@ -338,7 +340,18 @@
             "sign_out_linked_body": "La app sincroniza una última vez y después elimina los datos de este dispositivo. En tu cuenta se conserva todo.",
             "sign_out_loss_title": "No todo está guardado",
             "sign_out_loss_body": "Aún no están en tu cuenta: {{changes}} cambios, {{photos}} fotos. Se perderán si cierras la sesión ahora. Comprueba tu conexión a internet o exporta antes tus datos.",
-            "sign_out_anyway": "Cerrar sesión de todos modos"
+            "sign_out_anyway": "Cerrar sesión de todos modos",
+            "reset": {
+                "title": "Establecer una nueva contraseña",
+                "intro": "Introduce el correo electrónico de tu cuenta. Te enviaremos un código para establecer una nueva contraseña.",
+                "request": "Solicitar código",
+                "sent": "Si existe una cuenta para {{email}}, hay un correo con un código en camino. Mira también en la carpeta de spam.",
+                "code": "Código del correo",
+                "code_missing": "Introduce el código del correo",
+                "new_password": "Nueva contraseña",
+                "submit": "Guardar contraseña",
+                "resend": "Solicitar un código nuevo"
+            }
         },
         "browser_data": {
             "section": "Este navegador",

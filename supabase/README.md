@@ -100,6 +100,22 @@ select vault.create_secret('https://<ref>.supabase.co', 'project_url');
 select vault.create_secret('<service role key>', 'service_role_key');
 ```
 
+## Account mails
+
+`supabase/templates/auth_mails.json` holds the texts of the mails Supabase
+Auth sends (confirming an address, code for a new password) in all six
+languages. Supabase keeps one template per mail, so
+`tool/mail/auth_mails.mjs` builds one that picks the language the app stored
+when registering, with German as the fallback.
+
+The workflow *Set account mails* puts them on a project, only by hand.
+"Forgot password" depends on it: the app asks for the code from the mail, and
+Supabase's default mail contains only a link. Without an own SMTP server
+Supabase delivers mails only to members of the project's organization, and
+only a few per hour.
+
+To look at the mails: `node tool/mail/auth_mails.mjs render <folder>`.
+
 ## Backups
 
 `.github/workflows/server-backup.yml` writes a backup of `dev` every night at

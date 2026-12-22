@@ -224,7 +224,8 @@
                 "signed_out": "Déconnecté",
                 "deleted": "Votre compte a été supprimé",
                 "confirmation_sent": "Nous avons envoyé un e-mail de confirmation à {{email}}",
-                "password_reset_sent": "Nous avons envoyé un lien de réinitialisation à {{email}}"
+                "password_reset_sent": "Nous avons envoyé le code",
+                "password_changed": "Ton nouveau mot de passe est enregistré"
             },
             "errors": {
                 "invalid_credentials": "Adresse e-mail ou mot de passe incorrect",
@@ -235,7 +236,8 @@
                 "rate_limited": "Trop de tentatives. Veuillez réessayer plus tard",
                 "network": "Le serveur est injoignable. Vérifiez votre connexion internet",
                 "not_signed_in": "Veuillez vous reconnecter",
-                "unknown": "Cela n’a pas fonctionné. Veuillez réessayer"
+                "unknown": "Cela n’a pas fonctionné. Veuillez réessayer",
+                "invalid_code": "Le code est incorrect ou a expiré"
             },
             "my_transfers": "Mes transferts",
             "accept_transfer": "Accepter un transfert",
@@ -338,7 +340,18 @@
             "sign_out_linked_body": "L'application synchronise une dernière fois, puis supprime les données de cet appareil. Tout reste dans votre compte.",
             "sign_out_loss_title": "Tout n'est pas enregistré",
             "sign_out_loss_body": "Pas encore dans votre compte : {{changes}} modifications, {{photos}} photos. Elles seront perdues si vous vous déconnectez maintenant. Vérifiez votre connexion internet ou exportez d'abord vos données.",
-            "sign_out_anyway": "Se déconnecter quand même"
+            "sign_out_anyway": "Se déconnecter quand même",
+            "reset": {
+                "title": "Définir un nouveau mot de passe",
+                "intro": "Saisis l’adresse e-mail de ton compte. Nous t’enverrons un code pour définir un nouveau mot de passe.",
+                "request": "Demander un code",
+                "sent": "S’il existe un compte pour {{email}}, un e-mail avec un code est en route. Regarde aussi dans les courriers indésirables.",
+                "code": "Code reçu par e-mail",
+                "code_missing": "Saisis le code reçu par e-mail",
+                "new_password": "Nouveau mot de passe",
+                "submit": "Enregistrer le mot de passe",
+                "resend": "Demander un nouveau code"
+            }
         },
         "browser_data": {
             "section": "Ce navigateur",

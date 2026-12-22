@@ -1,0 +1,18 @@
+{
+    "confirmation": {
+        "de": {"subject": "Bestätige deine E-Mail-Adresse", "text": "Willkommen bei Birdbreeder! Bestätige bitte deine E-Mail-Adresse, danach kannst du dich in der App anmelden.", "button": "E-Mail-Adresse bestätigen", "ignore": "Du hast kein Konto erstellt? Dann ignoriere diese Mail einfach."},
+        "en": {"subject": "Confirm your email address", "text": "Welcome to Birdbreeder! Please confirm your email address, then you can sign in to the app.", "button": "Confirm email address", "ignore": "Did you not create an account? Then simply ignore this mail."},
+        "es": {"subject": "Confirma tu correo electrónico", "text": "¡Te damos la bienvenida a Birdbreeder! Confirma tu correo electrónico y después podrás iniciar sesión en la aplicación.", "button": "Confirmar correo electrónico", "ignore": "¿No has creado ninguna cuenta? Entonces ignora este correo."},
+        "fr": {"subject": "Confirme ton adresse e-mail", "text": "Bienvenue sur Birdbreeder ! Confirme ton adresse e-mail, tu pourras ensuite te connecter dans l’application.", "button": "Confirmer l’adresse e-mail", "ignore": "Tu n’as pas créé de compte ? Ignore simplement cet e-mail."},
+        "it": {"subject": "Conferma il tuo indirizzo e-mail", "text": "Ti diamo il benvenuto in Birdbreeder! Conferma il tuo indirizzo e-mail, poi potrai accedere all’app.", "button": "Conferma indirizzo e-mail", "ignore": "Non hai creato un account? Allora ignora questa e-mail."},
+        "nl": {"subject": "Bevestig je e-mailadres", "text": "Welkom bij Birdbreeder! Bevestig je e-mailadres, daarna kun je inloggen in de app.", "button": "E-mailadres bevestigen", "ignore": "Heb je geen account aangemaakt? Negeer deze e-mail dan."}
+    },
+    "recovery": {
+        "de": {"subject": "Dein Code für ein neues Passwort", "text": "Gib diesen Code in Birdbreeder ein, um ein neues Passwort zu setzen. Er ist eine Stunde gültig.", "ignore": "Du hast das nicht angefordert? Dann ignoriere diese Mail, dein Passwort bleibt unverändert. Gib den Code an niemanden weiter."},
+        "en": {"subject": "Your code for a new password", "text": "Enter this code in Birdbreeder to set a new password. It is valid for one hour.", "ignore": "Did you not request this? Then ignore this mail, your password stays the same. Do not share the code with anyone."},
+        "es": {"subject": "Tu código para una nueva contraseña", "text": "Introduce este código en Birdbreeder para establecer una nueva contraseña. Es válido durante una hora.", "ignore": "¿No lo has solicitado? Entonces ignora este correo, tu contraseña no cambia. No compartas el código con nadie."},
+        "fr": {"subject": "Ton code pour un nouveau mot de passe", "text": "Saisis ce code dans Birdbreeder pour définir un nouveau mot de passe. Il est valable une heure.", "ignore": "Tu n’as rien demandé ? Ignore cet e-mail, ton mot de passe reste inchangé. Ne communique ce code à personne."},
+        "it": {"subject": "Il tuo codice per una nuova password", "text": "Inserisci questo codice in Birdbreeder per impostare una nuova password. È valido per un’ora.", "ignore": "Non l’hai richiesto? Allora ignora questa e-mail, la tua password resta invariata. Non condividere il codice con nessuno."},
+        "nl": {"subject": "Je code voor een nieuw wachtwoord", "text": "Vul deze code in Birdbreeder in om een nieuw wachtwoord in te stellen. De code is een uur geldig.", "ignore": "Heb je dit niet aangevraagd? Negeer deze e-mail dan, je wachtwoord blijft hetzelfde. Deel de code met niemand."}
+    }
+}

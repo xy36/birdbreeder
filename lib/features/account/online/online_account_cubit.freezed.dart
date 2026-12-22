@@ -390,6 +390,7 @@ extension OnlineAccountEventPatterns on OnlineAccountEvent {
     TResult Function(OnlineAccountFailed value)? failed,
     TResult Function(OnlineAccountConfirmationSent value)? confirmationSent,
     TResult Function(OnlineAccountPasswordResetSent value)? passwordResetSent,
+    TResult Function(OnlineAccountPasswordChanged value)? passwordChanged,
     TResult Function(OnlineAccountSignedIn value)? signedIn,
     TResult Function(OnlineAccountSignedOut value)? signedOut,
     TResult Function(OnlineAccountDeleted value)? deleted,
@@ -403,6 +404,8 @@ extension OnlineAccountEventPatterns on OnlineAccountEvent {
         return confirmationSent(_that);
       case OnlineAccountPasswordResetSent() when passwordResetSent != null:
         return passwordResetSent(_that);
+      case OnlineAccountPasswordChanged() when passwordChanged != null:
+        return passwordChanged(_that);
       case OnlineAccountSignedIn() when signedIn != null:
         return signedIn(_that);
       case OnlineAccountSignedOut() when signedOut != null:
@@ -434,6 +437,8 @@ extension OnlineAccountEventPatterns on OnlineAccountEvent {
         confirmationSent,
     required TResult Function(OnlineAccountPasswordResetSent value)
         passwordResetSent,
+    required TResult Function(OnlineAccountPasswordChanged value)
+        passwordChanged,
     required TResult Function(OnlineAccountSignedIn value) signedIn,
     required TResult Function(OnlineAccountSignedOut value) signedOut,
     required TResult Function(OnlineAccountDeleted value) deleted,
@@ -446,6 +451,8 @@ extension OnlineAccountEventPatterns on OnlineAccountEvent {
         return confirmationSent(_that);
       case OnlineAccountPasswordResetSent():
         return passwordResetSent(_that);
+      case OnlineAccountPasswordChanged():
+        return passwordChanged(_that);
       case OnlineAccountSignedIn():
         return signedIn(_that);
       case OnlineAccountSignedOut():
@@ -472,6 +479,7 @@ extension OnlineAccountEventPatterns on OnlineAccountEvent {
     TResult? Function(OnlineAccountFailed value)? failed,
     TResult? Function(OnlineAccountConfirmationSent value)? confirmationSent,
     TResult? Function(OnlineAccountPasswordResetSent value)? passwordResetSent,
+    TResult? Function(OnlineAccountPasswordChanged value)? passwordChanged,
     TResult? Function(OnlineAccountSignedIn value)? signedIn,
     TResult? Function(OnlineAccountSignedOut value)? signedOut,
     TResult? Function(OnlineAccountDeleted value)? deleted,
@@ -484,6 +492,8 @@ extension OnlineAccountEventPatterns on OnlineAccountEvent {
         return confirmationSent(_that);
       case OnlineAccountPasswordResetSent() when passwordResetSent != null:
         return passwordResetSent(_that);
+      case OnlineAccountPasswordChanged() when passwordChanged != null:
+        return passwordChanged(_that);
       case OnlineAccountSignedIn() when signedIn != null:
         return signedIn(_that);
       case OnlineAccountSignedOut() when signedOut != null:
@@ -512,6 +522,7 @@ extension OnlineAccountEventPatterns on OnlineAccountEvent {
     TResult Function(AccountError error)? failed,
     TResult Function(String email)? confirmationSent,
     TResult Function(String email)? passwordResetSent,
+    TResult Function()? passwordChanged,
     TResult Function()? signedIn,
     TResult Function()? signedOut,
     TResult Function()? deleted,
@@ -525,6 +536,8 @@ extension OnlineAccountEventPatterns on OnlineAccountEvent {
         return confirmationSent(_that.email);
       case OnlineAccountPasswordResetSent() when passwordResetSent != null:
         return passwordResetSent(_that.email);
+      case OnlineAccountPasswordChanged() when passwordChanged != null:
+        return passwordChanged();
       case OnlineAccountSignedIn() when signedIn != null:
         return signedIn();
       case OnlineAccountSignedOut() when signedOut != null:
@@ -554,6 +567,7 @@ extension OnlineAccountEventPatterns on OnlineAccountEvent {
     required TResult Function(AccountError error) failed,
     required TResult Function(String email) confirmationSent,
     required TResult Function(String email) passwordResetSent,
+    required TResult Function() passwordChanged,
     required TResult Function() signedIn,
     required TResult Function() signedOut,
     required TResult Function() deleted,
@@ -566,6 +580,8 @@ extension OnlineAccountEventPatterns on OnlineAccountEvent {
         return confirmationSent(_that.email);
       case OnlineAccountPasswordResetSent():
         return passwordResetSent(_that.email);
+      case OnlineAccountPasswordChanged():
+        return passwordChanged();
       case OnlineAccountSignedIn():
         return signedIn();
       case OnlineAccountSignedOut():
@@ -592,6 +608,7 @@ extension OnlineAccountEventPatterns on OnlineAccountEvent {
     TResult? Function(AccountError error)? failed,
     TResult? Function(String email)? confirmationSent,
     TResult? Function(String email)? passwordResetSent,
+    TResult? Function()? passwordChanged,
     TResult? Function()? signedIn,
     TResult? Function()? signedOut,
     TResult? Function()? deleted,
@@ -604,6 +621,8 @@ extension OnlineAccountEventPatterns on OnlineAccountEvent {
         return confirmationSent(_that.email);
       case OnlineAccountPasswordResetSent() when passwordResetSent != null:
         return passwordResetSent(_that.email);
+      case OnlineAccountPasswordChanged() when passwordChanged != null:
+        return passwordChanged();
       case OnlineAccountSignedIn() when signedIn != null:
         return signedIn();
       case OnlineAccountSignedOut() when signedOut != null:
@@ -809,6 +828,27 @@ class _$OnlineAccountPasswordResetSentCopyWithImpl<$Res>
           : email // ignore: cast_nullable_to_non_nullable
               as String,
     ));
+  }
+}
+
+/// @nodoc
+
+class OnlineAccountPasswordChanged implements OnlineAccountEvent {
+  const OnlineAccountPasswordChanged();
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is OnlineAccountPasswordChanged);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  String toString() {
+    return 'OnlineAccountEvent.passwordChanged()';
   }
 }
 

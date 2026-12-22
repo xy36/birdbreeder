@@ -184,6 +184,8 @@ auf Kontakte; „eigener Vogel“ heißt: Besitzer ist dieser Kontakt.
 | B-101 | Automatisch verknüpfen | Nach der Anmeldung lädt die App den Bestand ohne Rückfrage hoch oder herunter. Sie fragt nur, wenn beide Seiten Einträge haben (übernehmen oder zusammenführen) und nach dem Einspielen eines Backups des eigenen Bestands (welcher Stand gilt). Daten eines anderen Kontos mischt sie nie dazu. | vorgeschlagen | 21.12.2026 |
 | B-102 | Konto löschen | Mit dem Konto verschwinden auch die Daten auf dem Gerät; der Dialog verweist vorher auf den Export. | beschlossen | 21.12.2026 |
 | B-99a | Umsetzung des Übergangs | Die 30 Tage zählen ab dem ersten Start der neuen Version mit vorhandenen Daten, nicht ab der Veröffentlichung. Ein Hinweis unten zeigt die restlichen Tage und lässt sich bis zum nächsten Start schließen. Danach weist jede Änderung an Datensätzen und am Papierkorb auf das Konto hin; Ansehen, Exporte, Backups, PDF-Kopfzeilen und Drucken gehen weiter. Eine Anmeldung hebt die Sperre sofort auf. Builds ohne Server sperren nie. | beschlossen | 21.12.2026 |
+| B-104 | Passwort vergessen | Die Mail enthält einen sechsstelligen Code statt eines Links. Man gibt ihn zusammen mit dem neuen Passwort in der App ein und ist danach angemeldet. Das geht in App und Browser gleich, egal auf welchem Gerät man die Mail liest. | vorgeschlagen | 22.12.2026 |
+| B-104a | Mailtexte | Eine Vorlage je Mail enthält alle sechs Sprachen und wählt nach der Sprache, die die App bei der Registrierung mitgibt; sonst Deutsch. | vorgeschlagen | 22.12.2026 |
 
 ## Offene Punkte mit Frist
 

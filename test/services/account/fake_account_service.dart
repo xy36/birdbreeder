@@ -16,6 +16,12 @@ class FakeAccountService implements AccountService {
   /// When set, the next call throws this error once.
   AccountError? failWith;
 
+  /// The language of the last registration.
+  String? language;
+
+  /// When set, calls wait for it.
+  Completer<void>? hold;
+
   /// Whether `register` waits for a confirmation link.
   bool requireConfirmation = false;
 
@@ -33,6 +39,7 @@ class FakeAccountService implements AccountService {
 
   Future<void> _call(String call) async {
     calls.add(call);
+    await hold?.future;
     final error = failWith;
     failWith = null;
     if (error != null) throw AccountException(error);
@@ -45,7 +52,9 @@ class FakeAccountService implements AccountService {
   Future<AccountUser?> register({
     required String email,
     required String password,
+    String? language,
   }) async {
+    this.language = language;
     await _call('register $email');
     if (requireConfirmation) return null;
     return _current = _user(email);
@@ -69,6 +78,16 @@ class FakeAccountService implements AccountService {
   @override
   Future<void> sendPasswordReset(String email) =>
       _call('sendPasswordReset $email');
+
+  @override
+  Future<AccountUser> resetPassword({
+    required String email,
+    required String code,
+    required String password,
+  }) async {
+    await _call('resetPassword $email $code');
+    return _current = _user(email);
+  }
 
   @override
   Future<void> resendConfirmation(String email) =>

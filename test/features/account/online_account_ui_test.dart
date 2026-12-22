@@ -1,6 +1,7 @@
 import 'package:birdbreeder/features/account/online/online_account_card.dart';
 import 'package:birdbreeder/features/account/online/online_account_cubit.dart';
 import 'package:birdbreeder/features/account/online/online_sign_in_page.dart';
+import 'package:birdbreeder/features/account/online/password_reset_page.dart';
 import 'package:birdbreeder/features/backup/cubit/backup_cubit.dart';
 import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
@@ -164,6 +165,58 @@ void main() {
 
       expect(backup.exports, 1);
       expect(service.calls, isEmpty);
+    });
+  });
+
+  group('forgotten password', () {
+    Future<void> requestCode(WidgetTester tester) async {
+      await tester.tap(find.text(online.forgot_password));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextFormField), 'a@example.com');
+      await tester.tap(find.widgetWithText(FilledButton, online.reset.request));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> submit(WidgetTester tester, {required String password}) async {
+      final fields = find.byType(TextFormField);
+      await tester.enterText(fields.at(0), '123 456');
+      await tester.enterText(fields.at(1), password);
+      await tester.enterText(fields.at(2), password);
+      await tester.tap(find.widgetWithText(FilledButton, online.reset.submit));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('sets a new password with the code and signs in',
+        (tester) async {
+      var signedIn = 0;
+      await pump(tester, OnlineSignInView(onSignedIn: () => signedIn++));
+      await requestCode(tester);
+      expect(
+        find.text(online.reset.sent(Email: 'a@example.com')),
+        findsOneWidget,
+      );
+
+      await submit(tester, password: 'short');
+      expect(find.text(online.password_too_short), findsOneWidget);
+
+      await submit(tester, password: 'long-enough');
+      expect(service.calls, [
+        'sendPasswordReset a@example.com',
+        'resetPassword a@example.com 123456',
+      ]);
+      expect(find.byType(PasswordResetPage), findsNothing);
+      expect(signedIn, 1);
+    });
+
+    testWidgets('a wrong code keeps the input', (tester) async {
+      await pump(tester, const OnlineSignInView());
+      await requestCode(tester);
+      service.failWith = AccountError.invalidCode;
+
+      await submit(tester, password: 'long-enough');
+
+      expect(find.byType(PasswordResetPage), findsOneWidget);
+      expect(find.text('long-enough'), findsWidgets);
     });
   });
 
