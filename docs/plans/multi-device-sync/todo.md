@@ -38,8 +38,10 @@ Aufgaben, die nur du erledigen kannst. Stand: 12.12.2026. Erledigtes abhaken
 
 ## Bei Gelegenheit
 
-- [ ] Den Nutzer mit **v1.13.0** fragen, ob er ein Backup als Testdaten zur
-  Verfügung stellt (wird vor dem Einchecken anonymisiert, B-19a). Nicht mehr
-  nötig für Paket 1.11, das mit Backups aus dem Original-Code von v1.13 und
-  v1.18 abgesichert ist; ein echtes Backup würde zusätzlich Sonderfälle aus
-  der Praxis abdecken.
+- [x] Backup des bestehenden Nutzers als Testdaten (B-19a): am 22.12.2026
+  lokal geprüft, nichts eingecheckt. Update, Hochladen und ein zweites Gerät
+  ohne Verlust. Das Backup hat Schema 6, stammt also aus v1.15, nicht v1.13.
+- [ ] **Den bestehenden Nutzer freischalten** (B-99), sobald er in der neuen
+  Version ein Konto hat: im SQL-Editor von `prod`
+  `select public.grant_plan('<seine E-Mail>', 'internal');`. Ohne das kann er
+  keinen Vogel mehr anlegen, sein Bestand liegt über dem Gratis-Limit.
