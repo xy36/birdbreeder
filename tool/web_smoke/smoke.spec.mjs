@@ -2,7 +2,18 @@
 // the browser's own database, finds the data again after a reload and offline,
 // and lets only one tab use it.
 import { readFileSync } from 'node:fs';
-import { expect, test } from '@playwright/test';
+import { expect, test as base } from '@playwright/test';
+import { serve } from './serve.mjs';
+
+/** Every test gets its own server, so one can go down without the others. */
+const test = base.extend({
+  server: async ({}, use) => {
+    const server = await serve();
+    await use(server);
+    await server.stop();
+  },
+  baseURL: async ({ server }, use) => use(server.url),
+});
 
 const texts = JSON.parse(
   readFileSync(new URL('../../lib/i18n/de.i18n.json', import.meta.url), 'utf8'),
@@ -56,7 +67,7 @@ async function createProfile(page) {
   await expect(home(page)).toBeVisible();
 }
 
-test('keeps the data over a reload and offline', async ({ page, context }) => {
+test('keeps the data over a reload and without the server', async ({ page, server }) => {
   const problems = watch(page);
   await createProfile(page);
 
@@ -65,7 +76,7 @@ test('keeps the data over a reload and offline', async ({ page, context }) => {
   await expect(home(page)).toBeVisible();
 
   await page.evaluate(() => navigator.serviceWorker.ready);
-  await context.setOffline(true);
+  await server.stop();
   await page.reload();
   await showSemantics(page);
   await expect(home(page)).toBeVisible();

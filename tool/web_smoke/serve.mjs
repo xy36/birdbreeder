@@ -1,13 +1,11 @@
 // Serves the web build with the headers from its _headers file, like
 // Cloudflare Pages does, so the test runs under the real security policy.
-//
-//   node serve.mjs <build folder> <port>
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { extname, join, resolve, sep } from 'node:path';
+import { extname, join, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const [folder, port] = process.argv.slice(2);
-const root = resolve(folder);
+const root = fileURLToPath(new URL('../../build/web', import.meta.url));
 
 const types = {
   '.css': 'text/css',
@@ -36,14 +34,14 @@ for (const line of readFileSync(join(root, '_headers'), 'utf8').split('\n')) {
   }
 }
 
-createServer((request, response) => {
+function answer(request, response) {
   const path = decodeURIComponent(new URL(request.url, 'http://x').pathname);
   for (const rule of rules) {
     if (rule.path !== '/*' && rule.path !== path) continue;
     for (const [name, value] of rule.headers) response.setHeader(name, value);
   }
   let file = join(root, path);
-  if (!file.startsWith(root + sep) && file !== root) {
+  if (!file.startsWith(root + sep)) {
     response.writeHead(403).end();
     return;
   }
@@ -56,4 +54,18 @@ createServer((request, response) => {
     types[extname(file)] ?? 'application/octet-stream',
   );
   response.end(readFileSync(file));
-}).listen(Number(port));
+}
+
+/** Starts the server on a free port. */
+export async function serve() {
+  const server = createServer(answer);
+  await new Promise((done) => server.listen(0, 'localhost', done));
+  return {
+    url: `http://localhost:${server.address().port}`,
+    async stop() {
+      const closed = new Promise((done) => server.close(done));
+      server.closeAllConnections();
+      await closed;
+    },
+  };
+}
