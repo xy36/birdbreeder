@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test smoke.spec.mjs",
+    "test:account": "playwright test account.spec.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0"

@@ -19,6 +19,12 @@ const types = {
   '.wasm': 'application/wasm',
 };
 
+/** The policy names the hosted server only; tests use a local one. */
+const allowServer = (value) => process.env.SUPABASE_URL
+  ? value.replace("connect-src 'self'",
+    `connect-src 'self' ${process.env.SUPABASE_URL}`)
+  : value;
+
 /** `_headers`: a path per block, its headers indented below. */
 const rules = [];
 for (const line of readFileSync(join(root, '_headers'), 'utf8').split('\n')) {
@@ -29,7 +35,7 @@ for (const line of readFileSync(join(root, '_headers'), 'utf8').split('\n')) {
     const [, name, value] = /^\s*([^:]+):\s*(.*)$/.exec(line);
     // Plain http on localhost must not be upgraded.
     if (name !== 'Strict-Transport-Security') {
-      rules.at(-1).headers.push([name, value]);
+      rules.at(-1).headers.push([name, allowServer(value)]);
     }
   }
 }

@@ -116,7 +116,7 @@ jobs:
   supabase:
     name: Supabase database
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -177,6 +177,35 @@ jobs:
           SUPABASE_URL="$API_URL" SUPABASE_ANON_KEY="$ANON_KEY" \
             SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY" \
             flutter test --tags supabase --no-pub
+
+      # Registering, syncing to a second device and signing out in a browser.
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tool/web_smoke/package-lock.json
+
+      - name: Web smoke test with an account
+        run: |
+          eval "$(supabase status -o env | grep -E '^(API_URL|ANON_KEY)=')"
+          flutter build web --wasm --no-web-resources-cdn \
+            -t lib/main_development.dart --no-pub \
+            --dart-define=SUPABASE_URL="$API_URL" \
+            --dart-define=SUPABASE_PUBLISHABLE_KEY="$ANON_KEY"
+          cd tool/web_smoke
+          npm ci
+          npx playwright install --with-deps chromium
+          SUPABASE_URL="$API_URL" npm run test:account -- --project chromium
+
+      - name: Keep screenshots of failures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-smoke-account
+          path: tool/web_smoke/test-results
+          if-no-files-found: ignore
+          retention-days: 7
 
   # Deploys the web app to Cloudflare Pages once the checks pass (B-86):
   # a merge to main updates `dev`, a pull request gets its own preview.

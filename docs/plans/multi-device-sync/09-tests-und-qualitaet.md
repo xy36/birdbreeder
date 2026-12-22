@@ -38,7 +38,7 @@
 | Integration App ↔ Server | `dart test` (ohne UI) gegen die lokale Supabase-Instanz | Registrieren/Anmelden, Bestand verknüpfen, Übergabe von Konto A an Konto B (mit und ohne Sync), Kontingent-Überschreitung, Konto löschen | jeder PR |
 | Sync-Konvergenz | eigener Testtreiber (B-75) | siehe unten | jeder PR (kurz), nachts (lang) |
 | Web-Rauchtest | Playwright in Chromium, Firefox und WebKit (Safari), `tool/web_smoke`, Build ohne Server mit den echten Sicherheits-Headern | Start, Profil anlegen, Daten nach Neuladen und bei abgeschaltetem Server noch da, nur ein aktiver Tab, keine Fehler oder CSP-Verstöße | jeder PR |
-| Web-Rauchtest mit Konto (offen) | Playwright gegen die Vorschau-Deployments | Login, Vogel anlegen, Abmelden leert die Daten, Übergabe-Seite `/t/<code>` liefert Open-Graph-Tags | vor Release |
+| Web-Rauchtest mit Konto | Playwright in Chromium gegen die lokale Supabase in CI | Registrieren, Profil anlegen, Daten auf dem zweiten Gerät, Abmelden entfernt die Daten vom Gerät | jeder PR |
 | Manuell | Release-Checkliste (B-70) | siehe unten | vor jedem Release |
 | Beta | TestFlight / Play Testing | echte Bestände (G3) | Phase 4 |
 
