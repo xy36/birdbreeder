@@ -119,36 +119,52 @@ class _Section extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           AccountSectionLabel(icon: icon, label: label),
-          AccountCard(
-            child: Column(
-              children: [
-                for (final (index, page) in pages.indexed)
-                  _Highlighted(
-                    selected: page == selected,
-                    child: AccountRow(
-                      badge: AccountIconBadge(
-                        icon: page.icon,
-                        background: scheme.primaryContainer,
-                        foreground: scheme.onPrimaryContainer,
-                      ),
-                      title: page.getLabel(context),
-                      subtitle: Text(page.getSubtitle(context)),
-                      trailing: const Icon(AppIcons.chevronRight),
-                      showDivider: index < pages.length - 1,
-                      onTap: () =>
-                          context.read<MenuCubit>().emitMenuState(page),
-                    ),
-                  ),
-              ],
+          MenuPageCard(pages: pages, selected: selected),
+        ],
+      ),
+    );
+  }
+}
+
+/// A card listing [pages] as rows that open them.
+class MenuPageCard extends StatelessWidget {
+  /// Creates the card; [selected] is highlighted.
+  const MenuPageCard({required this.pages, this.selected, super.key});
+
+  /// The pages, in order.
+  final List<MenuPage> pages;
+
+  /// The page shown beside the menu, if any.
+  final MenuPage? selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return AccountCard(
+      child: Column(
+        children: [
+          for (final (index, page) in pages.indexed)
+            _Highlighted(
+              selected: page == selected,
+              child: AccountRow(
+                badge: AccountIconBadge(
+                  icon: page.icon,
+                  background: scheme.primaryContainer,
+                  foreground: scheme.onPrimaryContainer,
+                ),
+                title: page.getLabel(context),
+                subtitle: Text(page.getSubtitle(context)),
+                trailing: const Icon(AppIcons.chevronRight),
+                showDivider: index < pages.length - 1,
+                onTap: () => context.read<MenuCubit>().emitMenuState(page),
+              ),
             ),
-          ),
         ],
       ),
     );

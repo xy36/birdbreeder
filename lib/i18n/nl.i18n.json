@@ -1551,11 +1551,16 @@
         },
         "passport_import": {
             "title": "Vogelpaspoort importeren",
-            "description": "Een vogel van een andere kweker overnemen"
+            "description": "Een vogel van een andere kweker overnemen",
+            "short": "Paspoort"
         },
         "trash": {
             "title": "Prullenbak",
             "description": "Verwijderde items 30 dagen herstellen"
+        },
+        "rail": {
+            "extend": "Navigatie uitklappen",
+            "collapse": "Navigatie inklappen"
         }
     },
     "error": {

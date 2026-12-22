@@ -1,13 +1,14 @@
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/features/menu/presentation/cubit/menu_cubit.dart';
 import 'package:birdbreeder/features/menu/presentation/master_detail/master_detail_frame.dart';
-import 'package:birdbreeder/models/routing/menu_pages.dart';
+import 'package:birdbreeder/features/menu/presentation/menu_layout.dart';
 import 'package:birdbreeder/shared/icons.dart';
 
 /// App bar of the pages the navigation shell shows directly.
 ///
 /// Primary destinations have no leading button; the bottom bar or the rail
-/// is the way out. Pages reached through "More" get a back button to it.
+/// is the way out. Pages reached through a hub such as "More" get a back
+/// button to it.
 class SharedAppBarWithDrawer extends StatelessWidget
     implements PreferredSizeWidget {
   const SharedAppBarWithDrawer({
@@ -25,7 +26,7 @@ class SharedAppBarWithDrawer extends StatelessWidget
 
   final List<Widget>? actions;
 
-  /// Suppresses the back-to-"More" button, e.g. when the page is shown as a
+  /// Suppresses the button back to the hub, e.g. when the page is shown as a
   /// picker inside a sheet.
   final bool hideMenuButton;
 
@@ -34,22 +35,21 @@ class SharedAppBarWithDrawer extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     final page = context.watch<MenuCubit?>()?.state.page;
-    final showBack = !hideMenuButton &&
-        (page?.isUnderMore ?? false) &&
-        !BesideMenu.contains(context);
+    final hub = hideMenuButton || BesideMenu.contains(context)
+        ? null
+        : page?.hubIn(direct: MenuLayout.isDirect(context));
     return AppBar(
       title: titleWidget ?? Text(title ?? ''),
       actions: actions,
       bottom: bottom,
       automaticallyImplyLeading: false,
-      leading: showBack
-          ? IconButton(
+      leading: hub == null
+          ? null
+          : IconButton(
               icon: const Icon(AppIcons.arrowBack),
               tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-              onPressed: () =>
-                  context.read<MenuCubit>().emitMenuState(MenuPage.more),
-            )
-          : null,
+              onPressed: () => context.read<MenuCubit>().emitMenuState(hub),
+            ),
     );
   }
 

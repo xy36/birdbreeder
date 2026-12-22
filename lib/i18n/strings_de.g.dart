@@ -14,7 +14,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   ///
   /// Usage:
   /// final t = Translations.of(context);
-  static Translations of(BuildContext context) => InheritedLocaleData.of<AppLocale, Translations>(context).translations;
+  static Translations of(BuildContext context) =>
+      InheritedLocaleData.of<AppLocale, Translations>(context).translations;
 
   /// You can call this constructor and build your own translation instance of this locale.
   /// Constructing via the enum [AppLocale.build] is preferred.
@@ -23,7 +24,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
       PluralResolver? cardinalResolver,
       PluralResolver? ordinalResolver,
       TranslationMetadata<AppLocale, Translations>? meta})
-      : assert(overrides == null, 'Set "translation_overrides: true" in order to enable this feature.'),
+      : assert(overrides == null,
+            'Set "translation_overrides: true" in order to enable this feature.'),
         $meta = meta ??
             TranslationMetadata(
               locale: AppLocale.de,
@@ -38,51 +40,77 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
   late final Translations _root = this; // ignore: unused_field
 
-  Translations $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => Translations(meta: meta ?? this.$meta);
+  Translations $copyWith(
+          {TranslationMetadata<AppLocale, Translations>? meta}) =>
+      Translations(meta: meta ?? this.$meta);
 
   // Translations
   late final TranslationsAppDe app = TranslationsAppDe.internal(_root);
-  late final TranslationsOnboardingDe onboarding = TranslationsOnboardingDe.internal(_root);
-  late final TranslationsFinancesDe finances = TranslationsFinancesDe.internal(_root);
-  late final TranslationsAccountDe account = TranslationsAccountDe.internal(_root);
+  late final TranslationsOnboardingDe onboarding =
+      TranslationsOnboardingDe.internal(_root);
+  late final TranslationsFinancesDe finances =
+      TranslationsFinancesDe.internal(_root);
+  late final TranslationsAccountDe account =
+      TranslationsAccountDe.internal(_root);
   late final TranslationsBackupDe backup = TranslationsBackupDe.internal(_root);
-  late final TranslationsBreedingsDe breedings = TranslationsBreedingsDe.internal(_root);
+  late final TranslationsBreedingsDe breedings =
+      TranslationsBreedingsDe.internal(_root);
   late final TranslationsColorsDe colors = TranslationsColorsDe.internal(_root);
   late final TranslationsCagesDe cages = TranslationsCagesDe.internal(_root);
-  late final TranslationsSpeciesDe species = TranslationsSpeciesDe.internal(_root);
-  late final TranslationsContactsDe contacts = TranslationsContactsDe.internal(_root);
-  late final TranslationsBreedingPlannerDe breeding_planner = TranslationsBreedingPlannerDe.internal(_root);
-  late final TranslationsBreedingPairsDe breeding_pairs = TranslationsBreedingPairsDe.internal(_root);
-  late final TranslationsResourcesDe resources = TranslationsResourcesDe.internal(_root);
+  late final TranslationsSpeciesDe species =
+      TranslationsSpeciesDe.internal(_root);
+  late final TranslationsContactsDe contacts =
+      TranslationsContactsDe.internal(_root);
+  late final TranslationsBreedingPlannerDe breeding_planner =
+      TranslationsBreedingPlannerDe.internal(_root);
+  late final TranslationsBreedingPairsDe breeding_pairs =
+      TranslationsBreedingPairsDe.internal(_root);
+  late final TranslationsResourcesDe resources =
+      TranslationsResourcesDe.internal(_root);
   late final TranslationsBirdsDe birds = TranslationsBirdsDe.internal(_root);
-  late final TranslationsPedigreeDe pedigree = TranslationsPedigreeDe.internal(_root);
-  late final TranslationsInbreedingDe inbreeding = TranslationsInbreedingDe.internal(_root);
+  late final TranslationsPedigreeDe pedigree =
+      TranslationsPedigreeDe.internal(_root);
+  late final TranslationsInbreedingDe inbreeding =
+      TranslationsInbreedingDe.internal(_root);
   late final TranslationsBirdDe bird = TranslationsBirdDe.internal(_root);
-  late final TranslationsPairDetailDe pair_detail = TranslationsPairDetailDe.internal(_root);
+  late final TranslationsPairDetailDe pair_detail =
+      TranslationsPairDetailDe.internal(_root);
   late final TranslationsBroodDe brood = TranslationsBroodDe.internal(_root);
   late final TranslationsEggDe egg = TranslationsEggDe.internal(_root);
   late final TranslationsCommonDe common = TranslationsCommonDe.internal(_root);
   late final TranslationsAuthDe auth = TranslationsAuthDe.internal(_root);
-  late final TranslationsCsvImportDe csv_import = TranslationsCsvImportDe.internal(_root);
+  late final TranslationsCsvImportDe csv_import =
+      TranslationsCsvImportDe.internal(_root);
   late final TranslationsMenuDe menu = TranslationsMenuDe.internal(_root);
   late final TranslationsErrorDe error = TranslationsErrorDe.internal(_root);
   late final TranslationsDialogDe dialog = TranslationsDialogDe.internal(_root);
-  late final TranslationsPopUpMenuDe pop_up_menu = TranslationsPopUpMenuDe.internal(_root);
+  late final TranslationsPopUpMenuDe pop_up_menu =
+      TranslationsPopUpMenuDe.internal(_root);
   late final TranslationsExportDe export = TranslationsExportDe.internal(_root);
-  late final TranslationsDocumentsDe documents = TranslationsDocumentsDe.internal(_root);
-  late final TranslationsSnackbarsDe snackbars = TranslationsSnackbarsDe.internal(_root);
+  late final TranslationsDocumentsDe documents =
+      TranslationsDocumentsDe.internal(_root);
+  late final TranslationsSnackbarsDe snackbars =
+      TranslationsSnackbarsDe.internal(_root);
   late final TranslationsHomeDe home = TranslationsHomeDe.internal(_root);
-  late final TranslationsCalendarDe calendar = TranslationsCalendarDe.internal(_root);
-  late final TranslationsRemindersDe reminders = TranslationsRemindersDe.internal(_root);
+  late final TranslationsCalendarDe calendar =
+      TranslationsCalendarDe.internal(_root);
+  late final TranslationsRemindersDe reminders =
+      TranslationsRemindersDe.internal(_root);
   late final TranslationsStatsDe stats = TranslationsStatsDe.internal(_root);
-  late final TranslationsDashboardDe dashboard = TranslationsDashboardDe.internal(_root);
+  late final TranslationsDashboardDe dashboard =
+      TranslationsDashboardDe.internal(_root);
   late final TranslationsHealthDe health = TranslationsHealthDe.internal(_root);
-  late final TranslationsPassportDe passport = TranslationsPassportDe.internal(_root);
+  late final TranslationsPassportDe passport =
+      TranslationsPassportDe.internal(_root);
   late final TranslationsTrashDe trash = TranslationsTrashDe.internal(_root);
-  late final TranslationsTransferDe transfer = TranslationsTransferDe.internal(_root);
-  late final TranslationsWebUpdateDe web_update = TranslationsWebUpdateDe.internal(_root);
-  late final TranslationsWebTabsDe web_tabs = TranslationsWebTabsDe.internal(_root);
-  late final TranslationsBestandsDe bestands = TranslationsBestandsDe.internal(_root);
+  late final TranslationsTransferDe transfer =
+      TranslationsTransferDe.internal(_root);
+  late final TranslationsWebUpdateDe web_update =
+      TranslationsWebUpdateDe.internal(_root);
+  late final TranslationsWebTabsDe web_tabs =
+      TranslationsWebTabsDe.internal(_root);
+  late final TranslationsBestandsDe bestands =
+      TranslationsBestandsDe.internal(_root);
   late final TranslationsGateDe gate = TranslationsGateDe.internal(_root);
 }
 
@@ -110,7 +138,8 @@ class TranslationsOnboardingDe {
   String get title => 'Profil einrichten';
 
   /// de: 'Lege dein eigenes Profil an. Es wird als App-Nutzer verwendet, z. B. um deine eigenen Vögel zu kennzeichnen.'
-  String get subtitle => 'Lege dein eigenes Profil an. Es wird als App-Nutzer verwendet, z. B. um deine eigenen Vögel zu kennzeichnen.';
+  String get subtitle =>
+      'Lege dein eigenes Profil an. Es wird als App-Nutzer verwendet, z. B. um deine eigenen Vögel zu kennzeichnen.';
 
   /// de: 'Vorname'
   String get first_name => 'Vorname';
@@ -151,18 +180,26 @@ class TranslationsFinancesDe {
   /// de: 'Übersicht'
   String get overview => 'Übersicht';
 
-  late final TranslationsFinancesCategoriesDe categories = TranslationsFinancesCategoriesDe.internal(_root);
+  late final TranslationsFinancesCategoriesDe categories =
+      TranslationsFinancesCategoriesDe.internal(_root);
 
   /// de: 'Eintrag löschen?'
   String get delete => 'Eintrag löschen?';
 
-  late final TranslationsFinancesAddDe add = TranslationsFinancesAddDe.internal(_root);
-  late final TranslationsFinancesKindDe kind = TranslationsFinancesKindDe.internal(_root);
-  late final TranslationsFinancesSummaryDe summary = TranslationsFinancesSummaryDe.internal(_root);
-  late final TranslationsFinancesViewDe view = TranslationsFinancesViewDe.internal(_root);
-  late final TranslationsFinancesScopeDe scope = TranslationsFinancesScopeDe.internal(_root);
-  late final TranslationsFinancesFilterDe filter = TranslationsFinancesFilterDe.internal(_root);
-  late final TranslationsFinancesSortingDe sorting = TranslationsFinancesSortingDe.internal(_root);
+  late final TranslationsFinancesAddDe add =
+      TranslationsFinancesAddDe.internal(_root);
+  late final TranslationsFinancesKindDe kind =
+      TranslationsFinancesKindDe.internal(_root);
+  late final TranslationsFinancesSummaryDe summary =
+      TranslationsFinancesSummaryDe.internal(_root);
+  late final TranslationsFinancesViewDe view =
+      TranslationsFinancesViewDe.internal(_root);
+  late final TranslationsFinancesScopeDe scope =
+      TranslationsFinancesScopeDe.internal(_root);
+  late final TranslationsFinancesFilterDe filter =
+      TranslationsFinancesFilterDe.internal(_root);
+  late final TranslationsFinancesSortingDe sorting =
+      TranslationsFinancesSortingDe.internal(_root);
 }
 
 // Path: account
@@ -182,17 +219,28 @@ class TranslationsAccountDe {
   /// de: 'Zu Lokal-Modus wechseln'
   String get switch_to_local => 'Zu Lokal-Modus wechseln';
 
-  late final TranslationsAccountSwitchToLocalDialogDe switch_to_local_dialog = TranslationsAccountSwitchToLocalDialogDe.internal(_root);
-  late final TranslationsAccountLocalModeDe local_mode = TranslationsAccountLocalModeDe.internal(_root);
-  late final TranslationsAccountAppearanceDe appearance = TranslationsAccountAppearanceDe.internal(_root);
-  late final TranslationsAccountLanguageDe language = TranslationsAccountLanguageDe.internal(_root);
-  late final TranslationsAccountCurrencyDe currency = TranslationsAccountCurrencyDe.internal(_root);
-  late final TranslationsAccountProfileDe profile = TranslationsAccountProfileDe.internal(_root);
-  late final TranslationsAccountUserDe user = TranslationsAccountUserDe.internal(_root);
-  late final TranslationsAccountEventsDe events = TranslationsAccountEventsDe.internal(_root);
-  late final TranslationsAccountDemoDe demo = TranslationsAccountDemoDe.internal(_root);
-  late final TranslationsAccountOnlineDe online = TranslationsAccountOnlineDe.internal(_root);
-  late final TranslationsAccountBrowserDataDe browser_data = TranslationsAccountBrowserDataDe.internal(_root);
+  late final TranslationsAccountSwitchToLocalDialogDe switch_to_local_dialog =
+      TranslationsAccountSwitchToLocalDialogDe.internal(_root);
+  late final TranslationsAccountLocalModeDe local_mode =
+      TranslationsAccountLocalModeDe.internal(_root);
+  late final TranslationsAccountAppearanceDe appearance =
+      TranslationsAccountAppearanceDe.internal(_root);
+  late final TranslationsAccountLanguageDe language =
+      TranslationsAccountLanguageDe.internal(_root);
+  late final TranslationsAccountCurrencyDe currency =
+      TranslationsAccountCurrencyDe.internal(_root);
+  late final TranslationsAccountProfileDe profile =
+      TranslationsAccountProfileDe.internal(_root);
+  late final TranslationsAccountUserDe user =
+      TranslationsAccountUserDe.internal(_root);
+  late final TranslationsAccountEventsDe events =
+      TranslationsAccountEventsDe.internal(_root);
+  late final TranslationsAccountDemoDe demo =
+      TranslationsAccountDemoDe.internal(_root);
+  late final TranslationsAccountOnlineDe online =
+      TranslationsAccountOnlineDe.internal(_root);
+  late final TranslationsAccountBrowserDataDe browser_data =
+      TranslationsAccountBrowserDataDe.internal(_root);
 }
 
 // Path: backup
@@ -221,8 +269,10 @@ class TranslationsBackupDe {
   /// de: 'Letztes Backup: {{date}}'
   String last_backup({required Object Date}) => 'Letztes Backup: ${Date}';
 
-  late final TranslationsBackupExternalDe external = TranslationsBackupExternalDe.internal(_root);
-  late final TranslationsBackupActionsDe actions = TranslationsBackupActionsDe.internal(_root);
+  late final TranslationsBackupExternalDe external =
+      TranslationsBackupExternalDe.internal(_root);
+  late final TranslationsBackupActionsDe actions =
+      TranslationsBackupActionsDe.internal(_root);
 
   /// de: 'Manuelles Backup'
   String get manual_section => 'Manuelles Backup';
@@ -234,19 +284,29 @@ class TranslationsBackupDe {
   String get no_backup_size => 'Noch kein Backup';
 
   /// de: 'Öffnet den Teilen-Dialog – wähle Drive, Dateien, E-Mail o.ä. Fotos sind enthalten.'
-  String get create_hint => 'Öffnet den Teilen-Dialog – wähle Drive, Dateien, E-Mail o.ä. Fotos sind enthalten.';
+  String get create_hint =>
+      'Öffnet den Teilen-Dialog – wähle Drive, Dateien, E-Mail o.ä. Fotos sind enthalten.';
 
   /// de: 'Z.B. nach Gerätewechsel – spielt einen älteren Stand zurück.'
-  String get restore_hint => 'Z.B. nach Gerätewechsel – spielt einen älteren Stand zurück.';
+  String get restore_hint =>
+      'Z.B. nach Gerätewechsel – spielt einen älteren Stand zurück.';
 
-  late final TranslationsBackupRestoreSheetDe restore_sheet = TranslationsBackupRestoreSheetDe.internal(_root);
-  late final TranslationsBackupMenuDe menu = TranslationsBackupMenuDe.internal(_root);
-  late final TranslationsBackupDeleteDialogDe delete_dialog = TranslationsBackupDeleteDialogDe.internal(_root);
-  late final TranslationsBackupRestoreDialogDe restore_dialog = TranslationsBackupRestoreDialogDe.internal(_root);
-  late final TranslationsBackupReminderDe reminder = TranslationsBackupReminderDe.internal(_root);
-  late final TranslationsBackupEventsDe events = TranslationsBackupEventsDe.internal(_root);
-  late final TranslationsBackupCloudDe cloud = TranslationsBackupCloudDe.internal(_root);
-  late final TranslationsBackupBrowserDe browser = TranslationsBackupBrowserDe.internal(_root);
+  late final TranslationsBackupRestoreSheetDe restore_sheet =
+      TranslationsBackupRestoreSheetDe.internal(_root);
+  late final TranslationsBackupMenuDe menu =
+      TranslationsBackupMenuDe.internal(_root);
+  late final TranslationsBackupDeleteDialogDe delete_dialog =
+      TranslationsBackupDeleteDialogDe.internal(_root);
+  late final TranslationsBackupRestoreDialogDe restore_dialog =
+      TranslationsBackupRestoreDialogDe.internal(_root);
+  late final TranslationsBackupReminderDe reminder =
+      TranslationsBackupReminderDe.internal(_root);
+  late final TranslationsBackupEventsDe events =
+      TranslationsBackupEventsDe.internal(_root);
+  late final TranslationsBackupCloudDe cloud =
+      TranslationsBackupCloudDe.internal(_root);
+  late final TranslationsBackupBrowserDe browser =
+      TranslationsBackupBrowserDe.internal(_root);
 }
 
 // Path: breedings
@@ -317,7 +377,8 @@ class TranslationsColorsDe {
   /// de: 'Farbe'
   String get detail_title => 'Farbe';
 
-  late final TranslationsColorsStatsDe stats = TranslationsColorsStatsDe.internal(_root);
+  late final TranslationsColorsStatsDe stats =
+      TranslationsColorsStatsDe.internal(_root);
 }
 
 // Path: cages
@@ -364,9 +425,12 @@ class TranslationsCagesDe {
   /// de: 'Voliere'
   String get detail_title => 'Voliere';
 
-  late final TranslationsCagesSectionDe section = TranslationsCagesSectionDe.internal(_root);
-  late final TranslationsCagesFieldDe field = TranslationsCagesFieldDe.internal(_root);
-  late final TranslationsCagesUnitsDe units = TranslationsCagesUnitsDe.internal(_root);
+  late final TranslationsCagesSectionDe section =
+      TranslationsCagesSectionDe.internal(_root);
+  late final TranslationsCagesFieldDe field =
+      TranslationsCagesFieldDe.internal(_root);
+  late final TranslationsCagesUnitsDe units =
+      TranslationsCagesUnitsDe.internal(_root);
 
   /// de: 'Belegung'
   String get occupancy => 'Belegung';
@@ -381,22 +445,28 @@ class TranslationsCagesDe {
   String get birds_count_label => 'Vögel';
 
   /// de: 'Aktuell belegt: {{occupied}}. Reduzierung unter {{occupied}} nicht möglich.'
-  String capacity_hint({required Object Occupied}) => 'Aktuell belegt: ${Occupied}. Reduzierung unter ${Occupied} nicht möglich.';
+  String capacity_hint({required Object Occupied}) =>
+      'Aktuell belegt: ${Occupied}. Reduzierung unter ${Occupied} nicht möglich.';
 
   /// de: 'Kapazität nicht gesetzt — bitte Wert hinterlegen'
-  String get capacity_missing_hint => 'Kapazität nicht gesetzt — bitte Wert hinterlegen';
+  String get capacity_missing_hint =>
+      'Kapazität nicht gesetzt — bitte Wert hinterlegen';
 
   /// de: 'LEER'
   String get empty_badge => 'LEER';
 
   /// de: '{{occupied}}/{{capacity}} Plätze belegt'
-  String places_occupied({required Object Occupied, required Object Capacity}) => '${Occupied}/${Capacity} Plätze belegt';
+  String places_occupied(
+          {required Object Occupied, required Object Capacity}) =>
+      '${Occupied}/${Capacity} Plätze belegt';
 
   /// de: 'Keine Käfige für diesen Filter'
   String get empty_filter => 'Keine Käfige für diesen Filter';
 
-  late final TranslationsCagesFiltersDe filters = TranslationsCagesFiltersDe.internal(_root);
-  late final TranslationsCagesTypesDe types = TranslationsCagesTypesDe.internal(_root);
+  late final TranslationsCagesFiltersDe filters =
+      TranslationsCagesFiltersDe.internal(_root);
+  late final TranslationsCagesTypesDe types =
+      TranslationsCagesTypesDe.internal(_root);
 
   /// de: 'Brut · Tag {{day}}'
   String brood_day({required Object Day}) => 'Brut · Tag ${Day}';
@@ -434,7 +504,8 @@ class TranslationsSpeciesDe {
   /// de: 'Art'
   String get detail_title => 'Art';
 
-  late final TranslationsSpeciesSectionDe section = TranslationsSpeciesSectionDe.internal(_root);
+  late final TranslationsSpeciesSectionDe section =
+      TranslationsSpeciesSectionDe.internal(_root);
 
   /// de: 'Bebrütung'
   String get incubation => 'Bebrütung';
@@ -449,10 +520,12 @@ class TranslationsSpeciesDe {
   String lifecycle_total({required Object Days}) => '${Days}T gesamt';
 
   /// de: 'Wird automatisch für Schlupf- und Ausflugs-Prognosen verwendet.'
-  String get lifecycle_hint => 'Wird automatisch für Schlupf- und Ausflugs-Prognosen verwendet.';
+  String get lifecycle_hint =>
+      'Wird automatisch für Schlupf- und Ausflugs-Prognosen verwendet.';
 
   /// de: '{{total}} TAGE GESAMT'
-  String lifecycle_label_total({required Object Total}) => '${Total} TAGE GESAMT';
+  String lifecycle_label_total({required Object Total}) =>
+      '${Total} TAGE GESAMT';
 
   /// de: 'Küken bis Ausflug'
   String get chick_until_fledge => 'Küken bis Ausflug';
@@ -473,7 +546,8 @@ class TranslationsSpeciesDe {
   String get endangered => 'Gefährdete Art';
 
   /// de: 'Kennzeichnet Arten, die unter Schutz stehen oder als gefährdet gelten.'
-  String get endangered_hint => 'Kennzeichnet Arten, die unter Schutz stehen oder als gefährdet gelten.';
+  String get endangered_hint =>
+      'Kennzeichnet Arten, die unter Schutz stehen oder als gefährdet gelten.';
 
   /// de: 'Keine gefährdete Art'
   String get endangered_not => 'Keine gefährdete Art';
@@ -482,7 +556,8 @@ class TranslationsSpeciesDe {
   String get reportable => 'Meldepflichtig';
 
   /// de: 'Das Halten dieser Art muss bei der Behörde gemeldet werden.'
-  String get reportable_hint => 'Das Halten dieser Art muss bei der Behörde gemeldet werden.';
+  String get reportable_hint =>
+      'Das Halten dieser Art muss bei der Behörde gemeldet werden.';
 
   /// de: 'Nicht meldepflichtig'
   String get reportable_not => 'Nicht meldepflichtig';
@@ -494,7 +569,8 @@ class TranslationsSpeciesDe {
   String get incubation_found => 'Brutdauer übernommen';
 
   /// de: 'Keine Brutdauer gefunden – bitte selbst eintragen.'
-  String get incubation_missing => 'Keine Brutdauer gefunden – bitte selbst eintragen.';
+  String get incubation_missing =>
+      'Keine Brutdauer gefunden – bitte selbst eintragen.';
 
   /// de: 'Wissenschaftlicher Name'
   String get scientific_name => 'Wissenschaftlicher Name';
@@ -508,10 +584,12 @@ class TranslationsSpeciesDe {
   /// de: 'Keine Vögel'
   String get no_birds => 'Keine Vögel';
 
-  late final TranslationsSpeciesStatsDe stats = TranslationsSpeciesStatsDe.internal(_root);
+  late final TranslationsSpeciesStatsDe stats =
+      TranslationsSpeciesStatsDe.internal(_root);
 
   /// de: '(one) {{{count}} Vogel im Bestand} (other) {{{count}} Vögel im Bestand}'
-  String stock_summary({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String stock_summary({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '${Count} Vogel im Bestand',
         other: '${Count} Vögel im Bestand',
@@ -521,7 +599,8 @@ class TranslationsSpeciesDe {
   String get already_added => 'Bereits angelegt';
 
   /// de: 'Eine Art mit diesem Namen existiert bereits.'
-  String get duplicate_warning => 'Eine Art mit diesem Namen existiert bereits.';
+  String get duplicate_warning =>
+      'Eine Art mit diesem Namen existiert bereits.';
 
   /// de: 'Bild entfernen'
   String get image_remove => 'Bild entfernen';
@@ -550,10 +629,12 @@ class TranslationsContactsDe {
   /// de: 'Kontakt gespeichert'
   String get saved => 'Kontakt gespeichert';
 
-  late final TranslationsContactsFieldsDe fields = TranslationsContactsFieldsDe.internal(_root);
+  late final TranslationsContactsFieldsDe fields =
+      TranslationsContactsFieldsDe.internal(_root);
 
   /// de: 'Es sind noch keine Kontakte vorhanden. Du kannst Kontakte hinzufügen oder aus einer CSV-Datei importieren.'
-  String get empty_list_information => 'Es sind noch keine Kontakte vorhanden. Du kannst Kontakte hinzufügen oder aus einer CSV-Datei importieren.';
+  String get empty_list_information =>
+      'Es sind noch keine Kontakte vorhanden. Du kannst Kontakte hinzufügen oder aus einer CSV-Datei importieren.';
 
   /// de: 'Kontakte importieren'
   String get import_button_text => 'Kontakte importieren';
@@ -570,12 +651,18 @@ class TranslationsContactsDe {
   /// de: 'Kontakt auswählen'
   String get select => 'Kontakt auswählen';
 
-  late final TranslationsContactsSectionsDe sections = TranslationsContactsSectionsDe.internal(_root);
-  late final TranslationsContactsActionButtonDe action_button = TranslationsContactsActionButtonDe.internal(_root);
-  late final TranslationsContactsOverviewDe overview = TranslationsContactsOverviewDe.internal(_root);
-  late final TranslationsContactsCardDe card = TranslationsContactsCardDe.internal(_root);
-  late final TranslationsContactsDetailDe detail = TranslationsContactsDetailDe.internal(_root);
-  late final TranslationsContactsAccountDe account = TranslationsContactsAccountDe.internal(_root);
+  late final TranslationsContactsSectionsDe sections =
+      TranslationsContactsSectionsDe.internal(_root);
+  late final TranslationsContactsActionButtonDe action_button =
+      TranslationsContactsActionButtonDe.internal(_root);
+  late final TranslationsContactsOverviewDe overview =
+      TranslationsContactsOverviewDe.internal(_root);
+  late final TranslationsContactsCardDe card =
+      TranslationsContactsCardDe.internal(_root);
+  late final TranslationsContactsDetailDe detail =
+      TranslationsContactsDetailDe.internal(_root);
+  late final TranslationsContactsAccountDe account =
+      TranslationsContactsAccountDe.internal(_root);
 }
 
 // Path: breeding_planner
@@ -668,7 +755,8 @@ class TranslationsBreedingPairsDe {
   /// de: 'Zuchtpaar löschen?'
   String get delete => 'Zuchtpaar löschen?';
 
-  late final TranslationsBreedingPairsStatusDe status = TranslationsBreedingPairsStatusDe.internal(_root);
+  late final TranslationsBreedingPairsStatusDe status =
+      TranslationsBreedingPairsStatusDe.internal(_root);
 
   /// de: 'Startdatum'
   String get start_date => 'Startdatum';
@@ -679,8 +767,10 @@ class TranslationsBreedingPairsDe {
   /// de: 'Notizen'
   String get notes => 'Notizen';
 
-  late final TranslationsBreedingPairsYearFilterDe year_filter = TranslationsBreedingPairsYearFilterDe.internal(_root);
-  late final TranslationsBreedingPairsFilterDe filter = TranslationsBreedingPairsFilterDe.internal(_root);
+  late final TranslationsBreedingPairsYearFilterDe year_filter =
+      TranslationsBreedingPairsYearFilterDe.internal(_root);
+  late final TranslationsBreedingPairsFilterDe filter =
+      TranslationsBreedingPairsFilterDe.internal(_root);
 
   /// de: 'Paar'
   String get pair_one => 'Paar';
@@ -695,7 +785,8 @@ class TranslationsBreedingPairsDe {
   String active_broods_one({required Object Count}) => '${Count} aktive Brut';
 
   /// de: '{{count}} aktive Bruten'
-  String active_broods_other({required Object Count}) => '${Count} aktive Bruten';
+  String active_broods_other({required Object Count}) =>
+      '${Count} aktive Bruten';
 
   /// de: '{{count}} Brut'
   String broods_total_one({required Object Count}) => '${Count} Brut';
@@ -703,7 +794,8 @@ class TranslationsBreedingPairsDe {
   /// de: '{{count}} Bruten'
   String broods_total_other({required Object Count}) => '${Count} Bruten';
 
-  late final TranslationsBreedingPairsBroodStatusDe brood_status = TranslationsBreedingPairsBroodStatusDe.internal(_root);
+  late final TranslationsBreedingPairsBroodStatusDe brood_status =
+      TranslationsBreedingPairsBroodStatusDe.internal(_root);
 
   /// de: 'BEENDET'
   String get finished_tag => 'BEENDET';
@@ -718,7 +810,8 @@ class TranslationsBreedingPairsDe {
   String until({required Object Date}) => 'bis ${Date}';
 
   /// de: 'Keine Zuchtpaare in {{year}}.'
-  String empty_for_year({required Object Year}) => 'Keine Zuchtpaare in ${Year}.';
+  String empty_for_year({required Object Year}) =>
+      'Keine Zuchtpaare in ${Year}.';
 
   /// de: 'Keine Zuchtpaare.'
   String get empty => 'Keine Zuchtpaare.';
@@ -726,11 +819,14 @@ class TranslationsBreedingPairsDe {
   /// de: 'Suche Ring, Käfig …'
   String get search_hint => 'Suche Ring, Käfig …';
 
-  late final TranslationsBreedingPairsSortByDe sort_by = TranslationsBreedingPairsSortByDe.internal(_root);
-  late final TranslationsBreedingPairsStatsDe stats = TranslationsBreedingPairsStatsDe.internal(_root);
+  late final TranslationsBreedingPairsSortByDe sort_by =
+      TranslationsBreedingPairsSortByDe.internal(_root);
+  late final TranslationsBreedingPairsStatsDe stats =
+      TranslationsBreedingPairsStatsDe.internal(_root);
 
   /// de: 'Ein Zuchtpaar verbindet Hahn und Henne. Darunter legst du Bruten und Eier an.'
-  String get empty_message => 'Ein Zuchtpaar verbindet Hahn und Henne. Darunter legst du Bruten und Eier an.';
+  String get empty_message =>
+      'Ein Zuchtpaar verbindet Hahn und Henne. Darunter legst du Bruten und Eier an.';
 }
 
 // Path: resources
@@ -745,7 +841,8 @@ class TranslationsResourcesDe {
   String get title => 'Ressourcen';
 
   /// de: '(zero) {In keinem Vogel verwendet} (one) {Verwendet in einem Vogel} (other) {Verwendet in {{n}} Vögel}'
-  String usage_count({required num count, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String usage_count({required num count, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         zero: 'In keinem Vogel verwendet',
         one: 'Verwendet in einem Vogel',
@@ -753,14 +850,21 @@ class TranslationsResourcesDe {
       );
 
   /// de: 'Nichts gefunden, klick auf "Hinzufügen" um einen neuen Eintrag zu erstellen.'
-  String get no_search_results => 'Nichts gefunden, klick auf "Hinzufügen" um einen neuen Eintrag zu erstellen.';
+  String get no_search_results =>
+      'Nichts gefunden, klick auf "Hinzufügen" um einen neuen Eintrag zu erstellen.';
 
-  late final TranslationsResourcesSectionDe section = TranslationsResourcesSectionDe.internal(_root);
-  late final TranslationsResourcesActionsDe actions = TranslationsResourcesActionsDe.internal(_root);
-  late final TranslationsResourcesColorPickerDe color_picker = TranslationsResourcesColorPickerDe.internal(_root);
-  late final TranslationsResourcesFieldDe field = TranslationsResourcesFieldDe.internal(_root);
-  late final TranslationsResourcesDeleteDe delete = TranslationsResourcesDeleteDe.internal(_root);
-  late final TranslationsResourcesSortDe sort = TranslationsResourcesSortDe.internal(_root);
+  late final TranslationsResourcesSectionDe section =
+      TranslationsResourcesSectionDe.internal(_root);
+  late final TranslationsResourcesActionsDe actions =
+      TranslationsResourcesActionsDe.internal(_root);
+  late final TranslationsResourcesColorPickerDe color_picker =
+      TranslationsResourcesColorPickerDe.internal(_root);
+  late final TranslationsResourcesFieldDe field =
+      TranslationsResourcesFieldDe.internal(_root);
+  late final TranslationsResourcesDeleteDe delete =
+      TranslationsResourcesDeleteDe.internal(_root);
+  late final TranslationsResourcesSortDe sort =
+      TranslationsResourcesSortDe.internal(_root);
 }
 
 // Path: birds
@@ -774,12 +878,18 @@ class TranslationsBirdsDe {
   /// de: 'Vögel'
   String get title => 'Vögel';
 
-  late final TranslationsBirdsOverviewDe overview = TranslationsBirdsOverviewDe.internal(_root);
-  late final TranslationsBirdsTableDe table = TranslationsBirdsTableDe.internal(_root);
-  late final TranslationsBirdsFilterDe filter = TranslationsBirdsFilterDe.internal(_root);
-  late final TranslationsBirdsAgeDe age = TranslationsBirdsAgeDe.internal(_root);
-  late final TranslationsBirdsSelectionDe selection = TranslationsBirdsSelectionDe.internal(_root);
-  late final TranslationsBirdsCompareDe compare = TranslationsBirdsCompareDe.internal(_root);
+  late final TranslationsBirdsOverviewDe overview =
+      TranslationsBirdsOverviewDe.internal(_root);
+  late final TranslationsBirdsTableDe table =
+      TranslationsBirdsTableDe.internal(_root);
+  late final TranslationsBirdsFilterDe filter =
+      TranslationsBirdsFilterDe.internal(_root);
+  late final TranslationsBirdsAgeDe age =
+      TranslationsBirdsAgeDe.internal(_root);
+  late final TranslationsBirdsSelectionDe selection =
+      TranslationsBirdsSelectionDe.internal(_root);
+  late final TranslationsBirdsCompareDe compare =
+      TranslationsBirdsCompareDe.internal(_root);
 }
 
 // Path: pedigree
@@ -857,7 +967,8 @@ class TranslationsPedigreeDe {
   String get depth_all => 'Alle';
 
   /// de: 'Diese Vögel sind sowohl über die väterliche als auch die mütterliche Linie verwandt.'
-  String get inbreeding_explainer => 'Diese Vögel sind sowohl über die väterliche als auch die mütterliche Linie verwandt.';
+  String get inbreeding_explainer =>
+      'Diese Vögel sind sowohl über die väterliche als auch die mütterliche Linie verwandt.';
 
   /// de: 'über Vater'
   String get via_father => 'über Vater';
@@ -865,7 +976,8 @@ class TranslationsPedigreeDe {
   /// de: 'über Mutter'
   String get via_mother => 'über Mutter';
 
-  late final TranslationsPedigreeStatsDe stats = TranslationsPedigreeStatsDe.internal(_root);
+  late final TranslationsPedigreeStatsDe stats =
+      TranslationsPedigreeStatsDe.internal(_root);
 
   /// de: 'Wischen für mehr Übersicht'
   String get swipe_hint => 'Wischen für mehr Übersicht';
@@ -874,7 +986,8 @@ class TranslationsPedigreeDe {
   String get external => 'Externer Ahne';
 
   /// de: 'Externer Ahne · Züchter {{breeder}}'
-  String external_from({required Object Breeder}) => 'Externer Ahne · Züchter ${Breeder}';
+  String external_from({required Object Breeder}) =>
+      'Externer Ahne · Züchter ${Breeder}';
 
   /// de: 'Vergrößern'
   String get zoom_in => 'Vergrößern';
@@ -928,26 +1041,30 @@ class TranslationsInbreedingDe {
   String get common_ancestors_one => '1 gemeinsamer Vorfahre';
 
   /// de: '{{count}} gemeinsame Vorfahren'
-  String common_ancestors_other({required Object Count}) => '${Count} gemeinsame Vorfahren';
+  String common_ancestors_other({required Object Count}) =>
+      '${Count} gemeinsame Vorfahren';
 
   /// de: 'Beitrag'
   String get path_contribution => 'Beitrag';
 
   /// de: 'Inzuchtkoeffizient: {{percent}}'
-  String banner_label({required Object Percent}) => 'Inzuchtkoeffizient: ${Percent}';
+  String banner_label({required Object Percent}) =>
+      'Inzuchtkoeffizient: ${Percent}';
 
   /// de: 'Inzucht-Warnung'
   String get pair_warning_title => 'Inzucht-Warnung';
 
   /// de: 'Die Verpaarung dieser Vögel ergibt einen Inzuchtkoeffizienten von {{percent}} ({{severity}}). Trotzdem anlegen?'
-  String pair_warning_body({required Object Percent, required Object Severity}) =>
+  String pair_warning_body(
+          {required Object Percent, required Object Severity}) =>
       'Die Verpaarung dieser Vögel ergibt einen Inzuchtkoeffizienten von ${Percent} (${Severity}). Trotzdem anlegen?';
 
   /// de: 'Trotzdem anlegen'
   String get proceed_anyway => 'Trotzdem anlegen';
 
   /// de: 'Farbig markiert: Inzucht der Nachzucht mit {{partner}}'
-  String picker_hint({required Object Partner}) => 'Farbig markiert: Inzucht der Nachzucht mit ${Partner}';
+  String picker_hint({required Object Partner}) =>
+      'Farbig markiert: Inzucht der Nachzucht mit ${Partner}';
 }
 
 // Path: bird
@@ -998,17 +1115,25 @@ class TranslationsBirdDe {
   String get select_bought_from_label => 'Gekauft von auswählen';
 
   /// de: 'Erstellt am {{DateTime date}} um {{time}}'
-  String created_information({required Object DateTimeDate, required Object Time}) => 'Erstellt am ${DateTimeDate} um ${Time}';
+  String created_information(
+          {required Object DateTimeDate, required Object Time}) =>
+      'Erstellt am ${DateTimeDate} um ${Time}';
 
-  late final TranslationsBirdTabsDe tabs = TranslationsBirdTabsDe.internal(_root);
-  late final TranslationsBirdSummaryDe summary = TranslationsBirdSummaryDe.internal(_root);
-  late final TranslationsBirdSectionsDe sections = TranslationsBirdSectionsDe.internal(_root);
+  late final TranslationsBirdTabsDe tabs =
+      TranslationsBirdTabsDe.internal(_root);
+  late final TranslationsBirdSummaryDe summary =
+      TranslationsBirdSummaryDe.internal(_root);
+  late final TranslationsBirdSectionsDe sections =
+      TranslationsBirdSectionsDe.internal(_root);
 
   /// de: 'Fotos, Eltern, Zustand und Verkauf ergänzt du nach dem Anlegen.'
-  String get more_after_save => 'Fotos, Eltern, Zustand und Verkauf ergänzt du nach dem Anlegen.';
+  String get more_after_save =>
+      'Fotos, Eltern, Zustand und Verkauf ergänzt du nach dem Anlegen.';
 
-  late final TranslationsBirdProfileDe profile = TranslationsBirdProfileDe.internal(_root);
-  late final TranslationsBirdCreateDe create = TranslationsBirdCreateDe.internal(_root);
+  late final TranslationsBirdProfileDe profile =
+      TranslationsBirdProfileDe.internal(_root);
+  late final TranslationsBirdCreateDe create =
+      TranslationsBirdCreateDe.internal(_root);
 }
 
 // Path: pair_detail
@@ -1049,7 +1174,8 @@ class TranslationsPairDetailDe {
   /// de: 'Keine aktive Brut'
   String get no_current_brood => 'Keine aktive Brut';
 
-  late final TranslationsPairDetailKpiDe kpi = TranslationsPairDetailKpiDe.internal(_root);
+  late final TranslationsPairDetailKpiDe kpi =
+      TranslationsPairDetailKpiDe.internal(_root);
 
   /// de: 'Neue Brut'
   String get new_brood => 'Neue Brut';
@@ -1058,7 +1184,8 @@ class TranslationsPairDetailDe {
   String since({required Object Date}) => 'seit ${Date}';
 
   /// de: 'Lege die erste Brut an, sobald das Paar die ersten Eier legt.'
-  String get empty_hint => 'Lege die erste Brut an, sobald das Paar die ersten Eier legt.';
+  String get empty_hint =>
+      'Lege die erste Brut an, sobald das Paar die ersten Eier legt.';
 }
 
 // Path: brood
@@ -1094,17 +1221,20 @@ class TranslationsBroodDe {
   String since({required Object Date}) => 'Seit ${Date}';
 
   /// de: '(zero) {Keine Eier} (one) {1 Ei} (other) {{{count}} Eier}'
-  String eggs_count({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String eggs_count({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         zero: 'Keine Eier',
         one: '1 Ei',
         other: '${Count} Eier',
       );
 
-  late final TranslationsBroodKpiDe kpi = TranslationsBroodKpiDe.internal(_root);
+  late final TranslationsBroodKpiDe kpi =
+      TranslationsBroodKpiDe.internal(_root);
 
   /// de: '(zero) {Keine geschlüpft} (one) {1 geschlüpft} (other) {{{count}} geschlüpft}'
-  String hatched_count({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String hatched_count({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         zero: 'Keine geschlüpft',
         one: '1 geschlüpft',
@@ -1112,7 +1242,8 @@ class TranslationsBroodDe {
       );
 
   /// de: '(zero) {Keine ausgeflogen} (one) {1 ausgeflogen} (other) {{{count}} ausgeflogen}'
-  String fledged_count({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String fledged_count({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         zero: 'Keine ausgeflogen',
         one: '1 ausgeflogen',
@@ -1123,7 +1254,9 @@ class TranslationsBroodDe {
   String get notes => 'Notizen (optional)';
 
   /// de: 'Erstellt am {{DateTime date}} um {{time}}'
-  String created_information({required Object DateTimeDate, required Object Time}) => 'Erstellt am ${DateTimeDate} um ${Time}';
+  String created_information(
+          {required Object DateTimeDate, required Object Time}) =>
+      'Erstellt am ${DateTimeDate} um ${Time}';
 }
 
 // Path: egg
@@ -1140,8 +1273,10 @@ class TranslationsEggDe {
   /// de: 'Ei hinzufügen'
   String get add => 'Ei hinzufügen';
 
-  late final TranslationsEggStatusDe status = TranslationsEggStatusDe.internal(_root);
-  late final TranslationsEggActionDe action = TranslationsEggActionDe.internal(_root);
+  late final TranslationsEggStatusDe status =
+      TranslationsEggStatusDe.internal(_root);
+  late final TranslationsEggActionDe action =
+      TranslationsEggActionDe.internal(_root);
 
   /// de: 'Lege-Datum auswählen'
   String get pick_laid_date => 'Lege-Datum auswählen';
@@ -1164,7 +1299,8 @@ class TranslationsEggDe {
   /// de: 'Im Bestand'
   String get in_stock => 'Im Bestand';
 
-  late final TranslationsEggLifecycleDe lifecycle = TranslationsEggLifecycleDe.internal(_root);
+  late final TranslationsEggLifecycleDe lifecycle =
+      TranslationsEggLifecycleDe.internal(_root);
 }
 
 // Path: common
@@ -1174,8 +1310,10 @@ class TranslationsCommonDe {
   final Translations _root; // ignore: unused_field
 
   // Translations
-  late final TranslationsCommonBottomSheetDe bottom_sheet = TranslationsCommonBottomSheetDe.internal(_root);
-  late final TranslationsCommonSaleStatusDe sale_status = TranslationsCommonSaleStatusDe.internal(_root);
+  late final TranslationsCommonBottomSheetDe bottom_sheet =
+      TranslationsCommonBottomSheetDe.internal(_root);
+  late final TranslationsCommonSaleStatusDe sale_status =
+      TranslationsCommonSaleStatusDe.internal(_root);
 
   /// de: 'Alle'
   String get all_label => 'Alle';
@@ -1193,7 +1331,8 @@ class TranslationsCommonDe {
   String get search_hint => 'Suchen ...';
 
   /// de: '(zero) {Keine Vögel} (one) {1 Vogel} (other) {{{count}} Vögel}'
-  String countbird({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String countbird({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         zero: 'Keine Vögel',
         one: '1 Vogel',
@@ -1221,12 +1360,16 @@ class TranslationsCommonDe {
   /// de: 'Ok'
   String get ok => 'Ok';
 
-  late final TranslationsCommonSexDe sex = TranslationsCommonSexDe.internal(_root);
-  late final TranslationsCommonSellDe sell = TranslationsCommonSellDe.internal(_root);
-  late final TranslationsCommonBoughtDe bought = TranslationsCommonBoughtDe.internal(_root);
+  late final TranslationsCommonSexDe sex =
+      TranslationsCommonSexDe.internal(_root);
+  late final TranslationsCommonSellDe sell =
+      TranslationsCommonSellDe.internal(_root);
+  late final TranslationsCommonBoughtDe bought =
+      TranslationsCommonBoughtDe.internal(_root);
 
   /// de: '(one) {Ei} (other) {Eier}'
-  String eggs_short({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String eggs_short({required num n}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         n,
         one: 'Ei',
         other: 'Eier',
@@ -1247,7 +1390,8 @@ class TranslationsCommonDe {
   /// de: 'gest.'
   String get died_short => 'gest.';
 
-  late final TranslationsCommonSortingDe sorting = TranslationsCommonSortingDe.internal(_root);
+  late final TranslationsCommonSortingDe sorting =
+      TranslationsCommonSortingDe.internal(_root);
 
   /// de: 'Hoppla, etwas ist schiefgelaufen.'
   String get something_went_wrong => 'Hoppla, etwas ist schiefgelaufen.';
@@ -1294,7 +1438,8 @@ class TranslationsCommonDe {
   /// de: 'Besitzer'
   String get owner => 'Besitzer';
 
-  late final TranslationsCommonSoldDe sold = TranslationsCommonSoldDe.internal(_root);
+  late final TranslationsCommonSoldDe sold =
+      TranslationsCommonSoldDe.internal(_root);
 
   /// de: 'Geschlecht'
   String get gender => 'Geschlecht';
@@ -1323,7 +1468,8 @@ class TranslationsCommonDe {
   /// de: 'Nein'
   String get no => 'Nein';
 
-  late final TranslationsCommonUnitDe unit = TranslationsCommonUnitDe.internal(_root);
+  late final TranslationsCommonUnitDe unit =
+      TranslationsCommonUnitDe.internal(_root);
 
   /// de: 'E-Mail'
   String get email => 'E-Mail';
@@ -1331,12 +1477,14 @@ class TranslationsCommonDe {
   /// de: 'Passwort'
   String get password => 'Passwort';
 
-  late final TranslationsCommonHintDe hint = TranslationsCommonHintDe.internal(_root);
+  late final TranslationsCommonHintDe hint =
+      TranslationsCommonHintDe.internal(_root);
 
   /// de: 'Dieses Feld muss ausgefüllt werden'
   String get required => 'Dieses Feld muss ausgefüllt werden';
 
-  late final TranslationsCommonSearchInDe search_in = TranslationsCommonSearchInDe.internal(_root);
+  late final TranslationsCommonSearchInDe search_in =
+      TranslationsCommonSearchInDe.internal(_root);
 }
 
 // Path: auth
@@ -1376,7 +1524,8 @@ class TranslationsAuthDe {
   String get sign_up_text =>
       'Erstellen Sie ein Konto, um fortzufahren. Wenn Sie bereits ein Konto haben, können Sie sich einfach anmelden. Wechseln Sie einfach zur Registerkarte "Anmelden".';
 
-  late final TranslationsAuthValidatorsDe validators = TranslationsAuthValidatorsDe.internal(_root);
+  late final TranslationsAuthValidatorsDe validators =
+      TranslationsAuthValidatorsDe.internal(_root);
 }
 
 // Path: csv_import
@@ -1415,19 +1564,28 @@ class TranslationsCsvImportDe {
   String importing({required Object ItemName}) => 'Importiere ${ItemName}...';
 
   /// de: '{{current}} von {{total}}'
-  String progress({required Object Current, required Object Total}) => '${Current} von ${Total}';
+  String progress({required Object Current, required Object Total}) =>
+      '${Current} von ${Total}';
 
   /// de: 'Import abgeschlossen'
   String get completed => 'Import abgeschlossen';
 
-  late final TranslationsCsvImportBirdsDe birds = TranslationsCsvImportBirdsDe.internal(_root);
-  late final TranslationsCsvImportContactsDe contacts = TranslationsCsvImportContactsDe.internal(_root);
-  late final TranslationsCsvImportColumnsDe columns = TranslationsCsvImportColumnsDe.internal(_root);
-  late final TranslationsCsvImportPreviewDe preview = TranslationsCsvImportPreviewDe.internal(_root);
-  late final TranslationsCsvImportTableDe table = TranslationsCsvImportTableDe.internal(_root);
-  late final TranslationsCsvImportStatusDe status = TranslationsCsvImportStatusDe.internal(_root);
-  late final TranslationsCsvImportSummaryDe summary = TranslationsCsvImportSummaryDe.internal(_root);
-  late final TranslationsCsvImportErrorsDe errors = TranslationsCsvImportErrorsDe.internal(_root);
+  late final TranslationsCsvImportBirdsDe birds =
+      TranslationsCsvImportBirdsDe.internal(_root);
+  late final TranslationsCsvImportContactsDe contacts =
+      TranslationsCsvImportContactsDe.internal(_root);
+  late final TranslationsCsvImportColumnsDe columns =
+      TranslationsCsvImportColumnsDe.internal(_root);
+  late final TranslationsCsvImportPreviewDe preview =
+      TranslationsCsvImportPreviewDe.internal(_root);
+  late final TranslationsCsvImportTableDe table =
+      TranslationsCsvImportTableDe.internal(_root);
+  late final TranslationsCsvImportStatusDe status =
+      TranslationsCsvImportStatusDe.internal(_root);
+  late final TranslationsCsvImportSummaryDe summary =
+      TranslationsCsvImportSummaryDe.internal(_root);
+  late final TranslationsCsvImportErrorsDe errors =
+      TranslationsCsvImportErrorsDe.internal(_root);
 }
 
 // Path: menu
@@ -1437,28 +1595,48 @@ class TranslationsMenuDe {
   final Translations _root; // ignore: unused_field
 
   // Translations
-  late final TranslationsMenuSectionsDe sections = TranslationsMenuSectionsDe.internal(_root);
-  late final TranslationsMenuBirdsDe birds = TranslationsMenuBirdsDe.internal(_root);
-  late final TranslationsMenuContactsDe contacts = TranslationsMenuContactsDe.internal(_root);
-  late final TranslationsMenuBreedingsDe breedings = TranslationsMenuBreedingsDe.internal(_root);
-  late final TranslationsMenuResourcesDe resources = TranslationsMenuResourcesDe.internal(_root);
-  late final TranslationsMenuFinancesDe finances = TranslationsMenuFinancesDe.internal(_root);
-  late final TranslationsMenuCsvImportDe csv_import = TranslationsMenuCsvImportDe.internal(_root);
-  late final TranslationsMenuAccountDe account = TranslationsMenuAccountDe.internal(_root);
-  late final TranslationsMenuSpeciesDe species = TranslationsMenuSpeciesDe.internal(_root);
-  late final TranslationsMenuCagesDe cages = TranslationsMenuCagesDe.internal(_root);
-  late final TranslationsMenuColorsDe colors = TranslationsMenuColorsDe.internal(_root);
-  late final TranslationsMenuFinanceCategoriesDe finance_categories = TranslationsMenuFinanceCategoriesDe.internal(_root);
+  late final TranslationsMenuSectionsDe sections =
+      TranslationsMenuSectionsDe.internal(_root);
+  late final TranslationsMenuBirdsDe birds =
+      TranslationsMenuBirdsDe.internal(_root);
+  late final TranslationsMenuContactsDe contacts =
+      TranslationsMenuContactsDe.internal(_root);
+  late final TranslationsMenuBreedingsDe breedings =
+      TranslationsMenuBreedingsDe.internal(_root);
+  late final TranslationsMenuResourcesDe resources =
+      TranslationsMenuResourcesDe.internal(_root);
+  late final TranslationsMenuFinancesDe finances =
+      TranslationsMenuFinancesDe.internal(_root);
+  late final TranslationsMenuCsvImportDe csv_import =
+      TranslationsMenuCsvImportDe.internal(_root);
+  late final TranslationsMenuAccountDe account =
+      TranslationsMenuAccountDe.internal(_root);
+  late final TranslationsMenuSpeciesDe species =
+      TranslationsMenuSpeciesDe.internal(_root);
+  late final TranslationsMenuCagesDe cages =
+      TranslationsMenuCagesDe.internal(_root);
+  late final TranslationsMenuColorsDe colors =
+      TranslationsMenuColorsDe.internal(_root);
+  late final TranslationsMenuFinanceCategoriesDe finance_categories =
+      TranslationsMenuFinanceCategoriesDe.internal(_root);
 
   /// de: 'Vogel hinzufügen'
   String get add_bird => 'Vogel hinzufügen';
 
-  late final TranslationsMenuHomeDe home = TranslationsMenuHomeDe.internal(_root);
-  late final TranslationsMenuDashboardDe dashboard = TranslationsMenuDashboardDe.internal(_root);
-  late final TranslationsMenuMoreDe more = TranslationsMenuMoreDe.internal(_root);
-  late final TranslationsMenuDetailPaneDe detail_pane = TranslationsMenuDetailPaneDe.internal(_root);
-  late final TranslationsMenuPassportImportDe passport_import = TranslationsMenuPassportImportDe.internal(_root);
-  late final TranslationsMenuTrashDe trash = TranslationsMenuTrashDe.internal(_root);
+  late final TranslationsMenuHomeDe home =
+      TranslationsMenuHomeDe.internal(_root);
+  late final TranslationsMenuDashboardDe dashboard =
+      TranslationsMenuDashboardDe.internal(_root);
+  late final TranslationsMenuMoreDe more =
+      TranslationsMenuMoreDe.internal(_root);
+  late final TranslationsMenuDetailPaneDe detail_pane =
+      TranslationsMenuDetailPaneDe.internal(_root);
+  late final TranslationsMenuPassportImportDe passport_import =
+      TranslationsMenuPassportImportDe.internal(_root);
+  late final TranslationsMenuTrashDe trash =
+      TranslationsMenuTrashDe.internal(_root);
+  late final TranslationsMenuRailDe rail =
+      TranslationsMenuRailDe.internal(_root);
 }
 
 // Path: error
@@ -1480,8 +1658,10 @@ class TranslationsDialogDe {
   final Translations _root; // ignore: unused_field
 
   // Translations
-  late final TranslationsDialogDiscardChangesDe discard_changes = TranslationsDialogDiscardChangesDe.internal(_root);
-  late final TranslationsDialogDeleteEntryDe delete_entry = TranslationsDialogDeleteEntryDe.internal(_root);
+  late final TranslationsDialogDiscardChangesDe discard_changes =
+      TranslationsDialogDiscardChangesDe.internal(_root);
+  late final TranslationsDialogDeleteEntryDe delete_entry =
+      TranslationsDialogDeleteEntryDe.internal(_root);
 }
 
 // Path: pop_up_menu
@@ -1541,7 +1721,8 @@ class TranslationsExportDe {
   String get action => 'Exportieren';
 
   /// de: 'Exportiert wird genau die aktuell angezeigte Liste.'
-  String get scope_hint => 'Exportiert wird genau die aktuell angezeigte Liste.';
+  String get scope_hint =>
+      'Exportiert wird genau die aktuell angezeigte Liste.';
 
   /// de: 'Dateiname'
   String get file_name_label => 'Dateiname';
@@ -1549,7 +1730,8 @@ class TranslationsExportDe {
   /// de: 'Es gibt nichts zu exportieren.'
   String get empty => 'Es gibt nichts zu exportieren.';
 
-  late final TranslationsExportEventsDe events = TranslationsExportEventsDe.internal(_root);
+  late final TranslationsExportEventsDe events =
+      TranslationsExportEventsDe.internal(_root);
 
   /// de: '1 Eintrag'
   String get row_count_one => '1 Eintrag';
@@ -1557,19 +1739,28 @@ class TranslationsExportDe {
   /// de: '{{count}} Einträge'
   String row_count_other({required Object Count}) => '${Count} Einträge';
 
-  late final TranslationsExportFormatDe format = TranslationsExportFormatDe.internal(_root);
-  late final TranslationsExportPresetDe preset = TranslationsExportPresetDe.internal(_root);
-  late final TranslationsExportPdfDe pdf = TranslationsExportPdfDe.internal(_root);
-  late final TranslationsExportHeaderDe header = TranslationsExportHeaderDe.internal(_root);
+  late final TranslationsExportFormatDe format =
+      TranslationsExportFormatDe.internal(_root);
+  late final TranslationsExportPresetDe preset =
+      TranslationsExportPresetDe.internal(_root);
+  late final TranslationsExportPdfDe pdf =
+      TranslationsExportPdfDe.internal(_root);
+  late final TranslationsExportHeaderDe header =
+      TranslationsExportHeaderDe.internal(_root);
 
   /// de: 'Briefkopf'
   String get profile_label => 'Briefkopf';
 
-  late final TranslationsExportSummaryDe summary = TranslationsExportSummaryDe.internal(_root);
-  late final TranslationsExportListsDe lists = TranslationsExportListsDe.internal(_root);
-  late final TranslationsExportFileNamesDe file_names = TranslationsExportFileNamesDe.internal(_root);
-  late final TranslationsExportPresetsDe presets = TranslationsExportPresetsDe.internal(_root);
-  late final TranslationsExportColumnsDe columns = TranslationsExportColumnsDe.internal(_root);
+  late final TranslationsExportSummaryDe summary =
+      TranslationsExportSummaryDe.internal(_root);
+  late final TranslationsExportListsDe lists =
+      TranslationsExportListsDe.internal(_root);
+  late final TranslationsExportFileNamesDe file_names =
+      TranslationsExportFileNamesDe.internal(_root);
+  late final TranslationsExportPresetsDe presets =
+      TranslationsExportPresetsDe.internal(_root);
+  late final TranslationsExportColumnsDe columns =
+      TranslationsExportColumnsDe.internal(_root);
 }
 
 // Path: documents
@@ -1586,15 +1777,20 @@ class TranslationsDocumentsDe {
   /// de: 'Erstellen'
   String get action => 'Erstellen';
 
-  late final TranslationsDocumentsCageCardsDe cage_cards = TranslationsDocumentsCageCardsDe.internal(_root);
+  late final TranslationsDocumentsCageCardsDe cage_cards =
+      TranslationsDocumentsCageCardsDe.internal(_root);
 
   /// de: 'Dokument'
   String get type_label => 'Dokument';
 
-  late final TranslationsDocumentsTypesDe types = TranslationsDocumentsTypesDe.internal(_root);
-  late final TranslationsDocumentsProfileDe profile = TranslationsDocumentsProfileDe.internal(_root);
-  late final TranslationsDocumentsPedigreeDe pedigree = TranslationsDocumentsPedigreeDe.internal(_root);
-  late final TranslationsDocumentsReceiptDe receipt = TranslationsDocumentsReceiptDe.internal(_root);
+  late final TranslationsDocumentsTypesDe types =
+      TranslationsDocumentsTypesDe.internal(_root);
+  late final TranslationsDocumentsProfileDe profile =
+      TranslationsDocumentsProfileDe.internal(_root);
+  late final TranslationsDocumentsPedigreeDe pedigree =
+      TranslationsDocumentsPedigreeDe.internal(_root);
+  late final TranslationsDocumentsReceiptDe receipt =
+      TranslationsDocumentsReceiptDe.internal(_root);
 }
 
 // Path: snackbars
@@ -1606,13 +1802,16 @@ class TranslationsSnackbarsDe {
   // Translations
 
   /// de: 'Anmeldung fehlgeschlagen, bitte überprüfen Sie Ihre Anmeldedaten und Ihre Internetverbindung.'
-  String get sign_in_failed => 'Anmeldung fehlgeschlagen, bitte überprüfen Sie Ihre Anmeldedaten und Ihre Internetverbindung.';
+  String get sign_in_failed =>
+      'Anmeldung fehlgeschlagen, bitte überprüfen Sie Ihre Anmeldedaten und Ihre Internetverbindung.';
 
   /// de: 'Registrierung fehlgeschlagen, bitte überprüfen Sie Ihre Eingaben und Ihre Internetverbindung.'
-  String get sign_up_failed => 'Registrierung fehlgeschlagen, bitte überprüfen Sie Ihre Eingaben und Ihre Internetverbindung.';
+  String get sign_up_failed =>
+      'Registrierung fehlgeschlagen, bitte überprüfen Sie Ihre Eingaben und Ihre Internetverbindung.';
 
   /// de: 'Registrierung erfolgreich, Sie werden automatisch angemeldet.'
-  String get sign_up_success => 'Registrierung erfolgreich, Sie werden automatisch angemeldet.';
+  String get sign_up_success =>
+      'Registrierung erfolgreich, Sie werden automatisch angemeldet.';
 }
 
 // Path: home
@@ -1629,13 +1828,20 @@ class TranslationsHomeDe {
   /// de: 'Hallo'
   String get greeting_anonymous => 'Hallo';
 
-  late final TranslationsHomeTasksDe tasks = TranslationsHomeTasksDe.internal(_root);
-  late final TranslationsHomeStatsDe stats = TranslationsHomeStatsDe.internal(_root);
-  late final TranslationsHomeActionsDe actions = TranslationsHomeActionsDe.internal(_root);
-  late final TranslationsHomeHatchesDe hatches = TranslationsHomeHatchesDe.internal(_root);
-  late final TranslationsHomeBroodsDe broods = TranslationsHomeBroodsDe.internal(_root);
-  late final TranslationsHomeEmptyDe empty = TranslationsHomeEmptyDe.internal(_root);
-  late final TranslationsHomeHeroDe hero = TranslationsHomeHeroDe.internal(_root);
+  late final TranslationsHomeTasksDe tasks =
+      TranslationsHomeTasksDe.internal(_root);
+  late final TranslationsHomeStatsDe stats =
+      TranslationsHomeStatsDe.internal(_root);
+  late final TranslationsHomeActionsDe actions =
+      TranslationsHomeActionsDe.internal(_root);
+  late final TranslationsHomeHatchesDe hatches =
+      TranslationsHomeHatchesDe.internal(_root);
+  late final TranslationsHomeBroodsDe broods =
+      TranslationsHomeBroodsDe.internal(_root);
+  late final TranslationsHomeEmptyDe empty =
+      TranslationsHomeEmptyDe.internal(_root);
+  late final TranslationsHomeHeroDe hero =
+      TranslationsHomeHeroDe.internal(_root);
 }
 
 // Path: calendar
@@ -1673,7 +1879,8 @@ class TranslationsCalendarDe {
   /// de: 'An diesem Tag steht nichts an.'
   String get day_empty => 'An diesem Tag steht nichts an.';
 
-  late final TranslationsCalendarEmptyDe empty = TranslationsCalendarEmptyDe.internal(_root);
+  late final TranslationsCalendarEmptyDe empty =
+      TranslationsCalendarEmptyDe.internal(_root);
 }
 
 // Path: reminders
@@ -1688,30 +1895,37 @@ class TranslationsRemindersDe {
   String get channel_name => 'Zuchterinnerungen';
 
   /// de: 'Tägliche Hinweise zu Schieren, Schlupf, Beringen und Ausfliegen'
-  String get channel_description => 'Tägliche Hinweise zu Schieren, Schlupf, Beringen und Ausfliegen';
+  String get channel_description =>
+      'Tägliche Hinweise zu Schieren, Schlupf, Beringen und Ausfliegen';
 
   /// de: '(one) {Heute steht {{count}} Aufgabe am Nest an} (other) {Heute stehen {{count}} Aufgaben am Nest an}'
-  String title({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String title({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: 'Heute steht ${Count} Aufgabe am Nest an',
         other: 'Heute stehen ${Count} Aufgaben am Nest an',
       );
 
   /// de: '{{task}}: {{pair}} · {{eggs}}'
-  String line({required Object Task, required Object Pair, required Object Eggs}) => '${Task}: ${Pair} · ${Eggs}';
+  String line(
+          {required Object Task, required Object Pair, required Object Eggs}) =>
+      '${Task}: ${Pair} · ${Eggs}';
 
   /// de: '{{name}}:'
   String bestand_header({required Object Name}) => '${Name}:';
 
   /// de: '(one) {Ei {{numbers}}} (other) {Eier {{numbers}}}'
-  String eggs({required num count, required Object Numbers}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String eggs({required num count, required Object Numbers}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: 'Ei ${Numbers}',
         other: 'Eier ${Numbers}',
       );
 
-  late final TranslationsRemindersKindDe kind = TranslationsRemindersKindDe.internal(_root);
-  late final TranslationsRemindersSettingsDe settings = TranslationsRemindersSettingsDe.internal(_root);
+  late final TranslationsRemindersKindDe kind =
+      TranslationsRemindersKindDe.internal(_root);
+  late final TranslationsRemindersSettingsDe settings =
+      TranslationsRemindersSettingsDe.internal(_root);
 }
 
 // Path: stats
@@ -1728,8 +1942,10 @@ class TranslationsStatsDe {
   /// de: 'Zuchtstatistik öffnen'
   String get open => 'Zuchtstatistik öffnen';
 
-  late final TranslationsStatsKpiDe kpi = TranslationsStatsKpiDe.internal(_root);
-  late final TranslationsStatsRateDe rate = TranslationsStatsRateDe.internal(_root);
+  late final TranslationsStatsKpiDe kpi =
+      TranslationsStatsKpiDe.internal(_root);
+  late final TranslationsStatsRateDe rate =
+      TranslationsStatsRateDe.internal(_root);
 
   /// de: 'Paare'
   String get pairs => 'Paare';
@@ -1741,21 +1957,24 @@ class TranslationsStatsDe {
   String per_clutch({required Object Value}) => '${Value} Junge pro Gelege';
 
   /// de: '(one) {{{count}} Gelege} (other) {{{count}} Gelege}'
-  String clutches({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String clutches({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '${Count} Gelege',
         other: '${Count} Gelege',
       );
 
   /// de: '(one) {{{count}} Ei} (other) {{{count}} Eier}'
-  String eggs({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String eggs({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '${Count} Ei',
         other: '${Count} Eier',
       );
 
   /// de: '(one) {{{count}} ausgeflogen} (other) {{{count}} ausgeflogen}'
-  String fledged({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String fledged({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '${Count} ausgeflogen',
         other: '${Count} ausgeflogen',
@@ -1765,7 +1984,8 @@ class TranslationsStatsDe {
   String get explainer =>
       'Quoten zählen nur Eier, deren Ausgang feststeht. Eier, die noch bebrütet werden, und Küken im Nest zählen erst mit, wenn klar ist, wie es ausgeht. Ein geschlüpftes Ei gilt als befruchtet, ein in den Bestand übernommenes Küken als ausgeflogen, auch ohne eingetragenes Datum.';
 
-  late final TranslationsStatsEmptyDe empty = TranslationsStatsEmptyDe.internal(_root);
+  late final TranslationsStatsEmptyDe empty =
+      TranslationsStatsEmptyDe.internal(_root);
 }
 
 // Path: dashboard
@@ -1805,13 +2025,16 @@ class TranslationsDashboardDe {
   String get money_chart => 'Saldo pro Jahr';
 
   /// de: 'Diagramm: die letzten {{count}} Jahre'
-  String chart_years({required Object Count}) => 'Diagramm: die letzten ${Count} Jahre';
+  String chart_years({required Object Count}) =>
+      'Diagramm: die letzten ${Count} Jahre';
 
   /// de: 'In diesen Jahren nichts erfasst.'
   String get no_rows => 'In diesen Jahren nichts erfasst.';
 
-  late final TranslationsDashboardColumnDe column = TranslationsDashboardColumnDe.internal(_root);
-  late final TranslationsDashboardEmptyDe empty = TranslationsDashboardEmptyDe.internal(_root);
+  late final TranslationsDashboardColumnDe column =
+      TranslationsDashboardColumnDe.internal(_root);
+  late final TranslationsDashboardEmptyDe empty =
+      TranslationsDashboardEmptyDe.internal(_root);
 }
 
 // Path: health
@@ -1847,14 +2070,16 @@ class TranslationsHealthDe {
   String get chart_title => 'Gewichtsverlauf';
 
   /// de: 'Gewichtsverlauf aus {{count}} Wägungen, von {{from}} auf {{to}}'
-  String chart_semantics({required Object Count, required Object From, required Object To}) =>
+  String chart_semantics(
+          {required Object Count, required Object From, required Object To}) =>
       'Gewichtsverlauf aus ${Count} Wägungen, von ${From} auf ${To}';
 
   /// de: '{{value}} g'
   String grams({required Object Value}) => '${Value} g';
 
   /// de: '{{value}} g seit der letzten Wägung'
-  String change({required Object Value}) => '${Value} g seit der letzten Wägung';
+  String change({required Object Value}) =>
+      '${Value} g seit der letzten Wägung';
 
   /// de: 'bis {{date}}'
   String until({required Object Date}) => 'bis ${Date}';
@@ -1863,16 +2088,21 @@ class TranslationsHealthDe {
   String get unit_grams => 'g';
 
   /// de: '(one) {{{count}} Eintrag} (other) {{{count}} Einträge}'
-  String entries({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String entries({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '${Count} Eintrag',
         other: '${Count} Einträge',
       );
 
-  late final TranslationsHealthKindDe kind = TranslationsHealthKindDe.internal(_root);
-  late final TranslationsHealthFieldDe field = TranslationsHealthFieldDe.internal(_root);
-  late final TranslationsHealthCardDe card = TranslationsHealthCardDe.internal(_root);
-  late final TranslationsHealthEmptyDe empty = TranslationsHealthEmptyDe.internal(_root);
+  late final TranslationsHealthKindDe kind =
+      TranslationsHealthKindDe.internal(_root);
+  late final TranslationsHealthFieldDe field =
+      TranslationsHealthFieldDe.internal(_root);
+  late final TranslationsHealthCardDe card =
+      TranslationsHealthCardDe.internal(_root);
+  late final TranslationsHealthEmptyDe empty =
+      TranslationsHealthEmptyDe.internal(_root);
 
   /// de: 'Todesursache'
   String get death_cause => 'Todesursache';
@@ -1888,9 +2118,12 @@ class TranslationsPassportDe {
   final Translations _root; // ignore: unused_field
 
   // Translations
-  late final TranslationsPassportSheetDe sheet = TranslationsPassportSheetDe.internal(_root);
-  late final TranslationsPassportExportDe export = TranslationsPassportExportDe.internal(_root);
-  late final TranslationsPassportImportDe import = TranslationsPassportImportDe.internal(_root);
+  late final TranslationsPassportSheetDe sheet =
+      TranslationsPassportSheetDe.internal(_root);
+  late final TranslationsPassportExportDe export =
+      TranslationsPassportExportDe.internal(_root);
+  late final TranslationsPassportImportDe import =
+      TranslationsPassportImportDe.internal(_root);
 }
 
 // Path: trash
@@ -1912,7 +2145,8 @@ class TranslationsTrashDe {
   String get empty_title => 'Der Papierkorb ist leer';
 
   /// de: 'Was du löschst, landet zuerst hier und lässt sich 30 Tage lang wiederherstellen.'
-  String get empty_message => 'Was du löschst, landet zuerst hier und lässt sich 30 Tage lang wiederherstellen.';
+  String get empty_message =>
+      'Was du löschst, landet zuerst hier und lässt sich 30 Tage lang wiederherstellen.';
 
   /// de: 'Ohne Namen'
   String get unnamed => 'Ohne Namen';
@@ -1930,26 +2164,31 @@ class TranslationsTrashDe {
   String get purge_title => 'Endgültig löschen?';
 
   /// de: 'Der Eintrag und alles, was mit ihm gelöscht wurde, wird endgültig entfernt. Das lässt sich nicht rückgängig machen.'
-  String get purge_message => 'Der Eintrag und alles, was mit ihm gelöscht wurde, wird endgültig entfernt. Das lässt sich nicht rückgängig machen.';
+  String get purge_message =>
+      'Der Eintrag und alles, was mit ihm gelöscht wurde, wird endgültig entfernt. Das lässt sich nicht rückgängig machen.';
 
   /// de: '(one) {1 zugehöriger Eintrag} (other) {{{count}} zugehörige Einträge}'
-  String dependents({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String dependents({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '1 zugehöriger Eintrag',
         other: '${Count} zugehörige Einträge',
       );
 
   /// de: '(one) {noch 1 Tag} (other) {noch {{count}} Tage}'
-  String days_left({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String days_left({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: 'noch 1 Tag',
         other: 'noch ${Count} Tage',
       );
 
-  late final TranslationsTrashKindsDe kinds = TranslationsTrashKindsDe.internal(_root);
+  late final TranslationsTrashKindsDe kinds =
+      TranslationsTrashKindsDe.internal(_root);
 
   /// de: 'Der Eintrag kommt in den Papierkorb und lässt sich 30 Tage lang wiederherstellen.'
-  String get delete_hint => 'Der Eintrag kommt in den Papierkorb und lässt sich 30 Tage lang wiederherstellen.';
+  String get delete_hint =>
+      'Der Eintrag kommt in den Papierkorb und lässt sich 30 Tage lang wiederherstellen.';
 }
 
 // Path: transfer
@@ -1959,13 +2198,20 @@ class TranslationsTransferDe {
   final Translations _root; // ignore: unused_field
 
   // Translations
-  late final TranslationsTransferShareDe share = TranslationsTransferShareDe.internal(_root);
-  late final TranslationsTransferListDe list = TranslationsTransferListDe.internal(_root);
-  late final TranslationsTransferAcceptDe accept = TranslationsTransferAcceptDe.internal(_root);
-  late final TranslationsTransferEventsDe events = TranslationsTransferEventsDe.internal(_root);
-  late final TranslationsTransferErrorsDe errors = TranslationsTransferErrorsDe.internal(_root);
-  late final TranslationsTransferScanDe scan = TranslationsTransferScanDe.internal(_root);
-  late final TranslationsTransferLinkDe link = TranslationsTransferLinkDe.internal(_root);
+  late final TranslationsTransferShareDe share =
+      TranslationsTransferShareDe.internal(_root);
+  late final TranslationsTransferListDe list =
+      TranslationsTransferListDe.internal(_root);
+  late final TranslationsTransferAcceptDe accept =
+      TranslationsTransferAcceptDe.internal(_root);
+  late final TranslationsTransferEventsDe events =
+      TranslationsTransferEventsDe.internal(_root);
+  late final TranslationsTransferErrorsDe errors =
+      TranslationsTransferErrorsDe.internal(_root);
+  late final TranslationsTransferScanDe scan =
+      TranslationsTransferScanDe.internal(_root);
+  late final TranslationsTransferLinkDe link =
+      TranslationsTransferLinkDe.internal(_root);
 }
 
 // Path: web_update
@@ -2002,7 +2248,8 @@ class TranslationsWebTabsDe {
   String get yielded_title => 'In einem anderen Tab geöffnet';
 
   /// de: 'BirdBreeder wird jetzt in einem anderen Tab verwendet. Hier ist die App pausiert.'
-  String get yielded_body => 'BirdBreeder wird jetzt in einem anderen Tab verwendet. Hier ist die App pausiert.';
+  String get yielded_body =>
+      'BirdBreeder wird jetzt in einem anderen Tab verwendet. Hier ist die App pausiert.';
 
   /// de: 'Hier verwenden'
   String get use_here => 'Hier verwenden';
@@ -2042,7 +2289,8 @@ class TranslationsBestandsDe {
   String get join => 'Mit Code beitreten';
 
   /// de: 'Gib den Einladungscode ein, den du vom Inhaber bekommen hast.'
-  String get join_body => 'Gib den Einladungscode ein, den du vom Inhaber bekommen hast.';
+  String get join_body =>
+      'Gib den Einladungscode ein, den du vom Inhaber bekommen hast.';
 
   /// de: 'Beitreten'
   String get join_action => 'Beitreten';
@@ -2057,7 +2305,8 @@ class TranslationsBestandsDe {
   String get leave_title => 'Bestand verlassen?';
 
   /// de: 'Die Daten dieses Bestands werden von diesem Gerät entfernt. Der Inhaber behält sie und kann dich wieder einladen.'
-  String get leave_body => 'Die Daten dieses Bestands werden von diesem Gerät entfernt. Der Inhaber behält sie und kann dich wieder einladen.';
+  String get leave_body =>
+      'Die Daten dieses Bestands werden von diesem Gerät entfernt. Der Inhaber behält sie und kann dich wieder einladen.';
 
   /// de: 'Du hast den Bestand verlassen.'
   String get left => 'Du hast den Bestand verlassen.';
@@ -2066,10 +2315,12 @@ class TranslationsBestandsDe {
   String get members_title => 'Mitglieder meines Bestands';
 
   /// de: 'Schalte zuerst die Synchronisierung ein, damit dein Bestand auf dem Server liegt. Dann kannst du andere einladen.'
-  String get sync_first => 'Schalte zuerst die Synchronisierung ein, damit dein Bestand auf dem Server liegt. Dann kannst du andere einladen.';
+  String get sync_first =>
+      'Schalte zuerst die Synchronisierung ein, damit dein Bestand auf dem Server liegt. Dann kannst du andere einladen.';
 
   /// de: 'Wechsle zu deinem eigenen Bestand und schalte dort die Synchronisierung ein. Dann kannst du andere einladen.'
-  String get sync_first_shared => 'Wechsle zu deinem eigenen Bestand und schalte dort die Synchronisierung ein. Dann kannst du andere einladen.';
+  String get sync_first_shared =>
+      'Wechsle zu deinem eigenen Bestand und schalte dort die Synchronisierung ein. Dann kannst du andere einladen.';
 
   /// de: 'Inhaber'
   String get role_owner => 'Inhaber';
@@ -2087,7 +2338,8 @@ class TranslationsBestandsDe {
   String remove_title({required Object Name}) => '${Name} entfernen?';
 
   /// de: 'Das Mitglied sieht deinen Bestand danach nicht mehr. Du kannst es später wieder einladen.'
-  String get remove_body => 'Das Mitglied sieht deinen Bestand danach nicht mehr. Du kannst es später wieder einladen.';
+  String get remove_body =>
+      'Das Mitglied sieht deinen Bestand danach nicht mehr. Du kannst es später wieder einladen.';
 
   /// de: 'Mitglied entfernt.'
   String get removed => 'Mitglied entfernt.';
@@ -2096,7 +2348,8 @@ class TranslationsBestandsDe {
   String get invite => 'Einladungscode erstellen';
 
   /// de: 'Gib diesen Code an die Person weiter, die mitarbeiten soll. Er gilt bis {{date}} und nur einmal.'
-  String invite_hint({required Object Date}) => 'Gib diesen Code an die Person weiter, die mitarbeiten soll. Er gilt bis ${Date} und nur einmal.';
+  String invite_hint({required Object Date}) =>
+      'Gib diesen Code an die Person weiter, die mitarbeiten soll. Er gilt bis ${Date} und nur einmal.';
 
   /// de: 'Kopieren'
   String get copy => 'Kopieren';
@@ -2107,10 +2360,12 @@ class TranslationsBestandsDe {
   /// de: 'Zurückziehen'
   String get revoke => 'Zurückziehen';
 
-  late final TranslationsBestandsErrorsDe errors = TranslationsBestandsErrorsDe.internal(_root);
+  late final TranslationsBestandsErrorsDe errors =
+      TranslationsBestandsErrorsDe.internal(_root);
 
   /// de: '(one) {1 Mitglied} (other) {{{count}} Mitglieder}'
-  String members_count({required num n, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String members_count({required num n, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         n,
         one: '1 Mitglied',
         other: '${Count} Mitglieder',
@@ -2145,13 +2400,15 @@ class TranslationsGateDe {
   String get demo_breeder => 'Demo-Züchter';
 
   /// de: 'Demo mit Beispieldaten. Deine Eingaben bleiben nicht erhalten.'
-  String get demo_banner => 'Demo mit Beispieldaten. Deine Eingaben bleiben nicht erhalten.';
+  String get demo_banner =>
+      'Demo mit Beispieldaten. Deine Eingaben bleiben nicht erhalten.';
 
   /// de: 'Demo beenden'
   String get demo_leave => 'Demo beenden';
 
   /// de: 'Du hast ein Backup? Melde dich an und spiele es danach ein.'
-  String get backup_hint => 'Du hast ein Backup? Melde dich an und spiele es danach ein.';
+  String get backup_hint =>
+      'Du hast ein Backup? Melde dich an und spiele es danach ein.';
 
   /// de: 'Bestand verbinden'
   String get linking_title => 'Bestand verbinden';
@@ -2173,20 +2430,25 @@ class TranslationsGateDe {
   String get foreign_remove => 'Daten entfernen und fortfahren';
 
   /// de: '(one) {Birdbreeder braucht jetzt ein kostenloses Konto. Ohne Konto kannst du noch 1 Tag weiterarbeiten.} (other) {Birdbreeder braucht jetzt ein kostenloses Konto. Ohne Konto kannst du noch {{count}} Tage weiterarbeiten.}'
-  String grace_banner({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String grace_banner({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
-        one: 'Birdbreeder braucht jetzt ein kostenloses Konto. Ohne Konto kannst du noch 1 Tag weiterarbeiten.',
-        other: 'Birdbreeder braucht jetzt ein kostenloses Konto. Ohne Konto kannst du noch ${Count} Tage weiterarbeiten.',
+        one:
+            'Birdbreeder braucht jetzt ein kostenloses Konto. Ohne Konto kannst du noch 1 Tag weiterarbeiten.',
+        other:
+            'Birdbreeder braucht jetzt ein kostenloses Konto. Ohne Konto kannst du noch ${Count} Tage weiterarbeiten.',
       );
 
   /// de: 'Konto erstellen'
   String get grace_register => 'Konto erstellen';
 
   /// de: 'Ohne Konto kannst du deine Daten nur noch ansehen und exportieren.'
-  String get locked_banner => 'Ohne Konto kannst du deine Daten nur noch ansehen und exportieren.';
+  String get locked_banner =>
+      'Ohne Konto kannst du deine Daten nur noch ansehen und exportieren.';
 
   /// de: 'Nicht gespeichert. Erstelle ein kostenloses Konto, um weiterzuarbeiten.'
-  String get locked_refused => 'Nicht gespeichert. Erstelle ein kostenloses Konto, um weiterzuarbeiten.';
+  String get locked_refused =>
+      'Nicht gespeichert. Erstelle ein kostenloses Konto, um weiterzuarbeiten.';
 }
 
 // Path: finances.categories
@@ -2233,16 +2495,21 @@ class TranslationsFinancesCategoriesDe {
   /// de: 'Buchungen'
   String get bookings => 'Buchungen';
 
-  late final TranslationsFinancesCategoriesFiltersDe filters = TranslationsFinancesCategoriesFiltersDe.internal(_root);
-  late final TranslationsFinancesCategoriesGroupsDe groups = TranslationsFinancesCategoriesGroupsDe.internal(_root);
-  late final TranslationsFinancesCategoriesKindSingularDe kind_singular = TranslationsFinancesCategoriesKindSingularDe.internal(_root);
-  late final TranslationsFinancesCategoriesPillDe pill = TranslationsFinancesCategoriesPillDe.internal(_root);
+  late final TranslationsFinancesCategoriesFiltersDe filters =
+      TranslationsFinancesCategoriesFiltersDe.internal(_root);
+  late final TranslationsFinancesCategoriesGroupsDe groups =
+      TranslationsFinancesCategoriesGroupsDe.internal(_root);
+  late final TranslationsFinancesCategoriesKindSingularDe kind_singular =
+      TranslationsFinancesCategoriesKindSingularDe.internal(_root);
+  late final TranslationsFinancesCategoriesPillDe pill =
+      TranslationsFinancesCategoriesPillDe.internal(_root);
 
   /// de: 'Keine Kategorien'
   String get empty => 'Keine Kategorien';
 
   /// de: 'Typ kann nach Anlegen nicht mehr geändert werden — {{usage}} Buchungen verknüpft.'
-  String type_lock_hint({required Object Usage}) => 'Typ kann nach Anlegen nicht mehr geändert werden — ${Usage} Buchungen verknüpft.';
+  String type_lock_hint({required Object Usage}) =>
+      'Typ kann nach Anlegen nicht mehr geändert werden — ${Usage} Buchungen verknüpft.';
 
   /// de: 'Wählt Berechnungs-Vorzeichen für Buchungen.'
   String get type_lock_default => 'Wählt Berechnungs-Vorzeichen für Buchungen.';
@@ -2250,8 +2517,10 @@ class TranslationsFinancesCategoriesDe {
   /// de: 'Finanzkategorie'
   String get detail_title => 'Finanzkategorie';
 
-  late final TranslationsFinancesCategoriesDetailDe detail = TranslationsFinancesCategoriesDetailDe.internal(_root);
-  late final TranslationsFinancesCategoriesMonthsShortDe months_short = TranslationsFinancesCategoriesMonthsShortDe.internal(_root);
+  late final TranslationsFinancesCategoriesDetailDe detail =
+      TranslationsFinancesCategoriesDetailDe.internal(_root);
+  late final TranslationsFinancesCategoriesMonthsShortDe months_short =
+      TranslationsFinancesCategoriesMonthsShortDe.internal(_root);
 }
 
 // Path: finances.add
@@ -2281,7 +2550,8 @@ class TranslationsFinancesAddDe {
   String get amount_invalid => 'Bitte einen gültigen Betrag eingeben';
 
   /// de: 'Ist „{{name}}“ eine Einnahme oder eine Ausgabe?'
-  String new_category_kind({required Object Name}) => 'Ist „${Name}“ eine Einnahme oder eine Ausgabe?';
+  String new_category_kind({required Object Name}) =>
+      'Ist „${Name}“ eine Einnahme oder eine Ausgabe?';
 
   /// de: 'Beschreibung'
   String get notes => 'Beschreibung';
@@ -2377,7 +2647,8 @@ class TranslationsFinancesViewDe {
   String get filter_search_hint => 'Kategorie suchen …';
 
   /// de: 'Erfasse Einnahmen und Ausgaben – etwa Futter, Tierarzt oder Verkäufe.'
-  String get empty_message => 'Erfasse Einnahmen und Ausgaben – etwa Futter, Tierarzt oder Verkäufe.';
+  String get empty_message =>
+      'Erfasse Einnahmen und Ausgaben – etwa Futter, Tierarzt oder Verkäufe.';
 }
 
 // Path: finances.scope
@@ -2495,7 +2766,8 @@ class TranslationsAccountLocalModeDe {
   String get title => 'Lokal-Modus';
 
   /// de: 'Alle Daten werden lokal auf diesem Gerät gespeichert.'
-  String get description => 'Alle Daten werden lokal auf diesem Gerät gespeichert.';
+  String get description =>
+      'Alle Daten werden lokal auf diesem Gerät gespeichert.';
 }
 
 // Path: account.appearance
@@ -2600,10 +2872,12 @@ class TranslationsAccountEventsDe {
   // Translations
 
   /// de: 'Wechsel fehlgeschlagen: {{error}}'
-  String switch_failed({required Object Error}) => 'Wechsel fehlgeschlagen: ${Error}';
+  String switch_failed({required Object Error}) =>
+      'Wechsel fehlgeschlagen: ${Error}';
 
   /// de: '(one) {1 Eintrag übertragen. Lokal-Modus aktiv.} (other) {{{count}} Einträge übertragen. Lokal-Modus aktiv.}'
-  String switched_to_local({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String switched_to_local({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '1 Eintrag übertragen. Lokal-Modus aktiv.',
         other: '${Count} Einträge übertragen. Lokal-Modus aktiv.',
@@ -2642,7 +2916,8 @@ class TranslationsAccountDemoDe {
   String get done => 'Demodaten geladen';
 
   /// de: 'Die Demodaten konnten nicht vollständig geladen werden.'
-  String get failed => 'Die Demodaten konnten nicht vollständig geladen werden.';
+  String get failed =>
+      'Die Demodaten konnten nicht vollständig geladen werden.';
 }
 
 // Path: account.online
@@ -2660,7 +2935,8 @@ class TranslationsAccountOnlineDe {
   String get sign_in_title => 'Anmelden oder registrieren';
 
   /// de: 'Damit deine Daten gesichert und auf allen Geräten gleich sind.'
-  String get sign_in_subtitle => 'Damit deine Daten gesichert und auf allen Geräten gleich sind.';
+  String get sign_in_subtitle =>
+      'Damit deine Daten gesichert und auf allen Geräten gleich sind.';
 
   /// de: 'Angemeldet als {{email}}'
   String signed_in_as({required Object Email}) => 'Angemeldet als ${Email}';
@@ -2678,7 +2954,8 @@ class TranslationsAccountOnlineDe {
   String get sign_out_title => 'Abmelden?';
 
   /// de: 'Du wirst auf diesem Gerät abgemeldet. Deine Daten auf dem Gerät bleiben unverändert.'
-  String get sign_out_body => 'Du wirst auf diesem Gerät abgemeldet. Deine Daten auf dem Gerät bleiben unverändert.';
+  String get sign_out_body =>
+      'Du wirst auf diesem Gerät abgemeldet. Deine Daten auf dem Gerät bleiben unverändert.';
 
   /// de: 'Konto löschen'
   String get delete => 'Konto löschen';
@@ -2736,10 +3013,13 @@ class TranslationsAccountOnlineDe {
   String get submit_register => 'Konto erstellen';
 
   /// de: 'Das Konto ist kostenlos. Dein Bestand wird automatisch synchronisiert.'
-  String get register_hint => 'Das Konto ist kostenlos. Dein Bestand wird automatisch synchronisiert.';
+  String get register_hint =>
+      'Das Konto ist kostenlos. Dein Bestand wird automatisch synchronisiert.';
 
-  late final TranslationsAccountOnlineEventsDe events = TranslationsAccountOnlineEventsDe.internal(_root);
-  late final TranslationsAccountOnlineErrorsDe errors = TranslationsAccountOnlineErrorsDe.internal(_root);
+  late final TranslationsAccountOnlineEventsDe events =
+      TranslationsAccountOnlineEventsDe.internal(_root);
+  late final TranslationsAccountOnlineErrorsDe errors =
+      TranslationsAccountOnlineErrorsDe.internal(_root);
 
   /// de: 'Meine Übergaben'
   String get my_transfers => 'Meine Übergaben';
@@ -2747,16 +3027,21 @@ class TranslationsAccountOnlineDe {
   /// de: 'Übergabe annehmen'
   String get accept_transfer => 'Übergabe annehmen';
 
-  late final TranslationsAccountOnlineSyncDe sync = TranslationsAccountOnlineSyncDe.internal(_root);
-  late final TranslationsAccountOnlineLinkDe link = TranslationsAccountOnlineLinkDe.internal(_root);
-  late final TranslationsAccountOnlinePlanDe plan = TranslationsAccountOnlinePlanDe.internal(_root);
-  late final TranslationsAccountOnlineDuplicatesDe duplicates = TranslationsAccountOnlineDuplicatesDe.internal(_root);
+  late final TranslationsAccountOnlineSyncDe sync =
+      TranslationsAccountOnlineSyncDe.internal(_root);
+  late final TranslationsAccountOnlineLinkDe link =
+      TranslationsAccountOnlineLinkDe.internal(_root);
+  late final TranslationsAccountOnlinePlanDe plan =
+      TranslationsAccountOnlinePlanDe.internal(_root);
+  late final TranslationsAccountOnlineDuplicatesDe duplicates =
+      TranslationsAccountOnlineDuplicatesDe.internal(_root);
 
   /// de: 'Mein Kontakt-Code'
   String get contact_code => 'Mein Kontakt-Code';
 
   /// de: 'Damit dir andere Züchter Vögel direkt übergeben können'
-  String get contact_code_subtitle => 'Damit dir andere Züchter Vögel direkt übergeben können';
+  String get contact_code_subtitle =>
+      'Damit dir andere Züchter Vögel direkt übergeben können';
 
   /// de: 'Gemeinsame Bestände'
   String get bestands => 'Gemeinsame Bestände';
@@ -2771,7 +3056,8 @@ class TranslationsAccountOnlineDe {
   String get switch_first_title => 'Zuerst zum eigenen Bestand wechseln';
 
   /// de: 'Du siehst gerade einen gemeinsamen Bestand. Wechsle zu deinem eigenen Bestand, bevor du dich abmeldest.'
-  String get switch_first_body => 'Du siehst gerade einen gemeinsamen Bestand. Wechsle zu deinem eigenen Bestand, bevor du dich abmeldest.';
+  String get switch_first_body =>
+      'Du siehst gerade einen gemeinsamen Bestand. Wechsle zu deinem eigenen Bestand, bevor du dich abmeldest.';
 
   /// de: 'Du siehst gerade einen gemeinsamen Bestand. Wechsle zu deinem eigenen Bestand, bevor du dein Konto löschst.'
   String get switch_first_delete_body =>
@@ -2788,7 +3074,8 @@ class TranslationsAccountOnlineDe {
   String get sign_out_loss_title => 'Nicht alles ist gesichert';
 
   /// de: 'Nicht im Konto angekommen: {{changes}} Änderungen, {{photos}} Fotos. Sie gehen verloren, wenn du dich jetzt abmeldest. Prüfe deine Internetverbindung oder exportiere deine Daten vorher.'
-  String sign_out_loss_body({required Object Changes, required Object Photos}) =>
+  String sign_out_loss_body(
+          {required Object Changes, required Object Photos}) =>
       'Nicht im Konto angekommen: ${Changes} Änderungen, ${Photos} Fotos. Sie gehen verloren, wenn du dich jetzt abmeldest. Prüfe deine Internetverbindung oder exportiere deine Daten vorher.';
 
   /// de: 'Trotzdem abmelden'
@@ -2810,7 +3097,8 @@ class TranslationsAccountBrowserDataDe {
   String get title => 'Lokale Daten zurücksetzen';
 
   /// de: 'Löscht Daten, Fotos und Einstellungen aus diesem Browser'
-  String get subtitle => 'Löscht Daten, Fotos und Einstellungen aus diesem Browser';
+  String get subtitle =>
+      'Löscht Daten, Fotos und Einstellungen aus diesem Browser';
 
   /// de: 'Lokale Daten zurücksetzen?'
   String get confirm_title => 'Lokale Daten zurücksetzen?';
@@ -2838,7 +3126,8 @@ class TranslationsBackupExternalDe {
   String get today => 'Zuletzt extern gesichert: heute';
 
   /// de: '(one) {Zuletzt extern gesichert: vor 1 Tag} (other) {Zuletzt extern gesichert: vor {{count}} Tagen}'
-  String days_ago({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String days_ago({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: 'Zuletzt extern gesichert: vor 1 Tag',
         other: 'Zuletzt extern gesichert: vor ${Count} Tagen',
@@ -2966,10 +3255,12 @@ class TranslationsBackupRestoreDialogDe {
   String get title => 'Backup wiederherstellen';
 
   /// de: 'Aktuelle lokale Daten werden mit dem ausgewählten Backup überschrieben. Fortfahren?'
-  String get content_picked => 'Aktuelle lokale Daten werden mit dem ausgewählten Backup überschrieben. Fortfahren?';
+  String get content_picked =>
+      'Aktuelle lokale Daten werden mit dem ausgewählten Backup überschrieben. Fortfahren?';
 
   /// de: 'Aktuelle lokale Daten werden mit dem Backup "{{name}}" überschrieben. Fortfahren?'
-  String content_named({required Object Name}) => 'Aktuelle lokale Daten werden mit dem Backup\n"${Name}" überschrieben.\n\nFortfahren?';
+  String content_named({required Object Name}) =>
+      'Aktuelle lokale Daten werden mit dem Backup\n"${Name}" überschrieben.\n\nFortfahren?';
 
   /// de: 'Wiederherstellen'
   String get confirm => 'Wiederherstellen';
@@ -2990,14 +3281,16 @@ class TranslationsBackupReminderDe {
   String get never => 'Du hast bisher noch kein externes Backup gesichert.';
 
   /// de: '(one) {Dein letztes externes Backup ist 1 Tag her.} (other) {Dein letztes externes Backup ist {{count}} Tage her.}'
-  String age({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String age({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: 'Dein letztes externes Backup ist 1 Tag her.',
         other: 'Dein letztes externes Backup ist ${Count} Tage her.',
       );
 
   /// de: 'Sichere es jetzt an einem sicheren Ort (iCloud, Drive, Mail), damit deine Daten bei Geräteverlust nicht verloren gehen.'
-  String get body => 'Sichere es jetzt an einem sicheren Ort (iCloud, Drive, Mail), damit deine Daten bei Geräteverlust nicht verloren gehen.';
+  String get body =>
+      'Sichere es jetzt an einem sicheren Ort (iCloud, Drive, Mail), damit deine Daten bei Geräteverlust nicht verloren gehen.';
 
   /// de: 'Später erinnern'
   String get snooze => 'Später erinnern';
@@ -3028,22 +3321,28 @@ class TranslationsBackupEventsDe {
   String get created => 'Backup erstellt';
 
   /// de: 'Backup fehlgeschlagen: {{error}}'
-  String create_failed({required Object Error}) => 'Backup fehlgeschlagen: ${Error}';
+  String create_failed({required Object Error}) =>
+      'Backup fehlgeschlagen: ${Error}';
 
   /// de: 'Teilen fehlgeschlagen: {{error}}'
-  String share_failed({required Object Error}) => 'Teilen fehlgeschlagen: ${Error}';
+  String share_failed({required Object Error}) =>
+      'Teilen fehlgeschlagen: ${Error}';
 
   /// de: 'Löschen fehlgeschlagen: {{error}}'
-  String delete_failed({required Object Error}) => 'Löschen fehlgeschlagen: ${Error}';
+  String delete_failed({required Object Error}) =>
+      'Löschen fehlgeschlagen: ${Error}';
 
   /// de: 'Wiederherstellen fehlgeschlagen: {{error}}'
-  String restore_failed({required Object Error}) => 'Wiederherstellen fehlgeschlagen: ${Error}';
+  String restore_failed({required Object Error}) =>
+      'Wiederherstellen fehlgeschlagen: ${Error}';
 
   /// de: 'Backup erstellt, aber ohne Fotos: Sie sind zusammen größer als 100 MB. Lade sie mit „Fotos herunterladen“.'
-  String get created_without_photos => 'Backup erstellt, aber ohne Fotos: Sie sind zusammen größer als 100 MB. Lade sie mit „Fotos herunterladen“.';
+  String get created_without_photos =>
+      'Backup erstellt, aber ohne Fotos: Sie sind zusammen größer als 100 MB. Lade sie mit „Fotos herunterladen“.';
 
   /// de: '(one) {Fotos als 1 Datei heruntergeladen} (other) {Fotos als {{n}} Dateien heruntergeladen}'
-  String photos_downloaded({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String photos_downloaded({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         n,
         one: 'Fotos als 1 Datei heruntergeladen',
         other: 'Fotos als ${N} Dateien heruntergeladen',
@@ -3053,7 +3352,8 @@ class TranslationsBackupEventsDe {
   String get no_photos => 'Es gibt noch keine Fotos.';
 
   /// de: '(one) {1 Foto eingespielt} (other) {{{n}} Fotos eingespielt}'
-  String photos_imported({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String photos_imported({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         n,
         one: '1 Foto eingespielt',
         other: '${N} Fotos eingespielt',
@@ -3101,8 +3401,11 @@ class TranslationsBackupCloudDe {
   /// de: 'Ändern'
   String get change => 'Ändern';
 
-  late final TranslationsBackupCloudChooseFolderDialogDe choose_folder_dialog = TranslationsBackupCloudChooseFolderDialogDe.internal(_root);
-  late final TranslationsBackupCloudSyncAfterChangeDialogDe sync_after_change_dialog = TranslationsBackupCloudSyncAfterChangeDialogDe.internal(_root);
+  late final TranslationsBackupCloudChooseFolderDialogDe choose_folder_dialog =
+      TranslationsBackupCloudChooseFolderDialogDe.internal(_root);
+  late final TranslationsBackupCloudSyncAfterChangeDialogDe
+      sync_after_change_dialog =
+      TranslationsBackupCloudSyncAfterChangeDialogDe.internal(_root);
 
   /// de: 'Letzte Synchronisierung'
   String get last_sync_label => 'Letzte Synchronisierung';
@@ -3111,14 +3414,18 @@ class TranslationsBackupCloudDe {
   String get syncing => 'Wird synchronisiert …';
 
   /// de: 'Deine Fotos und Daten werden in die Cloud geladen.'
-  String get syncing_hint => 'Deine Fotos und Daten werden in die Cloud geladen.';
+  String get syncing_hint =>
+      'Deine Fotos und Daten werden in die Cloud geladen.';
 
   /// de: 'Sync-Einstellungen'
   String get settings => 'Sync-Einstellungen';
 
-  late final TranslationsBackupCloudIntervalDe interval = TranslationsBackupCloudIntervalDe.internal(_root);
-  late final TranslationsBackupCloudStatusDe status = TranslationsBackupCloudStatusDe.internal(_root);
-  late final TranslationsBackupCloudEventsDe events = TranslationsBackupCloudEventsDe.internal(_root);
+  late final TranslationsBackupCloudIntervalDe interval =
+      TranslationsBackupCloudIntervalDe.internal(_root);
+  late final TranslationsBackupCloudStatusDe status =
+      TranslationsBackupCloudStatusDe.internal(_root);
+  late final TranslationsBackupCloudEventsDe events =
+      TranslationsBackupCloudEventsDe.internal(_root);
 }
 
 // Path: backup.browser
@@ -3140,13 +3447,15 @@ class TranslationsBackupBrowserDe {
   String get photos_download => 'Fotos herunterladen';
 
   /// de: 'Alle Fotos als Bilddateien, benannt nach Ringnummer. Ab 100 MB auf mehrere Zip-Dateien verteilt.'
-  String get photos_download_hint => 'Alle Fotos als Bilddateien, benannt nach Ringnummer. Ab 100 MB auf mehrere Zip-Dateien verteilt.';
+  String get photos_download_hint =>
+      'Alle Fotos als Bilddateien, benannt nach Ringnummer. Ab 100 MB auf mehrere Zip-Dateien verteilt.';
 
   /// de: 'Fotos einspielen'
   String get photos_import => 'Fotos einspielen';
 
   /// de: 'Wähle eine oder mehrere Foto-Dateien aus. Jedes Foto findet seinen Vogel von selbst.'
-  String get photos_import_hint => 'Wähle eine oder mehrere Foto-Dateien aus. Jedes Foto findet seinen Vogel von selbst.';
+  String get photos_import_hint =>
+      'Wähle eine oder mehrere Foto-Dateien aus. Jedes Foto findet seinen Vogel von selbst.';
 }
 
 // Path: colors.stats
@@ -3310,8 +3619,10 @@ class TranslationsContactsFieldsDe {
   /// de: 'Nachname'
   String get last_name => 'Nachname';
 
-  late final TranslationsContactsFieldsTitleDe title = TranslationsContactsFieldsTitleDe.internal(_root);
-  late final TranslationsContactsFieldsAppUserDe app_user = TranslationsContactsFieldsAppUserDe.internal(_root);
+  late final TranslationsContactsFieldsTitleDe title =
+      TranslationsContactsFieldsTitleDe.internal(_root);
+  late final TranslationsContactsFieldsAppUserDe app_user =
+      TranslationsContactsFieldsAppUserDe.internal(_root);
 
   /// de: 'E-Mail'
   String get email => 'E-Mail';
@@ -3491,13 +3802,15 @@ class TranslationsContactsAccountDe {
   String get linked => 'Mit einem App-Konto verknüpft';
 
   /// de: 'Übergaben an diesen Kontakt kommen direkt in seiner App an.'
-  String get linked_hint => 'Übergaben an diesen Kontakt kommen direkt in seiner App an.';
+  String get linked_hint =>
+      'Übergaben an diesen Kontakt kommen direkt in seiner App an.';
 
   /// de: 'Nicht verknüpft'
   String get not_linked => 'Nicht verknüpft';
 
   /// de: 'Mit dem Kontakt-Code des Züchters verknüpfen, um Vögel direkt in seine App zu übergeben.'
-  String get not_linked_hint => 'Mit dem Kontakt-Code des Züchters verknüpfen, um Vögel direkt in seine App zu übergeben.';
+  String get not_linked_hint =>
+      'Mit dem Kontakt-Code des Züchters verknüpfen, um Vögel direkt in seine App zu übergeben.';
 
   /// de: 'Verknüpfen'
   String get link => 'Verknüpfen';
@@ -3509,7 +3822,8 @@ class TranslationsContactsAccountDe {
   String get link_title => 'Mit App-Konto verknüpfen';
 
   /// de: 'Frag den Züchter nach seinem Kontakt-Code. Er findet ihn unter Konto → Mein Kontakt-Code.'
-  String get link_body => 'Frag den Züchter nach seinem Kontakt-Code. Er findet ihn unter Konto → Mein Kontakt-Code.';
+  String get link_body =>
+      'Frag den Züchter nach seinem Kontakt-Code. Er findet ihn unter Konto → Mein Kontakt-Code.';
 
   /// de: 'Kontakt-Code'
   String get code_label => 'Kontakt-Code';
@@ -3524,7 +3838,8 @@ class TranslationsContactsAccountDe {
   String get unlink_title => 'Verknüpfung lösen?';
 
   /// de: 'Übergaben an diesen Kontakt laufen dann wieder über Code oder QR-Code.'
-  String get unlink_body => 'Übergaben an diesen Kontakt laufen dann wieder über Code oder QR-Code.';
+  String get unlink_body =>
+      'Übergaben an diesen Kontakt laufen dann wieder über Code oder QR-Code.';
 
   /// de: 'Mein Kontakt-Code'
   String get my_code => 'Mein Kontakt-Code';
@@ -3585,7 +3900,8 @@ class TranslationsBreedingPairsFilterDe {
   // Translations
 
   /// de: '{{count}} Zuchtpaare anzeigen'
-  String show_results({required Object Count}) => '${Count} Zuchtpaare anzeigen';
+  String show_results({required Object Count}) =>
+      '${Count} Zuchtpaare anzeigen';
 }
 
 // Path: breeding_pairs.brood_status
@@ -3631,9 +3947,12 @@ class TranslationsBreedingPairsStatsDe {
   final Translations _root; // ignore: unused_field
 
   // Translations
-  late final TranslationsBreedingPairsStatsAbbrDe abbr = TranslationsBreedingPairsStatsAbbrDe.internal(_root);
-  late final TranslationsBreedingPairsStatsLabelDe label = TranslationsBreedingPairsStatsLabelDe.internal(_root);
-  late final TranslationsBreedingPairsStatsLegendDe legend = TranslationsBreedingPairsStatsLegendDe.internal(_root);
+  late final TranslationsBreedingPairsStatsAbbrDe abbr =
+      TranslationsBreedingPairsStatsAbbrDe.internal(_root);
+  late final TranslationsBreedingPairsStatsLabelDe label =
+      TranslationsBreedingPairsStatsLabelDe.internal(_root);
+  late final TranslationsBreedingPairsStatsLegendDe legend =
+      TranslationsBreedingPairsStatsLegendDe.internal(_root);
 }
 
 // Path: resources.section
@@ -3711,7 +4030,8 @@ class TranslationsResourcesDeleteDe {
   // Translations
 
   /// de: '{{usage}} Verknüpfungen werden gelöst. Sicher fortfahren?'
-  String with_usage({required Object Usage}) => '${Usage} Verknüpfungen werden gelöst. Sicher fortfahren?';
+  String with_usage({required Object Usage}) =>
+      '${Usage} Verknüpfungen werden gelöst. Sicher fortfahren?';
 }
 
 // Path: resources.sort
@@ -3725,7 +4045,8 @@ class TranslationsResourcesSortDe {
   /// de: 'Sortieren'
   String get label => 'Sortieren';
 
-  late final TranslationsResourcesSortByDe by = TranslationsResourcesSortByDe.internal(_root);
+  late final TranslationsResourcesSortByDe by =
+      TranslationsResourcesSortByDe.internal(_root);
 
   /// de: 'Aufsteigend'
   String get asc => 'Aufsteigend';
@@ -3743,7 +4064,8 @@ class TranslationsBirdsOverviewDe {
   // Translations
 
   /// de: '{{birds}} Vögel · {{cages}} Käfige'
-  String subtitle({required Object Birds, required Object Cages}) => '${Birds} Vögel · ${Cages} Käfige';
+  String subtitle({required Object Birds, required Object Cages}) =>
+      '${Birds} Vögel · ${Cages} Käfige';
 
   /// de: '{{count}} Verkauf'
   String for_sale({required Object Count}) => '${Count} Verkauf';
@@ -3776,7 +4098,8 @@ class TranslationsBirdsOverviewDe {
   String get empty_none_title => 'Noch keine Vögel';
 
   /// de: 'Lege deinen ersten Vogel an. Fotos, Eltern und Verkauf kannst du jederzeit ergänzen.'
-  String get empty_none_message => 'Lege deinen ersten Vogel an. Fotos, Eltern und Verkauf kannst du jederzeit ergänzen.';
+  String get empty_none_message =>
+      'Lege deinen ersten Vogel an. Fotos, Eltern und Verkauf kannst du jederzeit ergänzen.';
 
   /// de: 'Kein Vogel passt zu Filter oder Suche.'
   String get empty_filtered_message => 'Kein Vogel passt zu Filter oder Suche.';
@@ -3842,7 +4165,8 @@ class TranslationsBirdsAgeDe {
   // Translations
 
   /// de: '(one) {{{count}} Tag} (other) {{{count}} Tage}'
-  String days({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String days({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '${Count} Tag',
         other: '${Count} Tage',
@@ -3855,7 +4179,8 @@ class TranslationsBirdsAgeDe {
   String years({required Object Count}) => '${Count} J.';
 
   /// de: '{{years}} J. {{months}} Mon.'
-  String years_months({required Object Years, required Object Months}) => '${Years} J. ${Months} Mon.';
+  String years_months({required Object Years, required Object Months}) =>
+      '${Years} J. ${Months} Mon.';
 }
 
 // Path: birds.selection
@@ -3867,7 +4192,8 @@ class TranslationsBirdsSelectionDe {
   // Translations
 
   /// de: '(one) {1 ausgewählt} (other) {{{n}} ausgewählt}'
-  String count({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String count({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         n,
         one: '1 ausgewählt',
         other: '${N} ausgewählt',
@@ -3889,7 +4215,8 @@ class TranslationsBirdsSelectionDe {
   String get clear => 'Auswahl aufheben';
 
   /// de: '(one) {1 Vogel löschen?} (other) {{{n}} Vögel löschen?}'
-  String delete_title({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String delete_title({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         n,
         one: '1 Vogel löschen?',
         other: '${N} Vögel löschen?',
@@ -3900,14 +4227,16 @@ class TranslationsBirdsSelectionDe {
       'Die Vögel kommen mit ihren Fotos und Gesundheitseinträgen in den Papierkorb und lassen sich dort 30 Tage lang wiederherstellen.';
 
   /// de: '(one) {1 Vogel umgesetzt} (other) {{{n}} Vögel umgesetzt}'
-  String moved({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String moved({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         n,
         one: '1 Vogel umgesetzt',
         other: '${N} Vögel umgesetzt',
       );
 
   /// de: '(one) {1 Vogel gelöscht} (other) {{{n}} Vögel gelöscht}'
-  String deleted({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String deleted({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         n,
         one: '1 Vogel gelöscht',
         other: '${N} Vögel gelöscht',
@@ -4005,18 +4334,30 @@ class TranslationsBirdSectionsDe {
   final Translations _root; // ignore: unused_field
 
   // Translations
-  late final TranslationsBirdSectionsIdentificationDe identification = TranslationsBirdSectionsIdentificationDe.internal(_root);
-  late final TranslationsBirdSectionsKeepingDe keeping = TranslationsBirdSectionsKeepingDe.internal(_root);
-  late final TranslationsBirdSectionsStatusDe status = TranslationsBirdSectionsStatusDe.internal(_root);
-  late final TranslationsBirdSectionsSaleDe sale = TranslationsBirdSectionsSaleDe.internal(_root);
-  late final TranslationsBirdSectionsPurchaseDe purchase = TranslationsBirdSectionsPurchaseDe.internal(_root);
-  late final TranslationsBirdSectionsHealthDe health = TranslationsBirdSectionsHealthDe.internal(_root);
-  late final TranslationsBirdSectionsLifeDe life = TranslationsBirdSectionsLifeDe.internal(_root);
-  late final TranslationsBirdSectionsNotesDe notes = TranslationsBirdSectionsNotesDe.internal(_root);
-  late final TranslationsBirdSectionsPhotosDe photos = TranslationsBirdSectionsPhotosDe.internal(_root);
-  late final TranslationsBirdSectionsParentDe parent = TranslationsBirdSectionsParentDe.internal(_root);
-  late final TranslationsBirdSectionsBreederDe breeder = TranslationsBirdSectionsBreederDe.internal(_root);
-  late final TranslationsBirdSectionsChildrenDe children = TranslationsBirdSectionsChildrenDe.internal(_root);
+  late final TranslationsBirdSectionsIdentificationDe identification =
+      TranslationsBirdSectionsIdentificationDe.internal(_root);
+  late final TranslationsBirdSectionsKeepingDe keeping =
+      TranslationsBirdSectionsKeepingDe.internal(_root);
+  late final TranslationsBirdSectionsStatusDe status =
+      TranslationsBirdSectionsStatusDe.internal(_root);
+  late final TranslationsBirdSectionsSaleDe sale =
+      TranslationsBirdSectionsSaleDe.internal(_root);
+  late final TranslationsBirdSectionsPurchaseDe purchase =
+      TranslationsBirdSectionsPurchaseDe.internal(_root);
+  late final TranslationsBirdSectionsHealthDe health =
+      TranslationsBirdSectionsHealthDe.internal(_root);
+  late final TranslationsBirdSectionsLifeDe life =
+      TranslationsBirdSectionsLifeDe.internal(_root);
+  late final TranslationsBirdSectionsNotesDe notes =
+      TranslationsBirdSectionsNotesDe.internal(_root);
+  late final TranslationsBirdSectionsPhotosDe photos =
+      TranslationsBirdSectionsPhotosDe.internal(_root);
+  late final TranslationsBirdSectionsParentDe parent =
+      TranslationsBirdSectionsParentDe.internal(_root);
+  late final TranslationsBirdSectionsBreederDe breeder =
+      TranslationsBirdSectionsBreederDe.internal(_root);
+  late final TranslationsBirdSectionsChildrenDe children =
+      TranslationsBirdSectionsChildrenDe.internal(_root);
 }
 
 // Path: bird.profile
@@ -4039,9 +4380,12 @@ class TranslationsBirdProfileDe {
   /// de: 'Bearbeiten'
   String get edit => 'Bearbeiten';
 
-  late final TranslationsBirdProfileActionsDe actions = TranslationsBirdProfileActionsDe.internal(_root);
-  late final TranslationsBirdProfileCardsDe cards = TranslationsBirdProfileCardsDe.internal(_root);
-  late final TranslationsBirdProfileRowsDe rows = TranslationsBirdProfileRowsDe.internal(_root);
+  late final TranslationsBirdProfileActionsDe actions =
+      TranslationsBirdProfileActionsDe.internal(_root);
+  late final TranslationsBirdProfileCardsDe cards =
+      TranslationsBirdProfileCardsDe.internal(_root);
+  late final TranslationsBirdProfileRowsDe rows =
+      TranslationsBirdProfileRowsDe.internal(_root);
 
   /// de: 'Noch keine Notizen.'
   String get no_notes => 'Noch keine Notizen.';
@@ -4055,13 +4399,15 @@ class TranslationsBirdProfileDe {
   /// de: 'Noch keine Daten für den Lebenslauf.'
   String get timeline_empty => 'Noch keine Daten für den Lebenslauf.';
 
-  late final TranslationsBirdProfileEventsDe events = TranslationsBirdProfileEventsDe.internal(_root);
+  late final TranslationsBirdProfileEventsDe events =
+      TranslationsBirdProfileEventsDe.internal(_root);
 
   /// de: 'Ahne aus Vogelpass'
   String get external => 'Ahne aus Vogelpass';
 
   /// de: 'Ahne aus Vogelpass · Züchter {{breeder}}'
-  String external_from({required Object Breeder}) => 'Ahne aus Vogelpass · Züchter ${Breeder}';
+  String external_from({required Object Breeder}) =>
+      'Ahne aus Vogelpass · Züchter ${Breeder}';
 }
 
 // Path: bird.create
@@ -4075,13 +4421,15 @@ class TranslationsBirdCreateDe {
   /// de: 'Woher kommt der Vogel?'
   String get origin_question => 'Woher kommt der Vogel?';
 
-  late final TranslationsBirdCreateOriginDe origin = TranslationsBirdCreateOriginDe.internal(_root);
+  late final TranslationsBirdCreateOriginDe origin =
+      TranslationsBirdCreateOriginDe.internal(_root);
 
   /// de: 'Aus welchem Ei?'
   String get egg_question => 'Aus welchem Ei?';
 
   /// de: '(one) {{{count}} ohne Vogel} (other) {{{count}} ohne Vogel}'
-  String eggs_open({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String eggs_open({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '${Count} ohne Vogel',
         other: '${Count} ohne Vogel',
@@ -4091,7 +4439,8 @@ class TranslationsBirdCreateDe {
   String get egg_search => 'Ring der Eltern oder Käfig';
 
   /// de: 'Eltern, Art, Schlupfdatum und Züchter werden aus der Brut übernommen.'
-  String get egg_taken => 'Eltern, Art, Schlupfdatum und Züchter werden aus der Brut übernommen.';
+  String get egg_taken =>
+      'Eltern, Art, Schlupfdatum und Züchter werden aus der Brut übernommen.';
 
   /// de: 'Nicht dabei? Eltern selbst wählen'
   String get pick_parents => 'Nicht dabei? Eltern selbst wählen';
@@ -4100,7 +4449,8 @@ class TranslationsBirdCreateDe {
   String get pick_egg => 'Doch aus einem Ei wählen';
 
   /// de: 'Kein geschlüpftes Ei ohne Vogel gefunden. Wähle die Eltern selbst.'
-  String get no_eggs => 'Kein geschlüpftes Ei ohne Vogel gefunden. Wähle die Eltern selbst.';
+  String get no_eggs =>
+      'Kein geschlüpftes Ei ohne Vogel gefunden. Wähle die Eltern selbst.';
 
   /// de: 'Keine Brut passt zur Suche.'
   String get no_match => 'Keine Brut passt zur Suche.';
@@ -4232,7 +4582,8 @@ class TranslationsCommonBottomSheetDe {
   // Translations
 
   /// de: 'Die Suche nach {{text}} hat leider nichts ergeben.'
-  String search_empty_builder_text({required Object Text}) => 'Die Suche nach ${Text} hat leider nichts ergeben.';
+  String search_empty_builder_text({required Object Text}) =>
+      'Die Suche nach ${Text} hat leider nichts ergeben.';
 }
 
 // Path: common.sale_status
@@ -4294,7 +4645,8 @@ class TranslationsCommonSellDe {
   /// de: 'Vogel verkaufen'
   String get bird => 'Vogel verkaufen';
 
-  late final TranslationsCommonSellPriceDe price = TranslationsCommonSellPriceDe.internal(_root);
+  late final TranslationsCommonSellPriceDe price =
+      TranslationsCommonSellPriceDe.internal(_root);
 }
 
 // Path: common.bought
@@ -4435,13 +4787,15 @@ class TranslationsAuthValidatorsDe {
   String get password => 'Bitte geben Sie ein Passwort ein';
 
   /// de: 'Das Passwort muss mindestens 6 Zeichen lang sein'
-  String get password_length => 'Das Passwort muss mindestens 6 Zeichen lang sein';
+  String get password_length =>
+      'Das Passwort muss mindestens 6 Zeichen lang sein';
 
   /// de: 'Bitte geben Sie Ihren Vornamen ein'
   String get first_name => 'Bitte geben Sie Ihren Vornamen ein';
 
   /// de: 'Der Vorname muss mindestens 3 Zeichen lang sein'
-  String get first_name_length => 'Der Vorname muss mindestens 3 Zeichen lang sein';
+  String get first_name_length =>
+      'Der Vorname muss mindestens 3 Zeichen lang sein';
 
   /// de: 'Bitte geben Sie Ihren Nachnamen ein'
   String get last_name => 'Bitte geben Sie Ihren Nachnamen ein';
@@ -4497,7 +4851,8 @@ class TranslationsCsvImportContactsDe {
       'Wähle eine CSV-Datei mit deinen Kontaktdaten aus. Als Trennzeichen in der CSV-Datei werden Semikolon (;) erwartet.';
 
   /// de: '{{count}} Kontakte importieren'
-  String import_button({required Object Count}) => '${Count} Kontakte importieren';
+  String import_button({required Object Count}) =>
+      '${Count} Kontakte importieren';
 
   /// de: 'Kontakte'
   String get item_name => 'Kontakte';
@@ -4515,7 +4870,8 @@ class TranslationsCsvImportColumnsDe {
   String get title => 'Unterstützte Spalten:';
 
   /// de: 'Datumsformate: yyyy-MM-dd, dd.MM.yyyy, dd/MM/yyyy'
-  String get date_formats => 'Datumsformate: yyyy-MM-dd, dd.MM.yyyy, dd/MM/yyyy';
+  String get date_formats =>
+      'Datumsformate: yyyy-MM-dd, dd.MM.yyyy, dd/MM/yyyy';
 
   /// de: '• ringnumber / ring / ringnummer - Ringnummer (Pflicht) • species / art / vogelart - Vogelart • color / farbe / colour - Farbe • cage / voliere / käfig - Voliere • sex / geschlecht - Geschlecht (male/female/männlich/weiblich) • born_at / geboren / geburtsdatum - Geburtsdatum • father / vater - Vater Ringnummer • mother / mutter - Mutter Ringnummer • notes / notizen / bemerkungen - Notizen'
   String get bird_columns =>
@@ -4694,7 +5050,8 @@ class TranslationsCsvImportErrorsDe {
   String get could_not_create_bird => 'Vogel konnte nicht erstellt werden';
 
   /// de: 'Kontaktnummer "{{number}}" existiert bereits'
-  String contact_number_exists({required Object Number}) => 'Kontaktnummer "${Number}" existiert bereits';
+  String contact_number_exists({required Object Number}) =>
+      'Kontaktnummer "${Number}" existiert bereits';
 
   /// de: 'Kontakt konnte nicht erstellt werden'
   String get could_not_create_contact => 'Kontakt konnte nicht erstellt werden';
@@ -4946,7 +5303,8 @@ class TranslationsMenuDetailPaneDe {
   String get title => 'Nichts ausgewählt';
 
   /// de: 'Wähle links einen Eintrag aus, um die Details zu sehen.'
-  String get message => 'Wähle links einen Eintrag aus, um die Details zu sehen.';
+  String get message =>
+      'Wähle links einen Eintrag aus, um die Details zu sehen.';
 }
 
 // Path: menu.passport_import
@@ -4962,6 +5320,9 @@ class TranslationsMenuPassportImportDe {
 
   /// de: 'Einen Vogel von einem anderen Züchter übernehmen'
   String get description => 'Einen Vogel von einem anderen Züchter übernehmen';
+
+  /// de: 'Vogelpass'
+  String get short => 'Vogelpass';
 }
 
 // Path: menu.trash
@@ -4977,6 +5338,21 @@ class TranslationsMenuTrashDe {
 
   /// de: 'Gelöschtes 30 Tage lang wiederherstellen'
   String get description => 'Gelöschtes 30 Tage lang wiederherstellen';
+}
+
+// Path: menu.rail
+class TranslationsMenuRailDe {
+  TranslationsMenuRailDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Navigation erweitern'
+  String get extend => 'Navigation erweitern';
+
+  /// de: 'Navigation einklappen'
+  String get collapse => 'Navigation einklappen';
 }
 
 // Path: dialog.discard_changes
@@ -5032,8 +5408,10 @@ class TranslationsExportFormatDe {
   /// de: 'Format'
   String get title => 'Format';
 
-  late final TranslationsExportFormatCsvDe csv = TranslationsExportFormatCsvDe.internal(_root);
-  late final TranslationsExportFormatPdfDe pdf = TranslationsExportFormatPdfDe.internal(_root);
+  late final TranslationsExportFormatCsvDe csv =
+      TranslationsExportFormatCsvDe.internal(_root);
+  late final TranslationsExportFormatPdfDe pdf =
+      TranslationsExportFormatPdfDe.internal(_root);
 }
 
 // Path: export.preset
@@ -5057,7 +5435,8 @@ class TranslationsExportPdfDe {
   // Translations
 
   /// de: 'Seite {{page}} von {{total}}'
-  String page({required Object Page, required Object Total}) => 'Seite ${Page} von ${Total}';
+  String page({required Object Page, required Object Total}) =>
+      'Seite ${Page} von ${Total}';
 }
 
 // Path: export.header
@@ -5075,7 +5454,8 @@ class TranslationsExportHeaderDe {
   String get subtitle => 'Kopfzeile für exportierte PDFs';
 
   /// de: 'Noch kein Briefkopf angelegt. Ohne Profil nutzt der Export den Namen der Liste und deine Profildaten.'
-  String get list_empty => 'Noch kein Briefkopf angelegt. Ohne Profil nutzt der Export den Namen der Liste und deine Profildaten.';
+  String get list_empty =>
+      'Noch kein Briefkopf angelegt. Ohne Profil nutzt der Export den Namen der Liste und deine Profildaten.';
 
   /// de: 'Briefkopf anlegen'
   String get add => 'Briefkopf anlegen';
@@ -5096,7 +5476,8 @@ class TranslationsExportHeaderDe {
   String get delete_title => 'Briefkopf löschen?';
 
   /// de: '"{{name}}" wird dauerhaft gelöscht.'
-  String delete_content({required Object Name}) => '"${Name}" wird dauerhaft gelöscht.';
+  String delete_content({required Object Name}) =>
+      '"${Name}" wird dauerhaft gelöscht.';
 
   /// de: 'Briefkopf gelöscht.'
   String get deleted => 'Briefkopf gelöscht.';
@@ -5125,8 +5506,10 @@ class TranslationsExportHeaderDe {
   /// de: 'Fußzeile'
   String get section_footer => 'Fußzeile';
 
-  late final TranslationsExportHeaderLayoutDe layout = TranslationsExportHeaderLayoutDe.internal(_root);
-  late final TranslationsExportHeaderLogoSizeDe logo_size = TranslationsExportHeaderLogoSizeDe.internal(_root);
+  late final TranslationsExportHeaderLayoutDe layout =
+      TranslationsExportHeaderLayoutDe.internal(_root);
+  late final TranslationsExportHeaderLogoSizeDe logo_size =
+      TranslationsExportHeaderLogoSizeDe.internal(_root);
 
   /// de: 'Logo wählen'
   String get logo_pick => 'Logo wählen';
@@ -5153,7 +5536,8 @@ class TranslationsExportHeaderDe {
   String get address_override_label => 'Eigener Adressblock';
 
   /// de: 'Leer lassen, um die Adresse aus deinem Profil zu nutzen'
-  String get address_override_hint => 'Leer lassen, um die Adresse aus deinem Profil zu nutzen';
+  String get address_override_hint =>
+      'Leer lassen, um die Adresse aus deinem Profil zu nutzen';
 
   /// de: 'Aus Profil übernehmen'
   String get address_from_profile => 'Aus Profil übernehmen';
@@ -5189,7 +5573,8 @@ class TranslationsExportHeaderDe {
   String get preview_filter => 'Art: Wellensittich';
 
   /// de: 'Die Vorschau öffnet sich als PDF in einem neuen Tab.'
-  String get preview_browser_hint => 'Die Vorschau öffnet sich als PDF in einem neuen Tab.';
+  String get preview_browser_hint =>
+      'Die Vorschau öffnet sich als PDF in einem neuen Tab.';
 
   /// de: 'Vorschau öffnen'
   String get preview_open => 'Vorschau öffnen';
@@ -5268,9 +5653,12 @@ class TranslationsExportPresetsDe {
   final Translations _root; // ignore: unused_field
 
   // Translations
-  late final TranslationsExportPresetsBirdsDe birds = TranslationsExportPresetsBirdsDe.internal(_root);
-  late final TranslationsExportPresetsBreedingPairsDe breeding_pairs = TranslationsExportPresetsBreedingPairsDe.internal(_root);
-  late final TranslationsExportPresetsFinancesDe finances = TranslationsExportPresetsFinancesDe.internal(_root);
+  late final TranslationsExportPresetsBirdsDe birds =
+      TranslationsExportPresetsBirdsDe.internal(_root);
+  late final TranslationsExportPresetsBreedingPairsDe breeding_pairs =
+      TranslationsExportPresetsBreedingPairsDe.internal(_root);
+  late final TranslationsExportPresetsFinancesDe finances =
+      TranslationsExportPresetsFinancesDe.internal(_root);
 }
 
 // Path: export.columns
@@ -5280,9 +5668,12 @@ class TranslationsExportColumnsDe {
   final Translations _root; // ignore: unused_field
 
   // Translations
-  late final TranslationsExportColumnsBirdDe bird = TranslationsExportColumnsBirdDe.internal(_root);
-  late final TranslationsExportColumnsBreedingPairDe breeding_pair = TranslationsExportColumnsBreedingPairDe.internal(_root);
-  late final TranslationsExportColumnsFinanceDe finance = TranslationsExportColumnsFinanceDe.internal(_root);
+  late final TranslationsExportColumnsBirdDe bird =
+      TranslationsExportColumnsBirdDe.internal(_root);
+  late final TranslationsExportColumnsBreedingPairDe breeding_pair =
+      TranslationsExportColumnsBreedingPairDe.internal(_root);
+  late final TranslationsExportColumnsFinanceDe finance =
+      TranslationsExportColumnsFinanceDe.internal(_root);
 }
 
 // Path: documents.cage_cards
@@ -5312,14 +5703,16 @@ class TranslationsDocumentsCageCardsDe {
   String brood_since({required Object Date}) => 'Brut seit ${Date}';
 
   /// de: '(one) {{{count}} Ei} (other) {{{count}} Eier}'
-  String eggs({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String eggs({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '${Count} Ei',
         other: '${Count} Eier',
       );
 
   /// de: '{{occupied}} von {{capacity}} Plätzen'
-  String places({required Object Occupied, required Object Capacity}) => '${Occupied} von ${Capacity} Plätzen';
+  String places({required Object Occupied, required Object Capacity}) =>
+      '${Occupied} von ${Capacity} Plätzen';
 
   /// de: 'Vögel'
   String get birds => 'Vögel';
@@ -5341,9 +5734,12 @@ class TranslationsDocumentsTypesDe {
   final Translations _root; // ignore: unused_field
 
   // Translations
-  late final TranslationsDocumentsTypesProfileDe profile = TranslationsDocumentsTypesProfileDe.internal(_root);
-  late final TranslationsDocumentsTypesPedigreeDe pedigree = TranslationsDocumentsTypesPedigreeDe.internal(_root);
-  late final TranslationsDocumentsTypesSaleReceiptDe sale_receipt = TranslationsDocumentsTypesSaleReceiptDe.internal(_root);
+  late final TranslationsDocumentsTypesProfileDe profile =
+      TranslationsDocumentsTypesProfileDe.internal(_root);
+  late final TranslationsDocumentsTypesPedigreeDe pedigree =
+      TranslationsDocumentsTypesPedigreeDe.internal(_root);
+  late final TranslationsDocumentsTypesSaleReceiptDe sale_receipt =
+      TranslationsDocumentsTypesSaleReceiptDe.internal(_root);
 }
 
 // Path: documents.profile
@@ -5379,7 +5775,8 @@ class TranslationsDocumentsPedigreeDe {
   // Translations
 
   /// de: 'Hiermit wird bestätigt, dass die Abstammung des oben genannten Vogels nach bestem Wissen korrekt wiedergegeben ist.'
-  String get statement => 'Hiermit wird bestätigt, dass die Abstammung des oben genannten Vogels nach bestem Wissen korrekt wiedergegeben ist.';
+  String get statement =>
+      'Hiermit wird bestätigt, dass die Abstammung des oben genannten Vogels nach bestem Wissen korrekt wiedergegeben ist.';
 
   /// de: 'Züchter'
   String get breeder => 'Züchter';
@@ -5497,14 +5894,16 @@ class TranslationsHomeHatchesDe {
   String get today => 'heute';
 
   /// de: '(one) {in {{count}} Tag} (other) {in {{count}} Tagen}'
-  String in_days({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String in_days({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: 'in ${Count} Tag',
         other: 'in ${Count} Tagen',
       );
 
   /// de: '(one) {{{count}} Tag überfällig} (other) {{{count}} Tage überfällig}'
-  String overdue({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String overdue({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '${Count} Tag überfällig',
         other: '${Count} Tage überfällig',
@@ -5532,24 +5931,28 @@ class TranslationsHomeBroodsDe {
   String day({required Object Day}) => 'Tag ${Day}';
 
   /// de: '(one) {{{count}} Ei} (other) {{{count}} Eier}'
-  String eggs({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String eggs({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '${Count} Ei',
         other: '${Count} Eier',
       );
 
   /// de: 'Tag {{day}} von {{total}}'
-  String progress({required Object Day, required Object Total}) => 'Tag ${Day} von ${Total}';
+  String progress({required Object Day, required Object Total}) =>
+      'Tag ${Day} von ${Total}';
 
   /// de: '(one) {Schlupf {{count}} Tag überfällig} (other) {Schlupf {{count}} Tage überfällig}'
-  String hatch_overdue({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String hatch_overdue({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: 'Schlupf ${Count} Tag überfällig',
         other: 'Schlupf ${Count} Tage überfällig',
       );
 
   /// de: 'Nestlinge · Tag {{day}} von {{total}}'
-  String rearing({required Object Day, required Object Total}) => 'Nestlinge · Tag ${Day} von ${Total}';
+  String rearing({required Object Day, required Object Total}) =>
+      'Nestlinge · Tag ${Day} von ${Total}';
 
   /// de: 'Nestlinge · Tag {{day}}'
   String rearing_day({required Object Day}) => 'Nestlinge · Tag ${Day}';
@@ -5558,7 +5961,8 @@ class TranslationsHomeBroodsDe {
   String get finished => 'Alle Eier erledigt – Brut beenden?';
 
   /// de: '(one) {{{count}} Küken} (other) {{{count}} Küken}'
-  String chicks({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String chicks({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '${Count} Küken',
         other: '${Count} Küken',
@@ -5577,7 +5981,8 @@ class TranslationsHomeEmptyDe {
   String get title => 'Gerade läuft keine Brut';
 
   /// de: 'Starte eine Brut bei einem Zuchtpaar – dann siehst du hier, wann die Küken schlüpfen.'
-  String get body => 'Starte eine Brut bei einem Zuchtpaar – dann siehst du hier, wann die Küken schlüpfen.';
+  String get body =>
+      'Starte eine Brut bei einem Zuchtpaar – dann siehst du hier, wann die Küken schlüpfen.';
 
   /// de: 'Zu den Züchtungen'
   String get action => 'Zu den Züchtungen';
@@ -5592,14 +5997,16 @@ class TranslationsHomeHeroDe {
   // Translations
 
   /// de: '(one) {{{count}} Küken diese Woche} (other) {{{count}} Küken diese Woche}'
-  String hatches_week({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String hatches_week({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '${Count} Küken diese Woche',
         other: '${Count} Küken diese Woche',
       );
 
   /// de: '(one) {{{count}} Aufgabe am Nest} (other) {{{count}} Aufgaben am Nest}'
-  String tasks({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String tasks({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: '${Count} Aufgabe am Nest',
         other: '${Count} Aufgaben am Nest',
@@ -5658,7 +6065,8 @@ class TranslationsRemindersSettingsDe {
   String get enabled_title => 'Zuchterinnerungen';
 
   /// de: 'Morgens eine Benachrichtigung, wenn am Nest etwas ansteht'
-  String get enabled_subtitle => 'Morgens eine Benachrichtigung, wenn am Nest etwas ansteht';
+  String get enabled_subtitle =>
+      'Morgens eine Benachrichtigung, wenn am Nest etwas ansteht';
 
   /// de: 'Uhrzeit'
   String get time => 'Uhrzeit';
@@ -5667,7 +6075,8 @@ class TranslationsRemindersSettingsDe {
   String candling_day({required Object Day}) => 'Am ${Day}. Tag nach dem Legen';
 
   /// de: 'Am {{day}}. Tag nach dem Schlupf'
-  String ringing_day({required Object Day}) => 'Am ${Day}. Tag nach dem Schlupf';
+  String ringing_day({required Object Day}) =>
+      'Am ${Day}. Tag nach dem Schlupf';
 
   /// de: 'Nach der Brutdauer der Art'
   String get hatch_hint => 'Nach der Brutdauer der Art';
@@ -5682,7 +6091,8 @@ class TranslationsRemindersSettingsDe {
   String get later => 'Einen Tag später';
 
   /// de: 'Benachrichtigungen sind für die App blockiert. Erlaube sie in den Systemeinstellungen.'
-  String get permission_denied => 'Benachrichtigungen sind für die App blockiert. Erlaube sie in den Systemeinstellungen.';
+  String get permission_denied =>
+      'Benachrichtigungen sind für die App blockiert. Erlaube sie in den Systemeinstellungen.';
 }
 
 // Path: stats.kpi
@@ -5736,7 +6146,8 @@ class TranslationsStatsEmptyDe {
   String get title => 'Noch keine Gelege';
 
   /// de: 'Sobald Bruten mit Eiern erfasst sind, siehst du hier, wie erfolgreich deine Paare sind.'
-  String get body => 'Sobald Bruten mit Eiern erfasst sind, siehst du hier, wie erfolgreich deine Paare sind.';
+  String get body =>
+      'Sobald Bruten mit Eiern erfasst sind, siehst du hier, wie erfolgreich deine Paare sind.';
 }
 
 // Path: dashboard.column
@@ -5787,7 +6198,8 @@ class TranslationsDashboardEmptyDe {
   String get title => 'Noch nichts auszuwerten';
 
   /// de: 'Sobald Vögel, Bruten oder Buchungen erfasst sind, siehst du hier, wie sich deine Zucht über die Jahre entwickelt.'
-  String get body => 'Sobald Vögel, Bruten oder Buchungen erfasst sind, siehst du hier, wie sich deine Zucht über die Jahre entwickelt.';
+  String get body =>
+      'Sobald Vögel, Bruten oder Buchungen erfasst sind, siehst du hier, wie sich deine Zucht über die Jahre entwickelt.';
 }
 
 // Path: health.kind
@@ -5868,7 +6280,8 @@ class TranslationsHealthCardDe {
   // Translations
 
   /// de: 'Noch nichts erfasst. Tippe auf +, um Gewicht, Medikamente, Impfungen, Krankheiten oder Pflege festzuhalten.'
-  String get none => 'Noch nichts erfasst. Tippe auf +, um Gewicht, Medikamente, Impfungen, Krankheiten oder Pflege festzuhalten.';
+  String get none =>
+      'Noch nichts erfasst. Tippe auf +, um Gewicht, Medikamente, Impfungen, Krankheiten oder Pflege festzuhalten.';
 
   /// de: 'Gewicht'
   String get weight => 'Gewicht';
@@ -5892,7 +6305,8 @@ class TranslationsHealthEmptyDe {
   String get title => 'Noch keine Einträge';
 
   /// de: 'Halte Gewicht, Medikamente, Impfungen, Krankheiten und Pflege fest, damit du den Verlauf im Blick hast.'
-  String get body => 'Halte Gewicht, Medikamente, Impfungen, Krankheiten und Pflege fest, damit du den Verlauf im Blick hast.';
+  String get body =>
+      'Halte Gewicht, Medikamente, Impfungen, Krankheiten und Pflege fest, damit du den Verlauf im Blick hast.';
 }
 
 // Path: passport.sheet
@@ -5907,7 +6321,8 @@ class TranslationsPassportSheetDe {
   String get title => 'Vogel übergeben';
 
   /// de: 'Erstellt einen Vogelpass als Datei, den du per Messenger, Mail oder AirDrop weitergibst.'
-  String get subtitle => 'Erstellt einen Vogelpass als Datei, den du per Messenger, Mail oder AirDrop weitergibst.';
+  String get subtitle =>
+      'Erstellt einen Vogelpass als Datei, den du per Messenger, Mail oder AirDrop weitergibst.';
 
   /// de: 'Inhalt'
   String get contents => 'Inhalt';
@@ -5943,7 +6358,8 @@ class TranslationsPassportSheetDe {
   String get detail_full => 'Vollständig';
 
   /// de: 'Basisdaten: Ringnummer, Art, Farbe, Geschlecht, Schlupfjahr, Züchter.'
-  String get detail_hint => 'Basisdaten: Ringnummer, Art, Farbe, Geschlecht, Schlupfjahr, Züchter.';
+  String get detail_hint =>
+      'Basisdaten: Ringnummer, Art, Farbe, Geschlecht, Schlupfjahr, Züchter.';
 
   /// de: 'Verkauf'
   String get sale => 'Verkauf';
@@ -5970,7 +6386,8 @@ class TranslationsPassportSheetDe {
   String get delivery_link => 'Per Link & QR-Code';
 
   /// de: 'Der Käufer braucht ein kostenloses Konto. Als verkauft markiert und gebucht wird erst, wenn er die Übergabe annimmt.'
-  String get link_hint => 'Der Käufer braucht ein kostenloses Konto. Als verkauft markiert und gebucht wird erst, wenn er die Übergabe annimmt.';
+  String get link_hint =>
+      'Der Käufer braucht ein kostenloses Konto. Als verkauft markiert und gebucht wird erst, wenn er die Übergabe annimmt.';
 
   /// de: 'Link erstellen'
   String get action_link => 'Link erstellen';
@@ -6029,19 +6446,22 @@ class TranslationsPassportImportDe {
   String get not_a_passport => 'Diese Datei ist kein Vogelpass.';
 
   /// de: 'Dieser Vogelpass stammt aus einer neueren App-Version. Bitte aktualisiere die App.'
-  String get newer_format => 'Dieser Vogelpass stammt aus einer neueren App-Version. Bitte aktualisiere die App.';
+  String get newer_format =>
+      'Dieser Vogelpass stammt aus einer neueren App-Version. Bitte aktualisiere die App.';
 
   /// de: 'Der Vogelpass ist beschädigt.'
   String get damaged => 'Der Vogelpass ist beschädigt.';
 
   /// de: 'Der Import ist fehlgeschlagen. Es wurde nichts übernommen.'
-  String get failed => 'Der Import ist fehlgeschlagen. Es wurde nichts übernommen.';
+  String get failed =>
+      'Der Import ist fehlgeschlagen. Es wurde nichts übernommen.';
 
   /// de: 'Dieser Vogel ist schon in deinem Bestand.'
   String get already_imported => 'Dieser Vogel ist schon in deinem Bestand.';
 
   /// de: 'Der Vogel ist bisher als Ahne bei dir gespeichert und wird jetzt in deinen Bestand übernommen.'
-  String get takes_over => 'Der Vogel ist bisher als Ahne bei dir gespeichert und wird jetzt in deinen Bestand übernommen.';
+  String get takes_over =>
+      'Der Vogel ist bisher als Ahne bei dir gespeichert und wird jetzt in deinen Bestand übernommen.';
 
   /// de: 'Von {{name}}'
   String from({required Object Name}) => 'Von ${Name}';
@@ -6059,13 +6479,15 @@ class TranslationsPassportImportDe {
   String health({required Object Count}) => 'Gesundheitseinträge: ${Count}';
 
   /// de: 'Schon vorhanden und wiederverwendet: {{count}} Ahnen'
-  String known({required Object Count}) => 'Schon vorhanden und wiederverwendet: ${Count} Ahnen';
+  String known({required Object Count}) =>
+      'Schon vorhanden und wiederverwendet: ${Count} Ahnen';
 
   /// de: 'Mögliche Übereinstimmungen'
   String get matches => 'Mögliche Übereinstimmungen';
 
   /// de: '{{ring}} gibt es schon in deinem Bestand. Verknüpfen?'
-  String match({required Object Ring}) => '${Ring} gibt es schon in deinem Bestand. Verknüpfen?';
+  String match({required Object Ring}) =>
+      '${Ring} gibt es schon in deinem Bestand. Verknüpfen?';
 
   /// de: 'Neue Art: {{name}}'
   String new_species({required Object Name}) => 'Neue Art: ${Name}';
@@ -6092,7 +6514,8 @@ class TranslationsPassportImportDe {
   String expense_title({required Object Ring}) => 'Kauf ${Ring}';
 
   /// de: 'Lege zuerst eine Ausgaben-Kategorie an, um den Kauf zu buchen.'
-  String get no_category => 'Lege zuerst eine Ausgaben-Kategorie an, um den Kauf zu buchen.';
+  String get no_category =>
+      'Lege zuerst eine Ausgaben-Kategorie an, um den Kauf zu buchen.';
 
   /// de: 'Importieren'
   String get confirm => 'Importieren';
@@ -6140,7 +6563,8 @@ class TranslationsTransferShareDe {
   String valid_until({required Object Date}) => 'Gültig bis ${Date}';
 
   /// de: 'Der Käufer öffnet in Birdbreeder „Übergabe annehmen“ und gibt den Code ein.'
-  String get instructions => 'Der Käufer öffnet in Birdbreeder „Übergabe annehmen“ und gibt den Code ein.';
+  String get instructions =>
+      'Der Käufer öffnet in Birdbreeder „Übergabe annehmen“ und gibt den Code ein.';
 
   /// de: 'Code kopieren'
   String get copy => 'Code kopieren';
@@ -6156,7 +6580,8 @@ class TranslationsTransferShareDe {
       'Ich übergebe dir einen Vogel in Birdbreeder. Öffne „Übergabe annehmen“ und gib diesen Code ein: ${Code}';
 
   /// de: 'Ich übergebe dir einen Vogel in Birdbreeder: {{link}} (Code {{code}})'
-  String share_text_link({required Object Link, required Object Code}) => 'Ich übergebe dir einen Vogel in Birdbreeder: ${Link} (Code ${Code})';
+  String share_text_link({required Object Link, required Object Code}) =>
+      'Ich übergebe dir einen Vogel in Birdbreeder: ${Link} (Code ${Code})';
 
   /// de: 'Fertig'
   String get done => 'Fertig';
@@ -6210,7 +6635,8 @@ class TranslationsTransferListDe {
   String get import_again => 'Importieren';
 
   /// de: 'Angenommene Übergaben übernommen: {{count}}'
-  String reconciled({required Object Count}) => 'Angenommene Übergaben übernommen: ${Count}';
+  String reconciled({required Object Count}) =>
+      'Angenommene Übergaben übernommen: ${Count}';
 
   /// de: 'Vogel'
   String get unknown_bird => 'Vogel';
@@ -6249,7 +6675,8 @@ class TranslationsTransferAcceptDe {
   String get code_invalid => 'Der Code hat 10 Zeichen';
 
   /// de: 'Meinen Namen und meine Züchternummer an den Verkäufer senden'
-  String get share_profile => 'Meinen Namen und meine Züchternummer an den Verkäufer senden';
+  String get share_profile =>
+      'Meinen Namen und meine Züchternummer an den Verkäufer senden';
 
   /// de: 'Annehmen und importieren'
   String get action => 'Annehmen und importieren';
@@ -6280,7 +6707,8 @@ class TranslationsTransferEventsDe {
   String get failed => 'Die Übergabe konnte nicht erstellt werden';
 
   /// de: 'Übergabe gesendet. Sie erscheint direkt in der App des Empfängers.'
-  String get created_direct => 'Übergabe gesendet. Sie erscheint direkt in der App des Empfängers.';
+  String get created_direct =>
+      'Übergabe gesendet. Sie erscheint direkt in der App des Empfängers.';
 }
 
 // Path: transfer.errors
@@ -6292,10 +6720,12 @@ class TranslationsTransferErrorsDe {
   // Translations
 
   /// de: 'Zu viele Versuche. Bitte versuche es später noch einmal'
-  String get rate_limited => 'Zu viele Versuche. Bitte versuche es später noch einmal';
+  String get rate_limited =>
+      'Zu viele Versuche. Bitte versuche es später noch einmal';
 
   /// de: 'Du hast schon 50 offene Übergaben. Ziehe zuerst eine zurück'
-  String get too_many_open => 'Du hast schon 50 offene Übergaben. Ziehe zuerst eine zurück';
+  String get too_many_open =>
+      'Du hast schon 50 offene Übergaben. Ziehe zuerst eine zurück';
 
   /// de: 'Diesen Code gibt es nicht'
   String get unknown_code => 'Diesen Code gibt es nicht';
@@ -6304,13 +6734,15 @@ class TranslationsTransferErrorsDe {
   String get own_transfer => 'Das ist deine eigene Übergabe';
 
   /// de: 'Diese Übergabe ist abgelaufen, zurückgezogen oder schon angenommen'
-  String get not_open => 'Diese Übergabe ist abgelaufen, zurückgezogen oder schon angenommen';
+  String get not_open =>
+      'Diese Übergabe ist abgelaufen, zurückgezogen oder schon angenommen';
 
   /// de: 'Bitte melde dich erneut an'
   String get not_signed_in => 'Bitte melde dich erneut an';
 
   /// de: 'Der Server ist nicht erreichbar. Bitte prüfe deine Internetverbindung'
-  String get network => 'Der Server ist nicht erreichbar. Bitte prüfe deine Internetverbindung';
+  String get network =>
+      'Der Server ist nicht erreichbar. Bitte prüfe deine Internetverbindung';
 
   /// de: 'Das hat nicht geklappt. Bitte versuche es noch einmal'
   String get unknown => 'Das hat nicht geklappt. Bitte versuche es noch einmal';
@@ -6337,7 +6769,8 @@ class TranslationsTransferScanDe {
   String get not_a_transfer => 'Das ist kein Übergabe-Code.';
 
   /// de: 'Kein Zugriff auf die Kamera. Erlaube ihn in den Einstellungen oder gib den Code ein.'
-  String get no_camera => 'Kein Zugriff auf die Kamera. Erlaube ihn in den Einstellungen oder gib den Code ein.';
+  String get no_camera =>
+      'Kein Zugriff auf die Kamera. Erlaube ihn in den Einstellungen oder gib den Code ein.';
 }
 
 // Path: transfer.link
@@ -6349,7 +6782,8 @@ class TranslationsTransferLinkDe {
   // Translations
 
   /// de: 'Übergaben per Code brauchen ein Online-Konto. Lade den Vogel auf der Übergabe-Seite als Datei herunter.'
-  String get no_account => 'Übergaben per Code brauchen ein Online-Konto. Lade den Vogel auf der Übergabe-Seite als Datei herunter.';
+  String get no_account =>
+      'Übergaben per Code brauchen ein Online-Konto. Lade den Vogel auf der Übergabe-Seite als Datei herunter.';
 }
 
 // Path: bestands.errors
@@ -6379,7 +6813,8 @@ class TranslationsBestandsErrorsDe {
   String get network => 'Keine Verbindung zum Server.';
 
   /// de: 'Das hat nicht geklappt. Bitte versuche es noch einmal.'
-  String get unknown => 'Das hat nicht geklappt. Bitte versuche es noch einmal.';
+  String get unknown =>
+      'Das hat nicht geklappt. Bitte versuche es noch einmal.';
 }
 
 // Path: finances.categories.filters
@@ -6520,10 +6955,12 @@ class TranslationsAccountOnlineEventsDe {
   String get deleted => 'Dein Konto wurde gelöscht';
 
   /// de: 'Wir haben dir eine Bestätigungsmail an {{email}} geschickt'
-  String confirmation_sent({required Object Email}) => 'Wir haben dir eine Bestätigungsmail an ${Email} geschickt';
+  String confirmation_sent({required Object Email}) =>
+      'Wir haben dir eine Bestätigungsmail an ${Email} geschickt';
 
   /// de: 'Wir haben dir einen Link zum Zurücksetzen an {{email}} geschickt'
-  String password_reset_sent({required Object Email}) => 'Wir haben dir einen Link zum Zurücksetzen an ${Email} geschickt';
+  String password_reset_sent({required Object Email}) =>
+      'Wir haben dir einen Link zum Zurücksetzen an ${Email} geschickt';
 }
 
 // Path: account.online.errors
@@ -6538,7 +6975,8 @@ class TranslationsAccountOnlineErrorsDe {
   String get invalid_credentials => 'E-Mail-Adresse oder Passwort ist falsch';
 
   /// de: 'Bitte bestätige zuerst deine E-Mail-Adresse'
-  String get email_not_confirmed => 'Bitte bestätige zuerst deine E-Mail-Adresse';
+  String get email_not_confirmed =>
+      'Bitte bestätige zuerst deine E-Mail-Adresse';
 
   /// de: 'Für diese E-Mail-Adresse gibt es schon ein Konto'
   String get email_taken => 'Für diese E-Mail-Adresse gibt es schon ein Konto';
@@ -6550,10 +6988,12 @@ class TranslationsAccountOnlineErrorsDe {
   String get invalid_email => 'Die E-Mail-Adresse ist ungültig';
 
   /// de: 'Zu viele Versuche. Bitte versuche es später noch einmal'
-  String get rate_limited => 'Zu viele Versuche. Bitte versuche es später noch einmal';
+  String get rate_limited =>
+      'Zu viele Versuche. Bitte versuche es später noch einmal';
 
   /// de: 'Der Server ist nicht erreichbar. Bitte prüfe deine Internetverbindung'
-  String get network => 'Der Server ist nicht erreichbar. Bitte prüfe deine Internetverbindung';
+  String get network =>
+      'Der Server ist nicht erreichbar. Bitte prüfe deine Internetverbindung';
 
   /// de: 'Bitte melde dich erneut an'
   String get not_signed_in => 'Bitte melde dich erneut an';
@@ -6583,10 +7023,12 @@ class TranslationsAccountOnlineSyncDe {
   String get up_to_date => 'Auf dem neuesten Stand';
 
   /// de: 'Auf dem neuesten Stand · {{time}} Uhr'
-  String synced_at({required Object Time}) => 'Auf dem neuesten Stand · ${Time} Uhr';
+  String synced_at({required Object Time}) =>
+      'Auf dem neuesten Stand · ${Time} Uhr';
 
   /// de: 'Server nicht erreichbar, neuer Versuch um {{time}} Uhr'
-  String failed({required Object Time}) => 'Server nicht erreichbar, neuer Versuch um ${Time} Uhr';
+  String failed({required Object Time}) =>
+      'Server nicht erreichbar, neuer Versuch um ${Time} Uhr';
 
   /// de: 'Bitte melde dich erneut an'
   String get sign_in_required => 'Bitte melde dich erneut an';
@@ -6598,10 +7040,12 @@ class TranslationsAccountOnlineSyncDe {
   String get turn_on => 'Einschalten';
 
   /// de: 'Diese App-Version wird nicht mehr unterstützt. Bitte aktualisiere die App, deine Änderungen bleiben gespeichert.'
-  String get outdated => 'Diese App-Version wird nicht mehr unterstützt. Bitte aktualisiere die App, deine Änderungen bleiben gespeichert.';
+  String get outdated =>
+      'Diese App-Version wird nicht mehr unterstützt. Bitte aktualisiere die App, deine Änderungen bleiben gespeichert.';
 
   /// de: 'Neue Version nötig: Bitte lade die Seite neu. Deine Änderungen bleiben gespeichert.'
-  String get outdated_web => 'Neue Version nötig: Bitte lade die Seite neu. Deine Änderungen bleiben gespeichert.';
+  String get outdated_web =>
+      'Neue Version nötig: Bitte lade die Seite neu. Deine Änderungen bleiben gespeichert.';
 
   /// de: 'Aktualisieren'
   String get update => 'Aktualisieren';
@@ -6638,13 +7082,16 @@ class TranslationsAccountOnlineLinkDe {
       'Zu deinem Konto gibt es schon einen Bestand. Er wird auf dieses Gerät geladen und ersetzt die ${Records} Einträge, die hier liegen.';
 
   /// de: 'Zu deinem Konto gibt es schon einen Bestand. Er wird auf dieses Gerät geladen.'
-  String get adopt_body_empty => 'Zu deinem Konto gibt es schon einen Bestand. Er wird auf dieses Gerät geladen.';
+  String get adopt_body_empty =>
+      'Zu deinem Konto gibt es schon einen Bestand. Er wird auf dieses Gerät geladen.';
 
   /// de: 'Vorher wird automatisch ein Backup der Daten auf diesem Gerät angelegt.'
-  String get backup_note => 'Vorher wird automatisch ein Backup der Daten auf diesem Gerät angelegt.';
+  String get backup_note =>
+      'Vorher wird automatisch ein Backup der Daten auf diesem Gerät angelegt.';
 
   /// de: 'Im Browser gibt es kein Backup. Die Daten in diesem Browser gehen dabei verloren.'
-  String get no_backup_warning => 'Im Browser gibt es kein Backup. Die Daten in diesem Browser gehen dabei verloren.';
+  String get no_backup_warning =>
+      'Im Browser gibt es kein Backup. Die Daten in diesem Browser gehen dabei verloren.';
 
   /// de: 'Hochladen und einschalten'
   String get confirm_upload => 'Hochladen und einschalten';
@@ -6657,7 +7104,8 @@ class TranslationsAccountOnlineLinkDe {
       'Dein Bestand hat ${Birds} aktive Vögel, dein Tarif enthält ${Limit}. Alles wird synchronisiert und bleibt bearbeitbar; neue aktive Vögel kannst du erst mit einem größeren Tarif anlegen.';
 
   /// de: 'Wird hochgeladen … {{sent}} von {{total}}'
-  String uploading({required Object Sent, required Object Total}) => 'Wird hochgeladen … ${Sent} von ${Total}';
+  String uploading({required Object Sent, required Object Total}) =>
+      'Wird hochgeladen … ${Sent} von ${Total}';
 
   /// de: 'Bestand wird geladen …'
   String get adopting => 'Bestand wird geladen …';
@@ -6666,10 +7114,12 @@ class TranslationsAccountOnlineLinkDe {
   String get done => 'Der Sync ist eingeschaltet.';
 
   /// de: 'Der Sync ist eingeschaltet. Der Rest wird im Hintergrund hochgeladen, sobald die Verbindung steht.'
-  String get done_pending => 'Der Sync ist eingeschaltet. Der Rest wird im Hintergrund hochgeladen, sobald die Verbindung steht.';
+  String get done_pending =>
+      'Der Sync ist eingeschaltet. Der Rest wird im Hintergrund hochgeladen, sobald die Verbindung steht.';
 
   /// de: 'Das hat nicht geklappt. Bitte prüfe deine Internetverbindung und versuche es noch einmal.'
-  String get failed => 'Das hat nicht geklappt. Bitte prüfe deine Internetverbindung und versuche es noch einmal.';
+  String get failed =>
+      'Das hat nicht geklappt. Bitte prüfe deine Internetverbindung und versuche es noch einmal.';
 
   /// de: 'Erneut versuchen'
   String get retry => 'Erneut versuchen';
@@ -6681,10 +7131,13 @@ class TranslationsAccountOnlineLinkDe {
   String get merge_offer => 'Zusammenführen …';
 
   /// de: '(one) {Bei 1 davon weichen Angaben ab. Dort gilt der Stand in deinem Konto.} (other) {Bei {{n}} davon weichen Angaben ab. Dort gilt der Stand in deinem Konto.}'
-  String merge_differing({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String merge_differing({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         n,
-        one: 'Bei 1 davon weichen Angaben ab. Dort gilt der Stand in deinem Konto.',
-        other: 'Bei ${N} davon weichen Angaben ab. Dort gilt der Stand in deinem Konto.',
+        one:
+            'Bei 1 davon weichen Angaben ab. Dort gilt der Stand in deinem Konto.',
+        other:
+            'Bei ${N} davon weichen Angaben ab. Dort gilt der Stand in deinem Konto.',
       );
 
   /// de: 'Zusammenführen'
@@ -6697,21 +7150,27 @@ class TranslationsAccountOnlineLinkDe {
   String get back => 'Zurück';
 
   /// de: '(one) {1 Eintrag von diesem Gerät kommt zum Bestand deines Kontos dazu.} (other) {{{n}} Einträge von diesem Gerät kommen zum Bestand deines Kontos dazu.}'
-  String merge_added({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String merge_added({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         n,
         one: '1 Eintrag von diesem Gerät kommt zum Bestand deines Kontos dazu.',
-        other: '${N} Einträge von diesem Gerät kommen zum Bestand deines Kontos dazu.',
+        other:
+            '${N} Einträge von diesem Gerät kommen zum Bestand deines Kontos dazu.',
       );
 
   /// de: '(one) {1 Eintrag gibt es dort schon, zum Beispiel ein Vogel mit derselben Ringnummer oder eine Art mit demselben Namen.} (other) {{{n}} Einträge gibt es dort schon, zum Beispiel Vögel mit derselben Ringnummer oder Arten mit demselben Namen.}'
-  String merge_matched({required num n, required Object N}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String merge_matched({required num n, required Object N}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         n,
-        one: '1 Eintrag gibt es dort schon, zum Beispiel ein Vogel mit derselben Ringnummer oder eine Art mit demselben Namen.',
-        other: '${N} Einträge gibt es dort schon, zum Beispiel Vögel mit derselben Ringnummer oder Arten mit demselben Namen.',
+        one:
+            '1 Eintrag gibt es dort schon, zum Beispiel ein Vogel mit derselben Ringnummer oder eine Art mit demselben Namen.',
+        other:
+            '${N} Einträge gibt es dort schon, zum Beispiel Vögel mit derselben Ringnummer oder Arten mit demselben Namen.',
       );
 
   /// de: 'Im Browser gibt es kein Backup. Abweichende Angaben auf diesem Gerät gehen dabei verloren.'
-  String get merge_no_backup => 'Im Browser gibt es kein Backup. Abweichende Angaben auf diesem Gerät gehen dabei verloren.';
+  String get merge_no_backup =>
+      'Im Browser gibt es kein Backup. Abweichende Angaben auf diesem Gerät gehen dabei verloren.';
 
   /// de: 'Die Daten auf diesem Gerät sind ein anderer Stand deines Bestands, zum Beispiel aus einem Backup. Welcher Stand soll gelten? Einträge, die es nur im Konto gibt, bleiben in beiden Fällen erhalten.'
   String get overwrite_body =>
@@ -6736,7 +7195,8 @@ class TranslationsAccountOnlinePlanDe {
   String title({required Object Plan}) => 'Tarif: ${Plan}';
 
   /// de: '{{count}} von {{max}} aktiven Vögeln'
-  String active_of({required Object Count, required Object Max}) => '${Count} von ${Max} aktiven Vögeln';
+  String active_of({required Object Count, required Object Max}) =>
+      '${Count} von ${Max} aktiven Vögeln';
 
   /// de: '{{count}} aktive Vögel'
   String active_unlimited({required Object Count}) => '${Count} aktive Vögel';
@@ -6745,7 +7205,8 @@ class TranslationsAccountOnlinePlanDe {
   String get limit_reached =>
       'Limit erreicht: Neue aktive Vögel kannst du erst wieder mit einem größeren Tarif anlegen, oder wenn du Vögel verkaufst oder entfernst. Alles andere bleibt wie gewohnt.';
 
-  late final TranslationsAccountOnlinePlanNamesDe names = TranslationsAccountOnlinePlanNamesDe.internal(_root);
+  late final TranslationsAccountOnlinePlanNamesDe names =
+      TranslationsAccountOnlinePlanNamesDe.internal(_root);
 
   /// de: 'Dein Tarif erlaubt {{limit}} aktive Vögel. Verkaufe oder entferne Vögel oder wechsle den Tarif, um neue anzulegen.'
   String bird_blocked({required Object Limit}) =>
@@ -6780,7 +7241,8 @@ class TranslationsAccountOnlineDuplicatesDe {
   String get confirm_title => 'Zusammenführen?';
 
   /// de: '{{count}} weitere Einträge werden in diesen übernommen und in den Papierkorb verschoben.'
-  String confirm_body({required Object Count}) => '${Count} weitere Einträge werden in diesen übernommen und in den Papierkorb verschoben.';
+  String confirm_body({required Object Count}) =>
+      '${Count} weitere Einträge werden in diesen übernommen und in den Papierkorb verschoben.';
 
   /// de: 'Zusammenführen'
   String get merge => 'Zusammenführen';
@@ -6791,7 +7253,8 @@ class TranslationsAccountOnlineDuplicatesDe {
   /// de: 'Nach dem Sync doppelt angelegte Einträge prüfen'
   String get row_subtitle => 'Nach dem Sync doppelt angelegte Einträge prüfen';
 
-  late final TranslationsAccountOnlineDuplicatesKindsDe kinds = TranslationsAccountOnlineDuplicatesKindsDe.internal(_root);
+  late final TranslationsAccountOnlineDuplicatesKindsDe kinds =
+      TranslationsAccountOnlineDuplicatesKindsDe.internal(_root);
 }
 
 // Path: backup.cloud.choose_folder_dialog
@@ -6806,7 +7269,8 @@ class TranslationsBackupCloudChooseFolderDialogDe {
   String get title => 'Cloud-Ordner wählen?';
 
   /// de: 'Damit automatische Backups gesichert werden können, wähle jetzt einen Ordner in deiner Cloud (z.B. Google Drive).'
-  String get content => 'Damit automatische Backups gesichert werden können, wähle jetzt einen Ordner in deiner Cloud (z.B. Google Drive).';
+  String get content =>
+      'Damit automatische Backups gesichert werden können, wähle jetzt einen Ordner in deiner Cloud (z.B. Google Drive).';
 
   /// de: 'Ordner wählen'
   String get confirm => 'Ordner wählen';
@@ -6824,7 +7288,8 @@ class TranslationsBackupCloudSyncAfterChangeDialogDe {
   String get title => 'Jetzt synchronisieren?';
 
   /// de: 'Der Cloud-Ordner wurde geändert. Sollen deine aktuellen Daten jetzt dorthin gesichert werden?'
-  String get content => 'Der Cloud-Ordner wurde geändert. Sollen deine aktuellen Daten jetzt dorthin gesichert werden?';
+  String get content =>
+      'Der Cloud-Ordner wurde geändert. Sollen deine aktuellen Daten jetzt dorthin gesichert werden?';
 
   /// de: 'Synchronisieren'
   String get confirm => 'Synchronisieren';
@@ -6872,7 +7337,8 @@ class TranslationsBackupCloudStatusDe {
   String get synced_today => 'Zuletzt synchronisiert: heute';
 
   /// de: '(one) {Zuletzt synchronisiert: vor 1 Tag} (other) {Zuletzt synchronisiert: vor {{count}} Tagen}'
-  String synced_days_ago({required num count, required Object Count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+  String synced_days_ago({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
         count,
         one: 'Zuletzt synchronisiert: vor 1 Tag',
         other: 'Zuletzt synchronisiert: vor ${Count} Tagen',
@@ -6885,7 +7351,8 @@ class TranslationsBackupCloudStatusDe {
   String get unavailable_icloud => 'Nicht bei iCloud angemeldet';
 
   /// de: 'Kein Zugriff auf den Ordner – bitte neu wählen'
-  String get unavailable_folder => 'Kein Zugriff auf den Ordner – bitte neu wählen';
+  String get unavailable_folder =>
+      'Kein Zugriff auf den Ordner – bitte neu wählen';
 }
 
 // Path: backup.cloud.events
@@ -6897,7 +7364,8 @@ class TranslationsBackupCloudEventsDe {
   // Translations
 
   /// de: 'Cloud-Ordner gesetzt: {{name}}'
-  String location_chosen({required Object Name}) => 'Cloud-Ordner gesetzt: ${Name}';
+  String location_chosen({required Object Name}) =>
+      'Cloud-Ordner gesetzt: ${Name}';
 
   /// de: 'Kein Ordner gewählt'
   String get location_failed => 'Kein Ordner gewählt';
@@ -6906,13 +7374,15 @@ class TranslationsBackupCloudEventsDe {
   String get sync_succeeded => 'In Cloud gesichert';
 
   /// de: 'Cloud-Sync fehlgeschlagen: {{error}}'
-  String sync_failed({required Object Error}) => 'Cloud-Sync fehlgeschlagen: ${Error}';
+  String sync_failed({required Object Error}) =>
+      'Cloud-Sync fehlgeschlagen: ${Error}';
 
   /// de: 'Nicht bei iCloud angemeldet'
   String get unavailable_icloud => 'Nicht bei iCloud angemeldet';
 
   /// de: 'Kein Zugriff auf den Cloud-Ordner. Bitte neu wählen.'
-  String get unavailable_folder => 'Kein Zugriff auf den Cloud-Ordner. Bitte neu wählen.';
+  String get unavailable_folder =>
+      'Kein Zugriff auf den Cloud-Ordner. Bitte neu wählen.';
 }
 
 // Path: contacts.fields.title
@@ -7143,7 +7613,8 @@ class TranslationsBirdSectionsLifeDe {
   String get unknown_lifecycle_title => 'Unbekannte Lebenszyklusdaten?';
 
   /// de: 'Wenn die Lebenszyklusdaten nicht bekannt sind, aktivieren Sie diese Option.'
-  String get unknown_lifecycle_sub_title => 'Wenn die Lebenszyklusdaten nicht bekannt sind, aktivieren Sie diese Option.';
+  String get unknown_lifecycle_sub_title =>
+      'Wenn die Lebenszyklusdaten nicht bekannt sind, aktivieren Sie diese Option.';
 
   /// de: 'Wenn ein Geburtsdatum vorhanden ist, wird der Vogel als Erwachsen betrachtet. Wenn ein Sterbedatum vorhanden ist, wird der Vogel als Verstorben betrachtet.'
   String get unknown_lifecycle_description =>
@@ -7241,7 +7712,8 @@ class TranslationsBirdSectionsPhotosDe {
   String count_preview_other({required Object Count}) => '${Count} Fotos';
 
   /// de: 'Nur auf diesem Gerät – dein Tarif synchronisiert weniger Fotos pro Vogel'
-  String get local_only => 'Nur auf diesem Gerät – dein Tarif synchronisiert weniger Fotos pro Vogel';
+  String get local_only =>
+      'Nur auf diesem Gerät – dein Tarif synchronisiert weniger Fotos pro Vogel';
 }
 
 // Path: bird.sections.parent
@@ -7382,7 +7854,8 @@ class TranslationsBirdProfileRowsDe {
   String get grandparents => 'Großeltern';
 
   /// de: '{{known}} von 4 bekannt'
-  String grandparents_known({required Object Known}) => '${Known} von 4 bekannt';
+  String grandparents_known({required Object Known}) =>
+      '${Known} von 4 bekannt';
 
   /// de: 'Züchter'
   String get breeder => 'Züchter';
@@ -7454,7 +7927,8 @@ class TranslationsBirdProfileEventsDe {
   String get brood => 'Brut gestartet';
 
   /// de: 'Brut mit {{partner}} gestartet'
-  String brood_with({required Object Partner}) => 'Brut mit ${Partner} gestartet';
+  String brood_with({required Object Partner}) =>
+      'Brut mit ${Partner} gestartet';
 
   /// de: 'Verstorben'
   String get died => 'Verstorben';

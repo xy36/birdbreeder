@@ -154,6 +154,8 @@ auf Kontakte; „eigener Vogel“ heißt: Besitzer ist dieser Kontakt.
 | B-84 | Rollback | Web über Cloudflare-Deployments. Lokale Daten im Browser werden bei Schema-Konflikt zurückgesetzt und neu synchronisiert. Server-Migrationen sind nur additiv, Fehler werden vorwärts korrigiert. | beschlossen | 12.12.2026 |
 | B-85 | Sicherheits-Header | Strenge CSP ohne fremde Quellen, HSTS und weitere Header wie in Kapitel 10. Kein Cookie-Banner nötig. | beschlossen | 12.12.2026 |
 | B-86 | Web-Umgebungen | Vorschau pro PR und `dev` gegen Supabase `dev`, `prod` nur per Release-Tag. | beschlossen | 12.12.2026 |
+| B-103 | Navigation im Web ohne „Mehr“ | Neben der Seitenleiste zeigt die Web-App Auswertung, Kontakte, Stammdaten, Vogelpass importieren und Konto als eigene Einträge. Stammdaten ist eine Seite mit Arten, Volieren, Farben und Finanzkategorien. Die Leiste lässt sich verbreitern. Die Apps behalten „Mehr“. | beschlossen | 22.12.2026 |
+| B-103a | Einzelheiten dazu | Der Papierkorb liegt im Web unter Stammdaten. Die Leiste ist ab 1200 px Fensterbreite anfangs breit, ab 840 px umschaltbar, und merkt sich die Wahl im Browser. Unter 600 px bleibt die untere Leiste mit „Mehr“. | vorgeschlagen | – |
 
 ## Kontakte und gemeinsame Bestände (Phase 6)
 

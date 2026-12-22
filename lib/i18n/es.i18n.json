@@ -1551,11 +1551,16 @@
         },
         "passport_import": {
             "title": "Importar pasaporte de ave",
-            "description": "Recibir un ave de otro criador"
+            "description": "Recibir un ave de otro criador",
+            "short": "Pasaporte"
         },
         "trash": {
             "title": "Papelera",
             "description": "Restaurar lo eliminado durante 30 días"
+        },
+        "rail": {
+            "extend": "Ampliar navegación",
+            "collapse": "Contraer navegación"
         }
     },
     "error": {

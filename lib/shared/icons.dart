@@ -152,6 +152,7 @@ abstract final class AppIcons {
   static const IconData export = _Phosphor.uploadSimple;
   static const IconData exportCsv = _Phosphor.table;
   static const IconData letterhead = _Phosphor.article;
+  static const IconData navigationRail = _Phosphor.sidebarSimple;
   static const IconData layoutLogoLeft = _Phosphor.sidebarSimple;
   static const IconData layoutCentered = _Phosphor.textAlignCenter;
   static const IconData layoutAddressLeft = _Phosphor.layout;
@@ -239,6 +240,26 @@ abstract final class AppIcons {
   static const DuotoneIconData menuFinancesSelected = (
     fill: IconData(0xe68a, fontFamily: _duotone),
     outline: IconData(0xe68b, fontFamily: _duotone),
+  );
+  static const DuotoneIconData menuDashboardSelected = (
+    fill: IconData(0xe156, fontFamily: _duotone),
+    outline: IconData(0xe157, fontFamily: _duotone),
+  );
+  static const DuotoneIconData menuContactsSelected = (
+    fill: IconData(0xe6f8, fontFamily: _duotone),
+    outline: IconData(0xe6f9, fontFamily: _duotone),
+  );
+  static const DuotoneIconData menuMasterDataSelected = (
+    fill: IconData(0xe466, fontFamily: _duotone),
+    outline: IconData(0xe467, fontFamily: _duotone),
+  );
+  static const DuotoneIconData menuPassportImportSelected = (
+    fill: IconData(0xe390, fontFamily: _duotone),
+    outline: IconData(0xe391, fontFamily: _duotone),
+  );
+  static const DuotoneIconData menuAccountSelected = (
+    fill: IconData(0xe4c4, fontFamily: _duotone),
+    outline: IconData(0xe4c5, fontFamily: _duotone),
   );
   static const DuotoneIconData menuMoreSelected = (
     fill: IconData(0xe464, fontFamily: _duotone),
