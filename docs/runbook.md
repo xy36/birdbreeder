@@ -34,7 +34,7 @@ Hinweise:
 |---|---|---|
 | `failed_jobs` | Ein Zeitplan (pg_cron) ist in den letzten sechs Stunden fehlgeschlagen. | Fehler ansehen (siehe unten), Ursache beheben. Die meisten Zeitpläne laufen beim nächsten Termin erneut. |
 | `storage_cleanup_backlog` | Dateien warten seit über einem Tag darauf, aus dem Speicher gelöscht zu werden. | Prüfen, ob die Vault-Secrets `project_url` und `service_role_key` gesetzt sind (siehe unten). Danach die Logs der Funktion `storage-cleanup` ansehen. |
-| `mail_backlog` | Eine Mail (z. B. Lösch-Erinnerung) wartet seit über einem Tag. | Solange es keinen Mailversand gibt (Paket 3.2), ist das zu erwarten. Danach: Logs von `send-mail` und die SMTP-Einstellungen prüfen. |
+| `mail_backlog` | Eine Mail (z. B. Lösch-Erinnerung) wartet seit über einem Tag. | Solange es keinen Mailversand gibt (Paket 3.2), ist das zu erwarten. Danach: Logs von `send-mail` und die SMTP-Einstellungen prüfen. Der SMTP-Schlüssel von Brevo läuft nach 90 Tagen ohne Mail ab, siehe `supabase/README.md`, „Account mails“. |
 | `database_bytes` | Die Datenbank hat 80 % der Größe erreicht, die der Plan erlaubt. | Plan wechseln oder aufräumen. Nach einem Planwechsel die Grenze anpassen (siehe unten). |
 | `storage_bytes` | Der Dateispeicher hat 80 % der erlaubten Größe erreicht. | Wie bei `database_bytes`. |
 | Status `503` ohne Bericht | Die Funktion erreicht die Datenbank nicht, oder sie ist nicht ausgeliefert. | Abschnitt „Supabase nicht erreichbar“. |
