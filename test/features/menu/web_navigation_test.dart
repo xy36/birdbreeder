@@ -62,6 +62,7 @@ void main() {
       expect(MenuPage.cages.hubIn(direct: true), MenuPage.masterData);
       expect(MenuPage.cages.hubIn(direct: false), MenuPage.more);
       expect(MenuPage.contacts.hubIn(direct: true), isNull);
+      expect(MenuPage.trash.hubIn(direct: true), isNull);
       expect(MenuPage.contacts.hubIn(direct: false), MenuPage.more);
     });
   });

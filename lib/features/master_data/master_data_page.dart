@@ -4,8 +4,8 @@ import 'package:birdbreeder/features/menu/presentation/cubit/menu_cubit.dart';
 import 'package:birdbreeder/features/more/more_page.dart';
 import 'package:birdbreeder/models/routing/menu_pages.dart';
 
-/// The lists that birds and bookings refer to, and the trash, as one page
-/// of the browser's navigation.
+/// The lists that birds and bookings refer to, as one page of the browser's
+/// navigation.
 @RoutePage()
 class MasterDataPage extends StatelessWidget {
   /// Creates the page.

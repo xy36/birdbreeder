@@ -45,6 +45,7 @@ enum MenuPage {
     contacts,
     masterData,
     passportImport,
+    trash,
     account,
   ];
 
@@ -54,7 +55,6 @@ enum MenuPage {
     cages,
     colors,
     financesCategories,
-    trash,
   ];
 
   /// The destination that is highlighted while this page is shown, with
@@ -101,6 +101,7 @@ enum MenuPage {
         MenuPage.contacts => AppIcons.menuContactsSelected,
         MenuPage.masterData => AppIcons.menuMasterDataSelected,
         MenuPage.passportImport => AppIcons.menuPassportImportSelected,
+        MenuPage.trash => AppIcons.menuTrashSelected,
         MenuPage.account => AppIcons.menuAccountSelected,
         MenuPage.more => AppIcons.menuMoreSelected,
         _ => null,
