@@ -5,8 +5,10 @@ import 'package:birdbreeder/features/birds/presentation/birds_overview/birds_ove
 import 'package:birdbreeder/features/birds/presentation/birds_overview/cubit/birds_table_view_cubit.dart';
 import 'package:birdbreeder/features/breedings/breeding_pairs/breeding_pairs_page.dart';
 import 'package:birdbreeder/features/contacts/contacts_page.dart';
+import 'package:birdbreeder/features/master_data/master_data_page.dart';
 import 'package:birdbreeder/features/menu/presentation/cubit/menu_cubit.dart';
 import 'package:birdbreeder/features/menu/presentation/master_detail/master_pane.dart';
+import 'package:birdbreeder/features/menu/presentation/menu_layout.dart';
 import 'package:birdbreeder/features/more/more_page.dart';
 import 'package:birdbreeder/models/routing/menu_pages.dart';
 import 'package:birdbreeder/shared/icons.dart';
@@ -82,6 +84,8 @@ class MasterDetailFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final direct = MenuLayout.isDirect(context);
+    void open(MenuPage page) => context.read<MenuCubit>().emitMenuState(page);
     final birdsAsTable = context.watch<BirdsTableViewCubit>().state;
     return MasterDetailLayout(
       routes: [for (final route in context.watchRouter.stackData) route.name],
@@ -90,20 +94,22 @@ class MasterDetailFrame extends StatelessWidget {
           : _masterFor(root),
       fullWidthRoots: {if (birdsAsTable) BirdsOverviewRoute.name},
       dashboardRoots: const {HomeRoute.name, FinancesRoute.name},
-      menu: const MoreMenuPane(),
-      menuHub: MoreRoute.name,
-      onMenuHub: () =>
-          context.read<MenuCubit>().emitMenuState(MenuPage.account),
-      menuRoots: const {
-        MoreRoute.name,
+      menu: direct ? const MasterDataPane() : const MoreMenuPane(),
+      menuHub: direct ? MasterDataRoute.name : MoreRoute.name,
+      onMenuHub: () => open(direct ? MenuPage.species : MenuPage.account),
+      menuRoots: {
+        MasterDataRoute.name,
         SpeciesTabRoute.name,
         CagesTabRoute.name,
         ColorsTabRoute.name,
         CategoriesTabRoute.name,
-        PassportImportRoute.name,
         TrashRoute.name,
-        DashboardRoute.name,
-        AccountRoute.name,
+        if (!direct) ...{
+          MoreRoute.name,
+          PassportImportRoute.name,
+          DashboardRoute.name,
+          AccountRoute.name,
+        },
       },
       navigator: navigator,
     );
@@ -145,7 +151,7 @@ class MasterDetailLayout extends StatelessWidget {
   /// [MasterDetailFrame.maxDetailWidth] while nothing is open above them.
   final Set<String> dashboardRoots;
 
-  /// The "More" menu, kept on the left while one of [menuRoots] is shown.
+  /// The menu of a hub such as "More", kept on the left while one of [menuRoots] is shown.
   final Widget? menu;
 
   /// The root that is the menu itself; beside the menu it shows a hint.
@@ -274,7 +280,7 @@ class _BesideMenu extends StatelessWidget {
       );
 }
 
-/// Marks a page shown beside the "More" menu, so it needs no way back to it.
+/// Marks a page shown beside the menu it is reached through, so it needs no way back to it.
 class BesideMenu extends InheritedWidget {
   /// Marks [child].
   const BesideMenu({required super.child, super.key});

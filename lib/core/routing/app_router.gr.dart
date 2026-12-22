@@ -839,6 +839,22 @@ class HomeRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [MasterDataPage]
+class MasterDataRoute extends PageRouteInfo<void> {
+  const MasterDataRoute({List<PageRouteInfo>? children})
+      : super(MasterDataRoute.name, initialChildren: children);
+
+  static const String name = 'MasterDataRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const MasterDataPage();
+    },
+  );
+}
+
+/// generated route for
 /// [MenuPage]
 class MenuRoute extends PageRouteInfo<void> {
   const MenuRoute({List<PageRouteInfo>? children})

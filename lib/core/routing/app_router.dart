@@ -31,6 +31,7 @@ import 'package:birdbreeder/features/finances/finances_page.dart';
 import 'package:birdbreeder/features/health/bird_health_page.dart';
 import 'package:birdbreeder/features/home/breeding_calendar_page.dart';
 import 'package:birdbreeder/features/home/home_page.dart';
+import 'package:birdbreeder/features/master_data/master_data_page.dart';
 import 'package:birdbreeder/features/menu/presentation/menu_page.dart';
 import 'package:birdbreeder/features/more/more_page.dart';
 import 'package:birdbreeder/features/ressourcen_center/cages/cage_detail_page.dart';
@@ -130,6 +131,7 @@ class AppRouter extends RootStackRouter {
             ),
             AutoRoute(page: TrashRoute.page, path: 'trash'),
             AutoRoute(page: DashboardRoute.page, path: 'dashboard'),
+            AutoRoute(page: MasterDataRoute.page, path: 'resources'),
             AutoRoute(page: CagesTabRoute.page, path: 'resources/cages'),
             AutoRoute(page: ColorsTabRoute.page, path: 'resources/colors'),
             AutoRoute(page: SpeciesTabRoute.page, path: 'resources/species'),

@@ -1551,11 +1551,16 @@
         },
         "passport_import": {
             "title": "Importa passaporto uccello",
-            "description": "Ricevi un uccello da un altro allevatore"
+            "description": "Ricevi un uccello da un altro allevatore",
+            "short": "Passaporto"
         },
         "trash": {
             "title": "Cestino",
             "description": "Ripristina gli elementi eliminati per 30 giorni"
+        },
+        "rail": {
+            "extend": "Espandi navigazione",
+            "collapse": "Comprimi navigazione"
         }
     },
     "error": {

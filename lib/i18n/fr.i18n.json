@@ -1551,11 +1551,16 @@
         },
         "passport_import": {
             "title": "Importer un passeport d’oiseau",
-            "description": "Reprendre un oiseau d’un autre éleveur"
+            "description": "Reprendre un oiseau d’un autre éleveur",
+            "short": "Passeport"
         },
         "trash": {
             "title": "Corbeille",
             "description": "Restaurer les éléments supprimés pendant 30 jours"
+        },
+        "rail": {
+            "extend": "Développer la navigation",
+            "collapse": "Réduire la navigation"
         }
     },
     "error": {

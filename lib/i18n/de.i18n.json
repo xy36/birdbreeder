@@ -1551,11 +1551,16 @@
         },
         "passport_import": {
             "title": "Vogelpass importieren",
-            "description": "Einen Vogel von einem anderen Züchter übernehmen"
+            "description": "Einen Vogel von einem anderen Züchter übernehmen",
+            "short": "Vogelpass"
         },
         "trash": {
             "title": "Papierkorb",
             "description": "Gelöschtes 30 Tage lang wiederherstellen"
+        },
+        "rail": {
+            "extend": "Navigation erweitern",
+            "collapse": "Navigation einklappen"
         }
     },
     "error": {

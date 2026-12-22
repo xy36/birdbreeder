@@ -18,6 +18,7 @@ enum MenuPage {
   trash(),
   dashboard(),
   account(),
+  masterData(),
   more();
 
   const MenuPage();
@@ -33,12 +34,43 @@ enum MenuPage {
     more,
   ];
 
-  /// The destination that is highlighted while this page is shown.
-  MenuPage get destination => destinations.contains(this) ? this : more;
+  /// The destinations of the rail in the browser, which has room to link
+  /// the pages of the [more] hub directly.
+  static const List<MenuPage> directDestinations = [
+    home,
+    birds,
+    breedings,
+    finances,
+    dashboard,
+    contacts,
+    masterData,
+    passportImport,
+    account,
+  ];
 
-  /// Whether this page is reached through the [more] hub, so its app bar
-  /// offers a way back there.
-  bool get isUnderMore => destination == more && this != more;
+  /// The pages gathered under [masterData].
+  static const List<MenuPage> masterDataPages = [
+    species,
+    cages,
+    colors,
+    financesCategories,
+    trash,
+  ];
+
+  /// The destination that is highlighted while this page is shown, with
+  /// [direct] among the [directDestinations]; `null` if there is none.
+  MenuPage? destinationIn({required bool direct}) {
+    if (!direct) return destinations.contains(this) ? this : more;
+    if (directDestinations.contains(this)) return this;
+    return masterDataPages.contains(this) ? masterData : null;
+  }
+
+  /// The hub this page is reached through, so its app bar offers a way back
+  /// there; `null` for a destination.
+  MenuPage? hubIn({required bool direct}) {
+    final destination = destinationIn(direct: direct);
+    return destination == this ? null : destination;
+  }
 
   IconData get icon => switch (this) {
         MenuPage.home => AppIcons.menuHome,
@@ -55,6 +87,7 @@ enum MenuPage {
         MenuPage.trash => AppIcons.menuTrash,
         MenuPage.dashboard => AppIcons.menuDashboard,
         MenuPage.account => AppIcons.menuAccount,
+        MenuPage.masterData => AppIcons.menuCategories,
         MenuPage.more => AppIcons.menuMore,
       };
 
@@ -64,6 +97,11 @@ enum MenuPage {
         MenuPage.birds => AppIcons.menuBirdsSelected,
         MenuPage.breedings => AppIcons.menuBreedingsSelected,
         MenuPage.finances => AppIcons.menuFinancesSelected,
+        MenuPage.dashboard => AppIcons.menuDashboardSelected,
+        MenuPage.contacts => AppIcons.menuContactsSelected,
+        MenuPage.masterData => AppIcons.menuMasterDataSelected,
+        MenuPage.passportImport => AppIcons.menuPassportImportSelected,
+        MenuPage.account => AppIcons.menuAccountSelected,
         MenuPage.more => AppIcons.menuMoreSelected,
         _ => null,
       };
@@ -84,6 +122,7 @@ enum MenuPage {
       MenuPage.trash => context.tr.menu.trash.title,
       MenuPage.dashboard => context.tr.menu.dashboard.title,
       MenuPage.account => context.tr.menu.account.title,
+      MenuPage.masterData => context.tr.menu.sections.data,
       MenuPage.more => context.tr.menu.more.title,
     };
   }
@@ -92,6 +131,7 @@ enum MenuPage {
   /// text sizes; titles keep [getLabel].
   String getShortLabel(BuildContext context) => switch (this) {
         MenuPage.breedings => context.tr.menu.breedings.short,
+        MenuPage.passportImport => context.tr.menu.passport_import.short,
         _ => getLabel(context),
       };
 
@@ -112,6 +152,7 @@ enum MenuPage {
       MenuPage.trash => context.tr.menu.trash.description,
       MenuPage.dashboard => context.tr.menu.dashboard.description,
       MenuPage.account => context.tr.menu.account.description,
+      MenuPage.masterData => context.tr.menu.resources.description,
       MenuPage.more => context.tr.menu.more.description,
     };
   }
@@ -125,6 +166,7 @@ enum MenuPage {
       MenuPage.breedings => const BreedingPairsRoute(),
       MenuPage.finances => const FinancesRoute(),
       MenuPage.account => AccountRoute(),
+      MenuPage.masterData => const MasterDataRoute(),
       MenuPage.species => const SpeciesTabRoute(),
       MenuPage.cages => const CagesTabRoute(),
       MenuPage.colors => const ColorsTabRoute(),

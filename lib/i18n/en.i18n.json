@@ -1551,11 +1551,16 @@
         },
         "passport_import": {
             "title": "Import bird passport",
-            "description": "Take over a bird from another breeder"
+            "description": "Take over a bird from another breeder",
+            "short": "Bird passport"
         },
         "trash": {
             "title": "Trash",
             "description": "Restore deleted items for 30 days"
+        },
+        "rail": {
+            "extend": "Expand navigation",
+            "collapse": "Collapse navigation"
         }
     },
     "error": {
