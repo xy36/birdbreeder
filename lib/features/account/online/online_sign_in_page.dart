@@ -2,6 +2,8 @@ import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/features/account/online/online_account_cubit.dart';
 import 'package:birdbreeder/features/account/online/online_account_listener.dart';
+import 'package:birdbreeder/features/account/online/password_reset_page.dart';
+import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/injection.dart';
 
@@ -9,6 +11,10 @@ import 'package:birdbreeder/services/injection.dart';
 const minimumPasswordLength = 8;
 
 final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
+/// Whether [value] looks like an email address.
+bool looksLikeEmail(String? value) =>
+    _emailPattern.hasMatch(value?.trim() ?? '');
 
 /// Sign in to or register the online account (package 3.3, B-96).
 @RoutePage()
@@ -32,7 +38,10 @@ class OnlineSignInPage extends StatelessWidget {
         child: Builder(
           builder: (context) => OnlineAccountListener(
             onSignedIn: onSignedIn ?? () => context.router.maybePop(),
-            child: OnlineSignInView(register: register),
+            child: OnlineSignInView(
+              register: register,
+              onSignedIn: onSignedIn ?? () => context.router.maybePop(),
+            ),
           ),
         ),
       );
@@ -42,7 +51,14 @@ class OnlineSignInPage extends StatelessWidget {
 /// cubit.
 class OnlineSignInView extends StatelessWidget {
   /// Creates the view.
-  const OnlineSignInView({this.register = false, super.key});
+  const OnlineSignInView({
+    this.register = false,
+    this.onSignedIn,
+    super.key,
+  });
+
+  /// Runs after a new password was set, which signs in as well.
+  final VoidCallback? onSignedIn;
 
   /// Whether the view opens on creating an account.
   final bool register;
@@ -60,10 +76,10 @@ class OnlineSignInView extends StatelessWidget {
             tabs: [Tab(text: tr.tab_sign_in), Tab(text: tr.tab_register)],
           ),
         ),
-        body: const TabBarView(
+        body: TabBarView(
           children: [
-            _AccountForm(register: false),
-            _AccountForm(register: true),
+            _AccountForm(register: false, onSignedIn: onSignedIn),
+            const _AccountForm(register: true),
           ],
         ),
       ),
@@ -72,9 +88,10 @@ class OnlineSignInView extends StatelessWidget {
 }
 
 class _AccountForm extends StatefulWidget {
-  const _AccountForm({required this.register});
+  const _AccountForm({required this.register, this.onSignedIn});
 
   final bool register;
+  final VoidCallback? onSignedIn;
 
   @override
   State<_AccountForm> createState() => _AccountFormState();
@@ -95,9 +112,7 @@ class _AccountFormState extends State<_AccountForm> {
   }
 
   String? _validateEmail(String? value) =>
-      _emailPattern.hasMatch(value?.trim() ?? '')
-          ? null
-          : context.tr.account.online.email_invalid;
+      looksLikeEmail(value) ? null : context.tr.account.online.email_invalid;
 
   String? _validatePassword(String? value) {
     final password = value ?? '';
@@ -111,19 +126,27 @@ class _AccountFormState extends State<_AccountForm> {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     final cubit = context.read<OnlineAccountCubit>();
     if (widget.register) {
-      cubit.register(_email.text, _password.text);
+      cubit.register(
+        _email.text,
+        _password.text,
+        language: LocaleSettings.currentLocale.languageCode,
+      );
     } else {
       cubit.signIn(_email.text, _password.text);
     }
   }
 
-  void _forgotPassword() {
-    final error = _validateEmail(_email.text);
-    if (error != null) {
-      context.snackError(error);
-      return;
-    }
-    context.read<OnlineAccountCubit>().sendPasswordReset(_email.text);
+  Future<void> _forgotPassword() async {
+    final cubit = context.read<OnlineAccountCubit>();
+    final changed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => BlocProvider.value(
+          value: cubit,
+          child: PasswordResetPage(email: _email.text.trim()),
+        ),
+      ),
+    );
+    if (mounted && (changed ?? false)) widget.onSignedIn?.call();
   }
 
   @override

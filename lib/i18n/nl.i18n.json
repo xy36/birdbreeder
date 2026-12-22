@@ -224,7 +224,8 @@
                 "signed_out": "Uitgelogd",
                 "deleted": "Je account is verwijderd",
                 "confirmation_sent": "We hebben een bevestigingsmail gestuurd naar {{email}}",
-                "password_reset_sent": "We hebben een herstellink gestuurd naar {{email}}"
+                "password_reset_sent": "We hebben de code verstuurd",
+                "password_changed": "Je nieuwe wachtwoord is opgeslagen"
             },
             "errors": {
                 "invalid_credentials": "E-mailadres of wachtwoord is onjuist",
@@ -235,7 +236,8 @@
                 "rate_limited": "Te veel pogingen. Probeer het later opnieuw",
                 "network": "De server is niet bereikbaar. Controleer je internetverbinding",
                 "not_signed_in": "Log opnieuw in",
-                "unknown": "Dat is niet gelukt. Probeer het opnieuw"
+                "unknown": "Dat is niet gelukt. Probeer het opnieuw",
+                "invalid_code": "De code is onjuist of verlopen"
             },
             "my_transfers": "Mijn overdrachten",
             "accept_transfer": "Overdracht accepteren",
@@ -338,7 +340,18 @@
             "sign_out_linked_body": "De app synchroniseert nog één keer en verwijdert daarna de gegevens van dit apparaat. In je account blijft alles bewaard.",
             "sign_out_loss_title": "Niet alles is bewaard",
             "sign_out_loss_body": "Nog niet in je account: {{changes}} wijzigingen, {{photos}} foto's. Ze gaan verloren als je nu uitlogt. Controleer je internetverbinding of exporteer eerst je gegevens.",
-            "sign_out_anyway": "Toch uitloggen"
+            "sign_out_anyway": "Toch uitloggen",
+            "reset": {
+                "title": "Nieuw wachtwoord instellen",
+                "intro": "Vul het e-mailadres van je account in. We sturen je een code waarmee je een nieuw wachtwoord instelt.",
+                "request": "Code aanvragen",
+                "sent": "Als er een account is voor {{email}}, is er een e-mail met een code onderweg. Kijk ook in je spammap.",
+                "code": "Code uit de e-mail",
+                "code_missing": "Vul de code uit de e-mail in",
+                "new_password": "Nieuw wachtwoord",
+                "submit": "Wachtwoord opslaan",
+                "resend": "Nieuwe code aanvragen"
+            }
         },
         "browser_data": {
             "section": "Deze browser",

@@ -224,7 +224,8 @@
                 "signed_out": "Abgemeldet",
                 "deleted": "Dein Konto wurde gelöscht",
                 "confirmation_sent": "Wir haben dir eine Bestätigungsmail an {{email}} geschickt",
-                "password_reset_sent": "Wir haben dir einen Link zum Zurücksetzen an {{email}} geschickt"
+                "password_reset_sent": "Wir haben den Code verschickt",
+                "password_changed": "Dein neues Passwort ist gespeichert"
             },
             "errors": {
                 "invalid_credentials": "E-Mail-Adresse oder Passwort ist falsch",
@@ -235,7 +236,8 @@
                 "rate_limited": "Zu viele Versuche. Bitte versuche es später noch einmal",
                 "network": "Der Server ist nicht erreichbar. Bitte prüfe deine Internetverbindung",
                 "not_signed_in": "Bitte melde dich erneut an",
-                "unknown": "Das hat nicht geklappt. Bitte versuche es noch einmal"
+                "unknown": "Das hat nicht geklappt. Bitte versuche es noch einmal",
+                "invalid_code": "Der Code ist falsch oder abgelaufen"
             },
             "my_transfers": "Meine Übergaben",
             "accept_transfer": "Übergabe annehmen",
@@ -338,7 +340,18 @@
             "sign_out_linked_body": "Die App synchronisiert ein letztes Mal und entfernt die Daten dann von diesem Gerät. In deinem Konto bleibt alles erhalten.",
             "sign_out_loss_title": "Nicht alles ist gesichert",
             "sign_out_loss_body": "Nicht im Konto angekommen: {{changes}} Änderungen, {{photos}} Fotos. Sie gehen verloren, wenn du dich jetzt abmeldest. Prüfe deine Internetverbindung oder exportiere deine Daten vorher.",
-            "sign_out_anyway": "Trotzdem abmelden"
+            "sign_out_anyway": "Trotzdem abmelden",
+            "reset": {
+                "title": "Neues Passwort setzen",
+                "intro": "Gib die E-Mail-Adresse deines Kontos ein. Wir schicken dir einen Code, mit dem du ein neues Passwort setzt.",
+                "request": "Code anfordern",
+                "sent": "Falls es zu {{email}} ein Konto gibt, ist eine Mail mit einem Code unterwegs. Schau auch im Spam-Ordner nach.",
+                "code": "Code aus der Mail",
+                "code_missing": "Bitte den Code aus der Mail eingeben",
+                "new_password": "Neues Passwort",
+                "submit": "Passwort speichern",
+                "resend": "Neuen Code anfordern"
+            }
         },
         "browser_data": {
             "section": "Dieser Browser",

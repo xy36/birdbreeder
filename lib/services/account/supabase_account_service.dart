@@ -7,9 +7,20 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// [AccountService] backed by Supabase Auth and the `account-delete` function.
 class SupabaseAccountService implements AccountService {
   /// Creates the service on top of the given Supabase client.
-  SupabaseAccountService(this._client);
+  ///
+  /// [recoveryClient] creates a second Auth client that shares nothing with
+  /// the app's session; without it, [resetPassword] is not available.
+  SupabaseAccountService(
+    this._client, {
+    GoTrueClient Function()? recoveryClient,
+  }) : _recoveryClient = recoveryClient;
 
   final SupabaseClient _client;
+  final GoTrueClient Function()? _recoveryClient;
+
+  /// Signed in with a code whose password the server did not take yet. The
+  /// code works only once, so the next attempt goes on from here.
+  ({String email, String code, GoTrueClient client})? _verified;
 
   GoTrueClient get _auth => _client.auth;
 
@@ -25,10 +36,14 @@ class SupabaseAccountService implements AccountService {
   Future<AccountUser?> register({
     required String email,
     required String password,
+    String? language,
   }) =>
       _guard(() async {
-        final response =
-            await _auth.signUp(email: email.trim(), password: password);
+        final response = await _auth.signUp(
+          email: email.trim(),
+          password: password,
+          data: {if (language != null) 'locale': language},
+        );
         // Without a session the server waits for the confirmation link.
         if (response.session == null) return null;
         return _toAccount(response.user);
@@ -74,6 +89,43 @@ class SupabaseAccountService implements AccountService {
   @override
   Future<void> sendPasswordReset(String email) =>
       _guard(() => _auth.resetPasswordForEmail(email.trim()));
+
+  /// The code signs in a separate client first: signing in the app itself
+  /// would open it before the new password is set.
+  @override
+  Future<AccountUser> resetPassword({
+    required String email,
+    required String code,
+    required String password,
+  }) =>
+      _guard(() async {
+        final address = email.trim();
+        final client = await _verify(address, code.trim());
+        try {
+          await client.updateUser(UserAttributes(password: password));
+        } on AuthException catch (error) {
+          // The new password is the old one: nothing to change.
+          if (error.code != 'same_password') rethrow;
+        }
+        final user = await signIn(email: address, password: password);
+        _verified = null;
+        return user;
+      });
+
+  Future<GoTrueClient> _verify(String email, String code) async {
+    final verified = _verified;
+    if (verified != null && verified.email == email && verified.code == code) {
+      return verified.client;
+    }
+    final create = _recoveryClient;
+    if (create == null) {
+      throw const AccountException(AccountError.unknown, 'no recovery client');
+    }
+    final client = create();
+    await client.verifyOTP(email: email, token: code, type: OtpType.recovery);
+    _verified = (email: email, code: code, client: client);
+    return client;
+  }
 
   @override
   Future<void> resendConfirmation(String email) => _guard(
@@ -133,6 +185,7 @@ class SupabaseAccountService implements AccountService {
         'invalid_credentials' => AccountError.invalidCredentials,
         'email_not_confirmed' => AccountError.emailNotConfirmed,
         'user_already_exists' || 'email_exists' => AccountError.emailTaken,
+        'otp_expired' => AccountError.invalidCode,
         'weak_password' => AccountError.weakPassword,
         'email_address_invalid' ||
         'validation_failed' =>

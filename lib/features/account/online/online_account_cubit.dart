@@ -29,9 +29,13 @@ sealed class OnlineAccountEvent with _$OnlineAccountEvent {
   const factory OnlineAccountEvent.confirmationSent(String email) =
       OnlineAccountConfirmationSent;
 
-  /// A password reset link went to [email].
+  /// A code for setting a new password went to [email].
   const factory OnlineAccountEvent.passwordResetSent(String email) =
       OnlineAccountPasswordResetSent;
+
+  /// The new password is set and the user signed in with it.
+  const factory OnlineAccountEvent.passwordChanged() =
+      OnlineAccountPasswordChanged;
 
   /// The user is signed in.
   const factory OnlineAccountEvent.signedIn() = OnlineAccountSignedIn;
@@ -80,9 +84,18 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
   final Future<void> Function()? _restart;
   late final StreamSubscription<AccountUser?> _subscription;
 
-  /// Creates an account for [email].
-  Future<void> register(String email, String password) => _run(() async {
-        final user = await _service.register(email: email, password: password);
+  /// Creates an account for [email], with mails in [language].
+  Future<void> register(
+    String email,
+    String password, {
+    String? language,
+  }) =>
+      _run(() async {
+        final user = await _service.register(
+          email: email,
+          password: password,
+          language: language,
+        );
         if (user == null) {
           emitPresentation(OnlineAccountEvent.confirmationSent(email.trim()));
           return;
@@ -98,10 +111,22 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
         emitPresentation(const OnlineAccountEvent.signedIn());
       });
 
-  /// Sends a link to set a new password to [email].
+  /// Sends a code for setting a new password to [email].
   Future<void> sendPasswordReset(String email) => _run(() async {
         await _service.sendPasswordReset(email);
         emitPresentation(OnlineAccountEvent.passwordResetSent(email.trim()));
+      });
+
+  /// Sets a new [password] with the [code] from the mail and signs in.
+  Future<void> resetPassword(String email, String code, String password) =>
+      _run(() async {
+        final user = await _service.resetPassword(
+          email: email,
+          code: code,
+          password: password,
+        );
+        emit(state.copyWith(user: user));
+        emitPresentation(const OnlineAccountEvent.passwordChanged());
       });
 
   /// Sends the confirmation mail for [email] again.
@@ -146,6 +171,18 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
         emitPresentation(const OnlineAccountEvent.deleted());
       });
 
+  /// Signing in replaces the screen this cubit belongs to, often before the
+  /// call returns; what is left to report has no one to show it then.
+  @override
+  void emit(OnlineAccountState state) {
+    if (!isClosed) super.emit(state);
+  }
+
+  @override
+  void emitPresentation(OnlineAccountEvent event) {
+    if (!isClosed) super.emitPresentation(event);
+  }
+
   Future<void> _run(Future<void> Function() call) async {
     if (state.busy) return;
     emit(state.copyWith(busy: true));
@@ -163,7 +200,7 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
       );
       emitPresentation(const OnlineAccountEvent.failed(AccountError.unknown));
     } finally {
-      if (!isClosed) emit(state.copyWith(busy: false));
+      emit(state.copyWith(busy: false));
     }
   }
 

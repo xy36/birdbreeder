@@ -224,7 +224,8 @@
                 "signed_out": "Disconnesso",
                 "deleted": "Il tuo account è stato eliminato",
                 "confirmation_sent": "Abbiamo inviato un’e-mail di conferma a {{email}}",
-                "password_reset_sent": "Abbiamo inviato un link di ripristino a {{email}}"
+                "password_reset_sent": "Abbiamo inviato il codice",
+                "password_changed": "La tua nuova password è stata salvata"
             },
             "errors": {
                 "invalid_credentials": "Indirizzo e-mail o password errati",
@@ -235,7 +236,8 @@
                 "rate_limited": "Troppi tentativi. Riprova più tardi",
                 "network": "Il server non è raggiungibile. Controlla la connessione a internet",
                 "not_signed_in": "Accedi di nuovo",
-                "unknown": "Non ha funzionato. Riprova"
+                "unknown": "Non ha funzionato. Riprova",
+                "invalid_code": "Il codice è errato o scaduto"
             },
             "my_transfers": "I miei trasferimenti",
             "accept_transfer": "Accetta un trasferimento",
@@ -338,7 +340,18 @@
             "sign_out_linked_body": "L'app sincronizza un'ultima volta e poi rimuove i dati da questo dispositivo. Nel tuo account resta tutto.",
             "sign_out_loss_title": "Non tutto è salvato",
             "sign_out_loss_body": "Non ancora nel tuo account: {{changes}} modifiche, {{photos}} foto. Andranno perse se esci ora. Controlla la connessione a internet o esporta prima i tuoi dati.",
-            "sign_out_anyway": "Esci comunque"
+            "sign_out_anyway": "Esci comunque",
+            "reset": {
+                "title": "Imposta una nuova password",
+                "intro": "Inserisci l’indirizzo e-mail del tuo account. Ti invieremo un codice per impostare una nuova password.",
+                "request": "Richiedi codice",
+                "sent": "Se esiste un account per {{email}}, è in arrivo un’e-mail con un codice. Controlla anche la cartella spam.",
+                "code": "Codice dall’e-mail",
+                "code_missing": "Inserisci il codice dall’e-mail",
+                "new_password": "Nuova password",
+                "submit": "Salva password",
+                "resend": "Richiedi un nuovo codice"
+            }
         },
         "browser_data": {
             "section": "Questo browser",

@@ -28,6 +28,9 @@ enum AccountError {
   /// An account with this address already exists.
   emailTaken,
 
+  /// The code from the password mail is wrong or too old.
+  invalidCode,
+
   /// The password does not meet the server's rules.
   weakPassword,
 
@@ -74,9 +77,12 @@ abstract class AccountService {
 
   /// Creates an account. Returns `null` when the server first wants the
   /// address confirmed; the user signs in after clicking the link.
+  ///
+  /// The server writes its mails in the [language] code given here.
   Future<AccountUser?> register({
     required String email,
     required String password,
+    String? language,
   });
 
   /// Signs in with [email] and [password].
@@ -88,8 +94,17 @@ abstract class AccountService {
   /// Signs out on this device. Local data stays untouched.
   Future<void> signOut();
 
-  /// Sends a link to set a new password.
+  /// Sends a code to [email] that [resetPassword] accepts. Succeeds for
+  /// unknown addresses too, so it does not reveal who has an account.
   Future<void> sendPasswordReset(String email);
+
+  /// Sets a new [password] for [email] with the [code] from the mail and
+  /// signs in with it.
+  Future<AccountUser> resetPassword({
+    required String email,
+    required String code,
+    required String password,
+  });
 
   /// Sends the confirmation mail for [email] again.
   Future<void> resendConfirmation(String email);

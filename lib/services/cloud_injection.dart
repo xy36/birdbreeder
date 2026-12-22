@@ -74,7 +74,20 @@ Future<void> registerCloud(
     final client = Supabase.instance.client;
     locator
       ..registerSingleton(clientVersion)
-      ..registerSingleton<AccountService>(SupabaseAccountService(client))
+      ..registerSingleton<AccountService>(
+        SupabaseAccountService(
+          client,
+          recoveryClient: () => GoTrueClient(
+            url: '${config.url}/auth/v1',
+            headers: {
+              ...clientVersion.headers,
+              'apikey': config.publishableKey,
+            },
+            autoRefreshToken: false,
+            flowType: AuthFlowType.implicit,
+          ),
+        ),
+      )
       ..registerSingleton<TransferService>(
         SupabaseTransferService(
           client,

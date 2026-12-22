@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:birdbreeder/features/account/online/online_account_cubit.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -72,6 +74,15 @@ void main() {
     await Future<void>.delayed(Duration.zero);
 
     expect(cubit.state.user, user);
+  });
+
+  test('signing in may close the page before the call is done', () async {
+    final hold = service.hold = Completer<void>();
+    final done = cubit.resetPassword('a@example.com', '123456', 'secret');
+    await cubit.close();
+    hold.complete();
+
+    await expectLater(done, completes);
   });
 
   test('ignores a second call while one is running', () async {

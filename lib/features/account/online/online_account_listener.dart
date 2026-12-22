@@ -11,6 +11,7 @@ String accountErrorText(Translations tr, AccountError error) {
     AccountError.invalidCredentials => errors.invalid_credentials,
     AccountError.emailNotConfirmed => errors.email_not_confirmed,
     AccountError.emailTaken => errors.email_taken,
+    AccountError.invalidCode => errors.invalid_code,
     AccountError.weakPassword => errors.weak_password,
     AccountError.invalidEmail => errors.invalid_email,
     AccountError.rateLimited => errors.rate_limited,
@@ -34,8 +35,10 @@ class OnlineAccountListener
                 context.snackError(accountErrorText(tr, error));
               case OnlineAccountConfirmationSent(:final email):
                 context.snackInfo(events.confirmation_sent(Email: email));
-              case OnlineAccountPasswordResetSent(:final email):
-                context.snackInfo(events.password_reset_sent(Email: email));
+              case OnlineAccountPasswordResetSent():
+                context.snackInfo(events.password_reset_sent);
+              case OnlineAccountPasswordChanged():
+                context.snackSuccess(events.password_changed);
               case OnlineAccountSignedIn():
                 context.snackSuccess(events.signed_in);
                 onSignedIn?.call();
