@@ -351,7 +351,9 @@
                 "new_password": "New password",
                 "submit": "Save password",
                 "resend": "Request a new code"
-            }
+            },
+            "confirm_first": "Open the link in the mail to {{email}}, then you can sign in.",
+            "change_password": "Change password"
         },
         "browser_data": {
             "section": "This browser",

@@ -351,7 +351,9 @@
                 "new_password": "Nieuw wachtwoord",
                 "submit": "Wachtwoord opslaan",
                 "resend": "Nieuwe code aanvragen"
-            }
+            },
+            "confirm_first": "Open de link in de e-mail aan {{email}}, daarna kun je inloggen.",
+            "change_password": "Wachtwoord wijzigen"
         },
         "browser_data": {
             "section": "Deze browser",

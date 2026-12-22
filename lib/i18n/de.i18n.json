@@ -351,7 +351,9 @@
                 "new_password": "Neues Passwort",
                 "submit": "Passwort speichern",
                 "resend": "Neuen Code anfordern"
-            }
+            },
+            "confirm_first": "Öffne den Link in der Mail an {{email}}, danach kannst du dich anmelden.",
+            "change_password": "Passwort ändern"
         },
         "browser_data": {
             "section": "Dieser Browser",

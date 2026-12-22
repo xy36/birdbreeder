@@ -58,6 +58,7 @@ abstract final class AppIcons {
   static const IconData breederNumber = _Phosphor.hash;
   static const IconData phone = _Phosphor.phone;
   static const IconData email = _Phosphor.envelopeSimple;
+  static const IconData password = _Phosphor.lockKey;
   static const IconData website = _Phosphor.globe;
   static const IconData address = _Phosphor.mapPinLine;
   static const IconData postalCode = _Phosphor.mailbox;
@@ -377,6 +378,7 @@ abstract final class _Phosphor {
   static const linkBreak = IconData(0xe2e4, fontFamily: 'PhosphorRegular');
   static const linkSimple = IconData(0xe2e6, fontFamily: 'PhosphorRegular');
   static const list = IconData(0xe2f0, fontFamily: 'PhosphorRegular');
+  static const lockKey = IconData(0xe2fe, fontFamily: 'PhosphorRegular');
   static const magnifyingGlass =
       IconData(0xe30c, fontFamily: 'PhosphorRegular');
   static const magnifyingGlassMinus =

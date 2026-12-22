@@ -2457,6 +2457,10 @@ class _TranslationsAccountOnlineEn extends TranslationsAccountOnlineDe {
   String get sign_out_anyway => 'Sign out anyway';
   @override
   late final _TranslationsAccountOnlineResetEn reset = _TranslationsAccountOnlineResetEn._(_root);
+  @override
+  String confirm_first({required Object Email}) => 'Open the link in the mail to ${Email}, then you can sign in.';
+  @override
+  String get change_password => 'Change password';
 }
 
 // Path: account.browser_data

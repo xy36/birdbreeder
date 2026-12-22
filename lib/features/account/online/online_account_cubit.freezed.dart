@@ -17,6 +17,9 @@ mixin _$OnlineAccountState {
   AccountUser? get user;
   bool get busy;
 
+  /// The address that waits for its confirmation link to be opened.
+  String? get unconfirmedEmail;
+
   /// Create a copy of OnlineAccountState
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -31,15 +34,17 @@ mixin _$OnlineAccountState {
         (other.runtimeType == runtimeType &&
             other is OnlineAccountState &&
             (identical(other.user, user) || other.user == user) &&
-            (identical(other.busy, busy) || other.busy == busy));
+            (identical(other.busy, busy) || other.busy == busy) &&
+            (identical(other.unconfirmedEmail, unconfirmedEmail) ||
+                other.unconfirmedEmail == unconfirmedEmail));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, user, busy);
+  int get hashCode => Object.hash(runtimeType, user, busy, unconfirmedEmail);
 
   @override
   String toString() {
-    return 'OnlineAccountState(user: $user, busy: $busy)';
+    return 'OnlineAccountState(user: $user, busy: $busy, unconfirmedEmail: $unconfirmedEmail)';
   }
 }
 
@@ -49,7 +54,7 @@ abstract mixin class $OnlineAccountStateCopyWith<$Res> {
           OnlineAccountState value, $Res Function(OnlineAccountState) _then) =
       _$OnlineAccountStateCopyWithImpl;
   @useResult
-  $Res call({AccountUser? user, bool busy});
+  $Res call({AccountUser? user, bool busy, String? unconfirmedEmail});
 
   $AccountUserCopyWith<$Res>? get user;
 }
@@ -69,6 +74,7 @@ class _$OnlineAccountStateCopyWithImpl<$Res>
   $Res call({
     Object? user = freezed,
     Object? busy = null,
+    Object? unconfirmedEmail = freezed,
   }) {
     return _then(_self.copyWith(
       user: freezed == user
@@ -79,6 +85,10 @@ class _$OnlineAccountStateCopyWithImpl<$Res>
           ? _self.busy
           : busy // ignore: cast_nullable_to_non_nullable
               as bool,
+      unconfirmedEmail: freezed == unconfirmedEmail
+          ? _self.unconfirmedEmail
+          : unconfirmedEmail // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 
@@ -190,13 +200,14 @@ extension OnlineAccountStatePatterns on OnlineAccountState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(AccountUser? user, bool busy)? $default, {
+    TResult Function(AccountUser? user, bool busy, String? unconfirmedEmail)?
+        $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _OnlineAccountState() when $default != null:
-        return $default(_that.user, _that.busy);
+        return $default(_that.user, _that.busy, _that.unconfirmedEmail);
       case _:
         return orElse();
     }
@@ -217,12 +228,13 @@ extension OnlineAccountStatePatterns on OnlineAccountState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(AccountUser? user, bool busy) $default,
+    TResult Function(AccountUser? user, bool busy, String? unconfirmedEmail)
+        $default,
   ) {
     final _that = this;
     switch (_that) {
       case _OnlineAccountState():
-        return $default(_that.user, _that.busy);
+        return $default(_that.user, _that.busy, _that.unconfirmedEmail);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -242,12 +254,13 @@ extension OnlineAccountStatePatterns on OnlineAccountState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(AccountUser? user, bool busy)? $default,
+    TResult? Function(AccountUser? user, bool busy, String? unconfirmedEmail)?
+        $default,
   ) {
     final _that = this;
     switch (_that) {
       case _OnlineAccountState() when $default != null:
-        return $default(_that.user, _that.busy);
+        return $default(_that.user, _that.busy, _that.unconfirmedEmail);
       case _:
         return null;
     }
@@ -257,13 +270,18 @@ extension OnlineAccountStatePatterns on OnlineAccountState {
 /// @nodoc
 
 class _OnlineAccountState implements OnlineAccountState {
-  const _OnlineAccountState({this.user, this.busy = false});
+  const _OnlineAccountState(
+      {this.user, this.busy = false, this.unconfirmedEmail});
 
   @override
   final AccountUser? user;
   @override
   @JsonKey()
   final bool busy;
+
+  /// The address that waits for its confirmation link to be opened.
+  @override
+  final String? unconfirmedEmail;
 
   /// Create a copy of OnlineAccountState
   /// with the given fields replaced by the non-null parameter values.
@@ -279,15 +297,17 @@ class _OnlineAccountState implements OnlineAccountState {
         (other.runtimeType == runtimeType &&
             other is _OnlineAccountState &&
             (identical(other.user, user) || other.user == user) &&
-            (identical(other.busy, busy) || other.busy == busy));
+            (identical(other.busy, busy) || other.busy == busy) &&
+            (identical(other.unconfirmedEmail, unconfirmedEmail) ||
+                other.unconfirmedEmail == unconfirmedEmail));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, user, busy);
+  int get hashCode => Object.hash(runtimeType, user, busy, unconfirmedEmail);
 
   @override
   String toString() {
-    return 'OnlineAccountState(user: $user, busy: $busy)';
+    return 'OnlineAccountState(user: $user, busy: $busy, unconfirmedEmail: $unconfirmedEmail)';
   }
 }
 
@@ -299,7 +319,7 @@ abstract mixin class _$OnlineAccountStateCopyWith<$Res>
       __$OnlineAccountStateCopyWithImpl;
   @override
   @useResult
-  $Res call({AccountUser? user, bool busy});
+  $Res call({AccountUser? user, bool busy, String? unconfirmedEmail});
 
   @override
   $AccountUserCopyWith<$Res>? get user;
@@ -320,6 +340,7 @@ class __$OnlineAccountStateCopyWithImpl<$Res>
   $Res call({
     Object? user = freezed,
     Object? busy = null,
+    Object? unconfirmedEmail = freezed,
   }) {
     return _then(_OnlineAccountState(
       user: freezed == user
@@ -330,6 +351,10 @@ class __$OnlineAccountStateCopyWithImpl<$Res>
           ? _self.busy
           : busy // ignore: cast_nullable_to_non_nullable
               as bool,
+      unconfirmedEmail: freezed == unconfirmedEmail
+          ? _self.unconfirmedEmail
+          : unconfirmedEmail // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 

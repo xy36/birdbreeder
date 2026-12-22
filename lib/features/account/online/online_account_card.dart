@@ -5,6 +5,7 @@ import 'package:birdbreeder/features/account/online/duplicates_row.dart';
 import 'package:birdbreeder/features/account/online/leave_account.dart';
 import 'package:birdbreeder/features/account/online/online_account_cubit.dart';
 import 'package:birdbreeder/features/account/online/online_account_listener.dart';
+import 'package:birdbreeder/features/account/online/password_reset_page.dart';
 import 'package:birdbreeder/features/account/online/plan_usage_row.dart';
 import 'package:birdbreeder/features/account/online/sync_status_row.dart';
 import 'package:birdbreeder/features/account/widgets/account_ui.dart';
@@ -164,6 +165,13 @@ class OnlineAccountCard extends StatelessWidget {
             ),
           ],
           AccountRow(
+            badge: const AccountIconBadge(icon: AppIcons.password),
+            title: tr.change_password,
+            trailing: const Icon(AppIcons.chevronRight),
+            onTap: state.busy ? null : () => _changePassword(context, user),
+            showDivider: true,
+          ),
+          AccountRow(
             badge: const AccountIconBadge(icon: AppIcons.signOut),
             title: tr.sign_out,
             onTap: state.busy ? null : () => _confirmSignOut(context),
@@ -192,6 +200,20 @@ class OnlineAccountCard extends StatelessWidget {
   /// Whether a shared Bestand is shown instead of the own one (B-91).
   static bool get _showsShared =>
       s1.isRegistered<ActiveBestand>() && s1<ActiveBestand>().isShared;
+
+  /// Uses the code by mail like a forgotten password, so an open app alone
+  /// is not enough to take over the account.
+  void _changePassword(BuildContext context, AccountUser user) {
+    final cubit = context.read<OnlineAccountCubit>();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => BlocProvider.value(
+          value: cubit,
+          child: PasswordResetPage(email: user.email),
+        ),
+      ),
+    );
+  }
 
   Future<void> _confirmSignOut(BuildContext context) async {
     final tr = context.tr;
