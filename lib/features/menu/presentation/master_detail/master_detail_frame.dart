@@ -103,8 +103,8 @@ class MasterDetailFrame extends StatelessWidget {
         CagesTabRoute.name,
         ColorsTabRoute.name,
         CategoriesTabRoute.name,
-        TrashRoute.name,
         if (!direct) ...{
+          TrashRoute.name,
           MoreRoute.name,
           PassportImportRoute.name,
           DashboardRoute.name,

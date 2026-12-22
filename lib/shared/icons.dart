@@ -257,6 +257,10 @@ abstract final class AppIcons {
     fill: IconData(0xe390, fontFamily: _duotone),
     outline: IconData(0xe391, fontFamily: _duotone),
   );
+  static const DuotoneIconData menuTrashSelected = (
+    fill: IconData(0xe4a6, fontFamily: _duotone),
+    outline: IconData(0xe4a7, fontFamily: _duotone),
+  );
   static const DuotoneIconData menuAccountSelected = (
     fill: IconData(0xe4c4, fontFamily: _duotone),
     outline: IconData(0xe4c5, fontFamily: _duotone),
