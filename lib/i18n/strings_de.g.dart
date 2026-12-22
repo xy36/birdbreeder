@@ -2796,6 +2796,12 @@ class TranslationsAccountOnlineDe {
   String get sign_out_anyway => 'Trotzdem abmelden';
 
   late final TranslationsAccountOnlineResetDe reset = TranslationsAccountOnlineResetDe.internal(_root);
+
+  /// de: 'Öffne den Link in der Mail an {{email}}, danach kannst du dich anmelden.'
+  String confirm_first({required Object Email}) => 'Öffne den Link in der Mail an ${Email}, danach kannst du dich anmelden.';
+
+  /// de: 'Passwort ändern'
+  String get change_password => 'Passwort ändern';
 }
 
 // Path: account.browser_data

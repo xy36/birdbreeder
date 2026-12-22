@@ -85,6 +85,7 @@ MAPPING = {
     'firstName': 'user',
     'lastName': 'user',
     'signIn': 'signIn',
+    'password': 'lockKey',
     'signOut': 'signOut',
     'signUp': 'userPlus',
     'save': 'floppyDisk',
@@ -191,6 +192,7 @@ MAPPING = {
     'export': 'uploadSimple',
     'exportCsv': 'table',
     'letterhead': 'article',
+    'navigationRail': 'sidebarSimple',
     'layoutLogoLeft': 'sidebarSimple',
     'layoutCentered': 'textAlignCenter',
     'layoutAddressLeft': 'layout',
@@ -286,6 +288,12 @@ DUOTONE = {
     'menuBirdsSelected': 'bird',
     'menuBreedingsSelected': 'egg',
     'menuFinancesSelected': 'wallet',
+    'menuDashboardSelected': 'chartLineUp',
+    'menuContactsSelected': 'addressBook',
+    'menuMasterDataSelected': 'stack',
+    'menuPassportImportSelected': 'package',
+    'menuTrashSelected': 'trash',
+    'menuAccountSelected': 'userCircle',
     'menuMoreSelected': 'squaresFour',
 }
 

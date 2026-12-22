@@ -15,6 +15,9 @@ abstract class OnlineAccountState with _$OnlineAccountState {
   const factory OnlineAccountState({
     AccountUser? user,
     @Default(false) bool busy,
+
+    /// The address that waits for its confirmation link to be opened.
+    String? unconfirmedEmail,
   }) = _OnlineAccountState;
 }
 
@@ -97,6 +100,7 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
           language: language,
         );
         if (user == null) {
+          emit(state.copyWith(unconfirmedEmail: email.trim()));
           emitPresentation(OnlineAccountEvent.confirmationSent(email.trim()));
           return;
         }
@@ -106,8 +110,19 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
 
   /// Signs in with [email] and [password].
   Future<void> signIn(String email, String password) => _run(() async {
-        final user = await _service.signIn(email: email, password: password);
-        emit(state.copyWith(user: user));
+        final AccountUser user;
+        try {
+          user = await _service.signIn(email: email, password: password);
+        } on AccountException catch (error) {
+          final unconfirmed = error.error == AccountError.emailNotConfirmed;
+          emit(
+            state.copyWith(
+              unconfirmedEmail: unconfirmed ? email.trim() : null,
+            ),
+          );
+          rethrow;
+        }
+        emit(state.copyWith(user: user, unconfirmedEmail: null));
         emitPresentation(const OnlineAccountEvent.signedIn());
       });
 

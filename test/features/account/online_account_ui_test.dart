@@ -82,7 +82,10 @@ void main() {
           emailConfirmed: false,
         ),
       );
-      await pump(tester, const OnlineAccountCard());
+      await pump(
+        tester,
+        const SingleChildScrollView(child: OnlineAccountCard()),
+      );
 
       expect(
         find.text(online.signed_in_as(Email: 'a@example.com')),
@@ -109,7 +112,10 @@ void main() {
       addTearDown(sync.close);
       s1.registerSingleton<SyncCubit>(sync);
 
-      await pump(tester, const OnlineAccountCard());
+      await pump(
+        tester,
+        const SingleChildScrollView(child: OnlineAccountCard()),
+      );
       await tester.pump();
 
       expect(find.text(online.sync.turn_on), findsOneWidget);
@@ -124,7 +130,10 @@ void main() {
           emailConfirmed: true,
         ),
       );
-      await pump(tester, const OnlineAccountCard());
+      await pump(
+        tester,
+        const SingleChildScrollView(child: OnlineAccountCard()),
+      );
 
       await tester.tap(find.text(online.delete));
       await tester.pumpAndSettle();
@@ -217,6 +226,52 @@ void main() {
 
       expect(find.byType(PasswordResetPage), findsOneWidget);
       expect(find.text('long-enough'), findsWidgets);
+    });
+  });
+
+  group('unconfirmed address', () {
+    testWidgets('can request the mail again after a refused sign-in',
+        (tester) async {
+      await pump(tester, const OnlineSignInView());
+      expect(find.text(online.resend_confirmation), findsNothing);
+      service.failWith = AccountError.emailNotConfirmed;
+
+      final fields = find.byType(TextFormField);
+      await tester.enterText(fields.at(0), 'a@example.com');
+      await tester.enterText(fields.at(1), 'secret');
+      await tester
+          .tap(find.widgetWithText(FilledButton, online.submit_sign_in));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(online.resend_confirmation));
+      await tester.pumpAndSettle();
+
+      expect(service.calls.last, 'resendConfirmation a@example.com');
+
+      service.failWith = AccountError.invalidCredentials;
+      await tester
+          .tap(find.widgetWithText(FilledButton, online.submit_sign_in));
+      await tester.pumpAndSettle();
+      expect(find.text(online.resend_confirmation), findsNothing);
+    });
+
+    testWidgets('can request the mail again after registering', (tester) async {
+      service.requireConfirmation = true;
+      await pump(tester, const OnlineSignInView(register: true));
+
+      final fields = find.byType(TextFormField);
+      await tester.enterText(fields.at(0), 'new@example.com');
+      await tester.enterText(fields.at(1), 'long-enough');
+      await tester.enterText(fields.at(2), 'long-enough');
+      await tester.tap(
+        find.widgetWithText(FilledButton, online.submit_register),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text(online.confirm_first(Email: 'new@example.com')),
+        findsOneWidget,
+      );
+      expect(find.text(online.resend_confirmation), findsOneWidget);
     });
   });
 

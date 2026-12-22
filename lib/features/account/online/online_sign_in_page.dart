@@ -218,6 +218,7 @@ class _AccountFormState extends State<_AccountForm> {
                               : tr.submit_sign_in,
                         ),
                 ),
+                const _UnconfirmedHint(),
                 const SizedBox(height: 12),
                 if (widget.register)
                   Text(
@@ -234,6 +235,36 @@ class _AccountFormState extends State<_AccountForm> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Offers the confirmation mail again while an address waits for it; the
+/// message that it is missing disappears after a few seconds.
+class _UnconfirmedHint extends StatelessWidget {
+  const _UnconfirmedHint();
+
+  @override
+  Widget build(BuildContext context) {
+    final state = context.watch<OnlineAccountCubit>().state;
+    final email = state.unconfirmedEmail;
+    if (email == null) return const SizedBox.shrink();
+    final tr = context.tr.account.online;
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(
+        children: [
+          Text(tr.confirm_first(Email: email), textAlign: TextAlign.center),
+          TextButton(
+            onPressed: state.busy
+                ? null
+                : () => context
+                    .read<OnlineAccountCubit>()
+                    .resendConfirmation(email),
+            child: Text(tr.resend_confirmation),
+          ),
+        ],
       ),
     );
   }

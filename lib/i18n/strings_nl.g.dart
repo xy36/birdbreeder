@@ -2462,6 +2462,10 @@ class _TranslationsAccountOnlineNl extends TranslationsAccountOnlineDe {
   String get sign_out_anyway => 'Toch uitloggen';
   @override
   late final _TranslationsAccountOnlineResetNl reset = _TranslationsAccountOnlineResetNl._(_root);
+  @override
+  String confirm_first({required Object Email}) => 'Open de link in de e-mail aan ${Email}, daarna kun je inloggen.';
+  @override
+  String get change_password => 'Wachtwoord wijzigen';
 }
 
 // Path: account.browser_data
