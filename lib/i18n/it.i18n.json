@@ -261,7 +261,10 @@
             "link": {
                 "title": "Attiva sincronizzazione",
                 "upload_body": "Il tuo allevamento con {{birds}} uccelli attivi e {{records}} voci verrà collegato al tuo account e caricato. Poi lo vedrai su tutti i tuoi dispositivi.",
-                "adopt_body": "Il tuo account ha già un allevamento. Verrà caricato su questo dispositivo e sostituirà le {{records}} voci salvate qui.",
+                "adopt_body": "Su questo dispositivo ci sono {{records}} voci, ad esempio da un backup, e il tuo account ha già un allevamento. Unendo, le voci di qui si aggiungono all'allevamento del tuo account. Prima vedi che cosa cambia.",
+                "discard_local": "Scarta i dati di qui",
+                "discard_title": "Scartare i dati su questo dispositivo?",
+                "discard_body": "Le {{records}} voci su questo dispositivo vengono sostituite dall'allevamento del tuo account.",
                 "adopt_body_empty": "Il tuo account ha già un allevamento. Verrà caricato su questo dispositivo.",
                 "backup_note": "Prima viene creato automaticamente un backup dei dati di questo dispositivo.",
                 "no_backup_warning": "Nel browser non c'è backup. I dati di questo browser andranno persi.",

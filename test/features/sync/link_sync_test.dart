@@ -191,7 +191,7 @@ void main() {
       await sync.close();
     });
 
-    testWidgets('offers merging next to taking over', (tester) async {
+    Future<LinkSyncCubit> pumpTablet(WidgetTester tester) async {
       final sync = tabletCubit();
       addTearDown(sync.close);
       await tester.runAsync(sync.load);
@@ -205,9 +205,14 @@ void main() {
           ),
         ),
       );
-      expect(find.text(link.confirm_adopt), findsOneWidget);
+      return sync;
+    }
 
-      await tester.tap(find.text(link.merge_offer));
+    testWidgets('merging is the main button', (tester) async {
+      final sync = await pumpTablet(tester);
+      expect(find.text(link.confirm_adopt), findsNothing);
+
+      await tester.tap(find.widgetWithText(FilledButton, link.merge_offer));
       await tester.runAsync(() => Future<void>.delayed(Duration.zero));
       await tester.runAsync(
         () => sync.stream.firstWhere((s) => s is LinkSyncMergePreview),
@@ -217,6 +222,34 @@ void main() {
       expect(find.text(link.merge_added(n: 1, N: 1)), findsOneWidget);
       expect(find.text(link.merge_matched(n: 3, N: 3)), findsOneWidget);
       expect(find.text(link.confirm_merge), findsOneWidget);
+    });
+
+    testWidgets('discarding the data here asks first', (tester) async {
+      final sync = await pumpTablet(tester);
+      final before = await tester.runAsync(() => tablet.ids('birds'));
+
+      await tester.tap(find.text(link.discard_local));
+      await tester.pumpAndSettle();
+      expect(find.text(link.discard_title), findsOneWidget);
+      await tester.tap(find.text(link.back));
+      await tester.pumpAndSettle();
+      expect(sync.state, isA<LinkSyncReady>());
+      expect(await tester.runAsync(() => tablet.ids('birds')), before);
+
+      await tester.tap(find.text(link.discard_local));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, link.discard_local));
+      for (var i = 0; i < 100 && sync.state is! LinkSyncDone; i++) {
+        await tester.pump();
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+      }
+      expect(sync.state, const LinkSyncState.done());
+      expect(
+        await tester.runAsync(() => tablet.ids('birds')),
+        ['anna-0', 'anna-1'],
+      );
     });
   });
 }

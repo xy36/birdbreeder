@@ -261,7 +261,10 @@
             "link": {
                 "title": "Activar sincronización",
                 "upload_body": "Tu colección con {{birds}} aves activas y {{records}} entradas se vinculará a tu cuenta y se subirá. Después la verás en todos tus dispositivos.",
-                "adopt_body": "Tu cuenta ya tiene una colección. Se cargará en este dispositivo y sustituirá las {{records}} entradas guardadas aquí.",
+                "adopt_body": "En este dispositivo hay {{records}} entradas, por ejemplo de una copia de seguridad, y tu cuenta ya tiene una colección. Al combinar, las entradas de aquí se añaden a la colección de tu cuenta. Antes verás qué cambia.",
+                "discard_local": "Descartar los datos de aquí",
+                "discard_title": "¿Descartar los datos de este dispositivo?",
+                "discard_body": "Las {{records}} entradas de este dispositivo se sustituyen por la colección de tu cuenta.",
                 "adopt_body_empty": "Tu cuenta ya tiene una colección. Se cargará en este dispositivo.",
                 "backup_note": "Antes se guarda automáticamente una copia de seguridad de los datos de este dispositivo.",
                 "no_backup_warning": "En el navegador no hay copia de seguridad. Los datos de este navegador se perderán.",
