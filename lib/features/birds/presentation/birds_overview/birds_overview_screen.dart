@@ -280,7 +280,7 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
   }) {
     final forSale = searchedBirds
         .where(
-          (b) => b.saleStatus == SaleStatus.listed && b.askingPrice != null,
+          (b) => b.saleStatus == SaleStatus.listed,
         )
         .length;
     return Column(

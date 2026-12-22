@@ -35,7 +35,7 @@ class BirdCageGroup extends StatelessWidget {
     final deceased = birds.where((b) => b.diedAt != null).length;
     final forSale = birds
         .where(
-          (b) => b.saleStatus == SaleStatus.listed && b.askingPrice != null,
+          (b) => b.saleStatus == SaleStatus.listed,
         )
         .length;
 
