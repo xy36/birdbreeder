@@ -167,8 +167,8 @@ class _Trailing extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final money = context.money;
-    final listed =
-        bird.saleStatus == SaleStatus.listed && bird.askingPrice != null;
+    final listed = bird.saleStatus == SaleStatus.listed;
+    final askingPrice = bird.askingPrice;
     final soldFor = bird.finalPrice;
     final chip = bird.isSold
         ? (
@@ -181,7 +181,9 @@ class _Trailing extends StatelessWidget {
           )
         : listed
             ? (
-                money.format(bird.askingPrice!, decimals: false),
+                askingPrice == null
+                    ? context.tr.common.is_for_sale
+                    : money.format(askingPrice, decimals: false),
                 cs.secondaryContainer,
                 cs.onSecondaryContainer,
               )
