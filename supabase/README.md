@@ -138,6 +138,10 @@ Setup:
 
 Until all of this is set, the workflow is skipped with a notice.
 
+Changing the key: files already in the bucket stay encrypted for the old key
+and are not uploaded again. If the old private key is lost, empty the
+project's folder in the bucket before the next backup.
+
 Restore, for example the quarterly test into `dev`:
 
 1. Download a backup from the bucket.
