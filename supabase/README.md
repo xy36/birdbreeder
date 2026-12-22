@@ -116,6 +116,19 @@ only a few per hour.
 
 To look at the mails: `node tool/mail/auth_mails.mjs render <folder>`.
 
+`dev` sends through Brevo (free plan, 300 mails a day) from
+`noreply@birdbreeder.de`. On Supabase's free plan the workflow is refused
+without such an own SMTP server.
+
+- The SMTP key is stored only in Supabase, under *Authentication > Emails >
+  SMTP Settings*.
+- Brevo's keys expire on their date and **after 90 days without a mail**. If
+  no mails arrive any more, check this first: create a new key at Brevo
+  (*Settings > SMTP & API*) and enter it as the password in Supabase.
+- The domain is confirmed by four DNS records at Cloudflare: `brevo-code`
+  (TXT on `@`), `brevo1._domainkey` and `brevo2._domainkey` (CNAME, not
+  proxied) and `_dmarc` (TXT).
+
 ## Backups
 
 `.github/workflows/server-backup.yml` writes a backup of `dev` every night at
