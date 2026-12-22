@@ -58,6 +58,61 @@ jobs:
       - name: Build web
         run: flutter build web --wasm --no-web-resources-cdn -t lib/main_development.dart --no-pub
 
+      - name: Keep the web build for the smoke test
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build
+          path: build/web
+          include-hidden-files: true
+          retention-days: 1
+
+  # Starts the web app without a server in all three browser engines
+  # (packages 5.2 and 5.5, B-70).
+  web-smoke:
+    name: Web smoke test (${{ matrix.browser }})
+    needs: analyze-and-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    defaults:
+      run:
+        working-directory: tool/web_smoke
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Get the web build
+        uses: actions/download-artifact@v4
+        with:
+          name: web-build
+          path: build/web
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tool/web_smoke/package-lock.json
+
+      - name: Install
+        run: |
+          npm ci
+          npx playwright install --with-deps ${{ matrix.browser }}
+
+      - name: Test
+        run: npm test -- --project ${{ matrix.browser }}
+
+      - name: Keep screenshots of failures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-smoke-${{ matrix.browser }}
+          path: tool/web_smoke/test-results
+          retention-days: 7
+
   supabase:
     name: Supabase database
     runs-on: ubuntu-latest
