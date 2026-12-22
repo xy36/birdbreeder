@@ -88,8 +88,7 @@ class SyncLinkView extends StatelessWidget {
                       limit: plan.birdLimit,
                     ),
                   const SizedBox(height: 12),
-                  if (plan is LinkUpload ||
-                      plan is LinkAdopt && plan.localRecords > 0)
+                  if (plan is LinkUpload)
                     Text(
                       hasBackup ? tr.backup_note : tr.no_backup_warning,
                       style: hasBackup
@@ -99,30 +98,42 @@ class SyncLinkView extends StatelessWidget {
                             ),
                     ),
                   const SizedBox(height: 24),
-                  FilledButton(
-                    onPressed: cubit.confirm,
-                    child: Text(
-                      switch (plan) {
-                        LinkUpload(overwrites: true) => tr.confirm_overwrite,
-                        LinkUpload() => tr.confirm_upload,
-                        LinkAdopt() => tr.confirm_adopt,
-                      },
-                    ),
-                  ),
-                  if (plan case LinkUpload(overwrites: true)) ...[
-                    const SizedBox(height: 12),
-                    OutlinedButton(
-                      onPressed: cubit.keepAccount,
-                      child: Text(tr.keep_account),
-                    ),
-                  ],
-                  if (plan is LinkAdopt && plan.localRecords > 0) ...[
-                    const SizedBox(height: 12),
-                    OutlinedButton(
-                      onPressed: cubit.previewMerge,
-                      child: Text(tr.merge_offer),
-                    ),
-                  ],
+                  ...switch (plan) {
+                    LinkAdopt(:final localRecords) when localRecords > 0 => [
+                        FilledButton(
+                          onPressed: cubit.previewMerge,
+                          child: Text(tr.merge_offer),
+                        ),
+                        const SizedBox(height: 12),
+                        _DiscardButton(
+                          records: localRecords,
+                          hasBackup: hasBackup,
+                        ),
+                      ],
+                    LinkAdopt() => [
+                        FilledButton(
+                          onPressed: cubit.confirm,
+                          child: Text(tr.confirm_adopt),
+                        ),
+                      ],
+                    LinkUpload(:final overwrites) => [
+                        FilledButton(
+                          onPressed: cubit.confirm,
+                          child: Text(
+                            overwrites
+                                ? tr.confirm_overwrite
+                                : tr.confirm_upload,
+                          ),
+                        ),
+                        if (overwrites) ...[
+                          const SizedBox(height: 12),
+                          OutlinedButton(
+                            onPressed: cubit.keepAccount,
+                            child: Text(tr.keep_account),
+                          ),
+                        ],
+                      ],
+                  },
                 ],
               LinkSyncMergePreview(:final preview) => [
                   _MergePreview(preview: preview, hasBackup: hasBackup),
@@ -178,6 +189,54 @@ class SyncLinkView extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// Takes the account's Bestand instead of this device's records, after a
+/// confirmation: a backup that was just restored would be gone.
+class _DiscardButton extends StatelessWidget {
+  const _DiscardButton({required this.records, required this.hasBackup});
+
+  final int records;
+  final bool hasBackup;
+
+  @override
+  Widget build(BuildContext context) => TextButton(
+        onPressed: () => _ask(context),
+        style: TextButton.styleFrom(
+          foregroundColor: Theme.of(context).colorScheme.error,
+        ),
+        child: Text(context.tr.account.online.link.discard_local),
+      );
+
+  Future<void> _ask(BuildContext context) async {
+    final cubit = context.read<LinkSyncCubit>();
+    final tr = context.tr.account.online.link;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(tr.discard_title),
+        content: Text(
+          '${tr.discard_body(Records: records)} '
+          '${hasBackup ? tr.backup_note : tr.no_backup_warning}',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(false),
+            child: Text(tr.back),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialog).pop(true),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialog).colorScheme.error,
+              foregroundColor: Theme.of(dialog).colorScheme.onError,
+            ),
+            child: Text(tr.discard_local),
+          ),
+        ],
+      ),
+    );
+    if (confirmed ?? false) await cubit.confirm();
   }
 }
 

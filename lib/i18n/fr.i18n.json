@@ -261,7 +261,10 @@
             "link": {
                 "title": "Activer la synchronisation",
                 "upload_body": "Votre élevage avec {{birds}} oiseaux actifs et {{records}} entrées sera relié à votre compte et envoyé. Ensuite, vous le verrez sur tous vos appareils.",
-                "adopt_body": "Votre compte possède déjà un élevage. Il sera chargé sur cet appareil et remplacera les {{records}} entrées enregistrées ici.",
+                "adopt_body": "Cet appareil contient {{records}} entrées, par exemple issues d'une sauvegarde, et votre compte possède déjà un élevage. La fusion ajoute les entrées d'ici à l'élevage de votre compte. Vous voyez d'abord ce qui change.",
+                "discard_local": "Abandonner les données d'ici",
+                "discard_title": "Abandonner les données de cet appareil ?",
+                "discard_body": "Les {{records}} entrées de cet appareil sont remplacées par l'élevage de votre compte.",
                 "adopt_body_empty": "Votre compte possède déjà un élevage. Il sera chargé sur cet appareil.",
                 "backup_note": "Une sauvegarde des données de cet appareil est d'abord créée automatiquement.",
                 "no_backup_warning": "Il n'y a pas de sauvegarde dans le navigateur. Les données de ce navigateur seront perdues.",

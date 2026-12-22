@@ -261,7 +261,10 @@
             "link": {
                 "title": "Synchronisatie inschakelen",
                 "upload_body": "Je kweek met {{birds}} actieve vogels en {{records}} items wordt aan je account gekoppeld en geüpload. Daarna zie je hem op al je apparaten.",
-                "adopt_body": "Je account heeft al een kweek. Die wordt op dit apparaat geladen en vervangt de {{records}} items die hier staan.",
+                "adopt_body": "Op dit apparaat staan {{records}} items, bijvoorbeeld uit een back-up, en je account heeft al een kweek. Bij het samenvoegen komen de items van hier bij de kweek in je account. Je ziet vooraf wat er verandert.",
+                "discard_local": "Gegevens hier weggooien",
+                "discard_title": "Gegevens op dit apparaat weggooien?",
+                "discard_body": "De {{records}} items op dit apparaat worden vervangen door de kweek uit je account.",
                 "adopt_body_empty": "Je account heeft al een kweek. Die wordt op dit apparaat geladen.",
                 "backup_note": "Eerst wordt automatisch een back-up van de gegevens op dit apparaat gemaakt.",
                 "no_backup_warning": "In de browser is er geen back-up. De gegevens in deze browser gaan verloren.",

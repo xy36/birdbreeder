@@ -261,7 +261,10 @@
             "link": {
                 "title": "Turn on sync",
                 "upload_body": "Your stock with {{birds}} active birds and {{records}} entries will be connected to your account and uploaded. After that you see it on all your devices.",
-                "adopt_body": "Your account already has a stock. It will be loaded onto this device and replace the {{records}} entries stored here.",
+                "adopt_body": "This device holds {{records}} entries, for example from a backup, and your account already has a stock. Merging adds the entries from here to the stock in your account. You see what changes before it happens.",
+                "discard_local": "Discard data here",
+                "discard_title": "Discard the data on this device?",
+                "discard_body": "The {{records}} entries on this device are replaced by the stock in your account.",
                 "adopt_body_empty": "Your account already has a stock. It will be loaded onto this device.",
                 "backup_note": "A backup of the data on this device is saved automatically first.",
                 "no_backup_warning": "There is no backup in the browser. The data in this browser will be lost.",

@@ -261,7 +261,10 @@
             "link": {
                 "title": "Sync einschalten",
                 "upload_body": "Dein Bestand mit {{birds}} aktiven Vögeln und {{records}} Einträgen wird mit deinem Konto verbunden und hochgeladen. Danach siehst du ihn auf allen deinen Geräten.",
-                "adopt_body": "Zu deinem Konto gibt es schon einen Bestand. Er wird auf dieses Gerät geladen und ersetzt die {{records}} Einträge, die hier liegen.",
+                "adopt_body": "Auf diesem Gerät liegen {{records}} Einträge, zum Beispiel aus einem Backup, und in deinem Konto gibt es schon einen Bestand. Beim Zusammenführen kommen die Einträge von hier zum Bestand deines Kontos dazu. Du siehst vorher, was sich ändert.",
+                "discard_local": "Daten hier verwerfen",
+                "discard_title": "Daten auf diesem Gerät verwerfen?",
+                "discard_body": "Die {{records}} Einträge auf diesem Gerät werden durch den Bestand aus deinem Konto ersetzt.",
                 "adopt_body_empty": "Zu deinem Konto gibt es schon einen Bestand. Er wird auf dieses Gerät geladen.",
                 "backup_note": "Vorher wird automatisch ein Backup der Daten auf diesem Gerät angelegt.",
                 "no_backup_warning": "Im Browser gibt es kein Backup. Die Daten in diesem Browser gehen dabei verloren.",
