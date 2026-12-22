@@ -7,13 +7,11 @@ Aufgaben, die nur du erledigen kannst. Stand: 12.12.2026. Erledigtes abhaken
 
 ## Sofort
 
-- [ ] **Schlüssel widerrufen:** `ARB_TRANSLATE_API_KEY` aus `config.env` beim
-  Anbieter widerrufen und neu anlegen. Die Datei ist im öffentlichen
-  Repository eingecheckt; der Schlüssel bleibt in der Git-Historie sichtbar,
-  auch wenn die Datei entfernt wird.
-- [ ] Danach `config.env` aus dem Repository nehmen und in `.gitignore`
-  eintragen; den neuen Schlüssel nur lokal bzw. als Secret im Build-Dienst
-  ablegen.
+- [ ] **Schlüssel widerrufen:** Den Google-API-Schlüssel, der als
+  `ARB_TRANSLATE_API_KEY` in `config.env` stand, bei Google löschen. Er bleibt
+  in der öffentlichen Git-Historie sichtbar. Ein neuer ist nicht nötig, nichts
+  benutzt ihn.
+- [x] `config.env` ist aus dem Repository entfernt und steht in `.gitignore`.
 - [ ] **Secret Scanning und Push Protection** einschalten: GitHub → Settings →
   Code security.
 - [ ] **Branch-Schutz für `main`:** GitHub → Settings → Branches → Regel für
