@@ -73,8 +73,8 @@ Updates, Fehlerfälle und Sicherheit.
   den Tab. `_headers` liefert `index.html`, `flutter_bootstrap.js` und
   `version.json` ohne Cache aus und erlaubt in der CSP Verbindungen zu
   `*.supabase.co`, sonst hätte der Browser jeden Server-Aufruf blockiert.
-  Offen: Pflicht-Neuladen unter der Mindestversion, Absprache zwischen Tabs
-  (B-83).
+  Unter der Mindestversion zeigt ein Banner ohne Schließen-Knopf „Neu laden“;
+  noch nicht hochgeladene Änderungen bleiben im Browser und folgen danach.
 - **Kein Flutter-Service-Worker für Offline-Caching.** Das App-Gerüst kommt
   über den HTTP-Cache, die Daten liegen in OPFS. Ob die PWA ohne Service Worker
   installierbar ist bzw. welcher minimale Worker dafür nötig ist, klärt der

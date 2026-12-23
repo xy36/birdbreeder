@@ -36,7 +36,7 @@ supabase/
     transfer-public/          öffentliche Vorschau + Download für Nutzer ohne Konto
     revenuecat-webhook/
     account-delete/
-    send-mail/                intern, nur von pg_net/Cron aufrufbar
+    send-mail/                nicht gebaut, seit B-97 unnötig
     storage-cleanup/          intern, löscht Storage-Objekte aus der Aufräumliste
     push-dispatch/            Phase 6
   templates/mail/             Mailvorlagen (de, en, es, fr, it, nl)
@@ -208,16 +208,16 @@ und verlassen sich auf RLS. Beides wird mit pgTAP getestet.
 |---|---|---|
 | Übergaben ablaufen lassen | stündlich | SQL: `open` + abgelaufen → `expired`, Pfade unter `transfers/<id>/` kommen in `storage_cleanup` |
 | Abo-Ende | täglich | SQL: `plan_expires_at` überschritten → `plan = free` (B-97: keine Löschfrist mehr) |
-| Lösch-Erinnerungen | täglich | SQL wählt Bestände 30/7 Tage vor `deletion_due_at`, `pg_net` ruft `send-mail` auf |
+| Lösch-Erinnerungen | täglich | Ohne Wirkung seit B-97: Nichts setzt mehr `deletion_due_at`. |
 | Bestände löschen | täglich | SQL löscht fachliche Daten fälliger Bestände. Bilder kommen in `storage_cleanup`. |
 | Verwaiste Bilder | wöchentlich | SQL findet Hashes ohne `bird_images`-Verweis → `storage_cleanup` |
 | Rate-Limit-Tabelle leeren | täglich | SQL |
 | Speicher aufräumen | stündlich | `pg_net` ruft `storage-cleanup` auf. Storage-Objekte werden über die Storage-API gelöscht, nicht per SQL. |
 
 Stand 14.12.2026 (Paket 4.7): Alle Jobs sind als SQL-Funktionen umgesetzt
-und eingeplant, außer dem Versand der Mails. Lösch-Erinnerungen landen in der
-Tabelle `mail_outbox` (je Bestand, Art und Löschtermin nur einmal); `send-mail`
-kommt mit dem Mail-Anbieter. Ein erneuter Kauf hebt den Löschtermin auf.
+und eingeplant. Den Versand von Lösch-Erinnerungen (`send-mail`,
+`mail_outbox`) braucht es seit B-97 nicht mehr, weil nach dem Ende eines Abos
+nichts mehr gelöscht wird. Ein erneuter Kauf hebt den Löschtermin auf.
 Papierkorb-Einträge älter als 90 Tage löscht `purge_old_deletions`. Der
 Aufruf von `storage-cleanup` braucht die Vault-Secrets `project_url` und
 `service_role_key`.
@@ -245,7 +245,7 @@ Jede Funktion ist klein (Richtwert < 150 Zeilen) und nutzt `_shared/`.
 | `transfer-public` | öffentlich, Rate-Limit über `check_rate_limit` | `GET ?code=…&action=preview`: liefert `preview` + signierte URL fürs Vorschaubild. `action=download`: liefert eine signierte URL für die `.bbpass.zip` und setzt den Status auf `accepted` (`file`, B-35). Wird von der Webseite (`/t/<code>`) genutzt. |
 | `revenuecat-webhook` | geheimer `Authorization`-Header | Prüft das Geheimnis, schreibt `subscription_events` (doppelte Event-IDs ohne Wirkung) und setzt `plan`/`plan_expires_at` am Bestand des Nutzers. |
 | `account-delete` | Nutzer-JWT | Löscht Storage-Objekte des Bestands, fachliche Daten, Übergaben, Geräte und Profil, dann den Auth-Nutzer über die Admin-API. Die Antwort enthält den Hinweis, ein Store-Abo im Store zu kündigen. |
-| `send-mail` | nur intern (Secret-Header, aufgerufen von `pg_net`) | Rendert die Vorlage in `profiles.locale` und versendet über die API des Mail-Anbieters. |
+| `send-mail` | – | Nicht gebaut: seit B-97 gibt es keine Lösch-Erinnerungen mehr. |
 | `storage-cleanup` | nur intern (Secret-Header, aufgerufen von `pg_net`) | Löscht die Pfade aus `storage_cleanup` über die Storage-API, in Blöcken. |
 | `push-dispatch` | intern, Phase 6 | FCM |
 
