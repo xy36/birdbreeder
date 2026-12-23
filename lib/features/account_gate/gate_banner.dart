@@ -19,8 +19,8 @@ class GateBanner extends StatelessWidget {
   /// The label of the button.
   final String action;
 
-  /// Runs when the button is tapped.
-  final VoidCallback onAction;
+  /// Runs when the button is tapped; without it there is no button.
+  final VoidCallback? onAction;
 
   /// Hides the bar; without it the bar stays.
   final VoidCallback? onClose;
@@ -34,7 +34,7 @@ class GateBanner extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
               Expanded(
@@ -43,8 +43,10 @@ class GateBanner extends StatelessWidget {
                   style: TextStyle(color: scheme.onTertiaryContainer),
                 ),
               ),
-              const SizedBox(width: 8),
-              FilledButton(onPressed: onAction, child: Text(action)),
+              if (onAction != null) ...[
+                const SizedBox(width: 8),
+                FilledButton(onPressed: onAction, child: Text(action)),
+              ],
               if (onClose != null)
                 IconButton(
                   tooltip: MaterialLocalizations.of(context).closeButtonTooltip,

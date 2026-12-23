@@ -19,12 +19,15 @@ import 'package:birdbreeder/features/finances/cubit/finances_filter_cubit.dart';
 import 'package:birdbreeder/features/onboarding/onboarding_screen.dart';
 import 'package:birdbreeder/features/reminders/cubit/reminder_settings_cubit.dart';
 import 'package:birdbreeder/features/reminders/widgets/reminder_scheduler.dart';
+import 'package:birdbreeder/features/sync/outdated_banner.dart';
 import 'package:birdbreeder/features/transfer/transfer_link_listener.dart';
 import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/authentication/i_authentication_service.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/notifications/notification_service.dart';
+import 'package:birdbreeder/services/server/client_version.dart';
+import 'package:birdbreeder/services/sync/sync_cubit.dart';
 import 'package:birdbreeder/services/web_update/web_update_cubit.dart';
 import 'package:birdbreeder/services/write_lock.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
@@ -232,7 +235,7 @@ class _GateApp extends StatelessWidget {
       supportedLocales: AppLocaleUtils.supportedLocales,
       localizationsDelegates: _localizationsDelegates,
       builder: (context, child) => WebUpdateBanner(
-        updates: _webUpdates(),
+        updates: _registered<WebUpdateCubit>(),
         child: child ?? const SizedBox.shrink(),
       ),
       home: home,
@@ -296,7 +299,7 @@ class _RouterApp extends StatelessWidget {
           dragDevices: PointerDeviceKind.values.toSet(),
         ),
         builder: (context, child) => WebUpdateBanner(
-          updates: _webUpdates(),
+          updates: _registered<WebUpdateCubit>(),
           child: PopScope(
             canPop: false,
             child: ExportListener(
@@ -311,7 +314,11 @@ class _RouterApp extends StatelessWidget {
                       onLeaveDemo: leaveDemo,
                       onRegister: () =>
                           appRouter.push(OnlineSignInRoute(register: true)),
-                      child: child ?? const SizedBox.shrink(),
+                      child: OutdatedBanner(
+                        sync: _registered<SyncCubit>(),
+                        storeUrl: _registered<ClientVersion>()?.storeUrl,
+                        child: child ?? const SizedBox.shrink(),
+                      ),
                     ),
                   ),
                 ),
@@ -338,6 +345,6 @@ const _localizationsDelegates = <LocalizationsDelegate<Object?>>[
 /// clears the page title.
 String get _title => s1.get<AppConfig>().appTitle;
 
-/// The web app's update check; `null` in the native apps.
-WebUpdateCubit? _webUpdates() =>
-    s1.isRegistered<WebUpdateCubit>() ? s1<WebUpdateCubit>() : null;
+/// The service [T], or `null` where this build has none, such as the sync
+/// without a server or the update check outside the browser.
+T? _registered<T extends Object>() => s1.isRegistered<T>() ? s1<T>() : null;

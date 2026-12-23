@@ -195,8 +195,8 @@ jobs:
             --dart-define=SUPABASE_PUBLISHABLE_KEY="$ANON_KEY"
           cd tool/web_smoke
           npm ci
-          npx playwright install --with-deps chromium
-          SUPABASE_URL="$API_URL" npm run test:account -- --project chromium
+          npx playwright install --with-deps
+          SUPABASE_URL="$API_URL" npm run test:account
 
       - name: Keep screenshots of failures
         if: failure()

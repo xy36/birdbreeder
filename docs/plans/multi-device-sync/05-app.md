@@ -116,9 +116,10 @@ Jedes Paket kommt erst in der Phase dazu, die es braucht.
     Anfrage mit. Der Server prüft sie vor jeder Anfrage und antwortet zu alten
     Apps mit HTTP 426. Der Sync bleibt dann stehen, bis die App aktualisiert
     ist; Änderungen bleiben auf dem Gerät vorgemerkt. Statt eines Dialogs
-    zeigt die Sync-Zeile im Konto-Bereich den Hinweis mit „Aktualisieren“
+    zeigen ein Banner unter der App, das sich nicht schließen lässt, und die
+    Sync-Zeile im Konto-Bereich den Hinweis mit „Aktualisieren“
     (Play Store; App Store, sobald `BIRDBREEDER_APP_STORE_ID` beim Build
-    gesetzt ist). Im Web bittet sie, die Seite neu zu laden (vorgeschlagen).
+    gesetzt ist). Im Web heißt der Knopf „Neu laden“ (vorgeschlagen).
 
 ## Migration der App-Daten
 
