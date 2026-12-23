@@ -3006,6 +3006,12 @@ class TranslationsAccountOnlineDe {
   /// de: 'Passwort vergessen?'
   String get forgot_password => 'Passwort vergessen?';
 
+  /// de: 'Weiter mit Google'
+  String get continue_with_google => 'Weiter mit Google';
+
+  /// de: 'oder mit E-Mail'
+  String get or_with_email => 'oder mit E-Mail';
+
   /// de: 'Anmelden'
   String get submit_sign_in => 'Anmelden';
 

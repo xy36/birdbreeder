@@ -2671,6 +2671,10 @@ class _TranslationsAccountOnlineNl extends TranslationsAccountOnlineDe {
   @override
   String get forgot_password => 'Wachtwoord vergeten?';
   @override
+  String get continue_with_google => 'Doorgaan met Google';
+  @override
+  String get or_with_email => 'of met e-mail';
+  @override
   String get submit_sign_in => 'Inloggen';
   @override
   String get submit_register => 'Account aanmaken';

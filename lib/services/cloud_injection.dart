@@ -7,6 +7,7 @@ import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/models/finance/entity/finance.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
+import 'package:birdbreeder/services/account/sign_in_redirect.dart';
 import 'package:birdbreeder/services/account/supabase_account_service.dart';
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/database/app_database.dart'
@@ -85,6 +86,10 @@ Future<void> registerCloud(
             },
             autoRefreshToken: false,
             flowType: AuthFlowType.implicit,
+          ),
+          providers: () => fetchSignInProviders(
+            config.url,
+            {...clientVersion.headers, 'apikey': config.publishableKey},
           ),
         ),
       )

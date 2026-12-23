@@ -25,7 +25,6 @@
 | `supabase_flutter` | Auth, Datenbankzugriff, Funktionen, Storage | Offizielles SDK, läuft auf allen Plattformen inklusive Web |
 | `purchases_flutter` | Käufe über RevenueCat | Ein SDK für App Store, Play Store und Web |
 | `sign_in_with_apple` | native Apple-Anmeldung | Standardpaket, liefert das ID-Token für Supabase |
-| `google_sign_in` | native Google-Anmeldung | Offizielles Paket |
 | `app_links` | Universal/App Links | Verbreitet, unterstützt alle Plattformen |
 | `qr_flutter` | QR-Code anzeigen | Reines Dart, leichtgewichtig |
 | `mobile_scanner` | QR-Code scannen (in der App) | Aktiv gepflegt, nutzt die nativen Scanner-APIs |
@@ -64,6 +63,9 @@ Jedes Paket kommt erst in der Phase dazu, die es braucht.
     offen: der dritte Onboarding-Weg, „Abmelden mit Auswahl“ (B-18) und der
     Verknüpfen-Dialog; sie brauchen den Sync (Phase 4). Apple und Google
     kommen mit Paket 3.2.
+  - Stand 23.12.2026 (Paket 3.2): „Weiter mit Google“ im Web und auf
+    Android. Der Knopf erscheint, sobald Google auf dem Server eingeschaltet
+    ist (`/auth/v1/settings`), auf dem iPhone noch nicht.
   - Stand 14.12.2026 (Paket 4.2): Verknüpfen-Seite (Zeile „Sync“ →
     „Einschalten“) mit Fortschritt; erstes Gerät lädt hoch (vorher Backup,
     Kontingent-Prüfung B-06), weiteres Gerät übernimmt den Bestand (B-17), ein

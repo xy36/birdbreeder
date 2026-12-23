@@ -91,6 +91,15 @@ abstract class AccountService {
     required String password,
   });
 
+  /// Whether the server lets users sign in with Google.
+  Future<bool> googleAvailable();
+
+  /// Opens Google's sign-in page, in the browser in place of the app (B-105).
+  ///
+  /// Returns once the page is open. The account arrives through [changes]
+  /// or, in the browser, with the next start of the app.
+  Future<void> signInWithGoogle();
+
   /// Signs out on this device. Local data stays untouched.
   Future<void> signOut();
 

@@ -315,7 +315,7 @@ damit ein Gerät nicht im Sync hängen bleibt.
 |---|---|---|
 | E-Mail + Passwort | Supabase Auth, Bestätigung per Mail, „Passwort vergessen“ | gleich |
 | Apple | native Anmeldung (`sign_in_with_apple`) → `signInWithIdToken` | OAuth-Weiterleitung |
-| Google | native Anmeldung (`google_sign_in`) → `signInWithIdToken` | OAuth-Weiterleitung |
+| Google | Android: Weiterleitung über den Browser, zurück mit `birdbreeder://login` (B-106). iOS: erst zusammen mit Apple | OAuth-Weiterleitung |
 
 - Weiterleitungen: `https://app.<domain>/auth/callback`, Universal/App Links
   für Mail-Bestätigung und Passwort-Reset.

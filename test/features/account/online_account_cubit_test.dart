@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:birdbreeder/features/account/online/online_account_cubit.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../services/account/fake_account_service.dart';
@@ -54,6 +55,45 @@ void main() {
     expect(events, [
       const OnlineAccountEvent.confirmationSent('new@example.com'),
     ]);
+  });
+
+  group('Google', () {
+    const user =
+        AccountUser(id: 'g1', email: 'g@example.com', emailConfirmed: true);
+    tearDown(() => debugDefaultTargetPlatformOverride = null);
+
+    test('is offered when the server has it', () async {
+      service.google = true;
+      await cubit.loadProviders();
+      expect(cubit.state.googleAvailable, isTrue);
+    });
+
+    test('is not offered while the server does not answer', () async {
+      service
+        ..google = true
+        ..failWith = AccountError.network;
+      await cubit.loadProviders();
+      expect(cubit.state.googleAvailable, isFalse);
+      expect(events, isEmpty);
+    });
+
+    test('is not offered on iOS', () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      service.google = true;
+      await cubit.loadProviders();
+      expect(cubit.state.googleAvailable, isFalse);
+    });
+
+    test('reports the sign-in once the account arrives', () async {
+      await cubit.signInWithGoogle();
+      expect(cubit.state.busy, isFalse);
+      expect(events, isEmpty);
+
+      service.emit(user);
+      await Future<void>.delayed(Duration.zero);
+      expect(cubit.state.user, user);
+      expect(events, [const OnlineAccountEvent.signedIn()]);
+    });
   });
 
   test('deleting the account clears the user', () async {

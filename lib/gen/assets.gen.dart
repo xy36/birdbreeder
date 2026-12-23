@@ -22,6 +22,10 @@ class $AssetsBrandingGen {
   String get birdbreederSplashSource =>
       'assets/branding/birdbreeder_splash_source.svg';
 
+  /// File path: assets/branding/google_g.png
+  AssetGenImage get googleG =>
+      const AssetGenImage('assets/branding/google_g.png');
+
   /// File path: assets/branding/launcher_background.png
   AssetGenImage get launcherBackground =>
       const AssetGenImage('assets/branding/launcher_background.png');
@@ -46,6 +50,7 @@ class $AssetsBrandingGen {
   List<dynamic> get values => [
         birdbreederLauncherSource,
         birdbreederSplashSource,
+        googleG,
         launcherBackground,
         launcherForeground,
         launcherIcon1024,
