@@ -8,6 +8,7 @@ import 'package:birdbreeder/models/finance/finance_category_kind.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/utils.dart';
+import 'package:birdbreeder/shared/widgets/named_field.dart';
 import 'package:birdbreeder/theme.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
@@ -66,17 +67,20 @@ class _CategoriesDetailsSheetState extends State<CategoriesDetailsSheet> {
                     label: context.tr.finances.categories.designation,
                     required: true,
                   ),
-                  TextFormField(
-                    initialValue: _category.name,
-                    decoration: InputDecoration(
-                      hintText: context.tr.resources.field.name,
+                  NamedField(
+                    label: context.tr.finances.categories.designation,
+                    child: TextFormField(
+                      initialValue: _category.name,
+                      decoration: InputDecoration(
+                        hintText: context.tr.resources.field.name,
+                      ),
+                      onChanged: (v) => setState(
+                        () => _category = _category.copyWith(name: v),
+                      ),
+                      validator: (v) => (v == null || v.trim().isEmpty)
+                          ? context.tr.resources.field.required
+                          : null,
                     ),
-                    onChanged: (v) => setState(
-                      () => _category = _category.copyWith(name: v),
-                    ),
-                    validator: (v) => (v == null || v.trim().isEmpty)
-                        ? context.tr.resources.field.required
-                        : null,
                   ),
                   const SizedBox(height: 14),
                   FieldLabel(
@@ -107,15 +111,18 @@ class _CategoriesDetailsSheetState extends State<CategoriesDetailsSheet> {
                     icon: AppIcons.notes,
                     label: context.tr.common.notes,
                   ),
-                  TextFormField(
-                    initialValue: _category.notes,
-                    minLines: 3,
-                    maxLines: 6,
-                    decoration: InputDecoration(
-                      hintText: context.tr.common.notes,
-                    ),
-                    onChanged: (v) => setState(
-                      () => _category = _category.copyWith(notes: v),
+                  NamedField(
+                    label: context.tr.common.notes,
+                    child: TextFormField(
+                      initialValue: _category.notes,
+                      minLines: 3,
+                      maxLines: 6,
+                      decoration: InputDecoration(
+                        hint: NameHint(context.tr.common.notes),
+                      ),
+                      onChanged: (v) => setState(
+                        () => _category = _category.copyWith(notes: v),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 80),

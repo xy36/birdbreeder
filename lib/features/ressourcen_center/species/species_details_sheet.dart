@@ -13,6 +13,7 @@ import 'package:birdbreeder/services/species_lookup_service.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/image_lightbox.dart';
+import 'package:birdbreeder/shared/widgets/named_field.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
@@ -179,15 +180,19 @@ class _SpeciesDetailsSheetState extends State<SpeciesDetailsSheet> {
                               label: tr.resources.field.name,
                               required: true,
                             ),
-                            TextFormField(
-                              controller: _nameController,
-                              decoration: InputDecoration(
-                                hintText: tr.resources.field.name,
+                            NamedField(
+                              label: tr.resources.field.name,
+                              child: TextFormField(
+                                controller: _nameController,
+                                decoration: InputDecoration(
+                                  hint: NameHint(tr.resources.field.name),
+                                ),
+                                onChanged: _onNameChanged,
+                                validator: (v) =>
+                                    (v == null || v.trim().isEmpty)
+                                        ? tr.resources.field.required
+                                        : null,
                               ),
-                              onChanged: _onNameChanged,
-                              validator: (v) => (v == null || v.trim().isEmpty)
-                                  ? tr.resources.field.required
-                                  : null,
                             ),
                           ],
                         ),
@@ -212,14 +217,17 @@ class _SpeciesDetailsSheetState extends State<SpeciesDetailsSheet> {
                     ),
                   const SizedBox(height: 14),
                   FieldLabel(label: speciesTr.scientific_name),
-                  TextFormField(
-                    controller: _latNameController,
-                    style: const TextStyle(fontStyle: FontStyle.italic),
-                    decoration: InputDecoration(
-                      hintText: speciesTr.latin_hint_example,
-                    ),
-                    onChanged: (v) => setState(
-                      () => _species = _species.copyWith(latName: v),
+                  NamedField(
+                    label: speciesTr.scientific_name,
+                    child: TextFormField(
+                      controller: _latNameController,
+                      style: const TextStyle(fontStyle: FontStyle.italic),
+                      decoration: InputDecoration(
+                        hintText: speciesTr.latin_hint_example,
+                      ),
+                      onChanged: (v) => setState(
+                        () => _species = _species.copyWith(latName: v),
+                      ),
                     ),
                   ),
                   FieldHint(text: speciesTr.latin_hint),
@@ -306,13 +314,17 @@ class _SpeciesDetailsSheetState extends State<SpeciesDetailsSheet> {
                     icon: AppIcons.notes,
                     label: tr.common.notes,
                   ),
-                  TextFormField(
-                    initialValue: _species.notes,
-                    minLines: 3,
-                    maxLines: 6,
-                    decoration: InputDecoration(hintText: tr.common.notes),
-                    onChanged: (v) => setState(
-                      () => _species = _species.copyWith(notes: v),
+                  NamedField(
+                    label: tr.common.notes,
+                    child: TextFormField(
+                      initialValue: _species.notes,
+                      minLines: 3,
+                      maxLines: 6,
+                      decoration:
+                          InputDecoration(hint: NameHint(tr.common.notes)),
+                      onChanged: (v) => setState(
+                        () => _species = _species.copyWith(notes: v),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 80),

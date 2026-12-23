@@ -2,6 +2,7 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/widgets/bird_property_field.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/shared/utils/formatter/price_formatter.dart';
+import 'package:birdbreeder/shared/widgets/named_field.dart';
 
 class BirdPricePropertyField extends StatelessWidget {
   const BirdPricePropertyField({
@@ -46,22 +47,26 @@ class BirdPricePropertyField extends StatelessWidget {
       },
       apply: (b, text) => apply(b, priceFormatter.parse(text)),
       builder: (ctx, initialValue, onChanged) {
-        return FormBuilderTextField(
-          name: name,
-          onChanged: onChanged,
-          initialValue: initialValue,
-          minLines: minLines,
-          maxLines: maxLines,
-          onTapOutside: (event) {
-            FocusManager.instance.primaryFocus?.unfocus();
-          },
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          inputFormatters: [priceFormatter.inputFormatter],
-          decoration: InputDecoration(
-            hintText: hint ?? label,
-            contentPadding: const EdgeInsets.all(8),
-            suffixIcon: suffixIcon,
-            suffixText: suffixText,
+        return NamedField(
+          label: label,
+          child: FormBuilderTextField(
+            name: name,
+            onChanged: onChanged,
+            initialValue: initialValue,
+            minLines: minLines,
+            maxLines: maxLines,
+            onTapOutside: (event) {
+              FocusManager.instance.primaryFocus?.unfocus();
+            },
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [priceFormatter.inputFormatter],
+            decoration: InputDecoration(
+              hint: hint == null ? NameHint(label) : null,
+              hintText: hint,
+              contentPadding: const EdgeInsets.all(8),
+              suffixIcon: suffixIcon,
+              suffixText: suffixText,
+            ),
           ),
         );
       },

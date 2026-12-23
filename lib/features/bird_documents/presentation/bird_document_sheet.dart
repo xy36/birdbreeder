@@ -8,6 +8,7 @@ import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/pdf_header/entity/pdf_header_profile.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_footer.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_header.dart';
+import 'package:birdbreeder/shared/widgets/named_field.dart';
 
 /// What the user picked in the document sheet.
 ///
@@ -198,12 +199,15 @@ class _BirdDocumentSheetState extends State<BirdDocumentSheet> {
             _SectionLabel(text: context.tr.export.file_name_label),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-              child: TextField(
-                controller: _fileName,
-                textInputAction: TextInputAction.done,
-                decoration: const InputDecoration(
-                  suffixText: '.pdf',
-                  isDense: true,
+              child: NamedField(
+                label: context.tr.export.file_name_label,
+                child: TextField(
+                  controller: _fileName,
+                  textInputAction: TextInputAction.done,
+                  decoration: const InputDecoration(
+                    suffixText: '.pdf',
+                    isDense: true,
+                  ),
                 ),
               ),
             ),

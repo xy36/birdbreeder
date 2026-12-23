@@ -75,6 +75,9 @@ class BirdDatePropertyField extends StatelessWidget {
                   field.value != null
                       ? context.getDateFormat().format(field.value!)
                       : hint ?? label,
+                  semanticsLabel: field.value != null
+                      ? '$label, ${context.getDateFormat().format(field.value!)}'
+                      : null,
                   style: field.value != null
                       ? context.bodyLarge
                       : context.bodyLarge?.copyWith(

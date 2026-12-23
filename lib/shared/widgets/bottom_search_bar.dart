@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/named_field.dart';
 import 'package:birdbreeder/shared/widgets/page_shortcuts.dart';
 import 'package:flutter/services.dart';
 
@@ -139,21 +140,24 @@ class _BottomSearchBarState extends State<BottomSearchBar> {
                     const SingleActivator(LogicalKeyboardKey.escape):
                         _focus.unfocus,
                   },
-                  child: TextField(
-                    controller: _controller,
-                    focusNode: _focus,
-                    onChanged: _onChanged,
-                    onTapOutside: (_) => FocusScope.of(context).unfocus(),
-                    textInputAction: TextInputAction.search,
-                    style: theme.textTheme.bodyLarge,
-                    decoration: InputDecoration(
-                      hintText: widget.hint ?? context.tr.common.search,
-                      border: InputBorder.none,
-                      enabledBorder: InputBorder.none,
-                      focusedBorder: InputBorder.none,
-                      filled: false,
-                      isDense: true,
-                      contentPadding: EdgeInsets.zero,
+                  child: NamedField(
+                    label: widget.hint ?? context.tr.common.search,
+                    child: TextField(
+                      controller: _controller,
+                      focusNode: _focus,
+                      onChanged: _onChanged,
+                      onTapOutside: (_) => FocusScope.of(context).unfocus(),
+                      textInputAction: TextInputAction.search,
+                      style: theme.textTheme.bodyLarge,
+                      decoration: InputDecoration(
+                        hint: NameHint(widget.hint ?? context.tr.common.search),
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        filled: false,
+                        isDense: true,
+                        contentPadding: EdgeInsets.zero,
+                      ),
                     ),
                   ),
                 ),

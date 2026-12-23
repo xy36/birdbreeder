@@ -10,6 +10,7 @@ import 'package:birdbreeder/models/pdf_header/entity/pdf_header_profile.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_footer.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_header.dart';
+import 'package:birdbreeder/shared/widgets/named_field.dart';
 
 /// What the user picked in the export sheet.
 ///
@@ -135,12 +136,15 @@ class _ExportSheetState<T> extends State<ExportSheet<T>> {
           _SectionLabel(text: tr.file_name_label),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-            child: TextField(
-              controller: _fileName,
-              textInputAction: TextInputAction.done,
-              decoration: InputDecoration(
-                suffixText: '.${_format.fileExtension}',
-                isDense: true,
+            child: NamedField(
+              label: tr.file_name_label,
+              child: TextField(
+                controller: _fileName,
+                textInputAction: TextInputAction.done,
+                decoration: InputDecoration(
+                  suffixText: '.${_format.fileExtension}',
+                  isDense: true,
+                ),
               ),
             ),
           ),

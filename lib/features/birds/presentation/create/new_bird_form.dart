@@ -14,6 +14,7 @@ import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/shared/widgets/icon_segment_picker.dart';
+import 'package:birdbreeder/shared/widgets/named_field.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
 import 'package:intl/intl.dart';
 
@@ -244,11 +245,14 @@ class _EggPickerState extends State<_EggPicker> {
           ],
         ),
         if (count >= _EggPicker.searchFrom)
-          TextField(
-            onChanged: (value) => setState(() => _query = value),
-            decoration: InputDecoration(
-              prefixIcon: const Icon(AppIcons.search),
-              hintText: tr.egg_search,
+          NamedField(
+            label: tr.egg_search,
+            child: TextField(
+              onChanged: (value) => setState(() => _query = value),
+              decoration: InputDecoration(
+                prefixIcon: const Icon(AppIcons.search),
+                hint: NameHint(tr.egg_search),
+              ),
             ),
           ),
         if (groups.isEmpty) _Hint(tr.no_match),

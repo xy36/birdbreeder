@@ -2,6 +2,7 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/widgets/bird_property_field.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/shared/widgets/bottom_dropdown_search.dart';
+import 'package:birdbreeder/shared/widgets/named_field.dart';
 
 class BirdDropdownPropertyField<T> extends StatelessWidget {
   const BirdDropdownPropertyField({
@@ -52,20 +53,23 @@ class BirdDropdownPropertyField<T> extends StatelessWidget {
       select: select,
       apply: apply,
       builder: (ctx, initialValue, onChanged) {
-        return BottomDropdownSearch<T>(
-          items: items,
-          selectedItem: selectedItem,
-          onChanged: onChanged,
-          itemAsString: itemAsString,
-          title: title,
-          searchHintText: searchHint ?? '',
-          showSearchBox: true,
-          filterFn: filterFn,
-          compareFn: compareFn,
-          onClear: onClear,
-          onAdd: onAdd,
-          hint: hint ?? label,
-          itemBuilder: itemBuilder,
+        return NamedField(
+          label: selectedItem == null ? null : label,
+          child: BottomDropdownSearch<T>(
+            items: items,
+            selectedItem: selectedItem,
+            onChanged: onChanged,
+            itemAsString: itemAsString,
+            title: title,
+            searchHintText: searchHint ?? '',
+            showSearchBox: true,
+            filterFn: filterFn,
+            compareFn: compareFn,
+            onClear: onClear,
+            onAdd: onAdd,
+            hint: hint ?? label,
+            itemBuilder: itemBuilder,
+          ),
         );
       },
     );

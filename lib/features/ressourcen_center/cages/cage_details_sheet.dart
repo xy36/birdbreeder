@@ -7,6 +7,7 @@ import 'package:birdbreeder/features/ressourcen_center/widgets/stepper2.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/named_field.dart';
 
 class CageDetailsSheet extends StatefulWidget {
   const CageDetailsSheet({super.key, this.initialCage});
@@ -60,16 +61,20 @@ class _CageDetailsSheetState extends State<CageDetailsSheet> {
                     first: true,
                   ),
                   FieldLabel(label: tr.resources.field.name, required: true),
-                  TextFormField(
-                    initialValue: _cage.name,
-                    decoration:
-                        InputDecoration(hintText: tr.resources.field.name),
-                    onChanged: (v) => setState(() {
-                      _cage = _cage.copyWith(name: v);
-                    }),
-                    validator: (v) => (v == null || v.trim().isEmpty)
-                        ? tr.resources.field.required
-                        : null,
+                  NamedField(
+                    label: tr.resources.field.name,
+                    child: TextFormField(
+                      initialValue: _cage.name,
+                      decoration: InputDecoration(
+                        hint: NameHint(tr.resources.field.name),
+                      ),
+                      onChanged: (v) => setState(() {
+                        _cage = _cage.copyWith(name: v);
+                      }),
+                      validator: (v) => (v == null || v.trim().isEmpty)
+                          ? tr.resources.field.required
+                          : null,
+                    ),
                   ),
                   const SizedBox(height: 14),
                   FieldLabel(label: cagesTr.field.type),
@@ -80,14 +85,17 @@ class _CageDetailsSheetState extends State<CageDetailsSheet> {
                   ),
                   const SizedBox(height: 14),
                   FieldLabel(label: cagesTr.field.location),
-                  TextFormField(
-                    initialValue: _cage.location,
-                    decoration: InputDecoration(
-                      hintText: cagesTr.field.location,
-                      prefixIcon: const Icon(AppIcons.locationOnOutlined),
-                    ),
-                    onChanged: (v) => setState(
-                      () => _cage = _cage.copyWith(location: v),
+                  NamedField(
+                    label: cagesTr.field.location,
+                    child: TextFormField(
+                      initialValue: _cage.location,
+                      decoration: InputDecoration(
+                        hint: NameHint(cagesTr.field.location),
+                        prefixIcon: const Icon(AppIcons.locationOnOutlined),
+                      ),
+                      onChanged: (v) => setState(
+                        () => _cage = _cage.copyWith(location: v),
+                      ),
                     ),
                   ),
                   EditSectionDivider(
@@ -111,13 +119,17 @@ class _CageDetailsSheetState extends State<CageDetailsSheet> {
                     icon: AppIcons.notes,
                     label: tr.common.notes,
                   ),
-                  TextFormField(
-                    initialValue: _cage.notes,
-                    minLines: 3,
-                    maxLines: 6,
-                    decoration: InputDecoration(hintText: tr.common.notes),
-                    onChanged: (v) => setState(
-                      () => _cage = _cage.copyWith(notes: v),
+                  NamedField(
+                    label: tr.common.notes,
+                    child: TextFormField(
+                      initialValue: _cage.notes,
+                      minLines: 3,
+                      maxLines: 6,
+                      decoration:
+                          InputDecoration(hint: NameHint(tr.common.notes)),
+                      onChanged: (v) => setState(
+                        () => _cage = _cage.copyWith(notes: v),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 80),

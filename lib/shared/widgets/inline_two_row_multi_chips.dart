@@ -1,6 +1,7 @@
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/features/birds/presentation/birds_overview/widgets/bird_filter_sheet/option.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/named_field.dart';
 
 /// Two-row multi-select chips with an inline searchable list.
 /// - Empty selection means "All".
@@ -176,14 +177,17 @@ class _InlineTwoRowMultiChipsState extends State<InlineTwoRowMultiChips> {
                 padding: const EdgeInsets.only(top: 12),
                 child: Column(
                   children: [
-                    TextField(
-                      decoration: InputDecoration(
-                        prefixIcon: const Icon(AppIcons.search),
-                        hintText: _searchHint,
-                        isDense: true,
-                        border: const OutlineInputBorder(),
+                    NamedField(
+                      label: _searchHint,
+                      child: TextField(
+                        decoration: InputDecoration(
+                          prefixIcon: const Icon(AppIcons.search),
+                          hint: NameHint(_searchHint),
+                          isDense: true,
+                          border: const OutlineInputBorder(),
+                        ),
+                        onChanged: (v) => setState(() => _q = v),
                       ),
-                      onChanged: (v) => setState(() => _q = v),
                     ),
                     const SizedBox(height: 8),
                     ConstrainedBox(

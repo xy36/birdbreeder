@@ -557,5 +557,9 @@ education levels, and learning styles.
   increase the system font size.
 * **Semantic Labels:** Use the `Semantics` widget to provide clear, descriptive
   labels for UI elements.
+* **Field names:** A text field without a `labelText` MUST be wrapped in
+  [NamedField](lib/shared/widgets/named_field.dart): screen readers announce a
+  placeholder only while the field is empty. Where the placeholder repeats the
+  name, use `hint: NameHint(name)` instead of `hintText`.
 * **Screen Reader Testing:** Regularly test your app with TalkBack (Android) and
   VoiceOver (iOS).

@@ -2,6 +2,7 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/models/finance/entity/finance_category.dart';
 import 'package:birdbreeder/models/finance/finance_category_kind.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/named_field.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 
 class CategoryFilterSheet extends StatefulWidget {
@@ -71,16 +72,19 @@ class _CategoryFilterSheetState extends State<CategoryFilterSheet> {
         if (showSearch)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-            child: TextField(
-              decoration: InputDecoration(
-                isDense: true,
-                hintText: tr.finances.view.filter_search_hint,
-                prefixIcon: const Icon(AppIcons.search, size: 18),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
+            child: NamedField(
+              label: tr.finances.view.filter_search_hint,
+              child: TextField(
+                decoration: InputDecoration(
+                  isDense: true,
+                  hint: NameHint(tr.finances.view.filter_search_hint),
+                  prefixIcon: const Icon(AppIcons.search, size: 18),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
+                onChanged: (v) => setState(() => _query = v),
               ),
-              onChanged: (v) => setState(() => _query = v),
             ),
           ),
         Flexible(
