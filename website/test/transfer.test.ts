@@ -132,6 +132,7 @@ describe('server call', () => {
     );
     expect(seen.headers?.get('x-forwarded-for')).toBe('203.0.113.7');
     expect(seen.headers?.get('apikey')).toBe('sb_publishable_test');
+    expect(seen.headers?.get('x-region')).toBe('eu-central-1');
   });
 
   it('maps not found, limit and errors', async () => {

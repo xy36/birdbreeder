@@ -31,7 +31,9 @@ Server side of Birdbreeder's optional account and sync (plan:
     owns; a Bestand linked later starts with it. Entitlements are named like
     the plans (`sync_s`, `sync_m`, `sync_l`), and the app logs in to
     RevenueCat with the Supabase user id. Sandbox purchases change plans
-    only where `REVENUECAT_APPLY_SANDBOX` is `true` (dev).
+    only where `REVENUECAT_APPLY_SANDBOX` is `true` (dev). RevenueCat can
+    send no region header, so enter the URL with the region:
+    `…/functions/v1/revenuecat-webhook?forceFunctionRegion=eu-central-1`.
 
 Scheduled jobs (`pg_cron`, package 4.7) are plain SQL functions, so the
 pgTAP tests run them with timestamps moved into the past: plans that ran

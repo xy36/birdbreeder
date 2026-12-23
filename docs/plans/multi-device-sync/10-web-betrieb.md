@@ -124,11 +124,11 @@ Header für `app.<domain>` (in `_headers` bei Cloudflare Pages):
 | Header | Wert (Richtung) |
 |---|---|
 | `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` |
-| `Content-Security-Policy` | `default-src 'self'`. Skripte: `'self' 'wasm-unsafe-eval'`. `connect-src`: Supabase-Projekt, RevenueCat, Sentry. `frame-src`: Paddle-Checkout. Keine fremden Schrift- oder Skriptquellen (B-81). |
+| `Content-Security-Policy` | `default-src 'self'`. Skripte: `'self' 'wasm-unsafe-eval'`. `connect-src`: Supabase-Projekt, RevenueCat, Sentry. Kein `frame-src`, der Checkout läuft auf einer eigenen Seite (B-105). Keine fremden Schrift- oder Skriptquellen (B-81). |
 | `X-Content-Type-Options` | `nosniff` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
 | `Permissions-Policy` | Kamera nur für eigene Herkunft, Rest aus |
-| `Cross-Origin-Opener-Policy` / `-Embedder-Policy` | nur falls für OPFS nötig und mit Login/Checkout verträglich (K4) |
+| `Cross-Origin-Opener-Policy` / `-Embedder-Policy` | `same-origin` / `require-corp`; Login und Checkout per Weiterleitung vertragen sich damit (K4, B-105) |
 
 - Die Sitzung liegt im `localStorage` (Standard bei `supabase_flutter` im Web).
   Deshalb ist die strenge CSP wichtig, sie ist der Schutz gegen eingeschleuste

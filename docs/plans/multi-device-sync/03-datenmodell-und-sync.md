@@ -242,7 +242,7 @@ einem Gerät.
 | K1 Konvergenz | Erfüllt: 5.000 Läufe mit je 200 Schritten, drei Geräte gegen die lokale Supabase, alle im selben Stand, pro Feld gewinnt die neueste Änderung (29 min). Der Treiber fand eine Lücke: Bilder an einem Vogel, der gleichzeitig in den Papierkorb ging, blieben sichtbar; die Engine räumt sie jetzt nach dem Holen auf (B-16a). Läuft nachts weiter. |
 | K2 Migration | Erfüllt: Die Datenbank aus dem v1.18-Backup (Schema 8) wird auf Schema 10 gehoben, vollständig hochgeladen und kommt auf einem leeren Gerät Feld für Feld gleich an. |
 | K3 Reaktivität | Erfüllt: Ein Pull schreibt mit `updates: {table}`, Drift-`watch` meldet die neuen Zeilen. |
-| K4 Web | Offen, Paket 0.4. |
+| K4 Web | Die Header sind geklärt (Paket 0.4, Versuch in Chromium): Login per Weiterleitung funktioniert, die Seite bleibt isoliert, Daten und Sitzungsschlüssel bleiben erhalten. Popup und eingebetteter Checkout gehen nicht, deshalb Checkout auf einer eigenen Seite (B-105). Offen: ein echter Login mit Google/Apple und ein echter Testkauf. |
 | K5 Leistung | 1.000 Vögel und 3.000 Bilddatensätze (4.000 Zeilen): Upload 3–5 s, Download etwa 1 s. Die Bilddateien selbst (3.000 Originale à 300 KB und Vorschauen à 20 KB, etwa 1 GB) gegen die lokale Supabase: erster Upload 32 s, Vorschauen auf einem neuen Gerät 6 s, mit sechs Dateien gleichzeitig (nacheinander waren es 148 s und 24 s). Über eine echte Leitung bestimmt die Upload-Bandbreite die Zeit: bei 10 Mbit/s etwa 15 Minuten für 1 GB, im Hintergrund und nach Abbruch fortsetzbar. Akku offen. |
 
 Festgestellt beim Bau: Ohne den Vergleich der lokalen Zeitstempel beim Pull

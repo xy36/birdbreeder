@@ -56,6 +56,9 @@ export async function askServer<T>(
       headers: {
         apikey: env.SUPABASE_PUBLISHABLE_KEY,
         'x-forwarded-for': visitor,
+        // The data stays in Frankfurt (B-14); without this, Supabase picks a
+        // region near the Cloudflare server that asks.
+        'x-region': 'eu-central-1',
       },
     });
     if (response.status === 404) return { kind: 'gone' };

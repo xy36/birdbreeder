@@ -1,7 +1,7 @@
 -- Package 4.7: the scheduled jobs, run with timestamps moved into the past.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(20);
+select plan(22);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'a@test.local');
@@ -101,6 +101,15 @@ select is(public.clear_rate_limits(), 1, 'old rate-limit windows go');
 
 select is(public.call_storage_cleanup(), false,
   'without vault secrets the cleanup call does nothing');
+
+select vault.create_secret('http://region.test.local', 'project_url');
+select vault.create_secret('test', 'service_role_key');
+select is(public.call_storage_cleanup(), true,
+  'with vault secrets the cleanup is called');
+select is(
+  (select headers ->> 'x-region' from net.http_request_queue
+   where url = 'http://region.test.local/functions/v1/storage-cleanup'),
+  'eu-central-1', 'the cleanup runs in Frankfurt');
 
 select is(
   (select count(*)::int from cron.job where jobname in (
