@@ -266,10 +266,14 @@ Käufe wiederherstellen) folgt mit den RevenueCat-Zugängen (vorgeschlagen).
 - **Übergabe annehmen:** Läuft über RPC und den Import in der App.
 - **Kontingent:** Läuft über Trigger.
 
-**Region:** Die App ruft Funktionen mit `region: eu-…` auf (Region aus der
-aktuellen Supabase-Liste, passend zur Datenbank). Für den RevenueCat-Webhook
-wird in Phase 0 geprüft, ob sich ein Region-Header setzen lässt. Sonst läuft
-er in der nächstgelegenen Region. Er speichert dort nichts.
+**Region:** Alle Aufrufer legen Frankfurt (`eu-central-1`) fest. Ohne Vorgabe
+wählt Supabase eine Region in der Nähe des Aufrufers; auf `dev` lief ein
+Aufruf aus den USA in `us-east-1` (gemessen am 23.12.2026 an der Antwort
+`x-sb-edge-region`). App, Webseite und `pg_net` senden den Header `x-region`.
+RevenueCat kann bei Webhooks nur den `Authorization`-Header setzen, dort steht
+die Region in der Adresse: `?forceFunctionRegion=eu-central-1`, ebenfalls
+gemessen. Fällt die Region aus, leitet Supabase nicht um; dann steht aber
+auch die Datenbank.
 
 ## Zugriffsregeln (RLS)
 

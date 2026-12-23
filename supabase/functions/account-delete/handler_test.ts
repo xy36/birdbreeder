@@ -77,6 +77,11 @@ Deno.test("answers the CORS preflight", async () => {
     response.headers.get("access-control-allow-methods"),
     "POST, OPTIONS",
   );
+  // The app names the region; a browser asks for leave first.
+  assertEquals(
+    response.headers.get("access-control-allow-headers")?.includes("x-region"),
+    true,
+  );
 });
 
 Deno.test("stops at the rate limit before deleting anything", async () => {

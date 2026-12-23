@@ -145,10 +145,17 @@ Web und Tablet; auf dem Smartphone nur, wo es sinnvoll ist.
   --wasm`) und automatischem Rückfall auf den JavaScript-Build.
 - **Lokale Datenbank:** SQLite als WebAssembly mit OPFS-Speicher (Drift-Web). Die Datenbank ist nur ein Cache des Server-Bestands.
 - **Cross-Origin-Header:** Die schnellste OPFS-Variante braucht
-  `Cross-Origin-Opener-Policy`/`-Embedder-Policy`. Diese Header können
-  OAuth-Popups und den Paddle-Checkout stören. Das wird im Prototyp geklärt
-  (Phase 0, G1-Kriterium K4). Notfalls: Login per Weiterleitung statt Popup und Checkout auf einer
-  eigenen Seite ohne diese Header.
+  `Cross-Origin-Opener-Policy`/`-Embedder-Policy`. Befund aus Paket 0.4
+  (Versuch in Chromium, 23.12.2026):
+
+  | Weg | Ergebnis |
+  |---|---|
+  | Login per Weiterleitung | geht; Datenbank und `localStorage` bleiben erhalten |
+  | Login per Popup | geht nicht, die Verbindung zum Popup ist gekappt |
+  | Checkout eingebettet (iframe) | geht nicht, der Browser blockiert ihn |
+  | Checkout auf einer Seite ohne diese Header | geht |
+
+  Deshalb Login und Checkout per Weiterleitung (B-105).
 - **URLs:** auto_route mit Pfad-URLs (ohne `#`), damit Links wie
   `/transfer/<code>` und `/birds/<id>` funktionieren. Cloudflare leitet
   unbekannte Pfade auf `index.html` um.

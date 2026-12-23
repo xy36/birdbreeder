@@ -4,6 +4,11 @@ import 'dart:developer' as developer;
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+/// Where the server functions run: Frankfurt, like the database (B-14).
+///
+/// Without it Supabase picks a region near the caller.
+const _functionRegion = 'eu-central-1';
+
 /// [AccountService] backed by Supabase Auth and the `account-delete` function.
 class SupabaseAccountService implements AccountService {
   /// Creates the service on top of the given Supabase client.
@@ -137,7 +142,10 @@ class SupabaseAccountService implements AccountService {
         if (_auth.currentSession == null) {
           throw const AccountException(AccountError.notSignedIn);
         }
-        await _client.functions.invoke('account-delete');
+        await _client.functions.invoke(
+          'account-delete',
+          region: _functionRegion,
+        );
         // The server already removed the user, so only the local session is
         // left to clear.
         await _endSession();
