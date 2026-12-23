@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:developer' as developer;
 
 import 'package:birdbreeder/services/account/account_service.dart';
+import 'package:birdbreeder/services/platform/app_platform.dart';
 import 'package:bloc/bloc.dart';
 import 'package:bloc_presentation/bloc_presentation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -15,6 +16,9 @@ abstract class OnlineAccountState with _$OnlineAccountState {
   const factory OnlineAccountState({
     AccountUser? user,
     @Default(false) bool busy,
+
+    /// Whether the page offers to sign in with Google.
+    @Default(false) bool googleAvailable,
 
     /// The address that waits for its confirmation link to be opened.
     String? unconfirmedEmail,
@@ -76,9 +80,7 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
         _finalSync = finalSync,
         _restart = restart,
         super(OnlineAccountState(user: _service.current)) {
-    _subscription = _service.changes.listen(
-      (user) => emit(state.copyWith(user: user)),
-    );
+    _subscription = _service.changes.listen(_onAccount);
   }
 
   final AccountService _service;
@@ -86,6 +88,41 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
   final FinalSync? _finalSync;
   final Future<void> Function()? _restart;
   late final StreamSubscription<AccountUser?> _subscription;
+
+  /// Google's page is open; the account arrives through the service.
+  bool _awaitsGoogle = false;
+
+  void _onAccount(AccountUser? user) {
+    emit(state.copyWith(user: user));
+    if (user == null || !_awaitsGoogle) return;
+    _awaitsGoogle = false;
+    emitPresentation(const OnlineAccountEvent.signedIn());
+  }
+
+  /// Finds out whether the page can offer to sign in with Google.
+  ///
+  /// Not on iOS: there Apple also asks for "Sign in with Apple", which
+  /// comes with the developer account. Without an answer from the server
+  /// the page shows only email and password.
+  Future<void> loadProviders() async {
+    if (AppPlatform.isIOS) return;
+    try {
+      final available = await _service.googleAvailable();
+      emit(state.copyWith(googleAvailable: available));
+    } on AccountException catch (error) {
+      developer.log(
+        'No answer on the ways to sign in',
+        name: 'birdbreeder.account',
+        error: error,
+      );
+    }
+  }
+
+  /// Opens Google's sign-in page.
+  Future<void> signInWithGoogle() => _run(() async {
+        _awaitsGoogle = true;
+        await _service.signInWithGoogle();
+      });
 
   /// Creates an account for [email], with mails in [language].
   Future<void> register(

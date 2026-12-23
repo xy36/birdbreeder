@@ -70,6 +70,91 @@ test('syncs to a second device and leaves nothing after signing out',
     expect(problems).toEqual([]);
   });
 
+// Google itself stays out of the test: a page in its place sends the browser
+// back like the server does, with a code or with an error.
+test('signs in with Google and comes back', async ({ page }) => {
+  const problems = watch(page);
+  const session = await newSession();
+  const google = await offerGoogle(page, () => 'code=from-google');
+  let exchange;
+  await page.route('**/auth/v1/token?grant_type=pkce', async (route) => {
+    if (route.request().method() === 'OPTIONS') return route.continue();
+    exchange = route.request().postDataJSON();
+    return route.fulfill({ json: session, headers: anyOrigin });
+  });
+
+  await open(page);
+  await button(page, gate.sign_in).click();
+  await button(page, online.continue_with_google).click();
+  await page.waitForURL((url) => google.returned && url.pathname === '/');
+  await showSemantics(page);
+  await expect(button(page, texts.onboarding.save)).toBeVisible();
+
+  expect(google.provider).toBe('google');
+  expect(exchange.auth_code).toBe('from-google');
+  expect(exchange.code_verifier).toBeTruthy();
+  // The code is spent and must not stay in the address.
+  expect(page.url()).not.toContain('code=');
+  expect(problems).toEqual([]);
+});
+
+test('stays signed out when Google is cancelled', async ({ page }) => {
+  const problems = watch(page);
+  const google = await offerGoogle(page,
+    () => 'error=access_denied&error_description=cancelled');
+
+  await open(page);
+  await button(page, gate.sign_in).click();
+  await button(page, online.continue_with_google).click();
+  await page.waitForURL((url) => google.returned && url.pathname === '/');
+  await showSemantics(page);
+  await expect(button(page, gate.sign_in)).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+const anyOrigin = { 'access-control-allow-origin': '*' };
+
+/** Switches Google on and answers its page with `answer`. */
+async function offerGoogle(page, answer) {
+  const seen = { returned: false };
+  await page.route('**/auth/v1/settings', (route) =>
+    route.request().method() === 'OPTIONS'
+      ? route.continue()
+      : route.fulfill({
+        json: { external: { email: true, google: true } },
+        headers: anyOrigin,
+      }));
+  await page.route('**/auth/v1/authorize?**', (route) => {
+    const query = new URL(route.request().url()).searchParams;
+    seen.provider = query.get('provider');
+    seen.returned = true;
+    return route.fulfill({
+      contentType: 'text/html',
+      body: `<script>location.replace(${JSON.stringify(
+        `${query.get('redirect_to')}?${answer()}`)})</script>`,
+    });
+  });
+  return seen;
+}
+
+/** The session of a new account, as the server hands it out. */
+async function newSession() {
+  const response = await fetch(`${process.env.SUPABASE_URL}/auth/v1/signup`, {
+    method: 'POST',
+    headers: {
+      apikey: process.env.SUPABASE_PUBLISHABLE_KEY,
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify({
+      email: `smoke-${randomUUID()}@example.com`,
+      password,
+    }),
+  });
+  const session = await response.json();
+  expect(session.access_token).toBeTruthy();
+  return session;
+}
+
 async function signIn(page, email) {
   await open(page);
   await button(page, gate.sign_in).click();

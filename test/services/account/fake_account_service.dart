@@ -69,6 +69,18 @@ class FakeAccountService implements AccountService {
     return _current = _user(email);
   }
 
+  /// Whether the server offers Google.
+  bool google = false;
+
+  @override
+  Future<bool> googleAvailable() async {
+    await _call('googleAvailable');
+    return google;
+  }
+
+  @override
+  Future<void> signInWithGoogle() => _call('signInWithGoogle');
+
   @override
   Future<void> signOut() async {
     await _call('signOut');

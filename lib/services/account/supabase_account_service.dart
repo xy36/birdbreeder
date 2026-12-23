@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:developer' as developer;
 
 import 'package:birdbreeder/services/account/account_service.dart';
+import 'package:birdbreeder/services/account/sign_in_redirect.dart';
+import 'package:birdbreeder/services/platform/app_platform.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Where the server functions run: Frankfurt, like the database (B-14).
@@ -15,13 +17,17 @@ class SupabaseAccountService implements AccountService {
   ///
   /// [recoveryClient] creates a second Auth client that shares nothing with
   /// the app's session; without it, [resetPassword] is not available.
+  /// [providers] asks the server which ways to sign in are switched on.
   SupabaseAccountService(
     this._client, {
     GoTrueClient Function()? recoveryClient,
-  }) : _recoveryClient = recoveryClient;
+    Future<Set<String>> Function()? providers,
+  })  : _recoveryClient = recoveryClient,
+        _providers = providers;
 
   final SupabaseClient _client;
   final GoTrueClient Function()? _recoveryClient;
+  final Future<Set<String>> Function()? _providers;
 
   /// Signed in with a code whose password the server did not take yet. The
   /// code works only once, so the next attempt goes on from here.
@@ -34,6 +40,9 @@ class SupabaseAccountService implements AccountService {
 
   @override
   Stream<AccountUser?> get changes => _auth.onAuthStateChange
+      // For example a sign-in with Google that was cancelled there; the
+      // account stays as it was.
+      .handleError(_logStreamError)
       .map((change) => _toAccount(change.session?.user))
       .distinct();
 
@@ -70,6 +79,35 @@ class SupabaseAccountService implements AccountService {
         }
         return account;
       });
+
+  @override
+  Future<bool> googleAvailable() => _guard(
+        () async => (await _providers?.call() ?? const {}).contains('google'),
+      );
+
+  @override
+  Future<void> signInWithGoogle() => _guard(() async {
+        final opened = await _auth.signInWithOAuth(
+          OAuthProvider.google,
+          redirectTo: AppPlatform.isWeb
+              ? webSignInReturn(Uri.base).toString()
+              : appSignInReturn,
+          // Without this Google silently takes the last account used.
+          queryParams: {'prompt': 'select_account'},
+        );
+        if (!opened) {
+          throw const AccountException(AccountError.unknown, 'no browser');
+        }
+      });
+
+  static void _logStreamError(Object error, StackTrace stackTrace) =>
+      developer.log(
+        'Auth state error',
+        name: 'birdbreeder.account',
+        level: 900,
+        error: error,
+        stackTrace: stackTrace,
+      );
 
   @override
   Future<void> signOut() => _guard(_endSession);

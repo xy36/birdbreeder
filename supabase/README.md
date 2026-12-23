@@ -101,6 +101,22 @@ select vault.create_secret('https://<ref>.supabase.co', 'project_url');
 select vault.create_secret('<service role key>', 'service_role_key');
 ```
 
+## Sign in with Google
+
+The app offers Google on the web and on Android once the project has it
+switched on (B-106). Once per project:
+
+1. Google Cloud Console → *Google Auth Platform*: set up the consent screen
+   (external) and publish it.
+2. *Clients → Create client → Web application*, with the redirect address
+   `https://<ref>.supabase.co/auth/v1/callback`. Android needs no client of
+   its own.
+3. Supabase → *Authentication → Sign In / Providers → Google*: switch it on
+   and enter the client id and secret. The secret goes nowhere else.
+4. Supabase → *Authentication → URL Configuration → Redirect URLs*: add
+   `https://<web app>/**` and `birdbreeder://login`. Any other address falls
+   back to the site URL.
+
 ## Account mails
 
 `supabase/templates/auth_mails.json` holds the texts of the mails Supabase

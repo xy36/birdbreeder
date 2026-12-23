@@ -72,6 +72,33 @@ void main() {
     });
   });
 
+  group('Google on the sign-in page', () {
+    testWidgets('is hidden until the server offers it', (tester) async {
+      s1.registerSingleton<AccountService>(service);
+      await tester.pumpWidget(
+        TranslationProvider(
+          child: MaterialApp(home: OnlineSignInPage(onSignedIn: () {})),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(online.continue_with_google), findsNothing);
+    });
+
+    testWidgets('opens its page', (tester) async {
+      service.google = true;
+      s1.registerSingleton<AccountService>(service);
+      await tester.pumpWidget(
+        TranslationProvider(
+          child: MaterialApp(home: OnlineSignInPage(onSignedIn: () {})),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(online.continue_with_google));
+      await tester.pump();
+      expect(service.calls, contains('signInWithGoogle'));
+    });
+  });
+
   group('online account card', () {
     testWidgets('a signed-in account shows its address and actions',
         (tester) async {

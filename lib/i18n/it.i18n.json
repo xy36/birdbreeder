@@ -216,6 +216,8 @@
             "passwords_differ": "Le password non coincidono",
             "email_invalid": "Inserisci un indirizzo e-mail valido",
             "forgot_password": "Password dimenticata?",
+            "continue_with_google": "Continua con Google",
+            "or_with_email": "o con l'e-mail",
             "submit_sign_in": "Accedi",
             "submit_register": "Crea account",
             "register_hint": "L'account è gratuito. I tuoi dati si sincronizzano automaticamente.",

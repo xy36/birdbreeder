@@ -2672,6 +2672,10 @@ class _TranslationsAccountOnlineIt extends TranslationsAccountOnlineDe {
   @override
   String get forgot_password => 'Password dimenticata?';
   @override
+  String get continue_with_google => 'Continua con Google';
+  @override
+  String get or_with_email => 'o con l\'e-mail';
+  @override
   String get submit_sign_in => 'Accedi';
   @override
   String get submit_register => 'Crea account';

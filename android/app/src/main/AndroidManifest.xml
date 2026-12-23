@@ -40,6 +40,13 @@
         <category android:name="android.intent.category.BROWSABLE" />
         <data android:scheme="birdbreeder" android:host="t" />
       </intent-filter>
+      <!-- Back from the browser after signing in with Google (B-105). -->
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="birdbreeder" android:host="login" />
+      </intent-filter>
     </activity>
     <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

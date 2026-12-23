@@ -216,6 +216,8 @@
             "passwords_differ": "De wachtwoorden komen niet overeen",
             "email_invalid": "Voer een geldig e-mailadres in",
             "forgot_password": "Wachtwoord vergeten?",
+            "continue_with_google": "Doorgaan met Google",
+            "or_with_email": "of met e-mail",
             "submit_sign_in": "Inloggen",
             "submit_register": "Account aanmaken",
             "register_hint": "Het account is gratis. Je gegevens worden automatisch gesynchroniseerd.",

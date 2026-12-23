@@ -17,6 +17,9 @@ mixin _$OnlineAccountState {
   AccountUser? get user;
   bool get busy;
 
+  /// Whether the page offers to sign in with Google.
+  bool get googleAvailable;
+
   /// The address that waits for its confirmation link to be opened.
   String? get unconfirmedEmail;
 
@@ -35,16 +38,19 @@ mixin _$OnlineAccountState {
             other is OnlineAccountState &&
             (identical(other.user, user) || other.user == user) &&
             (identical(other.busy, busy) || other.busy == busy) &&
+            (identical(other.googleAvailable, googleAvailable) ||
+                other.googleAvailable == googleAvailable) &&
             (identical(other.unconfirmedEmail, unconfirmedEmail) ||
                 other.unconfirmedEmail == unconfirmedEmail));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, user, busy, unconfirmedEmail);
+  int get hashCode =>
+      Object.hash(runtimeType, user, busy, googleAvailable, unconfirmedEmail);
 
   @override
   String toString() {
-    return 'OnlineAccountState(user: $user, busy: $busy, unconfirmedEmail: $unconfirmedEmail)';
+    return 'OnlineAccountState(user: $user, busy: $busy, googleAvailable: $googleAvailable, unconfirmedEmail: $unconfirmedEmail)';
   }
 }
 
@@ -54,7 +60,11 @@ abstract mixin class $OnlineAccountStateCopyWith<$Res> {
           OnlineAccountState value, $Res Function(OnlineAccountState) _then) =
       _$OnlineAccountStateCopyWithImpl;
   @useResult
-  $Res call({AccountUser? user, bool busy, String? unconfirmedEmail});
+  $Res call(
+      {AccountUser? user,
+      bool busy,
+      bool googleAvailable,
+      String? unconfirmedEmail});
 
   $AccountUserCopyWith<$Res>? get user;
 }
@@ -74,6 +84,7 @@ class _$OnlineAccountStateCopyWithImpl<$Res>
   $Res call({
     Object? user = freezed,
     Object? busy = null,
+    Object? googleAvailable = null,
     Object? unconfirmedEmail = freezed,
   }) {
     return _then(_self.copyWith(
@@ -84,6 +95,10 @@ class _$OnlineAccountStateCopyWithImpl<$Res>
       busy: null == busy
           ? _self.busy
           : busy // ignore: cast_nullable_to_non_nullable
+              as bool,
+      googleAvailable: null == googleAvailable
+          ? _self.googleAvailable
+          : googleAvailable // ignore: cast_nullable_to_non_nullable
               as bool,
       unconfirmedEmail: freezed == unconfirmedEmail
           ? _self.unconfirmedEmail
@@ -200,14 +215,16 @@ extension OnlineAccountStatePatterns on OnlineAccountState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(AccountUser? user, bool busy, String? unconfirmedEmail)?
+    TResult Function(AccountUser? user, bool busy, bool googleAvailable,
+            String? unconfirmedEmail)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _OnlineAccountState() when $default != null:
-        return $default(_that.user, _that.busy, _that.unconfirmedEmail);
+        return $default(_that.user, _that.busy, _that.googleAvailable,
+            _that.unconfirmedEmail);
       case _:
         return orElse();
     }
@@ -228,13 +245,15 @@ extension OnlineAccountStatePatterns on OnlineAccountState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(AccountUser? user, bool busy, String? unconfirmedEmail)
+    TResult Function(AccountUser? user, bool busy, bool googleAvailable,
+            String? unconfirmedEmail)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _OnlineAccountState():
-        return $default(_that.user, _that.busy, _that.unconfirmedEmail);
+        return $default(_that.user, _that.busy, _that.googleAvailable,
+            _that.unconfirmedEmail);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -254,13 +273,15 @@ extension OnlineAccountStatePatterns on OnlineAccountState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(AccountUser? user, bool busy, String? unconfirmedEmail)?
+    TResult? Function(AccountUser? user, bool busy, bool googleAvailable,
+            String? unconfirmedEmail)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _OnlineAccountState() when $default != null:
-        return $default(_that.user, _that.busy, _that.unconfirmedEmail);
+        return $default(_that.user, _that.busy, _that.googleAvailable,
+            _that.unconfirmedEmail);
       case _:
         return null;
     }
@@ -271,13 +292,21 @@ extension OnlineAccountStatePatterns on OnlineAccountState {
 
 class _OnlineAccountState implements OnlineAccountState {
   const _OnlineAccountState(
-      {this.user, this.busy = false, this.unconfirmedEmail});
+      {this.user,
+      this.busy = false,
+      this.googleAvailable = false,
+      this.unconfirmedEmail});
 
   @override
   final AccountUser? user;
   @override
   @JsonKey()
   final bool busy;
+
+  /// Whether the page offers to sign in with Google.
+  @override
+  @JsonKey()
+  final bool googleAvailable;
 
   /// The address that waits for its confirmation link to be opened.
   @override
@@ -298,16 +327,19 @@ class _OnlineAccountState implements OnlineAccountState {
             other is _OnlineAccountState &&
             (identical(other.user, user) || other.user == user) &&
             (identical(other.busy, busy) || other.busy == busy) &&
+            (identical(other.googleAvailable, googleAvailable) ||
+                other.googleAvailable == googleAvailable) &&
             (identical(other.unconfirmedEmail, unconfirmedEmail) ||
                 other.unconfirmedEmail == unconfirmedEmail));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, user, busy, unconfirmedEmail);
+  int get hashCode =>
+      Object.hash(runtimeType, user, busy, googleAvailable, unconfirmedEmail);
 
   @override
   String toString() {
-    return 'OnlineAccountState(user: $user, busy: $busy, unconfirmedEmail: $unconfirmedEmail)';
+    return 'OnlineAccountState(user: $user, busy: $busy, googleAvailable: $googleAvailable, unconfirmedEmail: $unconfirmedEmail)';
   }
 }
 
@@ -319,7 +351,11 @@ abstract mixin class _$OnlineAccountStateCopyWith<$Res>
       __$OnlineAccountStateCopyWithImpl;
   @override
   @useResult
-  $Res call({AccountUser? user, bool busy, String? unconfirmedEmail});
+  $Res call(
+      {AccountUser? user,
+      bool busy,
+      bool googleAvailable,
+      String? unconfirmedEmail});
 
   @override
   $AccountUserCopyWith<$Res>? get user;
@@ -340,6 +376,7 @@ class __$OnlineAccountStateCopyWithImpl<$Res>
   $Res call({
     Object? user = freezed,
     Object? busy = null,
+    Object? googleAvailable = null,
     Object? unconfirmedEmail = freezed,
   }) {
     return _then(_OnlineAccountState(
@@ -350,6 +387,10 @@ class __$OnlineAccountStateCopyWithImpl<$Res>
       busy: null == busy
           ? _self.busy
           : busy // ignore: cast_nullable_to_non_nullable
+              as bool,
+      googleAvailable: null == googleAvailable
+          ? _self.googleAvailable
+          : googleAvailable // ignore: cast_nullable_to_non_nullable
               as bool,
       unconfirmedEmail: freezed == unconfirmedEmail
           ? _self.unconfirmedEmail

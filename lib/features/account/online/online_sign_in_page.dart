@@ -34,7 +34,8 @@ class OnlineSignInPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-        create: (_) => OnlineAccountCubit(s1<AccountService>()),
+        create: (_) =>
+            OnlineAccountCubit(s1<AccountService>())..loadProviders(),
         child: Builder(
           builder: (context) => OnlineAccountListener(
             onSignedIn: onSignedIn ?? () => context.router.maybePop(),
@@ -162,6 +163,7 @@ class _AccountFormState extends State<_AccountForm> {
             child: ListView(
               padding: const EdgeInsets.all(24),
               children: [
+                const _GoogleSignIn(),
                 TextFormField(
                   controller: _email,
                   decoration: InputDecoration(labelText: tr.email),
@@ -236,6 +238,49 @@ class _AccountFormState extends State<_AccountForm> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Signs in or registers with Google, where the server offers it.
+class _GoogleSignIn extends StatelessWidget {
+  const _GoogleSignIn();
+
+  @override
+  Widget build(BuildContext context) {
+    final state = context.watch<OnlineAccountCubit>().state;
+    if (!state.googleAvailable) return const SizedBox.shrink();
+    final tr = context.tr.account.online;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        OutlinedButton.icon(
+          onPressed: state.busy
+              ? null
+              : context.read<OnlineAccountCubit>().signInWithGoogle,
+          icon: Image.asset(
+            'assets/branding/google_g.png',
+            width: 20,
+            height: 20,
+            excludeFromSemantics: true,
+          ),
+          label: Text(tr.continue_with_google),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          child: Row(
+            spacing: 12,
+            children: [
+              const Expanded(child: Divider()),
+              Text(
+                tr.or_with_email,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const Expanded(child: Divider()),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

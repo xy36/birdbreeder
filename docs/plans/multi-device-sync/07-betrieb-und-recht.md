@@ -40,6 +40,7 @@ mehrsprachig, mindestens DE/EN.
   | Sentry | Fehlerberichte | EU-Region |
   | Cloudflare | Hosting Webseite/Web-App | weltweit (DPF/SCC) |
   | SMTP-Anbieter | Auth-Mails | EU |
+  | Google (Anmeldung, freiwillig) | Anmelden mit Google-Konto | EU/USA (DPF) |
   | Google (FCM, Phase 6) | Push | USA (DPF/SCC) |
 
 - **Verzeichnis der Verarbeitungstätigkeiten** und technische und
