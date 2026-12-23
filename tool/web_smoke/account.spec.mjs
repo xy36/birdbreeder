@@ -75,13 +75,7 @@ test('syncs to a second device and leaves nothing after signing out',
 test('signs in with Google and comes back', async ({ page }) => {
   const problems = watch(page);
   const session = await newSession();
-  const google = await offerGoogle(page, () => 'code=from-google');
-  let exchange;
-  await page.route('**/auth/v1/token?grant_type=pkce', async (route) => {
-    if (route.request().method() === 'OPTIONS') return route.continue();
-    exchange = route.request().postDataJSON();
-    return route.fulfill({ json: session, headers: anyOrigin });
-  });
+  const google = await offerGoogle(page, 'code=from-google', session);
 
   await open(page);
   await button(page, gate.sign_in).click();
@@ -91,6 +85,7 @@ test('signs in with Google and comes back', async ({ page }) => {
   await expect(button(page, texts.onboarding.save)).toBeVisible();
 
   expect(google.provider).toBe('google');
+  const exchange = await page.evaluate(() => window.googleExchange);
   expect(exchange.auth_code).toBe('from-google');
   expect(exchange.code_verifier).toBeTruthy();
   // The code is spent and must not stay in the address.
@@ -101,7 +96,7 @@ test('signs in with Google and comes back', async ({ page }) => {
 test('stays signed out when Google is cancelled', async ({ page }) => {
   const problems = watch(page);
   const google = await offerGoogle(page,
-    () => 'error=access_denied&error_description=cancelled');
+    'error=access_denied&error_description=cancelled');
 
   await open(page);
   await button(page, gate.sign_in).click();
@@ -112,18 +107,35 @@ test('stays signed out when Google is cancelled', async ({ page }) => {
   expect(problems).toEqual([]);
 });
 
-const anyOrigin = { 'access-control-allow-origin': '*' };
-
-/** Switches Google on and answers its page with `answer`. */
-async function offerGoogle(page, answer) {
+/**
+ * Switches Google on, answers its page with `answer`, and hands out `session`
+ * for the code.
+ *
+ * Changes the answers inside the page: the request for the settings still
+ * goes to the server, so a browser that blocks it fails the test, and
+ * intercepting requests to another origin differs between the browsers.
+ */
+async function offerGoogle(page, answer, session = null) {
   const seen = { returned: false };
-  await page.route('**/auth/v1/settings', (route) =>
-    route.request().method() === 'OPTIONS'
-      ? route.continue()
-      : route.fulfill({
-        json: { external: { email: true, google: true } },
-        headers: anyOrigin,
-      }));
+  await page.addInitScript((session) => {
+    const send = window.fetch;
+    window.fetch = async (resource, options) => {
+      const url = String(resource.url ?? resource);
+      if (url.includes('/auth/v1/token?grant_type=pkce')) {
+        window.googleExchange =
+          await new Response(options.body).json();
+        return Response.json(session);
+      }
+      const response = await send.call(window, resource, options);
+      if (!url.endsWith('/auth/v1/settings')) return response;
+      const settings = await response.json();
+      settings.external.google = true;
+      return Response.json(settings);
+    };
+  }, session);
+  page.on('requestfailed', (request) => {
+    console.log(`failed: ${request.url()} ${request.failure()?.errorText}`);
+  });
   await page.route('**/auth/v1/authorize?**', (route) => {
     const query = new URL(route.request().url()).searchParams;
     seen.provider = query.get('provider');
@@ -131,7 +143,7 @@ async function offerGoogle(page, answer) {
     return route.fulfill({
       contentType: 'text/html',
       body: `<script>location.replace(${JSON.stringify(
-        `${query.get('redirect_to')}?${answer()}`)})</script>`,
+        `${query.get('redirect_to')}?${answer}`)})</script>`,
     });
   });
   return seen;
