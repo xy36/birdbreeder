@@ -1,6 +1,7 @@
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/screen_size_extensions.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/named_field.dart';
 
 class SearchBarWidget extends StatefulWidget {
   const SearchBarWidget({required this.onChanged, super.key});
@@ -47,21 +48,25 @@ class _SearchBarWidgetState extends State<SearchBarWidget> {
           firstChild: const SizedBox.shrink(),
           secondChild: SizedBox(
             width: width,
-            child: SearchBar(
-              elevation: const WidgetStatePropertyAll(0),
-              controller: controller,
-              autoFocus: true,
-              hintText: context.tr.common.search,
-              onChanged: widget.onChanged,
-              trailing: [
-                if (controller.text.isNotEmpty)
-                  IconButton(
-                    tooltip:
-                        MaterialLocalizations.of(context).clearButtonTooltip,
-                    onPressed: controller.clear,
-                    icon: const Icon(AppIcons.close),
-                  ),
-              ],
+            child: NamedField(
+              // Empty, the field is named by its placeholder.
+              label: controller.text.isEmpty ? null : context.tr.common.search,
+              child: SearchBar(
+                elevation: const WidgetStatePropertyAll(0),
+                controller: controller,
+                autoFocus: true,
+                hintText: context.tr.common.search,
+                onChanged: widget.onChanged,
+                trailing: [
+                  if (controller.text.isNotEmpty)
+                    IconButton(
+                      tooltip:
+                          MaterialLocalizations.of(context).clearButtonTooltip,
+                      onPressed: controller.clear,
+                      icon: const Icon(AppIcons.close),
+                    ),
+                ],
+              ),
             ),
           ),
         ),

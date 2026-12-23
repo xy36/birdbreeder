@@ -7,6 +7,7 @@ import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_footer.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_header.dart';
+import 'package:birdbreeder/shared/widgets/named_field.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 
 /// A single filter dimension surfaced from the inline filter bar.
@@ -98,16 +99,19 @@ class _BirdFilterDimensionSheetState extends State<BirdFilterDimensionSheet> {
           if (showSearch)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: TextField(
-                decoration: InputDecoration(
-                  isDense: true,
-                  hintText: context.tr.common.search,
-                  prefixIcon: const Icon(AppIcons.search, size: 18),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(10),
+              child: NamedField(
+                label: context.tr.common.search,
+                child: TextField(
+                  decoration: InputDecoration(
+                    isDense: true,
+                    hint: NameHint(context.tr.common.search),
+                    prefixIcon: const Icon(AppIcons.search, size: 18),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
                   ),
+                  onChanged: (v) => setState(() => _query = v),
                 ),
-                onChanged: (v) => setState(() => _query = v),
               ),
             ),
           Expanded(

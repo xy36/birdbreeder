@@ -1,6 +1,7 @@
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/features/contacts/widgets/contact_property_field.dart';
 import 'package:birdbreeder/models/contact/entity/contact.dart';
+import 'package:birdbreeder/shared/widgets/named_field.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 
 class ContactTextPropertyField extends StatelessWidget {
@@ -46,26 +47,30 @@ class ContactTextPropertyField extends StatelessWidget {
       select: select,
       apply: apply,
       builder: (ctx, initialValue, onChanged) {
-        return FormBuilderTextField(
-          name: name,
-          onChanged: onChanged,
-          initialValue: initialValue,
-          // Re-checked per field, not per form: a form-wide revalidation
-          // rebuilds every field and drops fast keystrokes on Android.
-          autovalidateMode: AutovalidateMode.onUserInteraction,
-          minLines: minLines,
-          maxLines: maxLines,
-          decoration: InputDecoration(
-            hintText: hint ?? label,
-            contentPadding: const EdgeInsets.all(8),
-            suffixIcon: suffixIcon,
-            suffixText: suffixText,
+        return NamedField(
+          label: label,
+          child: FormBuilderTextField(
+            name: name,
+            onChanged: onChanged,
+            initialValue: initialValue,
+            // Re-checked per field, not per form: a form-wide revalidation
+            // rebuilds every field and drops fast keystrokes on Android.
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            minLines: minLines,
+            maxLines: maxLines,
+            decoration: InputDecoration(
+              hint: hint == null ? NameHint(label) : null,
+              hintText: hint,
+              contentPadding: const EdgeInsets.all(8),
+              suffixIcon: suffixIcon,
+              suffixText: suffixText,
+            ),
+            validator: FormBuilderValidators.compose([
+              if (isRequired) FormBuilderValidators.required(),
+              if (validator != null) validator!,
+            ]),
+            autofillHints: autofillHints,
           ),
-          validator: FormBuilderValidators.compose([
-            if (isRequired) FormBuilderValidators.required(),
-            if (validator != null) validator!,
-          ]),
-          autofillHints: autofillHints,
         );
       },
     );

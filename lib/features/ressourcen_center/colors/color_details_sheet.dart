@@ -6,6 +6,7 @@ import 'package:birdbreeder/models/ressources/entity/bird_color.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/utils.dart';
+import 'package:birdbreeder/shared/widgets/named_field.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 
 class ColorDetailsSheet extends StatefulWidget {
@@ -52,15 +53,19 @@ class _ColorDetailsSheetState extends State<ColorDetailsSheet> {
                     first: true,
                   ),
                   FieldLabel(label: tr.resources.field.name, required: true),
-                  TextFormField(
-                    initialValue: _color.name,
-                    decoration:
-                        InputDecoration(hintText: tr.resources.field.name),
-                    onChanged: (v) =>
-                        setState(() => _color = _color.copyWith(name: v)),
-                    validator: (v) => (v == null || v.trim().isEmpty)
-                        ? tr.resources.field.required
-                        : null,
+                  NamedField(
+                    label: tr.resources.field.name,
+                    child: TextFormField(
+                      initialValue: _color.name,
+                      decoration: InputDecoration(
+                        hint: NameHint(tr.resources.field.name),
+                      ),
+                      onChanged: (v) =>
+                          setState(() => _color = _color.copyWith(name: v)),
+                      validator: (v) => (v == null || v.trim().isEmpty)
+                          ? tr.resources.field.required
+                          : null,
+                    ),
                   ),
                   const SizedBox(height: 14),
                   FieldLabel(label: colorsTr.value_label),
@@ -74,27 +79,34 @@ class _ColorDetailsSheetState extends State<ColorDetailsSheet> {
                     label: colorsTr.genetics_section,
                   ),
                   FieldLabel(label: colorsTr.inheritance_label),
-                  TextFormField(
-                    initialValue: _color.inheritance,
-                    decoration: InputDecoration(
-                      hintText: colorsTr.inheritance_hint,
-                      prefixIcon: const Icon(AppIcons.scienceOutlined),
-                    ),
-                    onChanged: (v) => setState(
-                      () => _color = _color.copyWith(inheritance: v),
+                  NamedField(
+                    label: colorsTr.inheritance_label,
+                    child: TextFormField(
+                      initialValue: _color.inheritance,
+                      decoration: InputDecoration(
+                        hintText: colorsTr.inheritance_hint,
+                        prefixIcon: const Icon(AppIcons.scienceOutlined),
+                      ),
+                      onChanged: (v) => setState(
+                        () => _color = _color.copyWith(inheritance: v),
+                      ),
                     ),
                   ),
                   EditSectionDivider(
                     icon: AppIcons.notes,
                     label: tr.common.notes,
                   ),
-                  TextFormField(
-                    initialValue: _color.notes,
-                    minLines: 3,
-                    maxLines: 6,
-                    decoration: InputDecoration(hintText: tr.common.notes),
-                    onChanged: (v) =>
-                        setState(() => _color = _color.copyWith(notes: v)),
+                  NamedField(
+                    label: tr.common.notes,
+                    child: TextFormField(
+                      initialValue: _color.notes,
+                      minLines: 3,
+                      maxLines: 6,
+                      decoration:
+                          InputDecoration(hint: NameHint(tr.common.notes)),
+                      onChanged: (v) =>
+                          setState(() => _color = _color.copyWith(notes: v)),
+                    ),
                   ),
                   const SizedBox(height: 80),
                 ],
