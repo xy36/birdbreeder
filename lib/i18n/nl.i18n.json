@@ -133,6 +133,23 @@
             "date_asc": "Datum (oud → nieuw)",
             "amount_desc": "Bedrag (hoog → laag)",
             "amount_asc": "Bedrag (laag → hoog)"
+        },
+        "price_booking": {
+            "book_expense": "Aankoop als uitgave boeken?",
+            "book_income": "Verkoop als inkomst boeken?",
+            "already_booked": "Al geboekt voor deze vogel:",
+            "stop_asking": "Niet meer vragen",
+            "stop_asking_hint": "Weer in te schakelen onder Account.",
+            "skip": "Niet boeken",
+            "book": "Boeken",
+            "adjust_title": "Boeking aanpassen?",
+            "adjust_body": "“{{title}}” is geboekt voor {{old}}. De nieuwe prijs is {{new}}.",
+            "adjust_keep": "Zo laten",
+            "adjust": "Aanpassen",
+            "delete_title": "Boeking verwijderen?",
+            "delete_body": "De verkoop is teruggedraaid. “{{title}}” van {{amount}} staat nog in de financiën.",
+            "delete_keep": "Behouden",
+            "delete": "Verwijderen"
         }
     },
     "account": {
@@ -368,6 +385,10 @@
             "confirm_title": "Lokale gegevens resetten?",
             "confirm_body": "Alle gegevens, foto's en instellingen in deze browser worden verwijderd en je wordt afgemeld. Wat met je account is gesynchroniseerd, blijft op de server en komt terug na het aanmelden. Niet-gesynchroniseerde wijzigingen gaan verloren: download eerst een back-up.",
             "confirm_action": "Resetten"
+        },
+        "price_booking": {
+            "title": "Prijzen boeken",
+            "subtitle": "Vragen na het opslaan van een aankoop- of verkoopprijs"
         }
     },
     "backup": {

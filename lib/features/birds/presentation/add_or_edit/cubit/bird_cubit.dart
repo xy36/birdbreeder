@@ -1,5 +1,6 @@
 import 'package:birdbreeder/core/extensions/birds_extension.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/cubit/bird_cubit_event.dart';
+import 'package:birdbreeder/features/finances/price_booking/price_booking_question.dart';
 import 'package:birdbreeder/models/bird/bird_mode.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/egg/entity/egg.dart';
@@ -77,6 +78,7 @@ class BirdCubit extends Cubit<BirdState>
   }
 
   Future<void> save() async {
+    final before = state.mode == BirdMode.edit ? initialBird : null;
     final result = switch (state.mode) {
       BirdMode.create => await birdBreederCubit.addBird(state.bird),
       BirdMode.edit => await birdBreederCubit.updateBird(state.bird),
@@ -109,7 +111,22 @@ class BirdCubit extends Cubit<BirdState>
     );
 
     emitPresentation(
-      const BirdCubitEvent.saved(),
+      BirdCubitEvent.saved(
+        questions: _priceQuestions(before: before, after: result),
+      ),
+    );
+  }
+
+  List<PriceBookingQuestion> _priceQuestions({
+    required Bird? before,
+    required Bird after,
+  }) {
+    final resources = birdBreederCubit.state.birdBreederResources;
+    return priceBookingQuestions(
+      before: before,
+      after: after,
+      finances: resources.finances,
+      categories: resources.financesCategories,
     );
   }
 

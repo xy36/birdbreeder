@@ -133,6 +133,23 @@
             "date_asc": "Date (old → new)",
             "amount_desc": "Amount (high → low)",
             "amount_asc": "Amount (low → high)"
+        },
+        "price_booking": {
+            "book_expense": "Book the purchase as an expense?",
+            "book_income": "Book the sale as income?",
+            "already_booked": "Already booked for this bird:",
+            "stop_asking": "Don't ask again",
+            "stop_asking_hint": "You can turn this back on under Account.",
+            "skip": "Don't book",
+            "book": "Book",
+            "adjust_title": "Adjust the booking?",
+            "adjust_body": "“{{title}}” is booked at {{old}}. The new price is {{new}}.",
+            "adjust_keep": "Leave as is",
+            "adjust": "Adjust",
+            "delete_title": "Delete the booking?",
+            "delete_body": "The sale was taken back. “{{title}}” for {{amount}} is still in your finances.",
+            "delete_keep": "Keep",
+            "delete": "Delete"
         }
     },
     "account": {
@@ -368,6 +385,10 @@
             "confirm_title": "Reset local data?",
             "confirm_body": "All data, photos and settings in this browser will be deleted and you will be signed out. Anything synced with your account stays on the server and returns after you sign in. Changes that are not synced will be lost: download a backup first.",
             "confirm_action": "Reset"
+        },
+        "price_booking": {
+            "title": "Book prices",
+            "subtitle": "Ask after saving a purchase or sale price"
         }
     },
     "backup": {

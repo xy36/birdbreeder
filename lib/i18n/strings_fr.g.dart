@@ -237,6 +237,9 @@ class _TranslationsFinancesFr extends TranslationsFinancesDe {
   @override
   late final _TranslationsFinancesSortingFr sorting =
       _TranslationsFinancesSortingFr._(_root);
+  @override
+  late final _TranslationsFinancesPriceBookingFr price_booking =
+      _TranslationsFinancesPriceBookingFr._(_root);
 }
 
 // Path: account
@@ -287,6 +290,9 @@ class _TranslationsAccountFr extends TranslationsAccountDe {
   @override
   late final _TranslationsAccountBrowserDataFr browser_data =
       _TranslationsAccountBrowserDataFr._(_root);
+  @override
+  late final _TranslationsAccountPriceBookingFr price_booking =
+      _TranslationsAccountPriceBookingFr._(_root);
 }
 
 // Path: backup
@@ -2444,6 +2450,51 @@ class _TranslationsFinancesSortingFr extends TranslationsFinancesSortingDe {
   String get amount_asc => 'Montant (faible → élevé)';
 }
 
+// Path: finances.price_booking
+class _TranslationsFinancesPriceBookingFr
+    extends TranslationsFinancesPriceBookingDe {
+  _TranslationsFinancesPriceBookingFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get book_expense => 'Enregistrer l\'achat comme dépense ?';
+  @override
+  String get book_income => 'Enregistrer la vente comme recette ?';
+  @override
+  String get already_booked => 'Déjà enregistré pour cet oiseau :';
+  @override
+  String get stop_asking => 'Ne plus demander';
+  @override
+  String get stop_asking_hint => 'Réactivable sous Compte.';
+  @override
+  String get skip => 'Ne pas enregistrer';
+  @override
+  String get book => 'Enregistrer';
+  @override
+  String get adjust_title => 'Ajuster l\'écriture ?';
+  @override
+  String adjust_body(
+          {required Object Title, required Object Old, required Object New}) =>
+      '« ${Title} » est enregistré à ${Old}. Le nouveau prix est de ${New}.';
+  @override
+  String get adjust_keep => 'Laisser tel quel';
+  @override
+  String get adjust => 'Ajuster';
+  @override
+  String get delete_title => 'Supprimer l\'écriture ?';
+  @override
+  String delete_body({required Object Title, required Object Amount}) =>
+      'La vente a été annulée. « ${Title} » de ${Amount} figure encore dans les finances.';
+  @override
+  String get delete_keep => 'Conserver';
+  @override
+  String get delete => 'Supprimer';
+}
+
 // Path: account.switch_to_local_dialog
 class _TranslationsAccountSwitchToLocalDialogFr
     extends TranslationsAccountSwitchToLocalDialogDe {
@@ -2781,6 +2832,23 @@ class _TranslationsAccountBrowserDataFr
       'Toutes les données, photos et réglages de ce navigateur seront supprimés et vous serez déconnecté. Ce qui est synchronisé avec votre compte reste sur le serveur et revient après la connexion. Les modifications non synchronisées seront perdues : téléchargez d\'abord une sauvegarde.';
   @override
   String get confirm_action => 'Réinitialiser';
+}
+
+// Path: account.price_booking
+class _TranslationsAccountPriceBookingFr
+    extends TranslationsAccountPriceBookingDe {
+  _TranslationsAccountPriceBookingFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Enregistrer les prix';
+  @override
+  String get subtitle =>
+      'Demander après la saisie d\'un prix d\'achat ou de vente';
 }
 
 // Path: backup.external

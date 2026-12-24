@@ -237,6 +237,9 @@ class _TranslationsFinancesNl extends TranslationsFinancesDe {
   @override
   late final _TranslationsFinancesSortingNl sorting =
       _TranslationsFinancesSortingNl._(_root);
+  @override
+  late final _TranslationsFinancesPriceBookingNl price_booking =
+      _TranslationsFinancesPriceBookingNl._(_root);
 }
 
 // Path: account
@@ -287,6 +290,9 @@ class _TranslationsAccountNl extends TranslationsAccountDe {
   @override
   late final _TranslationsAccountBrowserDataNl browser_data =
       _TranslationsAccountBrowserDataNl._(_root);
+  @override
+  late final _TranslationsAccountPriceBookingNl price_booking =
+      _TranslationsAccountPriceBookingNl._(_root);
 }
 
 // Path: backup
@@ -2443,6 +2449,51 @@ class _TranslationsFinancesSortingNl extends TranslationsFinancesSortingDe {
   String get amount_asc => 'Bedrag (laag → hoog)';
 }
 
+// Path: finances.price_booking
+class _TranslationsFinancesPriceBookingNl
+    extends TranslationsFinancesPriceBookingDe {
+  _TranslationsFinancesPriceBookingNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get book_expense => 'Aankoop als uitgave boeken?';
+  @override
+  String get book_income => 'Verkoop als inkomst boeken?';
+  @override
+  String get already_booked => 'Al geboekt voor deze vogel:';
+  @override
+  String get stop_asking => 'Niet meer vragen';
+  @override
+  String get stop_asking_hint => 'Weer in te schakelen onder Account.';
+  @override
+  String get skip => 'Niet boeken';
+  @override
+  String get book => 'Boeken';
+  @override
+  String get adjust_title => 'Boeking aanpassen?';
+  @override
+  String adjust_body(
+          {required Object Title, required Object Old, required Object New}) =>
+      '“${Title}” is geboekt voor ${Old}. De nieuwe prijs is ${New}.';
+  @override
+  String get adjust_keep => 'Zo laten';
+  @override
+  String get adjust => 'Aanpassen';
+  @override
+  String get delete_title => 'Boeking verwijderen?';
+  @override
+  String delete_body({required Object Title, required Object Amount}) =>
+      'De verkoop is teruggedraaid. “${Title}” van ${Amount} staat nog in de financiën.';
+  @override
+  String get delete_keep => 'Behouden';
+  @override
+  String get delete => 'Verwijderen';
+}
+
 // Path: account.switch_to_local_dialog
 class _TranslationsAccountSwitchToLocalDialogNl
     extends TranslationsAccountSwitchToLocalDialogDe {
@@ -2776,6 +2827,23 @@ class _TranslationsAccountBrowserDataNl
       'Alle gegevens, foto\'s en instellingen in deze browser worden verwijderd en je wordt afgemeld. Wat met je account is gesynchroniseerd, blijft op de server en komt terug na het aanmelden. Niet-gesynchroniseerde wijzigingen gaan verloren: download eerst een back-up.';
   @override
   String get confirm_action => 'Resetten';
+}
+
+// Path: account.price_booking
+class _TranslationsAccountPriceBookingNl
+    extends TranslationsAccountPriceBookingDe {
+  _TranslationsAccountPriceBookingNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Prijzen boeken';
+  @override
+  String get subtitle =>
+      'Vragen na het opslaan van een aankoop- of verkoopprijs';
 }
 
 // Path: backup.external

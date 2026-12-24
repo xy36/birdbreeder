@@ -133,6 +133,23 @@
             "date_asc": "Date (ancien → récent)",
             "amount_desc": "Montant (élevé → faible)",
             "amount_asc": "Montant (faible → élevé)"
+        },
+        "price_booking": {
+            "book_expense": "Enregistrer l'achat comme dépense ?",
+            "book_income": "Enregistrer la vente comme recette ?",
+            "already_booked": "Déjà enregistré pour cet oiseau :",
+            "stop_asking": "Ne plus demander",
+            "stop_asking_hint": "Réactivable sous Compte.",
+            "skip": "Ne pas enregistrer",
+            "book": "Enregistrer",
+            "adjust_title": "Ajuster l'écriture ?",
+            "adjust_body": "« {{title}} » est enregistré à {{old}}. Le nouveau prix est de {{new}}.",
+            "adjust_keep": "Laisser tel quel",
+            "adjust": "Ajuster",
+            "delete_title": "Supprimer l'écriture ?",
+            "delete_body": "La vente a été annulée. « {{title}} » de {{amount}} figure encore dans les finances.",
+            "delete_keep": "Conserver",
+            "delete": "Supprimer"
         }
     },
     "account": {
@@ -368,6 +385,10 @@
             "confirm_title": "Réinitialiser les données locales ?",
             "confirm_body": "Toutes les données, photos et réglages de ce navigateur seront supprimés et vous serez déconnecté. Ce qui est synchronisé avec votre compte reste sur le serveur et revient après la connexion. Les modifications non synchronisées seront perdues : téléchargez d'abord une sauvegarde.",
             "confirm_action": "Réinitialiser"
+        },
+        "price_booking": {
+            "title": "Enregistrer les prix",
+            "subtitle": "Demander après la saisie d'un prix d'achat ou de vente"
         }
     },
     "backup": {

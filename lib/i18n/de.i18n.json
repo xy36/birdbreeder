@@ -133,6 +133,23 @@
             "date_asc": "Datum (alt → neu)",
             "amount_desc": "Betrag (hoch → niedrig)",
             "amount_asc": "Betrag (niedrig → hoch)"
+        },
+        "price_booking": {
+            "book_expense": "Kauf als Ausgabe buchen?",
+            "book_income": "Verkauf als Einnahme buchen?",
+            "already_booked": "Für diesen Vogel schon gebucht:",
+            "stop_asking": "Nicht mehr fragen",
+            "stop_asking_hint": "Unter „Konto“ wieder einschaltbar.",
+            "skip": "Nicht buchen",
+            "book": "Buchen",
+            "adjust_title": "Buchung anpassen?",
+            "adjust_body": "„{{title}}“ ist mit {{old}} gebucht. Der neue Preis ist {{new}}.",
+            "adjust_keep": "So lassen",
+            "adjust": "Anpassen",
+            "delete_title": "Buchung löschen?",
+            "delete_body": "Der Verkauf ist zurückgenommen. „{{title}}“ über {{amount}} steht noch in den Finanzen.",
+            "delete_keep": "Behalten",
+            "delete": "Löschen"
         }
     },
     "account": {
@@ -368,6 +385,10 @@
             "confirm_title": "Lokale Daten zurücksetzen?",
             "confirm_body": "Alle Daten, Fotos und Einstellungen in diesem Browser werden gelöscht, und du wirst abgemeldet. Was mit deinem Konto synchronisiert ist, bleibt auf dem Server und kommt nach der Anmeldung zurück. Nicht synchronisierte Änderungen gehen verloren: Lade vorher ein Backup herunter.",
             "confirm_action": "Zurücksetzen"
+        },
+        "price_booking": {
+            "title": "Preise buchen",
+            "subtitle": "Nach dem Speichern eines Kauf- oder Verkaufspreises fragen"
         }
     },
     "backup": {

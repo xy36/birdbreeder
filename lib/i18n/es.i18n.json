@@ -133,6 +133,23 @@
             "date_asc": "Fecha (antiguo → nuevo)",
             "amount_desc": "Importe (alto → bajo)",
             "amount_asc": "Importe (bajo → alto)"
+        },
+        "price_booking": {
+            "book_expense": "¿Registrar la compra como gasto?",
+            "book_income": "¿Registrar la venta como ingreso?",
+            "already_booked": "Ya registrado para este pájaro:",
+            "stop_asking": "No volver a preguntar",
+            "stop_asking_hint": "Puedes volver a activarlo en Cuenta.",
+            "skip": "No registrar",
+            "book": "Registrar",
+            "adjust_title": "¿Ajustar el movimiento?",
+            "adjust_body": "«{{title}}» está registrado con {{old}}. El nuevo precio es {{new}}.",
+            "adjust_keep": "Dejar así",
+            "adjust": "Ajustar",
+            "delete_title": "¿Eliminar el movimiento?",
+            "delete_body": "La venta se ha anulado. «{{title}}» por {{amount}} sigue en las finanzas.",
+            "delete_keep": "Conservar",
+            "delete": "Eliminar"
         }
     },
     "account": {
@@ -368,6 +385,10 @@
             "confirm_title": "¿Restablecer datos locales?",
             "confirm_body": "Se eliminarán todos los datos, fotos y ajustes de este navegador y se cerrará tu sesión. Lo que esté sincronizado con tu cuenta permanece en el servidor y vuelve al iniciar sesión. Los cambios no sincronizados se perderán: descarga antes una copia de seguridad.",
             "confirm_action": "Restablecer"
+        },
+        "price_booking": {
+            "title": "Registrar precios",
+            "subtitle": "Preguntar al guardar un precio de compra o venta"
         }
     },
     "backup": {

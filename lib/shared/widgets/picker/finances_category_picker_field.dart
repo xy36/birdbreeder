@@ -10,12 +10,15 @@ import 'package:birdbreeder/shared/widgets/generic_picker_field.dart';
 class FinancesCategoryPickerField extends StatelessWidget {
   const FinancesCategoryPickerField({
     super.key,
+    this.kind,
     this.initialValue,
     this.enabled = true,
     this.onChanged,
     this.validator,
   });
 
+  /// Offers and creates only categories of this kind, if set.
+  final FinanceCategoryKind? kind;
   final FinanceCategory? initialValue;
   final bool enabled;
   final void Function(FinanceCategory?)? onChanged;
@@ -34,10 +37,11 @@ class FinancesCategoryPickerField extends StatelessWidget {
       for (final kind in FinanceCategoryKind.values)
         kind: kind.colorOf(context).toARGB32().toRadixString(16),
     };
-    final kind = await showDialog<FinanceCategoryKind>(
-      context: context,
-      builder: (context) => _CategoryKindDialog(categoryName: name),
-    );
+    final kind = this.kind ??
+        await showDialog<FinanceCategoryKind>(
+          context: context,
+          builder: (context) => _CategoryKindDialog(categoryName: name),
+        );
     if (kind == null) return null;
 
     return cubit.addFinancesCategory(
@@ -57,7 +61,9 @@ class FinancesCategoryPickerField extends StatelessWidget {
           .watch<BirdBreederCubit>()
           .state
           .birdBreederResources
-          .financesCategories,
+          .financesCategories
+          .where((category) => kind == null || category.kind == kind)
+          .toList(),
       displayStringFor: (category) => category.name,
       initialValue: initialValue,
       enabled: enabled,
