@@ -1221,6 +1221,10 @@
             "hatched_on(date)": "eclosionado {{date}}",
             "fledged_on(date)": "salió del nido {{date}}",
             "details": "Datos del ave"
+        },
+        "owner": {
+            "belongs_to_other": "Pertenece a otra persona",
+            "hidden_hint": "Este pájaro pertenece a otra persona. La lista de pájaros lo oculta hasta que cambies allí el filtro «Propietario»."
         }
     },
     "pair_detail": {

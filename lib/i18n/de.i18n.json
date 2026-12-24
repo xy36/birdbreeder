@@ -1221,6 +1221,10 @@
             "hatched_on(date)": "geschlüpft {{date}}",
             "fledged_on(date)": "ausgeflogen {{date}}",
             "details": "Angaben zum Vogel"
+        },
+        "owner": {
+            "belongs_to_other": "Gehört jemand anderem",
+            "hidden_hint": "Dieser Vogel gehört jemand anderem. In der Vogelliste ist er ausgeblendet, bis du dort den Filter „Besitzer“ änderst."
         }
     },
     "pair_detail": {

@@ -1221,6 +1221,10 @@
             "hatched_on(date)": "uitgekomen {{date}}",
             "fledged_on(date)": "uitgevlogen {{date}}",
             "details": "Over de vogel"
+        },
+        "owner": {
+            "belongs_to_other": "Is van iemand anders",
+            "hidden_hint": "Deze vogel is van iemand anders. De vogellijst verbergt hem totdat je daar het filter ‘Eigenaar’ wijzigt."
         }
     },
     "pair_detail": {

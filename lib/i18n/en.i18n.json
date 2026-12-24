@@ -1221,6 +1221,10 @@
             "hatched_on(date)": "hatched {{date}}",
             "fledged_on(date)": "fledged {{date}}",
             "details": "About the bird"
+        },
+        "owner": {
+            "belongs_to_other": "Belongs to someone else",
+            "hidden_hint": "This bird belongs to someone else. The bird list hides it until you change the “Owner” filter there."
         }
     },
     "pair_detail": {

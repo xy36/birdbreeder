@@ -1221,6 +1221,10 @@
             "hatched_on(date)": "schiuso il {{date}}",
             "fledged_on(date)": "involato il {{date}}",
             "details": "Dati dell'uccello"
+        },
+        "owner": {
+            "belongs_to_other": "Appartiene a un'altra persona",
+            "hidden_hint": "Questo uccello appartiene a un'altra persona. L'elenco degli uccelli lo nasconde finché non cambi lì il filtro «Proprietario»."
         }
     },
     "pair_detail": {

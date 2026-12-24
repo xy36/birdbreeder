@@ -1221,6 +1221,10 @@
             "hatched_on(date)": "éclos le {{date}}",
             "fledged_on(date)": "envolé le {{date}}",
             "details": "À propos de l'oiseau"
+        },
+        "owner": {
+            "belongs_to_other": "Appartient à quelqu'un d'autre",
+            "hidden_hint": "Cet oiseau appartient à quelqu'un d'autre. La liste des oiseaux le masque tant que vous n'y modifiez pas le filtre « Propriétaire »."
         }
     },
     "pair_detail": {

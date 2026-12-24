@@ -1043,6 +1043,8 @@ class _TranslationsBirdIt extends TranslationsBirdDe {
   @override
   late final _TranslationsBirdCreateIt create =
       _TranslationsBirdCreateIt._(_root);
+  @override
+  late final _TranslationsBirdOwnerIt owner = _TranslationsBirdOwnerIt._(_root);
 }
 
 // Path: pair_detail
@@ -4078,6 +4080,22 @@ class _TranslationsBirdCreateIt extends TranslationsBirdCreateDe {
   String fledged_on({required Object Date}) => 'involato il ${Date}';
   @override
   String get details => 'Dati dell\'uccello';
+}
+
+// Path: bird.owner
+class _TranslationsBirdOwnerIt extends TranslationsBirdOwnerDe {
+  _TranslationsBirdOwnerIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get belongs_to_other => 'Appartiene a un\'altra persona';
+  @override
+  String get hidden_hint =>
+      'Questo uccello appartiene a un\'altra persona. L\'elenco degli uccelli lo nasconde finché non cambi lì il filtro «Proprietario».';
 }
 
 // Path: pair_detail.kpi
