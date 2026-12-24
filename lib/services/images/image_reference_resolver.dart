@@ -67,18 +67,27 @@ class ImageReferenceResolver {
           'SELECT DISTINCT hash FROM bird_images '
           'UNION '
           'SELECT DISTINCT logo_hash AS hash FROM pdf_header_profiles '
-          'WHERE logo_hash IS NOT NULL',
+          'WHERE logo_hash IS NOT NULL '
+          'UNION '
+          'SELECT DISTINCT photo_hash AS hash FROM contacts '
+          'WHERE photo_hash IS NOT NULL',
         )
         .get();
     return rows.map((r) => r.read<String>('hash')).toSet();
   }
 
-  /// The hashes of all bird photos, the images that get list previews.
-  static Future<Set<String>> birdImageHashes() async {
+  /// The hashes of all bird and contact photos, the images that get list
+  /// previews.
+  static Future<Set<String>> previewedHashes() async {
     if (!s1.isRegistered<AppDatabase>()) return const <String>{};
     final rows = await s1
         .get<AppDatabase>()
-        .customSelect('SELECT DISTINCT hash FROM bird_images')
+        .customSelect(
+          'SELECT hash FROM bird_images '
+          'UNION '
+          'SELECT photo_hash AS hash FROM contacts '
+          'WHERE photo_hash IS NOT NULL',
+        )
         .get();
     return rows.map((r) => r.read<String>('hash')).toSet();
   }

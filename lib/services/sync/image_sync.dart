@@ -42,7 +42,8 @@ typedef ImageSyncResult = ({int uploaded, int downloaded, int failed});
 /// goes up as preview and original once and is then remembered, so neither
 /// a second run nor a second device uploads it again: files are named after
 /// their content. Each bird uploads at most [imageLimit] photos, in their
-/// order; the rest stays on this device. Other devices fetch previews only;
+/// order; the rest stays on this device. A contact's one photo always syncs.
+/// Other devices fetch previews only;
 /// an original comes down when it is opened ([original]).
 class ImageSync {
   /// Creates the sync for [workspaceId].
@@ -81,6 +82,7 @@ class ImageSync {
     await _open();
     final limit = await imageLimit();
     final rows = await _photos();
+    final contacts = await _contactPhotos();
     final synced = await _synced();
     var uploaded = 0;
     var downloaded = 0;
@@ -88,7 +90,7 @@ class ImageSync {
     await _eachInParallel(
       [
         ...{
-          for (final hash in _allowed(rows, limit))
+          for (final hash in contacts.followedBy(_allowed(rows, limit)))
             if (!synced.contains(hash)) hash,
         },
       ],
@@ -102,7 +104,7 @@ class ImageSync {
       },
     );
     final missing = [
-      for (final hash in {for (final row in rows) row.hash})
+      for (final hash in {...contacts, for (final row in rows) row.hash})
         if (!await local.hasPreview(hash)) hash,
     ];
     final absent = <String>{};
@@ -170,7 +172,10 @@ class ImageSync {
     final limit = await imageLimit();
     if (limit == null) return {};
     final rows = await _photos();
-    final allowed = _allowed(rows, limit).toSet();
+    final allowed = {
+      ...await _contactPhotos(),
+      ..._allowed(rows, limit),
+    };
     return {
       for (final row in rows)
         if (!allowed.contains(row.hash)) row.hash,
@@ -185,8 +190,12 @@ class ImageSync {
     await database.customStatement(_createSynced);
     final rows = await database
         .customSelect(
-          'SELECT DISTINCT hash FROM bird_images WHERE deleted IS NULL '
-          'AND hash NOT IN (SELECT hash FROM sync_images)',
+          'SELECT hash FROM ( '
+          'SELECT hash FROM bird_images WHERE deleted IS NULL '
+          'UNION '
+          'SELECT photo_hash FROM contacts '
+          'WHERE deleted IS NULL AND photo_hash IS NOT NULL) '
+          'WHERE hash NOT IN (SELECT hash FROM sync_images)',
         )
         .get();
     var count = 0;
@@ -220,6 +229,17 @@ class ImageSync {
         ).get())
           (bird: row.read<String>('bird'), hash: row.read<String>('hash')),
       ];
+
+  /// The photos of the Bestand's live contacts.
+  Future<Set<String>> _contactPhotos() async => {
+        for (final row in await database.customSelect(
+          'SELECT photo_hash FROM contacts '
+          'WHERE deleted IS NULL AND photo_hash IS NOT NULL '
+          'AND (workspace_id = ? OR workspace_id IS NULL)',
+          variables: [Variable(workspaceId)],
+        ).get())
+          row.read<String>('photo_hash'),
+      };
 
   /// The hashes the plan allows to sync: the first [limit] of every bird.
   static Iterable<String> _allowed(

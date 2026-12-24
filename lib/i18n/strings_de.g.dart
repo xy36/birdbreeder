@@ -684,6 +684,9 @@ class TranslationsContactsDe {
 
   /// de: 'Neuer Kontakt'
   String get add_new => 'Neuer Kontakt';
+
+  late final TranslationsContactsPhotoDe photo =
+      TranslationsContactsPhotoDe.internal(_root);
 }
 
 // Path: breeding_planner
@@ -4065,6 +4068,30 @@ class TranslationsContactsAccountDe {
 
   /// de: 'Code kopiert'
   String get copied => 'Code kopiert';
+}
+
+// Path: contacts.photo
+class TranslationsContactsPhotoDe {
+  TranslationsContactsPhotoDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Foto hinzufügen'
+  String get add => 'Foto hinzufügen';
+
+  /// de: 'Foto ändern'
+  String get change => 'Foto ändern';
+
+  /// de: 'Foto entfernen'
+  String get remove => 'Foto entfernen';
+
+  /// de: 'Foto groß anzeigen'
+  String get view => 'Foto groß anzeigen';
+
+  /// de: 'Das Foto konnte nicht übernommen werden'
+  String get failed => 'Das Foto konnte nicht übernommen werden';
 }
 
 // Path: breeding_pairs.status

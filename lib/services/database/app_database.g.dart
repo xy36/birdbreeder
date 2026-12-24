@@ -4247,6 +4247,12 @@ class $ContactsTable extends Contacts with TableInfo<$ContactsTable, Contact> {
   late final GeneratedColumn<DateTime> deleted = GeneratedColumn<DateTime>(
       'deleted', aliasedName, true,
       type: DriftSqlType.dateTime, requiredDuringInsert: false);
+  static const VerificationMeta _photoHashMeta =
+      const VerificationMeta('photoHash');
+  @override
+  late final GeneratedColumn<String> photoHash = GeneratedColumn<String>(
+      'photo_hash', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   @override
   List<GeneratedColumn> get $columns => [
         id,
@@ -4267,7 +4273,8 @@ class $ContactsTable extends Contacts with TableInfo<$ContactsTable, Contact> {
         created,
         updated,
         workspaceId,
-        deleted
+        deleted,
+        photoHash
       ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -4364,6 +4371,10 @@ class $ContactsTable extends Contacts with TableInfo<$ContactsTable, Contact> {
       context.handle(_deletedMeta,
           deleted.isAcceptableOrUnknown(data['deleted']!, _deletedMeta));
     }
+    if (data.containsKey('photo_hash')) {
+      context.handle(_photoHashMeta,
+          photoHash.isAcceptableOrUnknown(data['photo_hash']!, _photoHashMeta));
+    }
     return context;
   }
 
@@ -4411,6 +4422,8 @@ class $ContactsTable extends Contacts with TableInfo<$ContactsTable, Contact> {
           .read(DriftSqlType.string, data['${effectivePrefix}workspace_id']),
       deleted: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}deleted']),
+      photoHash: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}photo_hash']),
     );
   }
 
@@ -4440,6 +4453,9 @@ class Contact extends DataClass implements Insertable<Contact> {
   final DateTime? updated;
   final String? workspaceId;
   final DateTime? deleted;
+
+  /// The contact's photo in the local ImageStore, like [BirdImages.hash].
+  final String? photoHash;
   const Contact(
       {required this.id,
       this.number,
@@ -4459,7 +4475,8 @@ class Contact extends DataClass implements Insertable<Contact> {
       this.created,
       this.updated,
       this.workspaceId,
-      this.deleted});
+      this.deleted,
+      this.photoHash});
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -4516,6 +4533,9 @@ class Contact extends DataClass implements Insertable<Contact> {
     if (!nullToAbsent || deleted != null) {
       map['deleted'] = Variable<DateTime>(deleted);
     }
+    if (!nullToAbsent || photoHash != null) {
+      map['photo_hash'] = Variable<String>(photoHash);
+    }
     return map;
   }
 
@@ -4566,6 +4586,9 @@ class Contact extends DataClass implements Insertable<Contact> {
       deleted: deleted == null && nullToAbsent
           ? const Value.absent()
           : Value(deleted),
+      photoHash: photoHash == null && nullToAbsent
+          ? const Value.absent()
+          : Value(photoHash),
     );
   }
 
@@ -4592,6 +4615,7 @@ class Contact extends DataClass implements Insertable<Contact> {
       updated: serializer.fromJson<DateTime?>(json['updated']),
       workspaceId: serializer.fromJson<String?>(json['workspaceId']),
       deleted: serializer.fromJson<DateTime?>(json['deleted']),
+      photoHash: serializer.fromJson<String?>(json['photoHash']),
     );
   }
   @override
@@ -4617,6 +4641,7 @@ class Contact extends DataClass implements Insertable<Contact> {
       'updated': serializer.toJson<DateTime?>(updated),
       'workspaceId': serializer.toJson<String?>(workspaceId),
       'deleted': serializer.toJson<DateTime?>(deleted),
+      'photoHash': serializer.toJson<String?>(photoHash),
     };
   }
 
@@ -4639,7 +4664,8 @@ class Contact extends DataClass implements Insertable<Contact> {
           Value<DateTime?> created = const Value.absent(),
           Value<DateTime?> updated = const Value.absent(),
           Value<String?> workspaceId = const Value.absent(),
-          Value<DateTime?> deleted = const Value.absent()}) =>
+          Value<DateTime?> deleted = const Value.absent(),
+          Value<String?> photoHash = const Value.absent()}) =>
       Contact(
         id: id ?? this.id,
         number: number.present ? number.value : this.number,
@@ -4662,6 +4688,7 @@ class Contact extends DataClass implements Insertable<Contact> {
         updated: updated.present ? updated.value : this.updated,
         workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
         deleted: deleted.present ? deleted.value : this.deleted,
+        photoHash: photoHash.present ? photoHash.value : this.photoHash,
       );
   Contact copyWithCompanion(ContactsCompanion data) {
     return Contact(
@@ -4688,6 +4715,7 @@ class Contact extends DataClass implements Insertable<Contact> {
       workspaceId:
           data.workspaceId.present ? data.workspaceId.value : this.workspaceId,
       deleted: data.deleted.present ? data.deleted.value : this.deleted,
+      photoHash: data.photoHash.present ? data.photoHash.value : this.photoHash,
     );
   }
 
@@ -4712,7 +4740,8 @@ class Contact extends DataClass implements Insertable<Contact> {
           ..write('created: $created, ')
           ..write('updated: $updated, ')
           ..write('workspaceId: $workspaceId, ')
-          ..write('deleted: $deleted')
+          ..write('deleted: $deleted, ')
+          ..write('photoHash: $photoHash')
           ..write(')'))
         .toString();
   }
@@ -4737,7 +4766,8 @@ class Contact extends DataClass implements Insertable<Contact> {
       created,
       updated,
       workspaceId,
-      deleted);
+      deleted,
+      photoHash);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -4760,7 +4790,8 @@ class Contact extends DataClass implements Insertable<Contact> {
           other.created == this.created &&
           other.updated == this.updated &&
           other.workspaceId == this.workspaceId &&
-          other.deleted == this.deleted);
+          other.deleted == this.deleted &&
+          other.photoHash == this.photoHash);
 }
 
 class ContactsCompanion extends UpdateCompanion<Contact> {
@@ -4783,6 +4814,7 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
   final Value<DateTime?> updated;
   final Value<String?> workspaceId;
   final Value<DateTime?> deleted;
+  final Value<String?> photoHash;
   final Value<int> rowid;
   const ContactsCompanion({
     this.id = const Value.absent(),
@@ -4804,6 +4836,7 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
     this.updated = const Value.absent(),
     this.workspaceId = const Value.absent(),
     this.deleted = const Value.absent(),
+    this.photoHash = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ContactsCompanion.insert({
@@ -4826,6 +4859,7 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
     this.updated = const Value.absent(),
     this.workspaceId = const Value.absent(),
     this.deleted = const Value.absent(),
+    this.photoHash = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id);
   static Insertable<Contact> custom({
@@ -4848,6 +4882,7 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
     Expression<DateTime>? updated,
     Expression<String>? workspaceId,
     Expression<DateTime>? deleted,
+    Expression<String>? photoHash,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -4870,6 +4905,7 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
       if (updated != null) 'updated': updated,
       if (workspaceId != null) 'workspace_id': workspaceId,
       if (deleted != null) 'deleted': deleted,
+      if (photoHash != null) 'photo_hash': photoHash,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -4894,6 +4930,7 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
       Value<DateTime?>? updated,
       Value<String?>? workspaceId,
       Value<DateTime?>? deleted,
+      Value<String?>? photoHash,
       Value<int>? rowid}) {
     return ContactsCompanion(
       id: id ?? this.id,
@@ -4915,6 +4952,7 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
       updated: updated ?? this.updated,
       workspaceId: workspaceId ?? this.workspaceId,
       deleted: deleted ?? this.deleted,
+      photoHash: photoHash ?? this.photoHash,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -4979,6 +5017,9 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
     if (deleted.present) {
       map['deleted'] = Variable<DateTime>(deleted.value);
     }
+    if (photoHash.present) {
+      map['photo_hash'] = Variable<String>(photoHash.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -5007,6 +5048,7 @@ class ContactsCompanion extends UpdateCompanion<Contact> {
           ..write('updated: $updated, ')
           ..write('workspaceId: $workspaceId, ')
           ..write('deleted: $deleted, ')
+          ..write('photoHash: $photoHash, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -11483,6 +11525,7 @@ typedef $$ContactsTableCreateCompanionBuilder = ContactsCompanion Function({
   Value<DateTime?> updated,
   Value<String?> workspaceId,
   Value<DateTime?> deleted,
+  Value<String?> photoHash,
   Value<int> rowid,
 });
 typedef $$ContactsTableUpdateCompanionBuilder = ContactsCompanion Function({
@@ -11505,6 +11548,7 @@ typedef $$ContactsTableUpdateCompanionBuilder = ContactsCompanion Function({
   Value<DateTime?> updated,
   Value<String?> workspaceId,
   Value<DateTime?> deleted,
+  Value<String?> photoHash,
   Value<int> rowid,
 });
 
@@ -11574,6 +11618,9 @@ class $$ContactsTableFilterComposer
 
   ColumnFilters<DateTime> get deleted => $composableBuilder(
       column: $table.deleted, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get photoHash => $composableBuilder(
+      column: $table.photoHash, builder: (column) => ColumnFilters(column));
 }
 
 class $$ContactsTableOrderingComposer
@@ -11642,6 +11689,9 @@ class $$ContactsTableOrderingComposer
 
   ColumnOrderings<DateTime> get deleted => $composableBuilder(
       column: $table.deleted, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get photoHash => $composableBuilder(
+      column: $table.photoHash, builder: (column) => ColumnOrderings(column));
 }
 
 class $$ContactsTableAnnotationComposer
@@ -11709,6 +11759,9 @@ class $$ContactsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get deleted =>
       $composableBuilder(column: $table.deleted, builder: (column) => column);
+
+  GeneratedColumn<String> get photoHash =>
+      $composableBuilder(column: $table.photoHash, builder: (column) => column);
 }
 
 class $$ContactsTableTableManager extends RootTableManager<
@@ -11753,6 +11806,7 @@ class $$ContactsTableTableManager extends RootTableManager<
             Value<DateTime?> updated = const Value.absent(),
             Value<String?> workspaceId = const Value.absent(),
             Value<DateTime?> deleted = const Value.absent(),
+            Value<String?> photoHash = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               ContactsCompanion(
@@ -11775,6 +11829,7 @@ class $$ContactsTableTableManager extends RootTableManager<
             updated: updated,
             workspaceId: workspaceId,
             deleted: deleted,
+            photoHash: photoHash,
             rowid: rowid,
           ),
           createCompanionCallback: ({
@@ -11797,6 +11852,7 @@ class $$ContactsTableTableManager extends RootTableManager<
             Value<DateTime?> updated = const Value.absent(),
             Value<String?> workspaceId = const Value.absent(),
             Value<DateTime?> deleted = const Value.absent(),
+            Value<String?> photoHash = const Value.absent(),
             Value<int> rowid = const Value.absent(),
           }) =>
               ContactsCompanion.insert(
@@ -11819,6 +11875,7 @@ class $$ContactsTableTableManager extends RootTableManager<
             updated: updated,
             workspaceId: workspaceId,
             deleted: deleted,
+            photoHash: photoHash,
             rowid: rowid,
           ),
           withReferenceMapper: (p0) => p0

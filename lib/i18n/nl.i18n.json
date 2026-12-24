@@ -766,7 +766,14 @@
             "copy": "Code kopiëren",
             "copied": "Code gekopieerd"
         },
-        "add_new": "Nieuw contact"
+        "add_new": "Nieuw contact",
+        "photo": {
+            "add": "Foto toevoegen",
+            "change": "Foto wijzigen",
+            "remove": "Foto verwijderen",
+            "view": "Foto groot bekijken",
+            "failed": "De foto kon niet worden toegevoegd"
+        }
     },
     "breeding_planner": {
         "title": "Kweekplanning",

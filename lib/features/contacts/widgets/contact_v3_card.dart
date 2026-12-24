@@ -1,5 +1,6 @@
 import 'package:awesome_extensions/awesome_extensions.dart';
 import 'package:birdbreeder/common_imports.dart';
+import 'package:birdbreeder/features/contacts/widgets/contact_avatar.dart';
 import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
@@ -45,7 +46,7 @@ class ContactV3Card extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               child: Row(
                 children: [
-                  _Avatar(name: contact.fullName),
+                  ContactAvatar(contact: contact, size: 40),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -192,41 +193,6 @@ class _NumberPill extends StatelessWidget {
       ),
     );
   }
-}
-
-class _Avatar extends StatelessWidget {
-  const _Avatar({required this.name});
-
-  final String name;
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return Container(
-      width: 40,
-      height: 40,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: cs.primaryContainer,
-        borderRadius: BorderRadius.circular(11),
-      ),
-      child: Text(
-        _initialsOf(name),
-        style: TextStyle(
-          fontSize: 13,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.3,
-          color: cs.onPrimaryContainer,
-        ),
-      ),
-    );
-  }
-}
-
-String _initialsOf(String value) {
-  final parts = value.trim().split(RegExp(r'\s+'));
-  final chars = parts.take(2).map((e) => e.isNotEmpty ? e[0] : '').join();
-  return chars.toUpperCase();
 }
 
 String _shortDate(DateTime date) {

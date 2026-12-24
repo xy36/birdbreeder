@@ -11,7 +11,7 @@ import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/hash_image.dart';
 import 'package:birdbreeder/shared/widgets/image_lightbox.dart';
-import 'package:birdbreeder/shared/widgets/utils.dart';
+import 'package:birdbreeder/shared/widgets/photo_source.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
 
 /// Full-screen manager for one bird's photos.
@@ -42,37 +42,12 @@ class BirdPhotosPage extends StatelessWidget {
   }
 
   Future<void> _pickSource(BuildContext context) async {
-    final tr = context.tr.bird.sections.photos;
-    final source = await openSheet<_PhotoSource>(
-      context,
-      Builder(
-        builder: (sheetContext) => SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: const Icon(AppIcons.camera),
-                title: Text(tr.source_camera),
-                onTap: () =>
-                    Navigator.of(sheetContext).pop(_PhotoSource.camera),
-              ),
-              ListTile(
-                leading: const Icon(AppIcons.gallery),
-                title: Text(tr.source_gallery),
-                onTap: () =>
-                    Navigator.of(sheetContext).pop(_PhotoSource.gallery),
-              ),
-            ],
-          ),
-        ),
-      ),
-      desktopWidth: 360,
-    );
+    final source = await choosePhotoSource(context);
     if (!context.mounted || source == null) return;
     switch (source) {
-      case _PhotoSource.camera:
+      case PhotoSource.camera:
         await _addFromCamera(context);
-      case _PhotoSource.gallery:
+      case PhotoSource.gallery:
         await _addFromGallery(context);
     }
   }
@@ -178,8 +153,6 @@ class BirdPhotosPage extends StatelessWidget {
     );
   }
 }
-
-enum _PhotoSource { camera, gallery }
 
 /// App bar showing the "Fotos" title with the bird's ring number beneath it.
 class _PhotosAppBar extends StatelessWidget implements PreferredSizeWidget {

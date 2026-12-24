@@ -3,7 +3,7 @@
 -- account removes them.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(13);
+select plan(14);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'a@test.local'),
@@ -92,6 +92,23 @@ select is((select count(*)::int from public.storage_cleanup
 select is((select count(*)::int from public.account_files(
   '00000000-0000-0000-0000-00000000000b') where bucket = 'bird-images'),
   1, 'deleting an account finds its photos');
+
+-- A contact's photo is no orphan, one of a long trashed contact is.
+delete from public.storage_cleanup;
+insert into public.contacts (workspace_id, id, photo_hash, deleted)
+values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'c1', repeat('d', 64), null),
+       ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'c2', repeat('e', 64),
+        now() - interval '40 days');
+insert into storage.objects (bucket_id, name, created_at)
+select 'bird-images', 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa/' || repeat(c, 64)
+  || '.jpg', now() - interval '2 days' from unnest(array['d', 'e']) c;
+select public.queue_orphaned_bird_images();
+select results_eq(
+  $$ select path from public.storage_cleanup
+     where path ~ '(d{64}|e{64})\.jpg$' $$,
+  $$ values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa/' || repeat('e', 64)
+    || '.jpg') $$,
+  'keeps the photo of a contact');
 
 select * from finish();
 rollback;

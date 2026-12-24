@@ -130,7 +130,7 @@ Future<void> _collectOrphanImages() async {
 Future<void> _backfillThumbnails() async {
   final logger = s1.get<LoggingService>().logger;
   try {
-    final hashes = await ImageReferenceResolver.birdImageHashes();
+    final hashes = await ImageReferenceResolver.previewedHashes();
     final made = await Thumbnails.backfill(hashes);
     if (made > 0) logger.i('Made $made photo previews');
   } on Object catch (e, st) {

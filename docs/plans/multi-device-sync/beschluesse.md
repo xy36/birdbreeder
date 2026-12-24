@@ -62,6 +62,7 @@ ersetzt („ersetzt B-xx“). Alte Einträge werden nicht gelöscht.
 | B-21 | Bilder pro Vogel (Sync) | Gratis-Konto 1 · Abo S 3 · Abo M 5 · Abo L 10. Lokal unbegrenzt. (S am 12.12.2026 von 1 auf 3 erhöht, damit S sich auch bei Bildern vom Gratis-Konto abhebt.) | beschlossen | 12.12.2026 |
 | B-22 | Vorschaubilder | Das Gerät erzeugt ein Vorschaubild (ca. 320 px, ~20 KB), das mitsynchronisiert wird. Originale werden erst beim Öffnen geladen. | beschlossen | 12.12.2026 |
 | B-23 | Bilder über dem Limit | Lokal vorhandene Bilder über dem Stufen-Limit bleiben lokal und werden nicht hochgeladen. In der App ist das gekennzeichnet („nur auf diesem Gerät“). | beschlossen | 12.12.2026 |
+| B-107 | Kontaktfotos | Jeder Kontakt kann ein Foto haben. Es liegt im selben Speicher wie die Vogelfotos, wird unabhängig von der Stufe synchronisiert und zählt nicht zum Limit pro Vogel (B-21). | vorgeschlagen | 24.12.2026 |
 
 ## Eigener Züchter (Profil)
 

@@ -25,11 +25,12 @@ abstract final class PhotoArchive {
 
   static const _photoFolder = 'fotos';
   static const _logoFolder = 'logos';
+  static const _contactFolder = 'kontakte';
 
   /// Every photo the database references, with a readable name each.
   ///
-  /// Bird photos come first, by ring number and position; then letterhead
-  /// logos. A photo used twice is listed once.
+  /// Bird photos come first, by ring number and position; then contact
+  /// photos and letterhead logos. A photo used twice is listed once.
   static Future<List<PhotoEntry>> entries(AppDatabase database) async {
     final rows = await database
         .customSelect(
@@ -37,6 +38,14 @@ abstract final class PhotoArchive {
           'FROM bird_images bi LEFT JOIN birds b ON b.id = bi.bird '
           'WHERE bi.deleted IS NULL '
           'ORDER BY b.ringnumber, bi.bird, bi.position',
+        )
+        .get();
+    final contacts = await database
+        .customSelect(
+          'SELECT photo_hash AS hash, '
+          "TRIM(COALESCE(first_name, '') || ' ' || COALESCE(last_name, '')) "
+          'AS name FROM contacts '
+          'WHERE photo_hash IS NOT NULL AND deleted IS NULL ORDER BY name',
         )
         .get();
     final logos = await database
@@ -66,6 +75,17 @@ abstract final class PhotoArchive {
                 bird: row.read<String?>('bird') ?? '',
                 counts: counts,
               ),
+            ),
+            hash: row.read<String>('hash'),
+          ),
+      for (final row in contacts)
+        if (seen.add(row.read<String>('hash')))
+          (
+            name: unique(
+              '$_contactFolder/${ExportFileName.sanitize(
+                row.read<String>('name'),
+                fallback: 'kontakt',
+              )}',
             ),
             hash: row.read<String>('hash'),
           ),

@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:image_picker/image_picker.dart';
 
-/// Captures bird photos from the camera or gallery, downscaled to keep blobs
+/// Captures bird and contact photos from the camera or gallery, downscaled to keep blobs
 /// (and therefore backups) small. Returns raw bytes to hand to `ImageStore`.
 ///
 /// Both edges are capped so the long edge of portrait photos stays within
@@ -20,6 +20,17 @@ class BirdImagePicker {
   static Future<Uint8List?> takePhoto() async {
     final file = await _picker.pickImage(
       source: ImageSource.camera,
+      maxWidth: maxEdge,
+      maxHeight: maxEdge,
+      imageQuality: _quality,
+    );
+    return file?.readAsBytes();
+  }
+
+  /// Picks a single image from the gallery. Null if the user cancels.
+  static Future<Uint8List?> pickOneFromGallery() async {
+    final file = await _picker.pickImage(
+      source: ImageSource.gallery,
       maxWidth: maxEdge,
       maxHeight: maxEdge,
       imageQuality: _quality,
