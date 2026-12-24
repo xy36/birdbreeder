@@ -411,6 +411,8 @@ class _TranslationsColorsNl extends TranslationsColorsDe {
   @override
   late final _TranslationsColorsStatsNl stats =
       _TranslationsColorsStatsNl._(_root);
+  @override
+  String get add_new => 'Nieuwe kleur';
 }
 
 // Path: cages
@@ -485,6 +487,8 @@ class _TranslationsCagesNl extends TranslationsCagesDe {
       _TranslationsCagesTypesNl._(_root);
   @override
   String brood_day({required Object Day}) => 'Broed · dag ${Day}';
+  @override
+  String get add_new => 'Nieuwe volière';
 }
 
 // Path: species
@@ -584,6 +588,8 @@ class _TranslationsSpeciesNl extends TranslationsSpeciesDe {
   String get duplicate_warning => 'Er bestaat al een soort met deze naam.';
   @override
   String get image_remove => 'Afbeelding verwijderen';
+  @override
+  String get add_new => 'Nieuwe soort';
 }
 
 // Path: contacts
@@ -639,6 +645,8 @@ class _TranslationsContactsNl extends TranslationsContactsDe {
   @override
   late final _TranslationsContactsAccountNl account =
       _TranslationsContactsAccountNl._(_root);
+  @override
+  String get add_new => 'Nieuw contact';
 }
 
 // Path: breeding_planner
@@ -789,9 +797,6 @@ class _TranslationsResourcesNl extends TranslationsResourcesDe {
         one: 'Gebruikt bij één vogel',
         other: 'Gebruikt bij ${N} vogels',
       );
-  @override
-  String get no_search_results =>
-      'Niets gevonden, tik op "Toevoegen" om een nieuwe vermelding te maken.';
   @override
   late final _TranslationsResourcesSectionNl section =
       _TranslationsResourcesSectionNl._(_root);
@@ -1178,9 +1183,6 @@ class _TranslationsCommonNl extends TranslationsCommonDe {
 
   // Translations
   @override
-  late final _TranslationsCommonBottomSheetNl bottom_sheet =
-      _TranslationsCommonBottomSheetNl._(_root);
-  @override
   late final _TranslationsCommonSaleStatusNl sale_status =
       _TranslationsCommonSaleStatusNl._(_root);
   @override
@@ -1309,6 +1311,9 @@ class _TranslationsCommonNl extends TranslationsCommonDe {
   @override
   late final _TranslationsCommonSearchInNl search_in =
       _TranslationsCommonSearchInNl._(_root);
+  @override
+  late final _TranslationsCommonPickerNl picker =
+      _TranslationsCommonPickerNl._(_root);
 }
 
 // Path: auth
@@ -2257,6 +2262,8 @@ class _TranslationsFinancesCategoriesNl
   @override
   late final _TranslationsFinancesCategoriesMonthsShortNl months_short =
       _TranslationsFinancesCategoriesMonthsShortNl._(_root);
+  @override
+  String get add_new => 'Nieuwe categorie';
 }
 
 // Path: finances.add
@@ -4093,20 +4100,6 @@ class _TranslationsEggLifecycleNl extends TranslationsEggLifecycleDe {
   String get confirm_delete => 'Ei verwijderen?';
 }
 
-// Path: common.bottom_sheet
-class _TranslationsCommonBottomSheetNl extends TranslationsCommonBottomSheetDe {
-  _TranslationsCommonBottomSheetNl._(TranslationsNl root)
-      : this._root = root,
-        super.internal(root);
-
-  final TranslationsNl _root; // ignore: unused_field
-
-  // Translations
-  @override
-  String search_empty_builder_text({required Object Text}) =>
-      'De zoekopdracht naar ${Text} heeft helaas niets opgeleverd.';
-}
-
 // Path: common.sale_status
 class _TranslationsCommonSaleStatusNl extends TranslationsCommonSaleStatusDe {
   _TranslationsCommonSaleStatusNl._(TranslationsNl root)
@@ -4273,6 +4266,27 @@ class _TranslationsCommonSearchInNl extends TranslationsCommonSearchInDe {
   String get colors => 'Kleuren zoeken';
   @override
   String get categories => 'Categorieën zoeken';
+}
+
+// Path: common.picker
+class _TranslationsCommonPickerNl extends TranslationsCommonPickerDe {
+  _TranslationsCommonPickerNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get empty => 'Nog geen vermeldingen';
+  @override
+  String get no_match => 'Niets gevonden';
+  @override
+  String create({required Object Name}) => '“${Name}” aanmaken';
+  @override
+  String get name => 'Naam';
+  @override
+  String get save => 'Aanmaken';
 }
 
 // Path: auth.validators

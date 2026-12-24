@@ -411,6 +411,8 @@ class _TranslationsColorsFr extends TranslationsColorsDe {
   @override
   late final _TranslationsColorsStatsFr stats =
       _TranslationsColorsStatsFr._(_root);
+  @override
+  String get add_new => 'Nouvelle couleur';
 }
 
 // Path: cages
@@ -485,6 +487,8 @@ class _TranslationsCagesFr extends TranslationsCagesDe {
       _TranslationsCagesTypesFr._(_root);
   @override
   String brood_day({required Object Day}) => 'Couvée · jour ${Day}';
+  @override
+  String get add_new => 'Nouvelle volière';
 }
 
 // Path: species
@@ -585,6 +589,8 @@ class _TranslationsSpeciesFr extends TranslationsSpeciesDe {
   String get duplicate_warning => 'Une espèce portant ce nom existe déjà.';
   @override
   String get image_remove => 'Supprimer l\'image';
+  @override
+  String get add_new => 'Nouvelle espèce';
 }
 
 // Path: contacts
@@ -640,6 +646,8 @@ class _TranslationsContactsFr extends TranslationsContactsDe {
   @override
   late final _TranslationsContactsAccountFr account =
       _TranslationsContactsAccountFr._(_root);
+  @override
+  String get add_new => 'Nouveau contact';
 }
 
 // Path: breeding_planner
@@ -789,9 +797,6 @@ class _TranslationsResourcesFr extends TranslationsResourcesDe {
         one: 'Utilisé par un oiseau',
         other: 'Utilisé par ${N} oiseaux',
       );
-  @override
-  String get no_search_results =>
-      'Aucun résultat, appuyez sur « Ajouter » pour créer une nouvelle entrée.';
   @override
   late final _TranslationsResourcesSectionFr section =
       _TranslationsResourcesSectionFr._(_root);
@@ -1178,9 +1183,6 @@ class _TranslationsCommonFr extends TranslationsCommonDe {
 
   // Translations
   @override
-  late final _TranslationsCommonBottomSheetFr bottom_sheet =
-      _TranslationsCommonBottomSheetFr._(_root);
-  @override
   late final _TranslationsCommonSaleStatusFr sale_status =
       _TranslationsCommonSaleStatusFr._(_root);
   @override
@@ -1309,6 +1311,9 @@ class _TranslationsCommonFr extends TranslationsCommonDe {
   @override
   late final _TranslationsCommonSearchInFr search_in =
       _TranslationsCommonSearchInFr._(_root);
+  @override
+  late final _TranslationsCommonPickerFr picker =
+      _TranslationsCommonPickerFr._(_root);
 }
 
 // Path: auth
@@ -2258,6 +2263,8 @@ class _TranslationsFinancesCategoriesFr
   @override
   late final _TranslationsFinancesCategoriesMonthsShortFr months_short =
       _TranslationsFinancesCategoriesMonthsShortFr._(_root);
+  @override
+  String get add_new => 'Nouvelle catégorie';
 }
 
 // Path: finances.add
@@ -4100,20 +4107,6 @@ class _TranslationsEggLifecycleFr extends TranslationsEggLifecycleDe {
   String get confirm_delete => 'Supprimer l\'œuf ?';
 }
 
-// Path: common.bottom_sheet
-class _TranslationsCommonBottomSheetFr extends TranslationsCommonBottomSheetDe {
-  _TranslationsCommonBottomSheetFr._(TranslationsFr root)
-      : this._root = root,
-        super.internal(root);
-
-  final TranslationsFr _root; // ignore: unused_field
-
-  // Translations
-  @override
-  String search_empty_builder_text({required Object Text}) =>
-      'La recherche de ${Text} n\'a malheureusement donné aucun résultat.';
-}
-
 // Path: common.sale_status
 class _TranslationsCommonSaleStatusFr extends TranslationsCommonSaleStatusDe {
   _TranslationsCommonSaleStatusFr._(TranslationsFr root)
@@ -4280,6 +4273,27 @@ class _TranslationsCommonSearchInFr extends TranslationsCommonSearchInDe {
   String get colors => 'Rechercher des couleurs';
   @override
   String get categories => 'Rechercher des catégories';
+}
+
+// Path: common.picker
+class _TranslationsCommonPickerFr extends TranslationsCommonPickerDe {
+  _TranslationsCommonPickerFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get empty => 'Aucune entrée pour le moment';
+  @override
+  String get no_match => 'Aucun résultat';
+  @override
+  String create({required Object Name}) => 'Créer « ${Name} »';
+  @override
+  String get name => 'Nom';
+  @override
+  String get save => 'Créer';
 }
 
 // Path: auth.validators

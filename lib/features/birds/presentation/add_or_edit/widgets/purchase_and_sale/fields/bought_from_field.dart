@@ -1,10 +1,9 @@
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/birds_extension.dart';
-import 'package:birdbreeder/features/birds/presentation/add_or_edit/cubit/bird_cubit.dart';
-import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/widgets/bird_dropdown_property_field.dart';
+import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/widgets/bird_property_field.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/contact/entity/contact.dart';
-import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
+import 'package:birdbreeder/shared/widgets/picker/contact_picker_field.dart';
 
 class BoughtFromField extends StatelessWidget {
   const BoughtFromField({
@@ -14,30 +13,23 @@ class BoughtFromField extends StatelessWidget {
 
   final Bird bird;
 
-  bool filterFn(Contact item, String filter) {
-    return item.fullName.toLowerCase().contains(filter.toLowerCase());
-  }
-
   @override
   Widget build(BuildContext context) {
-    final contacts =
-        context.watch<BirdBreederCubit>().state.birdBreederResources.contacts;
-
-    return BirdDropdownPropertyField<Contact>(
+    final label = context.tr.common.bought.from;
+    return BirdPropertyField<Contact>(
       bird: bird,
-      label: context.tr.common.bought.from,
+      label: label,
       name: 'bought_from_field',
       select: (b) => b.boughtFromResolved,
       apply: (b, v) => b.copyWith(boughtFromId: v?.id),
-      title: context.tr.bird.select_bought_from_label,
-      filterFn: filterFn,
-      compareFn: (a, b) => a.id == b.id,
-      items: contacts,
-      itemAsString: (item) => item.fullName,
-      selectedItem: bird.boughtFromResolved,
-      onClear: () => context.read<BirdCubit>().changeBird(
-            bird.copyWith(boughtFromId: null),
-          ),
+      builder: (context, initialValue, onChanged) => ContactPickerField(
+        name: 'bought_from_field',
+        initialValue: initialValue,
+        labelText: label,
+        labelAbove: true,
+        title: context.tr.bird.select_bought_from_label,
+        onChanged: onChanged,
+      ),
     );
   }
 }

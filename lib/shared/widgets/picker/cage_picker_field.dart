@@ -35,6 +35,7 @@ class CagePickerField extends StatelessWidget {
       filterFn: (item, filter) =>
           item.name?.toLowerCase().contains(filter.toLowerCase()) ?? false,
       title: context.tr.cages.select,
+      addLabel: context.tr.cages.add_new,
       onAdd: (String name) async {
         final newCage = await context
             .read<BirdBreederCubit>()

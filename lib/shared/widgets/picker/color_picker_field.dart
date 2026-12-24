@@ -32,6 +32,7 @@ class ColorPickerField extends StatelessWidget {
       filterFn: (item, filter) =>
           item.name?.toLowerCase().contains(filter.toLowerCase()) ?? false,
       title: context.tr.colors.select,
+      addLabel: context.tr.colors.add_new,
       onAdd: (String name) async {
         final newColor = await context
             .read<BirdBreederCubit>()

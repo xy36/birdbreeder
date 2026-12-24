@@ -67,7 +67,8 @@
                 "mar": "mrt",
                 "apr": "apr",
                 "may": "mei"
-            }
+            },
+            "add_new": "Nieuwe categorie"
         },
         "delete": "Boeking verwijderen?",
         "add": {
@@ -545,7 +546,8 @@
             "birds": "Vogels",
             "male_roosters": "Mannen",
             "female_hens": "Poppen"
-        }
+        },
+        "add_new": "Nieuwe kleur"
     },
     "cages": {
         "title": "Volières",
@@ -594,7 +596,8 @@
             "breeding_box": "Broedkooi",
             "quarantine": "Quarantaine"
         },
-        "brood_day(day)": "Broed · dag {{day}}"
+        "brood_day(day)": "Broed · dag {{day}}",
+        "add_new": "Nieuwe volière"
     },
     "species": {
         "title": "Soorten",
@@ -646,7 +649,8 @@
         },
         "already_added": "Al toegevoegd",
         "duplicate_warning": "Er bestaat al een soort met deze naam.",
-        "image_remove": "Afbeelding verwijderen"
+        "image_remove": "Afbeelding verwijderen",
+        "add_new": "Nieuwe soort"
     },
     "contacts": {
         "title(count)": "Contacten ({{count}})",
@@ -742,7 +746,8 @@
             "my_code_hint": "Geef deze code aan kwekers van wie je vogels krijgt. Zij zien dan je naam en kwekersnummer en kunnen vogels direct in je app overdragen.",
             "copy": "Code kopiëren",
             "copied": "Code gekopieerd"
-        }
+        },
+        "add_new": "Nieuw contact"
     },
     "breeding_planner": {
         "title": "Kweekplanning",
@@ -837,7 +842,6 @@
             "one": "Gebruikt bij één vogel",
             "other": "Gebruikt bij {{n}} vogels"
         },
-        "no_search_results": "Niets gevonden, tik op \"Toevoegen\" om een nieuwe vermelding te maken.",
         "section": {
             "identity": "Identiteit",
             "basics": "Basisgegevens",
@@ -1280,9 +1284,6 @@
         }
     },
     "common": {
-        "bottom_sheet": {
-            "search_empty_builder_text(text)": "De zoekopdracht naar {{text}} heeft helaas niets opgeleverd."
-        },
         "sale_status": {
             "name": "Aan-/verkoopstatus",
             "not_for_sale": "Niet te koop",
@@ -1390,6 +1391,13 @@
             "species": "Soorten zoeken",
             "colors": "Kleuren zoeken",
             "categories": "Categorieën zoeken"
+        },
+        "picker": {
+            "empty": "Nog geen vermeldingen",
+            "no_match": "Niets gevonden",
+            "create": "“{{name}}” aanmaken",
+            "name": "Naam",
+            "save": "Aanmaken"
         }
     },
     "auth": {

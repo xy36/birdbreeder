@@ -1,5 +1,6 @@
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/named_field.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 
 class GenericPickerField<T> extends StatelessWidget {
@@ -19,7 +20,9 @@ class GenericPickerField<T> extends StatelessWidget {
     this.prefixIcon,
     this.clearable = true,
     this.filterFn,
-    this.onAdd, // if provided and using default picker, shows an "Add" flow
+    this.onAdd,
+    this.addLabel,
+    this.labelAbove = false,
     this.decoration,
     this.pickerBuilder, // custom picker UI if you prefer your own
     this.selectedItemBuilder,
@@ -64,8 +67,15 @@ class GenericPickerField<T> extends StatelessWidget {
   /// Optional custom ListTile for an item in the default picker
   final Widget Function(BuildContext context, T item, int index) itemBuilder;
 
-  /// Optional "Add" handler for the default picker (appears when typed text doesn't match)
+  /// Creates an entry from its name; without it the picker offers none.
   final Future<T?> Function(String name)? onAdd;
+
+  /// Names the row of the picker that creates an entry, such as "New color".
+  final String? addLabel;
+
+  /// Whether the name already stands above the field. The field then shows it
+  /// as a placeholder only.
+  final bool labelAbove;
 
   /// Title for the default picker
   final String title;
@@ -97,10 +107,14 @@ class GenericPickerField<T> extends StatelessWidget {
 
         final deco = decoration ??
             InputDecoration(
-              labelText: labelText ?? context.tr.common.hint.select,
+              labelText: labelAbove
+                  ? null
+                  : labelText ?? context.tr.common.hint.select,
+              hint: labelAbove ? NameHint(labelText ?? title) : null,
+              contentPadding: labelAbove ? const EdgeInsets.all(8) : null,
               prefixIcon: prefixIcon != null ? Icon(prefixIcon) : null,
               errorText: field.errorText,
-              hintText: hintText,
+              hintText: labelAbove ? null : hintText,
               enabled: enabled,
               suffixIcon: hasValue && enabled && clearable
                   ? IconButton(
@@ -115,13 +129,11 @@ class GenericPickerField<T> extends StatelessWidget {
                   : null,
             );
 
-        return InkWell(
+        final input = InkWell(
           borderRadius: BorderRadius.circular(12),
           onTap: !enabled
               ? null
               : () async {
-                  FocusManager.instance.primaryFocus?.unfocus();
-
                   final T? picked;
                   if (pickerBuilder != null) {
                     picked = await pickerBuilder!(context, values, field.value);
@@ -131,9 +143,12 @@ class GenericPickerField<T> extends StatelessWidget {
                       values: values,
                       title: title,
                       filterFn: filterFn,
+                      nameOf: displayStringFor,
                       itemBuilder: itemBuilder,
                       onAdd: onAdd,
-                      initialValue: initialValue,
+                      addLabel: addLabel,
+                      initialValue: field.value,
+                      anchored: true,
                     );
                   }
 
@@ -153,6 +168,9 @@ class GenericPickerField<T> extends StatelessWidget {
                 ),
           ),
         );
+        return labelAbove
+            ? NamedField(label: labelText ?? title, child: input)
+            : input;
       },
     );
   }

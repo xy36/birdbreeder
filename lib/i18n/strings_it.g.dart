@@ -411,6 +411,8 @@ class _TranslationsColorsIt extends TranslationsColorsDe {
   @override
   late final _TranslationsColorsStatsIt stats =
       _TranslationsColorsStatsIt._(_root);
+  @override
+  String get add_new => 'Nuovo colore';
 }
 
 // Path: cages
@@ -485,6 +487,8 @@ class _TranslationsCagesIt extends TranslationsCagesDe {
       _TranslationsCagesTypesIt._(_root);
   @override
   String brood_day({required Object Day}) => 'Covata · giorno ${Day}';
+  @override
+  String get add_new => 'Nuova voliera';
 }
 
 // Path: species
@@ -585,6 +589,8 @@ class _TranslationsSpeciesIt extends TranslationsSpeciesDe {
   String get duplicate_warning => 'Esiste già una specie con questo nome.';
   @override
   String get image_remove => 'Rimuovi immagine';
+  @override
+  String get add_new => 'Nuova specie';
 }
 
 // Path: contacts
@@ -640,6 +646,8 @@ class _TranslationsContactsIt extends TranslationsContactsDe {
   @override
   late final _TranslationsContactsAccountIt account =
       _TranslationsContactsAccountIt._(_root);
+  @override
+  String get add_new => 'Nuovo contatto';
 }
 
 // Path: breeding_planner
@@ -789,9 +797,6 @@ class _TranslationsResourcesIt extends TranslationsResourcesDe {
         one: 'Usato da un uccello',
         other: 'Usato da ${N} uccelli',
       );
-  @override
-  String get no_search_results =>
-      'Nessun risultato, tocca «Aggiungi» per creare una nuova voce.';
   @override
   late final _TranslationsResourcesSectionIt section =
       _TranslationsResourcesSectionIt._(_root);
@@ -1178,9 +1183,6 @@ class _TranslationsCommonIt extends TranslationsCommonDe {
 
   // Translations
   @override
-  late final _TranslationsCommonBottomSheetIt bottom_sheet =
-      _TranslationsCommonBottomSheetIt._(_root);
-  @override
   late final _TranslationsCommonSaleStatusIt sale_status =
       _TranslationsCommonSaleStatusIt._(_root);
   @override
@@ -1309,6 +1311,9 @@ class _TranslationsCommonIt extends TranslationsCommonDe {
   @override
   late final _TranslationsCommonSearchInIt search_in =
       _TranslationsCommonSearchInIt._(_root);
+  @override
+  late final _TranslationsCommonPickerIt picker =
+      _TranslationsCommonPickerIt._(_root);
 }
 
 // Path: auth
@@ -2257,6 +2262,8 @@ class _TranslationsFinancesCategoriesIt
   @override
   late final _TranslationsFinancesCategoriesMonthsShortIt months_short =
       _TranslationsFinancesCategoriesMonthsShortIt._(_root);
+  @override
+  String get add_new => 'Nuova categoria';
 }
 
 // Path: finances.add
@@ -4095,20 +4102,6 @@ class _TranslationsEggLifecycleIt extends TranslationsEggLifecycleDe {
   String get confirm_delete => 'Eliminare l\'uovo?';
 }
 
-// Path: common.bottom_sheet
-class _TranslationsCommonBottomSheetIt extends TranslationsCommonBottomSheetDe {
-  _TranslationsCommonBottomSheetIt._(TranslationsIt root)
-      : this._root = root,
-        super.internal(root);
-
-  final TranslationsIt _root; // ignore: unused_field
-
-  // Translations
-  @override
-  String search_empty_builder_text({required Object Text}) =>
-      'La ricerca di ${Text} purtroppo non ha dato risultati.';
-}
-
 // Path: common.sale_status
 class _TranslationsCommonSaleStatusIt extends TranslationsCommonSaleStatusDe {
   _TranslationsCommonSaleStatusIt._(TranslationsIt root)
@@ -4275,6 +4268,27 @@ class _TranslationsCommonSearchInIt extends TranslationsCommonSearchInDe {
   String get colors => 'Cerca colori';
   @override
   String get categories => 'Cerca categorie';
+}
+
+// Path: common.picker
+class _TranslationsCommonPickerIt extends TranslationsCommonPickerDe {
+  _TranslationsCommonPickerIt._(TranslationsIt root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsIt _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get empty => 'Ancora nessuna voce';
+  @override
+  String get no_match => 'Nessun risultato';
+  @override
+  String create({required Object Name}) => 'Crea «${Name}»';
+  @override
+  String get name => 'Nome';
+  @override
+  String get save => 'Crea';
 }
 
 // Path: auth.validators

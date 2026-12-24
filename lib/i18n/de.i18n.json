@@ -67,7 +67,8 @@
                 "mar": "Mär",
                 "apr": "Apr",
                 "may": "Mai"
-            }
+            },
+            "add_new": "Neue Kategorie"
         },
         "delete": "Eintrag löschen?",
         "add": {
@@ -545,7 +546,8 @@
             "birds": "Vögel",
             "male_roosters": "Hähne",
             "female_hens": "Hennen"
-        }
+        },
+        "add_new": "Neue Farbe"
     },
     "cages": {
         "title": "Volieren",
@@ -594,7 +596,8 @@
             "breeding_box": "Zuchtbox",
             "quarantine": "Quarantäne"
         },
-        "brood_day(day)": "Brut · Tag {{day}}"
+        "brood_day(day)": "Brut · Tag {{day}}",
+        "add_new": "Neue Voliere"
     },
     "species": {
         "title": "Arten",
@@ -646,7 +649,8 @@
         },
         "already_added": "Bereits angelegt",
         "duplicate_warning": "Eine Art mit diesem Namen existiert bereits.",
-        "image_remove": "Bild entfernen"
+        "image_remove": "Bild entfernen",
+        "add_new": "Neue Art"
     },
     "contacts": {
         "title(count)": "Kontakte ({{count}})",
@@ -742,7 +746,8 @@
             "my_code_hint": "Gib diesen Code an Züchter weiter, von denen du Vögel bekommst. Sie sehen dann deinen Namen und deine Züchternummer und können dir Vögel direkt in die App übergeben.",
             "copy": "Code kopieren",
             "copied": "Code kopiert"
-        }
+        },
+        "add_new": "Neuer Kontakt"
     },
     "breeding_planner": {
         "title": "Zuchtplanung",
@@ -837,7 +842,6 @@
             "one": "Verwendet in einem Vogel",
             "other": "Verwendet in {{n}} Vögel"
         },
-        "no_search_results": "Nichts gefunden, klick auf \"Hinzufügen\" um einen neuen Eintrag zu erstellen.",
         "section": {
             "identity": "Identität",
             "basics": "Grunddaten",
@@ -1280,9 +1284,6 @@
         }
     },
     "common": {
-        "bottom_sheet": {
-            "search_empty_builder_text(text)": "Die Suche nach {{text}} hat leider nichts ergeben."
-        },
         "sale_status": {
             "name": "Kauf/Verkaufsstatus",
             "not_for_sale": "Nicht zum Verkauf",
@@ -1390,6 +1391,13 @@
             "species": "Arten suchen",
             "colors": "Farben suchen",
             "categories": "Kategorien suchen"
+        },
+        "picker": {
+            "empty": "Noch keine Einträge",
+            "no_match": "Nichts gefunden",
+            "create": "„{{name}}“ anlegen",
+            "name": "Name",
+            "save": "Anlegen"
         }
     },
     "auth": {

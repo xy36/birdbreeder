@@ -67,7 +67,8 @@
                 "mar": "Mar",
                 "apr": "Apr",
                 "may": "May"
-            }
+            },
+            "add_new": "New category"
         },
         "delete": "Delete entry?",
         "add": {
@@ -545,7 +546,8 @@
             "birds": "Birds",
             "male_roosters": "Cocks",
             "female_hens": "Hens"
-        }
+        },
+        "add_new": "New color"
     },
     "cages": {
         "title": "Aviaries",
@@ -594,7 +596,8 @@
             "breeding_box": "Breeding box",
             "quarantine": "Quarantine"
         },
-        "brood_day(day)": "Brood · day {{day}}"
+        "brood_day(day)": "Brood · day {{day}}",
+        "add_new": "New aviary"
     },
     "species": {
         "title": "Species",
@@ -646,7 +649,8 @@
         },
         "already_added": "Already added",
         "duplicate_warning": "A species with this name already exists.",
-        "image_remove": "Remove image"
+        "image_remove": "Remove image",
+        "add_new": "New species"
     },
     "contacts": {
         "title(count)": "Contacts ({{count}})",
@@ -742,7 +746,8 @@
             "my_code_hint": "Give this code to breeders you get birds from. They then see your name and breeder number and can hand birds over directly into your app.",
             "copy": "Copy code",
             "copied": "Code copied"
-        }
+        },
+        "add_new": "New contact"
     },
     "breeding_planner": {
         "title": "Breeding plan",
@@ -837,7 +842,6 @@
             "one": "Used by one bird",
             "other": "Used by {{n}} birds"
         },
-        "no_search_results": "Nothing found, tap \"Add\" to create a new entry.",
         "section": {
             "identity": "Identity",
             "basics": "Basics",
@@ -1280,9 +1284,6 @@
         }
     },
     "common": {
-        "bottom_sheet": {
-            "search_empty_builder_text(text)": "The search for {{text}} returned no results."
-        },
         "sale_status": {
             "name": "Purchase/sale status",
             "not_for_sale": "Not for sale",
@@ -1390,6 +1391,13 @@
             "species": "Search species",
             "colors": "Search colors",
             "categories": "Search categories"
+        },
+        "picker": {
+            "empty": "No entries yet",
+            "no_match": "Nothing found",
+            "create": "Create “{{name}}”",
+            "name": "Name",
+            "save": "Create"
         }
     },
     "auth": {

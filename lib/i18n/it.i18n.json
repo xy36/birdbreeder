@@ -67,7 +67,8 @@
                 "mar": "mar",
                 "apr": "apr",
                 "may": "mag"
-            }
+            },
+            "add_new": "Nuova categoria"
         },
         "delete": "Eliminare la voce?",
         "add": {
@@ -545,7 +546,8 @@
             "birds": "Uccelli",
             "male_roosters": "Maschi",
             "female_hens": "Femmine"
-        }
+        },
+        "add_new": "Nuovo colore"
     },
     "cages": {
         "title": "Voliere",
@@ -594,7 +596,8 @@
             "breeding_box": "Gabbia da cova",
             "quarantine": "Quarantena"
         },
-        "brood_day(day)": "Covata · giorno {{day}}"
+        "brood_day(day)": "Covata · giorno {{day}}",
+        "add_new": "Nuova voliera"
     },
     "species": {
         "title": "Specie",
@@ -646,7 +649,8 @@
         },
         "already_added": "Già presente",
         "duplicate_warning": "Esiste già una specie con questo nome.",
-        "image_remove": "Rimuovi immagine"
+        "image_remove": "Rimuovi immagine",
+        "add_new": "Nuova specie"
     },
     "contacts": {
         "title(count)": "Contatti ({{count}})",
@@ -742,7 +746,8 @@
             "my_code_hint": "Dai questo codice agli allevatori da cui ricevi uccelli. Vedranno il tuo nome e il tuo numero di allevatore e potranno consegnarti uccelli direttamente nell'app.",
             "copy": "Copia codice",
             "copied": "Codice copiato"
-        }
+        },
+        "add_new": "Nuovo contatto"
     },
     "breeding_planner": {
         "title": "Piano di allevamento",
@@ -837,7 +842,6 @@
             "one": "Usato da un uccello",
             "other": "Usato da {{n}} uccelli"
         },
-        "no_search_results": "Nessun risultato, tocca «Aggiungi» per creare una nuova voce.",
         "section": {
             "identity": "Identità",
             "basics": "Dati di base",
@@ -1280,9 +1284,6 @@
         }
     },
     "common": {
-        "bottom_sheet": {
-            "search_empty_builder_text(text)": "La ricerca di {{text}} purtroppo non ha dato risultati."
-        },
         "sale_status": {
             "name": "Stato acquisto/vendita",
             "not_for_sale": "Non in vendita",
@@ -1390,6 +1391,13 @@
             "species": "Cerca specie",
             "colors": "Cerca colori",
             "categories": "Cerca categorie"
+        },
+        "picker": {
+            "empty": "Ancora nessuna voce",
+            "no_match": "Nessun risultato",
+            "create": "Crea «{{name}}»",
+            "name": "Nome",
+            "save": "Crea"
         }
     },
     "auth": {

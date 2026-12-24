@@ -12,6 +12,9 @@ class ContactPickerField extends StatelessWidget {
     this.onChanged,
     this.hintText,
     this.labelText,
+    this.name = 'contact_selector',
+    this.title,
+    this.labelAbove = false,
   });
 
   final Contact? initialValue;
@@ -20,10 +23,20 @@ class ContactPickerField extends StatelessWidget {
   final String? labelText;
   final String? hintText;
 
+  /// Name of the form field.
+  final String name;
+
+  /// Title of the list, if not the general one.
+  final String? title;
+
+  /// Whether the label already stands above the field.
+  final bool labelAbove;
+
   @override
   Widget build(BuildContext context) {
     return GenericPickerField<Contact>(
-      name: 'contact_selector',
+      name: name,
+      labelAbove: labelAbove,
       values:
           context.watch<BirdBreederCubit>().state.birdBreederResources.contacts,
       displayStringFor: (contact) => contact.fullName.ifIsEmpty('—'),
@@ -41,7 +54,8 @@ class ContactPickerField extends StatelessWidget {
         return item.fullName.toLowerCase().contains(query) ||
             (item.number?.toLowerCase().contains(query) ?? false);
       },
-      title: context.tr.contacts.select,
+      title: title ?? context.tr.contacts.select,
+      addLabel: context.tr.contacts.add_new,
       onAdd: (String name) async {
         final newContact = await context.read<BirdBreederCubit>().addContact(
               Contact.create().copyWith(lastName: name),
