@@ -74,6 +74,20 @@ extension BirdBreederCubitBirdsX on BirdBreederCubit {
     return updated;
   }
 
+  /// Updates several birds and shows the change once; returns those saved.
+  Future<List<Bird>> updateBirds(List<Bird> changed) async {
+    push(loading());
+    final saved = <Bird>[];
+    for (final bird in changed) {
+      final result = await _birdsRepository.update(bird.id, bird);
+      if (result.asValue case final value?) saved.add(value.value);
+    }
+    final byId = {for (final bird in saved) bird.id: bird};
+    _emitUpdatedBirds([for (final bird in birds) byId[bird.id] ?? bird]);
+    if (saved.length < changed.length) presentUpdateFailed();
+    return saved;
+  }
+
   /// Moves [bird] into the trash with its photos and health records.
   ///
   /// Eggs keep their link to the bird, so restoring it brings the link

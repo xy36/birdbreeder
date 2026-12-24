@@ -5,6 +5,7 @@ import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/account/widgets/account_ui.dart';
 import 'package:birdbreeder/features/breedings/breeding_pair_details/egg_lifecycle_sheet.dart';
 import 'package:birdbreeder/features/finances/widgets/add_finances_sheet.dart';
+import 'package:birdbreeder/features/foreign_birds/foreign_birds_offers.dart';
 import 'package:birdbreeder/features/home/domain/breeding_calendar.dart';
 import 'package:birdbreeder/features/home/domain/home_summary.dart';
 import 'package:birdbreeder/features/menu/presentation/cubit/menu_cubit.dart';
@@ -61,6 +62,7 @@ class HomePage extends StatelessWidget {
                     hatchesThisWeek: summary.hatchesThisWeek,
                     taskCount: summary.tasks.length,
                   ),
+                  const ForeignBirdsHomeCard(),
                   const SizedBox(height: 20),
                   _HomeSections(summary: summary),
                 ],

@@ -823,6 +823,56 @@ class FinancesRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [ForeignBirdsPage]
+class ForeignBirdsRoute extends PageRouteInfo<ForeignBirdsRouteArgs> {
+  ForeignBirdsRoute({
+    Key? key,
+    Set<String>? onlyIds,
+    List<PageRouteInfo>? children,
+  }) : super(
+          ForeignBirdsRoute.name,
+          args: ForeignBirdsRouteArgs(key: key, onlyIds: onlyIds),
+          initialChildren: children,
+        );
+
+  static const String name = 'ForeignBirdsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<ForeignBirdsRouteArgs>(
+        orElse: () => const ForeignBirdsRouteArgs(),
+      );
+      return ForeignBirdsPage(key: args.key, onlyIds: args.onlyIds);
+    },
+  );
+}
+
+class ForeignBirdsRouteArgs {
+  const ForeignBirdsRouteArgs({this.key, this.onlyIds});
+
+  final Key? key;
+
+  final Set<String>? onlyIds;
+
+  @override
+  String toString() {
+    return 'ForeignBirdsRouteArgs{key: $key, onlyIds: $onlyIds}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ForeignBirdsRouteArgs) return false;
+    return key == other.key &&
+        const SetEquality<String>().equals(onlyIds, other.onlyIds);
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ const SetEquality<String>().hash(onlyIds);
+}
+
+/// generated route for
 /// [HomePage]
 class HomeRoute extends PageRouteInfo<void> {
   const HomeRoute({List<PageRouteInfo>? children})

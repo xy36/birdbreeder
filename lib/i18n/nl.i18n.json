@@ -2369,5 +2369,43 @@
         "grace_register": "Account aanmaken",
         "locked_banner": "Zonder account kun je je gegevens alleen nog bekijken en exporteren.",
         "locked_refused": "Niet opgeslagen. Maak een gratis account aan om door te werken."
+    },
+    "foreign_birds": {
+        "title": "Als verkocht markeren",
+        "intro": "Deze vogels zijn van een ander contact. Heb je ze verkocht, dan legt de app de huidige eigenaar vast als koper. Ze tellen dan niet meer mee in je bestand en staan in geen volière meer. Stambomen veranderen niet.",
+        "bred_title": "Door jou gekweekt",
+        "bred_hint": "Waarschijnlijk verkocht, daarom al geselecteerd",
+        "others_title": "Andere of onbekende kweker",
+        "others_hint": "Dit kunnen ook voorouders van anderen of geleende vogels zijn. Selecteer alleen wat je hebt verkocht.",
+        "buyer(name)": "Koper: {{name}}",
+        "choose": "Vogels selecteren",
+        "action(param=count)": {
+            "one": "{{count}} vogel als verkocht markeren",
+            "other": "{{count}} vogels als verkocht markeren"
+        },
+        "confirm_title(param=count)": {
+            "one": "{{count}} vogel als verkocht markeren?",
+            "other": "{{count}} vogels als verkocht markeren?"
+        },
+        "confirm_body": "De huidige eigenaar wordt de koper. De verkoopdatum blijft leeg; je kunt die bij de vogel aanvullen.",
+        "backup_note": "De app maakt eerst een back-up.",
+        "confirm": "Als verkocht markeren",
+        "backup_failed": "De back-up is mislukt. Er is niets gewijzigd.",
+        "none": "Geen enkele vogel is van een ander contact.",
+        "done(param=count)": {
+            "one": "{{count}} vogel is als verkocht vastgelegd",
+            "other": "{{count}} vogels zijn als verkocht vastgelegd"
+        },
+        "done_hint": "Je ziet de verkoop bij de koper onder ‘Contacten’.",
+        "undo": "Ongedaan maken",
+        "finish": "Klaar",
+        "offer_title(param=count)": {
+            "one": "{{count}} vogel is van een ander contact",
+            "other": "{{count}} vogels zijn van een ander contact"
+        },
+        "offer_body": "Verkocht? Leg dan de verkoop vast.",
+        "offer_hide_hint": "Je vindt dit later terug onder ‘Account’.",
+        "offer_action": "Bekijken",
+        "offer_hide": "Verbergen"
     }
 }

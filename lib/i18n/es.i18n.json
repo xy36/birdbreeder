@@ -2369,5 +2369,43 @@
         "grace_register": "Crear cuenta",
         "locked_banner": "Sin una cuenta solo puedes ver y exportar tus datos.",
         "locked_refused": "No se ha guardado. Crea una cuenta gratuita para seguir trabajando."
+    },
+    "foreign_birds": {
+        "title": "Marcar como vendidos",
+        "intro": "Estos pájaros pertenecen a otro contacto. Si los vendiste, la app registra al propietario actual como comprador. Dejan de contar en tu plantel y salen de su pajarera. Los pedigríes no cambian.",
+        "bred_title": "Criados por ti",
+        "bred_hint": "Probablemente vendidos, por eso ya están seleccionados",
+        "others_title": "Otro criador o desconocido",
+        "others_hint": "También pueden ser ancestros ajenos o pájaros prestados. Selecciona solo los que vendiste.",
+        "buyer(name)": "Comprador: {{name}}",
+        "choose": "Seleccionar pájaros",
+        "action(param=count)": {
+            "one": "Marcar {{count}} pájaro como vendido",
+            "other": "Marcar {{count}} pájaros como vendidos"
+        },
+        "confirm_title(param=count)": {
+            "one": "¿Marcar {{count}} pájaro como vendido?",
+            "other": "¿Marcar {{count}} pájaros como vendidos?"
+        },
+        "confirm_body": "El propietario actual pasa a ser el comprador. La fecha de venta queda vacía; puedes añadirla en el pájaro.",
+        "backup_note": "Antes, la app crea una copia de seguridad.",
+        "confirm": "Marcar como vendidos",
+        "backup_failed": "La copia de seguridad ha fallado. No se ha cambiado nada.",
+        "none": "Ningún pájaro pertenece a otro contacto.",
+        "done(param=count)": {
+            "one": "{{count}} pájaro está registrado como vendido",
+            "other": "{{count}} pájaros están registrados como vendidos"
+        },
+        "done_hint": "Verás la venta en el comprador, en «Contactos».",
+        "undo": "Deshacer",
+        "finish": "Listo",
+        "offer_title(param=count)": {
+            "one": "{{count}} pájaro pertenece a otro contacto",
+            "other": "{{count}} pájaros pertenecen a otro contacto"
+        },
+        "offer_body": "¿Vendido? Entonces registra la venta.",
+        "offer_hide_hint": "Lo encontrarás de nuevo en «Cuenta».",
+        "offer_action": "Ver",
+        "offer_hide": "Ocultar"
     }
 }

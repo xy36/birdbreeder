@@ -16,6 +16,7 @@ import 'package:birdbreeder/features/account/widgets/manual_backup_card.dart';
 import 'package:birdbreeder/features/account/widgets/price_booking_section.dart';
 import 'package:birdbreeder/features/account/widgets/profile_hero_card.dart';
 import 'package:birdbreeder/features/account/widgets/reminders_section.dart';
+import 'package:birdbreeder/features/foreign_birds/foreign_birds_offers.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/notifications/notification_service.dart';
@@ -94,6 +95,7 @@ class _AccountScreenState extends State<AccountScreen> {
                   const AccountCard(child: CurrencySection()),
                   const SizedBox(height: 8),
                   const AccountCard(child: PriceBookingSection()),
+                  const ForeignBirdsAccountSection(),
                   if (NotificationService.isSupported) ...[
                     const SizedBox(height: 16),
                     AccountSectionLabel(

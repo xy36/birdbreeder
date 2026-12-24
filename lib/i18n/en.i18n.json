@@ -2369,5 +2369,43 @@
         "grace_register": "Create account",
         "locked_banner": "Without an account you can only view and export your data.",
         "locked_refused": "Not saved. Create a free account to keep working."
+    },
+    "foreign_birds": {
+        "title": "Mark as sold",
+        "intro": "These birds belong to another contact. If you sold them, the app records the current owner as the buyer. They then no longer count as your stock and leave their aviary. Pedigrees do not change.",
+        "bred_title": "Bred by you",
+        "bred_hint": "Probably sold, so already selected",
+        "others_title": "Other or unknown breeder",
+        "others_hint": "These may also be someone else's ancestors or birds on loan. Select only what you sold.",
+        "buyer(name)": "Buyer: {{name}}",
+        "choose": "Select birds",
+        "action(param=count)": {
+            "one": "Mark {{count}} bird as sold",
+            "other": "Mark {{count}} birds as sold"
+        },
+        "confirm_title(param=count)": {
+            "one": "Mark {{count}} bird as sold?",
+            "other": "Mark {{count}} birds as sold?"
+        },
+        "confirm_body": "The current owner becomes the buyer. The sale date stays empty; you can add it on the bird.",
+        "backup_note": "The app creates a backup first.",
+        "confirm": "Mark as sold",
+        "backup_failed": "The backup failed. Nothing was changed.",
+        "none": "No bird belongs to another contact.",
+        "done(param=count)": {
+            "one": "{{count}} bird is recorded as sold",
+            "other": "{{count}} birds are recorded as sold"
+        },
+        "done_hint": "You will see the sale with the buyer under “Contacts”.",
+        "undo": "Undo",
+        "finish": "Done",
+        "offer_title(param=count)": {
+            "one": "{{count}} bird belongs to another contact",
+            "other": "{{count}} birds belong to another contact"
+        },
+        "offer_body": "Sold? Then record the sale.",
+        "offer_hide_hint": "You will find this again under “Account”.",
+        "offer_action": "View",
+        "offer_hide": "Hide"
     }
 }

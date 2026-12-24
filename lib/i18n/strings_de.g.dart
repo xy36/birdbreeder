@@ -112,6 +112,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final TranslationsBestandsDe bestands =
       TranslationsBestandsDe.internal(_root);
   late final TranslationsGateDe gate = TranslationsGateDe.internal(_root);
+  late final TranslationsForeignBirdsDe foreign_birds =
+      TranslationsForeignBirdsDe.internal(_root);
 }
 
 // Path: app
@@ -2471,6 +2473,111 @@ class TranslationsGateDe {
   /// de: 'Nicht gespeichert. Erstelle ein kostenloses Konto, um weiterzuarbeiten.'
   String get locked_refused =>
       'Nicht gespeichert. Erstelle ein kostenloses Konto, um weiterzuarbeiten.';
+}
+
+// Path: foreign_birds
+class TranslationsForeignBirdsDe {
+  TranslationsForeignBirdsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Als verkauft übernehmen'
+  String get title => 'Als verkauft übernehmen';
+
+  /// de: 'Diese Vögel gehören einem anderen Kontakt. Hast du sie verkauft, trägt die App den bisherigen Besitzer als Käufer ein. Sie zählen dann nicht mehr zu deinem Bestand und stehen in keiner Voliere mehr. Stammbäume ändern sich nicht.'
+  String get intro =>
+      'Diese Vögel gehören einem anderen Kontakt. Hast du sie verkauft, trägt die App den bisherigen Besitzer als Käufer ein. Sie zählen dann nicht mehr zu deinem Bestand und stehen in keiner Voliere mehr. Stammbäume ändern sich nicht.';
+
+  /// de: 'Von dir gezüchtet'
+  String get bred_title => 'Von dir gezüchtet';
+
+  /// de: 'Vermutlich verkauft, deshalb schon ausgewählt'
+  String get bred_hint => 'Vermutlich verkauft, deshalb schon ausgewählt';
+
+  /// de: 'Anderer oder unbekannter Züchter'
+  String get others_title => 'Anderer oder unbekannter Züchter';
+
+  /// de: 'Das können auch fremde Ahnen oder Leihvögel sein. Wähle nur, was du verkauft hast.'
+  String get others_hint =>
+      'Das können auch fremde Ahnen oder Leihvögel sein. Wähle nur, was du verkauft hast.';
+
+  /// de: 'Käufer: {{name}}'
+  String buyer({required Object Name}) => 'Käufer: ${Name}';
+
+  /// de: 'Vögel auswählen'
+  String get choose => 'Vögel auswählen';
+
+  /// de: '(one) {{{count}} Vogel übernehmen} (other) {{{count}} Vögel übernehmen}'
+  String action({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${Count} Vogel übernehmen',
+        other: '${Count} Vögel übernehmen',
+      );
+
+  /// de: '(one) {{{count}} Vogel als verkauft übernehmen?} (other) {{{count}} Vögel als verkauft übernehmen?}'
+  String confirm_title({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${Count} Vogel als verkauft übernehmen?',
+        other: '${Count} Vögel als verkauft übernehmen?',
+      );
+
+  /// de: 'Der bisherige Besitzer wird zum Käufer. Das Verkaufsdatum bleibt leer, du kannst es beim Vogel nachtragen.'
+  String get confirm_body =>
+      'Der bisherige Besitzer wird zum Käufer. Das Verkaufsdatum bleibt leer, du kannst es beim Vogel nachtragen.';
+
+  /// de: 'Vorher legt die App ein Backup an.'
+  String get backup_note => 'Vorher legt die App ein Backup an.';
+
+  /// de: 'Übernehmen'
+  String get confirm => 'Übernehmen';
+
+  /// de: 'Das Backup ist fehlgeschlagen. Es wurde nichts geändert.'
+  String get backup_failed =>
+      'Das Backup ist fehlgeschlagen. Es wurde nichts geändert.';
+
+  /// de: 'Kein Vogel gehört einem anderen Kontakt.'
+  String get none => 'Kein Vogel gehört einem anderen Kontakt.';
+
+  /// de: '(one) {{{count}} Vogel ist als verkauft eingetragen} (other) {{{count}} Vögel sind als verkauft eingetragen}'
+  String done({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${Count} Vogel ist als verkauft eingetragen',
+        other: '${Count} Vögel sind als verkauft eingetragen',
+      );
+
+  /// de: 'Den Verkauf siehst du beim Käufer unter „Kontakte“.'
+  String get done_hint => 'Den Verkauf siehst du beim Käufer unter „Kontakte“.';
+
+  /// de: 'Rückgängig machen'
+  String get undo => 'Rückgängig machen';
+
+  /// de: 'Fertig'
+  String get finish => 'Fertig';
+
+  /// de: '(one) {{{count}} Vogel gehört einem anderen Kontakt} (other) {{{count}} Vögel gehören einem anderen Kontakt}'
+  String offer_title({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
+        count,
+        one: '${Count} Vogel gehört einem anderen Kontakt',
+        other: '${Count} Vögel gehören einem anderen Kontakt',
+      );
+
+  /// de: 'Verkauft? Dann trage den Verkauf nach.'
+  String get offer_body => 'Verkauft? Dann trage den Verkauf nach.';
+
+  /// de: 'Unter „Konto“ findest du das später wieder.'
+  String get offer_hide_hint => 'Unter „Konto“ findest du das später wieder.';
+
+  /// de: 'Ansehen'
+  String get offer_action => 'Ansehen';
+
+  /// de: 'Ausblenden'
+  String get offer_hide => 'Ausblenden';
 }
 
 // Path: finances.categories

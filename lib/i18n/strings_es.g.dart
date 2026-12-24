@@ -151,6 +151,9 @@ class TranslationsEs extends Translations
       _TranslationsBestandsEs._(_root);
   @override
   late final _TranslationsGateEs gate = _TranslationsGateEs._(_root);
+  @override
+  late final _TranslationsForeignBirdsEs foreign_birds =
+      _TranslationsForeignBirdsEs._(_root);
 }
 
 // Path: app
@@ -2213,6 +2216,90 @@ class _TranslationsGateEs extends TranslationsGateDe {
   @override
   String get locked_refused =>
       'No se ha guardado. Crea una cuenta gratuita para seguir trabajando.';
+}
+
+// Path: foreign_birds
+class _TranslationsForeignBirdsEs extends TranslationsForeignBirdsDe {
+  _TranslationsForeignBirdsEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Marcar como vendidos';
+  @override
+  String get intro =>
+      'Estos pájaros pertenecen a otro contacto. Si los vendiste, la app registra al propietario actual como comprador. Dejan de contar en tu plantel y salen de su pajarera. Los pedigríes no cambian.';
+  @override
+  String get bred_title => 'Criados por ti';
+  @override
+  String get bred_hint =>
+      'Probablemente vendidos, por eso ya están seleccionados';
+  @override
+  String get others_title => 'Otro criador o desconocido';
+  @override
+  String get others_hint =>
+      'También pueden ser ancestros ajenos o pájaros prestados. Selecciona solo los que vendiste.';
+  @override
+  String buyer({required Object Name}) => 'Comprador: ${Name}';
+  @override
+  String get choose => 'Seleccionar pájaros';
+  @override
+  String action({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        count,
+        one: 'Marcar ${Count} pájaro como vendido',
+        other: 'Marcar ${Count} pájaros como vendidos',
+      );
+  @override
+  String confirm_title({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        count,
+        one: '¿Marcar ${Count} pájaro como vendido?',
+        other: '¿Marcar ${Count} pájaros como vendidos?',
+      );
+  @override
+  String get confirm_body =>
+      'El propietario actual pasa a ser el comprador. La fecha de venta queda vacía; puedes añadirla en el pájaro.';
+  @override
+  String get backup_note => 'Antes, la app crea una copia de seguridad.';
+  @override
+  String get confirm => 'Marcar como vendidos';
+  @override
+  String get backup_failed =>
+      'La copia de seguridad ha fallado. No se ha cambiado nada.';
+  @override
+  String get none => 'Ningún pájaro pertenece a otro contacto.';
+  @override
+  String done({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        count,
+        one: '${Count} pájaro está registrado como vendido',
+        other: '${Count} pájaros están registrados como vendidos',
+      );
+  @override
+  String get done_hint => 'Verás la venta en el comprador, en «Contactos».';
+  @override
+  String get undo => 'Deshacer';
+  @override
+  String get finish => 'Listo';
+  @override
+  String offer_title({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
+        count,
+        one: '${Count} pájaro pertenece a otro contacto',
+        other: '${Count} pájaros pertenecen a otro contacto',
+      );
+  @override
+  String get offer_body => '¿Vendido? Entonces registra la venta.';
+  @override
+  String get offer_hide_hint => 'Lo encontrarás de nuevo en «Cuenta».';
+  @override
+  String get offer_action => 'Ver';
+  @override
+  String get offer_hide => 'Ocultar';
 }
 
 // Path: finances.categories

@@ -167,16 +167,17 @@ class _StockSpan {
     required this.left,
     required this.wasBought,
     required this.died,
+    this.leftUndated = false,
   });
 
   /// Reads the dates of [bird]. A bought bird joins on its purchase, a bred
   /// one on hatching or birth, and either falls back to when it was entered.
-  /// It leaves on its sale or death, whichever came first.
+  /// It leaves on its sale or death, whichever came first. A sale without a
+  /// date belongs to no year; such a bird counts as gone all along.
   factory _StockSpan.of(Bird bird) {
     final bought = bird.boughtAt;
     final entered = bought ?? bird.hatchedAt ?? bird.bornAt ?? bird.created;
-    final soldAt = bird.soldAt ??
-        (bird.saleStatus == SaleStatus.sold ? bird.updated : null);
+    final soldAt = bird.soldAt;
     final diedAt = bird.diedAt;
     final died = diedAt != null && (soldAt == null || diedAt.isBefore(soldAt));
     return _StockSpan(
@@ -184,6 +185,9 @@ class _StockSpan {
       left: (died ? diedAt : soldAt)?.toLocal(),
       wasBought: bought != null,
       died: died,
+      leftUndated: bird.saleStatus == SaleStatus.sold &&
+          soldAt == null &&
+          diedAt == null,
     );
   }
 
@@ -191,6 +195,9 @@ class _StockSpan {
   final DateTime? left;
   final bool wasBought;
   final bool died;
+
+  /// Whether the bird was sold at an unknown time.
+  final bool leftUndated;
 
   /// The years this bird's records begin in, for the range of the report.
   List<int>? get years => [
@@ -201,6 +208,7 @@ class _StockSpan {
   /// Whether the bird was in the stock just before [moment]. A bird with no
   /// date of arrival counts as always having been there.
   bool isKeptAt(DateTime moment) {
+    if (leftUndated) return false;
     final entered = this.entered;
     final left = this.left;
     if (entered != null && !entered.isBefore(moment)) return false;

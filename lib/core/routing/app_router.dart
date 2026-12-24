@@ -28,6 +28,7 @@ import 'package:birdbreeder/features/dashboard/dashboard_page.dart';
 import 'package:birdbreeder/features/export/presentation/header/pdf_header_edit_page.dart';
 import 'package:birdbreeder/features/export/presentation/header/pdf_header_list_page.dart';
 import 'package:birdbreeder/features/finances/finances_page.dart';
+import 'package:birdbreeder/features/foreign_birds/foreign_birds_page.dart';
 import 'package:birdbreeder/features/health/bird_health_page.dart';
 import 'package:birdbreeder/features/home/breeding_calendar_page.dart';
 import 'package:birdbreeder/features/home/home_page.dart';
@@ -79,6 +80,7 @@ class AppRouter extends RootStackRouter {
             AutoRoute(page: BirdPhotosRoute.page, path: 'birds/bird/photos'),
             AutoRoute(page: PedigreeRoute.page, path: 'birds/pedigree'),
             AutoRoute(page: BirdCompareRoute.page, path: 'birds/compare'),
+            AutoRoute(page: ForeignBirdsRoute.page, path: 'birds/foreign'),
             AutoRoute(page: BirdHealthRoute.page, path: 'birds/health'),
             AutoRoute(page: ContactsRoute.page, path: 'contacts'),
             AutoRoute(page: ContactViewRoute.page, path: 'contacts/view'),
