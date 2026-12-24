@@ -136,32 +136,34 @@ class CloudBackupCard extends StatelessWidget {
       context,
       Builder(
         builder: (sheetContext) => SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                tr.sheet_title,
-                style: Theme.of(sheetContext).textTheme.titleMedium,
-              ),
-              const SizedBox(height: 8),
-              for (final option in AutoBackupInterval.values)
-                ListTile(
-                  leading: Icon(
-                    option == current
-                        ? AppIcons.radioChecked
-                        : AppIcons.radioUnchecked,
-                    color: option == current
-                        ? Theme.of(sheetContext).colorScheme.primary
-                        : null,
-                  ),
-                  title: Text(_intervalLabel(context, option)),
-                  onTap: () {
-                    unawaited(cubit.setInterval(option));
-                    Navigator.of(sheetContext).pop();
-                  },
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  tr.sheet_title,
+                  style: Theme.of(sheetContext).textTheme.titleMedium,
                 ),
-              const SizedBox(height: 8),
-            ],
+                const SizedBox(height: 8),
+                for (final option in AutoBackupInterval.values)
+                  ListTile(
+                    leading: Icon(
+                      option == current
+                          ? AppIcons.radioChecked
+                          : AppIcons.radioUnchecked,
+                      color: option == current
+                          ? Theme.of(sheetContext).colorScheme.primary
+                          : null,
+                    ),
+                    title: Text(_intervalLabel(context, option)),
+                    onTap: () {
+                      unawaited(cubit.setInterval(option));
+                      Navigator.of(sheetContext).pop();
+                    },
+                  ),
+                const SizedBox(height: 8),
+              ],
+            ),
           ),
         ),
       ),

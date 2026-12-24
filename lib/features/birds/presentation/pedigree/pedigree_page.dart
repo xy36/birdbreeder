@@ -467,23 +467,25 @@ class _DepthSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final tr = context.tr.pedigree;
     return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          BottomSheetHeader(title: tr.depth),
-          for (final option in options)
-            ListTile(
-              title: Text(option == allCap ? tr.depth_all : '$option'),
-              trailing: option == selected
-                  ? Icon(
-                      AppIcons.check,
-                      color: Theme.of(context).colorScheme.primary,
-                    )
-                  : null,
-              onTap: () => Navigator.of(context).pop(option),
-            ),
-          const SizedBox(height: 8),
-        ],
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            BottomSheetHeader(title: tr.depth),
+            for (final option in options)
+              ListTile(
+                title: Text(option == allCap ? tr.depth_all : '$option'),
+                trailing: option == selected
+                    ? Icon(
+                        AppIcons.check,
+                        color: Theme.of(context).colorScheme.primary,
+                      )
+                    : null,
+                onTap: () => Navigator.of(context).pop(option),
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
       ),
     );
   }

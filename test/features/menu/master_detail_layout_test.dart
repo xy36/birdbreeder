@@ -71,6 +71,32 @@ Future<void> _pumpLayout(
 }
 
 void main() {
+  testWidgets('screen readers find the visible list only', (tester) async {
+    final semantics = tester.ensureSemantics();
+    Future<void> pump(List<String> routes) => _pumpLayout(
+          tester,
+          1200,
+          MasterDetailLayout(
+            routes: routes,
+            masterFor: _masters,
+            // Like the router's, a navigator with a route over its first page.
+            navigator: Navigator(
+              onGenerateRoute: (_) =>
+                  MaterialPageRoute<void>(builder: (_) => _navigator),
+            ),
+          ),
+        );
+
+    await pump(['Birds']);
+    expect(find.semantics.byLabel('list'), findsOne);
+    expect(find.semantics.byLabel('navigator'), findsNothing);
+
+    await pump(['Birds', 'Bird']);
+    expect(find.semantics.byLabel('list'), findsOne);
+    expect(find.semantics.byLabel('navigator'), findsOne);
+    semantics.dispose();
+  });
+
   testWidgets('narrow screens show only the routed page', (tester) async {
     await _pump(tester, 800, ['Birds', 'Bird']);
 

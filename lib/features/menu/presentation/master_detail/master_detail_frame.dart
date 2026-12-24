@@ -217,8 +217,8 @@ class MasterDetailLayout extends StatelessWidget {
                       // state; its root page is the list, shown on the left.
                       // While only that hidden copy is there, it is muted, so
                       // its keyboard shortcuts leave the visible list alone.
-                      TickerMode(
-                        enabled: routes.length > 1,
+                      _RoutedPane(
+                        visible: routes.length > 1,
                         child: DetailPane(child: navigator),
                       ),
                       if (routes.length == 1)
@@ -269,13 +269,35 @@ class _BesideMenu extends StatelessWidget {
               child: Stack(
                 children: [
                   BesideMenu(
-                    child: TickerMode(enabled: !showHint, child: navigator),
+                    child: _RoutedPane(visible: !showHint, child: navigator),
                   ),
                   if (showHint) const _NothingSelected(icon: AppIcons.menuMore),
                 ],
               ),
             ),
           ],
+        ),
+      );
+}
+
+/// The nested navigator beside a list or menu.
+///
+/// Its routes hide everything painted before them from screen readers, which
+/// would include the list; the container keeps that inside. While it is not
+/// [visible] it is muted for them as well.
+class _RoutedPane extends StatelessWidget {
+  const _RoutedPane({required this.visible, required this.child});
+
+  final bool visible;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        container: true,
+        explicitChildNodes: true,
+        child: ExcludeSemantics(
+          excluding: !visible,
+          child: TickerMode(enabled: visible, child: child),
         ),
       );
 }

@@ -77,28 +77,30 @@ class _LanguageSheet extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-            child: Text(tr.sheet_title, style: textTheme.titleMedium),
-          ),
-          _LanguageTile(
-            label: tr.system,
-            selected: pinned == null,
-            onTap: () => onSelected(null),
-          ),
-          const Divider(height: 1),
-          for (final locale in AppLocale.values)
-            _LanguageTile(
-              label: _endonyms[locale] ?? locale.languageTag,
-              selected: locale == pinned,
-              onTap: () => onSelected(locale),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: Text(tr.sheet_title, style: textTheme.titleMedium),
             ),
-          const SizedBox(height: 8),
-        ],
+            _LanguageTile(
+              label: tr.system,
+              selected: pinned == null,
+              onTap: () => onSelected(null),
+            ),
+            const Divider(height: 1),
+            for (final locale in AppLocale.values)
+              _LanguageTile(
+                label: _endonyms[locale] ?? locale.languageTag,
+                selected: locale == pinned,
+                onTap: () => onSelected(locale),
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
       ),
     );
   }

@@ -107,25 +107,27 @@ class _SortSheet<T extends Enum> extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return SafeArea(
       top: false,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          BottomSheetHeader(title: context.tr.common.sorting.name),
-          for (final o in options)
-            ListTile(
-              title: Text(labelFor(context, o)),
-              selected: o == current,
-              trailing: _trailing(cs, o),
-              onTap: () {
-                final isCurrent = o == current;
-                final nextAscending =
-                    showDirection && isCurrent ? !ascending : ascending;
-                onChanged(o, nextAscending);
-                Navigator.pop(context);
-              },
-            ),
-          const SizedBox(height: 8),
-        ],
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            BottomSheetHeader(title: context.tr.common.sorting.name),
+            for (final o in options)
+              ListTile(
+                title: Text(labelFor(context, o)),
+                selected: o == current,
+                trailing: _trailing(cs, o),
+                onTap: () {
+                  final isCurrent = o == current;
+                  final nextAscending =
+                      showDirection && isCurrent ? !ascending : ascending;
+                  onChanged(o, nextAscending);
+                  Navigator.pop(context);
+                },
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
       ),
     );
   }
