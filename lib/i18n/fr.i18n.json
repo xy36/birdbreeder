@@ -1095,6 +1095,7 @@
                 "done": "Terminé",
                 "count_preview_one": "{{count}} photo",
                 "count_preview_other": "{{count}} photos",
+                "loading": "Chargement de la photo",
                 "local_only": "Uniquement sur cet appareil – votre formule synchronise moins de photos par oiseau"
             },
             "parent": {

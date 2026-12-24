@@ -6933,6 +6933,8 @@ class _TranslationsBirdSectionsPhotosNl
   @override
   String count_preview_other({required Object Count}) => '${Count} foto\'s';
   @override
+  String get loading => 'Foto wordt geladen';
+  @override
   String get local_only =>
       'Alleen op dit apparaat – je abonnement synchroniseert minder foto\'s per vogel';
 }

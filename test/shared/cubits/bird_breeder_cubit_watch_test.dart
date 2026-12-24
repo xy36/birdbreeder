@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:async/async.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
@@ -13,9 +14,13 @@ import 'package:birdbreeder/models/health/entity/health_record.dart';
 import 'package:birdbreeder/models/ressources/entity/bird_color.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/models/ressources/entity/species.dart';
+import 'package:birdbreeder/services/images/image_store.dart';
+import 'package:birdbreeder/services/images/storage/blob_storage.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/repositories/i_crud_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../fixtures/memory_blob_storage.dart';
 
 /// A repository whose table is empty and whose changes the test pushes.
 class _StreamRepository<T> implements ICrudRepository<T> {
@@ -31,8 +36,13 @@ class _StreamRepository<T> implements ICrudRepository<T> {
     return changes.stream;
   }
 
+  /// Reports the new record before it returns, as a fast database does.
   @override
-  Future<Result<T>> create(T obj) => throw UnimplementedError();
+  Future<Result<T>> create(T obj) async {
+    changes.add([obj]);
+    await pumpEventQueue();
+    return Result.value(obj);
+  }
 
   @override
   Future<Result<void>> delete(String id) => throw UnimplementedError();
@@ -51,8 +61,11 @@ void main() {
   late _StreamRepository<Bird> birds;
   late _StreamRepository<Cage> cages;
   late BirdBreederCubit cubit;
+  late BlobStorage storage;
 
   setUp(() async {
+    storage = ImageStore.storage;
+    ImageStore.storage = MemoryBlobStorage();
     birds = _StreamRepository<Bird>();
     cages = _StreamRepository<Cage>();
     cubit = BirdBreederCubit(
@@ -72,7 +85,10 @@ void main() {
     await cubit.initialLoad();
   });
 
-  tearDown(() => cubit.close());
+  tearDown(() async {
+    ImageStore.storage = storage;
+    await cubit.close();
+  });
 
   test('a change in the database reaches the state without a reload', () async {
     birds.changes.add([const Bird(id: 'b1', ringNumber: 'DE-BB 24-017')]);
@@ -110,6 +126,20 @@ void main() {
     birds.changes.add([const Bird(id: 'b1')]);
     await pumpEventQueue();
     expect(cubit.birds, hasLength(1));
+  });
+
+  test('a new photo or health record appears once', () async {
+    await cubit.addBirdImage('b1', Uint8List.fromList([1, 2, 3]));
+    expect(cubit.birdImages, hasLength(1));
+
+    await cubit.addHealthRecord(
+      HealthRecord.create(
+        birdId: 'b1',
+        date: DateTime(2026),
+        kind: HealthRecordKind.values.first,
+      ),
+    );
+    expect(cubit.state.birdBreederResources.healthRecords, hasLength(1));
   });
 
   test('closing the cubit ends the watches', () async {

@@ -292,8 +292,7 @@ Future<void> _syncPhotos(
               (await locator<SyncLinker>().server.myBestand())
                   ?.maxImagesPerBird,
         );
-  hub.active = images;
-  await images.run();
+  await hub.run(images);
 }
 
 /// The plan usage of the Bestand shown, `null` without one.

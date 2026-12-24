@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer' as developer;
 
 import 'package:birdbreeder/services/database/app_database.dart';
@@ -68,6 +69,10 @@ class ImageSync {
   /// Photos per bird the plan syncs; `null` for no limit.
   final Future<int?> Function() imageLimit;
 
+  /// Photos of the last [run] whose preview is neither here nor on the server.
+  Set<String> get absent => _absent;
+  Set<String> _absent = const {};
+
   /// Uploads what is missing on the server and fetches missing previews.
   ///
   /// Up to [parallel] files move at once: one at a time a first sync of a
@@ -100,10 +105,14 @@ class ImageSync {
       for (final hash in {for (final row in rows) row.hash})
         if (!await local.hasPreview(hash)) hash,
     ];
+    final absent = <String>{};
     await _eachInParallel(missing, (hash) async {
       try {
         final bytes = await remote.download(workspaceId, _previewPath(hash));
-        if (bytes == null) return;
+        if (bytes == null) {
+          absent.add(hash);
+          return;
+        }
         await local.putPreview(hash, bytes);
         await _markSynced(hash);
         downloaded++;
@@ -112,6 +121,7 @@ class ImageSync {
         _log('download of $hash failed', error, stackTrace);
       }
     });
+    _absent = absent;
     return (uploaded: uploaded, downloaded: downloaded, failed: failed);
   }
 
@@ -140,7 +150,18 @@ class ImageSync {
     if (stored != null) return stored;
     final bytes = await remote.download(workspaceId, '$hash.jpg');
     if (bytes == null || !await local.putOriginal(hash, bytes)) return null;
+    // Without waiting: whoever opened the photo only needs the original.
+    unawaited(_makePreview(hash));
     return bytes;
+  }
+
+  /// Fills a gap the server's previews left, for lists.
+  Future<void> _makePreview(String hash) async {
+    try {
+      await local.preview(hash);
+    } on Object catch (error, stackTrace) {
+      _log('preview of $hash failed', error, stackTrace);
+    }
   }
 
   /// Photos that stay on this device because their bird is over the plan's

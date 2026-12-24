@@ -6939,6 +6939,8 @@ class _TranslationsBirdSectionsPhotosEs
   @override
   String count_preview_other({required Object Count}) => '${Count} fotos';
   @override
+  String get loading => 'Cargando foto';
+  @override
   String get local_only =>
       'Solo en este dispositivo: tu plan sincroniza menos fotos por ave';
 }
