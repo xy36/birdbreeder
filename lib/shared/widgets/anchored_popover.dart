@@ -14,7 +14,7 @@ Future<T?> showAnchoredPopover<T>(
   double minWidth = 280,
   double maxHeight = 420,
 }) {
-  final navigator = Navigator.of(context, rootNavigator: true);
+  final navigator = Navigator.of(context);
   final box = context.findRenderObject()! as RenderBox;
   final origin = box.localToGlobal(
     Offset.zero,
@@ -47,6 +47,7 @@ class _PopoverRoute<T> extends PopupRoute<T> {
   final double maxHeight;
   final WidgetBuilder builder;
   final CapturedThemes themes;
+  final _TopEdge _top = _TopEdge();
 
   @override
   final String barrierLabel;
@@ -67,7 +68,7 @@ class _PopoverRoute<T> extends PopupRoute<T> {
     Animation<double> secondaryAnimation,
   ) {
     return CustomSingleChildLayout(
-      delegate: _PopoverLayout(anchor, width, maxHeight),
+      delegate: _PopoverLayout(anchor, width, maxHeight, _top),
       child: themes.wrap(
         Builder(
           builder: (context) => Material(
@@ -97,22 +98,34 @@ class _PopoverRoute<T> extends PopupRoute<T> {
       FadeTransition(opacity: animation, child: child);
 }
 
+/// The highest top edge so far of a popover above its anchor.
+///
+/// It stays there when the content shrinks, or a search field would jump
+/// while its results get fewer.
+class _TopEdge {
+  double? value;
+}
+
 class _PopoverLayout extends SingleChildLayoutDelegate {
-  _PopoverLayout(this.anchor, this.width, this.maxHeight);
+  _PopoverLayout(this.anchor, this.width, this.maxHeight, this.top);
 
   static const double _margin = 8;
   static const double _gap = 4;
 
+  /// Room below that suffices to open there.
+  static const double _enough = 240;
+
   final Rect anchor;
   final double width;
   final double maxHeight;
+  final _TopEdge top;
 
   double _below(Size size) => size.height - anchor.bottom - _gap - _margin;
 
   double get _above => anchor.top - _gap - _margin;
 
   bool _opensBelow(Size size) =>
-      _below(size) >= min(maxHeight, 320) || _below(size) >= _above;
+      _below(size) >= min(maxHeight, _enough) || _below(size) >= _above;
 
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
@@ -133,8 +146,10 @@ class _PopoverLayout extends SingleChildLayoutDelegate {
         ),
         _opensBelow(size)
             ? anchor.bottom + _gap
-            : anchor.top - _gap - childSize.height,
+            : _pinnedTop(anchor.top - _gap - childSize.height),
       );
+
+  double _pinnedTop(double y) => top.value = min(top.value ?? y, y);
 
   @override
   bool shouldRelayout(_PopoverLayout oldDelegate) =>

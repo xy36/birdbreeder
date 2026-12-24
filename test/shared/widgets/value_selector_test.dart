@@ -16,6 +16,7 @@ Future<List<String?>> _pump(
   Future<String?> Function(String)? onAdd,
   bool searchable = true,
   Size size = const Size(1200, 900),
+  double top = 100,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -27,7 +28,7 @@ Future<List<String?>> _pump(
       child: MaterialApp(
         home: Scaffold(
           body: Padding(
-            padding: const EdgeInsets.all(100),
+            padding: EdgeInsets.fromLTRB(100, top, 0, 0),
             child: Align(
               alignment: Alignment.topLeft,
               child: SizedBox(
@@ -199,6 +200,21 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
       expect(picked, ['Lutino']);
+    },
+    variant: _windows,
+  );
+
+  testWidgets(
+    'the search stays in place when the list above the field shrinks',
+    (tester) async {
+      await _pump(tester, top: 750);
+      final search = find.byType(TextField);
+      final before = tester.getRect(search);
+      final field = tester.getRect(find.byType(GenericPickerField<String>));
+      expect(before.bottom, lessThan(field.top));
+      await _type(tester, 'lut');
+      expect(_rows(tester), ['Lutino']);
+      expect(tester.getRect(search).top, before.top);
     },
     variant: _windows,
   );
