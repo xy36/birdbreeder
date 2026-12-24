@@ -12,9 +12,6 @@ import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_header.dart
 import 'package:birdbreeder/shared/widgets/named_field.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 
-/// A single filter dimension surfaced from the inline filter bar.
-enum BirdFilterDimension { species, sex, color, owner, more }
-
 /// A focused, single-dimension filter selector shown as a checkbox list
 /// (matching the finances category filter).
 ///
@@ -52,34 +49,9 @@ class _BirdFilterDimensionSheetState extends State<BirdFilterDimensionSheet> {
     f = widget.initial;
   }
 
-  String get _title => switch (widget.dimension) {
-        BirdFilterDimension.species => context.tr.common.species,
-        BirdFilterDimension.sex => context.tr.common.sex.name,
-        BirdFilterDimension.color => context.tr.common.color,
-        BirdFilterDimension.owner => context.tr.common.owner,
-        BirdFilterDimension.more => context.tr.birds.filter.more_title,
-      };
-
-  void _clearDimension() {
-    setState(() {
-      f = switch (widget.dimension) {
-        BirdFilterDimension.species =>
-          f.copyWith(speciesIds: const [], speciesName: null),
-        BirdFilterDimension.color =>
-          f.copyWith(colorIds: const [], colorName: null),
-        BirdFilterDimension.owner =>
-          f.copyWith(ownerIds: widget.defaultFilter.ownerIds),
-        BirdFilterDimension.sex => f.copyWith(sexes: const []),
-        BirdFilterDimension.more => f.copyWith(
-            saleStatus: widget.defaultFilter.saleStatus,
-            showDeceased: widget.defaultFilter.showDeceased,
-            showExternal: widget.defaultFilter.showExternal,
-            endangeredOnly: widget.defaultFilter.endangeredOnly,
-            reportableOnly: widget.defaultFilter.reportableOnly,
-          ),
-      };
-    });
-  }
+  void _clearDimension() => setState(
+        () => f = f.cleared(widget.dimension, widget.defaultFilter),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -97,7 +69,7 @@ class _BirdFilterDimensionSheetState extends State<BirdFilterDimensionSheet> {
       builder: (context, scrollController) => Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          BottomSheetHeader(title: _title),
+          BottomSheetHeader(title: widget.dimension.labelOf(context)),
           if (showSearch)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),

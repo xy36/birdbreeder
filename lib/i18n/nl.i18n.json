@@ -811,7 +811,8 @@
             "all": "Alle"
         },
         "filter": {
-            "show_results(count)": "{{count}} kweekkoppels tonen"
+            "show_results(count)": "{{count}} kweekkoppels tonen",
+            "filtered_of(total)": "van {{total}} kweekkoppels"
         },
         "pair_one": "Koppel",
         "pair_other": "Koppels",
@@ -854,7 +855,8 @@
                 "title": "Legenda"
             }
         },
-        "empty_message": "Een kweekkoppel verbindt man en pop. Daaronder leg je broedsels en eieren vast."
+        "empty_message": "Een kweekkoppel verbindt man en pop. Daaronder leg je broedsels en eieren vast.",
+        "empty_filtered_message": "Geen kweekkoppel past bij het filter."
     },
     "resources": {
         "title": "Bronnen",
@@ -915,7 +917,8 @@
             "empty_none_title": "Nog geen vogels",
             "empty_none_message": "Voeg je eerste vogel toe. Foto's, ouders en verkoop kun je altijd later aanvullen.",
             "empty_filtered_message": "Geen vogel past bij filter of zoekopdracht.",
-            "reset_filter": "Filter resetten"
+            "reset_filter": "Filter resetten",
+            "filtered_of(total)": "van {{total}} vogels"
         },
         "table": {
             "status": "Status",
@@ -929,7 +932,8 @@
             "show_deceased": "Overleden tonen",
             "endangered_only": "Alleen bedreigde soorten",
             "reportable_only": "Alleen meldingsplichtige soorten",
-            "show_external": "Externe voorouders tonen"
+            "show_external": "Externe voorouders tonen",
+            "my_birds": "Mijn vogels"
         },
         "age": {
             "days(param=count)": {
@@ -1420,6 +1424,13 @@
             "create": "“{{name}}” aanmaken",
             "name": "Naam",
             "save": "Aanmaken"
+        },
+        "filter": {
+            "title": "Filters",
+            "active(count)": "Filters, {{count}} actief",
+            "remove(name)": "Filter “{{name}}” verwijderen",
+            "all": "Alle",
+            "none": "Geen"
         }
     },
     "auth": {

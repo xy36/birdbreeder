@@ -843,6 +843,9 @@ class TranslationsBreedingPairsDe {
   /// de: 'Ein Zuchtpaar verbindet Hahn und Henne. Darunter legst du Bruten und Eier an.'
   String get empty_message =>
       'Ein Zuchtpaar verbindet Hahn und Henne. Darunter legst du Bruten und Eier an.';
+
+  /// de: 'Kein Zuchtpaar passt zum Filter.'
+  String get empty_filtered_message => 'Kein Zuchtpaar passt zum Filter.';
 }
 
 // Path: resources
@@ -1497,6 +1500,8 @@ class TranslationsCommonDe {
       TranslationsCommonSearchInDe.internal(_root);
   late final TranslationsCommonPickerDe picker =
       TranslationsCommonPickerDe.internal(_root);
+  late final TranslationsCommonFilterDe filter =
+      TranslationsCommonFilterDe.internal(_root);
 }
 
 // Path: auth
@@ -4006,6 +4011,9 @@ class TranslationsBreedingPairsFilterDe {
   /// de: '{{count}} Zuchtpaare anzeigen'
   String show_results({required Object Count}) =>
       '${Count} Zuchtpaare anzeigen';
+
+  /// de: 'von {{total}} Zuchtpaaren'
+  String filtered_of({required Object Total}) => 'von ${Total} Zuchtpaaren';
 }
 
 // Path: breeding_pairs.brood_status
@@ -4210,6 +4218,9 @@ class TranslationsBirdsOverviewDe {
 
   /// de: 'Filter zurücksetzen'
   String get reset_filter => 'Filter zurücksetzen';
+
+  /// de: 'von {{total}} Vögeln'
+  String filtered_of({required Object Total}) => 'von ${Total} Vögeln';
 }
 
 // Path: birds.table
@@ -4258,6 +4269,9 @@ class TranslationsBirdsFilterDe {
 
   /// de: 'Externe Ahnen zeigen'
   String get show_external => 'Externe Ahnen zeigen';
+
+  /// de: 'Meine Vögel'
+  String get my_birds => 'Meine Vögel';
 }
 
 // Path: birds.age
@@ -4882,6 +4896,30 @@ class TranslationsCommonPickerDe {
 
   /// de: 'Anlegen'
   String get save => 'Anlegen';
+}
+
+// Path: common.filter
+class TranslationsCommonFilterDe {
+  TranslationsCommonFilterDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Filter'
+  String get title => 'Filter';
+
+  /// de: 'Filter, {{count}} aktiv'
+  String active({required Object Count}) => 'Filter, ${Count} aktiv';
+
+  /// de: 'Filter „{{name}}“ entfernen'
+  String remove({required Object Name}) => 'Filter „${Name}“ entfernen';
+
+  /// de: 'Alle'
+  String get all => 'Alle';
+
+  /// de: 'Keine'
+  String get none => 'Keine';
 }
 
 // Path: auth.validators

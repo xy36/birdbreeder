@@ -35,10 +35,36 @@ class BirdsFilterCubit extends Cubit<BirdFilter> {
   /// active-filters bar.
   BirdFilter get defaultFilter => _defaultFilter;
 
-  void reset() => emit(_defaultFilter);
+  /// Whether the user set [dimension]; the sorting is no filter.
+  bool isActive(BirdFilterDimension dimension) =>
+      state.differsIn(dimension, _defaultFilter);
 
+  /// Whether the user set any filter.
+  bool get isFiltered => BirdFilterDimension.values.any(isActive);
+
+  /// Replaces the filter with [filter].
   void applyFilter(BirdFilter filter) => emit(filter);
-  void resetFilter() => emit(_defaultFilter);
+
+  /// Takes back only [dimension].
+  void clear(BirdFilterDimension dimension) =>
+      emit(state.cleared(dimension, _defaultFilter));
+
+  /// Takes back all filters and keeps the sorting.
+  void resetFilter() => emit(
+        _defaultFilter.copyWith(
+          sort: state.sort,
+          sortAscending: state.sortAscending,
+        ),
+      );
+
+  /// How many of [birds] there would be without the filter.
+  ///
+  /// Counts the birds the filter shows on top of the usual ones as well,
+  /// such as deceased ones, so a list never holds more than this.
+  int unfilteredCount(List<Bird> birds) => {
+        ...filterBirdsWith(_defaultFilter, birds).map((b) => b.id),
+        ...filterBirds(birds).map((b) => b.id),
+      }.length;
 
   /// Seeds the default owner to the app-user contact once it is known.
   ///
@@ -52,9 +78,9 @@ class BirdsFilterCubit extends Cubit<BirdFilter> {
     if (alreadySeeded) return;
 
     _appUserContactId = appUserContactId;
-    final wasAtDefault = state == _defaultFilter;
+    final wasAtDefault = !isFiltered;
     _defaultFilter = BirdFilter(ownerIds: [appUserContactId]);
-    if (wasAtDefault) emit(_defaultFilter);
+    if (wasAtDefault) resetFilter();
   }
 
   void setSort(BirdSort sort, bool ascending) =>

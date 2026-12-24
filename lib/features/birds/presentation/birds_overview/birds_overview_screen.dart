@@ -283,6 +283,7 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
           (b) => b.saleStatus == SaleStatus.listed,
         )
         .length;
+    final filterCubit = context.read<BirdsFilterCubit>();
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -320,13 +321,17 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
           total: searchedBirds.length,
           cageCount: groups.where((g) => g.cage != null).length,
           forSale: forSale,
+          unfilteredTotal: filterCubit.isFiltered
+              ? filterCubit
+                  .unfilteredCount(context.read<BirdBreederCubit>().birds)
+              : null,
+          onResetFilter: filterCubit.resetFilter,
           trailing: SortChip<BirdSort>(
             current: filter.sort ?? BirdSort.updated,
             ascending: filter.sortAscending,
             options: BirdSort.values,
             labelFor: (ctx, s) => s.getDisplayName(ctx),
-            onChanged: (s, asc) =>
-                context.read<BirdsFilterCubit>().setSort(s, asc),
+            onChanged: filterCubit.setSort,
           ),
         ),
       ],
@@ -368,7 +373,7 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
         .birds
         .isNotEmpty;
     final filterCubit = context.read<BirdsFilterCubit>();
-    final filterActive = filterCubit.state != filterCubit.defaultFilter;
+    final filterActive = filterCubit.isFiltered;
     return SliverToBoxAdapter(
       child: hasBirds
           ? EmptyState(
@@ -378,7 +383,7 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
               // Only offered when a filter is set; a search without hits is
               // fixed in the search field, not here.
               actionLabel: filterActive ? tr.reset_filter : null,
-              onAction: () => context.read<BirdsFilterCubit>().reset(),
+              onAction: filterCubit.resetFilter,
             )
           : EmptyState(
               icon: AppIcons.menuBirds,

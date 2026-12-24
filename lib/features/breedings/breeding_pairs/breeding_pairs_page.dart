@@ -17,6 +17,7 @@ import 'package:birdbreeder/features/export/presentation/export_sheet.dart';
 import 'package:birdbreeder/features/menu/presentation/master_detail/master_pane.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
+import 'package:birdbreeder/models/breeding/breeding_pair_filter.dart';
 import 'package:birdbreeder/models/breeding/brood_status.dart';
 import 'package:birdbreeder/models/breeding/entity/breeding_pair.dart';
 import 'package:birdbreeder/models/breeding/entity/breeding_pair_status.dart';
@@ -29,6 +30,7 @@ import 'package:birdbreeder/shared/widgets/app_filter_chip.dart';
 import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/shared/widgets/bottom_search_bar.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
+import 'package:birdbreeder/shared/widgets/filter_bar.dart';
 import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 import 'package:birdbreeder/shared/widgets/sort_chip.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
@@ -78,6 +80,11 @@ class _BreedingPairsPageState extends State<BreedingPairsPage> {
                 _sortAsc,
               );
               final roster = _roster(filtered, _selectedYear);
+              final filterCubit = context.read<BreedingPairsFilterCubit>();
+              int visibleCount(BreedingPairFilter filter) => _filterByYear(
+                    filterCubit.filterPairsWith(filter, allPairs),
+                    _selectedYear,
+                  ).length;
 
               return FloatingHeaderScrollView(
                 header: Column(
@@ -114,6 +121,11 @@ class _BreedingPairsPageState extends State<BreedingPairsPage> {
                       selected: _selectedYear,
                       onYearTap: (y) => setState(() => _selectedYear = y),
                       roster: roster,
+                      visibleCount: visibleCount,
+                      unfilteredTotal: filterCubit.isFiltered
+                          ? visibleCount(filterCubit.defaultFilter)
+                          : null,
+                      onResetFilter: filterCubit.resetFilter,
                       sortField: _sortField,
                       sortAsc: _sortAsc,
                       onSortChanged: (field, asc) => setState(() {
@@ -124,7 +136,18 @@ class _BreedingPairsPageState extends State<BreedingPairsPage> {
                   ],
                 ),
                 slivers: [
-                  if (groups.isEmpty)
+                  if (groups.isEmpty && filterCubit.isFiltered)
+                    SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: EmptyState(
+                        icon: AppIcons.filterAltOff,
+                        title: tr.breeding_pairs.empty,
+                        message: tr.breeding_pairs.empty_filtered_message,
+                        actionLabel: tr.birds.overview.reset_filter,
+                        onAction: filterCubit.resetFilter,
+                      ),
+                    )
+                  else if (groups.isEmpty)
                     SliverFillRemaining(
                       hasScrollBody: false,
                       child: EmptyState(
@@ -402,6 +425,9 @@ class _SummaryHeader extends StatelessWidget {
     required this.selected,
     required this.onYearTap,
     required this.roster,
+    required this.visibleCount,
+    required this.unfilteredTotal,
+    required this.onResetFilter,
     required this.sortField,
     required this.sortAsc,
     required this.onSortChanged,
@@ -411,6 +437,13 @@ class _SummaryHeader extends StatelessWidget {
   final int? selected;
   final ValueChanged<int?> onYearTap;
   final _Roster roster;
+
+  /// How many pairs of the chosen year a filter leaves.
+  final int Function(BreedingPairFilter filter) visibleCount;
+
+  /// How many pairs there are without the filter; null if none is set.
+  final int? unfilteredTotal;
+  final VoidCallback onResetFilter;
   final BreedingPairSortField sortField;
   final bool sortAsc;
   final void Function(BreedingPairSortField field, bool ascending)
@@ -421,6 +454,15 @@ class _SummaryHeader extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final tr = context.tr;
     final currentYear = DateTime.now().year;
+    final unfiltered = unfilteredTotal;
+    final resetBelow = FilterResetButton.needsOwnLine(context);
+    final reset = FilterResetButton(onPressed: onResetFilter);
+    final stats = MiniStats(
+      laid: roster.laid,
+      fertilized: roster.fertilized,
+      hatched: roster.hatched,
+      fledged: roster.fledged,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -464,7 +506,7 @@ class _SummaryHeader extends StatelessWidget {
             ],
           ),
         ),
-        const BreedingPairFilterBar(),
+        BreedingPairFilterBar(visibleCount: visibleCount),
         Container(height: 1, color: cs.outlineVariant),
         Padding(
           padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
@@ -486,25 +528,24 @@ class _SummaryHeader extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 2),
-                    child: Text(
-                      '${roster.total == 1 ? tr.breeding_pairs.pair_one : tr.breeding_pairs.pair_other} · '
-                      '${tr.breeding_pairs.cages_count(Count: roster.cages)}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: cs.onSurfaceVariant,
-                        fontWeight: FontWeight.w500,
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 2),
+                      child: Text(
+                        unfiltered != null
+                            ? tr.breeding_pairs.filter
+                                .filtered_of(Total: unfiltered)
+                            : '${roster.total == 1 ? tr.breeding_pairs.pair_one : tr.breeding_pairs.pair_other} · '
+                                '${tr.breeding_pairs.cages_count(Count: roster.cages)}',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: cs.onSurfaceVariant,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                   ),
-                  const Spacer(),
-                  MiniStats(
-                    laid: roster.laid,
-                    fertilized: roster.fertilized,
-                    hatched: roster.hatched,
-                    fledged: roster.fledged,
-                  ),
+                  if (unfiltered == null) stats else if (!resetBelow) reset,
                   const SizedBox(width: 10),
                   SortChip<BreedingPairSortField>(
                     current: sortField,
@@ -522,6 +563,11 @@ class _SummaryHeader extends StatelessWidget {
                   ),
                 ],
               ),
+              if (unfiltered != null) ...[
+                if (resetBelow) reset,
+                const SizedBox(height: 8),
+                stats,
+              ],
               const SizedBox(height: 8),
               Row(
                 children: [

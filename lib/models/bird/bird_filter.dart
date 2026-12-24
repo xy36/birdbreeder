@@ -5,6 +5,26 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'bird_filter.freezed.dart';
 
+/// What the birds overview can be filtered by.
+enum BirdFilterDimension {
+  species,
+  sex,
+  color,
+  owner,
+
+  /// Sale status and the filters that are only on or off.
+  more;
+
+  /// The name of this filter.
+  String labelOf(BuildContext context) => switch (this) {
+        species => context.tr.common.species,
+        sex => context.tr.common.sex.name,
+        color => context.tr.common.color,
+        owner => context.tr.common.owner,
+        more => context.tr.birds.filter.more_title,
+      };
+}
+
 enum BirdSort {
   updated,
   age,
@@ -49,4 +69,49 @@ abstract class BirdFilter with _$BirdFilter {
     @Default(BirdSort.updated) BirdSort? sort,
     @Default(false) bool sortAscending,
   }) = _BirdFilter;
+
+  const BirdFilter._();
+
+  /// This filter with [dimension] set as in [baseline].
+  BirdFilter cleared(BirdFilterDimension dimension, BirdFilter baseline) =>
+      switch (dimension) {
+        BirdFilterDimension.species => copyWith(
+            speciesIds: baseline.speciesIds,
+            speciesName: baseline.speciesName,
+          ),
+        BirdFilterDimension.color => copyWith(
+            colorIds: baseline.colorIds,
+            colorName: baseline.colorName,
+          ),
+        BirdFilterDimension.owner => copyWith(ownerIds: baseline.ownerIds),
+        BirdFilterDimension.sex => copyWith(sexes: baseline.sexes),
+        BirdFilterDimension.more => copyWith(
+            saleStatus: baseline.saleStatus,
+            showDeceased: baseline.showDeceased,
+            showExternal: baseline.showExternal,
+            endangeredOnly: baseline.endangeredOnly,
+            reportableOnly: baseline.reportableOnly,
+          ),
+      };
+
+  /// Whether [dimension] is set differently than in [baseline].
+  ///
+  /// The order in which values were chosen does not matter.
+  bool differsIn(BirdFilterDimension dimension, BirdFilter baseline) =>
+      switch (dimension) {
+        BirdFilterDimension.species =>
+          !_sameValues(speciesIds, baseline.speciesIds),
+        BirdFilterDimension.color => !_sameValues(colorIds, baseline.colorIds),
+        BirdFilterDimension.owner => !_sameValues(ownerIds, baseline.ownerIds),
+        BirdFilterDimension.sex => !_sameValues(sexes, baseline.sexes),
+        BirdFilterDimension.more =>
+          !_sameValues(saleStatus, baseline.saleStatus) ||
+              showDeceased != baseline.showDeceased ||
+              showExternal != baseline.showExternal ||
+              endangeredOnly != baseline.endangeredOnly ||
+              reportableOnly != baseline.reportableOnly,
+      };
+
+  static bool _sameValues<T>(List<T> a, List<T> b) =>
+      a.length == b.length && a.toSet().containsAll(b);
 }

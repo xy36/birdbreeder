@@ -811,7 +811,8 @@
             "all": "Alle"
         },
         "filter": {
-            "show_results(count)": "{{count}} Zuchtpaare anzeigen"
+            "show_results(count)": "{{count}} Zuchtpaare anzeigen",
+            "filtered_of(total)": "von {{total}} Zuchtpaaren"
         },
         "pair_one": "Paar",
         "pair_other": "Paare",
@@ -854,7 +855,8 @@
                 "title": "Legende"
             }
         },
-        "empty_message": "Ein Zuchtpaar verbindet Hahn und Henne. Darunter legst du Bruten und Eier an."
+        "empty_message": "Ein Zuchtpaar verbindet Hahn und Henne. Darunter legst du Bruten und Eier an.",
+        "empty_filtered_message": "Kein Zuchtpaar passt zum Filter."
     },
     "resources": {
         "title": "Ressourcen",
@@ -915,7 +917,8 @@
             "empty_none_title": "Noch keine Vögel",
             "empty_none_message": "Lege deinen ersten Vogel an. Fotos, Eltern und Verkauf kannst du jederzeit ergänzen.",
             "empty_filtered_message": "Kein Vogel passt zu Filter oder Suche.",
-            "reset_filter": "Filter zurücksetzen"
+            "reset_filter": "Filter zurücksetzen",
+            "filtered_of(total)": "von {{total}} Vögeln"
         },
         "table": {
             "status": "Status",
@@ -929,7 +932,8 @@
             "show_deceased": "Verstorbene anzeigen",
             "endangered_only": "Nur gefährdete Arten",
             "reportable_only": "Nur meldepflichtige Arten",
-            "show_external": "Externe Ahnen zeigen"
+            "show_external": "Externe Ahnen zeigen",
+            "my_birds": "Meine Vögel"
         },
         "age": {
             "days(param=count)": {
@@ -1420,6 +1424,13 @@
             "create": "„{{name}}“ anlegen",
             "name": "Name",
             "save": "Anlegen"
+        },
+        "filter": {
+            "title": "Filter",
+            "active(count)": "Filter, {{count}} aktiv",
+            "remove(name)": "Filter „{{name}}“ entfernen",
+            "all": "Alle",
+            "none": "Keine"
         }
     },
     "auth": {

@@ -18,6 +18,9 @@ class AppFilterChip extends StatelessWidget {
     this.dropdown = false,
     this.accentColor,
     this.emphasized = false,
+    this.onClear,
+    this.clearLabel,
+    this.semanticLabel,
   });
 
   final String label;
@@ -38,6 +41,18 @@ class AppFilterChip extends StatelessWidget {
   /// Outlines an unselected chip in the accent, e.g. the current year.
   final bool emphasized;
 
+  /// Adds a cross that takes the choice back without opening it.
+  final VoidCallback? onClear;
+
+  /// What the cross does, for screen readers and as its tooltip.
+  final String? clearLabel;
+
+  /// Read out instead of [label], where that is shortened.
+  final String? semanticLabel;
+
+  /// Longer labels are cut off, so one chip never fills a phone's width.
+  static const _maxLabelWidth = 180.0;
+
   /// Height of every chip, large enough to tap comfortably.
   static const height = 36.0;
 
@@ -57,40 +72,102 @@ class AppFilterChip extends StatelessWidget {
       fontFeatures: const [FontFeature.tabularFigures()],
     );
 
-    return Semantics(
+    final content = Semantics(
       button: true,
       selected: selected,
-      child: Material(
-        color: selected ? accent : scheme.surface,
-        shape: StadiumBorder(side: border),
-        clipBehavior: Clip.antiAlias,
+      label: semanticLabel,
+      excludeSemantics: semanticLabel != null,
+      onTap: semanticLabel == null ? null : onTap,
+      child: InkWell(
+        onTap: onTap,
+        child: SizedBox(
+          height: height,
+          child: Padding(
+            padding: EdgeInsets.only(
+              left: 12,
+              right: onClear != null ? 0 : (dropdown ? 6 : 12),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (icon != null) ...[
+                  Icon(icon, size: 16, color: foreground),
+                  const SizedBox(width: 6),
+                ],
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: onClear == null
+                        ? double.infinity
+                        : MediaQuery.textScalerOf(context)
+                            .scale(_maxLabelWidth),
+                  ),
+                  child: Text(
+                    label,
+                    style: textStyle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                if (count != null) ...[
+                  const SizedBox(width: 6),
+                  _CountBadge(
+                    count: count!,
+                    selected: selected,
+                    style: textStyle,
+                  ),
+                ],
+                if (dropdown)
+                  Icon(AppIcons.expand, size: 18, color: foreground),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    return Material(
+      color: selected ? accent : scheme.surface,
+      shape: StadiumBorder(side: border),
+      clipBehavior: Clip.antiAlias,
+      child: onClear == null
+          ? content
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                content,
+                _ClearButton(
+                  onTap: onClear!,
+                  label: clearLabel,
+                  color: foreground,
+                ),
+              ],
+            ),
+    );
+  }
+}
+
+class _ClearButton extends StatelessWidget {
+  const _ClearButton({
+    required this.onTap,
+    required this.label,
+    required this.color,
+  });
+
+  final VoidCallback onTap;
+  final String? label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: label ?? '',
+      child: Semantics(
+        button: true,
         child: InkWell(
           onTap: onTap,
           child: SizedBox(
-            height: height,
-            child: Padding(
-              padding: EdgeInsets.only(left: 12, right: dropdown ? 6 : 12),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (icon != null) ...[
-                    Icon(icon, size: 16, color: foreground),
-                    const SizedBox(width: 6),
-                  ],
-                  Text(label, style: textStyle),
-                  if (count != null) ...[
-                    const SizedBox(width: 6),
-                    _CountBadge(
-                      count: count!,
-                      selected: selected,
-                      style: textStyle,
-                    ),
-                  ],
-                  if (dropdown)
-                    Icon(AppIcons.expand, size: 18, color: foreground),
-                ],
-              ),
-            ),
+            width: 38,
+            height: AppFilterChip.height,
+            child: Icon(AppIcons.close, size: 16, color: color),
           ),
         ),
       ),
