@@ -495,6 +495,8 @@ class _TranslationsCagesNl extends TranslationsCagesDe {
   String brood_day({required Object Day}) => 'Broed · dag ${Day}';
   @override
   String get add_new => 'Nieuwe volière';
+  @override
+  String get no_location => 'Geen locatie';
 }
 
 // Path: species
@@ -2369,18 +2371,14 @@ class _TranslationsFinancesViewNl extends TranslationsFinancesViewDe {
   @override
   String get all_categories => 'Alle categorieën';
   @override
-  String get filter_button => 'Filter';
-  @override
-  String get filter_sheet_title => 'Categorieën filteren';
-  @override
-  String get filter_clear_all => 'Alles deselecteren';
-  @override
-  String get filter_apply => 'Toepassen';
-  @override
-  String get filter_search_hint => 'Categorie zoeken …';
-  @override
   String get empty_message =>
       'Leg inkomsten en uitgaven vast, bijvoorbeeld voer, dierenarts of verkopen.';
+  @override
+  String show_results({required Object Count}) => '${Count} boekingen tonen';
+  @override
+  String filtered_of({required Object Total}) => 'van ${Total} boekingen';
+  @override
+  String get empty_filtered => 'Geen boeking past bij het filter.';
 }
 
 // Path: finances.scope
@@ -3224,17 +3222,15 @@ class _TranslationsCagesFiltersNl extends TranslationsCagesFiltersDe {
 
   // Translations
   @override
-  String get all => 'Alle';
-  @override
-  String get aviaries => 'Volières';
-  @override
-  String get breeding_boxes => 'Broedkooien';
-  @override
-  String get quarantine => 'Quarantaine';
-  @override
-  String get empty => 'Lege';
+  String get empty => 'Leeg';
   @override
   String get breeding => 'Broed loopt';
+  @override
+  String show_results({required Object Count}) => '${Count} kooien tonen';
+  @override
+  String filtered_of({required Object Total}) => 'van ${Total} kooien';
+  @override
+  String get occupied => 'Bezet';
 }
 
 // Path: cages.types
@@ -4387,6 +4383,8 @@ class _TranslationsCommonFilterNl extends TranslationsCommonFilterDe {
   String get all => 'Alle';
   @override
   String get none => 'Geen';
+  @override
+  String get no_options => 'Geen item gevonden.';
 }
 
 // Path: auth.validators

@@ -102,12 +102,10 @@
             "empty": "Aucune opération sur la période",
             "categories_filter_title": "Filtrer par catégorie",
             "all_categories": "Toutes les catégories",
-            "filter_button": "Filtre",
-            "filter_sheet_title": "Filtrer les catégories",
-            "filter_clear_all": "Tout désélectionner",
-            "filter_apply": "Appliquer",
-            "filter_search_hint": "Rechercher une catégorie …",
-            "empty_message": "Saisissez recettes et dépenses : nourriture, vétérinaire ou ventes, par exemple."
+            "empty_message": "Saisissez recettes et dépenses : nourriture, vétérinaire ou ventes, par exemple.",
+            "show_results(count)": "Afficher {{count}} opérations",
+            "filtered_of(total)": "sur {{total}} opérations",
+            "empty_filtered": "Aucune opération ne correspond au filtre."
         },
         "scope": {
             "month": "Mois",
@@ -605,12 +603,11 @@
         "places_occupied": "{{occupied}}/{{capacity}} places occupées",
         "empty_filter": "Aucune cage pour ce filtre",
         "filters": {
-            "all": "Toutes",
-            "aviaries": "Volières",
-            "breeding_boxes": "Cages d'élevage",
-            "quarantine": "Quarantaine",
-            "empty": "Vides",
-            "breeding": "Couvée en cours"
+            "empty": "Vide",
+            "breeding": "Couvée en cours",
+            "show_results(count)": "Afficher {{count}} cages",
+            "filtered_of(total)": "sur {{total}} cages",
+            "occupied": "Occupée"
         },
         "types": {
             "aviary": "Volière",
@@ -618,7 +615,8 @@
             "quarantine": "Quarantaine"
         },
         "brood_day(day)": "Couvée · jour {{day}}",
-        "add_new": "Nouvelle volière"
+        "add_new": "Nouvelle volière",
+        "no_location": "Sans emplacement"
     },
     "species": {
         "title": "Espèces",
@@ -1184,7 +1182,7 @@
             },
             "no_notes": "Pas encore de notes.",
             "no_offspring": "Pas encore de descendants.",
-            "no_bookings": "Aucune écriture pour cet oiseau.",
+            "no_bookings": "Aucune opération pour cet oiseau.",
             "timeline_empty": "Pas encore de données pour l'historique.",
             "events": {
                 "laid": "Œuf pondu",
@@ -1430,7 +1428,8 @@
             "active(count)": "Filtres, actifs : {{count}}",
             "remove(name)": "Retirer le filtre « {{name}} »",
             "all": "Tous",
-            "none": "Aucun"
+            "none": "Aucun",
+            "no_options": "Aucune entrée trouvée."
         }
     },
     "auth": {

@@ -6,38 +6,46 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class CagesFilterCubit extends Cubit<CagesFilterState> {
   CagesFilterCubit() : super(const CagesFilterState());
 
-  void setTypeFilter(CageTypeFilter f) => emit(state.copyWith(typeFilter: f));
+  /// Whether the user set any filter; searching and sorting are none.
+  bool get isFiltered => state.types.isNotEmpty || state.uses.isNotEmpty;
+
+  /// Shows only cages of these types, or all if empty.
+  void setTypes(List<CageType> types) => emit(state.copyWith(types: types));
+
+  /// Shows only cages used in one of these ways, or all if empty.
+  void setUses(List<CageUse> uses) => emit(state.copyWith(uses: uses));
 
   void setQuery(String q) => emit(state.copyWith(query: q));
 
   void setSort(CageSortField field, bool ascending) =>
       emit(state.copyWith(sortField: field, sortAsc: ascending));
 
-  void reset() => emit(const CagesFilterState());
+  /// Takes back all filters and keeps the search and the sorting.
+  void reset() => emit(state.copyWith(types: const [], uses: const []));
 
   /// Filter cages by current state. `occupiedByCage` maps cage id → count;
-  /// [breedingCageIds] are the cages with a running brood.
+  /// [breedingCageIds] are the cages with a running brood. Pass [filter] to
+  /// see what another filter would leave.
   List<Cage> filterCages(
     List<Cage> cages,
     Map<String, int> occupiedByCage, {
     Set<String> breedingCageIds = const {},
+    CagesFilterState? filter,
   }) {
-    final q = state.query.trim().toLowerCase();
+    final f = filter ?? state;
+    final q = f.query.trim().toLowerCase();
     final filtered = cages.where((c) {
-      switch (state.typeFilter) {
-        case CageTypeFilter.aviary:
-          if (c.type != CageType.aviary) return false;
-        case CageTypeFilter.breedingBox:
-          if (c.type != CageType.breedingBox) return false;
-        case CageTypeFilter.quarantine:
-          if (c.type != CageType.quarantine) return false;
-        case CageTypeFilter.breeding:
-          if (!breedingCageIds.contains(c.id)) return false;
-        case CageTypeFilter.empty:
-          if ((occupiedByCage[c.id] ?? 0) > 0) return false;
-        case CageTypeFilter.all:
-          break;
-      }
+      if (f.types.isNotEmpty && !f.types.contains(c.type)) return false;
+      final isEmpty = (occupiedByCage[c.id] ?? 0) == 0;
+      final matchesUse = f.uses.isEmpty ||
+          f.uses.any(
+            (use) => switch (use) {
+              CageUse.empty => isEmpty,
+              CageUse.occupied => !isEmpty,
+              CageUse.breeding => breedingCageIds.contains(c.id),
+            },
+          );
+      if (!matchesUse) return false;
       if (q.isEmpty) return true;
       return (c.name ?? '').toLowerCase().contains(q) ||
           (c.location ?? '').toLowerCase().contains(q);
@@ -62,13 +70,12 @@ class CagesFilterCubit extends Cubit<CagesFilterState> {
     });
   }
 
-  /// Group cages by location. Preserves insertion order.
+  /// Group cages by location, `''` for those without one. Preserves
+  /// insertion order.
   Map<String, List<Cage>> groupByLocation(List<Cage> cages) {
     final map = <String, List<Cage>>{};
     for (final c in cages) {
-      final loc = (c.location?.trim().isNotEmpty ?? false)
-          ? c.location!
-          : 'Ohne Standort';
+      final loc = (c.location?.trim().isNotEmpty ?? false) ? c.location! : '';
       (map[loc] ??= []).add(c);
     }
     return map;

@@ -102,12 +102,10 @@
             "empty": "Sin movimientos en el periodo",
             "categories_filter_title": "Filtrar por categoría",
             "all_categories": "Todas las categorías",
-            "filter_button": "Filtro",
-            "filter_sheet_title": "Filtrar categorías",
-            "filter_clear_all": "Deseleccionar todo",
-            "filter_apply": "Aplicar",
-            "filter_search_hint": "Buscar categoría …",
-            "empty_message": "Registra ingresos y gastos, por ejemplo comida, veterinario o ventas."
+            "empty_message": "Registra ingresos y gastos, por ejemplo comida, veterinario o ventas.",
+            "show_results(count)": "Mostrar {{count}} movimientos",
+            "filtered_of(total)": "de {{total}} movimientos",
+            "empty_filtered": "Ningún movimiento coincide con el filtro."
         },
         "scope": {
             "month": "Mes",
@@ -605,12 +603,11 @@
         "places_occupied": "{{occupied}}/{{capacity}} plazas ocupadas",
         "empty_filter": "No hay jaulas para este filtro",
         "filters": {
-            "all": "Todas",
-            "aviaries": "Pajareras",
-            "breeding_boxes": "Jaulas de cría",
-            "quarantine": "Cuarentena",
-            "empty": "Vacías",
-            "breeding": "Cría en curso"
+            "empty": "Vacía",
+            "breeding": "Cría en curso",
+            "show_results(count)": "Mostrar {{count}} jaulas",
+            "filtered_of(total)": "de {{total}} jaulas",
+            "occupied": "Ocupada"
         },
         "types": {
             "aviary": "Pajarera",
@@ -618,7 +615,8 @@
             "quarantine": "Cuarentena"
         },
         "brood_day(day)": "Cría · día {{day}}",
-        "add_new": "Nueva pajarera"
+        "add_new": "Nueva pajarera",
+        "no_location": "Sin ubicación"
     },
     "species": {
         "title": "Especies",
@@ -1430,7 +1428,8 @@
             "active(count)": "Filtros, activos: {{count}}",
             "remove(name)": "Quitar el filtro «{{name}}»",
             "all": "Todos",
-            "none": "Ninguno"
+            "none": "Ninguno",
+            "no_options": "No se encontró ninguna entrada."
         }
     },
     "auth": {

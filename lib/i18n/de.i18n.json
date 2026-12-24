@@ -102,12 +102,10 @@
             "empty": "Keine Buchungen im Zeitraum",
             "categories_filter_title": "Nach Kategorie filtern",
             "all_categories": "Alle Kategorien",
-            "filter_button": "Filter",
-            "filter_sheet_title": "Kategorien filtern",
-            "filter_clear_all": "Alle abwählen",
-            "filter_apply": "Übernehmen",
-            "filter_search_hint": "Kategorie suchen …",
-            "empty_message": "Erfasse Einnahmen und Ausgaben – etwa Futter, Tierarzt oder Verkäufe."
+            "empty_message": "Erfasse Einnahmen und Ausgaben – etwa Futter, Tierarzt oder Verkäufe.",
+            "show_results(count)": "{{count}} Buchungen anzeigen",
+            "filtered_of(total)": "von {{total}} Buchungen",
+            "empty_filtered": "Keine Buchung passt zum Filter."
         },
         "scope": {
             "month": "Monat",
@@ -605,12 +603,11 @@
         "places_occupied": "{{occupied}}/{{capacity}} Plätze belegt",
         "empty_filter": "Keine Käfige für diesen Filter",
         "filters": {
-            "all": "Alle",
-            "aviaries": "Volieren",
-            "breeding_boxes": "Zuchtboxen",
-            "quarantine": "Quarantäne",
-            "empty": "Leere",
-            "breeding": "Brut läuft"
+            "empty": "Leer",
+            "breeding": "Brut läuft",
+            "show_results(count)": "{{count}} Käfige anzeigen",
+            "filtered_of(total)": "von {{total}} Käfigen",
+            "occupied": "Belegt"
         },
         "types": {
             "aviary": "Voliere",
@@ -618,7 +615,8 @@
             "quarantine": "Quarantäne"
         },
         "brood_day(day)": "Brut · Tag {{day}}",
-        "add_new": "Neue Voliere"
+        "add_new": "Neue Voliere",
+        "no_location": "Ohne Standort"
     },
     "species": {
         "title": "Arten",
@@ -1430,7 +1428,8 @@
             "active(count)": "Filter, {{count}} aktiv",
             "remove(name)": "Filter „{{name}}“ entfernen",
             "all": "Alle",
-            "none": "Keine"
+            "none": "Keine",
+            "no_options": "Kein Eintrag gefunden."
         }
     },
     "auth": {

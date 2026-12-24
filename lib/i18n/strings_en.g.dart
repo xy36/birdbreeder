@@ -494,6 +494,8 @@ class _TranslationsCagesEn extends TranslationsCagesDe {
   String brood_day({required Object Day}) => 'Brood · day ${Day}';
   @override
   String get add_new => 'New aviary';
+  @override
+  String get no_location => 'No location';
 }
 
 // Path: species
@@ -2363,18 +2365,14 @@ class _TranslationsFinancesViewEn extends TranslationsFinancesViewDe {
   @override
   String get all_categories => 'All categories';
   @override
-  String get filter_button => 'Filter';
-  @override
-  String get filter_sheet_title => 'Filter categories';
-  @override
-  String get filter_clear_all => 'Deselect all';
-  @override
-  String get filter_apply => 'Apply';
-  @override
-  String get filter_search_hint => 'Search category …';
-  @override
   String get empty_message =>
       'Record income and expenses – feed, vet bills or sales, for example.';
+  @override
+  String show_results({required Object Count}) => 'Show ${Count} transactions';
+  @override
+  String filtered_of({required Object Total}) => 'of ${Total} transactions';
+  @override
+  String get empty_filtered => 'No transaction matches the filter.';
 }
 
 // Path: finances.scope
@@ -3213,17 +3211,15 @@ class _TranslationsCagesFiltersEn extends TranslationsCagesFiltersDe {
 
   // Translations
   @override
-  String get all => 'All';
-  @override
-  String get aviaries => 'Aviaries';
-  @override
-  String get breeding_boxes => 'Breeding boxes';
-  @override
-  String get quarantine => 'Quarantine';
-  @override
   String get empty => 'Empty';
   @override
   String get breeding => 'Brood running';
+  @override
+  String show_results({required Object Count}) => 'Show ${Count} cages';
+  @override
+  String filtered_of({required Object Total}) => 'of ${Total} cages';
+  @override
+  String get occupied => 'Occupied';
 }
 
 // Path: cages.types
@@ -4376,6 +4372,8 @@ class _TranslationsCommonFilterEn extends TranslationsCommonFilterDe {
   String get all => 'All';
   @override
   String get none => 'None';
+  @override
+  String get no_options => 'No entry found.';
 }
 
 // Path: auth.validators

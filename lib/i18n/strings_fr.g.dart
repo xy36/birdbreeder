@@ -495,6 +495,8 @@ class _TranslationsCagesFr extends TranslationsCagesDe {
   String brood_day({required Object Day}) => 'Couvée · jour ${Day}';
   @override
   String get add_new => 'Nouvelle volière';
+  @override
+  String get no_location => 'Sans emplacement';
 }
 
 // Path: species
@@ -2370,18 +2372,15 @@ class _TranslationsFinancesViewFr extends TranslationsFinancesViewDe {
   @override
   String get all_categories => 'Toutes les catégories';
   @override
-  String get filter_button => 'Filtre';
-  @override
-  String get filter_sheet_title => 'Filtrer les catégories';
-  @override
-  String get filter_clear_all => 'Tout désélectionner';
-  @override
-  String get filter_apply => 'Appliquer';
-  @override
-  String get filter_search_hint => 'Rechercher une catégorie …';
-  @override
   String get empty_message =>
       'Saisissez recettes et dépenses : nourriture, vétérinaire ou ventes, par exemple.';
+  @override
+  String show_results({required Object Count}) =>
+      'Afficher ${Count} opérations';
+  @override
+  String filtered_of({required Object Total}) => 'sur ${Total} opérations';
+  @override
+  String get empty_filtered => 'Aucune opération ne correspond au filtre.';
 }
 
 // Path: finances.scope
@@ -3231,17 +3230,15 @@ class _TranslationsCagesFiltersFr extends TranslationsCagesFiltersDe {
 
   // Translations
   @override
-  String get all => 'Toutes';
-  @override
-  String get aviaries => 'Volières';
-  @override
-  String get breeding_boxes => 'Cages d\'élevage';
-  @override
-  String get quarantine => 'Quarantaine';
-  @override
-  String get empty => 'Vides';
+  String get empty => 'Vide';
   @override
   String get breeding => 'Couvée en cours';
+  @override
+  String show_results({required Object Count}) => 'Afficher ${Count} cages';
+  @override
+  String filtered_of({required Object Total}) => 'sur ${Total} cages';
+  @override
+  String get occupied => 'Occupée';
 }
 
 // Path: cages.types
@@ -4031,7 +4028,7 @@ class _TranslationsBirdProfileFr extends TranslationsBirdProfileDe {
   @override
   String get no_offspring => 'Pas encore de descendants.';
   @override
-  String get no_bookings => 'Aucune écriture pour cet oiseau.';
+  String get no_bookings => 'Aucune opération pour cet oiseau.';
   @override
   String get timeline_empty => 'Pas encore de données pour l\'historique.';
   @override
@@ -4394,6 +4391,8 @@ class _TranslationsCommonFilterFr extends TranslationsCommonFilterDe {
   String get all => 'Tous';
   @override
   String get none => 'Aucun';
+  @override
+  String get no_options => 'Aucune entrée trouvée.';
 }
 
 // Path: auth.validators
