@@ -34,7 +34,7 @@ extension BirdBreederCubitBirdImagesX on BirdBreederCubit {
     }
 
     final created = result.asValue!.value;
-    emitLoaded(birdImages: [...birdImages, created]);
+    emitLoaded(birdImages: _withAdded(birdImages, created, (i) => i.id));
     return created;
   }
 

@@ -23,7 +23,9 @@ extension BirdBreederCubitHealthRecordsX on BirdBreederCubit {
       return null;
     }
     final created = result.asValue!.value;
-    emitLoaded(healthRecords: [..._healthRecords, created]);
+    emitLoaded(
+      healthRecords: _withAdded(_healthRecords, created, (r) => r.id),
+    );
     return created;
   }
 
