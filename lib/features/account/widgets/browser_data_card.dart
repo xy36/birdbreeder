@@ -1,11 +1,11 @@
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/features/account/widgets/account_ui.dart';
-import 'package:birdbreeder/services/platform/browser_data/browser_data.dart';
+import 'package:birdbreeder/features/account/widgets/reset_browser.dart';
 import 'package:birdbreeder/shared/icons.dart';
 
 /// Web only: wipes this browser's data, photos and settings.
 ///
-/// The reset itself runs on the next start, before anything opens the data.
+/// See [resetBrowser].
 class BrowserDataCard extends StatelessWidget {
   const BrowserDataCard({super.key});
 
@@ -30,7 +30,7 @@ class BrowserDataCard extends StatelessWidget {
         ],
       ),
     );
-    if (confirmed ?? false) scheduleBrowserReset();
+    if (confirmed ?? false) await resetBrowser();
   }
 
   @override

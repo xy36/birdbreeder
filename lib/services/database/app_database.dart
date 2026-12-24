@@ -454,6 +454,19 @@ class AppDatabase extends _$AppDatabase {
         ),
       );
 
+  /// Deletes every record, the sync state included, and starts an empty
+  /// Bestand under a new id.
+  Future<void> clear() => transaction(() async {
+        final tables = await customSelect(
+          "SELECT name FROM sqlite_master WHERE type = 'table' "
+          "AND name NOT LIKE 'sqlite_%'",
+        ).get();
+        for (final table in tables) {
+          await customStatement('DELETE FROM "${table.read<String>('name')}"');
+        }
+        await _createWorkspace();
+      });
+
   /// Writes the one row of `workspaces` with a new id and returns it.
   Future<String> _createWorkspace() async {
     final id = const Uuid().v7();

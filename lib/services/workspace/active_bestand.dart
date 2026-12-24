@@ -15,7 +15,9 @@ class ActiveBestand {
   final SharedPreferences prefs;
 
   static const _key = 'active_bestand';
-  static const _forgottenKey = 'forgotten_bestands';
+
+  /// The preference that lists the Bestände whose database is to be deleted.
+  static const forgottenKey = 'forgotten_bestands';
 
   /// The name of the own Bestand's database.
   static const ownDatabaseName = 'birdbreeder';
@@ -35,7 +37,7 @@ class ActiveBestand {
   /// forgotten: the one shown and every one still linked to an account.
   Set<String> get sharedOnDevice {
     const prefix = SyncLink.sharedUserKeyPrefix;
-    final forgotten = {...?prefs.getStringList(_forgottenKey)};
+    final forgotten = {...?prefs.getStringList(forgottenKey)};
     return {
       if (sharedId case final id?) id,
       for (final key in prefs.getKeys())
@@ -57,9 +59,9 @@ class ActiveBestand {
       return;
     }
     await prefs.setString(_key, id);
-    final forgotten = prefs.getStringList(_forgottenKey);
+    final forgotten = prefs.getStringList(forgottenKey);
     if (forgotten != null && forgotten.contains(id)) {
-      await prefs.setStringList(_forgottenKey, [...forgotten]..remove(id));
+      await prefs.setStringList(forgottenKey, [...forgotten]..remove(id));
     }
   }
 
@@ -67,8 +69,8 @@ class ActiveBestand {
   /// deletion, which happens on a start that does not open it.
   Future<void> forget(String id) async {
     if (sharedId == id) await select(null);
-    final forgotten = {...?prefs.getStringList(_forgottenKey), id};
-    await prefs.setStringList(_forgottenKey, forgotten.toList());
+    final forgotten = {...?prefs.getStringList(forgottenKey), id};
+    await prefs.setStringList(forgottenKey, forgotten.toList());
   }
 
   /// Forgets every shared Bestand on this device and unlinks it, as when
@@ -86,7 +88,7 @@ class ActiveBestand {
     Future<void> Function(String name) delete,
   ) async {
     final left = <String>[];
-    for (final id in prefs.getStringList(_forgottenKey) ?? const <String>[]) {
+    for (final id in prefs.getStringList(forgottenKey) ?? const <String>[]) {
       if (id == sharedId) continue;
       try {
         await delete(databaseNameFor(id));
@@ -94,6 +96,6 @@ class ActiveBestand {
         left.add(id);
       }
     }
-    await prefs.setStringList(_forgottenKey, left);
+    await prefs.setStringList(forgottenKey, left);
   }
 }

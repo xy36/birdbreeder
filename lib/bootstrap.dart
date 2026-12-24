@@ -59,10 +59,8 @@ Future<void> bootstrap(FutureOr<Widget> Function() builder) async {
   WidgetsFlutterBinding.ensureInitialized();
   BundledFonts.configure();
 
-  // Before anything reads the stored data: another tab may own it, and a
-  // scheduled reset must delete it while nothing holds it open.
+  // Before anything reads the stored data: another tab may own it.
   final claim = await claimActiveTab();
-  if (claim == TabClaim.active) await resetBrowserDataIfScheduled();
 
   // Applies the persisted language choice, falling back to the device language
   // and keeping up with system language changes while the app runs.
