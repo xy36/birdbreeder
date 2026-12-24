@@ -189,18 +189,27 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
                           showTable: showTable,
                         ),
                         slivers: [
-                          if (searchedBirds.isEmpty)
-                            _emptyList()
-                          else if (showTable)
+                          // An empty table keeps its header, which holds the
+                          // filters that emptied it.
+                          if (showTable &&
+                              (searchedBirds.isNotEmpty ||
+                                  context.read<BirdsFilterCubit>().isFiltered))
                             SliverPadding(
-                              padding: _listPadding,
+                              padding: searchedBirds.isEmpty
+                                  ? const EdgeInsets.only(top: 4)
+                                  : _listPadding,
                               sliver: BirdsTable(
                                 birds: searchedBirds,
+                                filters: BirdFilterBar.entriesOf(context),
                                 onTap: onTapBird,
                                 selected: _selected,
                                 onSelectionChanged: _select,
                               ),
-                            )
+                            ),
+                          if (searchedBirds.isEmpty)
+                            _emptyList()
+                          else if (showTable)
+                            const SliverToBoxAdapter()
                           // A single "no cage" group adds a card around
                           // everything without grouping anything, so it
                           // falls back to the list.
@@ -315,7 +324,9 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
               ),
           ],
         ),
-        const BirdFilterBar(),
+        // The table filters and sorts in its header; what has no column is in
+        // the overview next to the number of birds.
+        if (!showTable) const BirdFilterBar(),
         if (widget.partner case final partner?) _PartnerHint(partner: partner),
         BirdsRosterSummary(
           total: searchedBirds.length,
@@ -326,13 +337,15 @@ class _BirdsOverviewScreenState extends State<BirdsOverviewScreen> {
                   .unfilteredCount(context.read<BirdBreederCubit>().birds)
               : null,
           onResetFilter: filterCubit.resetFilter,
-          trailing: SortChip<BirdSort>(
-            current: filter.sort ?? BirdSort.updated,
-            ascending: filter.sortAscending,
-            options: BirdSort.values,
-            labelFor: (ctx, s) => s.getDisplayName(ctx),
-            onChanged: filterCubit.setSort,
-          ),
+          trailing: showTable
+              ? BirdFilterBar.overviewButton(context)
+              : SortChip<BirdSort>(
+                  current: filter.sort ?? BirdSort.updated,
+                  ascending: filter.sortAscending,
+                  options: BirdSort.values,
+                  labelFor: (ctx, s) => s.getDisplayName(ctx),
+                  onChanged: filterCubit.setSort,
+                ),
         ),
       ],
     );

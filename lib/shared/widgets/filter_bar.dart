@@ -89,21 +89,6 @@ class _FilterBarState extends State<FilterBar> {
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
-  void _openOverview(BuildContext button) {
-    openSheet<void>(
-      button,
-      BlocBuilder<BlocBase<Object?>, Object?>(
-        bloc: widget.bloc,
-        builder: (context, _) => _FilterOverview(
-          entries: widget.entries(context),
-          onReset: widget.onReset,
-          resultLabel: widget.resultLabel(context),
-        ),
-      ),
-      anchored: true,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<BlocBase<Object?>, Object?>(
@@ -117,11 +102,11 @@ class _FilterBarState extends State<FilterBar> {
           child: Row(
             children: [
               const SizedBox(width: 12),
-              Builder(
-                builder: (button) => _FilterButton(
-                  count: active.length,
-                  onTap: () => _openOverview(button),
-                ),
+              FilterOverviewButton(
+                bloc: widget.bloc,
+                entries: widget.entries,
+                onReset: widget.onReset,
+                resultLabel: widget.resultLabel,
               ),
               Expanded(
                 child: ScrollEdgeFade(
@@ -147,6 +132,59 @@ class _FilterBarState extends State<FilterBar> {
           ),
         );
       },
+    );
+  }
+}
+
+/// Shows how many filters are set and opens an overview of all of them.
+///
+/// Stands alone where the single filters are elsewhere, such as in the
+/// header of a table.
+class FilterOverviewButton extends StatelessWidget {
+  /// Creates a button that follows the filter in [bloc].
+  const FilterOverviewButton({
+    required this.bloc,
+    required this.entries,
+    required this.onReset,
+    required this.resultLabel,
+    super.key,
+  });
+
+  /// Holds the filter; the overview stays open while it changes.
+  final BlocBase<Object?> bloc;
+
+  /// The filters as they are set now.
+  final List<FilterEntry> Function(BuildContext context) entries;
+
+  /// Takes back all filters.
+  final VoidCallback onReset;
+
+  /// Names how many entries are left, for the button closing the overview.
+  final String Function(BuildContext context) resultLabel;
+
+  void _open(BuildContext button) {
+    openSheet<void>(
+      button,
+      BlocBuilder<BlocBase<Object?>, Object?>(
+        bloc: bloc,
+        builder: (context, _) => _FilterOverview(
+          entries: entries(context),
+          onReset: onReset,
+          resultLabel: resultLabel(context),
+        ),
+      ),
+      anchored: true,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<BlocBase<Object?>, Object?>(
+      bloc: bloc,
+      builder: (context, _) => _FilterButton(
+        count: entries(context).where((e) => e.isActive).length,
+        onTap: () => _open(context),
+      ),
     );
   }
 }

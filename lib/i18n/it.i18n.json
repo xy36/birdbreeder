@@ -1429,7 +1429,8 @@
             "remove(name)": "Rimuovi il filtro “{{name}}”",
             "all": "Tutti",
             "none": "Nessuno",
-            "no_options": "Nessuna voce trovata."
+            "no_options": "Nessuna voce trovata.",
+            "column(name, value)": "Filtra per {{name}}: {{value}}"
         }
     },
     "auth": {

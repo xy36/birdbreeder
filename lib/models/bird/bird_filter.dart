@@ -10,6 +10,7 @@ enum BirdFilterDimension {
   species,
   sex,
   color,
+  cage,
   owner,
 
   /// Sale status and the filters that are only on or off.
@@ -20,6 +21,7 @@ enum BirdFilterDimension {
         species => context.tr.common.species,
         sex => context.tr.common.sex.name,
         color => context.tr.common.color,
+        cage => context.tr.common.cage,
         owner => context.tr.common.owner,
         more => context.tr.birds.filter.more_title,
       };
@@ -83,6 +85,10 @@ abstract class BirdFilter with _$BirdFilter {
             colorIds: baseline.colorIds,
             colorName: baseline.colorName,
           ),
+        BirdFilterDimension.cage => copyWith(
+            cageIds: baseline.cageIds,
+            cageName: baseline.cageName,
+          ),
         BirdFilterDimension.owner => copyWith(ownerIds: baseline.ownerIds),
         BirdFilterDimension.sex => copyWith(sexes: baseline.sexes),
         BirdFilterDimension.more => copyWith(
@@ -102,6 +108,7 @@ abstract class BirdFilter with _$BirdFilter {
         BirdFilterDimension.species =>
           !_sameValues(speciesIds, baseline.speciesIds),
         BirdFilterDimension.color => !_sameValues(colorIds, baseline.colorIds),
+        BirdFilterDimension.cage => !_sameValues(cageIds, baseline.cageIds),
         BirdFilterDimension.owner => !_sameValues(ownerIds, baseline.ownerIds),
         BirdFilterDimension.sex => !_sameValues(sexes, baseline.sexes),
         BirdFilterDimension.more =>

@@ -4389,6 +4389,9 @@ class _TranslationsCommonFilterEs extends TranslationsCommonFilterDe {
   String get none => 'Ninguno';
   @override
   String get no_options => 'No se encontró ninguna entrada.';
+  @override
+  String column({required Object Name, required Object Value}) =>
+      'Filtrar por ${Name}: ${Value}';
 }
 
 // Path: auth.validators
