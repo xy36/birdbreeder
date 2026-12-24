@@ -1,13 +1,7 @@
-import 'dart:async';
 import 'dart:developer' as developer;
 import 'dart:js_interop';
 
-import 'package:birdbreeder/services/images/storage/blob_storage_web.dart';
-import 'package:birdbreeder/services/platform/database/database_file_web.dart';
 import 'package:web/web.dart' as web;
-
-/// Marks, for one reload, that this tab's next start wipes the data.
-const _resetKey = 'birdbreeder.reset_scheduled';
 
 /// Asks the browser to keep the app's data when storage runs low.
 ///
@@ -30,40 +24,19 @@ Future<bool> requestPersistentStorage() async {
   }
 }
 
-/// Reloads the page into a start that deletes all data of this browser.
-///
-/// The deleting happens before anything opens the database or the photos,
-/// so nothing holds them while they go.
-void scheduleBrowserReset() {
-  web.window.sessionStorage.setItem(_resetKey, '1');
-  web.window.location.reload();
-}
-
-/// Deletes the database, the photos and every setting, if a reset was
-/// scheduled for this start.
+/// Deletes every setting except those named in [keep] and reloads the page.
 ///
 /// The settings include a signed-in account, so the app starts signed out;
 /// what was synced stays on the server.
-Future<void> resetBrowserDataIfScheduled() async {
-  final session = web.window.sessionStorage;
-  if (session.getItem(_resetKey) == null) return;
-  session.removeItem(_resetKey);
-  await deleteAllBestandDatabases();
-  await _deleteIndexedDb(IndexedDbBlobStorage().databaseName);
-  web.window.localStorage.clear();
-  developer.log('Browser data reset', name: 'birdbreeder.storage');
-}
-
-Future<void> _deleteIndexedDb(String name) {
-  final done = Completer<void>();
-  final request = web.window.indexedDB.deleteDatabase(name);
-  void finish(web.Event _) {
-    if (!done.isCompleted) done.complete();
+void clearSettingsAndReload({Set<String> keep = const {}}) {
+  final storage = web.window.localStorage;
+  // shared_preferences stores its keys with this prefix.
+  final kept = {
+    for (final key in keep) 'flutter.$key': storage.getItem('flutter.$key'),
+  };
+  storage.clear();
+  for (final MapEntry(:key, :value) in kept.entries) {
+    if (value != null) storage.setItem(key, value);
   }
-
-  request
-    ..onsuccess = finish.toJS
-    ..onerror = finish.toJS
-    ..onblocked = finish.toJS;
-  return done.future;
+  web.window.location.reload();
 }

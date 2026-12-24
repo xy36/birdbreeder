@@ -18,6 +18,12 @@ import 'package:birdbreeder/services/workspace/active_bestand.dart';
 bool isLinkedTo(String userId) =>
     s1.isRegistered<SyncLink>() && s1<SyncLink>().linkedUser == userId;
 
+/// Stops syncing, so nothing is fetched while data leaves the device.
+void stopSync() {
+  if (s1.isRegistered<SyncCubit>()) s1<SyncCubit>().disconnect();
+  if (s1.isRegistered<ImageSyncHub>()) s1<ImageSyncHub>().active = null;
+}
+
 /// Separates the device from the account before signing out.
 ///
 /// Also a device that never synced gets a new Bestand id, so another
@@ -25,8 +31,7 @@ bool isLinkedTo(String userId) =>
 LeaveAccount? leaveAccount() {
   if (!s1.isRegistered<SyncLinker>()) return null;
   return ({required removeData}) async {
-    s1<SyncCubit>().disconnect();
-    if (s1.isRegistered<ImageSyncHub>()) s1<ImageSyncHub>().active = null;
+    stopSync();
     // The shared Bestände hold others' data, which must not stay (B-91).
     if (s1.isRegistered<ActiveBestand>()) {
       await s1<ActiveBestand>().forgetAllShared();

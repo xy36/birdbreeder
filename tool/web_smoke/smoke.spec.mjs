@@ -56,3 +56,60 @@ test('only one tab uses the data', async ({ page, context }) => {
   await expect(button(page, texts.web_tabs.use_here)).toBeVisible();
   expect(problems).toEqual([]);
 });
+
+test('the reset leaves nothing in the browser', async ({ page, context }) => {
+  const problems = watch(page);
+  await createProfile(page);
+  // A shared Bestand has a database of its own, with data of others.
+  await page.evaluate(() => new Promise((resolve, reject) => {
+    localStorage.setItem('flutter.sync_linked_user:shared', '"user"');
+    const request = indexedDB.open('birdbreeder-shared', 1);
+    // The stores drift expects; the app opens the database for reminders.
+    request.onupgradeneeded = () => {
+      request.result.createObjectStore('files', { autoIncrement: true })
+        .createIndex('fileName', 'name', { unique: true });
+      request.result.createObjectStore('blocks');
+    };
+    request.onsuccess = () => resolve(request.result.close());
+    request.onerror = () => reject(request.error);
+  }));
+  // The app reads its settings when it starts.
+  await page.reload();
+  await showSemantics(page);
+  await expect(home(page)).toBeVisible();
+  // Safari may keep the database's worker beyond a reload, and with it the
+  // open database. Another page holding it open does the same reliably.
+  const holder = await context.newPage();
+  await holder.goto('/favicon.png');
+  await holder.evaluate(async () => {
+    const names = (await indexedDB.databases()).map(({ name }) => name);
+    if (!names.includes('birdbreeder')) return;
+    await new Promise((resolve, reject) => {
+      const request = indexedDB.open('birdbreeder');
+      request.onsuccess = () => resolve(window.held = request.result);
+      request.onerror = () => reject(request.error);
+    });
+  });
+
+  const { browser_data: reset } = texts.account;
+  await button(page, /^Konto/).click();
+  await button(page, new RegExp(`^${reset.title}`)).click();
+  await expect(page.getByText(reset.confirm_title)).toBeVisible();
+  await Promise.all([
+    page.waitForEvent('load'),
+    button(page, reset.confirm_action).last().click(),
+  ]);
+
+  await showSemantics(page);
+  await expect(button(page, texts.onboarding.save)).toBeVisible();
+  await expect(home(page)).toBeHidden();
+  await expect.poll(() => page.evaluate(
+    async () => (await indexedDB.databases()).map(({ name }) => name),
+  )).not.toContain('birdbreeder-shared');
+
+  // Nor does anything come back later.
+  await page.reload();
+  await showSemantics(page);
+  await expect(button(page, texts.onboarding.save)).toBeVisible();
+  expect(problems).toEqual([]);
+});
