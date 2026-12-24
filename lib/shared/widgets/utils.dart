@@ -90,7 +90,7 @@ Future<T?> openSheet<T>(
     if (anchored) {
       return showAnchoredPopover<T>(
         context,
-        width: 360,
+        width: 420,
         maxHeight: 480,
         builder: (_) => content,
       );
@@ -383,6 +383,7 @@ Future<int?> _showActionMenu(
   BuildContext button,
   List<({Icon? icon, String label, Function action})> actions,
 ) {
+  final iconColor = Theme.of(button).colorScheme.onSurfaceVariant;
   final box = button.findRenderObject()! as RenderBox;
   final overlay =
       Navigator.of(button).overlay!.context.findRenderObject()! as RenderBox;
@@ -405,7 +406,12 @@ Future<int?> _showActionMenu(
           child: Row(
             spacing: 12,
             children: [
-              if (action.icon case final icon?) icon,
+              if (action.icon case final icon?)
+                // The button may sit on a dark header with white icons.
+                IconTheme.merge(
+                  data: IconThemeData(color: iconColor),
+                  child: icon,
+                ),
               Flexible(child: Text(action.label)),
             ],
           ),

@@ -138,4 +138,36 @@ void main() {
       variant: variant,
     );
   }
+
+  testWidgets(
+    'menu icons stay readable when the button sits on a dark header',
+    (tester) async {
+      await _pump(
+        tester,
+        (context) => Align(
+          alignment: Alignment.topLeft,
+          child: IconTheme(
+            data: const IconThemeData(color: Colors.white),
+            child: Builder(
+              builder: (context) => moreMenu<int>(context, 7, [
+                (
+                  icon: const Icon(AppIcons.edit),
+                  label: 'edit',
+                  action: (_, __) {},
+                ),
+              ]),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byType(IconButton));
+      await tester.pumpAndSettle();
+      final icon = tester.element(find.byIcon(AppIcons.edit));
+      expect(
+        IconTheme.of(icon).color,
+        Theme.of(icon).colorScheme.onSurfaceVariant,
+      );
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.windows),
+  );
 }
