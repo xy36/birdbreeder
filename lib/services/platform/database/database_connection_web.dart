@@ -8,6 +8,12 @@ const databaseName = 'birdbreeder';
 final Uri sqlite3Uri = Uri.parse('sqlite3.wasm');
 
 /// The worker that hosts the database for every tab.
+///
+/// Newer than the drift package: from 2.35.1 on, the worker waits until a
+/// transaction is stored in IndexedDB, where Safari keeps the database.
+/// Before, a reload could come first, and signing out left the birds behind.
+/// `web/drift_worker.js` is from drift 2.36.0, `web/sqlite3.wasm` from
+/// sqlite3 3.9.3; replace both together.
 final Uri driftWorkerUri = Uri.parse('drift_worker.js');
 
 /// Opens the database [name] in the browser's storage.
