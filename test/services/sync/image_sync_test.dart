@@ -43,11 +43,13 @@ class _Local implements LocalImages {
   Future<Uint8List?> original(String hash) async => originals[hash];
 
   @override
-  Future<Uint8List?> preview(String hash) async =>
-      previews[hash] ??
-      (originals[hash] == null
-          ? null
-          : Uint8List.fromList([1, ...hash.codeUnits.take(4)]));
+  Future<Uint8List?> preview(String hash) async {
+    final stored = previews[hash];
+    if (stored != null || originals[hash] == null) return stored;
+    return previews[hash] = Uint8List.fromList(
+      [1, ...hash.codeUnits.take(4)],
+    );
+  }
 
   @override
   Future<bool> hasPreview(String hash) async => previews.containsKey(hash);
@@ -188,6 +190,28 @@ void main() {
 
     remote.files['w1/${'f' * 64}.jpg'] = _photo('forged');
     expect(await tablet.original('f' * 64), isNull);
+  });
+
+  test('a preview the server lacks is absent until the photo is opened',
+      () async {
+    final photos = {
+      'bird': ['a'],
+    };
+    final hash = _hash(_photo('a'));
+    final (phone, _) = await device(photos);
+    await phone.run();
+    final preview = remote.files.remove('w1/thumbs/$hash.jpg');
+    expect(preview, isNotNull);
+
+    final (tablet, files) = await device(photos, files: false);
+    await tablet.run();
+    expect(tablet.absent, {hash});
+
+    await tablet.original(hash);
+    await pumpEventQueue();
+    expect(files.previews, contains(hash));
+    await tablet.run();
+    expect(tablet.absent, isEmpty);
   });
 
   test('a failed upload is retried on the next run', () async {

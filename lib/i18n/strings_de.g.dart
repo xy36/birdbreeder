@@ -7802,6 +7802,9 @@ class TranslationsBirdSectionsPhotosDe {
   /// de: '{{count}} Fotos'
   String count_preview_other({required Object Count}) => '${Count} Fotos';
 
+  /// de: 'Foto wird geladen'
+  String get loading => 'Foto wird geladen';
+
   /// de: 'Nur auf diesem Gerät – dein Tarif synchronisiert weniger Fotos pro Vogel'
   String get local_only =>
       'Nur auf diesem Gerät – dein Tarif synchronisiert weniger Fotos pro Vogel';

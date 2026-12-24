@@ -1095,6 +1095,7 @@
                 "done": "Listo",
                 "count_preview_one": "{{count}} foto",
                 "count_preview_other": "{{count}} fotos",
+                "loading": "Cargando foto",
                 "local_only": "Solo en este dispositivo: tu plan sincroniza menos fotos por ave"
             },
             "parent": {

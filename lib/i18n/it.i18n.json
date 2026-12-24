@@ -1095,6 +1095,7 @@
                 "done": "Fatto",
                 "count_preview_one": "{{count}} foto",
                 "count_preview_other": "{{count}} foto",
+                "loading": "Caricamento della foto",
                 "local_only": "Solo su questo dispositivo: il tuo piano sincronizza meno foto per uccello"
             },
             "parent": {

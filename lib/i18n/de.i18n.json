@@ -1095,6 +1095,7 @@
                 "done": "Fertig",
                 "count_preview_one": "{{count}} Foto",
                 "count_preview_other": "{{count}} Fotos",
+                "loading": "Foto wird geladen",
                 "local_only": "Nur auf diesem Gerät – dein Tarif synchronisiert weniger Fotos pro Vogel"
             },
             "parent": {

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:birdbreeder/services/images/storage/blob_storage.dart';
@@ -29,9 +30,17 @@ class ImageStore {
 
   static BlobStorage get _storage => storage;
 
+  static final _additions = StreamController<String>.broadcast();
+
+  /// The hash of every original or preview as it is stored, so an image on
+  /// screen can appear once its file arrives.
+  static Stream<String> get additions => _additions.stream;
+
   /// Stores [bytes] as the preview of the original with [hash].
-  static Future<void> putThumbnail(String hash, Uint8List bytes) =>
-      _storage.write(BlobKind.thumbnail, hash, bytes);
+  static Future<void> putThumbnail(String hash, Uint8List bytes) async {
+    await _storage.write(BlobKind.thumbnail, hash, bytes);
+    _additions.add(hash);
+  }
 
   /// The preview of the original with [hash], or null if none was made yet.
   static Future<Uint8List?> readThumbnail(String hash) =>
@@ -53,6 +62,7 @@ class ImageStore {
     final hash = hashBytes(bytes);
     if (!await exists(hash)) {
       await _storage.write(BlobKind.original, hash, bytes);
+      _additions.add(hash);
     }
     return hash;
   }
