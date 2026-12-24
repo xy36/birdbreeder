@@ -495,6 +495,8 @@ class _TranslationsCagesIt extends TranslationsCagesDe {
   String brood_day({required Object Day}) => 'Covata · giorno ${Day}';
   @override
   String get add_new => 'Nuova voliera';
+  @override
+  String get no_location => 'Senza posizione';
 }
 
 // Path: species
@@ -2369,18 +2371,14 @@ class _TranslationsFinancesViewIt extends TranslationsFinancesViewDe {
   @override
   String get all_categories => 'Tutte le categorie';
   @override
-  String get filter_button => 'Filtro';
-  @override
-  String get filter_sheet_title => 'Filtra categorie';
-  @override
-  String get filter_clear_all => 'Deseleziona tutto';
-  @override
-  String get filter_apply => 'Applica';
-  @override
-  String get filter_search_hint => 'Cerca categoria …';
-  @override
   String get empty_message =>
       'Registra entrate e uscite, ad esempio mangime, veterinario o vendite.';
+  @override
+  String show_results({required Object Count}) => 'Mostra ${Count} movimenti';
+  @override
+  String filtered_of({required Object Total}) => 'su ${Total} movimenti';
+  @override
+  String get empty_filtered => 'Nessun movimento corrisponde al filtro.';
 }
 
 // Path: finances.scope
@@ -3226,17 +3224,15 @@ class _TranslationsCagesFiltersIt extends TranslationsCagesFiltersDe {
 
   // Translations
   @override
-  String get all => 'Tutte';
-  @override
-  String get aviaries => 'Voliere';
-  @override
-  String get breeding_boxes => 'Gabbie da cova';
-  @override
-  String get quarantine => 'Quarantena';
-  @override
-  String get empty => 'Vuote';
+  String get empty => 'Vuota';
   @override
   String get breeding => 'Covata in corso';
+  @override
+  String show_results({required Object Count}) => 'Mostra ${Count} gabbie';
+  @override
+  String filtered_of({required Object Total}) => 'su ${Total} gabbie';
+  @override
+  String get occupied => 'Occupata';
 }
 
 // Path: cages.types
@@ -4389,6 +4385,8 @@ class _TranslationsCommonFilterIt extends TranslationsCommonFilterDe {
   String get all => 'Tutti';
   @override
   String get none => 'Nessuno';
+  @override
+  String get no_options => 'Nessuna voce trovata.';
 }
 
 // Path: auth.validators

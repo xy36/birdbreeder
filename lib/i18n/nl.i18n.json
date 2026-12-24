@@ -102,12 +102,10 @@
             "empty": "Geen boekingen in deze periode",
             "categories_filter_title": "Op categorie filteren",
             "all_categories": "Alle categorieën",
-            "filter_button": "Filter",
-            "filter_sheet_title": "Categorieën filteren",
-            "filter_clear_all": "Alles deselecteren",
-            "filter_apply": "Toepassen",
-            "filter_search_hint": "Categorie zoeken …",
-            "empty_message": "Leg inkomsten en uitgaven vast, bijvoorbeeld voer, dierenarts of verkopen."
+            "empty_message": "Leg inkomsten en uitgaven vast, bijvoorbeeld voer, dierenarts of verkopen.",
+            "show_results(count)": "{{count}} boekingen tonen",
+            "filtered_of(total)": "van {{total}} boekingen",
+            "empty_filtered": "Geen boeking past bij het filter."
         },
         "scope": {
             "month": "Maand",
@@ -605,12 +603,11 @@
         "places_occupied": "{{occupied}}/{{capacity}} plaatsen bezet",
         "empty_filter": "Geen kooien voor dit filter",
         "filters": {
-            "all": "Alle",
-            "aviaries": "Volières",
-            "breeding_boxes": "Broedkooien",
-            "quarantine": "Quarantaine",
-            "empty": "Lege",
-            "breeding": "Broed loopt"
+            "empty": "Leeg",
+            "breeding": "Broed loopt",
+            "show_results(count)": "{{count}} kooien tonen",
+            "filtered_of(total)": "van {{total}} kooien",
+            "occupied": "Bezet"
         },
         "types": {
             "aviary": "Volière",
@@ -618,7 +615,8 @@
             "quarantine": "Quarantaine"
         },
         "brood_day(day)": "Broed · dag {{day}}",
-        "add_new": "Nieuwe volière"
+        "add_new": "Nieuwe volière",
+        "no_location": "Geen locatie"
     },
     "species": {
         "title": "Soorten",
@@ -1430,7 +1428,8 @@
             "active(count)": "Filters, {{count}} actief",
             "remove(name)": "Filter “{{name}}” verwijderen",
             "all": "Alle",
-            "none": "Geen"
+            "none": "Geen",
+            "no_options": "Geen item gevonden."
         }
     },
     "auth": {

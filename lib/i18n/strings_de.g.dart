@@ -480,6 +480,9 @@ class TranslationsCagesDe {
 
   /// de: 'Neue Voliere'
   String get add_new => 'Neue Voliere';
+
+  /// de: 'Ohne Standort'
+  String get no_location => 'Ohne Standort';
 }
 
 // Path: species
@@ -2651,24 +2654,18 @@ class TranslationsFinancesViewDe {
   /// de: 'Alle Kategorien'
   String get all_categories => 'Alle Kategorien';
 
-  /// de: 'Filter'
-  String get filter_button => 'Filter';
-
-  /// de: 'Kategorien filtern'
-  String get filter_sheet_title => 'Kategorien filtern';
-
-  /// de: 'Alle abwählen'
-  String get filter_clear_all => 'Alle abwählen';
-
-  /// de: 'Übernehmen'
-  String get filter_apply => 'Übernehmen';
-
-  /// de: 'Kategorie suchen …'
-  String get filter_search_hint => 'Kategorie suchen …';
-
   /// de: 'Erfasse Einnahmen und Ausgaben – etwa Futter, Tierarzt oder Verkäufe.'
   String get empty_message =>
       'Erfasse Einnahmen und Ausgaben – etwa Futter, Tierarzt oder Verkäufe.';
+
+  /// de: '{{count}} Buchungen anzeigen'
+  String show_results({required Object Count}) => '${Count} Buchungen anzeigen';
+
+  /// de: 'von {{total}} Buchungen'
+  String filtered_of({required Object Total}) => 'von ${Total} Buchungen';
+
+  /// de: 'Keine Buchung passt zum Filter.'
+  String get empty_filtered => 'Keine Buchung passt zum Filter.';
 }
 
 // Path: finances.scope
@@ -3638,23 +3635,20 @@ class TranslationsCagesFiltersDe {
 
   // Translations
 
-  /// de: 'Alle'
-  String get all => 'Alle';
-
-  /// de: 'Volieren'
-  String get aviaries => 'Volieren';
-
-  /// de: 'Zuchtboxen'
-  String get breeding_boxes => 'Zuchtboxen';
-
-  /// de: 'Quarantäne'
-  String get quarantine => 'Quarantäne';
-
-  /// de: 'Leere'
-  String get empty => 'Leere';
+  /// de: 'Leer'
+  String get empty => 'Leer';
 
   /// de: 'Brut läuft'
   String get breeding => 'Brut läuft';
+
+  /// de: '{{count}} Käfige anzeigen'
+  String show_results({required Object Count}) => '${Count} Käfige anzeigen';
+
+  /// de: 'von {{total}} Käfigen'
+  String filtered_of({required Object Total}) => 'von ${Total} Käfigen';
+
+  /// de: 'Belegt'
+  String get occupied => 'Belegt';
 }
 
 // Path: cages.types
@@ -4920,6 +4914,9 @@ class TranslationsCommonFilterDe {
 
   /// de: 'Keine'
   String get none => 'Keine';
+
+  /// de: 'Kein Eintrag gefunden.'
+  String get no_options => 'Kein Eintrag gefunden.';
 }
 
 // Path: auth.validators

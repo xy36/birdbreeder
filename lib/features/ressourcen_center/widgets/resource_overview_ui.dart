@@ -2,6 +2,7 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/app_filter_chip.dart';
 import 'package:birdbreeder/shared/widgets/bottom_search_bar.dart';
+import 'package:birdbreeder/shared/widgets/filter_bar.dart';
 import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
 
@@ -14,6 +15,9 @@ class OverviewSummary extends StatelessWidget {
     this.meta,
     this.bottom,
     this.chips,
+    this.filterBar,
+    this.filteredLabel,
+    this.onResetFilter,
     this.trailing,
   });
 
@@ -24,14 +28,32 @@ class OverviewSummary extends StatelessWidget {
   final List<OverviewChipData>? chips;
   final Widget? trailing;
 
+  /// The page's filters, above the numbers.
+  final Widget? filterBar;
+
+  /// Stands in for [label] and [meta] while a filter is set, such as
+  /// "of 12 cages".
+  final String? filteredLabel;
+
+  /// Takes back all filters; offered next to [filteredLabel].
+  final VoidCallback? onResetFilter;
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final filtered = filteredLabel;
+    final resetBelow = FilterResetButton.needsOwnLine(context);
+    final reset = switch (onResetFilter) {
+      final onReset? when filtered != null =>
+        FilterResetButton(onPressed: onReset),
+      _ => null,
+    };
     return Material(
       color: cs.surface,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (filterBar != null) filterBar!,
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
             child: Row(
@@ -48,19 +70,21 @@ class OverviewSummary extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 10),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 3),
-                  child: Text(
-                    label,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: cs.onSurfaceVariant,
-                      fontWeight: FontWeight.w500,
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 3),
+                    child: Text(
+                      filtered ?? label,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: cs.onSurfaceVariant,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
                 ),
-                const Spacer(),
-                if (meta != null)
+                if (reset != null && !resetBelow) reset,
+                if (meta != null && filtered == null)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 3, right: 8),
                     child: Text(
@@ -76,6 +100,8 @@ class OverviewSummary extends StatelessWidget {
               ],
             ),
           ),
+          if (reset != null && resetBelow)
+            Align(alignment: AlignmentDirectional.centerStart, child: reset),
           if (bottom != null) bottom!,
           if (chips != null && chips!.isNotEmpty)
             Padding(

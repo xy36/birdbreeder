@@ -11,8 +11,8 @@ import 'package:birdbreeder/features/ressourcen_center/cages/cage_details_sheet.
 import 'package:birdbreeder/features/ressourcen_center/cages/cubit/cages_filter_cubit.dart';
 import 'package:birdbreeder/features/ressourcen_center/cages/cubit/cages_filter_state.dart';
 import 'package:birdbreeder/features/ressourcen_center/cages/widgets/cage_card.dart';
+import 'package:birdbreeder/features/ressourcen_center/cages/widgets/cage_filter_bar.dart';
 import 'package:birdbreeder/features/ressourcen_center/widgets/resource_overview_ui.dart';
-import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/sort_chip.dart';
@@ -60,14 +60,6 @@ class _CagesTabView extends StatelessWidget {
       if (cageId != null) broodDayByCage.putIfAbsent(cageId, () => running.day);
     }
 
-    final totalOccupied = occByCage.values.fold<int>(0, (a, b) => a + b);
-    final totalCapacity = cages.fold<int>(0, (a, c) {
-      final cap = c.capacity ?? 0;
-      final occ = occByCage[c.id] ?? 0;
-      return a + (cap > occ ? cap : occ);
-    });
-    final ratio = totalCapacity == 0 ? 0.0 : totalOccupied / totalCapacity;
-
     final filtered = filterCubit.filterCages(
       cages,
       occByCage,
@@ -75,53 +67,17 @@ class _CagesTabView extends StatelessWidget {
     );
     final byLocation = filterCubit.groupByLocation(filtered);
 
-    OverviewChipData chip(
-      CageTypeFilter f,
-      String label,
-      int count, {
-      IconData? icon,
-    }) =>
-        OverviewChipData(
-          label: label,
-          icon: icon,
-          count: count,
-          active: filterState.typeFilter == f,
-          onTap: () => filterCubit.setTypeFilter(f),
-        );
-
+    // The numbers describe what is shown, as in the birds overview.
+    final counted = filterCubit.isFiltered ? filtered : cages;
+    final totalOccupied =
+        counted.fold<int>(0, (sum, c) => sum + (occByCage[c.id] ?? 0));
+    final totalCapacity = counted.fold<int>(0, (a, c) {
+      final cap = c.capacity ?? 0;
+      final occ = occByCage[c.id] ?? 0;
+      return a + (cap > occ ? cap : occ);
+    });
+    final ratio = totalCapacity == 0 ? 0.0 : totalOccupied / totalCapacity;
     final cagesTr = context.tr.cages;
-    final chips = <OverviewChipData>[
-      chip(CageTypeFilter.all, cagesTr.filters.all, cages.length),
-      chip(
-        CageTypeFilter.breeding,
-        cagesTr.filters.breeding,
-        cages.where((c) => broodDayByCage.containsKey(c.id)).length,
-        icon: AppIcons.hatchExpected,
-      ),
-      chip(
-        CageTypeFilter.aviary,
-        cagesTr.filters.aviaries,
-        cages.where((c) => c.type == CageType.aviary).length,
-        icon: AppIcons.cageAviary,
-      ),
-      chip(
-        CageTypeFilter.breedingBox,
-        cagesTr.filters.breeding_boxes,
-        cages.where((c) => c.type == CageType.breedingBox).length,
-        icon: AppIcons.cageBreedingBox,
-      ),
-      chip(
-        CageTypeFilter.quarantine,
-        cagesTr.filters.quarantine,
-        cages.where((c) => c.type == CageType.quarantine).length,
-        icon: AppIcons.cageQuarantine,
-      ),
-      chip(
-        CageTypeFilter.empty,
-        cagesTr.filters.empty,
-        cages.where((c) => (occByCage[c.id] ?? 0) == 0).length,
-      ),
-    ];
 
     return Scaffold(
       body: OverviewScaffoldBody(
@@ -138,7 +94,21 @@ class _CagesTabView extends StatelessWidget {
           ],
         ),
         summary: OverviewSummary(
-          total: cages.length,
+          filterBar: CageFilterBar(
+            countFor: (filter) => filterCubit
+                .filterCages(
+                  cages,
+                  occByCage,
+                  breedingCageIds: broodDayByCage.keys.toSet(),
+                  filter: filter,
+                )
+                .length,
+          ),
+          total: counted.length,
+          filteredLabel: filterCubit.isFiltered
+              ? cagesTr.filters.filtered_of(Total: cages.length)
+              : null,
+          onResetFilter: filterCubit.reset,
           label: cagesTr.list_title,
           meta: cagesTr.places_occupied(
             Occupied: totalOccupied,
@@ -185,7 +155,6 @@ class _CagesTabView extends StatelessWidget {
               ],
             ),
           ),
-          chips: chips,
           trailing: SortChip<CageSortField>(
             current: filterState.sortField,
             ascending: filterState.sortAsc,
@@ -202,7 +171,7 @@ class _CagesTabView extends StatelessWidget {
           for (final entry in byLocation.entries) ...[
             GroupLabel(
               icon: AppIcons.locationOnOutlined,
-              label: entry.key,
+              label: entry.key.isEmpty ? cagesTr.no_location : entry.key,
               count: entry.value.length,
             ),
             for (final cage in entry.value) ...[

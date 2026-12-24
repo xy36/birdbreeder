@@ -102,12 +102,10 @@
             "empty": "No transactions in this period",
             "categories_filter_title": "Filter by category",
             "all_categories": "All categories",
-            "filter_button": "Filter",
-            "filter_sheet_title": "Filter categories",
-            "filter_clear_all": "Deselect all",
-            "filter_apply": "Apply",
-            "filter_search_hint": "Search category …",
-            "empty_message": "Record income and expenses – feed, vet bills or sales, for example."
+            "empty_message": "Record income and expenses – feed, vet bills or sales, for example.",
+            "show_results(count)": "Show {{count}} transactions",
+            "filtered_of(total)": "of {{total}} transactions",
+            "empty_filtered": "No transaction matches the filter."
         },
         "scope": {
             "month": "Month",
@@ -605,12 +603,11 @@
         "places_occupied": "{{occupied}}/{{capacity}} places occupied",
         "empty_filter": "No cages for this filter",
         "filters": {
-            "all": "All",
-            "aviaries": "Aviaries",
-            "breeding_boxes": "Breeding boxes",
-            "quarantine": "Quarantine",
             "empty": "Empty",
-            "breeding": "Brood running"
+            "breeding": "Brood running",
+            "show_results(count)": "Show {{count}} cages",
+            "filtered_of(total)": "of {{total}} cages",
+            "occupied": "Occupied"
         },
         "types": {
             "aviary": "Aviary",
@@ -618,7 +615,8 @@
             "quarantine": "Quarantine"
         },
         "brood_day(day)": "Brood · day {{day}}",
-        "add_new": "New aviary"
+        "add_new": "New aviary",
+        "no_location": "No location"
     },
     "species": {
         "title": "Species",
@@ -1430,7 +1428,8 @@
             "active(count)": "Filters, {{count}} active",
             "remove(name)": "Remove filter “{{name}}”",
             "all": "All",
-            "none": "None"
+            "none": "None",
+            "no_options": "No entry found."
         }
     },
     "auth": {

@@ -102,12 +102,10 @@
             "empty": "Nessun movimento nel periodo",
             "categories_filter_title": "Filtra per categoria",
             "all_categories": "Tutte le categorie",
-            "filter_button": "Filtro",
-            "filter_sheet_title": "Filtra categorie",
-            "filter_clear_all": "Deseleziona tutto",
-            "filter_apply": "Applica",
-            "filter_search_hint": "Cerca categoria …",
-            "empty_message": "Registra entrate e uscite, ad esempio mangime, veterinario o vendite."
+            "empty_message": "Registra entrate e uscite, ad esempio mangime, veterinario o vendite.",
+            "show_results(count)": "Mostra {{count}} movimenti",
+            "filtered_of(total)": "su {{total}} movimenti",
+            "empty_filtered": "Nessun movimento corrisponde al filtro."
         },
         "scope": {
             "month": "Mese",
@@ -605,12 +603,11 @@
         "places_occupied": "{{occupied}}/{{capacity}} posti occupati",
         "empty_filter": "Nessuna gabbia per questo filtro",
         "filters": {
-            "all": "Tutte",
-            "aviaries": "Voliere",
-            "breeding_boxes": "Gabbie da cova",
-            "quarantine": "Quarantena",
-            "empty": "Vuote",
-            "breeding": "Covata in corso"
+            "empty": "Vuota",
+            "breeding": "Covata in corso",
+            "show_results(count)": "Mostra {{count}} gabbie",
+            "filtered_of(total)": "su {{total}} gabbie",
+            "occupied": "Occupata"
         },
         "types": {
             "aviary": "Voliera",
@@ -618,7 +615,8 @@
             "quarantine": "Quarantena"
         },
         "brood_day(day)": "Covata · giorno {{day}}",
-        "add_new": "Nuova voliera"
+        "add_new": "Nuova voliera",
+        "no_location": "Senza posizione"
     },
     "species": {
         "title": "Specie",
@@ -1430,7 +1428,8 @@
             "active(count)": "Filtri, attivi: {{count}}",
             "remove(name)": "Rimuovi il filtro “{{name}}”",
             "all": "Tutti",
-            "none": "Nessuno"
+            "none": "Nessuno",
+            "no_options": "Nessuna voce trovata."
         }
     },
     "auth": {

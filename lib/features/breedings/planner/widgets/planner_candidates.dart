@@ -6,6 +6,7 @@ import 'package:birdbreeder/features/breedings/planner/cubit/breeding_planner_cu
 import 'package:birdbreeder/features/breedings/planner/widgets/planner_board_data.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
+import 'package:birdbreeder/shared/widgets/app_filter_chip.dart';
 import 'package:birdbreeder/shared/widgets/bird_tag.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
 
@@ -117,20 +118,20 @@ class _SpeciesFilter extends StatelessWidget {
       height: 44,
       child: ListView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
         children: [
-          ChoiceChip(
-            label: Text(context.tr.breeding_planner.all_species),
+          AppFilterChip(
+            label: context.tr.breeding_planner.all_species,
             selected: selected == null,
-            onSelected: (_) => cubit.filterSpecies(null),
+            onTap: () => cubit.filterSpecies(null),
           ),
           for (final MapEntry(key: id, value: name) in species.entries)
             Padding(
               padding: const EdgeInsets.only(left: 6),
-              child: ChoiceChip(
-                label: Text(name ?? ''),
+              child: AppFilterChip(
+                label: name ?? '',
                 selected: selected == id,
-                onSelected: (_) => cubit.filterSpecies(id),
+                onTap: () => cubit.filterSpecies(id),
               ),
             ),
         ],

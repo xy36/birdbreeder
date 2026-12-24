@@ -14,7 +14,8 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$CagesFilterState {
-  CageTypeFilter get typeFilter;
+  List<CageType> get types;
+  List<CageUse> get uses;
   String get query;
   CageSortField get sortField;
   bool get sortAsc;
@@ -32,8 +33,8 @@ mixin _$CagesFilterState {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is CagesFilterState &&
-            (identical(other.typeFilter, typeFilter) ||
-                other.typeFilter == typeFilter) &&
+            const DeepCollectionEquality().equals(other.types, types) &&
+            const DeepCollectionEquality().equals(other.uses, uses) &&
             (identical(other.query, query) || other.query == query) &&
             (identical(other.sortField, sortField) ||
                 other.sortField == sortField) &&
@@ -41,12 +42,17 @@ mixin _$CagesFilterState {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, typeFilter, query, sortField, sortAsc);
+  int get hashCode => Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(types),
+      const DeepCollectionEquality().hash(uses),
+      query,
+      sortField,
+      sortAsc);
 
   @override
   String toString() {
-    return 'CagesFilterState(typeFilter: $typeFilter, query: $query, sortField: $sortField, sortAsc: $sortAsc)';
+    return 'CagesFilterState(types: $types, uses: $uses, query: $query, sortField: $sortField, sortAsc: $sortAsc)';
   }
 }
 
@@ -57,7 +63,8 @@ abstract mixin class $CagesFilterStateCopyWith<$Res> {
       _$CagesFilterStateCopyWithImpl;
   @useResult
   $Res call(
-      {CageTypeFilter typeFilter,
+      {List<CageType> types,
+      List<CageUse> uses,
       String query,
       CageSortField sortField,
       bool sortAsc});
@@ -76,16 +83,21 @@ class _$CagesFilterStateCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? typeFilter = null,
+    Object? types = null,
+    Object? uses = null,
     Object? query = null,
     Object? sortField = null,
     Object? sortAsc = null,
   }) {
     return _then(_self.copyWith(
-      typeFilter: null == typeFilter
-          ? _self.typeFilter
-          : typeFilter // ignore: cast_nullable_to_non_nullable
-              as CageTypeFilter,
+      types: null == types
+          ? _self.types
+          : types // ignore: cast_nullable_to_non_nullable
+              as List<CageType>,
+      uses: null == uses
+          ? _self.uses
+          : uses // ignore: cast_nullable_to_non_nullable
+              as List<CageUse>,
       query: null == query
           ? _self.query
           : query // ignore: cast_nullable_to_non_nullable
@@ -195,7 +207,7 @@ extension CagesFilterStatePatterns on CagesFilterState {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(CageTypeFilter typeFilter, String query,
+    TResult Function(List<CageType> types, List<CageUse> uses, String query,
             CageSortField sortField, bool sortAsc)?
         $default, {
     required TResult orElse(),
@@ -203,8 +215,8 @@ extension CagesFilterStatePatterns on CagesFilterState {
     final _that = this;
     switch (_that) {
       case _CagesFilterState() when $default != null:
-        return $default(
-            _that.typeFilter, _that.query, _that.sortField, _that.sortAsc);
+        return $default(_that.types, _that.uses, _that.query, _that.sortField,
+            _that.sortAsc);
       case _:
         return orElse();
     }
@@ -225,15 +237,15 @@ extension CagesFilterStatePatterns on CagesFilterState {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(CageTypeFilter typeFilter, String query,
+    TResult Function(List<CageType> types, List<CageUse> uses, String query,
             CageSortField sortField, bool sortAsc)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _CagesFilterState():
-        return $default(
-            _that.typeFilter, _that.query, _that.sortField, _that.sortAsc);
+        return $default(_that.types, _that.uses, _that.query, _that.sortField,
+            _that.sortAsc);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -253,15 +265,15 @@ extension CagesFilterStatePatterns on CagesFilterState {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(CageTypeFilter typeFilter, String query,
+    TResult? Function(List<CageType> types, List<CageUse> uses, String query,
             CageSortField sortField, bool sortAsc)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _CagesFilterState() when $default != null:
-        return $default(
-            _that.typeFilter, _that.query, _that.sortField, _that.sortAsc);
+        return $default(_that.types, _that.uses, _that.query, _that.sortField,
+            _that.sortAsc);
       case _:
         return null;
     }
@@ -272,14 +284,32 @@ extension CagesFilterStatePatterns on CagesFilterState {
 
 class _CagesFilterState implements CagesFilterState {
   const _CagesFilterState(
-      {this.typeFilter = CageTypeFilter.all,
+      {final List<CageType> types = const [],
+      final List<CageUse> uses = const [],
       this.query = '',
       this.sortField = CageSortField.name,
-      this.sortAsc = true});
+      this.sortAsc = true})
+      : _types = types,
+        _uses = uses;
 
+  final List<CageType> _types;
   @override
   @JsonKey()
-  final CageTypeFilter typeFilter;
+  List<CageType> get types {
+    if (_types is EqualUnmodifiableListView) return _types;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_types);
+  }
+
+  final List<CageUse> _uses;
+  @override
+  @JsonKey()
+  List<CageUse> get uses {
+    if (_uses is EqualUnmodifiableListView) return _uses;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_uses);
+  }
+
   @override
   @JsonKey()
   final String query;
@@ -303,8 +333,8 @@ class _CagesFilterState implements CagesFilterState {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _CagesFilterState &&
-            (identical(other.typeFilter, typeFilter) ||
-                other.typeFilter == typeFilter) &&
+            const DeepCollectionEquality().equals(other._types, _types) &&
+            const DeepCollectionEquality().equals(other._uses, _uses) &&
             (identical(other.query, query) || other.query == query) &&
             (identical(other.sortField, sortField) ||
                 other.sortField == sortField) &&
@@ -312,12 +342,17 @@ class _CagesFilterState implements CagesFilterState {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, typeFilter, query, sortField, sortAsc);
+  int get hashCode => Object.hash(
+      runtimeType,
+      const DeepCollectionEquality().hash(_types),
+      const DeepCollectionEquality().hash(_uses),
+      query,
+      sortField,
+      sortAsc);
 
   @override
   String toString() {
-    return 'CagesFilterState(typeFilter: $typeFilter, query: $query, sortField: $sortField, sortAsc: $sortAsc)';
+    return 'CagesFilterState(types: $types, uses: $uses, query: $query, sortField: $sortField, sortAsc: $sortAsc)';
   }
 }
 
@@ -330,7 +365,8 @@ abstract mixin class _$CagesFilterStateCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {CageTypeFilter typeFilter,
+      {List<CageType> types,
+      List<CageUse> uses,
       String query,
       CageSortField sortField,
       bool sortAsc});
@@ -349,16 +385,21 @@ class __$CagesFilterStateCopyWithImpl<$Res>
   @override
   @pragma('vm:prefer-inline')
   $Res call({
-    Object? typeFilter = null,
+    Object? types = null,
+    Object? uses = null,
     Object? query = null,
     Object? sortField = null,
     Object? sortAsc = null,
   }) {
     return _then(_CagesFilterState(
-      typeFilter: null == typeFilter
-          ? _self.typeFilter
-          : typeFilter // ignore: cast_nullable_to_non_nullable
-              as CageTypeFilter,
+      types: null == types
+          ? _self._types
+          : types // ignore: cast_nullable_to_non_nullable
+              as List<CageType>,
+      uses: null == uses
+          ? _self._uses
+          : uses // ignore: cast_nullable_to_non_nullable
+              as List<CageUse>,
       query: null == query
           ? _self.query
           : query // ignore: cast_nullable_to_non_nullable

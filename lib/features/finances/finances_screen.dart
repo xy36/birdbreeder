@@ -8,7 +8,7 @@ import 'package:birdbreeder/features/export/presentation/cubit/export_cubit.dart
 import 'package:birdbreeder/features/export/presentation/export_sheet.dart';
 import 'package:birdbreeder/features/finances/cubit/finances_filter_cubit.dart';
 import 'package:birdbreeder/features/finances/widgets/add_finances_sheet.dart';
-import 'package:birdbreeder/features/finances/widgets/category_filter_sheet.dart';
+import 'package:birdbreeder/features/finances/widgets/finance_filter_bar.dart';
 import 'package:birdbreeder/features/finances/widgets/finance_overview_panel.dart';
 import 'package:birdbreeder/models/finance/entity/finance.dart';
 import 'package:birdbreeder/models/finance/entity/finance_category.dart';
@@ -21,12 +21,11 @@ import 'package:birdbreeder/shared/cubits/generic_search_cubit/generic_search_cu
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/layout/breakpoints.dart';
 import 'package:birdbreeder/shared/utils/formatter/money_formatter.dart';
-import 'package:birdbreeder/shared/widgets/app_filter_chip.dart';
 import 'package:birdbreeder/shared/widgets/bird_breeder_wrapper.dart';
 import 'package:birdbreeder/shared/widgets/bottom_search_bar.dart';
 import 'package:birdbreeder/shared/widgets/empty_state.dart';
+import 'package:birdbreeder/shared/widgets/filter_bar.dart';
 import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
-import 'package:birdbreeder/shared/widgets/scroll_edge_fade.dart';
 import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
@@ -41,15 +40,14 @@ class FinancesScreen extends StatefulWidget {
 
 class _FinancesScreenState extends State<FinancesScreen> {
   late DateTime _month;
-  _KindFilter _kindFilter = _KindFilter.all;
   _ScopeMode _scope = _ScopeMode.month;
   DateTime? _customFrom;
   DateTime? _customTo;
-  final Set<String> _selectedCategories = {};
 
   @override
   void initState() {
     super.initState();
+    context.read<FinancesFilterCubit>().reset();
     final now = DateTime.now();
     _month = DateTime(now.year, now.month);
   }
@@ -127,9 +125,9 @@ class _FinancesScreenState extends State<FinancesScreen> {
 
   /// Exports exactly the bookings the list shows.
   ///
-  /// The search cubit is seeded with the fully narrowed list — filter cubit,
-  /// scope range, kind toggle and category selection have all been applied
-  /// before `setItems` — so its result is what the screen renders.
+  /// The search cubit is seeded with the fully narrowed list — scope range
+  /// and filter cubit have both been applied before `setItems` — so its result
+  /// is what the screen renders.
   Future<void> exportFinances() async {
     final cubit = context.read<ExportCubit>();
     final translations = context.tr;
@@ -185,40 +183,16 @@ class _FinancesScreenState extends State<FinancesScreen> {
         final categories = res.financesCategories;
         return BlocBuilder<FinancesFilterCubit, FinanceFilter>(
           builder: (context, filter) {
-            final globallyFiltered =
-                context.read<FinancesFilterCubit>().filterFinances(
-                      allFinances,
-                    );
+            final filterCubit = context.read<FinancesFilterCubit>();
             final range = _scopeRange();
             final inMonth = range == null
-                ? globallyFiltered
-                : globallyFiltered.where((f) {
+                ? allFinances
+                : allFinances.where((f) {
                     final d = f.date ?? f.created;
                     if (d == null) return false;
                     return !d.isBefore(range.from) && !d.isAfter(range.to);
                   }).toList();
-            final kindFiltered = switch (_kindFilter) {
-              _KindFilter.all => inMonth,
-              _KindFilter.income => inMonth
-                  .where(
-                    (f) =>
-                        f.categoryResolved?.kind == FinanceCategoryKind.income,
-                  )
-                  .toList(),
-              _KindFilter.expense => inMonth
-                  .where(
-                    (f) =>
-                        f.categoryResolved?.kind == FinanceCategoryKind.expense,
-                  )
-                  .toList(),
-            };
-            final visible = _selectedCategories.isEmpty
-                ? kindFiltered
-                : kindFiltered
-                    .where(
-                      (f) => _selectedCategories.contains(f.categoryId),
-                    )
-                    .toList();
+            final visible = filterCubit.filterFinances(inMonth);
 
             context.read<FinanceSearchCubit>().setItems(visible);
             return BlocBuilder<FinanceSearchCubit, Query>(
@@ -260,30 +234,9 @@ class _FinancesScreenState extends State<FinancesScreen> {
                               showTotals: !wide,
                               inMonth: inMonth,
                               categories: categories,
-                              kindFilter: _kindFilter,
-                              onKindFilter: (k) =>
-                                  setState(() => _kindFilter = k),
-                              selectedCategories: _selectedCategories,
-                              onRemoveCategory: (id) => setState(
-                                () => _selectedCategories.remove(id),
-                              ),
-                              onOpenCategoryFilter: (button) async {
-                                final result = await openSheet<Set<String>>(
-                                  button,
-                                  CategoryFilterSheet(
-                                    initial: _selectedCategories,
-                                    categories: categories,
-                                  ),
-                                  anchored: true,
-                                );
-                                if (result != null) {
-                                  setState(() {
-                                    _selectedCategories
-                                      ..clear()
-                                      ..addAll(result);
-                                  });
-                                }
-                              },
+                              shownCount: searched.length,
+                              isFiltered: filterCubit.isFiltered,
+                              onResetFilter: filterCubit.clearFilter,
                               customFrom: _customFrom,
                               customTo: _customTo,
                               onPickFrom: _pickFrom,
@@ -292,7 +245,20 @@ class _FinancesScreenState extends State<FinancesScreen> {
                           ],
                         ),
                         slivers: [
-                          if (grouped.isEmpty)
+                          if (grouped.isEmpty && filterCubit.isFiltered)
+                            SliverFillRemaining(
+                              hasScrollBody: false,
+                              child: EmptyState(
+                                icon: AppIcons.filterAltOff,
+                                title: context.tr.finances.view.empty,
+                                message:
+                                    context.tr.finances.view.empty_filtered,
+                                actionLabel:
+                                    context.tr.birds.overview.reset_filter,
+                                onAction: filterCubit.clearFilter,
+                              ),
+                            )
+                          else if (grouped.isEmpty)
                             SliverFillRemaining(
                               hasScrollBody: false,
                               child: EmptyState(
@@ -353,8 +319,10 @@ class _FinancesScreenState extends State<FinancesScreen> {
                       width: FinanceOverviewPanel.width,
                       child: FinanceOverviewPanel(
                         finances: inMonth,
-                        selectedCategories: _selectedCategories,
-                        onToggleCategory: _toggleCategory,
+                        selectedCategories: filter.categoryIds.toSet(),
+                        onToggleCategory: (id) => filterCubit.toggleCategory(
+                          categories.firstWhere((c) => c.id == id),
+                        ),
                       ),
                     ),
                   ],
@@ -366,10 +334,6 @@ class _FinancesScreenState extends State<FinancesScreen> {
       },
     );
   }
-
-  void _toggleCategory(String id) => setState(() {
-        if (!_selectedCategories.remove(id)) _selectedCategories.add(id);
-      });
 
   List<_DayGroupData> _buildGroups(List<Finance> finances) {
     switch (_scope) {
@@ -417,8 +381,6 @@ class _FinancesScreenState extends State<FinancesScreen> {
 
 enum _GroupKind { day, month, monthWithYear }
 
-enum _KindFilter { all, income, expense }
-
 enum _ScopeMode { month, year, all, custom }
 
 class _DayGroupData {
@@ -448,11 +410,9 @@ class _MonthHeader extends StatelessWidget {
     required this.net,
     required this.inMonth,
     required this.categories,
-    required this.kindFilter,
-    required this.onKindFilter,
-    required this.selectedCategories,
-    required this.onRemoveCategory,
-    required this.onOpenCategoryFilter,
+    required this.shownCount,
+    required this.isFiltered,
+    required this.onResetFilter,
     required this.customFrom,
     required this.customTo,
     required this.onPickFrom,
@@ -476,11 +436,11 @@ class _MonthHeader extends StatelessWidget {
   final double net;
   final List<Finance> inMonth;
   final List<FinanceCategory> categories;
-  final _KindFilter kindFilter;
-  final ValueChanged<_KindFilter> onKindFilter;
-  final Set<String> selectedCategories;
-  final ValueChanged<String> onRemoveCategory;
-  final ValueChanged<BuildContext> onOpenCategoryFilter;
+
+  /// How many bookings the list shows.
+  final int shownCount;
+  final bool isFiltered;
+  final VoidCallback onResetFilter;
   final DateTime? customFrom;
   final DateTime? customTo;
   final VoidCallback onPickFrom;
@@ -697,71 +657,13 @@ class _MonthHeader extends StatelessWidget {
               ),
             ),
           ],
-          SizedBox(
-            height: 36,
-            child: ScrollEdgeFade(
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-                children: [
-                  _KindChip(
-                    label: tr.finances.view.all,
-                    active: kindFilter == _KindFilter.all,
-                    count: inMonth.length,
-                    onTap: () => onKindFilter(_KindFilter.all),
-                  ),
-                  const SizedBox(width: 6),
-                  _KindChip(
-                    label: tr.finances.kind.income,
-                    active: kindFilter == _KindFilter.income,
-                    color: context.appColors.income,
-                    count: inMonth
-                        .where(
-                          (f) =>
-                              f.categoryResolved?.kind ==
-                              FinanceCategoryKind.income,
-                        )
-                        .length,
-                    onTap: () => onKindFilter(_KindFilter.income),
-                  ),
-                  const SizedBox(width: 6),
-                  _KindChip(
-                    label: tr.finances.kind.expense,
-                    active: kindFilter == _KindFilter.expense,
-                    color: context.appColors.expense,
-                    count: inMonth
-                        .where(
-                          (f) =>
-                              f.categoryResolved?.kind ==
-                              FinanceCategoryKind.expense,
-                        )
-                        .length,
-                    onTap: () => onKindFilter(_KindFilter.expense),
-                  ),
-                  Container(
-                    width: 1,
-                    height: 16,
-                    margin: const EdgeInsets.symmetric(horizontal: 10),
-                    color: cs.outlineVariant,
-                  ),
-                  for (final id in selectedCategories)
-                    for (final cat in categories.where((c) => c.id == id))
-                      Padding(
-                        padding: const EdgeInsets.only(right: 6),
-                        child: _ActiveCategoryChip(
-                          category: cat,
-                          onRemove: () => onRemoveCategory(id),
-                        ),
-                      ),
-                  Builder(
-                    builder: (button) => _AddFilterChip(
-                      onTap: () => onOpenCategoryFilter(button),
-                    ),
-                  ),
-                ],
-              ),
+          FinanceFilterBar(inPeriod: inMonth, categories: categories),
+          if (isFiltered)
+            _FilteredLine(
+              shown: shownCount,
+              total: inMonth.length,
+              onReset: onResetFilter,
             ),
-          ),
           const SizedBox(height: 6),
         ],
       ),
@@ -825,104 +727,38 @@ class _SplitCard extends StatelessWidget {
   }
 }
 
-class _KindChip extends StatelessWidget {
-  const _KindChip({
-    required this.label,
-    required this.active,
-    required this.count,
-    required this.onTap,
-    this.color,
+/// Says how many bookings of the period the filter leaves.
+class _FilteredLine extends StatelessWidget {
+  const _FilteredLine({
+    required this.shown,
+    required this.total,
+    required this.onReset,
   });
-  final String label;
-  final bool active;
-  final int count;
-  final VoidCallback onTap;
-  final Color? color;
 
-  @override
-  Widget build(BuildContext context) {
-    return AppFilterChip(
-      label: label,
-      selected: active,
-      count: count,
-      accentColor: color,
-      onTap: onTap,
-    );
-  }
-}
-
-class _ActiveCategoryChip extends StatelessWidget {
-  const _ActiveCategoryChip({
-    required this.category,
-    required this.onRemove,
-  });
-  final FinanceCategory category;
-  final VoidCallback onRemove;
+  final int shown;
+  final int total;
+  final VoidCallback onReset;
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final isIncome = category.kind == FinanceCategoryKind.income;
-    final accent =
-        isIncome ? context.appColors.income : context.appColors.expense;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(10, 4, 4, 4),
-      decoration: BoxDecoration(
-        color: accent.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: accent.withValues(alpha: 0.5)),
-      ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 0, 6, 0),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: 8,
-            height: 8,
-            decoration: BoxDecoration(
-              color: accent,
-              shape: BoxShape.circle,
-            ),
-          ),
-          const SizedBox(width: 5),
-          Text(
-            category.name,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 0.3,
-              color: cs.onSurface,
-            ),
-          ),
-          const SizedBox(width: 2),
-          InkWell(
-            onTap: onRemove,
-            borderRadius: BorderRadius.circular(100),
-            child: Padding(
-              padding: const EdgeInsets.all(3),
-              child: Icon(
-                AppIcons.close,
-                size: 13,
+          Expanded(
+            child: Text(
+              '$shown ${context.tr.finances.view.filtered_of(Total: total)}',
+              style: TextStyle(
+                fontSize: 12,
                 color: cs.onSurfaceVariant,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ),
+          FilterResetButton(onPressed: onReset),
         ],
       ),
-    );
-  }
-}
-
-class _AddFilterChip extends StatelessWidget {
-  const _AddFilterChip({required this.onTap});
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return AppFilterChip(
-      label: context.tr.finances.view.filter_button,
-      selected: false,
-      icon: AppIcons.add,
-      onTap: onTap,
     );
   }
 }
