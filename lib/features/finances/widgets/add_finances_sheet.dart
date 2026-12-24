@@ -7,7 +7,9 @@ import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/finance/entity/finance.dart';
 import 'package:birdbreeder/models/finance/entity/finance_category.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
+import 'package:birdbreeder/shared/layout/desktop_overlays.dart';
 import 'package:birdbreeder/shared/utils/formatter/price_formatter.dart';
+import 'package:birdbreeder/shared/widgets/adaptive_sheet.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_footer.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_header.dart';
 import 'package:birdbreeder/shared/widgets/category_avatar.dart';
@@ -126,15 +128,15 @@ class _AddFinancesSheetState extends State<AddFinancesSheet> {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        DraggableScrollableSheet(
-          expand: false,
+        AdaptiveSheet(
           initialChildSize: 0.6,
           builder: (context, scrollController) => Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               BottomSheetHeader(
                 title: context.tr.finances.add.name,
               ),
-              Expanded(
+              Flexible(
                 child: Form(
                   key: _formKey,
                   child: Builder(
@@ -142,6 +144,7 @@ class _AddFinancesSheetState extends State<AddFinancesSheet> {
                       return ListView(
                         padding: const EdgeInsets.all(12),
                         controller: scrollController,
+                        shrinkWrap: usesDesktopOverlays(context),
                         children: <Widget>[
                           TextFormField(
                             controller: _titleCtrl,
@@ -270,19 +273,20 @@ class BaseSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DraggableScrollableSheet(
-      expand: false,
+    return AdaptiveSheet(
       initialChildSize: 0.6,
       maxChildSize: 0.95,
       shouldCloseOnMinExtent: false,
       builder: (context, scrollController) => Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           BottomSheetHeader(
             title: title,
           ),
-          Expanded(
+          Flexible(
             child: ListView(
               controller: scrollController,
+              shrinkWrap: usesDesktopOverlays(context),
               children: children,
             ),
           ),

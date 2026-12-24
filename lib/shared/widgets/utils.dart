@@ -13,6 +13,7 @@ import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.
 import 'package:birdbreeder/shared/cubits/generic_search_cubit/generic_search_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/layout/desktop_overlays.dart';
+import 'package:birdbreeder/shared/widgets/adaptive_sheet.dart';
 import 'package:birdbreeder/shared/widgets/anchored_popover.dart';
 import 'package:birdbreeder/shared/widgets/value_selector.dart';
 import 'package:flutter/services.dart';
@@ -70,10 +71,49 @@ Future<bool> showChildAsDrawerDialog(
   return success ?? false;
 }
 
+/// Opens [child] as a sheet on phones and tablets.
+///
+/// On a computer it becomes a dialog of at most [desktopWidth], or, if
+/// [anchored], a small surface right at the widget of [context]: pass the
+/// context of the button then, not of the page.
 Future<T?> openSheet<T>(
   BuildContext context,
-  Widget child,
-) async {
+  Widget child, {
+  bool anchored = false,
+  double desktopWidth = 560,
+}) async {
+  if (usesDesktopOverlays(context)) {
+    final content = Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: child,
+    );
+    if (anchored) {
+      return showAnchoredPopover<T>(
+        context,
+        width: 360,
+        maxHeight: 480,
+        builder: (_) => content,
+      );
+    }
+    return showDialog<T>(
+      context: context,
+      // The navigator a sheet uses as well: closing goes through the router
+      // of the page in some forms.
+      useRootNavigator: false,
+      builder: (context) => Dialog(
+        clipBehavior: Clip.antiAlias,
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxWidth: desktopWidth,
+            maxHeight: MediaQuery.sizeOf(context).height * 0.85,
+          ),
+          child: content,
+        ),
+      ),
+    );
+  }
+
   // Fokus vom vorherigen Textfeld lösen, damit nix zurückspringt
   FocusManager.instance.primaryFocus?.unfocus();
 
@@ -103,10 +143,9 @@ Future<T?> openSheet<T>(
 Future<void> onOpenBrood(BuildContext context, Brood brood) async {
   await openSheet<Brood>(
     context,
-    DraggableScrollableSheet(
+    AdaptiveSheet(
       initialChildSize: 0.85,
       maxChildSize: 0.95,
-      expand: false,
       builder: (context, scrollController) => BroodSheetContent(
         brood: brood,
         scrollController: scrollController,
@@ -122,9 +161,8 @@ Future<Bird?> onPickBird(
 }) async {
   final bird = await openSheet<Bird?>(
     context,
-    DraggableScrollableSheet(
+    AdaptiveSheet(
       initialChildSize: 1,
-      expand: false,
       builder: (context, scrollController) {
         // Scope fresh filter/search cubits to the picker so it never mutates the
         // app-wide instances the main overview watches.
@@ -145,6 +183,7 @@ Future<Bird?> onPickBird(
         );
       },
     ),
+    desktopWidth: 760,
   );
   return bird;
 }
@@ -184,6 +223,7 @@ Future<T?> promptValueSelector<T>(
     }
     return showDialog<T>(
       context: context,
+      useRootNavigator: false,
       builder: (_) => Dialog(
         clipBehavior: Clip.antiAlias,
         child: ConstrainedBox(
@@ -195,8 +235,7 @@ Future<T?> promptValueSelector<T>(
   }
   return openSheet<T?>(
     context,
-    DraggableScrollableSheet(
-      expand: false,
+    AdaptiveSheet(
       initialChildSize: 0.7,
       maxChildSize: 0.95,
       builder: (context, scrollController) =>
@@ -324,37 +363,82 @@ Widget moreMenu<T>(
           })>
       actions,
 ) {
-  return IconButton(
-    tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
-    icon: const Icon(AppIcons.more, size: 18),
-    onPressed: () async {
-      await showModalBottomSheet<void>(
-        context: context,
-        showDragHandle: true,
-        builder: (_) => SafeArea(
-          child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: actions
-                  .map(
-                    (action) => ListTile(
-                      leading: action.icon,
-                      title: Text(action.label),
-                      onTap: () {
-                        Navigator.pop(context);
-                        action.action(context, value);
-                      },
-                    ),
-                  )
-                  .toList(),
-            ),
-          ),
-        ),
-      );
-    },
+  return Builder(
+    builder: (button) => IconButton(
+      tooltip: MaterialLocalizations.of(context).moreButtonTooltip,
+      icon: const Icon(AppIcons.more, size: 18),
+      onPressed: () async {
+        final chosen = usesDesktopOverlays(button)
+            ? await _showActionMenu(button, actions)
+            : await _showActionSheet(button, actions);
+        if (chosen == null || !context.mounted) return;
+        actions[chosen].action(context, value);
+      },
+    ),
   );
 }
+
+/// Opens a menu at the widget of [button]; returns the index of the choice.
+Future<int?> _showActionMenu(
+  BuildContext button,
+  List<({Icon? icon, String label, Function action})> actions,
+) {
+  final box = button.findRenderObject()! as RenderBox;
+  final overlay =
+      Navigator.of(button).overlay!.context.findRenderObject()! as RenderBox;
+  final corner = box.localToGlobal(
+    box.size.bottomRight(Offset.zero),
+    ancestor: overlay,
+  );
+  return showMenu<int>(
+    context: button,
+    position: RelativeRect.fromLTRB(
+      corner.dx,
+      corner.dy,
+      overlay.size.width - corner.dx,
+      0,
+    ),
+    items: [
+      for (final (index, action) in actions.indexed)
+        PopupMenuItem(
+          value: index,
+          child: Row(
+            spacing: 12,
+            children: [
+              if (action.icon case final icon?) icon,
+              Flexible(child: Text(action.label)),
+            ],
+          ),
+        ),
+    ],
+  );
+}
+
+/// Opens a sheet for touch; returns the index of the choice.
+Future<int?> _showActionSheet(
+  BuildContext context,
+  List<({Icon? icon, String label, Function action})> actions,
+) =>
+    showModalBottomSheet<int>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheet) => SafeArea(
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final (index, action) in actions.indexed)
+                ListTile(
+                  leading: action.icon,
+                  title: Text(action.label),
+                  onTap: () => Navigator.pop(sheet, index),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
 
 class EmptyEgg extends StatelessWidget {
   const EmptyEgg({

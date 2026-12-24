@@ -42,6 +42,7 @@ class SortChip<T extends Enum> extends StatelessWidget {
         showDirection: showDirection,
         onChanged: onChanged,
       ),
+      anchored: true,
     );
   }
 

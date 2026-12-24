@@ -7,6 +7,7 @@ import 'package:birdbreeder/models/health/entity/health_record.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/dialogs/delete_dialog.dart';
+import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:intl/intl.dart';
 
 /// Opens the form for a new health entry of [birdId], or for editing
@@ -18,12 +19,9 @@ Future<void> showHealthRecordSheet(
   HealthRecordKind kind = HealthRecordKind.weight,
 }) {
   final now = DateTime.now();
-  return showModalBottomSheet<void>(
-    context: context,
-    useSafeArea: true,
-    isScrollControlled: true,
-    showDragHandle: true,
-    builder: (_) => _HealthRecordSheet(
+  return openSheet<void>(
+    context,
+    _HealthRecordSheet(
       initial: record ??
           HealthRecord.create(
             birdId: birdId,

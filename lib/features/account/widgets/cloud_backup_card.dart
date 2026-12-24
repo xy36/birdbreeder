@@ -6,6 +6,7 @@ import 'package:birdbreeder/features/backup/cubit/cloud_backup_cubit.dart';
 import 'package:birdbreeder/services/backup/backup_service.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_target.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 
 /// Cloud backup card: enable toggle, folder, last sync, sync-now and the
@@ -131,38 +132,40 @@ class CloudBackupCard extends StatelessWidget {
     AutoBackupInterval current,
   ) {
     final tr = context.tr.backup.cloud.interval;
-    return showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (sheetContext) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              tr.sheet_title,
-              style: Theme.of(sheetContext).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 8),
-            for (final option in AutoBackupInterval.values)
-              ListTile(
-                leading: Icon(
-                  option == current
-                      ? AppIcons.radioChecked
-                      : AppIcons.radioUnchecked,
-                  color: option == current
-                      ? Theme.of(sheetContext).colorScheme.primary
-                      : null,
-                ),
-                title: Text(_intervalLabel(context, option)),
-                onTap: () {
-                  unawaited(cubit.setInterval(option));
-                  Navigator.of(sheetContext).pop();
-                },
+    return openSheet<void>(
+      context,
+      Builder(
+        builder: (sheetContext) => SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                tr.sheet_title,
+                style: Theme.of(sheetContext).textTheme.titleMedium,
               ),
-            const SizedBox(height: 8),
-          ],
+              const SizedBox(height: 8),
+              for (final option in AutoBackupInterval.values)
+                ListTile(
+                  leading: Icon(
+                    option == current
+                        ? AppIcons.radioChecked
+                        : AppIcons.radioUnchecked,
+                    color: option == current
+                        ? Theme.of(sheetContext).colorScheme.primary
+                        : null,
+                  ),
+                  title: Text(_intervalLabel(context, option)),
+                  onTap: () {
+                    unawaited(cubit.setInterval(option));
+                    Navigator.of(sheetContext).pop();
+                  },
+                ),
+              const SizedBox(height: 8),
+            ],
+          ),
         ),
       ),
+      anchored: true,
     );
   }
 

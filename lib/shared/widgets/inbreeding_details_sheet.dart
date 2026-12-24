@@ -6,16 +6,16 @@ import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/inbreeding_presentation.dart';
 import 'package:birdbreeder/shared/widgets/bird_tag.dart';
+import 'package:birdbreeder/shared/widgets/utils.dart';
 
 /// Opens the sheet that lists the shared ancestors behind [result].
 Future<void> showInbreedingDetails(
   BuildContext context,
   InbreedingResult result,
 ) =>
-    showModalBottomSheet<void>(
-      context: context,
-      showDragHandle: true,
-      builder: (_) => InbreedingDetailsSheet(result: result),
+    openSheet<void>(
+      context,
+      InbreedingDetailsSheet(result: result),
     );
 
 /// Name of the pedigree column [generation] steps above a bird (0 = the

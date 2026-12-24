@@ -12,8 +12,10 @@ import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/services/species_lookup_service.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/layout/desktop_overlays.dart';
 import 'package:birdbreeder/shared/widgets/image_lightbox.dart';
 import 'package:birdbreeder/shared/widgets/named_field.dart';
+import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
@@ -154,9 +156,9 @@ class _SpeciesDetailsSheetState extends State<SpeciesDetailsSheet> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Expanded(
+            Flexible(
               child: ListView(
-                shrinkWrap: true,
+                shrinkWrap: usesDesktopOverlays(context),
                 children: [
                   EditSectionDivider(
                     icon: AppIcons.species,
@@ -554,16 +556,18 @@ class _ImageSection extends StatelessWidget {
   final VoidCallback onRemove;
 
   Future<void> _confirmRemove(BuildContext context) async {
-    final remove = await showModalBottomSheet<bool>(
-      context: context,
-      showDragHandle: true,
-      builder: (sheetContext) => SafeArea(
-        child: ListTile(
-          leading: const Icon(AppIcons.delete, color: AppColors.destructive),
-          title: Text(sheetContext.tr.species.image_remove),
-          onTap: () => Navigator.of(sheetContext).pop(true),
+    final remove = await openSheet<bool>(
+      context,
+      Builder(
+        builder: (sheetContext) => SafeArea(
+          child: ListTile(
+            leading: const Icon(AppIcons.delete, color: AppColors.destructive),
+            title: Text(sheetContext.tr.species.image_remove),
+            onTap: () => Navigator.of(sheetContext).pop(true),
+          ),
         ),
       ),
+      anchored: true,
     );
     if (remove ?? false) onRemove();
   }

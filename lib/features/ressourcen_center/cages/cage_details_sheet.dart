@@ -7,6 +7,7 @@ import 'package:birdbreeder/features/ressourcen_center/widgets/stepper2.dart';
 import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/layout/desktop_overlays.dart';
 import 'package:birdbreeder/shared/widgets/named_field.dart';
 
 class CageDetailsSheet extends StatefulWidget {
@@ -51,9 +52,9 @@ class _CageDetailsSheetState extends State<CageDetailsSheet> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Expanded(
+            Flexible(
               child: ListView(
-                shrinkWrap: true,
+                shrinkWrap: usesDesktopOverlays(context),
                 children: [
                   EditSectionDivider(
                     icon: AppIcons.cageAviary,

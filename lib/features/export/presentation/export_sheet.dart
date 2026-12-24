@@ -11,6 +11,7 @@ import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_footer.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_header.dart';
 import 'package:birdbreeder/shared/widgets/named_field.dart';
+import 'package:birdbreeder/shared/widgets/utils.dart';
 
 /// What the user picked in the export sheet.
 ///
@@ -35,11 +36,9 @@ Future<ExportChoice<T>?> showExportSheet<T>(
   BuildContext context,
   ExportRequest<T> request,
 ) {
-  return showModalBottomSheet<ExportChoice<T>>(
-    context: context,
-    showDragHandle: true,
-    isScrollControlled: true,
-    builder: (_) => ExportSheet<T>(request: request),
+  return openSheet<ExportChoice<T>>(
+    context,
+    ExportSheet<T>(request: request),
   );
 }
 

@@ -3,6 +3,7 @@ import 'package:birdbreeder/features/account/widgets/account_ui.dart';
 import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/shared/cubits/locale_cubit/locale_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/utils.dart';
 
 /// Language names shown in their own language.
 ///
@@ -47,17 +48,18 @@ class LanguageSection extends StatelessWidget {
 
   Future<void> _openPicker(BuildContext context, AppLocale? pinned) {
     final cubit = context.read<LocaleCubit>();
-    return showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      showDragHandle: true,
-      builder: (sheetContext) => _LanguageSheet(
-        pinned: pinned,
-        onSelected: (locale) {
-          Navigator.of(sheetContext).pop();
-          cubit.setLocale(locale);
-        },
+    return openSheet<void>(
+      context,
+      Builder(
+        builder: (sheetContext) => _LanguageSheet(
+          pinned: pinned,
+          onSelected: (locale) {
+            Navigator.of(sheetContext).pop();
+            cubit.setLocale(locale);
+          },
+        ),
       ),
+      anchored: true,
     );
   }
 }

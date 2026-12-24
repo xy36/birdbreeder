@@ -7,6 +7,7 @@ import 'package:birdbreeder/models/finance/finance_category_kind.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_footer.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_header.dart';
+import 'package:birdbreeder/shared/widgets/utils.dart';
 
 /// What the seller chose in the hand-over sheet.
 typedef PassportExportChoice = ({
@@ -35,11 +36,9 @@ Future<PassportExportChoice?> showPassportExportSheet(
   bool linkAvailable = false,
   List<Contact> linkedContacts = const [],
 }) =>
-    showModalBottomSheet<PassportExportChoice>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      builder: (_) => PassportExportSheet(
+    openSheet<PassportExportChoice>(
+      context,
+      PassportExportSheet(
         bird: bird,
         linkAvailable: linkAvailable,
         linkedContacts: linkedContacts,

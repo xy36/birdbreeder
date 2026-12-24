@@ -12,6 +12,8 @@ import 'package:birdbreeder/models/ressources/entity/cage.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/inbreeding_presentation.dart';
+import 'package:birdbreeder/shared/layout/desktop_overlays.dart';
+import 'package:birdbreeder/shared/widgets/adaptive_sheet.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_footer.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_header.dart';
 import 'package:birdbreeder/shared/widgets/inbreeding_banner.dart';
@@ -149,17 +151,17 @@ class _AddBreedingPairSheetState extends State<AddBreedingPairSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return DraggableScrollableSheet(
-      expand: false,
+    return AdaptiveSheet(
       initialChildSize: 0.6,
       builder: (context, scrollController) => Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           BottomSheetHeader(
             title: widget.breedingPair == null
                 ? context.tr.breeding_pairs.add
                 : context.tr.breeding_pairs.edit,
           ),
-          Expanded(
+          Flexible(
             child: Form(
               key: _formKey,
               child: Builder(
@@ -168,6 +170,7 @@ class _AddBreedingPairSheetState extends State<AddBreedingPairSheet> {
                   return ListView(
                     padding: const EdgeInsets.all(12),
                     controller: scrollController,
+                    shrinkWrap: usesDesktopOverlays(context),
                     children: <Widget>[
                       if (inbreeding != null &&
                           inbreeding.severity != InbreedingSeverity.none)

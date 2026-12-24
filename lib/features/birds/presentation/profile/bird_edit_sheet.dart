@@ -2,6 +2,7 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/cubit/bird_cubit.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/widgets/section_card.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
+import 'package:birdbreeder/shared/widgets/utils.dart';
 
 /// Opens the fields of one profile card in a bottom sheet.
 ///
@@ -15,12 +16,9 @@ Future<void> openBirdEditSheet(
 }) async {
   final cubit = context.read<BirdCubit>();
   FocusManager.instance.primaryFocus?.unfocus();
-  await showModalBottomSheet<void>(
-    context: context,
-    useSafeArea: true,
-    isScrollControlled: true,
-    showDragHandle: true,
-    builder: (_) => BlocProvider.value(
+  await openSheet<void>(
+    context,
+    BlocProvider.value(
       value: cubit,
       child: _BirdEditSheet(title: title, fields: fields),
     ),
