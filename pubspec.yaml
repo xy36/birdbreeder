@@ -21,7 +21,6 @@ dependencies:
   number_text_input_formatter: ^1.0.0+1
   collection: ^1.17.1
   dartx: ^1.2.0
-  dropdown_search: ^6.0.2
   equatable: ^2.0.5
   url_launcher: ^6.3.2
   flash: ^3.0.5+1

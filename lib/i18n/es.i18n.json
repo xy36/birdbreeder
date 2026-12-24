@@ -67,7 +67,8 @@
                 "mar": "mar",
                 "apr": "abr",
                 "may": "may"
-            }
+            },
+            "add_new": "Nueva categoría"
         },
         "delete": "¿Eliminar el apunte?",
         "add": {
@@ -545,7 +546,8 @@
             "birds": "Pájaros",
             "male_roosters": "Machos",
             "female_hens": "Hembras"
-        }
+        },
+        "add_new": "Nuevo color"
     },
     "cages": {
         "title": "Pajareras",
@@ -594,7 +596,8 @@
             "breeding_box": "Jaula de cría",
             "quarantine": "Cuarentena"
         },
-        "brood_day(day)": "Cría · día {{day}}"
+        "brood_day(day)": "Cría · día {{day}}",
+        "add_new": "Nueva pajarera"
     },
     "species": {
         "title": "Especies",
@@ -646,7 +649,8 @@
         },
         "already_added": "Ya añadida",
         "duplicate_warning": "Ya existe una especie con este nombre.",
-        "image_remove": "Quitar imagen"
+        "image_remove": "Quitar imagen",
+        "add_new": "Nueva especie"
     },
     "contacts": {
         "title(count)": "Contactos ({{count}})",
@@ -742,7 +746,8 @@
             "my_code_hint": "Da este código a los criadores de los que recibes aves. Verán tu nombre y tu número de criador y podrán entregarte aves directamente en la app.",
             "copy": "Copiar código",
             "copied": "Código copiado"
-        }
+        },
+        "add_new": "Nuevo contacto"
     },
     "breeding_planner": {
         "title": "Plan de cría",
@@ -837,7 +842,6 @@
             "one": "Se usa en un pájaro",
             "other": "Se usa en {{n}} pájaros"
         },
-        "no_search_results": "No se ha encontrado nada, pulsa «Añadir» para crear una nueva entrada.",
         "section": {
             "identity": "Identidad",
             "basics": "Datos básicos",
@@ -1280,9 +1284,6 @@
         }
     },
     "common": {
-        "bottom_sheet": {
-            "search_empty_builder_text(text)": "La búsqueda de {{text}} no ha dado ningún resultado."
-        },
         "sale_status": {
             "name": "Estado de compra/venta",
             "not_for_sale": "No está en venta",
@@ -1390,6 +1391,13 @@
             "species": "Buscar especies",
             "colors": "Buscar colores",
             "categories": "Buscar categorías"
+        },
+        "picker": {
+            "empty": "Aún no hay entradas",
+            "no_match": "No se ha encontrado nada",
+            "create": "Crear «{{name}}»",
+            "name": "Nombre",
+            "save": "Crear"
         }
     },
     "auth": {

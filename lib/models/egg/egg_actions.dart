@@ -87,6 +87,8 @@ class _EggActionHelper {
       context,
       initialValue: egg.colorResolved,
       values: colors,
+      nameOf: (color) => color.name ?? '—',
+      addLabel: context.tr.colors.add_new,
       title: context.tr.colors.pick,
       filterFn: (item, filter) {
         return item.name?.toLowerCase().contains(filter.toLowerCase()) ?? false;

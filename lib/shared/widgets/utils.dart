@@ -12,6 +12,8 @@ import 'package:birdbreeder/services/screen_size.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/cubits/generic_search_cubit/generic_search_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/layout/desktop_overlays.dart';
+import 'package:birdbreeder/shared/widgets/anchored_popover.dart';
 import 'package:birdbreeder/shared/widgets/value_selector.dart';
 import 'package:flutter/services.dart';
 
@@ -74,7 +76,6 @@ Future<T?> openSheet<T>(
 ) async {
   // Fokus vom vorherigen Textfeld lösen, damit nix zurückspringt
   FocusManager.instance.primaryFocus?.unfocus();
-  final insets = MediaQuery.viewInsetsOf(context);
 
   return showModalBottomSheet<T>(
     context: context,
@@ -88,9 +89,13 @@ Future<T?> openSheet<T>(
     builder: (context) => AnimatedPadding(
       duration: const Duration(milliseconds: 120),
       padding: EdgeInsets.only(
-        bottom: insets.bottom,
+        bottom: MediaQuery.viewInsetsOf(context).bottom,
       ),
-      child: child,
+      child: MediaQuery.removeViewInsets(
+        context: context,
+        removeBottom: true,
+        child: child,
+      ),
     ),
   );
 }
@@ -144,36 +149,58 @@ Future<Bird?> onPickBird(
   return bird;
 }
 
+/// Lets the user pick one of [values], or create one if [onAdd] is given.
+///
+/// A sheet on phones and tablets. On a computer a list that opens at the
+/// widget of [context] if it is [anchored], else a dialog.
 Future<T?> promptValueSelector<T>(
   BuildContext context, {
   required List<T> values,
   required String title,
+  required String Function(T item) nameOf,
   required Widget Function(BuildContext context, T item, int index) itemBuilder,
   required bool Function(T item, String filter)? filterFn,
   T? initialValue,
   Future<T?> Function(String value)? onAdd,
+  String? addLabel,
+  bool anchored = false,
 }) async {
-  FocusManager.instance.primaryFocus?.unfocus();
+  Widget selector({ScrollController? scrollController}) => ValueSelector<T>(
+        initialValue: initialValue,
+        values: values,
+        title: title,
+        nameOf: nameOf,
+        itemBuilder: itemBuilder,
+        filterFn: filterFn,
+        onAdd: onAdd,
+        addLabel: addLabel,
+        scrollController: scrollController,
+        compact: scrollController == null,
+      );
 
+  if (usesDesktopOverlays(context)) {
+    if (anchored) {
+      return showAnchoredPopover<T>(context, builder: (_) => selector());
+    }
+    return showDialog<T>(
+      context: context,
+      builder: (_) => Dialog(
+        clipBehavior: Clip.antiAlias,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420, maxHeight: 520),
+          child: selector(),
+        ),
+      ),
+    );
+  }
   return openSheet<T?>(
     context,
     DraggableScrollableSheet(
       expand: false,
-      builder: (context, scrollController) => ValueSelector<T>(
-        initialValue: initialValue,
-        values: values,
-        title: title,
-        itemBuilder: itemBuilder,
-        filterFn: filterFn,
-        onAdd: (String value) async {
-          final createdValue = await onAdd?.call(value);
-
-          if (!context.mounted) return;
-
-          Navigator.pop(context, createdValue);
-        },
-        scrollController: scrollController,
-      ),
+      initialChildSize: 0.7,
+      maxChildSize: 0.95,
+      builder: (context, scrollController) =>
+          selector(scrollController: scrollController),
     ),
   );
 }

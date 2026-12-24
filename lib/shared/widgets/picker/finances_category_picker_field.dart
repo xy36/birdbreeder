@@ -81,6 +81,7 @@ class FinancesCategoryPickerField extends StatelessWidget {
       title: context.tr.finances.add.category,
       selectedItemBuilder: (item) =>
           item != null ? Text(item.name) : const SizedBox(),
+      addLabel: context.tr.finances.categories.add_new,
       onAdd: (name) => _addCategory(context, name),
     );
   }

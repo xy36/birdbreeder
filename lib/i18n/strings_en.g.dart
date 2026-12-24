@@ -411,6 +411,8 @@ class _TranslationsColorsEn extends TranslationsColorsDe {
   @override
   late final _TranslationsColorsStatsEn stats =
       _TranslationsColorsStatsEn._(_root);
+  @override
+  String get add_new => 'New color';
 }
 
 // Path: cages
@@ -484,6 +486,8 @@ class _TranslationsCagesEn extends TranslationsCagesDe {
       _TranslationsCagesTypesEn._(_root);
   @override
   String brood_day({required Object Day}) => 'Brood · day ${Day}';
+  @override
+  String get add_new => 'New aviary';
 }
 
 // Path: species
@@ -583,6 +587,8 @@ class _TranslationsSpeciesEn extends TranslationsSpeciesDe {
   String get duplicate_warning => 'A species with this name already exists.';
   @override
   String get image_remove => 'Remove image';
+  @override
+  String get add_new => 'New species';
 }
 
 // Path: contacts
@@ -638,6 +644,8 @@ class _TranslationsContactsEn extends TranslationsContactsDe {
   @override
   late final _TranslationsContactsAccountEn account =
       _TranslationsContactsAccountEn._(_root);
+  @override
+  String get add_new => 'New contact';
 }
 
 // Path: breeding_planner
@@ -787,9 +795,6 @@ class _TranslationsResourcesEn extends TranslationsResourcesDe {
         one: 'Used by one bird',
         other: 'Used by ${N} birds',
       );
-  @override
-  String get no_search_results =>
-      'Nothing found, tap "Add" to create a new entry.';
   @override
   late final _TranslationsResourcesSectionEn section =
       _TranslationsResourcesSectionEn._(_root);
@@ -1176,9 +1181,6 @@ class _TranslationsCommonEn extends TranslationsCommonDe {
 
   // Translations
   @override
-  late final _TranslationsCommonBottomSheetEn bottom_sheet =
-      _TranslationsCommonBottomSheetEn._(_root);
-  @override
   late final _TranslationsCommonSaleStatusEn sale_status =
       _TranslationsCommonSaleStatusEn._(_root);
   @override
@@ -1307,6 +1309,9 @@ class _TranslationsCommonEn extends TranslationsCommonDe {
   @override
   late final _TranslationsCommonSearchInEn search_in =
       _TranslationsCommonSearchInEn._(_root);
+  @override
+  late final _TranslationsCommonPickerEn picker =
+      _TranslationsCommonPickerEn._(_root);
 }
 
 // Path: auth
@@ -2251,6 +2256,8 @@ class _TranslationsFinancesCategoriesEn
   @override
   late final _TranslationsFinancesCategoriesMonthsShortEn months_short =
       _TranslationsFinancesCategoriesMonthsShortEn._(_root);
+  @override
+  String get add_new => 'New category';
 }
 
 // Path: finances.add
@@ -4083,20 +4090,6 @@ class _TranslationsEggLifecycleEn extends TranslationsEggLifecycleDe {
   String get confirm_delete => 'Delete egg?';
 }
 
-// Path: common.bottom_sheet
-class _TranslationsCommonBottomSheetEn extends TranslationsCommonBottomSheetDe {
-  _TranslationsCommonBottomSheetEn._(TranslationsEn root)
-      : this._root = root,
-        super.internal(root);
-
-  final TranslationsEn _root; // ignore: unused_field
-
-  // Translations
-  @override
-  String search_empty_builder_text({required Object Text}) =>
-      'The search for ${Text} returned no results.';
-}
-
 // Path: common.sale_status
 class _TranslationsCommonSaleStatusEn extends TranslationsCommonSaleStatusDe {
   _TranslationsCommonSaleStatusEn._(TranslationsEn root)
@@ -4263,6 +4256,27 @@ class _TranslationsCommonSearchInEn extends TranslationsCommonSearchInDe {
   String get colors => 'Search colors';
   @override
   String get categories => 'Search categories';
+}
+
+// Path: common.picker
+class _TranslationsCommonPickerEn extends TranslationsCommonPickerDe {
+  _TranslationsCommonPickerEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get empty => 'No entries yet';
+  @override
+  String get no_match => 'Nothing found';
+  @override
+  String create({required Object Name}) => 'Create “${Name}”';
+  @override
+  String get name => 'Name';
+  @override
+  String get save => 'Create';
 }
 
 // Path: auth.validators

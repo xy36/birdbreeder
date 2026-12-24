@@ -70,6 +70,32 @@ test('syncs to a second device and leaves nothing after signing out',
     expect(problems).toEqual([]);
   });
 
+// Typing into the search of a list once replaced every character, which only
+// a real browser shows.
+test('creates a species while adding a bird', async ({ page }) => {
+  const problems = watch(page);
+  await open(page);
+  await button(page, gate.register).click();
+  await fill(page, online.email, `smoke-${randomUUID()}@example.com`);
+  await fill(page, online.password, password);
+  await fill(page, online.password_repeat, password);
+  await button(page, online.submit_register).click();
+  await fillProfile(page);
+
+  await button(page, texts.home.actions.add_bird).click();
+  await page.getByText(texts.species.select).click();
+  const search = page.getByLabel(texts.common.search_hint, { exact: true });
+  await expect(search).toBeFocused();
+  await page.waitForTimeout(300);
+  await page.keyboard.type('Rauchsittich', { delay: 20 });
+  await expect(search).toHaveValue('Rauchsittich');
+  await button(page, '„Rauchsittich“ anlegen').click();
+  await expect(search).toBeHidden();
+  await expect(page.getByRole('group', { name: /Rauchsittich/ }))
+    .toBeVisible();
+  expect(problems).toEqual([]);
+});
+
 // Google itself stays out of the test: a page in its place sends the browser
 // back like the server does, with a code or with an error.
 test('signs in with Google and comes back', async ({ page }) => {

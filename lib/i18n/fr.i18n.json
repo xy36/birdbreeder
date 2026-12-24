@@ -67,7 +67,8 @@
                 "mar": "mars",
                 "apr": "avr",
                 "may": "mai"
-            }
+            },
+            "add_new": "Nouvelle catégorie"
         },
         "delete": "Supprimer l'écriture ?",
         "add": {
@@ -545,7 +546,8 @@
             "birds": "Oiseaux",
             "male_roosters": "Mâles",
             "female_hens": "Femelles"
-        }
+        },
+        "add_new": "Nouvelle couleur"
     },
     "cages": {
         "title": "Volières",
@@ -594,7 +596,8 @@
             "breeding_box": "Cage d'élevage",
             "quarantine": "Quarantaine"
         },
-        "brood_day(day)": "Couvée · jour {{day}}"
+        "brood_day(day)": "Couvée · jour {{day}}",
+        "add_new": "Nouvelle volière"
     },
     "species": {
         "title": "Espèces",
@@ -646,7 +649,8 @@
         },
         "already_added": "Déjà ajoutée",
         "duplicate_warning": "Une espèce portant ce nom existe déjà.",
-        "image_remove": "Supprimer l'image"
+        "image_remove": "Supprimer l'image",
+        "add_new": "Nouvelle espèce"
     },
     "contacts": {
         "title(count)": "Contacts ({{count}})",
@@ -742,7 +746,8 @@
             "my_code_hint": "Donnez ce code aux éleveurs dont vous recevez des oiseaux. Ils verront votre nom et votre numéro d'éleveur et pourront vous remettre des oiseaux directement dans l'app.",
             "copy": "Copier le code",
             "copied": "Code copié"
-        }
+        },
+        "add_new": "Nouveau contact"
     },
     "breeding_planner": {
         "title": "Plan d'élevage",
@@ -837,7 +842,6 @@
             "one": "Utilisé par un oiseau",
             "other": "Utilisé par {{n}} oiseaux"
         },
-        "no_search_results": "Aucun résultat, appuyez sur « Ajouter » pour créer une nouvelle entrée.",
         "section": {
             "identity": "Identité",
             "basics": "Données de base",
@@ -1280,9 +1284,6 @@
         }
     },
     "common": {
-        "bottom_sheet": {
-            "search_empty_builder_text(text)": "La recherche de {{text}} n'a malheureusement donné aucun résultat."
-        },
         "sale_status": {
             "name": "Statut d'achat/vente",
             "not_for_sale": "Pas à vendre",
@@ -1390,6 +1391,13 @@
             "species": "Rechercher des espèces",
             "colors": "Rechercher des couleurs",
             "categories": "Rechercher des catégories"
+        },
+        "picker": {
+            "empty": "Aucune entrée pour le moment",
+            "no_match": "Aucun résultat",
+            "create": "Créer « {{name}} »",
+            "name": "Nom",
+            "save": "Créer"
         }
     },
     "auth": {

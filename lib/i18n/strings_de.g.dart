@@ -379,6 +379,9 @@ class TranslationsColorsDe {
 
   late final TranslationsColorsStatsDe stats =
       TranslationsColorsStatsDe.internal(_root);
+
+  /// de: 'Neue Farbe'
+  String get add_new => 'Neue Farbe';
 }
 
 // Path: cages
@@ -470,6 +473,9 @@ class TranslationsCagesDe {
 
   /// de: 'Brut · Tag {{day}}'
   String brood_day({required Object Day}) => 'Brut · Tag ${Day}';
+
+  /// de: 'Neue Voliere'
+  String get add_new => 'Neue Voliere';
 }
 
 // Path: species
@@ -604,6 +610,9 @@ class TranslationsSpeciesDe {
 
   /// de: 'Bild entfernen'
   String get image_remove => 'Bild entfernen';
+
+  /// de: 'Neue Art'
+  String get add_new => 'Neue Art';
 }
 
 // Path: contacts
@@ -663,6 +672,9 @@ class TranslationsContactsDe {
       TranslationsContactsDetailDe.internal(_root);
   late final TranslationsContactsAccountDe account =
       TranslationsContactsAccountDe.internal(_root);
+
+  /// de: 'Neuer Kontakt'
+  String get add_new => 'Neuer Kontakt';
 }
 
 // Path: breeding_planner
@@ -848,10 +860,6 @@ class TranslationsResourcesDe {
         one: 'Verwendet in einem Vogel',
         other: 'Verwendet in ${N} Vögel',
       );
-
-  /// de: 'Nichts gefunden, klick auf "Hinzufügen" um einen neuen Eintrag zu erstellen.'
-  String get no_search_results =>
-      'Nichts gefunden, klick auf "Hinzufügen" um einen neuen Eintrag zu erstellen.';
 
   late final TranslationsResourcesSectionDe section =
       TranslationsResourcesSectionDe.internal(_root);
@@ -1310,8 +1318,6 @@ class TranslationsCommonDe {
   final Translations _root; // ignore: unused_field
 
   // Translations
-  late final TranslationsCommonBottomSheetDe bottom_sheet =
-      TranslationsCommonBottomSheetDe.internal(_root);
   late final TranslationsCommonSaleStatusDe sale_status =
       TranslationsCommonSaleStatusDe.internal(_root);
 
@@ -1485,6 +1491,8 @@ class TranslationsCommonDe {
 
   late final TranslationsCommonSearchInDe search_in =
       TranslationsCommonSearchInDe.internal(_root);
+  late final TranslationsCommonPickerDe picker =
+      TranslationsCommonPickerDe.internal(_root);
 }
 
 // Path: auth
@@ -2521,6 +2529,9 @@ class TranslationsFinancesCategoriesDe {
       TranslationsFinancesCategoriesDetailDe.internal(_root);
   late final TranslationsFinancesCategoriesMonthsShortDe months_short =
       TranslationsFinancesCategoriesMonthsShortDe.internal(_root);
+
+  /// de: 'Neue Kategorie'
+  String get add_new => 'Neue Kategorie';
 }
 
 // Path: finances.add
@@ -4589,19 +4600,6 @@ class TranslationsEggLifecycleDe {
   String get confirm_delete => 'Ei löschen?';
 }
 
-// Path: common.bottom_sheet
-class TranslationsCommonBottomSheetDe {
-  TranslationsCommonBottomSheetDe.internal(this._root);
-
-  final Translations _root; // ignore: unused_field
-
-  // Translations
-
-  /// de: 'Die Suche nach {{text}} hat leider nichts ergeben.'
-  String search_empty_builder_text({required Object Text}) =>
-      'Die Suche nach ${Text} hat leider nichts ergeben.';
-}
-
 // Path: common.sale_status
 class TranslationsCommonSaleStatusDe {
   TranslationsCommonSaleStatusDe.internal(this._root);
@@ -4783,6 +4781,30 @@ class TranslationsCommonSearchInDe {
 
   /// de: 'Kategorien suchen'
   String get categories => 'Kategorien suchen';
+}
+
+// Path: common.picker
+class TranslationsCommonPickerDe {
+  TranslationsCommonPickerDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Noch keine Einträge'
+  String get empty => 'Noch keine Einträge';
+
+  /// de: 'Nichts gefunden'
+  String get no_match => 'Nichts gefunden';
+
+  /// de: '„{{name}}“ anlegen'
+  String create({required Object Name}) => '„${Name}“ anlegen';
+
+  /// de: 'Name'
+  String get name => 'Name';
+
+  /// de: 'Anlegen'
+  String get save => 'Anlegen';
 }
 
 // Path: auth.validators

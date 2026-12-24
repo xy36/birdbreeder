@@ -1,10 +1,9 @@
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/birds_extension.dart';
-import 'package:birdbreeder/features/birds/presentation/add_or_edit/cubit/bird_cubit.dart';
-import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/widgets/bird_dropdown_property_field.dart';
+import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/widgets/bird_property_field.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/contact/entity/contact.dart';
-import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
+import 'package:birdbreeder/shared/widgets/picker/contact_picker_field.dart';
 
 class SoldToField extends StatelessWidget {
   const SoldToField({
@@ -14,30 +13,23 @@ class SoldToField extends StatelessWidget {
 
   final Bird bird;
 
-  bool filterFn(Contact item, String filter) {
-    return item.fullName.toLowerCase().contains(filter.toLowerCase());
-  }
-
   @override
   Widget build(BuildContext context) {
-    final contacts =
-        context.watch<BirdBreederCubit>().state.birdBreederResources.contacts;
-
-    return BirdDropdownPropertyField<Contact>(
+    final label = context.tr.common.sold.to;
+    return BirdPropertyField<Contact>(
       bird: bird,
-      label: context.tr.common.sold.to,
+      label: label,
       name: 'sold_to_field',
       select: (b) => b.soldToResolved,
       apply: (b, v) => b.copyWith(soldToId: v?.id),
-      items: contacts,
-      selectedItem: bird.soldToResolved,
-      itemAsString: (item) => item.fullName,
-      title: context.tr.bird.select_sold_to_label,
-      filterFn: filterFn,
-      compareFn: (a, b) => a.id == b.id,
-      onClear: () => context.read<BirdCubit>().changeBird(
-            bird.copyWith(ownerId: null),
-          ),
+      builder: (context, initialValue, onChanged) => ContactPickerField(
+        name: 'sold_to_field',
+        initialValue: initialValue,
+        labelText: label,
+        labelAbove: true,
+        title: context.tr.bird.select_sold_to_label,
+        onChanged: onChanged,
+      ),
     );
   }
 }

@@ -412,6 +412,8 @@ class _TranslationsColorsEs extends TranslationsColorsDe {
   @override
   late final _TranslationsColorsStatsEs stats =
       _TranslationsColorsStatsEs._(_root);
+  @override
+  String get add_new => 'Nuevo color';
 }
 
 // Path: cages
@@ -486,6 +488,8 @@ class _TranslationsCagesEs extends TranslationsCagesDe {
       _TranslationsCagesTypesEs._(_root);
   @override
   String brood_day({required Object Day}) => 'Cría · día ${Day}';
+  @override
+  String get add_new => 'Nueva pajarera';
 }
 
 // Path: species
@@ -586,6 +590,8 @@ class _TranslationsSpeciesEs extends TranslationsSpeciesDe {
   String get duplicate_warning => 'Ya existe una especie con este nombre.';
   @override
   String get image_remove => 'Quitar imagen';
+  @override
+  String get add_new => 'Nueva especie';
 }
 
 // Path: contacts
@@ -641,6 +647,8 @@ class _TranslationsContactsEs extends TranslationsContactsDe {
   @override
   late final _TranslationsContactsAccountEs account =
       _TranslationsContactsAccountEs._(_root);
+  @override
+  String get add_new => 'Nuevo contacto';
 }
 
 // Path: breeding_planner
@@ -789,9 +797,6 @@ class _TranslationsResourcesEs extends TranslationsResourcesDe {
         one: 'Se usa en un pájaro',
         other: 'Se usa en ${N} pájaros',
       );
-  @override
-  String get no_search_results =>
-      'No se ha encontrado nada, pulsa «Añadir» para crear una nueva entrada.';
   @override
   late final _TranslationsResourcesSectionEs section =
       _TranslationsResourcesSectionEs._(_root);
@@ -1178,9 +1183,6 @@ class _TranslationsCommonEs extends TranslationsCommonDe {
 
   // Translations
   @override
-  late final _TranslationsCommonBottomSheetEs bottom_sheet =
-      _TranslationsCommonBottomSheetEs._(_root);
-  @override
   late final _TranslationsCommonSaleStatusEs sale_status =
       _TranslationsCommonSaleStatusEs._(_root);
   @override
@@ -1309,6 +1311,9 @@ class _TranslationsCommonEs extends TranslationsCommonDe {
   @override
   late final _TranslationsCommonSearchInEs search_in =
       _TranslationsCommonSearchInEs._(_root);
+  @override
+  late final _TranslationsCommonPickerEs picker =
+      _TranslationsCommonPickerEs._(_root);
 }
 
 // Path: auth
@@ -2257,6 +2262,8 @@ class _TranslationsFinancesCategoriesEs
   @override
   late final _TranslationsFinancesCategoriesMonthsShortEs months_short =
       _TranslationsFinancesCategoriesMonthsShortEs._(_root);
+  @override
+  String get add_new => 'Nueva categoría';
 }
 
 // Path: finances.add
@@ -4097,20 +4104,6 @@ class _TranslationsEggLifecycleEs extends TranslationsEggLifecycleDe {
   String get confirm_delete => '¿Eliminar el huevo?';
 }
 
-// Path: common.bottom_sheet
-class _TranslationsCommonBottomSheetEs extends TranslationsCommonBottomSheetDe {
-  _TranslationsCommonBottomSheetEs._(TranslationsEs root)
-      : this._root = root,
-        super.internal(root);
-
-  final TranslationsEs _root; // ignore: unused_field
-
-  // Translations
-  @override
-  String search_empty_builder_text({required Object Text}) =>
-      'La búsqueda de ${Text} no ha dado ningún resultado.';
-}
-
 // Path: common.sale_status
 class _TranslationsCommonSaleStatusEs extends TranslationsCommonSaleStatusDe {
   _TranslationsCommonSaleStatusEs._(TranslationsEs root)
@@ -4277,6 +4270,27 @@ class _TranslationsCommonSearchInEs extends TranslationsCommonSearchInDe {
   String get colors => 'Buscar colores';
   @override
   String get categories => 'Buscar categorías';
+}
+
+// Path: common.picker
+class _TranslationsCommonPickerEs extends TranslationsCommonPickerDe {
+  _TranslationsCommonPickerEs._(TranslationsEs root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEs _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get empty => 'Aún no hay entradas';
+  @override
+  String get no_match => 'No se ha encontrado nada';
+  @override
+  String create({required Object Name}) => 'Crear «${Name}»';
+  @override
+  String get name => 'Nombre';
+  @override
+  String get save => 'Crear';
 }
 
 // Path: auth.validators

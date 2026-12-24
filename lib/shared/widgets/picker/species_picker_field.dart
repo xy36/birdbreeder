@@ -32,6 +32,7 @@ class SpeciesPickerField extends StatelessWidget {
       filterFn: (item, filter) =>
           item.name?.toLowerCase().contains(filter.toLowerCase()) ?? false,
       title: context.tr.species.select,
+      addLabel: context.tr.species.add_new,
       onAdd: (String name) async {
         final newSpecies = await context
             .read<BirdBreederCubit>()
