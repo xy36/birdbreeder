@@ -780,6 +780,8 @@ class _TranslationsBreedingPairsEn extends TranslationsBreedingPairsDe {
   @override
   String get empty_message =>
       'A breeding pair links a cock and a hen. Broods and eggs are recorded under it.';
+  @override
+  String get empty_filtered_message => 'No breeding pair matches the filter.';
 }
 
 // Path: resources
@@ -1318,6 +1320,9 @@ class _TranslationsCommonEn extends TranslationsCommonDe {
   @override
   late final _TranslationsCommonPickerEn picker =
       _TranslationsCommonPickerEn._(_root);
+  @override
+  late final _TranslationsCommonFilterEn filter =
+      _TranslationsCommonFilterEn._(_root);
 }
 
 // Path: auth
@@ -3530,6 +3535,8 @@ class _TranslationsBreedingPairsFilterEn
   @override
   String show_results({required Object Count}) =>
       'Show ${Count} breeding pairs';
+  @override
+  String filtered_of({required Object Total}) => 'of ${Total} breeding pairs';
 }
 
 // Path: breeding_pairs.brood_status
@@ -3727,6 +3734,8 @@ class _TranslationsBirdsOverviewEn extends TranslationsBirdsOverviewDe {
   String get empty_filtered_message => 'No bird matches the filter or search.';
   @override
   String get reset_filter => 'Reset filter';
+  @override
+  String filtered_of({required Object Total}) => 'of ${Total} birds';
 }
 
 // Path: birds.table
@@ -3769,6 +3778,8 @@ class _TranslationsBirdsFilterEn extends TranslationsBirdsFilterDe {
   String get reportable_only => 'Reportable species only';
   @override
   String get show_external => 'Show external ancestors';
+  @override
+  String get my_birds => 'My birds';
 }
 
 // Path: birds.age
@@ -4344,6 +4355,27 @@ class _TranslationsCommonPickerEn extends TranslationsCommonPickerDe {
   String get name => 'Name';
   @override
   String get save => 'Create';
+}
+
+// Path: common.filter
+class _TranslationsCommonFilterEn extends TranslationsCommonFilterDe {
+  _TranslationsCommonFilterEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Filters';
+  @override
+  String active({required Object Count}) => 'Filters, ${Count} active';
+  @override
+  String remove({required Object Name}) => 'Remove filter “${Name}”';
+  @override
+  String get all => 'All';
+  @override
+  String get none => 'None';
 }
 
 // Path: auth.validators

@@ -811,7 +811,8 @@
             "all": "All"
         },
         "filter": {
-            "show_results(count)": "Show {{count}} breeding pairs"
+            "show_results(count)": "Show {{count}} breeding pairs",
+            "filtered_of(total)": "of {{total}} breeding pairs"
         },
         "pair_one": "Pair",
         "pair_other": "Pairs",
@@ -854,7 +855,8 @@
                 "title": "Legend"
             }
         },
-        "empty_message": "A breeding pair links a cock and a hen. Broods and eggs are recorded under it."
+        "empty_message": "A breeding pair links a cock and a hen. Broods and eggs are recorded under it.",
+        "empty_filtered_message": "No breeding pair matches the filter."
     },
     "resources": {
         "title": "Resources",
@@ -915,7 +917,8 @@
             "empty_none_title": "No birds yet",
             "empty_none_message": "Add your first bird. Photos, parents and sales can be added any time.",
             "empty_filtered_message": "No bird matches the filter or search.",
-            "reset_filter": "Reset filter"
+            "reset_filter": "Reset filter",
+            "filtered_of(total)": "of {{total}} birds"
         },
         "table": {
             "status": "Status",
@@ -929,7 +932,8 @@
             "show_deceased": "Show deceased",
             "endangered_only": "Endangered species only",
             "reportable_only": "Reportable species only",
-            "show_external": "Show external ancestors"
+            "show_external": "Show external ancestors",
+            "my_birds": "My birds"
         },
         "age": {
             "days(param=count)": {
@@ -1420,6 +1424,13 @@
             "create": "Create “{{name}}”",
             "name": "Name",
             "save": "Create"
+        },
+        "filter": {
+            "title": "Filters",
+            "active(count)": "Filters, {{count}} active",
+            "remove(name)": "Remove filter “{{name}}”",
+            "all": "All",
+            "none": "None"
         }
     },
     "auth": {

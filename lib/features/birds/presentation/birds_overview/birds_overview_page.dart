@@ -9,7 +9,7 @@ class BirdsOverviewPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    context.read<BirdsFilterCubit>().reset();
+    context.read<BirdsFilterCubit>().resetFilter();
     return const BirdsOverviewScreen();
   }
 }

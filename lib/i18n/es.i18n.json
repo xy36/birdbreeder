@@ -811,7 +811,8 @@
             "all": "Todos"
         },
         "filter": {
-            "show_results(count)": "Mostrar {{count}} parejas"
+            "show_results(count)": "Mostrar {{count}} parejas",
+            "filtered_of(total)": "de {{total}} parejas"
         },
         "pair_one": "Pareja",
         "pair_other": "Parejas",
@@ -854,7 +855,8 @@
                 "title": "Leyenda"
             }
         },
-        "empty_message": "Una pareja une macho y hembra. Debajo registras nidadas y huevos."
+        "empty_message": "Una pareja une macho y hembra. Debajo registras nidadas y huevos.",
+        "empty_filtered_message": "Ninguna pareja coincide con el filtro."
     },
     "resources": {
         "title": "Recursos",
@@ -915,7 +917,8 @@
             "empty_none_title": "Aún no hay aves",
             "empty_none_message": "Añade tu primera ave. Fotos, padres y venta se pueden completar en cualquier momento.",
             "empty_filtered_message": "Ningún ave coincide con el filtro o la búsqueda.",
-            "reset_filter": "Restablecer filtro"
+            "reset_filter": "Restablecer filtro",
+            "filtered_of(total)": "de {{total}} pájaros"
         },
         "table": {
             "status": "Estado",
@@ -929,7 +932,8 @@
             "show_deceased": "Mostrar fallecidos",
             "endangered_only": "Solo especies amenazadas",
             "reportable_only": "Solo especies declarables",
-            "show_external": "Mostrar antepasados externos"
+            "show_external": "Mostrar antepasados externos",
+            "my_birds": "Mis pájaros"
         },
         "age": {
             "days(param=count)": {
@@ -1420,6 +1424,13 @@
             "create": "Crear «{{name}}»",
             "name": "Nombre",
             "save": "Crear"
+        },
+        "filter": {
+            "title": "Filtros",
+            "active(count)": "Filtros, activos: {{count}}",
+            "remove(name)": "Quitar el filtro «{{name}}»",
+            "all": "Todos",
+            "none": "Ninguno"
         }
     },
     "auth": {

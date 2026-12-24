@@ -811,7 +811,8 @@
             "all": "Tutti"
         },
         "filter": {
-            "show_results(count)": "Mostra {{count}} coppie"
+            "show_results(count)": "Mostra {{count}} coppie",
+            "filtered_of(total)": "su {{total}} coppie"
         },
         "pair_one": "Coppia",
         "pair_other": "Coppie",
@@ -854,7 +855,8 @@
                 "title": "Legenda"
             }
         },
-        "empty_message": "Una coppia unisce maschio e femmina. Sotto registri covate e uova."
+        "empty_message": "Una coppia unisce maschio e femmina. Sotto registri covate e uova.",
+        "empty_filtered_message": "Nessuna coppia corrisponde al filtro."
     },
     "resources": {
         "title": "Risorse",
@@ -915,7 +917,8 @@
             "empty_none_title": "Ancora nessun uccello",
             "empty_none_message": "Aggiungi il tuo primo uccello. Foto, genitori e vendita si possono completare in qualsiasi momento.",
             "empty_filtered_message": "Nessun uccello corrisponde al filtro o alla ricerca.",
-            "reset_filter": "Reimposta filtro"
+            "reset_filter": "Reimposta filtro",
+            "filtered_of(total)": "su {{total}} uccelli"
         },
         "table": {
             "status": "Stato",
@@ -929,7 +932,8 @@
             "show_deceased": "Mostra deceduti",
             "endangered_only": "Solo specie minacciate",
             "reportable_only": "Solo specie da denunciare",
-            "show_external": "Mostra antenati esterni"
+            "show_external": "Mostra antenati esterni",
+            "my_birds": "I miei uccelli"
         },
         "age": {
             "days(param=count)": {
@@ -1420,6 +1424,13 @@
             "create": "Crea «{{name}}»",
             "name": "Nome",
             "save": "Crea"
+        },
+        "filter": {
+            "title": "Filtri",
+            "active(count)": "Filtri, attivi: {{count}}",
+            "remove(name)": "Rimuovi il filtro “{{name}}”",
+            "all": "Tutti",
+            "none": "Nessuno"
         }
     },
     "auth": {

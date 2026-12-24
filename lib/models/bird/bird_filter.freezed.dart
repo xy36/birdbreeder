@@ -470,7 +470,7 @@ extension BirdFilterPatterns on BirdFilter {
 
 /// @nodoc
 
-class _BirdFilter implements BirdFilter {
+class _BirdFilter extends BirdFilter {
   const _BirdFilter(
       {final List<String> speciesIds = const [],
       this.speciesName,
@@ -496,7 +496,8 @@ class _BirdFilter implements BirdFilter {
         _colorIds = colorIds,
         _ownerIds = ownerIds,
         _sexes = sexes,
-        _saleStatus = saleStatus;
+        _saleStatus = saleStatus,
+        super._();
 
   final List<String> _speciesIds;
   @override

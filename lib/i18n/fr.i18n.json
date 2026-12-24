@@ -811,7 +811,8 @@
             "all": "Toutes"
         },
         "filter": {
-            "show_results(count)": "Afficher {{count}} couples"
+            "show_results(count)": "Afficher {{count}} couples",
+            "filtered_of(total)": "sur {{total}} couples"
         },
         "pair_one": "Couple",
         "pair_other": "Couples",
@@ -854,7 +855,8 @@
                 "title": "Légende"
             }
         },
-        "empty_message": "Un couple relie un mâle et une femelle. Les couvées et les œufs se saisissent en dessous."
+        "empty_message": "Un couple relie un mâle et une femelle. Les couvées et les œufs se saisissent en dessous.",
+        "empty_filtered_message": "Aucun couple ne correspond au filtre."
     },
     "resources": {
         "title": "Ressources",
@@ -915,7 +917,8 @@
             "empty_none_title": "Aucun oiseau pour l'instant",
             "empty_none_message": "Ajoutez votre premier oiseau. Photos, parents et vente peuvent être complétés à tout moment.",
             "empty_filtered_message": "Aucun oiseau ne correspond au filtre ou à la recherche.",
-            "reset_filter": "Réinitialiser le filtre"
+            "reset_filter": "Réinitialiser le filtre",
+            "filtered_of(total)": "sur {{total}} oiseaux"
         },
         "table": {
             "status": "Statut",
@@ -929,7 +932,8 @@
             "show_deceased": "Afficher les décédés",
             "endangered_only": "Espèces menacées uniquement",
             "reportable_only": "Espèces à déclarer uniquement",
-            "show_external": "Afficher les ancêtres externes"
+            "show_external": "Afficher les ancêtres externes",
+            "my_birds": "Mes oiseaux"
         },
         "age": {
             "days(param=count)": {
@@ -1420,6 +1424,13 @@
             "create": "Créer « {{name}} »",
             "name": "Nom",
             "save": "Créer"
+        },
+        "filter": {
+            "title": "Filtres",
+            "active(count)": "Filtres, actifs : {{count}}",
+            "remove(name)": "Retirer le filtre « {{name}} »",
+            "all": "Tous",
+            "none": "Aucun"
         }
     },
     "auth": {

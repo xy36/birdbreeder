@@ -14,6 +14,9 @@ class BreedingPairsFilterCubit extends Cubit<BreedingPairFilter> {
   /// user has diverged from it.
   BreedingPairFilter get defaultFilter => const BreedingPairFilter();
 
+  /// Whether the user set any filter.
+  bool get isFiltered => state != defaultFilter;
+
   void applyFilter(BreedingPairFilter filter) => emit(filter);
   void resetFilter() => emit(defaultFilter);
 
