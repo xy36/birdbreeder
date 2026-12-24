@@ -2,6 +2,8 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/models/breeding/breeding_pair_filter.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/layout/desktop_overlays.dart';
+import 'package:birdbreeder/shared/widgets/adaptive_sheet.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_footer.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_header.dart';
 import 'package:birdbreeder/shared/widgets/named_field.dart';
@@ -67,11 +69,11 @@ class _BreedingPairFilterDimensionSheetState
         ? rows
         : rows.where((r) => r.label.toLowerCase().contains(query)).toList();
 
-    return DraggableScrollableSheet(
-      expand: false,
+    return AdaptiveSheet(
       initialChildSize: 0.6,
       minChildSize: 0.3,
       builder: (context, scrollController) => Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           BottomSheetHeader(title: _title),
           if (showSearch)
@@ -92,7 +94,7 @@ class _BreedingPairFilterDimensionSheetState
                 ),
               ),
             ),
-          Expanded(
+          Flexible(
             child: filtered.isEmpty
                 ? Center(
                     child: Text(
@@ -102,6 +104,7 @@ class _BreedingPairFilterDimensionSheetState
                   )
                 : ListView.builder(
                     controller: scrollController,
+                    shrinkWrap: usesDesktopOverlays(context),
                     itemCount: filtered.length,
                     itemBuilder: (_, i) {
                       final row = filtered[i];

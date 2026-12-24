@@ -9,6 +9,7 @@ import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_target.dart';
 import 'package:birdbreeder/services/platform/app_platform.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/utils.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 
 /// A restorable backup — either a cloud snapshot or a local snapshot file.
@@ -63,11 +64,9 @@ class RestoreSheet extends StatefulWidget {
     BackupListCubit cubit, {
     bool autoEnableCloudOnRestore = false,
   }) {
-    return showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => RestoreSheet(
+    return openSheet<void>(
+      context,
+      RestoreSheet(
         cubit: cubit,
         autoEnableCloudOnRestore: autoEnableCloudOnRestore,
       ),

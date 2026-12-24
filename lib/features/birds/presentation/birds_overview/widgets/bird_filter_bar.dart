@@ -87,11 +87,13 @@ class BirdFilterBar extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: Center(
-                  child: _FilterDropdownChip(
-                    label: d.label,
-                    count: d.count,
-                    active: d.active,
-                    onTap: () => _openDimension(context, d.dimension),
+                  child: Builder(
+                    builder: (chip) => _FilterDropdownChip(
+                      label: d.label,
+                      count: d.count,
+                      active: d.active,
+                      onTap: () => _openDimension(chip, d.dimension),
+                    ),
                   ),
                 ),
               ),
@@ -132,6 +134,7 @@ class BirdFilterBar extends StatelessWidget {
         defaultFilter: cubit.defaultFilter,
         countFor: (filter) => cubit.filterBirdsWith(filter, birds).length,
       ),
+      anchored: true,
     );
     if (applied != null && context.mounted) {
       cubit.applyFilter(applied);

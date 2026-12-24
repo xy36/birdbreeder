@@ -7,6 +7,7 @@ import 'package:birdbreeder/features/backup/extensions/file_extensions.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_manager.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_target.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/utils.dart';
 
 class BackupListScreen extends StatelessWidget {
   const BackupListScreen({super.key});
@@ -88,9 +89,9 @@ class BackupListScreen extends StatelessWidget {
   void _openCloudSheet(BuildContext context) {
     final cubit = context.read<BackupListCubit>();
     final tr = context.tr.backup;
-    showModalBottomSheet<void>(
-      context: context,
-      builder: (_) => SafeArea(
+    openSheet<void>(
+      context,
+      SafeArea(
         child: FutureBuilder<List<CloudEntry>>(
           future: cubit.cloudSnapshots(),
           builder: (sheetContext, snapshot) {

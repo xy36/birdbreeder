@@ -7,14 +7,13 @@ import 'package:birdbreeder/models/egg/egg_actions.dart';
 import 'package:birdbreeder/models/egg/entity/egg.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/utils.dart';
 
 /// Opens the lifecycle editor for [egg] as a modal bottom sheet.
 Future<void> showEggLifecycleSheet(BuildContext context, Egg egg) {
-  return showModalBottomSheet<void>(
-    context: context,
-    showDragHandle: true,
-    isScrollControlled: true,
-    builder: (_) => EggLifecycleSheet(eggId: egg.id),
+  return openSheet<void>(
+    context,
+    EggLifecycleSheet(eggId: egg.id),
   );
 }
 

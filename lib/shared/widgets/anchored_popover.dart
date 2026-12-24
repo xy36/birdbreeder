@@ -115,6 +115,9 @@ class _PopoverLayout extends SingleChildLayoutDelegate {
   /// Room below that suffices to open there.
   static const double _enough = 240;
 
+  /// Room without which the popover covers its anchor instead.
+  static const double _least = 160;
+
   final Rect anchor;
   final double width;
   final double maxHeight;
@@ -127,10 +130,16 @@ class _PopoverLayout extends SingleChildLayoutDelegate {
   bool _opensBelow(Size size) =>
       _below(size) >= min(maxHeight, _enough) || _below(size) >= _above;
 
+  bool _covers(Size size) => max(_below(size), _above) < _least;
+
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
     final size = constraints.biggest;
-    final room = _opensBelow(size) ? _below(size) : _above;
+    final room = _covers(size)
+        ? size.height - 2 * _margin
+        : _opensBelow(size)
+            ? _below(size)
+            : _above;
     return BoxConstraints(
       minWidth: min(width, size.width - 2 * _margin),
       maxWidth: min(width, size.width - 2 * _margin),
@@ -144,9 +153,11 @@ class _PopoverLayout extends SingleChildLayoutDelegate {
           _margin,
           max(_margin, size.width - childSize.width - _margin),
         ),
-        _opensBelow(size)
-            ? anchor.bottom + _gap
-            : _pinnedTop(anchor.top - _gap - childSize.height),
+        _covers(size)
+            ? (size.height - childSize.height) / 2
+            : _opensBelow(size)
+                ? anchor.bottom + _gap
+                : _pinnedTop(anchor.top - _gap - childSize.height),
       );
 
   double _pinnedTop(double y) => top.value = min(top.value ?? y, y);

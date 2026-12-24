@@ -267,13 +267,14 @@ class _FinancesScreenState extends State<FinancesScreen> {
                               onRemoveCategory: (id) => setState(
                                 () => _selectedCategories.remove(id),
                               ),
-                              onOpenCategoryFilter: () async {
+                              onOpenCategoryFilter: (button) async {
                                 final result = await openSheet<Set<String>>(
-                                  context,
+                                  button,
                                   CategoryFilterSheet(
                                     initial: _selectedCategories,
                                     categories: categories,
                                   ),
+                                  anchored: true,
                                 );
                                 if (result != null) {
                                   setState(() {
@@ -479,7 +480,7 @@ class _MonthHeader extends StatelessWidget {
   final ValueChanged<_KindFilter> onKindFilter;
   final Set<String> selectedCategories;
   final ValueChanged<String> onRemoveCategory;
-  final VoidCallback onOpenCategoryFilter;
+  final ValueChanged<BuildContext> onOpenCategoryFilter;
   final DateTime? customFrom;
   final DateTime? customTo;
   final VoidCallback onPickFrom;
@@ -752,7 +753,11 @@ class _MonthHeader extends StatelessWidget {
                           onRemove: () => onRemoveCategory(id),
                         ),
                       ),
-                  _AddFilterChip(onTap: onOpenCategoryFilter),
+                  Builder(
+                    builder: (button) => _AddFilterChip(
+                      onTap: () => onOpenCategoryFilter(button),
+                    ),
+                  ),
                 ],
               ),
             ),

@@ -4,6 +4,8 @@ import 'package:birdbreeder/models/breeding/entity/breeding_pair.dart';
 import 'package:birdbreeder/models/breeding/entity/brood.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/layout/desktop_overlays.dart';
+import 'package:birdbreeder/shared/widgets/adaptive_sheet.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_footer.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_header.dart';
 
@@ -55,11 +57,11 @@ class _AddBroodSheetState extends State<AddBroodSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return DraggableScrollableSheet(
-      expand: false,
+    return AdaptiveSheet(
       builder: (context, scrollController) {
         return ListView(
           controller: scrollController,
+          shrinkWrap: usesDesktopOverlays(context),
           children: [
             BottomSheetHeader(
               title: widget.brood == null

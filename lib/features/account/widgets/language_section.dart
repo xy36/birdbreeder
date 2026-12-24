@@ -3,6 +3,7 @@ import 'package:birdbreeder/features/account/widgets/account_ui.dart';
 import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/shared/cubits/locale_cubit/locale_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/widgets/utils.dart';
 
 /// Language names shown in their own language.
 ///
@@ -47,17 +48,18 @@ class LanguageSection extends StatelessWidget {
 
   Future<void> _openPicker(BuildContext context, AppLocale? pinned) {
     final cubit = context.read<LocaleCubit>();
-    return showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      showDragHandle: true,
-      builder: (sheetContext) => _LanguageSheet(
-        pinned: pinned,
-        onSelected: (locale) {
-          Navigator.of(sheetContext).pop();
-          cubit.setLocale(locale);
-        },
+    return openSheet<void>(
+      context,
+      Builder(
+        builder: (sheetContext) => _LanguageSheet(
+          pinned: pinned,
+          onSelected: (locale) {
+            Navigator.of(sheetContext).pop();
+            cubit.setLocale(locale);
+          },
+        ),
       ),
+      anchored: true,
     );
   }
 }
@@ -75,28 +77,30 @@ class _LanguageSheet extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-            child: Text(tr.sheet_title, style: textTheme.titleMedium),
-          ),
-          _LanguageTile(
-            label: tr.system,
-            selected: pinned == null,
-            onTap: () => onSelected(null),
-          ),
-          const Divider(height: 1),
-          for (final locale in AppLocale.values)
-            _LanguageTile(
-              label: _endonyms[locale] ?? locale.languageTag,
-              selected: locale == pinned,
-              onTap: () => onSelected(locale),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: Text(tr.sheet_title, style: textTheme.titleMedium),
             ),
-          const SizedBox(height: 8),
-        ],
+            _LanguageTile(
+              label: tr.system,
+              selected: pinned == null,
+              onTap: () => onSelected(null),
+            ),
+            const Divider(height: 1),
+            for (final locale in AppLocale.values)
+              _LanguageTile(
+                label: _endonyms[locale] ?? locale.languageTag,
+                selected: locale == pinned,
+                onTap: () => onSelected(locale),
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
       ),
     );
   }

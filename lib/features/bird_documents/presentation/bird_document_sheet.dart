@@ -9,6 +9,7 @@ import 'package:birdbreeder/models/pdf_header/entity/pdf_header_profile.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_footer.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_header.dart';
 import 'package:birdbreeder/shared/widgets/named_field.dart';
+import 'package:birdbreeder/shared/widgets/utils.dart';
 
 /// What the user picked in the document sheet.
 ///
@@ -32,11 +33,9 @@ Future<BirdDocumentChoice?> showBirdDocumentSheet(
   BuildContext context,
   Bird bird,
 ) {
-  return showModalBottomSheet<BirdDocumentChoice>(
-    context: context,
-    showDragHandle: true,
-    isScrollControlled: true,
-    builder: (_) => BirdDocumentSheet(bird: bird),
+  return openSheet<BirdDocumentChoice>(
+    context,
+    BirdDocumentSheet(bird: bird),
   );
 }
 

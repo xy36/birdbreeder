@@ -64,14 +64,15 @@ class _PedigreePageState extends State<PedigreePage> {
   final GlobalKey _treeKey = GlobalKey();
 
   /// Opens a sheet to choose the displayed pedigree depth.
-  Future<void> _pickDepth() async {
+  Future<void> _pickDepth(BuildContext button) async {
     final picked = await openSheet<int>(
-      context,
+      button,
       _DepthSheet(
         options: _options,
         allCap: _allCap,
         selected: _depthLimit,
       ),
+      anchored: true,
     );
     if (picked != null) setState(() => _depthLimit = picked);
   }
@@ -218,7 +219,7 @@ class _PedigreeAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   final Bird focal;
   final String depthLabel;
-  final VoidCallback onPickDepth;
+  final ValueChanged<BuildContext> onPickDepth;
   final VoidCallback onShare;
 
   @override
@@ -245,13 +246,15 @@ class _PedigreeAppBar extends StatelessWidget implements PreferredSizeWidget {
         ],
       ),
       actions: [
-        IconButton(
-          tooltip: tr.pedigree.depth,
-          icon: Badge(
-            label: Text(depthLabel),
-            child: const Icon(AppIcons.depth),
+        Builder(
+          builder: (button) => IconButton(
+            tooltip: tr.pedigree.depth,
+            icon: Badge(
+              label: Text(depthLabel),
+              child: const Icon(AppIcons.depth),
+            ),
+            onPressed: () => onPickDepth(button),
           ),
-          onPressed: onPickDepth,
         ),
         IconButton(
           icon: const Icon(AppIcons.iosShare),
@@ -464,23 +467,25 @@ class _DepthSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final tr = context.tr.pedigree;
     return SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          BottomSheetHeader(title: tr.depth),
-          for (final option in options)
-            ListTile(
-              title: Text(option == allCap ? tr.depth_all : '$option'),
-              trailing: option == selected
-                  ? Icon(
-                      AppIcons.check,
-                      color: Theme.of(context).colorScheme.primary,
-                    )
-                  : null,
-              onTap: () => Navigator.of(context).pop(option),
-            ),
-          const SizedBox(height: 8),
-        ],
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            BottomSheetHeader(title: tr.depth),
+            for (final option in options)
+              ListTile(
+                title: Text(option == allCap ? tr.depth_all : '$option'),
+                trailing: option == selected
+                    ? Icon(
+                        AppIcons.check,
+                        color: Theme.of(context).colorScheme.primary,
+                      )
+                    : null,
+                onTap: () => Navigator.of(context).pop(option),
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
       ),
     );
   }

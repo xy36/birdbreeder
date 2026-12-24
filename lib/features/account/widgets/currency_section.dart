@@ -4,6 +4,7 @@ import 'package:birdbreeder/services/currency/currency_service.dart';
 import 'package:birdbreeder/shared/cubits/currency_cubit/currency_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/utils/formatter/money_formatter.dart';
+import 'package:birdbreeder/shared/widgets/utils.dart';
 
 /// Row that opens a sheet for picking the display currency.
 ///
@@ -32,19 +33,19 @@ class CurrencySection extends StatelessWidget {
   Future<void> _openPicker(BuildContext context, String code) {
     final cubit = context.read<CurrencyCubit>();
     final locale = Localizations.localeOf(context).languageCode;
-    return showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      showDragHandle: true,
-      isScrollControlled: true,
-      builder: (sheetContext) => _CurrencySheet(
-        locale: locale,
-        selected: code,
-        onSelected: (next) {
-          Navigator.of(sheetContext).pop();
-          cubit.setCurrency(next);
-        },
+    return openSheet<void>(
+      context,
+      Builder(
+        builder: (sheetContext) => _CurrencySheet(
+          locale: locale,
+          selected: code,
+          onSelected: (next) {
+            Navigator.of(sheetContext).pop();
+            cubit.setCurrency(next);
+          },
+        ),
       ),
+      anchored: true,
     );
   }
 }

@@ -5,6 +5,7 @@ import 'package:birdbreeder/features/ressourcen_center/widgets/save_bar.dart';
 import 'package:birdbreeder/models/ressources/entity/bird_color.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
+import 'package:birdbreeder/shared/layout/desktop_overlays.dart';
 import 'package:birdbreeder/shared/utils.dart';
 import 'package:birdbreeder/shared/widgets/named_field.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
@@ -43,9 +44,9 @@ class _ColorDetailsSheetState extends State<ColorDetailsSheet> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Expanded(
+            Flexible(
               child: ListView(
-                shrinkWrap: true,
+                shrinkWrap: usesDesktopOverlays(context),
                 children: [
                   EditSectionDivider(
                     icon: AppIcons.paletteOutlined,
