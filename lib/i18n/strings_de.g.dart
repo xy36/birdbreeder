@@ -1152,6 +1152,8 @@ class TranslationsBirdDe {
       TranslationsBirdProfileDe.internal(_root);
   late final TranslationsBirdCreateDe create =
       TranslationsBirdCreateDe.internal(_root);
+  late final TranslationsBirdOwnerDe owner =
+      TranslationsBirdOwnerDe.internal(_root);
 }
 
 // Path: pair_detail
@@ -4575,6 +4577,22 @@ class TranslationsBirdCreateDe {
 
   /// de: 'Angaben zum Vogel'
   String get details => 'Angaben zum Vogel';
+}
+
+// Path: bird.owner
+class TranslationsBirdOwnerDe {
+  TranslationsBirdOwnerDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Gehört jemand anderem'
+  String get belongs_to_other => 'Gehört jemand anderem';
+
+  /// de: 'Dieser Vogel gehört jemand anderem. In der Vogelliste ist er ausgeblendet, bis du dort den Filter „Besitzer“ änderst.'
+  String get hidden_hint =>
+      'Dieser Vogel gehört jemand anderem. In der Vogelliste ist er ausgeblendet, bis du dort den Filter „Besitzer“ änderst.';
 }
 
 // Path: pair_detail.kpi

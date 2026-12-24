@@ -1,11 +1,11 @@
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/extensions/birds_extension.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/cubit/bird_cubit.dart';
+import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/general/fields/owner_field.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/widgets/section_card.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/picker/cage_picker_field.dart';
-import 'package:birdbreeder/shared/widgets/picker/contact_picker_field.dart';
 
 class KeepingSection extends StatelessWidget {
   const KeepingSection(this.bird, {super.key});
@@ -28,14 +28,7 @@ class KeepingSection extends StatelessWidget {
                 );
           },
         ),
-        ContactPickerField(
-          initialValue: bird.ownerResolved,
-          onChanged: (contact) {
-            context.read<BirdCubit>().changeBird(
-                  bird.copyWith(ownerId: contact?.id),
-                );
-          },
-        ),
+        OwnerField(bird),
       ],
     );
   }
