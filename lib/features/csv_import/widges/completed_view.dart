@@ -2,6 +2,7 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/features/csv_import/models/csv_import_result.dart';
 import 'package:birdbreeder/features/csv_import/widges/failed_imports_list.dart';
 import 'package:birdbreeder/features/csv_import/widges/summary_card.dart';
+import 'package:birdbreeder/features/foreign_birds/foreign_birds_offers.dart';
 import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
@@ -47,6 +48,12 @@ class CompletedView extends StatelessWidget {
             SummaryCard(
               summary: summary,
               showResourceStats: showResourceStats,
+            ),
+            ForeignBirdsImportCard(
+              ids: {
+                for (final result in summary.results)
+                  if (result.createdBirdId case final id?) id,
+              },
             ),
             if (failedResults.isNotEmpty) ...[
               const SizedBox(height: 24),

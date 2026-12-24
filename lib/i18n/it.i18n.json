@@ -2369,5 +2369,43 @@
         "grace_register": "Crea account",
         "locked_banner": "Senza un account puoi solo vedere ed esportare i tuoi dati.",
         "locked_refused": "Non salvato. Crea un account gratuito per continuare a lavorare."
+    },
+    "foreign_birds": {
+        "title": "Segna come venduti",
+        "intro": "Questi uccelli appartengono a un altro contatto. Se li hai venduti, l'app registra il proprietario attuale come acquirente. Non contano più nel tuo allevamento e lasciano la loro voliera. I pedigree non cambiano.",
+        "bred_title": "Allevati da te",
+        "bred_hint": "Probabilmente venduti, quindi già selezionati",
+        "others_title": "Altro allevatore o sconosciuto",
+        "others_hint": "Possono essere anche antenati altrui o uccelli in prestito. Seleziona solo quelli che hai venduto.",
+        "buyer(name)": "Acquirente: {{name}}",
+        "choose": "Seleziona uccelli",
+        "action(param=count)": {
+            "one": "Segna {{count}} uccello come venduto",
+            "other": "Segna {{count}} uccelli come venduti"
+        },
+        "confirm_title(param=count)": {
+            "one": "Segnare {{count}} uccello come venduto?",
+            "other": "Segnare {{count}} uccelli come venduti?"
+        },
+        "confirm_body": "Il proprietario attuale diventa l'acquirente. La data di vendita resta vuota; puoi aggiungerla nella scheda dell'uccello.",
+        "backup_note": "Prima l'app crea un backup.",
+        "confirm": "Segna come venduti",
+        "backup_failed": "Il backup non è riuscito. Non è stato modificato nulla.",
+        "none": "Nessun uccello appartiene a un altro contatto.",
+        "done(param=count)": {
+            "one": "{{count}} uccello è registrato come venduto",
+            "other": "{{count}} uccelli sono registrati come venduti"
+        },
+        "done_hint": "Vedi la vendita presso l'acquirente in «Contatti».",
+        "undo": "Annulla operazione",
+        "finish": "Fatto",
+        "offer_title(param=count)": {
+            "one": "{{count}} uccello appartiene a un altro contatto",
+            "other": "{{count}} uccelli appartengono a un altro contatto"
+        },
+        "offer_body": "Venduto? Allora registra la vendita.",
+        "offer_hide_hint": "Lo ritrovi in «Account».",
+        "offer_action": "Mostra",
+        "offer_hide": "Nascondi"
     }
 }

@@ -2369,5 +2369,43 @@
         "grace_register": "Konto erstellen",
         "locked_banner": "Ohne Konto kannst du deine Daten nur noch ansehen und exportieren.",
         "locked_refused": "Nicht gespeichert. Erstelle ein kostenloses Konto, um weiterzuarbeiten."
+    },
+    "foreign_birds": {
+        "title": "Als verkauft übernehmen",
+        "intro": "Diese Vögel gehören einem anderen Kontakt. Hast du sie verkauft, trägt die App den bisherigen Besitzer als Käufer ein. Sie zählen dann nicht mehr zu deinem Bestand und stehen in keiner Voliere mehr. Stammbäume ändern sich nicht.",
+        "bred_title": "Von dir gezüchtet",
+        "bred_hint": "Vermutlich verkauft, deshalb schon ausgewählt",
+        "others_title": "Anderer oder unbekannter Züchter",
+        "others_hint": "Das können auch fremde Ahnen oder Leihvögel sein. Wähle nur, was du verkauft hast.",
+        "buyer(name)": "Käufer: {{name}}",
+        "choose": "Vögel auswählen",
+        "action(param=count)": {
+            "one": "{{count}} Vogel übernehmen",
+            "other": "{{count}} Vögel übernehmen"
+        },
+        "confirm_title(param=count)": {
+            "one": "{{count}} Vogel als verkauft übernehmen?",
+            "other": "{{count}} Vögel als verkauft übernehmen?"
+        },
+        "confirm_body": "Der bisherige Besitzer wird zum Käufer. Das Verkaufsdatum bleibt leer, du kannst es beim Vogel nachtragen.",
+        "backup_note": "Vorher legt die App ein Backup an.",
+        "confirm": "Übernehmen",
+        "backup_failed": "Das Backup ist fehlgeschlagen. Es wurde nichts geändert.",
+        "none": "Kein Vogel gehört einem anderen Kontakt.",
+        "done(param=count)": {
+            "one": "{{count}} Vogel ist als verkauft eingetragen",
+            "other": "{{count}} Vögel sind als verkauft eingetragen"
+        },
+        "done_hint": "Den Verkauf siehst du beim Käufer unter „Kontakte“.",
+        "undo": "Rückgängig machen",
+        "finish": "Fertig",
+        "offer_title(param=count)": {
+            "one": "{{count}} Vogel gehört einem anderen Kontakt",
+            "other": "{{count}} Vögel gehören einem anderen Kontakt"
+        },
+        "offer_body": "Verkauft? Dann trage den Verkauf nach.",
+        "offer_hide_hint": "Unter „Konto“ findest du das später wieder.",
+        "offer_action": "Ansehen",
+        "offer_hide": "Ausblenden"
     }
 }

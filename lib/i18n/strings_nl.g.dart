@@ -151,6 +151,9 @@ class TranslationsNl extends Translations
       _TranslationsBestandsNl._(_root);
   @override
   late final _TranslationsGateNl gate = _TranslationsGateNl._(_root);
+  @override
+  late final _TranslationsForeignBirdsNl foreign_birds =
+      _TranslationsForeignBirdsNl._(_root);
 }
 
 // Path: app
@@ -2214,6 +2217,88 @@ class _TranslationsGateNl extends TranslationsGateDe {
   @override
   String get locked_refused =>
       'Niet opgeslagen. Maak een gratis account aan om door te werken.';
+}
+
+// Path: foreign_birds
+class _TranslationsForeignBirdsNl extends TranslationsForeignBirdsDe {
+  _TranslationsForeignBirdsNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Als verkocht markeren';
+  @override
+  String get intro =>
+      'Deze vogels zijn van een ander contact. Heb je ze verkocht, dan legt de app de huidige eigenaar vast als koper. Ze tellen dan niet meer mee in je bestand en staan in geen volière meer. Stambomen veranderen niet.';
+  @override
+  String get bred_title => 'Door jou gekweekt';
+  @override
+  String get bred_hint => 'Waarschijnlijk verkocht, daarom al geselecteerd';
+  @override
+  String get others_title => 'Andere of onbekende kweker';
+  @override
+  String get others_hint =>
+      'Dit kunnen ook voorouders van anderen of geleende vogels zijn. Selecteer alleen wat je hebt verkocht.';
+  @override
+  String buyer({required Object Name}) => 'Koper: ${Name}';
+  @override
+  String get choose => 'Vogels selecteren';
+  @override
+  String action({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        count,
+        one: '${Count} vogel als verkocht markeren',
+        other: '${Count} vogels als verkocht markeren',
+      );
+  @override
+  String confirm_title({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        count,
+        one: '${Count} vogel als verkocht markeren?',
+        other: '${Count} vogels als verkocht markeren?',
+      );
+  @override
+  String get confirm_body =>
+      'De huidige eigenaar wordt de koper. De verkoopdatum blijft leeg; je kunt die bij de vogel aanvullen.';
+  @override
+  String get backup_note => 'De app maakt eerst een back-up.';
+  @override
+  String get confirm => 'Als verkocht markeren';
+  @override
+  String get backup_failed => 'De back-up is mislukt. Er is niets gewijzigd.';
+  @override
+  String get none => 'Geen enkele vogel is van een ander contact.';
+  @override
+  String done({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        count,
+        one: '${Count} vogel is als verkocht vastgelegd',
+        other: '${Count} vogels zijn als verkocht vastgelegd',
+      );
+  @override
+  String get done_hint => 'Je ziet de verkoop bij de koper onder ‘Contacten’.';
+  @override
+  String get undo => 'Ongedaan maken';
+  @override
+  String get finish => 'Klaar';
+  @override
+  String offer_title({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(
+        count,
+        one: '${Count} vogel is van een ander contact',
+        other: '${Count} vogels zijn van een ander contact',
+      );
+  @override
+  String get offer_body => 'Verkocht? Leg dan de verkoop vast.';
+  @override
+  String get offer_hide_hint => 'Je vindt dit later terug onder ‘Account’.';
+  @override
+  String get offer_action => 'Bekijken';
+  @override
+  String get offer_hide => 'Verbergen';
 }
 
 // Path: finances.categories

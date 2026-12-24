@@ -2369,5 +2369,43 @@
         "grace_register": "Créer un compte",
         "locked_banner": "Sans compte, tu peux seulement consulter et exporter tes données.",
         "locked_refused": "Non enregistré. Crée un compte gratuit pour continuer à travailler."
+    },
+    "foreign_birds": {
+        "title": "Marquer comme vendus",
+        "intro": "Ces oiseaux appartiennent à un autre contact. Si vous les avez vendus, l'application enregistre le propriétaire actuel comme acheteur. Ils ne comptent alors plus dans votre effectif et quittent leur volière. Les pedigrees ne changent pas.",
+        "bred_title": "Élevés par vous",
+        "bred_hint": "Probablement vendus, donc déjà sélectionnés",
+        "others_title": "Autre éleveur ou inconnu",
+        "others_hint": "Il peut aussi s'agir d'ancêtres d'autrui ou d'oiseaux prêtés. Ne sélectionnez que ceux que vous avez vendus.",
+        "buyer(name)": "Acheteur : {{name}}",
+        "choose": "Sélectionner des oiseaux",
+        "action(param=count)": {
+            "one": "Marquer {{count}} oiseau comme vendu",
+            "other": "Marquer {{count}} oiseaux comme vendus"
+        },
+        "confirm_title(param=count)": {
+            "one": "Marquer {{count}} oiseau comme vendu ?",
+            "other": "Marquer {{count}} oiseaux comme vendus ?"
+        },
+        "confirm_body": "Le propriétaire actuel devient l'acheteur. La date de vente reste vide ; vous pouvez l'ajouter sur l'oiseau.",
+        "backup_note": "L'application crée d'abord une sauvegarde.",
+        "confirm": "Marquer comme vendus",
+        "backup_failed": "La sauvegarde a échoué. Rien n'a été modifié.",
+        "none": "Aucun oiseau n'appartient à un autre contact.",
+        "done(param=count)": {
+            "one": "{{count}} oiseau est enregistré comme vendu",
+            "other": "{{count}} oiseaux sont enregistrés comme vendus"
+        },
+        "done_hint": "La vente apparaît chez l'acheteur, sous « Contacts ».",
+        "undo": "Annuler l'opération",
+        "finish": "Terminé",
+        "offer_title(param=count)": {
+            "one": "{{count}} oiseau appartient à un autre contact",
+            "other": "{{count}} oiseaux appartiennent à un autre contact"
+        },
+        "offer_body": "Vendu ? Enregistrez alors la vente.",
+        "offer_hide_hint": "Vous retrouverez ceci sous « Compte ».",
+        "offer_action": "Voir",
+        "offer_hide": "Masquer"
     }
 }

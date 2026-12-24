@@ -151,6 +151,9 @@ class TranslationsEn extends Translations
       _TranslationsBestandsEn._(_root);
   @override
   late final _TranslationsGateEn gate = _TranslationsGateEn._(_root);
+  @override
+  late final _TranslationsForeignBirdsEn foreign_birds =
+      _TranslationsForeignBirdsEn._(_root);
 }
 
 // Path: app
@@ -2207,6 +2210,89 @@ class _TranslationsGateEn extends TranslationsGateDe {
   @override
   String get locked_refused =>
       'Not saved. Create a free account to keep working.';
+}
+
+// Path: foreign_birds
+class _TranslationsForeignBirdsEn extends TranslationsForeignBirdsDe {
+  _TranslationsForeignBirdsEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Mark as sold';
+  @override
+  String get intro =>
+      'These birds belong to another contact. If you sold them, the app records the current owner as the buyer. They then no longer count as your stock and leave their aviary. Pedigrees do not change.';
+  @override
+  String get bred_title => 'Bred by you';
+  @override
+  String get bred_hint => 'Probably sold, so already selected';
+  @override
+  String get others_title => 'Other or unknown breeder';
+  @override
+  String get others_hint =>
+      'These may also be someone else\'s ancestors or birds on loan. Select only what you sold.';
+  @override
+  String buyer({required Object Name}) => 'Buyer: ${Name}';
+  @override
+  String get choose => 'Select birds';
+  @override
+  String action({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'Mark ${Count} bird as sold',
+        other: 'Mark ${Count} birds as sold',
+      );
+  @override
+  String confirm_title({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: 'Mark ${Count} bird as sold?',
+        other: 'Mark ${Count} birds as sold?',
+      );
+  @override
+  String get confirm_body =>
+      'The current owner becomes the buyer. The sale date stays empty; you can add it on the bird.';
+  @override
+  String get backup_note => 'The app creates a backup first.';
+  @override
+  String get confirm => 'Mark as sold';
+  @override
+  String get backup_failed => 'The backup failed. Nothing was changed.';
+  @override
+  String get none => 'No bird belongs to another contact.';
+  @override
+  String done({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${Count} bird is recorded as sold',
+        other: '${Count} birds are recorded as sold',
+      );
+  @override
+  String get done_hint =>
+      'You will see the sale with the buyer under “Contacts”.';
+  @override
+  String get undo => 'Undo';
+  @override
+  String get finish => 'Done';
+  @override
+  String offer_title({required num count, required Object Count}) =>
+      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(
+        count,
+        one: '${Count} bird belongs to another contact',
+        other: '${Count} birds belong to another contact',
+      );
+  @override
+  String get offer_body => 'Sold? Then record the sale.';
+  @override
+  String get offer_hide_hint => 'You will find this again under “Account”.';
+  @override
+  String get offer_action => 'View';
+  @override
+  String get offer_hide => 'Hide';
 }
 
 // Path: finances.categories
