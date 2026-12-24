@@ -1429,7 +1429,8 @@
             "remove(name)": "Filter „{{name}}“ entfernen",
             "all": "Alle",
             "none": "Keine",
-            "no_options": "Kein Eintrag gefunden."
+            "no_options": "Kein Eintrag gefunden.",
+            "column(name, value)": "Nach {{name}} filtern: {{value}}"
         }
     },
     "auth": {

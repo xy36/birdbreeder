@@ -6,6 +6,7 @@ import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/layout/desktop_overlays.dart';
+import 'package:birdbreeder/shared/utils/natural_compare.dart';
 import 'package:birdbreeder/shared/widgets/adaptive_sheet.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_footer.dart';
 import 'package:birdbreeder/shared/widgets/bottom_sheet/bottom_sheet_header.dart';
@@ -153,6 +154,20 @@ class _BirdFilterDimensionSheetState extends State<BirdFilterDimensionSheet> {
               onChanged: (v) => f = f.copyWith(
                 colorIds: _toggle(f.colorIds, c.id, v),
                 colorName: null,
+              ),
+            ),
+        ];
+      case BirdFilterDimension.cage:
+        final cages = [...r.cages]
+          ..sort((a, b) => naturalCompare(a.name ?? '', b.name ?? ''));
+        return [
+          for (final c in cages)
+            _FilterRow(
+              label: c.name ?? '-',
+              selected: f.cageIds.contains(c.id),
+              onChanged: (v) => f = f.copyWith(
+                cageIds: _toggle(f.cageIds, c.id, v),
+                cageName: null,
               ),
             ),
         ];

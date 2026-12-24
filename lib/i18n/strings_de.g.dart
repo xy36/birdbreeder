@@ -4917,6 +4917,10 @@ class TranslationsCommonFilterDe {
 
   /// de: 'Kein Eintrag gefunden.'
   String get no_options => 'Kein Eintrag gefunden.';
+
+  /// de: 'Nach {{name}} filtern: {{value}}'
+  String column({required Object Name, required Object Value}) =>
+      'Nach ${Name} filtern: ${Value}';
 }
 
 // Path: auth.validators

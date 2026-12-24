@@ -16,9 +16,41 @@ class BirdFilterBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<BirdsFilterCubit>();
-    int count(BuildContext context, BirdFilter filter) => cubit
-        .filterBirdsWith(filter, context.read<BirdBreederCubit>().birds)
-        .length;
+    return FilterBar(
+      bloc: cubit,
+      onReset: cubit.resetFilter,
+      resultLabel: _resultLabel,
+      entries: (context) => entriesOf(context).values.toList(),
+    );
+  }
+
+  /// Only the button with the overview, for the table, whose header holds the
+  /// single filters.
+  static Widget overviewButton(BuildContext context) {
+    final cubit = context.read<BirdsFilterCubit>();
+    return FilterOverviewButton(
+      bloc: cubit,
+      onReset: cubit.resetFilter,
+      resultLabel: _resultLabel,
+      entries: (context) => entriesOf(context).values.toList(),
+    );
+  }
+
+  static String _resultLabel(BuildContext context) =>
+      context.tr.birds.filter.show_results(
+        Count: _count(context, context.read<BirdsFilterCubit>().state),
+      );
+
+  static int _count(BuildContext context, BirdFilter filter) => context
+      .read<BirdsFilterCubit>()
+      .filterBirdsWith(filter, context.read<BirdBreederCubit>().birds)
+      .length;
+
+  /// All filters as they are set now, for this bar and the table's header.
+  static Map<BirdFilterDimension, FilterEntry> entriesOf(
+    BuildContext context,
+  ) {
+    final cubit = context.read<BirdsFilterCubit>();
 
     Future<void> open(
       BuildContext context,
@@ -30,23 +62,17 @@ class BirdFilterBar extends StatelessWidget {
           dimension: dimension,
           initial: cubit.state,
           defaultFilter: cubit.defaultFilter,
-          countFor: (filter) => count(context, filter),
+          countFor: (filter) => _count(context, filter),
         ),
         anchored: true,
       );
       if (applied != null && !cubit.isClosed) cubit.applyFilter(applied);
     }
 
-    return FilterBar(
-      bloc: cubit,
-      onReset: cubit.resetFilter,
-      resultLabel: (context) => context.tr.birds.filter
-          .show_results(Count: count(context, cubit.state)),
-      entries: (context) => [
-        for (final dimension in BirdFilterDimension.values)
-          _entry(context, cubit, dimension, open),
-      ],
-    );
+    return {
+      for (final dimension in BirdFilterDimension.values)
+        dimension: _entry(context, cubit, dimension, open),
+    };
   }
 
   static FilterEntry _entry(
@@ -97,6 +123,10 @@ class BirdFilterBar extends StatelessWidget {
       BirdFilterDimension.sex => [
           for (final sex in Sex.values)
             if (filter.sexes.contains(sex)) sex.getDisplayName(context),
+        ],
+      BirdFilterDimension.cage => [
+          for (final cage in resources.cages)
+            if (filter.cageIds.contains(cage.id)) cage.name ?? '-',
         ],
       BirdFilterDimension.owner => [
           for (final contact in resources.contacts)

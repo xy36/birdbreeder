@@ -1429,7 +1429,8 @@
             "remove(name)": "Filter “{{name}}” verwijderen",
             "all": "Alle",
             "none": "Geen",
-            "no_options": "Geen item gevonden."
+            "no_options": "Geen item gevonden.",
+            "column(name, value)": "Filteren op {{name}}: {{value}}"
         }
     },
     "auth": {
