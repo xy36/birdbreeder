@@ -237,6 +237,9 @@ class _TranslationsFinancesEn extends TranslationsFinancesDe {
   @override
   late final _TranslationsFinancesSortingEn sorting =
       _TranslationsFinancesSortingEn._(_root);
+  @override
+  late final _TranslationsFinancesPriceBookingEn price_booking =
+      _TranslationsFinancesPriceBookingEn._(_root);
 }
 
 // Path: account
@@ -287,6 +290,9 @@ class _TranslationsAccountEn extends TranslationsAccountDe {
   @override
   late final _TranslationsAccountBrowserDataEn browser_data =
       _TranslationsAccountBrowserDataEn._(_root);
+  @override
+  late final _TranslationsAccountPriceBookingEn price_booking =
+      _TranslationsAccountPriceBookingEn._(_root);
 }
 
 // Path: backup
@@ -2437,6 +2443,51 @@ class _TranslationsFinancesSortingEn extends TranslationsFinancesSortingDe {
   String get amount_asc => 'Amount (low → high)';
 }
 
+// Path: finances.price_booking
+class _TranslationsFinancesPriceBookingEn
+    extends TranslationsFinancesPriceBookingDe {
+  _TranslationsFinancesPriceBookingEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get book_expense => 'Book the purchase as an expense?';
+  @override
+  String get book_income => 'Book the sale as income?';
+  @override
+  String get already_booked => 'Already booked for this bird:';
+  @override
+  String get stop_asking => 'Don\'t ask again';
+  @override
+  String get stop_asking_hint => 'You can turn this back on under Account.';
+  @override
+  String get skip => 'Don\'t book';
+  @override
+  String get book => 'Book';
+  @override
+  String get adjust_title => 'Adjust the booking?';
+  @override
+  String adjust_body(
+          {required Object Title, required Object Old, required Object New}) =>
+      '“${Title}” is booked at ${Old}. The new price is ${New}.';
+  @override
+  String get adjust_keep => 'Leave as is';
+  @override
+  String get adjust => 'Adjust';
+  @override
+  String get delete_title => 'Delete the booking?';
+  @override
+  String delete_body({required Object Title, required Object Amount}) =>
+      'The sale was taken back. “${Title}” for ${Amount} is still in your finances.';
+  @override
+  String get delete_keep => 'Keep';
+  @override
+  String get delete => 'Delete';
+}
+
 // Path: account.switch_to_local_dialog
 class _TranslationsAccountSwitchToLocalDialogEn
     extends TranslationsAccountSwitchToLocalDialogDe {
@@ -2767,6 +2818,22 @@ class _TranslationsAccountBrowserDataEn
       'All data, photos and settings in this browser will be deleted and you will be signed out. Anything synced with your account stays on the server and returns after you sign in. Changes that are not synced will be lost: download a backup first.';
   @override
   String get confirm_action => 'Reset';
+}
+
+// Path: account.price_booking
+class _TranslationsAccountPriceBookingEn
+    extends TranslationsAccountPriceBookingDe {
+  _TranslationsAccountPriceBookingEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Book prices';
+  @override
+  String get subtitle => 'Ask after saving a purchase or sale price';
 }
 
 // Path: backup.external

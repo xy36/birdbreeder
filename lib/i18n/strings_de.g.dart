@@ -200,6 +200,8 @@ class TranslationsFinancesDe {
       TranslationsFinancesFilterDe.internal(_root);
   late final TranslationsFinancesSortingDe sorting =
       TranslationsFinancesSortingDe.internal(_root);
+  late final TranslationsFinancesPriceBookingDe price_booking =
+      TranslationsFinancesPriceBookingDe.internal(_root);
 }
 
 // Path: account
@@ -241,6 +243,8 @@ class TranslationsAccountDe {
       TranslationsAccountOnlineDe.internal(_root);
   late final TranslationsAccountBrowserDataDe browser_data =
       TranslationsAccountBrowserDataDe.internal(_root);
+  late final TranslationsAccountPriceBookingDe price_booking =
+      TranslationsAccountPriceBookingDe.internal(_root);
 }
 
 // Path: backup
@@ -2746,6 +2750,63 @@ class TranslationsFinancesSortingDe {
   String get amount_asc => 'Betrag (niedrig → hoch)';
 }
 
+// Path: finances.price_booking
+class TranslationsFinancesPriceBookingDe {
+  TranslationsFinancesPriceBookingDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Kauf als Ausgabe buchen?'
+  String get book_expense => 'Kauf als Ausgabe buchen?';
+
+  /// de: 'Verkauf als Einnahme buchen?'
+  String get book_income => 'Verkauf als Einnahme buchen?';
+
+  /// de: 'Für diesen Vogel schon gebucht:'
+  String get already_booked => 'Für diesen Vogel schon gebucht:';
+
+  /// de: 'Nicht mehr fragen'
+  String get stop_asking => 'Nicht mehr fragen';
+
+  /// de: 'Unter „Konto“ wieder einschaltbar.'
+  String get stop_asking_hint => 'Unter „Konto“ wieder einschaltbar.';
+
+  /// de: 'Nicht buchen'
+  String get skip => 'Nicht buchen';
+
+  /// de: 'Buchen'
+  String get book => 'Buchen';
+
+  /// de: 'Buchung anpassen?'
+  String get adjust_title => 'Buchung anpassen?';
+
+  /// de: '„{{title}}“ ist mit {{old}} gebucht. Der neue Preis ist {{new}}.'
+  String adjust_body(
+          {required Object Title, required Object Old, required Object New}) =>
+      '„${Title}“ ist mit ${Old} gebucht. Der neue Preis ist ${New}.';
+
+  /// de: 'So lassen'
+  String get adjust_keep => 'So lassen';
+
+  /// de: 'Anpassen'
+  String get adjust => 'Anpassen';
+
+  /// de: 'Buchung löschen?'
+  String get delete_title => 'Buchung löschen?';
+
+  /// de: 'Der Verkauf ist zurückgenommen. „{{title}}“ über {{amount}} steht noch in den Finanzen.'
+  String delete_body({required Object Title, required Object Amount}) =>
+      'Der Verkauf ist zurückgenommen. „${Title}“ über ${Amount} steht noch in den Finanzen.';
+
+  /// de: 'Behalten'
+  String get delete_keep => 'Behalten';
+
+  /// de: 'Löschen'
+  String get delete => 'Löschen';
+}
+
 // Path: account.switch_to_local_dialog
 class TranslationsAccountSwitchToLocalDialogDe {
   TranslationsAccountSwitchToLocalDialogDe.internal(this._root);
@@ -3136,6 +3197,22 @@ class TranslationsAccountBrowserDataDe {
 
   /// de: 'Zurücksetzen'
   String get confirm_action => 'Zurücksetzen';
+}
+
+// Path: account.price_booking
+class TranslationsAccountPriceBookingDe {
+  TranslationsAccountPriceBookingDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Preise buchen'
+  String get title => 'Preise buchen';
+
+  /// de: 'Nach dem Speichern eines Kauf- oder Verkaufspreises fragen'
+  String get subtitle =>
+      'Nach dem Speichern eines Kauf- oder Verkaufspreises fragen';
 }
 
 // Path: backup.external

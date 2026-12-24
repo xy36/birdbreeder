@@ -155,7 +155,7 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? deleted,
-    TResult Function()? saved,
+    TResult Function(List<PriceBookingQuestion> questions)? saved,
     TResult Function()? duplicated,
     TResult Function()? error,
     required TResult orElse(),
@@ -165,7 +165,7 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
       case BirdCubitEventDeleted() when deleted != null:
         return deleted();
       case BirdCubitEventSaved() when saved != null:
-        return saved();
+        return saved(_that.questions);
       case BirdCubitEventDuplicated() when duplicated != null:
         return duplicated();
       case BirdCubitEventError() when error != null:
@@ -191,7 +191,7 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() deleted,
-    required TResult Function() saved,
+    required TResult Function(List<PriceBookingQuestion> questions) saved,
     required TResult Function() duplicated,
     required TResult Function() error,
   }) {
@@ -200,7 +200,7 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
       case BirdCubitEventDeleted():
         return deleted();
       case BirdCubitEventSaved():
-        return saved();
+        return saved(_that.questions);
       case BirdCubitEventDuplicated():
         return duplicated();
       case BirdCubitEventError():
@@ -225,7 +225,7 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? deleted,
-    TResult? Function()? saved,
+    TResult? Function(List<PriceBookingQuestion> questions)? saved,
     TResult? Function()? duplicated,
     TResult? Function()? error,
   }) {
@@ -234,7 +234,7 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
       case BirdCubitEventDeleted() when deleted != null:
         return deleted();
       case BirdCubitEventSaved() when saved != null:
-        return saved();
+        return saved(_that.questions);
       case BirdCubitEventDuplicated() when duplicated != null:
         return duplicated();
       case BirdCubitEventError() when error != null:
@@ -268,20 +268,75 @@ class BirdCubitEventDeleted implements BirdCubitEvent {
 /// @nodoc
 
 class BirdCubitEventSaved implements BirdCubitEvent {
-  const BirdCubitEventSaved();
+  const BirdCubitEventSaved(
+      {final List<PriceBookingQuestion> questions =
+          const <PriceBookingQuestion>[]})
+      : _questions = questions;
+
+  final List<PriceBookingQuestion> _questions;
+  @JsonKey()
+  List<PriceBookingQuestion> get questions {
+    if (_questions is EqualUnmodifiableListView) return _questions;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_questions);
+  }
+
+  /// Create a copy of BirdCubitEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  $BirdCubitEventSavedCopyWith<BirdCubitEventSaved> get copyWith =>
+      _$BirdCubitEventSavedCopyWithImpl<BirdCubitEventSaved>(this, _$identity);
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is BirdCubitEventSaved);
+        (other.runtimeType == runtimeType &&
+            other is BirdCubitEventSaved &&
+            const DeepCollectionEquality()
+                .equals(other._questions, _questions));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_questions));
 
   @override
   String toString() {
-    return 'BirdCubitEvent.saved()';
+    return 'BirdCubitEvent.saved(questions: $questions)';
+  }
+}
+
+/// @nodoc
+abstract mixin class $BirdCubitEventSavedCopyWith<$Res>
+    implements $BirdCubitEventCopyWith<$Res> {
+  factory $BirdCubitEventSavedCopyWith(
+          BirdCubitEventSaved value, $Res Function(BirdCubitEventSaved) _then) =
+      _$BirdCubitEventSavedCopyWithImpl;
+  @useResult
+  $Res call({List<PriceBookingQuestion> questions});
+}
+
+/// @nodoc
+class _$BirdCubitEventSavedCopyWithImpl<$Res>
+    implements $BirdCubitEventSavedCopyWith<$Res> {
+  _$BirdCubitEventSavedCopyWithImpl(this._self, this._then);
+
+  final BirdCubitEventSaved _self;
+  final $Res Function(BirdCubitEventSaved) _then;
+
+  /// Create a copy of BirdCubitEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  $Res call({
+    Object? questions = null,
+  }) {
+    return _then(BirdCubitEventSaved(
+      questions: null == questions
+          ? _self._questions
+          : questions // ignore: cast_nullable_to_non_nullable
+              as List<PriceBookingQuestion>,
+    ));
   }
 }
 

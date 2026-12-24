@@ -133,6 +133,23 @@
             "date_asc": "Data (vecchio → nuovo)",
             "amount_desc": "Importo (alto → basso)",
             "amount_asc": "Importo (basso → alto)"
+        },
+        "price_booking": {
+            "book_expense": "Registrare l'acquisto come uscita?",
+            "book_income": "Registrare la vendita come entrata?",
+            "already_booked": "Già registrato per questo uccello:",
+            "stop_asking": "Non chiedere più",
+            "stop_asking_hint": "Riattivabile in Account.",
+            "skip": "Non registrare",
+            "book": "Registra",
+            "adjust_title": "Adeguare la registrazione?",
+            "adjust_body": "“{{title}}” è registrato a {{old}}. Il nuovo prezzo è {{new}}.",
+            "adjust_keep": "Lascia così",
+            "adjust": "Adegua",
+            "delete_title": "Eliminare la registrazione?",
+            "delete_body": "La vendita è stata annullata. “{{title}}” di {{amount}} è ancora nelle finanze.",
+            "delete_keep": "Mantieni",
+            "delete": "Elimina"
         }
     },
     "account": {
@@ -368,6 +385,10 @@
             "confirm_title": "Reimpostare i dati locali?",
             "confirm_body": "Tutti i dati, le foto e le impostazioni di questo browser verranno eliminati e verrai disconnesso. Ciò che è sincronizzato con il tuo account resta sul server e torna dopo l'accesso. Le modifiche non sincronizzate andranno perse: scarica prima un backup.",
             "confirm_action": "Reimposta"
+        },
+        "price_booking": {
+            "title": "Registra i prezzi",
+            "subtitle": "Chiedi dopo aver salvato un prezzo di acquisto o vendita"
         }
     },
     "backup": {
