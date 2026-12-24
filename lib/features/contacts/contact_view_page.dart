@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:awesome_extensions/awesome_extensions.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
 import 'package:birdbreeder/features/bird_passport/presentation/hand_over_bird.dart';
+import 'package:birdbreeder/features/contacts/widgets/contact_avatar.dart';
 import 'package:birdbreeder/features/menu/presentation/master_detail/master_pane.dart';
 import 'package:birdbreeder/features/ressourcen_center/widgets/resource_bird_row.dart';
 import 'package:birdbreeder/features/transfer/contact_account_widgets.dart';
@@ -11,6 +14,7 @@ import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/adaptive_columns.dart';
+import 'package:birdbreeder/shared/widgets/image_lightbox.dart';
 import 'package:birdbreeder/theme/app_colors.dart';
 import 'package:birdbreeder/theme/app_surfaces.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -108,12 +112,6 @@ Future<void> _launch(Uri uri) async {
   }
 }
 
-String _initialsOf(String value) {
-  final parts = value.trim().split(RegExp(r'\s+'));
-  final chars = parts.take(2).map((e) => e.isNotEmpty ? e[0] : '').join();
-  return chars.toUpperCase();
-}
-
 class _Hero extends StatelessWidget {
   const _Hero({required this.contact});
 
@@ -137,23 +135,7 @@ class _Hero extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 64,
-            height: 64,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: cs.primaryContainer,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Text(
-              _initialsOf(contact.fullName),
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-                color: cs.onPrimaryContainer,
-              ),
-            ),
-          ),
+          _HeroPhoto(contact: contact),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -187,6 +169,31 @@ class _Hero extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The photo opens in full size; the initials are only decoration.
+class _HeroPhoto extends StatelessWidget {
+  const _HeroPhoto({required this.contact});
+
+  final Contact contact;
+
+  @override
+  Widget build(BuildContext context) {
+    final avatar = ContactAvatar(contact: contact, size: 64);
+    final hash = contact.photoHash;
+    if (hash == null) return ExcludeSemantics(child: avatar);
+    return Semantics(
+      button: true,
+      label: context.tr.contacts.photo.view,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(17),
+        onTap: () => unawaited(
+          ImageLightbox.show(context, hashes: [hash], initialIndex: 0),
+        ),
+        child: avatar,
       ),
     );
   }

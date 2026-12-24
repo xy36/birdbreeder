@@ -658,6 +658,9 @@ class _TranslationsContactsNl extends TranslationsContactsDe {
       _TranslationsContactsAccountNl._(_root);
   @override
   String get add_new => 'Nieuw contact';
+  @override
+  late final _TranslationsContactsPhotoNl photo =
+      _TranslationsContactsPhotoNl._(_root);
 }
 
 // Path: breeding_planner
@@ -3578,6 +3581,27 @@ class _TranslationsContactsAccountNl extends TranslationsContactsAccountDe {
   String get copy => 'Code kopiëren';
   @override
   String get copied => 'Code gekopieerd';
+}
+
+// Path: contacts.photo
+class _TranslationsContactsPhotoNl extends TranslationsContactsPhotoDe {
+  _TranslationsContactsPhotoNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get add => 'Foto toevoegen';
+  @override
+  String get change => 'Foto wijzigen';
+  @override
+  String get remove => 'Foto verwijderen';
+  @override
+  String get view => 'Foto groot bekijken';
+  @override
+  String get failed => 'De foto kon niet worden toegevoegd';
 }
 
 // Path: breeding_pairs.status

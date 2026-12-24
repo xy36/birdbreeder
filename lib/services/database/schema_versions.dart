@@ -4407,6 +4407,457 @@ class Shape30 extends i0.VersionedTable {
       columnsByName['id']! as i1.GeneratedColumn<String>;
 }
 
+final class Schema11 extends i0.VersionedSchema {
+  Schema11({required super.database}) : super(version: 11);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    birds,
+    breedingPairs,
+    broods,
+    eggs,
+    birdImages,
+    contacts,
+    finances,
+    financeCategories,
+    species,
+    cages,
+    birdColors,
+    pdfHeaderProfiles,
+    healthRecords,
+    workspaces,
+  ];
+  late final Shape18 birds = Shape18(
+      source: i0.VersionedTable(
+        entityName: 'birds',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_1,
+          _column_2,
+          _column_3,
+          _column_4,
+          _column_5,
+          _column_6,
+          _column_7,
+          _column_8,
+          _column_9,
+          _column_10,
+          _column_11,
+          _column_12,
+          _column_13,
+          _column_98,
+          _column_14,
+          _column_15,
+          _column_16,
+          _column_17,
+          _column_18,
+          _column_19,
+          _column_20,
+          _column_21,
+          _column_22,
+          _column_23,
+          _column_24,
+          _column_25,
+          _column_26,
+          _column_103,
+          _column_104,
+          _column_105,
+          _column_106,
+          _column_27,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape19 breedingPairs = Shape19(
+      source: i0.VersionedTable(
+        entityName: 'breeding_pairs',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_30,
+          _column_31,
+          _column_32,
+          _column_7,
+          _column_33,
+          _column_34,
+          _column_21,
+          _column_27,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape20 broods = Shape20(
+      source: i0.VersionedTable(
+        entityName: 'broods',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_35,
+          _column_7,
+          _column_33,
+          _column_34,
+          _column_21,
+          _column_27,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape21 eggs = Shape21(
+      source: i0.VersionedTable(
+        entityName: 'eggs',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_36,
+          _column_37,
+          _column_38,
+          _column_10,
+          _column_39,
+          _column_40,
+          _column_11,
+          _column_13,
+          _column_41,
+          _column_1,
+          _column_3,
+          _column_7,
+          _column_2,
+          _column_42,
+          _column_21,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape22 birdImages = Shape22(
+      source: i0.VersionedTable(
+        entityName: 'bird_images',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_78,
+          _column_79,
+          _column_80,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape31 contacts = Shape31(
+      source: i0.VersionedTable(
+        entityName: 'contacts',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_43,
+          _column_44,
+          _column_45,
+          _column_46,
+          _column_47,
+          _column_48,
+          _column_49,
+          _column_50,
+          _column_51,
+          _column_52,
+          _column_53,
+          _column_54,
+          _column_55,
+          _column_27,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+          _column_109,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape24 finances = Shape24(
+      source: i0.VersionedTable(
+        entityName: 'finances',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_56,
+          _column_57,
+          _column_58,
+          _column_21,
+          _column_59,
+          _column_60,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape25 financeCategories = Shape25(
+      source: i0.VersionedTable(
+        entityName: 'finance_categories',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_61,
+          _column_62,
+          _column_63,
+          _column_21,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape26 species = Shape26(
+      source: i0.VersionedTable(
+        entityName: 'species',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_64,
+          _column_65,
+          _column_66,
+          _column_67,
+          _column_68,
+          _column_96,
+          _column_97,
+          _column_21,
+          _column_27,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape27 cages = Shape27(
+      source: i0.VersionedTable(
+        entityName: 'cages',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_64,
+          _column_69,
+          _column_70,
+          _column_71,
+          _column_72,
+          _column_73,
+          _column_74,
+          _column_75,
+          _column_21,
+          _column_27,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape28 birdColors = Shape28(
+      source: i0.VersionedTable(
+        entityName: 'bird_colors',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_64,
+          _column_76,
+          _column_77,
+          _column_21,
+          _column_27,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape12 pdfHeaderProfiles = Shape12(
+      source: i0.VersionedTable(
+        entityName: 'pdf_header_profiles',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_61,
+          _column_81,
+          _column_82,
+          _column_83,
+          _column_84,
+          _column_85,
+          _column_86,
+          _column_87,
+          _column_88,
+          _column_89,
+          _column_90,
+          _column_91,
+          _column_92,
+          _column_93,
+          _column_94,
+          _column_95,
+          _column_28,
+          _column_29,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape29 healthRecords = Shape29(
+      source: i0.VersionedTable(
+        entityName: 'health_records',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+          _column_78,
+          _column_63,
+          _column_99,
+          _column_64,
+          _column_100,
+          _column_101,
+          _column_102,
+          _column_21,
+          _column_28,
+          _column_29,
+          _column_107,
+          _column_108,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+  late final Shape30 workspaces = Shape30(
+      source: i0.VersionedTable(
+        entityName: 'workspaces',
+        withoutRowId: false,
+        isStrict: false,
+        tableConstraints: [
+          'PRIMARY KEY(id)',
+        ],
+        columns: [
+          _column_0,
+        ],
+        attachedDatabase: database,
+      ),
+      alias: null);
+}
+
+class Shape31 extends i0.VersionedTable {
+  Shape31({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get number =>
+      columnsByName['number']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get phone =>
+      columnsByName['phone']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get cellPhoneNumber =>
+      columnsByName['cell_phone_number']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get title =>
+      columnsByName['title']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get firstName =>
+      columnsByName['first_name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get lastName =>
+      columnsByName['last_name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get email =>
+      columnsByName['email']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get address =>
+      columnsByName['address']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get city =>
+      columnsByName['city']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get country =>
+      columnsByName['country']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get postalCode =>
+      columnsByName['postal_code']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get website =>
+      columnsByName['website']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get isAppUser =>
+      columnsByName['is_app_user']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get user =>
+      columnsByName['user']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get created =>
+      columnsByName['created']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updated =>
+      columnsByName['updated']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get workspaceId =>
+      columnsByName['workspace_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get deleted =>
+      columnsByName['deleted']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get photoHash =>
+      columnsByName['photo_hash']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<String> _column_109(String aliasedName) =>
+    i1.GeneratedColumn<String>('photo_hash', aliasedName, true,
+        type: i1.DriftSqlType.string, $customConstraints: 'NULL');
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
   required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
@@ -4417,6 +4868,7 @@ i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema8 schema) from7To8,
   required Future<void> Function(i1.Migrator m, Schema9 schema) from8To9,
   required Future<void> Function(i1.Migrator m, Schema10 schema) from9To10,
+  required Future<void> Function(i1.Migrator m, Schema11 schema) from10To11,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -4465,6 +4917,11 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from9To10(migrator, schema);
         return 10;
+      case 10:
+        final schema = Schema11(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from10To11(migrator, schema);
+        return 11;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -4481,6 +4938,7 @@ i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema8 schema) from7To8,
   required Future<void> Function(i1.Migrator m, Schema9 schema) from8To9,
   required Future<void> Function(i1.Migrator m, Schema10 schema) from9To10,
+  required Future<void> Function(i1.Migrator m, Schema11 schema) from10To11,
 }) =>
     i0.VersionedSchema.stepByStepHelper(
         step: migrationSteps(
@@ -4493,4 +4951,5 @@ i1.OnUpgrade stepByStep({
       from7To8: from7To8,
       from8To9: from8To9,
       from9To10: from9To10,
+      from10To11: from10To11,
     ));

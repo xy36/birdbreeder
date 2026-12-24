@@ -4,6 +4,7 @@ import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/widgets/section_card.dart';
 import 'package:birdbreeder/features/contacts/cubit/contact_cubit.dart';
 import 'package:birdbreeder/features/contacts/cubit/contact_listener.dart';
+import 'package:birdbreeder/features/contacts/widgets/contact_photo_field.dart';
 import 'package:birdbreeder/features/contacts/widgets/contact_property_field.dart';
 import 'package:birdbreeder/features/contacts/widgets/contact_text_property_field.dart';
 import 'package:birdbreeder/features/contacts/widgets/section_grid.dart';
@@ -88,6 +89,18 @@ class ContactDetailsPage extends StatelessWidget {
                       ),
                       child: Column(
                         children: <Widget>[
+                          ContactPhotoField(
+                            contact: state.contact,
+                            // The contact may have changed while the photo
+                            // was being picked.
+                            onChanged: (hash) {
+                              final cubit = context.read<ContactCubit>();
+                              cubit.changeContact(
+                                cubit.state.contact.copyWith(photoHash: hash),
+                              );
+                            },
+                          ),
+
                           // APP USER
                           SectionCard(
                             icon: AppIcons.accountCircleOutlined,

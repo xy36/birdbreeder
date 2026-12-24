@@ -172,6 +172,34 @@ void main() {
     expect(remote.files.keys, isNot(contains('w1/${_hash(_photo('4'))}.jpg')));
   });
 
+  test("a contact's photo syncs beside the bird photos, whatever the limit",
+      () async {
+    final photo = _photo('face');
+    final hash = _hash(photo);
+    Future<void> contact(ImageSync sync, String id, String? deleted) =>
+        sync.database.customStatement(
+          'INSERT INTO contacts (id, photo_hash, workspace_id, deleted) '
+          'VALUES (?, ?, ?, ?)',
+          [id, hash, 'w1', deleted],
+        );
+    final (phone, phoneFiles) = await device({}, limit: 0);
+    phoneFiles.originals[hash] = photo;
+    await contact(phone, 'c1', null);
+    final (tablet, tabletFiles) = await device({}, limit: 0);
+    await contact(tablet, 'c1', null);
+    final (trashed, trashedFiles) = await device({}, limit: 0);
+    trashedFiles.originals[hash] = photo;
+    await contact(trashed, 'c1', '2026-12-24T00:00:00.000Z');
+
+    expect(await ImageSync.notUploaded(phone.database, phoneFiles), 1);
+    expect((await trashed.run()).uploaded, 0);
+    expect((await phone.run()).uploaded, 1);
+    expect(await ImageSync.notUploaded(phone.database, phoneFiles), 0);
+    expect(await phone.localOnly(), isEmpty);
+    expect((await tablet.run()).downloaded, 1);
+    expect(tabletFiles.previews.keys, [hash]);
+  });
+
   test('an original comes down when opened and must match its hash', () async {
     final (phone, _) = await device({
       'a': ['1'],

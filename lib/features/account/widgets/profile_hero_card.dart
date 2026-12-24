@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:birdbreeder/common_imports.dart';
 import 'package:birdbreeder/core/routing/app_router.dart';
+import 'package:birdbreeder/features/contacts/widgets/contact_avatar.dart';
 import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/services/injection.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
@@ -13,15 +14,6 @@ class ProfileHeroCard extends StatelessWidget {
 
   Contact? get _appUser =>
       s1.get<BirdBreederCubit>().state.birdBreederResources.contacts.appUser;
-
-  String _initials(Contact? c) {
-    final first = c?.firstName?.trim();
-    final last = c?.lastName?.trim();
-    final a = (first != null && first.isNotEmpty) ? first[0] : '';
-    final b = (last != null && last.isNotEmpty) ? last[0] : '';
-    final combined = '$a$b'.toUpperCase();
-    return combined.isEmpty ? '–' : combined;
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -36,23 +28,12 @@ class ProfileHeroCard extends StatelessWidget {
       decoration: AppSurfaces.card(context),
       child: Row(
         children: [
-          Container(
-            width: 56,
-            height: 56,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: scheme.primary,
-              shape: BoxShape.circle,
-            ),
-            child: Text(
-              _initials(user),
-              style: TextStyle(
-                color: scheme.onPrimary,
-                fontSize: 19,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.3,
-              ),
-            ),
+          ContactAvatar(
+            contact: user,
+            size: 56,
+            radius: 28,
+            color: scheme.primary,
+            onColor: scheme.onPrimary,
           ),
           const SizedBox(width: 14),
           Expanded(

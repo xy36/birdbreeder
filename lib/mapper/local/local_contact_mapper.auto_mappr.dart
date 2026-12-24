@@ -310,6 +310,7 @@ class $LocalContactMapper implements _i1.AutoMapprInterface {
       isAppUser: model.isAppUser,
       created: model.created,
       updated: model.updated,
+      photoHash: model.photoHash,
     );
   }
 
@@ -335,6 +336,7 @@ class $LocalContactMapper implements _i1.AutoMapprInterface {
       website: model.website,
       title: _i4.LocalContactMapper.mapTitleFromName(model),
       isAppUser: model.isAppUser,
+      photoHash: model.photoHash,
       created: model.created,
       updated: model.updated,
     );

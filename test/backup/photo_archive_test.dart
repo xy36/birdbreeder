@@ -51,6 +51,20 @@ void main() {
     return hash;
   }
 
+  test('contact photos come along under the name of the contact', () async {
+    final hash = await ImageStore.put(jpeg('face'));
+    await db.customInsert(
+      'INSERT INTO contacts (id, first_name, last_name, photo_hash) '
+      "VALUES ('c1', 'Karl', 'Meier', ?), ('c2', NULL, 'Ohne', NULL)",
+      variables: [Variable(hash)],
+    );
+
+    final entries = await PhotoArchive.entries(db);
+
+    expect(entries.single.hash, hash);
+    expect(entries.single.name, startsWith('kontakte/Karl'));
+  });
+
   test('photos get readable names by ring number and position', () async {
     await photo('b1', 'DE 12/24', 'one', 0);
     await photo('b1', 'DE 12/24', 'two', 1);

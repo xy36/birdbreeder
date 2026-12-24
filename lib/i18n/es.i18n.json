@@ -766,7 +766,14 @@
             "copy": "Copiar código",
             "copied": "Código copiado"
         },
-        "add_new": "Nuevo contacto"
+        "add_new": "Nuevo contacto",
+        "photo": {
+            "add": "Añadir foto",
+            "change": "Cambiar foto",
+            "remove": "Quitar foto",
+            "view": "Ver foto a tamaño completo",
+            "failed": "No se pudo añadir la foto"
+        }
     },
     "breeding_planner": {
         "title": "Plan de cría",

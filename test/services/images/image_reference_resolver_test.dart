@@ -58,6 +58,19 @@ void main() {
     await folder.delete(recursive: true);
   });
 
+  test('a contact photo is kept, backed up and gets a preview', () async {
+    final db = open('birdbreeder');
+    await db.customStatement(
+      "INSERT INTO contacts (id, photo_hash) VALUES ('c1', 'face'), "
+      "('c2', NULL)",
+    );
+    await db.close();
+    await run('birdbreeder');
+
+    expect(await ImageReferenceResolver.referencedHashes(), {'own', 'face'});
+    expect(await ImageReferenceResolver.previewedHashes(), {'own', 'face'});
+  });
+
   test('in the own Bestand the clean-up keeps the shared photos', () async {
     await run('birdbreeder');
 

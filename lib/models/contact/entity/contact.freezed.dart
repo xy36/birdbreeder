@@ -28,6 +28,9 @@ mixin _$Contact {
   String? get website;
   ContactTitle? get title;
   bool get isAppUser;
+
+  /// The content hash of the photo in the local ImageStore.
+  String? get photoHash;
   DateTime? get created;
   DateTime? get updated;
 
@@ -62,6 +65,8 @@ mixin _$Contact {
             (identical(other.title, title) || other.title == title) &&
             (identical(other.isAppUser, isAppUser) ||
                 other.isAppUser == isAppUser) &&
+            (identical(other.photoHash, photoHash) ||
+                other.photoHash == photoHash) &&
             (identical(other.created, created) || other.created == created) &&
             (identical(other.updated, updated) || other.updated == updated));
   }
@@ -83,12 +88,13 @@ mixin _$Contact {
       website,
       title,
       isAppUser,
+      photoHash,
       created,
       updated);
 
   @override
   String toString() {
-    return 'Contact(id: $id, number: $number, phone: $phone, cellPhoneNumber: $cellPhoneNumber, firstName: $firstName, lastName: $lastName, email: $email, address: $address, city: $city, postalCode: $postalCode, country: $country, website: $website, title: $title, isAppUser: $isAppUser, created: $created, updated: $updated)';
+    return 'Contact(id: $id, number: $number, phone: $phone, cellPhoneNumber: $cellPhoneNumber, firstName: $firstName, lastName: $lastName, email: $email, address: $address, city: $city, postalCode: $postalCode, country: $country, website: $website, title: $title, isAppUser: $isAppUser, photoHash: $photoHash, created: $created, updated: $updated)';
   }
 }
 
@@ -112,6 +118,7 @@ abstract mixin class $ContactCopyWith<$Res> {
       String? website,
       ContactTitle? title,
       bool isAppUser,
+      String? photoHash,
       DateTime? created,
       DateTime? updated});
 }
@@ -142,6 +149,7 @@ class _$ContactCopyWithImpl<$Res> implements $ContactCopyWith<$Res> {
     Object? website = freezed,
     Object? title = freezed,
     Object? isAppUser = null,
+    Object? photoHash = freezed,
     Object? created = freezed,
     Object? updated = freezed,
   }) {
@@ -202,6 +210,10 @@ class _$ContactCopyWithImpl<$Res> implements $ContactCopyWith<$Res> {
           ? _self.isAppUser
           : isAppUser // ignore: cast_nullable_to_non_nullable
               as bool,
+      photoHash: freezed == photoHash
+          ? _self.photoHash
+          : photoHash // ignore: cast_nullable_to_non_nullable
+              as String?,
       created: freezed == created
           ? _self.created
           : created // ignore: cast_nullable_to_non_nullable
@@ -322,6 +334,7 @@ extension ContactPatterns on Contact {
             String? website,
             ContactTitle? title,
             bool isAppUser,
+            String? photoHash,
             DateTime? created,
             DateTime? updated)?
         $default, {
@@ -345,6 +358,7 @@ extension ContactPatterns on Contact {
             _that.website,
             _that.title,
             _that.isAppUser,
+            _that.photoHash,
             _that.created,
             _that.updated);
       case _:
@@ -382,6 +396,7 @@ extension ContactPatterns on Contact {
             String? website,
             ContactTitle? title,
             bool isAppUser,
+            String? photoHash,
             DateTime? created,
             DateTime? updated)
         $default,
@@ -404,6 +419,7 @@ extension ContactPatterns on Contact {
             _that.website,
             _that.title,
             _that.isAppUser,
+            _that.photoHash,
             _that.created,
             _that.updated);
       case _:
@@ -440,6 +456,7 @@ extension ContactPatterns on Contact {
             String? website,
             ContactTitle? title,
             bool isAppUser,
+            String? photoHash,
             DateTime? created,
             DateTime? updated)?
         $default,
@@ -462,6 +479,7 @@ extension ContactPatterns on Contact {
             _that.website,
             _that.title,
             _that.isAppUser,
+            _that.photoHash,
             _that.created,
             _that.updated);
       case _:
@@ -488,6 +506,7 @@ class _Contact extends Contact {
       required this.website,
       this.title = ContactTitle.none,
       this.isAppUser = false,
+      this.photoHash,
       this.created,
       this.updated})
       : super._();
@@ -522,6 +541,10 @@ class _Contact extends Contact {
   @override
   @JsonKey()
   final bool isAppUser;
+
+  /// The content hash of the photo in the local ImageStore.
+  @override
+  final String? photoHash;
   @override
   final DateTime? created;
   @override
@@ -559,6 +582,8 @@ class _Contact extends Contact {
             (identical(other.title, title) || other.title == title) &&
             (identical(other.isAppUser, isAppUser) ||
                 other.isAppUser == isAppUser) &&
+            (identical(other.photoHash, photoHash) ||
+                other.photoHash == photoHash) &&
             (identical(other.created, created) || other.created == created) &&
             (identical(other.updated, updated) || other.updated == updated));
   }
@@ -580,12 +605,13 @@ class _Contact extends Contact {
       website,
       title,
       isAppUser,
+      photoHash,
       created,
       updated);
 
   @override
   String toString() {
-    return 'Contact(id: $id, number: $number, phone: $phone, cellPhoneNumber: $cellPhoneNumber, firstName: $firstName, lastName: $lastName, email: $email, address: $address, city: $city, postalCode: $postalCode, country: $country, website: $website, title: $title, isAppUser: $isAppUser, created: $created, updated: $updated)';
+    return 'Contact(id: $id, number: $number, phone: $phone, cellPhoneNumber: $cellPhoneNumber, firstName: $firstName, lastName: $lastName, email: $email, address: $address, city: $city, postalCode: $postalCode, country: $country, website: $website, title: $title, isAppUser: $isAppUser, photoHash: $photoHash, created: $created, updated: $updated)';
   }
 }
 
@@ -610,6 +636,7 @@ abstract mixin class _$ContactCopyWith<$Res> implements $ContactCopyWith<$Res> {
       String? website,
       ContactTitle? title,
       bool isAppUser,
+      String? photoHash,
       DateTime? created,
       DateTime? updated});
 }
@@ -640,6 +667,7 @@ class __$ContactCopyWithImpl<$Res> implements _$ContactCopyWith<$Res> {
     Object? website = freezed,
     Object? title = freezed,
     Object? isAppUser = null,
+    Object? photoHash = freezed,
     Object? created = freezed,
     Object? updated = freezed,
   }) {
@@ -700,6 +728,10 @@ class __$ContactCopyWithImpl<$Res> implements _$ContactCopyWith<$Res> {
           ? _self.isAppUser
           : isAppUser // ignore: cast_nullable_to_non_nullable
               as bool,
+      photoHash: freezed == photoHash
+          ? _self.photoHash
+          : photoHash // ignore: cast_nullable_to_non_nullable
+              as String?,
       created: freezed == created
           ? _self.created
           : created // ignore: cast_nullable_to_non_nullable

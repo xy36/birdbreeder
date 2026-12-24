@@ -40,6 +40,9 @@ abstract class Contact with _$Contact, Searchable {
     required String? website,
     @Default(ContactTitle.none) ContactTitle? title,
     @Default(false) bool isAppUser,
+
+    /// The content hash of the photo in the local ImageStore.
+    String? photoHash,
     DateTime? created,
     DateTime? updated,
   }) = _Contact;

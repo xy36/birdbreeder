@@ -99,8 +99,14 @@ Uint8List anonymizeBackup(
 /// placeholders by their new hash.
 Map<String, Uint8List> _replaceImages(Database database) {
   if (!_hasColumn(database, 'bird_images', 'hash')) return {};
+  final contactPhotos = _hasColumn(database, 'contacts', 'photo_hash');
   final old = database
-      .select('SELECT DISTINCT hash FROM bird_images ORDER BY hash')
+      .select(
+        'SELECT hash FROM bird_images '
+        "${contactPhotos ? 'UNION SELECT photo_hash FROM contacts '
+            'WHERE photo_hash IS NOT NULL ' : ''}"
+        'ORDER BY hash',
+      )
       .map((row) => row['hash'] as String)
       .toList();
   final images = <String, Uint8List>{};
@@ -115,6 +121,12 @@ Map<String, Uint8List> _replaceImages(Database database) {
       final newHash = sha256.convert(bytes).toString();
       images[newHash] = bytes;
       update.execute([newHash, hash]);
+      if (contactPhotos) {
+        database.execute(
+          'UPDATE contacts SET photo_hash = ? WHERE photo_hash = ?',
+          [newHash, hash],
+        );
+      }
     }
   } finally {
     update.dispose();

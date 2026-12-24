@@ -212,6 +212,9 @@ class Contacts extends Table {
   TextColumn get workspaceId => text().nullable()();
   DateTimeColumn get deleted => dateTime().nullable()();
 
+  /// The contact's photo in the local ImageStore, like [BirdImages.hash].
+  TextColumn get photoHash => text().nullable()();
+
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -356,7 +359,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Schema this app writes; backups record it so older apps can refuse
   /// a database they could not open.
-  static const int latestSchemaVersion = 10;
+  static const int latestSchemaVersion = 11;
 
   @override
   int get schemaVersion => latestSchemaVersion;
@@ -450,6 +453,9 @@ class AppDatabase extends _$AppDatabase {
               await m.addColumn(table, deleted);
               await _backfill(table.actualTableName, workspaceId);
             }
+          },
+          from10To11: (m, schema) async {
+            await m.addColumn(schema.contacts, schema.contacts.photoHash);
           },
         ),
       );
