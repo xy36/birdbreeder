@@ -1350,7 +1350,11 @@
             "not_for_sale": "No está en venta",
             "listed": "Ofrecido en venta",
             "reserved": "Reservado",
-            "sold": "Vendido"
+            "sold": "Vendido",
+            "not_for_sale_info": "Este pájaro no está a la venta en este momento.",
+            "listed_info": "Este pájaro está a la venta.",
+            "reserved_info": "Este pájaro está reservado.",
+            "sold_info": "Este pájaro se ha vendido."
         },
         "all_label": "Todos",
         "more_label": "Más",
@@ -1468,7 +1472,8 @@
             "none": "Ninguno",
             "no_options": "No se encontró ninguna entrada.",
             "column(name, value)": "Filtrar por {{name}}: {{value}}"
-        }
+        },
+        "device": "Dispositivo"
     },
     "auth": {
         "sign_in": "Iniciar sesión",

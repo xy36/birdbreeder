@@ -17,8 +17,6 @@ abstract final class AppIcons {
   static const IconData breedingPairStatusPaused = _Phosphor.pause;
   static const IconData breedingPairStatusFinished = _Phosphor.stop;
   static const IconData breedingPairStatusActive = _Phosphor.play;
-  static const IconData breedingPairTabOverview = _Phosphor.info;
-  static const IconData breedingPairTabBroods = _Phosphor.egg;
   static const IconData broodStatusInactive = _Phosphor.pauseCircle;
   static const IconData broodStatusActive = _Phosphor.playCircle;
   static const IconData broodStatusCompleted = _Phosphor.checkCircle;

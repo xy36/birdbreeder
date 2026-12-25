@@ -1350,7 +1350,11 @@
             "not_for_sale": "Pas à vendre",
             "listed": "Proposé à la vente",
             "reserved": "Réservé",
-            "sold": "Vendu"
+            "sold": "Vendu",
+            "not_for_sale_info": "Cet oiseau n'est pas à vendre actuellement.",
+            "listed_info": "Cet oiseau est proposé à la vente.",
+            "reserved_info": "Cet oiseau est réservé.",
+            "sold_info": "Cet oiseau a été vendu."
         },
         "all_label": "Tout",
         "more_label": "Plus",
@@ -1468,7 +1472,8 @@
             "none": "Aucun",
             "no_options": "Aucune entrée trouvée.",
             "column(name, value)": "Filtrer par {{name}} : {{value}}"
-        }
+        },
+        "device": "Appareil"
     },
     "auth": {
         "sign_in": "Se connecter",

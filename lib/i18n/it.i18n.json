@@ -1350,7 +1350,11 @@
             "not_for_sale": "Non in vendita",
             "listed": "Offerto in vendita",
             "reserved": "Prenotato",
-            "sold": "Venduto"
+            "sold": "Venduto",
+            "not_for_sale_info": "Questo uccello al momento non è in vendita.",
+            "listed_info": "Questo uccello è in vendita.",
+            "reserved_info": "Questo uccello è prenotato.",
+            "sold_info": "Questo uccello è stato venduto."
         },
         "all_label": "Tutti",
         "more_label": "Altro",
@@ -1468,7 +1472,8 @@
             "none": "Nessuno",
             "no_options": "Nessuna voce trovata.",
             "column(name, value)": "Filtra per {{name}}: {{value}}"
-        }
+        },
+        "device": "Dispositivo"
     },
     "auth": {
         "sign_in": "Accedi",

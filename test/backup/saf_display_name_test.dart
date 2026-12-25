@@ -1,7 +1,10 @@
+import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/services/backup/cloud/saf_backup_target.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  setUpAll(() => LocaleSettings.setLocale(AppLocale.de));
+
   group('SafBackupTarget.displayName', () {
     test('shows the device path of a picked local folder once', () {
       expect(

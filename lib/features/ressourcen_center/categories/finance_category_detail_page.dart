@@ -241,7 +241,7 @@ class _SparkCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: 4),
                 child: Text(
-                  'letzte 6 Monate',
+                  context.tr.finances.categories.detail.last_six_months_label,
                   style: TextStyle(
                     fontSize: 11,
                     color: cs.onSurfaceVariant,

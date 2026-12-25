@@ -1514,6 +1514,9 @@ class TranslationsCommonDe {
       TranslationsCommonPickerDe.internal(_root);
   late final TranslationsCommonFilterDe filter =
       TranslationsCommonFilterDe.internal(_root);
+
+  /// de: 'Gerät'
+  String get device => 'Gerät';
 }
 
 // Path: auth
@@ -4909,6 +4912,19 @@ class TranslationsCommonSaleStatusDe {
 
   /// de: 'Verkauft'
   String get sold => 'Verkauft';
+
+  /// de: 'Dieser Vogel steht aktuell nicht zum Verkauf.'
+  String get not_for_sale_info =>
+      'Dieser Vogel steht aktuell nicht zum Verkauf.';
+
+  /// de: 'Dieser Vogel ist zum Verkauf angeboten.'
+  String get listed_info => 'Dieser Vogel ist zum Verkauf angeboten.';
+
+  /// de: 'Dieser Vogel ist reserviert.'
+  String get reserved_info => 'Dieser Vogel ist reserviert.';
+
+  /// de: 'Dieser Vogel wurde verkauft.'
+  String get sold_info => 'Dieser Vogel wurde verkauft.';
 }
 
 // Path: common.sex
