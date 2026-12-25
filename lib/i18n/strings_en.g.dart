@@ -296,6 +296,9 @@ class _TranslationsAccountEn extends TranslationsAccountDe {
   @override
   late final _TranslationsAccountPriceBookingEn price_booking =
       _TranslationsAccountPriceBookingEn._(_root);
+  @override
+  late final _TranslationsAccountInstallEn install =
+      _TranslationsAccountInstallEn._(_root);
 }
 
 // Path: backup
@@ -2930,6 +2933,54 @@ class _TranslationsAccountPriceBookingEn
   String get title => 'Book prices';
   @override
   String get subtitle => 'Ask after saving a purchase or sale price';
+}
+
+// Path: account.install
+class _TranslationsAccountInstallEn extends TranslationsAccountInstallDe {
+  _TranslationsAccountInstallEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'Install app';
+  @override
+  String get subtitle =>
+      'Open Birdbreeder from its own icon, without the address bar';
+  @override
+  List<String> get steps_ios => [
+        'Tap “Share”. If you don\'t see the icon, open the “…” menu first.',
+        'Choose “Add to Home Screen”.',
+        'Confirm with “Add”.',
+      ];
+  @override
+  List<String> get steps_mac => [
+        'Open the “File” menu in Safari.',
+        'Choose “Add to Dock”.',
+        'Confirm with “Add”.',
+      ];
+  @override
+  List<String> get steps_android => [
+        'Open the browser\'s menu.',
+        'Choose “Install app” or “Add to Home screen”.',
+        'Confirm the installation.',
+      ];
+  @override
+  List<String> get steps_desktop => [
+        'Click the install icon on the right of the address bar.',
+        'If it is missing, look for “install” in the browser\'s menu.',
+      ];
+  @override
+  String get other_browser =>
+      'This browser cannot install Birdbreeder. Open the page in Chrome or Edge and try again there.';
+  @override
+  String get note_sign_in =>
+      'The installed app starts without your data. Sign in there once and it arrives from your account.';
+  @override
+  String get note_installed =>
+      'Already installed? You will find Birdbreeder among your apps.';
 }
 
 // Path: backup.external

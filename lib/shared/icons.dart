@@ -145,6 +145,7 @@ abstract final class AppIcons {
   static const IconData deleteOutline = _Phosphor.trash;
   static const IconData description = _Phosphor.fileText;
   static const IconData download = _Phosphor.downloadSimple;
+  static const IconData installApp = _Phosphor.downloadSimple;
   static const IconData browserTabs = _Phosphor.browsers;
   static const IconData resetData = _Phosphor.arrowCounterClockwise;
   static const IconData errorIcon = _Phosphor.warningCircle;

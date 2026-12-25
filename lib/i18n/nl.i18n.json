@@ -387,6 +387,32 @@
         "price_booking": {
             "title": "Prijzen boeken",
             "subtitle": "Vragen na het opslaan van een aankoop- of verkoopprijs"
+        },
+        "install": {
+            "title": "App installeren",
+            "subtitle": "Open Birdbreeder via een eigen pictogram, zonder adresbalk",
+            "steps_ios": [
+                "Tik op ‘Deel’. Zie je het symbool niet, open dan eerst het menu ‘…’.",
+                "Kies ‘Zet op beginscherm’.",
+                "Bevestig met ‘Voeg toe’."
+            ],
+            "steps_mac": [
+                "Open in Safari het menu ‘Archief’.",
+                "Kies ‘Voeg toe aan Dock’.",
+                "Bevestig met ‘Voeg toe’."
+            ],
+            "steps_android": [
+                "Open het menu van de browser.",
+                "Kies ‘App installeren’ of ‘Toevoegen aan startscherm’.",
+                "Bevestig de installatie."
+            ],
+            "steps_desktop": [
+                "Klik rechts in de adresbalk op het installatiepictogram.",
+                "Ontbreekt het, zoek dan in het browsermenu naar ‘installeren’."
+            ],
+            "other_browser": "Deze browser kan Birdbreeder niet installeren. Open de pagina in Chrome of Edge en probeer het daar opnieuw.",
+            "note_sign_in": "De geïnstalleerde app start zonder je gegevens. Log er één keer in, dan komen ze uit je account.",
+            "note_installed": "Al geïnstalleerd? Je vindt Birdbreeder bij je apps."
         }
     },
     "backup": {

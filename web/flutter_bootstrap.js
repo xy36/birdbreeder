@@ -34,3 +34,11 @@ if ('serviceWorker' in navigator) {
     }
   })();
 }
+
+// Chrome and Edge offer the installation once, often before the app runs.
+// Kept here, the entry on the account page can open it later.
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  window.birdbreederInstallPrompt = event;
+  window.dispatchEvent(new Event('birdbreeder-install-prompt'));
+});
