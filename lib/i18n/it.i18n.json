@@ -387,6 +387,32 @@
         "price_booking": {
             "title": "Registra i prezzi",
             "subtitle": "Chiedi dopo aver salvato un prezzo di acquisto o vendita"
+        },
+        "install": {
+            "title": "Installa l'app",
+            "subtitle": "Apri Birdbreeder dalla sua icona, senza barra degli indirizzi",
+            "steps_ios": [
+                "Tocca «Condividi». Se non vedi l'icona, apri prima il menu «…».",
+                "Scegli «Aggiungi alla schermata Home».",
+                "Conferma con «Aggiungi»."
+            ],
+            "steps_mac": [
+                "Apri il menu «File» in Safari.",
+                "Scegli «Aggiungi al Dock».",
+                "Conferma con «Aggiungi»."
+            ],
+            "steps_android": [
+                "Apri il menu del browser.",
+                "Scegli «Installa app» o «Aggiungi a schermata Home».",
+                "Conferma l'installazione."
+            ],
+            "steps_desktop": [
+                "Fai clic sull'icona di installazione a destra nella barra degli indirizzi.",
+                "Se manca, cerca «installa» nel menu del browser."
+            ],
+            "other_browser": "Questo browser non può installare Birdbreeder. Apri la pagina in Chrome o Edge e riprova lì.",
+            "note_sign_in": "L'app installata parte senza i tuoi dati. Accedi una volta e arriveranno dal tuo account.",
+            "note_installed": "Già installata? Trovi Birdbreeder tra le tue app."
         }
     },
     "backup": {

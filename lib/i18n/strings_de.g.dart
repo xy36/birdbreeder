@@ -247,6 +247,8 @@ class TranslationsAccountDe {
       TranslationsAccountBrowserDataDe.internal(_root);
   late final TranslationsAccountPriceBookingDe price_booking =
       TranslationsAccountPriceBookingDe.internal(_root);
+  late final TranslationsAccountInstallDe install =
+      TranslationsAccountInstallDe.internal(_root);
 }
 
 // Path: backup
@@ -3327,6 +3329,54 @@ class TranslationsAccountPriceBookingDe {
   /// de: 'Nach dem Speichern eines Kauf- oder Verkaufspreises fragen'
   String get subtitle =>
       'Nach dem Speichern eines Kauf- oder Verkaufspreises fragen';
+}
+
+// Path: account.install
+class TranslationsAccountInstallDe {
+  TranslationsAccountInstallDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'App installieren'
+  String get title => 'App installieren';
+
+  /// de: 'Birdbreeder mit eigenem Symbol starten, ohne Adressleiste'
+  String get subtitle =>
+      'Birdbreeder mit eigenem Symbol starten, ohne Adressleiste';
+
+  List<String> get steps_ios => [
+        'Tippe auf „Teilen“. Siehst du das Symbol nicht, öffne zuerst das Menü „…“.',
+        'Wähle „Zum Home-Bildschirm“.',
+        'Bestätige mit „Hinzufügen“.',
+      ];
+  List<String> get steps_mac => [
+        'Öffne in Safari das Menü „Ablage“.',
+        'Wähle „Zum Dock hinzufügen“.',
+        'Bestätige mit „Hinzufügen“.',
+      ];
+  List<String> get steps_android => [
+        'Öffne das Menü des Browsers.',
+        'Wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.',
+        'Bestätige die Installation.',
+      ];
+  List<String> get steps_desktop => [
+        'Klicke in der Adressleiste rechts auf das Symbol zum Installieren.',
+        'Fehlt es, suche im Menü des Browsers nach „installieren“.',
+      ];
+
+  /// de: 'Dieser Browser kann Birdbreeder nicht installieren. Öffne die Seite in Chrome oder Edge und versuche es dort noch einmal.'
+  String get other_browser =>
+      'Dieser Browser kann Birdbreeder nicht installieren. Öffne die Seite in Chrome oder Edge und versuche es dort noch einmal.';
+
+  /// de: 'Die installierte App startet ohne deine Daten. Melde dich darin einmal an, dann kommen sie aus deinem Konto.'
+  String get note_sign_in =>
+      'Die installierte App startet ohne deine Daten. Melde dich darin einmal an, dann kommen sie aus deinem Konto.';
+
+  /// de: 'Schon installiert? Dann findest du Birdbreeder bei deinen Apps.'
+  String get note_installed =>
+      'Schon installiert? Dann findest du Birdbreeder bei deinen Apps.';
 }
 
 // Path: backup.external

@@ -296,6 +296,9 @@ class _TranslationsAccountNl extends TranslationsAccountDe {
   @override
   late final _TranslationsAccountPriceBookingNl price_booking =
       _TranslationsAccountPriceBookingNl._(_root);
+  @override
+  late final _TranslationsAccountInstallNl install =
+      _TranslationsAccountInstallNl._(_root);
 }
 
 // Path: backup
@@ -2937,6 +2940,54 @@ class _TranslationsAccountPriceBookingNl
   @override
   String get subtitle =>
       'Vragen na het opslaan van een aankoop- of verkoopprijs';
+}
+
+// Path: account.install
+class _TranslationsAccountInstallNl extends TranslationsAccountInstallDe {
+  _TranslationsAccountInstallNl._(TranslationsNl root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsNl _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get title => 'App installeren';
+  @override
+  String get subtitle =>
+      'Open Birdbreeder via een eigen pictogram, zonder adresbalk';
+  @override
+  List<String> get steps_ios => [
+        'Tik op ‘Deel’. Zie je het symbool niet, open dan eerst het menu ‘…’.',
+        'Kies ‘Zet op beginscherm’.',
+        'Bevestig met ‘Voeg toe’.',
+      ];
+  @override
+  List<String> get steps_mac => [
+        'Open in Safari het menu ‘Archief’.',
+        'Kies ‘Voeg toe aan Dock’.',
+        'Bevestig met ‘Voeg toe’.',
+      ];
+  @override
+  List<String> get steps_android => [
+        'Open het menu van de browser.',
+        'Kies ‘App installeren’ of ‘Toevoegen aan startscherm’.',
+        'Bevestig de installatie.',
+      ];
+  @override
+  List<String> get steps_desktop => [
+        'Klik rechts in de adresbalk op het installatiepictogram.',
+        'Ontbreekt het, zoek dan in het browsermenu naar ‘installeren’.',
+      ];
+  @override
+  String get other_browser =>
+      'Deze browser kan Birdbreeder niet installeren. Open de pagina in Chrome of Edge en probeer het daar opnieuw.';
+  @override
+  String get note_sign_in =>
+      'De geïnstalleerde app start zonder je gegevens. Log er één keer in, dan komen ze uit je account.';
+  @override
+  String get note_installed =>
+      'Al geïnstalleerd? Je vindt Birdbreeder bij je apps.';
 }
 
 // Path: backup.external

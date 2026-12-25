@@ -387,6 +387,32 @@
         "price_booking": {
             "title": "Preise buchen",
             "subtitle": "Nach dem Speichern eines Kauf- oder Verkaufspreises fragen"
+        },
+        "install": {
+            "title": "App installieren",
+            "subtitle": "Birdbreeder mit eigenem Symbol starten, ohne Adressleiste",
+            "steps_ios": [
+                "Tippe auf „Teilen“. Siehst du das Symbol nicht, öffne zuerst das Menü „…“.",
+                "Wähle „Zum Home-Bildschirm“.",
+                "Bestätige mit „Hinzufügen“."
+            ],
+            "steps_mac": [
+                "Öffne in Safari das Menü „Ablage“.",
+                "Wähle „Zum Dock hinzufügen“.",
+                "Bestätige mit „Hinzufügen“."
+            ],
+            "steps_android": [
+                "Öffne das Menü des Browsers.",
+                "Wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.",
+                "Bestätige die Installation."
+            ],
+            "steps_desktop": [
+                "Klicke in der Adressleiste rechts auf das Symbol zum Installieren.",
+                "Fehlt es, suche im Menü des Browsers nach „installieren“."
+            ],
+            "other_browser": "Dieser Browser kann Birdbreeder nicht installieren. Öffne die Seite in Chrome oder Edge und versuche es dort noch einmal.",
+            "note_sign_in": "Die installierte App startet ohne deine Daten. Melde dich darin einmal an, dann kommen sie aus deinem Konto.",
+            "note_installed": "Schon installiert? Dann findest du Birdbreeder bei deinen Apps."
         }
     },
     "backup": {
