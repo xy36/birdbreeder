@@ -29,6 +29,7 @@ Repository, je Phase ein Milestone; die Gates haben das Label `gate`.
 | 0.6 | Rahmen: Rechtstext-Dienst auswählen, Verträge zur Auftragsverarbeitung sichten, Store-Regeln zusammenfassen | Checkliste für G2 |
 
 **Gate G1:** Go/No-Go für den eigenen Sync anhand von K1–K5 (Kapitel 03).
+Entschieden am 25.12.2026: Go (B-108).
 Scheitert er, wird PowerSync als Reserve geprüft.
 
 ## Phase 1: Vorbereitung ohne Server (≈ 20–30 PT) → Release R1

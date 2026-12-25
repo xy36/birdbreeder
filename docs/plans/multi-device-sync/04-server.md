@@ -334,7 +334,7 @@ Eigener Sync (B-15a): `sync_push` und `sync_pull` als RPC-Funktionen in SQL
   cursor` in Blöcken, inklusive Löschmarkierungen.
 - Abgelehnte Änderungen (Limit, Pause) zeigt die App an; sie bleiben lokal und
   werden erst nach Upgrade oder unter dem Limit erneut gesendet.
-- **Reserve:** PowerSync, nur falls Gate G1 scheitert.
+- **Reserve:** entfällt, Gate G1 ist mit dem eigenen Sync bestanden (B-108).
 
 ## Server-Schnittstellen in Dart
 
