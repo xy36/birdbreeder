@@ -34,17 +34,15 @@ enum SaleStatus {
     }
   }
 
+  /// One sentence on what the status means for the bird.
   String getSubtitle(BuildContext context) {
-    switch (this) {
-      case SaleStatus.notForSale:
-        return 'Dieser Vogel steht aktuell nicht zum Verkauf.';
-      case SaleStatus.listed:
-        return 'Dieser Vogel ist zum Verkauf angeboten.';
-      case SaleStatus.reserved:
-        return 'Dieser Vogel ist reserviert.';
-      case SaleStatus.sold:
-        return 'Dieser Vogel wurde verkauft.';
-    }
+    final tr = context.tr.common.sale_status;
+    return switch (this) {
+      SaleStatus.notForSale => tr.not_for_sale_info,
+      SaleStatus.listed => tr.listed_info,
+      SaleStatus.reserved => tr.reserved_info,
+      SaleStatus.sold => tr.sold_info,
+    };
   }
 }
 

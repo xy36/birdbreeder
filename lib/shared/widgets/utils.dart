@@ -332,13 +332,13 @@ Future<String?> promptTextValue(
                 children: [
                   OutlinedButton(
                     onPressed: () => Navigator.pop(ctx),
-                    child: const Text('Abbrechen'),
+                    child: Text(context.tr.common.cancel),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: FilledButton.icon(
                       icon: const Icon(AppIcons.check),
-                      label: const Text('Speichern'),
+                      label: Text(context.tr.common.save),
                       onPressed: trySubmit,
                     ),
                   ),
@@ -445,27 +445,3 @@ Future<int?> _showActionSheet(
         ),
       ),
     );
-
-class EmptyEgg extends StatelessWidget {
-  const EmptyEgg({
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(AppIcons.egg, size: 40),
-            const SizedBox(height: 12),
-            Text('Noch kein Ei gelegt', style: t.titleMedium),
-          ],
-        ),
-      ),
-    );
-  }
-}

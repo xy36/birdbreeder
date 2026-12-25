@@ -1324,7 +1324,11 @@
             "not_for_sale": "Nicht zum Verkauf",
             "listed": "Zum Verkauf angeboten",
             "reserved": "Reserviert",
-            "sold": "Verkauft"
+            "sold": "Verkauft",
+            "not_for_sale_info": "Dieser Vogel steht aktuell nicht zum Verkauf.",
+            "listed_info": "Dieser Vogel ist zum Verkauf angeboten.",
+            "reserved_info": "Dieser Vogel ist reserviert.",
+            "sold_info": "Dieser Vogel wurde verkauft."
         },
         "all_label": "Alle",
         "more_label": "Mehr",
@@ -1442,7 +1446,8 @@
             "none": "Keine",
             "no_options": "Kein Eintrag gefunden.",
             "column(name, value)": "Nach {{name}} filtern: {{value}}"
-        }
+        },
+        "device": "Gerät"
     },
     "auth": {
         "sign_in": "Anmelden",

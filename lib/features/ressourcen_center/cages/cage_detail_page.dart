@@ -108,7 +108,7 @@ class CageDetailPage extends StatelessWidget {
                             Padding(
                               padding: const EdgeInsets.only(bottom: 6),
                               child: Text(
-                                'BELEGUNG',
+                                context.tr.cages.occupancy.toUpperCase(),
                                 style: TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,

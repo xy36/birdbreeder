@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/services/backup/cloud/cloud_backup_target.dart';
 import 'package:birdbreeder/services/backup/cloud/image_index.dart';
 import 'package:flutter/foundation.dart';
@@ -88,7 +89,7 @@ class SafBackupTarget implements CloudBackupTarget {
         final colon = documentId.indexOf(':');
         final volume = colon >= 0 ? documentId.substring(0, colon) : '';
         final path = colon >= 0 ? documentId.substring(colon + 1) : documentId;
-        final volumeLabel = volume == 'primary' ? 'Gerät' : volume;
+        final volumeLabel = volume == 'primary' ? t.common.device : volume;
         return path.isEmpty ? volumeLabel : '$volumeLabel/$path';
       }
     }

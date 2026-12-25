@@ -1324,7 +1324,11 @@
             "not_for_sale": "Not for sale",
             "listed": "Listed for sale",
             "reserved": "Reserved",
-            "sold": "Sold"
+            "sold": "Sold",
+            "not_for_sale_info": "This bird is not for sale at the moment.",
+            "listed_info": "This bird is offered for sale.",
+            "reserved_info": "This bird is reserved.",
+            "sold_info": "This bird has been sold."
         },
         "all_label": "All",
         "more_label": "More",
@@ -1442,7 +1446,8 @@
             "none": "None",
             "no_options": "No entry found.",
             "column(name, value)": "Filter by {{name}}: {{value}}"
-        }
+        },
+        "device": "Device"
     },
     "auth": {
         "sign_in": "Sign in",

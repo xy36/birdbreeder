@@ -1335,6 +1335,8 @@ class _TranslationsCommonFr extends TranslationsCommonDe {
   @override
   late final _TranslationsCommonFilterFr filter =
       _TranslationsCommonFilterFr._(_root);
+  @override
+  String get device => 'Appareil';
 }
 
 // Path: auth
@@ -4330,6 +4332,15 @@ class _TranslationsCommonSaleStatusFr extends TranslationsCommonSaleStatusDe {
   String get reserved => 'Réservé';
   @override
   String get sold => 'Vendu';
+  @override
+  String get not_for_sale_info =>
+      'Cet oiseau n\'est pas à vendre actuellement.';
+  @override
+  String get listed_info => 'Cet oiseau est proposé à la vente.';
+  @override
+  String get reserved_info => 'Cet oiseau est réservé.';
+  @override
+  String get sold_info => 'Cet oiseau a été vendu.';
 }
 
 // Path: common.sex

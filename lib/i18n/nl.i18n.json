@@ -1324,7 +1324,11 @@
             "not_for_sale": "Niet te koop",
             "listed": "Te koop aangeboden",
             "reserved": "Gereserveerd",
-            "sold": "Verkocht"
+            "sold": "Verkocht",
+            "not_for_sale_info": "Deze vogel is momenteel niet te koop.",
+            "listed_info": "Deze vogel wordt te koop aangeboden.",
+            "reserved_info": "Deze vogel is gereserveerd.",
+            "sold_info": "Deze vogel is verkocht."
         },
         "all_label": "Alle",
         "more_label": "Meer",
@@ -1442,7 +1446,8 @@
             "none": "Geen",
             "no_options": "Geen item gevonden.",
             "column(name, value)": "Filteren op {{name}}: {{value}}"
-        }
+        },
+        "device": "Apparaat"
     },
     "auth": {
         "sign_in": "Inloggen",

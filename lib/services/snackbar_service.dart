@@ -90,18 +90,6 @@ class SnackbarService {
         context: context,
       );
 
-  // Undo convenience
-  Future<void> showUndo(
-    String message, {
-    required VoidCallback onUndo,
-    BuildContext? context,
-  }) =>
-      show(
-        message,
-        action: SnackBarAction(label: 'Undo', onPressed: onUndo),
-        context: context,
-      );
-
   // ───────────────────────── Internals
   Future<void> _drainQueue() async {
     _isShowing = true;
@@ -226,6 +214,4 @@ extension SnackbarX on BuildContext {
   void snackInfo(String msg) => _snack.showInfo(msg, context: this);
   void snackWarning(String msg) => _snack.showWarning(msg, context: this);
   void snackError(String msg) => _snack.showError(msg, context: this);
-  void snackUndo(String msg, VoidCallback onUndo) =>
-      _snack.showUndo(msg, onUndo: onUndo, context: this);
 }
