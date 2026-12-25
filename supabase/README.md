@@ -188,7 +188,11 @@ Changing the key: files already in the bucket stay encrypted for the old key
 and are not uploaded again. If the old private key is lost, empty the
 project's folder in the bucket before the next backup.
 
-Restore, for example the quarterly test into `dev`:
+The quarterly test runs by hand in `.github/workflows/restore-test.yml`: it
+backs `dev` up with a throwaway key, restores that and compares every table
+and file (`tool/backup/restore_test.sh`). Nobody may use `dev` meanwhile.
+
+Restore a real backup:
 
 1. Download a backup from the bucket.
 2. Bring the target to the migration named in the backup's

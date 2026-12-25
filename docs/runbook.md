@@ -132,14 +132,19 @@ on conflict (key) do update set value = excluded.value;
 
 ## Wiederherstellung
 
-- Im Free-Plan gibt es keine Backups durch Supabase. Der eigene nächtliche
-  Export (Paket 3.12) ist noch nicht eingerichtet. Bis dahin hat jedes
-  Gerät mit Sync seinen Bestand vollständig lokal, und Nutzer können ein
-  Backup in der App anlegen.
-- Mit dem Pro-Plan: *Database → Backups* im Dashboard, Wiederherstellung
-  eines Tages.
-- Den Ablauf einmal pro Quartal in `dev` üben (B-57). Das Vorgehen für den
-  eigenen Export kommt mit Paket 3.12 hierher.
+- Jede Nacht sichert *Server backup* die Daten von `dev` verschlüsselt in
+  den Hetzner-Speicher, 30 Stände bleiben. Für `prod` startet man ihn von
+  Hand. Im Free-Plan gibt es keine Backups durch Supabase; mit dem Pro-Plan
+  kommen die unter *Database → Backups* dazu.
+- **Im Ernstfall:** Die Schritte stehen in
+  [supabase/README.md](../supabase/README.md) unter „Backups“. Sie laufen
+  auf dem eigenen Rechner, weil nur dort der private Schlüssel liegt.
+- **Üben, einmal pro Quartal (B-57):** *Actions → Restore test → Run
+  workflow*. Der Lauf sichert `dev`, spielt das Backup zurück und
+  vergleicht alle Tabellen und Dateien. Solange er läuft, `dev` nicht
+  benutzen: Änderungen dazwischen gehen verloren. Er nutzt einen
+  Wegwerf-Schlüssel; dass der echte passt, prüft man, indem man ein Backup
+  auf dem eigenen Rechner entschlüsselt.
 
 ## Schlüssel austauschen
 
