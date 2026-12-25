@@ -189,11 +189,11 @@ auf Kontakte; „eigener Vogel“ heißt: Besitzer ist dieser Kontakt.
 | B-104a | Mailtexte | Eine Vorlage je Mail enthält alle sechs Sprachen und wählt nach der Sprache, die die App bei der Registrierung mitgibt; sonst Deutsch. | vorgeschlagen | 22.12.2026 |
 | B-105 | Login und Checkout im Web | Anmelden mit Google/Apple und Bezahlen laufen per Weiterleitung auf eine eigene Seite und zurück, nicht als Popup oder eingebettet. So behält die Web-App ihre strengen Sicherheits-Header und den schnellen Speicher. Für Paddle bietet sich die fertige Bezahlseite von RevenueCat (Web Purchase Link) an. | beschlossen | 23.12.2026 |
 | B-106 | Google-Login auf Android | Die App öffnet die Google-Anmeldung im Browser und kommt danach von selbst zurück, statt das native Google-Fenster einzubauen. So reicht ein Google-Zugang für Web und Android, ohne Paket und ohne Signatur-Schlüssel bei Google. Auf dem iPhone kommt Google erst zusammen mit „Mit Apple anmelden“, weil Apple das verlangt. | vorgeschlagen | 23.12.2026 |
+| B-108 | Gate G1: eigener Sync | Der eigene Sync (B-15a) bleibt endgültig, PowerSync wird nicht geprüft. K1–K3 sind erfüllt, K4 und K5 bis auf drei Punkte: Akkuverbrauch auf einem echten Handy, echter Login mit Google/Apple, echter Testkauf. Akku und Login werden bis zum Ende der Beta geprüft, der Testkauf vor dem Verkaufsstart (G2). | beschlossen | 25.12.2026 |
 
 ## Offene Punkte mit Frist
 
 | Punkt | Frist |
 |---|---|
-| G1: Go/No-Go eigener Sync (B-15a) | Ende Phase 0 |
 | Gewerbeanmeldung, steuerliche Einordnung (Kleinunternehmer?) | vor Phase 4 (Gate G2) |
 | Rechtstexte (Impressum, Datenschutz, AGB) | vor Phase 3 (erste Server-Daten) |

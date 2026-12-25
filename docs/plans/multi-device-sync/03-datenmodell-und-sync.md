@@ -230,6 +230,8 @@ Phase 0 baut den eigenen Sync als Prototyp für `birds` und `bird_images`.
 K1 oder K3 durch und ist nicht absehbar lösbar, wird PowerSync als Reserve
 geprüft (dann neuer Eintrag im Beschlussprotokoll).
 
+**Entscheidung vom 25.12.2026 (B-108):** Go, der eigene Sync bleibt.
+
 ### Messergebnisse Phase 0 (Stand 13.12.2026)
 
 Gemessen mit `lib/services/sync/` gegen die lokale Supabase
