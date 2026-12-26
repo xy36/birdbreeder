@@ -39,6 +39,7 @@ einem Gerät läuft. Zusätzlich kann man ein Konto anlegen und so:
 | [10 Web-Betrieb](10-web-betrieb.md) | Umgebungen, Releases, Updates, Tabs, Rollback, Sicherheit, DNS |
 | [11 Kostenmodell](11-kostenmodell.md) | Supabase-Verbrauch und Kosten für 1.000 und 10.000 Konten |
 | [12 Angaben für die Rechtstexte](12-datenschutz-angaben.md) | Welche Daten, Dienste und Fristen in Datenschutzerklärung und AGB gehören |
+| [13 Datenschutz-Angaben in den Stores](13-store-datenschutz.md) | Was in App Store Connect und Play Console einzutragen ist |
 | [Beschlussprotokoll](beschluesse.md) | Alle Entscheidungen mit Status |
 | [To-dos für dich](todo.md) | Aufgaben, die nur der Inhaber erledigen kann (Einstellungen, Recht, DNS) |
 

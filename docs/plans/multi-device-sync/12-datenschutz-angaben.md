@@ -100,5 +100,5 @@ geladen.
 - [x] Automatisches Google-Backup von Android ist abgeschaltet (B-109).
 - [x] Impressum und Datenschutz in der App verlinkt: Willkommen, Anmeldung,
       Registrierung und Konto.
-- [ ] Angaben in App Store (Privacy Label) und Play Store (Datensicherheit)
-      aus dieser Seite ableiten.
+- [ ] Angaben in App Store und Play Store eintragen, vorbereitet in
+      [Kapitel 13](13-store-datenschutz.md).
