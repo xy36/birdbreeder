@@ -59,7 +59,7 @@ jobs:
         run: flutter build web --wasm --no-web-resources-cdn -t lib/main_development.dart --no-pub
 
       - name: Keep the web build for the smoke test
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-build
           path: build/web
@@ -115,7 +115,7 @@ jobs:
 
       - name: Keep screenshots of failures
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-smoke-${{ matrix.browser }}
           path: tool/web_smoke/test-results
@@ -209,7 +209,7 @@ jobs:
 
       - name: Keep screenshots of failures
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-smoke-account
           path: tool/web_smoke/test-results
