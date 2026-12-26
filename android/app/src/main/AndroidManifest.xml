@@ -1,8 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <uses-permission android:name="android.permission.INTERNET" />
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <!-- No automatic copy in the user's Google account (B-109): the database
+       holds contacts, and the server already keeps the data. -->
   <application
     android:label="birdbreeder"
+    android:allowBackup="false"
     android:name="${applicationName}"
     android:icon="@mipmap/ic_launcher">
     <activity
