@@ -30,6 +30,9 @@ mehrsprachig, mindestens DE/EN.
 
 ## Datenschutz (DSGVO)
 
+Was die App tatsächlich verarbeitet, steht in
+[12 – Angaben für die Rechtstexte](12-datenschutz-angaben.md).
+
 - **Anbieter und Verträge zur Auftragsverarbeitung:**
 
   | Anbieter | Zweck | Region |
@@ -39,7 +42,9 @@ mehrsprachig, mindestens DE/EN.
   | Paddle | Zahlung im Web (eigener Verantwortlicher als Verkäufer) | UK/EU |
   | Sentry | Fehlerberichte | EU-Region |
   | Cloudflare | Hosting Webseite/Web-App | weltweit (DPF/SCC) |
-  | SMTP-Anbieter | Auth-Mails | EU |
+  | Brevo | Auth-Mails | EU |
+  | Hetzner | verschlüsselte Backups | Deutschland |
+  | GitHub | führt das nächtliche Backup aus | USA |
   | Google (Anmeldung, freiwillig) | Anmelden mit Google-Konto | EU/USA (DPF) |
   | Google (FCM, Phase 6) | Push | USA (DPF/SCC) |
 
@@ -57,7 +62,7 @@ mehrsprachig, mindestens DE/EN.
 - **Kontakte des Züchters** (Käufer, Verkäufer) sind Daten Dritter. Der Nutzer
   ist dafür verantwortlich, wir verarbeiten sie im Auftrag. Das gehört in die
   AGB/Datenschutzerklärung.
-- **Fristen:** Server-Bestand, solange das Konto besteht (B-97). Übergabe-Pakete
+- **Fristen:** Server-Bestand, solange das Konto besteht (B-97). Offene Übergabe-Pakete
   7 Tage. Logs und Fehlerberichte 30–90 Tage.
 
 ## Store-Regeln
