@@ -1,7 +1,7 @@
 -- Package 4.7: the scheduled jobs, run with timestamps moved into the past.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(22);
+select plan(26);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'a@test.local');
@@ -99,6 +99,39 @@ insert into public.rate_limits (key, window_start, count) values
   ('old', now() - interval '2 days', 3), ('new', now(), 1);
 select is(public.clear_rate_limits(), 1, 'old rate-limit windows go');
 
+-- Files of accepted transfers ----------------------------------------------
+
+insert into public.transfers (id, code, from_workspace, created_by, bird_id,
+  status, accepted_by, accepted_via, accepted_at, expires_at)
+select id, code, '55555555-5555-5555-5555-555555555555',
+  '00000000-0000-0000-0000-00000000000a', 'live', 'accepted',
+  '00000000-0000-0000-0000-00000000000a', 'app', accepted_at, now()
+from (values
+  ('66666666-6666-6666-6666-666666666666'::uuid, 'OLDTRANSFR',
+   now() - interval '31 days'),
+  ('77777777-7777-7777-7777-777777777777'::uuid, 'NEWTRANSFR',
+   now() - interval '29 days')) as v (id, code, accepted_at);
+insert into storage.objects (bucket_id, name) values
+  ('transfers', '66666666-6666-6666-6666-666666666666/package.bbpass.zip'),
+  ('transfers', '77777777-7777-7777-7777-777777777777/package.bbpass.zip');
+select is(public.queue_accepted_transfer_files(), 1,
+  'files go 30 days after the transfer was accepted');
+select is(
+  (select array_agg(path) from public.storage_cleanup
+   where bucket = 'transfers'),
+  array['66666666-6666-6666-6666-666666666666/package.bbpass.zip'],
+  'only those of the old transfer');
+select is(
+  (select count(*)::int from public.transfers
+   where id = '66666666-6666-6666-6666-666666666666'),
+  1, 'the entry stays for the seller');
+select set_config('request.jwt.claims',
+  '{"sub": "00000000-0000-0000-0000-00000000000a"}', true);
+select is(
+  (select jsonb_agg(t ->> 'code')
+   from jsonb_array_elements(public.list_received_transfers()) t),
+  '["NEWTRANSFR"]', 'the buyer sees what can still be imported');
+
 select is(public.call_storage_cleanup(), false,
   'without vault secrets the cleanup call does nothing');
 
@@ -115,8 +148,9 @@ select is(
   (select count(*)::int from cron.job where jobname in (
     'end-expired-plans', 'queue-deletion-reminders', 'delete-due-workspaces',
     'purge-old-deletions', 'clear-rate-limits', 'call-storage-cleanup',
-    'queue-orphaned-bird-images', 'expire-transfers')),
-  8, 'every job is scheduled');
+    'queue-orphaned-bird-images', 'expire-transfers',
+    'queue-accepted-transfer-files')),
+  9, 'every job is scheduled');
 
 select * from finish();
 rollback;

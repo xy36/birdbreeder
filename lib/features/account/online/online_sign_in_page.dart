@@ -6,6 +6,7 @@ import 'package:birdbreeder/features/account/online/password_reset_page.dart';
 import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/services/account/account_service.dart';
 import 'package:birdbreeder/services/injection.dart';
+import 'package:birdbreeder/shared/widgets/legal_links.dart';
 
 /// Minimum password length the app asks for; the server enforces its own.
 const minimumPasswordLength = 8;
@@ -233,6 +234,7 @@ class _AccountFormState extends State<_AccountForm> {
                     onPressed: busy ? null : _forgotPassword,
                     child: Text(tr.forgot_password),
                   ),
+                const LegalLinks(),
               ],
             ),
           ),

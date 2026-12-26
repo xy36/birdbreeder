@@ -1473,7 +1473,11 @@
             "no_options": "No se encontró ninguna entrada.",
             "column(name, value)": "Filtrar por {{name}}: {{value}}"
         },
-        "device": "Dispositivo"
+        "device": "Dispositivo",
+        "legal": {
+            "imprint": "Aviso legal",
+            "privacy": "Privacidad"
+        }
     },
     "auth": {
         "sign_in": "Iniciar sesión",

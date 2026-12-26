@@ -24,6 +24,7 @@ import 'package:birdbreeder/services/notifications/notification_service.dart';
 import 'package:birdbreeder/services/platform/app_platform.dart';
 import 'package:birdbreeder/shared/icons.dart';
 import 'package:birdbreeder/shared/widgets/floating_header_scroll_view.dart';
+import 'package:birdbreeder/shared/widgets/legal_links.dart';
 
 class AccountScreen extends StatefulWidget {
   const AccountScreen({super.key, this.scrollTo});
@@ -156,6 +157,7 @@ class _AccountScreenState extends State<AccountScreen> {
                     ),
                     const DemoDataCard(),
                   ],
+                  const LegalLinks(),
                 ],
               ),
             ),

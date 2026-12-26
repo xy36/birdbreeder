@@ -1338,6 +1338,9 @@ class _TranslationsCommonEn extends TranslationsCommonDe {
       _TranslationsCommonFilterEn._(_root);
   @override
   String get device => 'Device';
+  @override
+  late final _TranslationsCommonLegalEn legal =
+      _TranslationsCommonLegalEn._(_root);
 }
 
 // Path: auth
@@ -4566,6 +4569,21 @@ class _TranslationsCommonFilterEn extends TranslationsCommonFilterDe {
   @override
   String column({required Object Name, required Object Value}) =>
       'Filter by ${Name}: ${Value}';
+}
+
+// Path: common.legal
+class _TranslationsCommonLegalEn extends TranslationsCommonLegalDe {
+  _TranslationsCommonLegalEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get imprint => 'Legal notice';
+  @override
+  String get privacy => 'Privacy';
 }
 
 // Path: auth.validators

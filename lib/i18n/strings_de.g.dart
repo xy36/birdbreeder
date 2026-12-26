@@ -1517,6 +1517,9 @@ class TranslationsCommonDe {
 
   /// de: 'Gerät'
   String get device => 'Gerät';
+
+  late final TranslationsCommonLegalDe legal =
+      TranslationsCommonLegalDe.internal(_root);
 }
 
 // Path: auth
@@ -5139,6 +5142,21 @@ class TranslationsCommonFilterDe {
   /// de: 'Nach {{name}} filtern: {{value}}'
   String column({required Object Name, required Object Value}) =>
       'Nach ${Name} filtern: ${Value}';
+}
+
+// Path: common.legal
+class TranslationsCommonLegalDe {
+  TranslationsCommonLegalDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Impressum'
+  String get imprint => 'Impressum';
+
+  /// de: 'Datenschutz'
+  String get privacy => 'Datenschutz';
 }
 
 // Path: auth.validators

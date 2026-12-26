@@ -1473,7 +1473,11 @@
             "no_options": "Nessuna voce trovata.",
             "column(name, value)": "Filtra per {{name}}: {{value}}"
         },
-        "device": "Dispositivo"
+        "device": "Dispositivo",
+        "legal": {
+            "imprint": "Note legali",
+            "privacy": "Privacy"
+        }
     },
     "auth": {
         "sign_in": "Accedi",

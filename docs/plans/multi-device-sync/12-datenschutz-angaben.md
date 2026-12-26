@@ -23,7 +23,7 @@ gemeinsam führen. Eine Demo läuft ohne Konto und nur auf dem Gerät.
 | Sitzungen und Anmeldeprotokoll | IP-Adresse, Browser- bzw. Gerätekennung, Zeitpunkt; gespeichert von Supabase Auth | Sitzung bis zur Abmeldung; Protokoll nach den Vorgaben von Supabase |
 | Bestand und Sync | Vögel, Fotos, Zucht, Gesundheit der Vögel, Käfige, Finanzen, Notizen | bis das Konto gelöscht wird; einzeln Gelöschtes 90 Tage |
 | Kontakte des Züchters (Daten Dritter) | Name, Anschrift, Telefon, E-Mail, Webseite, Züchternummer, Foto | wie der Bestand |
-| Übergabe | Paket des Vogels (Stammdaten, Herkunft, Gesundheit, Fotos, Ahnen mit Züchtername; Notizen und Preis nur auf Wunsch) | zurückgezogen oder abgelaufen (7 Tage): wird gelöscht; angenommen: derzeit bis das Konto des Verkäufers gelöscht wird |
+| Übergabe | Paket des Vogels (Stammdaten, Herkunft, Gesundheit, Fotos, Ahnen mit Züchtername; Notizen und Preis nur auf Wunsch) | zurückgezogen oder abgelaufen (7 Tage): wird gelöscht; angenommen: Dateien 30 Tage nach der Annahme |
 | Übergabe, Vorschau | Ringnummer, Art, Foto; wer den Link kennt, sieht sie ohne Konto | öffentlich, solange die Übergabe offen ist |
 | Übergabe, Eintrag | Vogel, Preis, Käufer und Verkäufer; Name und Züchternummer des Käufers, wenn er sie mitschickt | derzeit bis das Konto des Verkäufers gelöscht wird |
 | Schutz vor Missbrauch | IP-Adresse bei Aufrufen der Übergabe-Vorschau, Konto-ID bei Codes und Übergaben | höchstens zwei Tage |
@@ -93,13 +93,13 @@ geladen.
       Hetzner abschließen bzw. bestätigen und ablegen.
 - [ ] GitHub: Prüfen, ob es für das Backup von `prod` einen passenden Vertrag
       gibt. Sonst läuft das Backup auf einem eigenen kleinen Server.
-- [ ] Angenommene Übergaben: Dateien und Einträge nach einer Frist löschen.
-      Heute bleiben beide, bis der Verkäufer sein Konto löscht.
-- [ ] „Name an den Verkäufer senden“ beim Annehmen nicht vorauswählen, falls
-      es auf Einwilligung gestützt wird.
+- [x] Dateien angenommener Übergaben 30 Tage nach der Annahme löschen. Der
+      Eintrag (Vogel, Preis, Beteiligte) bleibt, bis der Verkäufer sein Konto
+      löscht.
+- [x] „Name an den Verkäufer senden“ ist beim Annehmen nicht vorausgewählt.
 - [ ] Automatisches Google-Backup von Android: entscheiden, ob es die lokale
       Datenbank mitsichern darf.
-- [ ] Impressum und Datenschutz in der App verlinken, auch bei der
-      Registrierung.
+- [x] Impressum und Datenschutz in der App verlinkt: Willkommen, Anmeldung,
+      Registrierung und Konto.
 - [ ] Angaben in App Store (Privacy Label) und Play Store (Datensicherheit)
       aus dieser Seite ableiten.
