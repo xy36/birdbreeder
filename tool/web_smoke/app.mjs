@@ -23,6 +23,8 @@ export const texts = JSON.parse(
 export function watch(page) {
   const problems = [];
   page.on('pageerror', (error) => problems.push(`error: ${error.message}`));
+  // A crashed tab otherwise only shows up as an element that never appears.
+  page.on('crash', () => console.log(`Tab crashed: ${page.url()}`));
   page.on('console', (message) => {
     const text = message.text();
     if (/Content.Security.Policy|Refused to/i.test(text)) problems.push(text);

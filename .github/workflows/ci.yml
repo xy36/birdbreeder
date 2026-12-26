@@ -103,7 +103,15 @@ jobs:
           npx playwright install --with-deps ${{ matrix.browser }}
 
       - name: Test
+        env:
+          DEBUG: pw:browser
+          DEBUG_FILE: ${{ runner.temp }}/browser.log
         run: npm test -- --project ${{ matrix.browser }}
+
+      # What the browser itself reported, e.g. why a tab crashed.
+      - name: Show the browser log
+        if: failure()
+        run: tail -n 150 "$RUNNER_TEMP/browser.log" | cut -c1-400
 
       - name: Keep screenshots of failures
         if: failure()
