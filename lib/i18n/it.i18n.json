@@ -1215,6 +1215,8 @@
             },
             "no_notes": "Ancora nessuna nota.",
             "no_offspring": "Ancora nessuna prole.",
+            "offspring_show_all": "Mostra tutti i {{count}}",
+            "offspring_show_less": "Mostra meno",
             "no_bookings": "Nessuna registrazione per questo uccello.",
             "timeline_empty": "Ancora nessun dato per la storia.",
             "events": {

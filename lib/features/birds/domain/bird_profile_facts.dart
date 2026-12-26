@@ -1,3 +1,4 @@
+import 'package:birdbreeder/core/extensions/birds_extension.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird_breeder_resources.dart';
 import 'package:birdbreeder/models/breeding/entity/breeding_pair.dart';
@@ -79,7 +80,8 @@ class BirdProfileFacts {
       knownGrandparents: grandparents.length,
       children: resources.birds
           .where((b) => b.fatherId == bird.id || b.motherId == bird.id)
-          .toList(),
+          .toList()
+        ..sort(_youngestFirst),
       broodCount: broods.length,
       runningBroodDay: running.isEmpty
           ? null
@@ -174,4 +176,14 @@ class BirdProfileFacts {
     final local = date.toLocal();
     return DateTime(local.year, local.month, local.day);
   }
+}
+
+/// Youngest first, undated birds last; siblings by ring number.
+int _youngestFirst(Bird a, Bird b) {
+  final (bornA, bornB) = (a.effectiveBornAt, b.effectiveBornAt);
+  if ((bornA == null) != (bornB == null)) return bornA == null ? 1 : -1;
+  final byAge = bornA == null ? 0 : bornB!.compareTo(bornA);
+  return byAge != 0
+      ? byAge
+      : (a.ringNumber ?? '').compareTo(b.ringNumber ?? '');
 }

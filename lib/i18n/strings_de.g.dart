@@ -4697,6 +4697,13 @@ class TranslationsBirdProfileDe {
   /// de: 'Noch keine Nachkommen.'
   String get no_offspring => 'Noch keine Nachkommen.';
 
+  /// de: 'Alle {{count}} anzeigen'
+  String offspring_show_all({required Object Count}) =>
+      'Alle ${Count} anzeigen';
+
+  /// de: 'Weniger anzeigen'
+  String get offspring_show_less => 'Weniger anzeigen';
+
   /// de: 'Keine Buchungen zu diesem Vogel.'
   String get no_bookings => 'Keine Buchungen zu diesem Vogel.';
 

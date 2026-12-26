@@ -14,6 +14,7 @@ import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/purc
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/purchase_and_sale/sale_status_section.dart';
 import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/status_and_life_cycle/life_stage_section.dart';
 import 'package:birdbreeder/features/birds/presentation/profile/bird_edit_sheet.dart';
+import 'package:birdbreeder/features/birds/presentation/profile/bird_offspring_list.dart';
 import 'package:birdbreeder/features/health/domain/bird_health.dart';
 import 'package:birdbreeder/features/health/widgets/health_record_sheet.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
@@ -310,22 +311,9 @@ class _BreedingCard extends StatelessWidget {
             ),
           )
         else
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                for (final child in facts.children)
-                  ActionChip(
-                    label: BirdTag(
-                      bird: child,
-                      style: theme.textTheme.labelMedium,
-                    ),
-                    onPressed: () => _openBird(context, child),
-                  ),
-              ],
-            ),
+          BirdOffspringList(
+            offspring: facts.children,
+            onOpen: (child) => _openBird(context, child),
           ),
       ],
     );

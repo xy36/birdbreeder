@@ -1215,6 +1215,8 @@
             },
             "no_notes": "Nog geen notities.",
             "no_offspring": "Nog geen nakomelingen.",
+            "offspring_show_all": "Alle {{count}} tonen",
+            "offspring_show_less": "Minder tonen",
             "no_bookings": "Geen boekingen voor deze vogel.",
             "timeline_empty": "Nog geen gegevens voor de levensloop.",
             "events": {
