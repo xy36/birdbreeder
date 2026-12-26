@@ -1,0 +1,46 @@
+---
+/**
+ * How to delete an account, also without the app installed. Google Play asks
+ * for this address; German and English share the page.
+ */
+import Base from '../layouts/Base.astro';
+import { appUrl } from '../lib/site';
+---
+<Base title="Birdbreeder – Konto löschen / Delete account" description="So löschst du dein Birdbreeder-Konto und alle Daten">
+  <h1>Birdbreeder-Konto löschen</h1>
+  <p><a href="#english">English version</a></p>
+  <ol>
+    <li>Öffne die App{appUrl && <> oder <a href={appUrl}>Birdbreeder im Browser</a></>} und melde dich an. Im Browser geht das auch, wenn du die App schon entfernt hast.</li>
+    <li>Gehe zu „Konto“ (am Handy unter „Mehr“) und wähle „Konto löschen“.</li>
+    <li>Bestätige mit „Endgültig löschen“.</li>
+  </ol>
+  <p>Exportiere deine Daten vorher, wenn du sie behalten willst. Kommst du nicht mehr in dein Konto, setze das Passwort über „Passwort vergessen“ zurück oder schreib an die Adresse im <a href="/impressum/">Impressum</a>.</p>
+  <h2>Was gelöscht wird</h2>
+  <p>Sofort gelöscht werden dein Konto mit der E-Mail-Adresse und dein ganzer Bestand auf dem Server: Vögel, Fotos, Zucht, Kontakte, Finanzen und offene Übergaben.</p>
+  <h2>Was noch bleibt</h2>
+  <ul>
+    <li>Verschlüsselte Sicherungen des Servers, etwa 30 Tage lang.</li>
+    <li>Vögel, die du an andere übergeben hast, und dein Name und deine Züchternummer, wenn du sie einem Verkäufer oder Käufer mitgeschickt hast. Sie gehören zu deren Bestand.</li>
+  </ul>
+  <h2>Nur einzelne Daten löschen</h2>
+  <p>Vögel, Kontakte und andere Einträge löschst du direkt in der App, dein Konto bleibt dabei bestehen. Vom Server verschwinden sie endgültig nach 90 Tagen.</p>
+
+  <section id="english" lang="en">
+    <h1>Delete your Birdbreeder account</h1>
+    <ol>
+      <li>Open the app{appUrl && <> or <a href={appUrl}>Birdbreeder in the browser</a></>} and sign in. The browser works even if you have already removed the app.</li>
+      <li>Go to “Account” (under “More” on a phone) and choose “Delete account”.</li>
+      <li>Confirm the deletion.</li>
+    </ol>
+    <p>Export your data first if you want to keep it. If you can no longer sign in, reset your password or write to the address in the <a href="/impressum/">legal notice</a>.</p>
+    <h2>What is deleted</h2>
+    <p>Your account with its email address and all your records on the server are deleted right away: birds, photos, breeding, contacts, finances and open handovers.</p>
+    <h2>What remains</h2>
+    <ul>
+      <li>Encrypted server backups, for about 30 days.</li>
+      <li>Birds you handed over to others, and your name and breeder number if you sent them to a seller or buyer. They belong to that person’s records.</li>
+    </ul>
+    <h2>Delete single records only</h2>
+    <p>Delete birds, contacts and other entries in the app; your account stays. They are removed from the server for good after 90 days.</p>
+  </section>
+</Base>
