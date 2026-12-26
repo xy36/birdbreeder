@@ -1473,7 +1473,11 @@
             "no_options": "Geen item gevonden.",
             "column(name, value)": "Filteren op {{name}}: {{value}}"
         },
-        "device": "Apparaat"
+        "device": "Apparaat",
+        "legal": {
+            "imprint": "Colofon",
+            "privacy": "Privacy"
+        }
     },
     "auth": {
         "sign_in": "Inloggen",

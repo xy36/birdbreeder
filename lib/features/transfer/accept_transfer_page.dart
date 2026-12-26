@@ -69,7 +69,9 @@ class _AcceptTransferViewState extends State<AcceptTransferView> {
   late final _code = TextEditingController(
     text: widget.code == null ? '' : formatTransferCode(widget.code!),
   );
-  bool _shareProfile = true;
+
+  /// Off until the buyer chooses it: sharing the name is voluntary.
+  bool _shareProfile = false;
 
   bool get _signedIn =>
       widget.signedIn ??

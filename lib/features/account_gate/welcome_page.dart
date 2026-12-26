@@ -5,6 +5,7 @@ import 'package:birdbreeder/features/account/demo/store_demo_data.dart';
 import 'package:birdbreeder/features/account/online/online_sign_in_page.dart';
 import 'package:birdbreeder/features/account_gate/account_gate_cubit.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
+import 'package:birdbreeder/shared/widgets/legal_links.dart';
 
 /// The first screen without an account: register, sign in, or look around
 /// in the example Bestand (B-96).
@@ -112,6 +113,7 @@ class _WelcomePageState extends State<WelcomePage> {
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodySmall,
                   ),
+                  const LegalLinks(),
                 ],
               ),
             ),

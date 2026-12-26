@@ -127,6 +127,29 @@ void main() {
 
       expect(service.calls.first, startsWith('accept ABCDEFGHJK'));
     });
+
+    testWidgets('shares the name only if the buyer turns it on',
+        (tester) async {
+      await pump(
+        tester,
+        AcceptTransferView(
+          profile: () => (name: 'Test Buyer', breederNumber: null),
+          signedIn: true,
+          canScan: false,
+        ),
+      );
+      await tester.enterText(find.byType(TextFormField), 'abcde-fghjk');
+      await tester.tap(find.text(t.transfer.accept.action));
+      await tester.pumpAndSettle();
+      expect(service.calls.join(), isNot(contains('Test Buyer')));
+
+      service.calls.clear();
+      await tester.tap(find.byType(SwitchListTile));
+      await tester.pump();
+      await tester.tap(find.text(t.transfer.accept.action));
+      await tester.pumpAndSettle();
+      expect(service.calls.join(), contains('Test Buyer'));
+    });
   });
 
   group('my transfers page', () {
