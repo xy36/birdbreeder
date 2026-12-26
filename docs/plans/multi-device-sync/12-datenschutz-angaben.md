@@ -97,8 +97,7 @@ geladen.
       Eintrag (Vogel, Preis, Beteiligte) bleibt, bis der Verkäufer sein Konto
       löscht.
 - [x] „Name an den Verkäufer senden“ ist beim Annehmen nicht vorausgewählt.
-- [ ] Automatisches Google-Backup von Android: entscheiden, ob es die lokale
-      Datenbank mitsichern darf.
+- [x] Automatisches Google-Backup von Android ist abgeschaltet (B-109).
 - [x] Impressum und Datenschutz in der App verlinkt: Willkommen, Anmeldung,
       Registrierung und Konto.
 - [ ] Angaben in App Store (Privacy Label) und Play Store (Datensicherheit)
