@@ -51,11 +51,33 @@ limit 20;
 ```
 
 Vault-Secrets für `storage-cleanup` setzen (einmal pro Projekt, mit dem
-Service-Role-Schlüssel aus *Project Settings → API Keys*):
+Schlüssel `service_role` aus *Project Settings → API Keys → Legacy API
+Keys*, er beginnt mit `eyJ`):
 
 ```sql
 select vault.create_secret('https://<ref>.supabase.co', 'project_url');
 select vault.create_secret('<service-role-schlüssel>', 'service_role_key');
+```
+
+Danach die Abfrage mit dem Schlüssel im SQL-Editor löschen. Zum Prüfen den
+Job einmal von Hand starten:
+
+```sql
+select net.http_post(
+  url := (select decrypted_secret from vault.decrypted_secrets
+    where name = 'project_url') || '/functions/v1/storage-cleanup',
+  headers := jsonb_build_object('Authorization', 'Bearer ' ||
+    (select decrypted_secret from vault.decrypted_secrets
+      where name = 'service_role_key')),
+  timeout_milliseconds := 60000);
+```
+
+Ein paar Sekunden später steht hier `200` und `"failed":0`. Bei `401` ist
+der falsche Schlüssel gespeichert.
+
+```sql
+select id, status_code, content, error_msg
+from net._http_response order by created desc limit 1;
 ```
 
 Grenzen nach einem Planwechsel anpassen, hier für den Pro-Plan:

@@ -94,7 +94,8 @@ Leave out `REVENUECAT_APPLY_SANDBOX` on prod.
 
 Once per project, store the two vault secrets the hourly storage cleanup
 needs, in the SQL editor of the Supabase dashboard (the service role key is
-under *Project Settings → API*; it never goes into the repository):
+under *Project Settings → API Keys → Legacy API Keys* and starts with `eyJ`;
+it never goes into the repository). `docs/runbook.md` shows how to check it.
 
 ```sql
 select vault.create_secret('https://<ref>.supabase.co', 'project_url');
