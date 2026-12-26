@@ -4187,6 +4187,10 @@ class _TranslationsBirdProfileNl extends TranslationsBirdProfileDe {
   @override
   String get no_offspring => 'Nog geen nakomelingen.';
   @override
+  String offspring_show_all({required Object Count}) => 'Alle ${Count} tonen';
+  @override
+  String get offspring_show_less => 'Minder tonen';
+  @override
   String get no_bookings => 'Geen boekingen voor deze vogel.';
   @override
   String get timeline_empty => 'Nog geen gegevens voor de levensloop.';

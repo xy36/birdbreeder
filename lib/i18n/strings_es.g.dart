@@ -4193,6 +4193,10 @@ class _TranslationsBirdProfileEs extends TranslationsBirdProfileDe {
   @override
   String get no_offspring => 'Aún no hay descendencia.';
   @override
+  String offspring_show_all({required Object Count}) => 'Mostrar los ${Count}';
+  @override
+  String get offspring_show_less => 'Mostrar menos';
+  @override
   String get no_bookings => 'No hay movimientos de esta ave.';
   @override
   String get timeline_empty => 'Aún no hay datos para el historial.';

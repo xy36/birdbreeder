@@ -1215,6 +1215,8 @@
             },
             "no_notes": "Pas encore de notes.",
             "no_offspring": "Pas encore de descendants.",
+            "offspring_show_all": "Afficher les {{count}}",
+            "offspring_show_less": "Afficher moins",
             "no_bookings": "Aucune opération pour cet oiseau.",
             "timeline_empty": "Pas encore de données pour l'historique.",
             "events": {

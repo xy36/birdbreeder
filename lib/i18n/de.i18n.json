@@ -1215,6 +1215,8 @@
             },
             "no_notes": "Noch keine Notizen.",
             "no_offspring": "Noch keine Nachkommen.",
+            "offspring_show_all": "Alle {{count}} anzeigen",
+            "offspring_show_less": "Weniger anzeigen",
             "no_bookings": "Keine Buchungen zu diesem Vogel.",
             "timeline_empty": "Noch keine Daten für den Lebenslauf.",
             "events": {

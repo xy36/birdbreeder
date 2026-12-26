@@ -1215,6 +1215,8 @@
             },
             "no_notes": "No notes yet.",
             "no_offspring": "No offspring yet.",
+            "offspring_show_all": "Show all {{count}}",
+            "offspring_show_less": "Show less",
             "no_bookings": "No bookings for this bird.",
             "timeline_empty": "No data for the history yet.",
             "events": {
