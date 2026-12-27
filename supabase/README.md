@@ -38,8 +38,7 @@ Server side of Birdbreeder's optional account and sync (plan:
 Scheduled jobs (`pg_cron`, package 4.7) are plain SQL functions, so the
 pgTAP tests run them with timestamps moved into the past: plans that ran
 out fall back to free, trash older than 90 days is removed and old rate-limit
-windows are cleared. Nothing is deleted after a plan ends (B-97), so the jobs
-for deletion reminders and due Bestände find nothing to do.
+windows are cleared. No job deletes a Bestand after a plan ends (B-97).
 
 ## Minimum app version
 
