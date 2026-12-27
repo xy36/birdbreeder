@@ -1,6 +1,7 @@
 import 'package:birdbreeder/features/account/demo/demo_data.dart';
 import 'package:birdbreeder/features/home/domain/home_summary.dart';
 import 'package:birdbreeder/features/reminders/domain/breeding_reminders.dart';
+import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../export/seeded_resources.dart';
@@ -10,7 +11,7 @@ Set<String> _present(List<String?> ids) => ids.whereType<String>().toSet();
 
 void main() {
   final now = DateTime(2026, 11, 29, 15);
-  final data = DemoData.build(now: now, ownerId: 'me', idPrefix: 'x');
+  final data = DemoData.build(now: now, ownerId: 'me', idPrefix: 'x', texts: t);
 
   test('every reference points at a record of the set', () {
     final birdIds = data.birds.map((b) => b.id).toSet();
@@ -52,6 +53,30 @@ void main() {
     }
     for (final record in data.healthRecords) {
       expect(birdIds, contains(record.birdId));
+    }
+  });
+
+  test('speaks the language of the app', () async {
+    for (final locale in AppLocale.values) {
+      final example = DemoData.build(
+        now: now,
+        ownerId: 'me',
+        idPrefix: 'x',
+        texts: await locale.build(),
+      );
+      final texts = [
+        ...example.species.map((e) => e.name),
+        ...example.cages.map((e) => e.name),
+        ...example.finances.map((e) => e.title),
+      ];
+      final german = locale == AppLocale.de;
+      expect(texts.contains('Kanarienvogel'), german, reason: locale.name);
+      expect(texts.contains('Flugvoliere'), german, reason: locale.name);
+      expect(texts.contains('Bestandsuntersuchung'), german);
+      expect(
+        example.cages.first.name,
+        allOf(contains('A1'), isNot(contains('{'))),
+      );
     }
   });
 

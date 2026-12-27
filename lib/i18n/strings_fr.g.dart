@@ -154,6 +154,9 @@ class TranslationsFr extends Translations
   @override
   late final _TranslationsForeignBirdsFr foreign_birds =
       _TranslationsForeignBirdsFr._(_root);
+  @override
+  late final _TranslationsDemoDataFr demo_data =
+      _TranslationsDemoDataFr._(_root);
 }
 
 // Path: app
@@ -2311,6 +2314,45 @@ class _TranslationsForeignBirdsFr extends TranslationsForeignBirdsDe {
   String get offer_action => 'Voir';
   @override
   String get offer_hide => 'Masquer';
+}
+
+// Path: demo_data
+class _TranslationsDemoDataFr extends TranslationsDemoDataDe {
+  _TranslationsDemoDataFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get country => 'Allemagne';
+  @override
+  String get pet_shop => 'Animalerie';
+  @override
+  late final _TranslationsDemoDataSpeciesFr species =
+      _TranslationsDemoDataSpeciesFr._(_root);
+  @override
+  late final _TranslationsDemoDataColorsFr colors =
+      _TranslationsDemoDataColorsFr._(_root);
+  @override
+  late final _TranslationsDemoDataCagesFr cages =
+      _TranslationsDemoDataCagesFr._(_root);
+  @override
+  late final _TranslationsDemoDataRoomsFr rooms =
+      _TranslationsDemoDataRoomsFr._(_root);
+  @override
+  late final _TranslationsDemoDataDeathFr death =
+      _TranslationsDemoDataDeathFr._(_root);
+  @override
+  late final _TranslationsDemoDataCategoriesFr categories =
+      _TranslationsDemoDataCategoriesFr._(_root);
+  @override
+  late final _TranslationsDemoDataBookingsFr bookings =
+      _TranslationsDemoDataBookingsFr._(_root);
+  @override
+  late final _TranslationsDemoDataHealthFr health =
+      _TranslationsDemoDataHealthFr._(_root);
 }
 
 // Path: finances.categories
@@ -6411,6 +6453,167 @@ class _TranslationsBestandsErrorsFr extends TranslationsBestandsErrorsDe {
   String get network => 'Pas de connexion au serveur.';
   @override
   String get unknown => 'Cela n\'a pas fonctionné. Veuillez réessayer.';
+}
+
+// Path: demo_data.species
+class _TranslationsDemoDataSpeciesFr extends TranslationsDemoDataSpeciesDe {
+  _TranslationsDemoDataSpeciesFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get canary => 'Canari';
+  @override
+  String get zebra_finch => 'Diamant mandarin';
+  @override
+  String get budgerigar => 'Perruche ondulée';
+}
+
+// Path: demo_data.colors
+class _TranslationsDemoDataColorsFr extends TranslationsDemoDataColorsDe {
+  _TranslationsDemoDataColorsFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get yellow => 'Jaune';
+  @override
+  String get intense_red => 'Rouge intensif';
+  @override
+  String get green => 'Vert';
+  @override
+  String get grey => 'Gris';
+  @override
+  String get white => 'Blanc';
+  @override
+  String get sky_blue => 'Bleu ciel';
+}
+
+// Path: demo_data.cages
+class _TranslationsDemoDataCagesFr extends TranslationsDemoDataCagesDe {
+  _TranslationsDemoDataCagesFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String breeding_box({required Object Name}) => 'Box d’élevage ${Name}';
+  @override
+  String get flight_aviary => 'Volière de vol';
+  @override
+  String get young_aviary => 'Volière des jeunes';
+  @override
+  String get quarantine => 'Quarantaine';
+}
+
+// Path: demo_data.rooms
+class _TranslationsDemoDataRoomsFr extends TranslationsDemoDataRoomsDe {
+  _TranslationsDemoDataRoomsFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get breeding_room => 'Salle d’élevage';
+  @override
+  String get bird_room => 'Pièce aux oiseaux';
+  @override
+  String get basement => 'Cave';
+}
+
+// Path: demo_data.death
+class _TranslationsDemoDataDeathFr extends TranslationsDemoDataDeathDe {
+  _TranslationsDemoDataDeathFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get cause => 'Infection respiratoire';
+  @override
+  String get note => 'Mort après une courte maladie.';
+}
+
+// Path: demo_data.categories
+class _TranslationsDemoDataCategoriesFr
+    extends TranslationsDemoDataCategoriesDe {
+  _TranslationsDemoDataCategoriesFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get feed => 'Alimentation et accessoires';
+  @override
+  String get vet => 'Vétérinaire';
+  @override
+  String get purchases => 'Achat d’oiseaux';
+  @override
+  String get sales => 'Vente d’oiseaux';
+}
+
+// Path: demo_data.bookings
+class _TranslationsDemoDataBookingsFr extends TranslationsDemoDataBookingsDe {
+  _TranslationsDemoDataBookingsFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get canary_feed => 'Graines pour canaris 5 kg';
+  @override
+  String get egg_feed => 'Pâtée aux œufs et graines germées';
+  @override
+  String get nest_material => 'Matériel de nidification et nids';
+  @override
+  String get checkup => 'Contrôle sanitaire de l’élevage';
+  @override
+  String get budgerigar_hen => 'Perruche ondulée femelle';
+  @override
+  String get canary_hen_sale => 'Vente d’une femelle canari';
+  @override
+  String get zebra_finch_pair => 'Couple de diamants mandarins';
+  @override
+  String get budgerigar_cock => 'Perruche ondulée mâle';
+}
+
+// Path: demo_data.health
+class _TranslationsDemoDataHealthFr extends TranslationsDemoDataHealthDe {
+  _TranslationsDemoDataHealthFr._(TranslationsFr root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsFr _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get deworming => 'Vermifugation';
+  @override
+  String get deworming_dose => '1 goutte dans la nuque';
+  @override
+  String get pox_vaccination => 'Vaccin contre la variole';
+  @override
+  String get cold => 'Léger rhume';
+  @override
+  String get cold_note => 'Rétabli après trois jours sous la lampe chauffante.';
+  @override
+  String get claws => 'Griffes coupées';
 }
 
 // Path: finances.categories.filters

@@ -114,6 +114,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final TranslationsGateDe gate = TranslationsGateDe.internal(_root);
   late final TranslationsForeignBirdsDe foreign_birds =
       TranslationsForeignBirdsDe.internal(_root);
+  late final TranslationsDemoDataDe demo_data =
+      TranslationsDemoDataDe.internal(_root);
 }
 
 // Path: app
@@ -2589,6 +2591,38 @@ class TranslationsForeignBirdsDe {
 
   /// de: 'Ausblenden'
   String get offer_hide => 'Ausblenden';
+}
+
+// Path: demo_data
+class TranslationsDemoDataDe {
+  TranslationsDemoDataDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Deutschland'
+  String get country => 'Deutschland';
+
+  /// de: 'Zoohandlung'
+  String get pet_shop => 'Zoohandlung';
+
+  late final TranslationsDemoDataSpeciesDe species =
+      TranslationsDemoDataSpeciesDe.internal(_root);
+  late final TranslationsDemoDataColorsDe colors =
+      TranslationsDemoDataColorsDe.internal(_root);
+  late final TranslationsDemoDataCagesDe cages =
+      TranslationsDemoDataCagesDe.internal(_root);
+  late final TranslationsDemoDataRoomsDe rooms =
+      TranslationsDemoDataRoomsDe.internal(_root);
+  late final TranslationsDemoDataDeathDe death =
+      TranslationsDemoDataDeathDe.internal(_root);
+  late final TranslationsDemoDataCategoriesDe categories =
+      TranslationsDemoDataCategoriesDe.internal(_root);
+  late final TranslationsDemoDataBookingsDe bookings =
+      TranslationsDemoDataBookingsDe.internal(_root);
+  late final TranslationsDemoDataHealthDe health =
+      TranslationsDemoDataHealthDe.internal(_root);
 }
 
 // Path: finances.categories
@@ -7212,6 +7246,186 @@ class TranslationsBestandsErrorsDe {
   /// de: 'Das hat nicht geklappt. Bitte versuche es noch einmal.'
   String get unknown =>
       'Das hat nicht geklappt. Bitte versuche es noch einmal.';
+}
+
+// Path: demo_data.species
+class TranslationsDemoDataSpeciesDe {
+  TranslationsDemoDataSpeciesDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Kanarienvogel'
+  String get canary => 'Kanarienvogel';
+
+  /// de: 'Zebrafink'
+  String get zebra_finch => 'Zebrafink';
+
+  /// de: 'Wellensittich'
+  String get budgerigar => 'Wellensittich';
+}
+
+// Path: demo_data.colors
+class TranslationsDemoDataColorsDe {
+  TranslationsDemoDataColorsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Gelb'
+  String get yellow => 'Gelb';
+
+  /// de: 'Rot intensiv'
+  String get intense_red => 'Rot intensiv';
+
+  /// de: 'Grün'
+  String get green => 'Grün';
+
+  /// de: 'Grau'
+  String get grey => 'Grau';
+
+  /// de: 'Weiß'
+  String get white => 'Weiß';
+
+  /// de: 'Himmelblau'
+  String get sky_blue => 'Himmelblau';
+}
+
+// Path: demo_data.cages
+class TranslationsDemoDataCagesDe {
+  TranslationsDemoDataCagesDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Zuchtbox {{name}}'
+  String breeding_box({required Object Name}) => 'Zuchtbox ${Name}';
+
+  /// de: 'Flugvoliere'
+  String get flight_aviary => 'Flugvoliere';
+
+  /// de: 'Jungtiervoliere'
+  String get young_aviary => 'Jungtiervoliere';
+
+  /// de: 'Quarantäne'
+  String get quarantine => 'Quarantäne';
+}
+
+// Path: demo_data.rooms
+class TranslationsDemoDataRoomsDe {
+  TranslationsDemoDataRoomsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Zuchtraum'
+  String get breeding_room => 'Zuchtraum';
+
+  /// de: 'Vogelzimmer'
+  String get bird_room => 'Vogelzimmer';
+
+  /// de: 'Keller'
+  String get basement => 'Keller';
+}
+
+// Path: demo_data.death
+class TranslationsDemoDataDeathDe {
+  TranslationsDemoDataDeathDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Atemwegsinfektion'
+  String get cause => 'Atemwegsinfektion';
+
+  /// de: 'Nach kurzer Krankheit verstorben.'
+  String get note => 'Nach kurzer Krankheit verstorben.';
+}
+
+// Path: demo_data.categories
+class TranslationsDemoDataCategoriesDe {
+  TranslationsDemoDataCategoriesDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Futter & Zubehör'
+  String get feed => 'Futter & Zubehör';
+
+  /// de: 'Tierarzt'
+  String get vet => 'Tierarzt';
+
+  /// de: 'Vogelkauf'
+  String get purchases => 'Vogelkauf';
+
+  /// de: 'Vogelverkauf'
+  String get sales => 'Vogelverkauf';
+}
+
+// Path: demo_data.bookings
+class TranslationsDemoDataBookingsDe {
+  TranslationsDemoDataBookingsDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Kanarienfutter 5 kg'
+  String get canary_feed => 'Kanarienfutter 5 kg';
+
+  /// de: 'Eifutter und Keimfutter'
+  String get egg_feed => 'Eifutter und Keimfutter';
+
+  /// de: 'Nistmaterial und Nestschalen'
+  String get nest_material => 'Nistmaterial und Nestschalen';
+
+  /// de: 'Bestandsuntersuchung'
+  String get checkup => 'Bestandsuntersuchung';
+
+  /// de: 'Wellensittich-Henne'
+  String get budgerigar_hen => 'Wellensittich-Henne';
+
+  /// de: 'Verkauf Kanarienhenne'
+  String get canary_hen_sale => 'Verkauf Kanarienhenne';
+
+  /// de: 'Zebrafinken-Paar'
+  String get zebra_finch_pair => 'Zebrafinken-Paar';
+
+  /// de: 'Wellensittich-Hahn'
+  String get budgerigar_cock => 'Wellensittich-Hahn';
+}
+
+// Path: demo_data.health
+class TranslationsDemoDataHealthDe {
+  TranslationsDemoDataHealthDe.internal(this._root);
+
+  final Translations _root; // ignore: unused_field
+
+  // Translations
+
+  /// de: 'Entwurmung'
+  String get deworming => 'Entwurmung';
+
+  /// de: '1 Tropfen in den Nacken'
+  String get deworming_dose => '1 Tropfen in den Nacken';
+
+  /// de: 'Pockenimpfung'
+  String get pox_vaccination => 'Pockenimpfung';
+
+  /// de: 'Leichte Erkältung'
+  String get cold => 'Leichte Erkältung';
+
+  /// de: 'Nach drei Tagen Rotlicht wieder fit.'
+  String get cold_note => 'Nach drei Tagen Rotlicht wieder fit.';
+
+  /// de: 'Krallen gekürzt'
+  String get claws => 'Krallen gekürzt';
 }
 
 // Path: finances.categories.filters

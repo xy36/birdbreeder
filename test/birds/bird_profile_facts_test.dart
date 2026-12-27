@@ -1,6 +1,7 @@
 import 'package:birdbreeder/features/account/demo/demo_data.dart';
 import 'package:birdbreeder/features/birds/domain/bird_profile_facts.dart';
 import 'package:birdbreeder/features/birds/domain/unassigned_eggs.dart';
+import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -8,7 +9,7 @@ import '../export/seeded_resources.dart';
 
 void main() {
   final now = DateTime(2026, 11, 29, 15);
-  final data = DemoData.build(now: now, ownerId: 'me', idPrefix: 'x');
+  final data = DemoData.build(now: now, ownerId: 'me', idPrefix: 'x', texts: t);
   final resources = exportTestResources(
     birds: data.birds,
     breedingPairs: data.pairs,

@@ -32,6 +32,7 @@ class _DemoDataCardState extends State<DemoDataCard> {
       ownerId: cubit.state.birdBreederResources.contacts.appUser?.id,
       // Unique per load so a second load adds a second set.
       idPrefix: 'd${DateTime.now().millisecondsSinceEpoch.toRadixString(36)}',
+      texts: context.tr,
     );
     try {
       await storeDemoData(cubit, data);

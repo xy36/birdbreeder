@@ -154,6 +154,9 @@ class TranslationsEn extends Translations
   @override
   late final _TranslationsForeignBirdsEn foreign_birds =
       _TranslationsForeignBirdsEn._(_root);
+  @override
+  late final _TranslationsDemoDataEn demo_data =
+      _TranslationsDemoDataEn._(_root);
 }
 
 // Path: app
@@ -2304,6 +2307,45 @@ class _TranslationsForeignBirdsEn extends TranslationsForeignBirdsDe {
   String get offer_action => 'View';
   @override
   String get offer_hide => 'Hide';
+}
+
+// Path: demo_data
+class _TranslationsDemoDataEn extends TranslationsDemoDataDe {
+  _TranslationsDemoDataEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get country => 'Germany';
+  @override
+  String get pet_shop => 'Pet shop';
+  @override
+  late final _TranslationsDemoDataSpeciesEn species =
+      _TranslationsDemoDataSpeciesEn._(_root);
+  @override
+  late final _TranslationsDemoDataColorsEn colors =
+      _TranslationsDemoDataColorsEn._(_root);
+  @override
+  late final _TranslationsDemoDataCagesEn cages =
+      _TranslationsDemoDataCagesEn._(_root);
+  @override
+  late final _TranslationsDemoDataRoomsEn rooms =
+      _TranslationsDemoDataRoomsEn._(_root);
+  @override
+  late final _TranslationsDemoDataDeathEn death =
+      _TranslationsDemoDataDeathEn._(_root);
+  @override
+  late final _TranslationsDemoDataCategoriesEn categories =
+      _TranslationsDemoDataCategoriesEn._(_root);
+  @override
+  late final _TranslationsDemoDataBookingsEn bookings =
+      _TranslationsDemoDataBookingsEn._(_root);
+  @override
+  late final _TranslationsDemoDataHealthEn health =
+      _TranslationsDemoDataHealthEn._(_root);
 }
 
 // Path: finances.categories
@@ -6380,6 +6422,167 @@ class _TranslationsBestandsErrorsEn extends TranslationsBestandsErrorsDe {
   String get network => 'No connection to the server.';
   @override
   String get unknown => 'That did not work. Please try again.';
+}
+
+// Path: demo_data.species
+class _TranslationsDemoDataSpeciesEn extends TranslationsDemoDataSpeciesDe {
+  _TranslationsDemoDataSpeciesEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get canary => 'Canary';
+  @override
+  String get zebra_finch => 'Zebra finch';
+  @override
+  String get budgerigar => 'Budgerigar';
+}
+
+// Path: demo_data.colors
+class _TranslationsDemoDataColorsEn extends TranslationsDemoDataColorsDe {
+  _TranslationsDemoDataColorsEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get yellow => 'Yellow';
+  @override
+  String get intense_red => 'Intense red';
+  @override
+  String get green => 'Green';
+  @override
+  String get grey => 'Grey';
+  @override
+  String get white => 'White';
+  @override
+  String get sky_blue => 'Sky blue';
+}
+
+// Path: demo_data.cages
+class _TranslationsDemoDataCagesEn extends TranslationsDemoDataCagesDe {
+  _TranslationsDemoDataCagesEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String breeding_box({required Object Name}) => 'Breeding box ${Name}';
+  @override
+  String get flight_aviary => 'Flight aviary';
+  @override
+  String get young_aviary => 'Young bird aviary';
+  @override
+  String get quarantine => 'Quarantine';
+}
+
+// Path: demo_data.rooms
+class _TranslationsDemoDataRoomsEn extends TranslationsDemoDataRoomsDe {
+  _TranslationsDemoDataRoomsEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get breeding_room => 'Breeding room';
+  @override
+  String get bird_room => 'Bird room';
+  @override
+  String get basement => 'Basement';
+}
+
+// Path: demo_data.death
+class _TranslationsDemoDataDeathEn extends TranslationsDemoDataDeathDe {
+  _TranslationsDemoDataDeathEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get cause => 'Respiratory infection';
+  @override
+  String get note => 'Died after a short illness.';
+}
+
+// Path: demo_data.categories
+class _TranslationsDemoDataCategoriesEn
+    extends TranslationsDemoDataCategoriesDe {
+  _TranslationsDemoDataCategoriesEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get feed => 'Feed & supplies';
+  @override
+  String get vet => 'Vet';
+  @override
+  String get purchases => 'Bird purchases';
+  @override
+  String get sales => 'Bird sales';
+}
+
+// Path: demo_data.bookings
+class _TranslationsDemoDataBookingsEn extends TranslationsDemoDataBookingsDe {
+  _TranslationsDemoDataBookingsEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get canary_feed => 'Canary seed 5 kg';
+  @override
+  String get egg_feed => 'Egg food and sprouting seed';
+  @override
+  String get nest_material => 'Nesting material and nest pans';
+  @override
+  String get checkup => 'Flock health check';
+  @override
+  String get budgerigar_hen => 'Budgerigar hen';
+  @override
+  String get canary_hen_sale => 'Sale of a canary hen';
+  @override
+  String get zebra_finch_pair => 'Pair of zebra finches';
+  @override
+  String get budgerigar_cock => 'Budgerigar cock';
+}
+
+// Path: demo_data.health
+class _TranslationsDemoDataHealthEn extends TranslationsDemoDataHealthDe {
+  _TranslationsDemoDataHealthEn._(TranslationsEn root)
+      : this._root = root,
+        super.internal(root);
+
+  final TranslationsEn _root; // ignore: unused_field
+
+  // Translations
+  @override
+  String get deworming => 'Deworming';
+  @override
+  String get deworming_dose => '1 drop on the neck';
+  @override
+  String get pox_vaccination => 'Pox vaccination';
+  @override
+  String get cold => 'Mild cold';
+  @override
+  String get cold_note => 'Well again after three days under the heat lamp.';
+  @override
+  String get claws => 'Claws trimmed';
 }
 
 // Path: finances.categories.filters

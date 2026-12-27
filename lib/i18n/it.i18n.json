@@ -2451,5 +2451,61 @@
         "offer_hide_hint": "Lo ritrovi in «Account».",
         "offer_action": "Mostra",
         "offer_hide": "Nascondi"
+    },
+    "demo_data": {
+        "country": "Germania",
+        "pet_shop": "Negozio di animali",
+        "species": {
+            "canary": "Canarino",
+            "zebra_finch": "Diamante mandarino",
+            "budgerigar": "Cocorita"
+        },
+        "colors": {
+            "yellow": "Giallo",
+            "intense_red": "Rosso intenso",
+            "green": "Verde",
+            "grey": "Grigio",
+            "white": "Bianco",
+            "sky_blue": "Azzurro"
+        },
+        "cages": {
+            "breeding_box": "Gabbia da cova {{name}}",
+            "flight_aviary": "Voliera di volo",
+            "young_aviary": "Voliera dei giovani",
+            "quarantine": "Quarantena"
+        },
+        "rooms": {
+            "breeding_room": "Stanza di allevamento",
+            "bird_room": "Stanza degli uccelli",
+            "basement": "Cantina"
+        },
+        "death": {
+            "cause": "Infezione respiratoria",
+            "note": "Morto dopo una breve malattia."
+        },
+        "categories": {
+            "feed": "Mangime e accessori",
+            "vet": "Veterinario",
+            "purchases": "Acquisto uccelli",
+            "sales": "Vendita uccelli"
+        },
+        "bookings": {
+            "canary_feed": "Mangime per canarini 5 kg",
+            "egg_feed": "Pastoncino all’uovo e semi germinati",
+            "nest_material": "Materiale e cestini da nido",
+            "checkup": "Controllo sanitario dell’allevamento",
+            "budgerigar_hen": "Cocorita femmina",
+            "canary_hen_sale": "Vendita di una canarina",
+            "zebra_finch_pair": "Coppia di diamanti mandarini",
+            "budgerigar_cock": "Cocorita maschio"
+        },
+        "health": {
+            "deworming": "Sverminazione",
+            "deworming_dose": "1 goccia sulla nuca",
+            "pox_vaccination": "Vaccino contro il vaiolo",
+            "cold": "Lieve raffreddore",
+            "cold_note": "Guarito dopo tre giorni sotto la lampada riscaldante.",
+            "claws": "Unghie accorciate"
+        }
     }
 }

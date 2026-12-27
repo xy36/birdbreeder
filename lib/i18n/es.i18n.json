@@ -2451,5 +2451,61 @@
         "offer_hide_hint": "Lo encontrarás de nuevo en «Cuenta».",
         "offer_action": "Ver",
         "offer_hide": "Ocultar"
+    },
+    "demo_data": {
+        "country": "Alemania",
+        "pet_shop": "Tienda de animales",
+        "species": {
+            "canary": "Canario",
+            "zebra_finch": "Diamante mandarín",
+            "budgerigar": "Periquito"
+        },
+        "colors": {
+            "yellow": "Amarillo",
+            "intense_red": "Rojo intenso",
+            "green": "Verde",
+            "grey": "Gris",
+            "white": "Blanco",
+            "sky_blue": "Azul celeste"
+        },
+        "cages": {
+            "breeding_box": "Jaula de cría {{name}}",
+            "flight_aviary": "Voladera",
+            "young_aviary": "Voladera de jóvenes",
+            "quarantine": "Cuarentena"
+        },
+        "rooms": {
+            "breeding_room": "Sala de cría",
+            "bird_room": "Cuarto de pájaros",
+            "basement": "Sótano"
+        },
+        "death": {
+            "cause": "Infección respiratoria",
+            "note": "Murió tras una breve enfermedad."
+        },
+        "categories": {
+            "feed": "Alimento y accesorios",
+            "vet": "Veterinario",
+            "purchases": "Compra de pájaros",
+            "sales": "Venta de pájaros"
+        },
+        "bookings": {
+            "canary_feed": "Alimento para canarios 5 kg",
+            "egg_feed": "Pasta de huevo y semillas germinadas",
+            "nest_material": "Material y cestas para nidos",
+            "checkup": "Revisión de los pájaros",
+            "budgerigar_hen": "Periquito hembra",
+            "canary_hen_sale": "Venta de una canaria",
+            "zebra_finch_pair": "Pareja de diamantes mandarines",
+            "budgerigar_cock": "Periquito macho"
+        },
+        "health": {
+            "deworming": "Desparasitación",
+            "deworming_dose": "1 gota en la nuca",
+            "pox_vaccination": "Vacuna contra la viruela",
+            "cold": "Resfriado leve",
+            "cold_note": "Recuperado tras tres días con lámpara de calor.",
+            "claws": "Uñas recortadas"
+        }
     }
 }
