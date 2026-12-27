@@ -102,8 +102,11 @@ verarbeitet: nein**.
 ## Vor dem Einreichen
 
 - [ ] Datenschutzerklärung und Lösch-Seite unter der echten Domain online.
-- [ ] Privacy Manifest für iOS (`PrivacyInfo.xcprivacy`): Das App-Projekt hat
-      noch keins, einige Pakete bringen ihr eigenes mit. Anlegen und mit einem
-      iOS-Build prüfen.
+- [x] Privacy Manifest für iOS angelegt (`ios/Runner/PrivacyInfo.xcprivacy`).
+      Ändert sich die Apple-Tabelle oben, muss es mitgeändert werden.
+- [ ] Manifest mit einem iOS-Build prüfen: in Xcode aus dem Archiv einen
+      „Privacy Report“ erzeugen. `icloud_storage`, `printing` und
+      `sqlite3_flutter_libs` bringen selbst kein Manifest mit; meldet Apple
+      nach dem Hochladen eine fehlende Angabe, zuerst dort suchen.
 - [ ] Testzugang für die Prüfer von Apple und Google anlegen, weil die App ein
       Konto verlangt.
