@@ -100,8 +100,6 @@
             "yesterday": "Gisteren",
             "search_hint": "Boeking zoeken …",
             "empty": "Geen boekingen in deze periode",
-            "categories_filter_title": "Op categorie filteren",
-            "all_categories": "Alle categorieën",
             "empty_message": "Leg inkomsten en uitgaven vast, bijvoorbeeld voer, dierenarts of verkopen.",
             "show_results(count)": "{{count}} boekingen tonen",
             "filtered_of(total)": "van {{total}} boekingen",
@@ -115,16 +113,13 @@
             "current_year": "DIT JAAR",
             "from_short": "Van",
             "to_short": "Tot",
-            "pick_date": "Datum kiezen",
             "previous": "Vorige periode",
             "next": "Volgende periode"
         },
         "filter": {
             "bird": "Vogel",
-            "date_range": "Periode",
             "from": "Van",
-            "to": "Tot",
-            "all_years": "Alle"
+            "to": "Tot"
         },
         "sorting": {
             "date_desc": "Datum (nieuw → oud)",
@@ -152,8 +147,6 @@
     },
     "account": {
         "title": "Account",
-        "logout": "Uitloggen",
-        "switch_to_local": "Naar lokale modus wisselen",
         "switch_to_local_dialog": {
             "title": "Naar lokale modus wisselen",
             "content": "Al je gegevens worden van de server naar de lokale database gekopieerd. Daarna start de app opnieuw op in lokale modus.\n\nWil je doorgaan?",
@@ -188,13 +181,6 @@
             "email(value)": "E-mail: {{value}}",
             "first_name(value)": "Voornaam: {{value}}",
             "last_name(value)": "Achternaam: {{value}}"
-        },
-        "events": {
-            "switch_failed(error)": "Wisselen mislukt: {{error}}",
-            "switched_to_local(param=count)": {
-                "one": "1 vermelding overgezet. Lokale modus actief.",
-                "other": "{{count}} vermeldingen overgezet. Lokale modus actief."
-            }
         },
         "demo": {
             "section": "Ontwikkeling",
@@ -420,22 +406,13 @@
         "page_title": "Back-ups",
         "empty": "Nog geen back-ups aanwezig.",
         "loading": "Bezig met laden…",
-        "no_backup_yet": "Nog geen back-up",
-        "last_backup(date)": "Laatste back-up: {{date}}",
         "external": {
             "never": "Nog nooit extern opgeslagen",
-            "today": "Laatst extern opgeslagen: vandaag",
-            "days_ago(param=count)": {
-                "one": "Laatst extern opgeslagen: 1 dag geleden",
-                "other": "Laatst extern opgeslagen: {{count}} dagen geleden"
-            }
+            "today": "Laatst extern opgeslagen: vandaag"
         },
         "actions": {
-            "share_latest": "Laatste back-up delen",
-            "create_now": "Nu back-up maken",
             "create_and_save": "Back-up maken & opslaan",
             "restore": "Back-up terugzetten",
-            "manage": "Alle back-ups beheren…",
             "new": "Nieuw"
         },
         "manual_section": "Handmatige back-up",
@@ -469,7 +446,6 @@
         },
         "restore_dialog": {
             "title": "Back-up terugzetten",
-            "content_picked": "Huidige lokale gegevens worden overschreven met de gekozen back-up. Doorgaan?",
             "content_named(name)": "Huidige lokale gegevens worden overschreven met de back-up\n\"{{name}}\".\n\nDoorgaan?",
             "confirm": "Terugzetten"
         },
@@ -507,9 +483,7 @@
         "cloud": {
             "section_title": "Cloudback-up",
             "enable": "Automatisch in de cloud opslaan",
-            "choose_location": "Cloudmap kiezen…",
             "location_none": "Geen cloudmap gekozen",
-            "location_set(name)": "Doel: {{name}}",
             "sync_now": "Nu synchroniseren",
             "auto_title": "Automatische cloudback-up",
             "auto_on": "Actief · slaat je gegevens automatisch op",
@@ -625,7 +599,6 @@
         "birds_count_label": "Vogels",
         "capacity_hint": "Momenteel bezet: {{occupied}}. Verlagen onder {{occupied}} is niet mogelijk.",
         "capacity_missing_hint": "Capaciteit niet ingesteld — voer een waarde in",
-        "empty_badge": "LEEG",
         "places_occupied": "{{occupied}}/{{capacity}} plaatsen bezet",
         "empty_filter": "Geen kooien voor dit filter",
         "filters": {
@@ -651,7 +624,6 @@
         "select": "Soort kiezen",
         "delete": "Soort verwijderen?",
         "name": "Naam van de soort",
-        "latin_name": "Latijnse naam",
         "detail_title": "Soort",
         "section": {
             "identity": "Identiteit",
@@ -740,16 +712,10 @@
             "address": "Adres",
             "meta": "Metagegevens"
         },
-        "actionButton": {
-            "open_website_tooltipp": "Website openen",
-            "send_email_tooltipp": "E-mail schrijven",
-            "call_tooltipp": "Bellen"
-        },
         "overview": {
             "total_label": "Contacten",
             "bought_chip(count)": "{{count}} gekocht",
             "sold_chip(count)": "{{count}} verkocht",
-            "all_contacts": "Alle contacten",
             "search_hint": "Naam, plaats zoeken …",
             "activity_sold(ring)": "Verkocht {{ring}}",
             "activity_bought(ring)": "Gekocht {{ring}}"
@@ -848,10 +814,6 @@
         "pair_one": "Koppel",
         "pair_other": "Koppels",
         "cages_count(count)": "{{count}} kooien",
-        "active_broods_one(count)": "{{count}} actief broedsel",
-        "active_broods_other(count)": "{{count}} actieve broedsels",
-        "broods_total_one(count)": "{{count}} broedsel",
-        "broods_total_other(count)": "{{count}} broedsels",
         "brood_status": {
             "active": "actief",
             "inactive": "gepauzeerd",
@@ -891,11 +853,6 @@
     },
     "resources": {
         "title": "Bronnen",
-        "usage_count(param=count)": {
-            "zero": "Bij geen enkele vogel gebruikt",
-            "one": "Gebruikt bij één vogel",
-            "other": "Gebruikt bij {{n}} vogels"
-        },
         "section": {
             "identity": "Identiteit",
             "basics": "Basisgegevens",
@@ -937,10 +894,8 @@
         "overview": {
             "subtitle(birds, cages)": "{{birds}} vogels · {{cages}} kooien",
             "for_sale(count)": "{{count}} te koop",
-            "group_by_cage": "Groeperen: kooi",
             "no_cage": "Zonder kooi",
             "birds_label": "Vogels",
-            "sale_badge": "Te koop",
             "empty": "Geen vogels gevonden",
             "view_grouped": "Op volière groeperen",
             "view_list": "Als lijst tonen",
@@ -958,7 +913,6 @@
         },
         "filter": {
             "show_results(count)": "{{count}} vogels tonen",
-            "sort_title": "Sorteren",
             "more_title": "Meer",
             "show_deceased": "Overleden tonen",
             "endangered_only": "Alleen bedreigde soorten",
@@ -1014,9 +968,7 @@
         "col_ancestors": "Voorouders",
         "section_ancestors": "Voorouders",
         "section_descendants": "Nakomelingen",
-        "no_descendants": "Geen nakomelingen vastgelegd",
         "unknown": "Onbekend",
-        "assign_parent": "Ouder toewijzen",
         "add_father": "Vader toevoegen",
         "add_mother": "Moeder toevoegen",
         "common_ancestor": "Gemeenschappelijke voorouder (inteelt)",
@@ -1034,10 +986,8 @@
             "generations": "Generaties",
             "ancestors": "Voorouders",
             "descendants": "Nakomelingen",
-            "inbreeding": "Inteelt",
-            "no_inbreeding": "Geen inteelt"
+            "inbreeding": "Inteelt"
         },
-        "swipe_hint": "Veeg voor meer overzicht",
         "external": "Externe voorouder",
         "external_from": "Externe voorouder · fokker {{breeder}}",
         "zoom_in": "Inzoomen",
@@ -1072,16 +1022,10 @@
         "delete": "Vogel verwijderen?",
         "duplicate": "Vogel dupliceren",
         "add": "Vogel toevoegen",
-        "select_color_label": "Kleur kiezen",
-        "select_species_label": "Soort kiezen",
-        "select_cage_label": "Volière kiezen",
-        "select_owner_label": "Eigenaar kiezen",
         "select_sold_to_label": "Koper kiezen",
         "select_bought_from_label": "Verkoper kiezen",
-        "created_information(date, time)": "Aangemaakt op {{DateTime date}} om {{time}}",
         "tabs": {
             "general": "Algemeen",
-            "state_and_life": "Status",
             "breeding": "Kweek",
             "purchase_and_sale": "Financiën"
         },
@@ -1131,26 +1075,18 @@
             "photos": {
                 "title": "Foto's",
                 "subTitle": "Foto's van deze vogel beheren",
-                "add_camera": "Camera",
-                "add_gallery": "Galerij",
-                "save_first": "Sla de vogel eerst op om foto's toe te voegen.",
                 "empty": "Nog geen foto's",
                 "delete_title": "Foto verwijderen?",
                 "delete_confirm": "Verwijderen",
-                "manage": "Foto's beheren",
                 "capture": "Foto maken",
-                "capture_sub": "of uit galerij kiezen · meerdere mogelijk",
                 "section_label": "Foto's van deze vogel",
                 "add_tile": "Toevoegen",
                 "cover_badge": "Omslag",
-                "set_cover": "Als omslagfoto instellen",
                 "remove": "Verwijderen",
                 "source_camera": "Camera",
                 "source_gallery": "Galerij",
                 "hint": "Tik op een foto om hem groot te bekijken. Houd een foto ingedrukt en sleep hem naar een andere positie – de eerste foto is de omslagfoto en verschijnt in lijsten en op de detailpagina van de vogel.",
                 "done": "Klaar",
-                "count_preview_one": "{{count}} foto",
-                "count_preview_other": "{{count}} foto's",
                 "loading": "Foto wordt geladen",
                 "local_only": "Alleen op dit apparaat – je abonnement synchroniseert minder foto's per vogel"
             },
@@ -1168,7 +1104,6 @@
                 "subTitle": "Gegevens over de nakomelingen van de vogel"
             }
         },
-        "more_after_save": "Foto's, ouders, conditie en verkoop vul je aan na het aanmaken.",
         "profile": {
             "broods": "Broedsels",
             "in_brood(day)": "Broedt · dag {{day}}",
@@ -1272,7 +1207,6 @@
         "brood_short": "BROEDSEL",
         "day(day)": "Dag {{day}}",
         "start_label(date)": "Start: {{date}}",
-        "no_current_brood": "Geen actief broedsel",
         "kpi": {
             "broods": "Broedsels",
             "eggs": "Eieren",
@@ -1292,28 +1226,12 @@
         "edit": "Legsel bewerken",
         "empty": "Nog geen legsel toegevoegd",
         "since": "Sinds {{date}}",
-        "eggs_count(param=count)": {
-            "zero": "Geen eieren",
-            "one": "1 ei",
-            "other": "{{count}} eieren"
-        },
         "kpi": {
             "eggs": "Eieren",
             "hatched": "Uitgekomen",
             "fledged": "Uitgevlogen"
         },
-        "hatched_count(param=count)": {
-            "zero": "Geen uitgekomen",
-            "one": "1 uitgekomen",
-            "other": "{{count}} uitgekomen"
-        },
-        "fledged_count(param=count)": {
-            "zero": "Geen uitgevlogen",
-            "one": "1 uitgevlogen",
-            "other": "{{count}} uitgevlogen"
-        },
-        "notes": "Notities (optioneel)",
-        "created_information(date, time)": "Aangemaakt op {{DateTime date}} om {{time}}"
+        "notes": "Notities (optioneel)"
     },
     "egg": {
         "name": "Ei",
@@ -1358,16 +1276,8 @@
             "reserved_info": "Deze vogel is gereserveerd.",
             "sold_info": "Deze vogel is verkocht."
         },
-        "all_label": "Alle",
-        "more_label": "Meer",
-        "less_label": "Minder",
         "search": "Zoeken",
         "search_hint": "Zoeken ...",
-        "countbird(param=count)": {
-            "zero": "Geen vogels",
-            "one": "1 vogel",
-            "other": "{{count}} vogels"
-        },
         "optional": "Optioneel",
         "apply": "Toepassen",
         "reset": "Herstellen",
@@ -1395,15 +1305,6 @@
             "at": "Gekocht op",
             "price": "Aankoopprijs"
         },
-        "eggs_short": {
-            "one": "Ei",
-            "other": "Eieren"
-        },
-        "laid_short": "gel.",
-        "fertilzed_short": "bevr.",
-        "hatched_short": "uitgek.",
-        "fledged_short": "uitgev.",
-        "died_short": "gest.",
         "sorting": {
             "name": "Sortering",
             "updated": "Laatst bijgewerkt",
@@ -1417,7 +1318,6 @@
         "notes": "Notities",
         "clutches": "Legsels",
         "laid": "Gelegd",
-        "fertilzed": "Bevrucht",
         "hatched": "Uitgekomen",
         "fledged": "Uitgevlogen",
         "origin": "Herkomst",
@@ -1436,11 +1336,9 @@
         "mother": "Moeder",
         "partner": "Partner",
         "is_for_sale": "Te koop",
-        "yes": "Ja",
         "no": "Nee",
         "unit": {
-            "m": "m",
-            "cm": "cm"
+            "m": "m"
         },
         "email": "E-mail",
         "password": "Wachtwoord",
@@ -1483,21 +1381,12 @@
     },
     "auth": {
         "sign_in": "Inloggen",
-        "sign_up": "Registreren",
-        "confirm_password": "Wachtwoord bevestigen",
-        "passwords_do_not_match": "Wachtwoorden komen niet overeen",
-        "create_account": "Account aanmaken",
         "first_name": "Voornaam",
         "last_name": "Achternaam",
-        "sign_in_text": "Log in om verder te gaan. Als je nog geen account hebt, kun je er een aanmaken. Ga daarvoor naar het tabblad \"Account aanmaken\".",
-        "sign_up_text": "Maak een account aan om verder te gaan. Als je al een account hebt, kun je gewoon inloggen. Ga daarvoor naar het tabblad \"Inloggen\".",
         "validators": {
             "email": "Voer een geldig e-mailadres in",
-            "email_format": "Voer een geldig e-mailadres in",
             "password": "Voer een wachtwoord in",
-            "password_length": "Het wachtwoord moet minstens 6 tekens lang zijn",
             "first_name": "Voer je voornaam in",
-            "first_name_length": "De voornaam moet minstens 3 tekens lang zijn",
             "last_name": "Voer je achternaam in"
         }
     },
@@ -1774,7 +1663,6 @@
             "show_divider": "Scheidingslijn tonen",
             "show_page_numbers": "Paginanummers tonen",
             "placeholders_hint": "Tik op een tijdelijke aanduiding om hem in te voegen",
-            "preview_title": "Voorbeeld",
             "preview_list": "Bestandslijst",
             "preview_filter": "Soort: Grasparkiet",
             "preview_browser_hint": "Het voorbeeld opent als pdf in een nieuw tabblad.",
@@ -1931,11 +1819,6 @@
             "signature_seller": "Plaats, datum, handtekening overdragende partij",
             "signature_buyer": "Plaats, datum, handtekening ontvangende partij"
         }
-    },
-    "snackbars": {
-        "sign_in_failed": "Inloggen mislukt, controleer je inloggegevens en je internetverbinding.",
-        "sign_up_failed": "Registreren mislukt, controleer je invoer en je internetverbinding.",
-        "sign_up_success": "Registratie geslaagd, je wordt automatisch ingelogd."
     },
     "home": {
         "greeting(name)": "Hallo, {{name}}",

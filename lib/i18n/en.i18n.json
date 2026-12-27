@@ -100,8 +100,6 @@
             "yesterday": "Yesterday",
             "search_hint": "Search transaction …",
             "empty": "No transactions in this period",
-            "categories_filter_title": "Filter by category",
-            "all_categories": "All categories",
             "empty_message": "Record income and expenses – feed, vet bills or sales, for example.",
             "show_results(count)": "Show {{count}} transactions",
             "filtered_of(total)": "of {{total}} transactions",
@@ -115,16 +113,13 @@
             "current_year": "THIS YEAR",
             "from_short": "From",
             "to_short": "To",
-            "pick_date": "Pick date",
             "previous": "Previous period",
             "next": "Next period"
         },
         "filter": {
             "bird": "Bird",
-            "date_range": "Period",
             "from": "From",
-            "to": "To",
-            "all_years": "All"
+            "to": "To"
         },
         "sorting": {
             "date_desc": "Date (new → old)",
@@ -152,8 +147,6 @@
     },
     "account": {
         "title": "Account",
-        "logout": "Log out",
-        "switch_to_local": "Switch to local mode",
         "switch_to_local_dialog": {
             "title": "Switch to local mode",
             "content": "All your data will be copied from the server into the local database. The app then restarts in local mode.\n\nDo you want to continue?",
@@ -188,13 +181,6 @@
             "email(value)": "Email: {{value}}",
             "first_name(value)": "First name: {{value}}",
             "last_name(value)": "Last name: {{value}}"
-        },
-        "events": {
-            "switch_failed(error)": "Switch failed: {{error}}",
-            "switched_to_local(param=count)": {
-                "one": "1 entry transferred. Local mode active.",
-                "other": "{{count}} entries transferred. Local mode active."
-            }
         },
         "demo": {
             "section": "Development",
@@ -420,22 +406,13 @@
         "page_title": "Backups",
         "empty": "No backups yet.",
         "loading": "Loading…",
-        "no_backup_yet": "No backup yet",
-        "last_backup(date)": "Last backup: {{date}}",
         "external": {
             "never": "Never backed up externally",
-            "today": "Last external backup: today",
-            "days_ago(param=count)": {
-                "one": "Last external backup: 1 day ago",
-                "other": "Last external backup: {{count}} days ago"
-            }
+            "today": "Last external backup: today"
         },
         "actions": {
-            "share_latest": "Share latest backup",
-            "create_now": "Create backup now",
             "create_and_save": "Create & save backup",
             "restore": "Restore backup",
-            "manage": "Manage all backups…",
             "new": "New"
         },
         "manual_section": "Manual backup",
@@ -469,7 +446,6 @@
         },
         "restore_dialog": {
             "title": "Restore backup",
-            "content_picked": "Current local data will be overwritten with the selected backup. Continue?",
             "content_named(name)": "Current local data will be overwritten with the backup\n\"{{name}}\".\n\nContinue?",
             "confirm": "Restore"
         },
@@ -507,9 +483,7 @@
         "cloud": {
             "section_title": "Cloud backup",
             "enable": "Back up to cloud automatically",
-            "choose_location": "Choose cloud folder…",
             "location_none": "No cloud folder selected",
-            "location_set(name)": "Target: {{name}}",
             "sync_now": "Sync now",
             "auto_title": "Automatic cloud backup",
             "auto_on": "Active · backs up your data automatically",
@@ -625,7 +599,6 @@
         "birds_count_label": "Birds",
         "capacity_hint": "Currently occupied: {{occupied}}. Cannot be reduced below {{occupied}}.",
         "capacity_missing_hint": "Capacity not set — please enter a value",
-        "empty_badge": "EMPTY",
         "places_occupied": "{{occupied}}/{{capacity}} places occupied",
         "empty_filter": "No cages for this filter",
         "filters": {
@@ -651,7 +624,6 @@
         "select": "Select species",
         "delete": "Delete species?",
         "name": "Species name",
-        "latin_name": "Latin name",
         "detail_title": "Species",
         "section": {
             "identity": "Identity",
@@ -740,16 +712,10 @@
             "address": "Address",
             "meta": "Metadata"
         },
-        "actionButton": {
-            "open_website_tooltipp": "Open website",
-            "send_email_tooltipp": "Write email",
-            "call_tooltipp": "Call"
-        },
         "overview": {
             "total_label": "Contacts",
             "bought_chip(count)": "{{count}} bought",
             "sold_chip(count)": "{{count}} sold",
-            "all_contacts": "All contacts",
             "search_hint": "Search name, city …",
             "activity_sold(ring)": "Sold {{ring}}",
             "activity_bought(ring)": "Bought {{ring}}"
@@ -848,10 +814,6 @@
         "pair_one": "Pair",
         "pair_other": "Pairs",
         "cages_count(count)": "{{count}} cages",
-        "active_broods_one(count)": "{{count}} active brood",
-        "active_broods_other(count)": "{{count}} active broods",
-        "broods_total_one(count)": "{{count}} brood",
-        "broods_total_other(count)": "{{count}} broods",
         "brood_status": {
             "active": "active",
             "inactive": "paused",
@@ -891,11 +853,6 @@
     },
     "resources": {
         "title": "Resources",
-        "usage_count(param=count)": {
-            "zero": "Not used by any bird",
-            "one": "Used by one bird",
-            "other": "Used by {{n}} birds"
-        },
         "section": {
             "identity": "Identity",
             "basics": "Basics",
@@ -937,10 +894,8 @@
         "overview": {
             "subtitle(birds, cages)": "{{birds}} birds · {{cages}} cages",
             "for_sale(count)": "{{count}} for sale",
-            "group_by_cage": "Group: cage",
             "no_cage": "No cage",
             "birds_label": "Birds",
-            "sale_badge": "For sale",
             "empty": "No birds found",
             "view_grouped": "Group by aviary",
             "view_list": "Show as list",
@@ -958,7 +913,6 @@
         },
         "filter": {
             "show_results(count)": "Show {{count}} birds",
-            "sort_title": "Sort",
             "more_title": "More",
             "show_deceased": "Show deceased",
             "endangered_only": "Endangered species only",
@@ -1014,9 +968,7 @@
         "col_ancestors": "Ancestors",
         "section_ancestors": "Ancestors",
         "section_descendants": "Descendants",
-        "no_descendants": "No descendants recorded",
         "unknown": "Unknown",
-        "assign_parent": "Assign parent",
         "add_father": "Add father",
         "add_mother": "Add mother",
         "common_ancestor": "Common ancestor (inbreeding)",
@@ -1034,10 +986,8 @@
             "generations": "Generations",
             "ancestors": "Ancestors",
             "descendants": "Descendants",
-            "inbreeding": "Inbreeding",
-            "no_inbreeding": "No inbreeding"
+            "inbreeding": "Inbreeding"
         },
-        "swipe_hint": "Swipe for a better overview",
         "external": "External ancestor",
         "external_from": "External ancestor · breeder {{breeder}}",
         "zoom_in": "Zoom in",
@@ -1072,16 +1022,10 @@
         "delete": "Delete bird?",
         "duplicate": "Duplicate bird",
         "add": "Add bird",
-        "select_color_label": "Select color",
-        "select_species_label": "Select species",
-        "select_cage_label": "Select aviary",
-        "select_owner_label": "Select owner",
         "select_sold_to_label": "Select buyer",
         "select_bought_from_label": "Select seller",
-        "created_information(date, time)": "Created on {{DateTime date}} at {{time}}",
         "tabs": {
             "general": "General",
-            "state_and_life": "Status",
             "breeding": "Breeding",
             "purchase_and_sale": "Finances"
         },
@@ -1131,26 +1075,18 @@
             "photos": {
                 "title": "Photos",
                 "subTitle": "Manage photos of this bird",
-                "add_camera": "Camera",
-                "add_gallery": "Gallery",
-                "save_first": "Save the bird first to add photos.",
                 "empty": "No photos yet",
                 "delete_title": "Delete photo?",
                 "delete_confirm": "Delete",
-                "manage": "Manage photos",
                 "capture": "Take photo",
-                "capture_sub": "or choose from gallery · multiple possible",
                 "section_label": "Photos of this bird",
                 "add_tile": "Add",
                 "cover_badge": "Cover",
-                "set_cover": "Set as cover photo",
                 "remove": "Remove",
                 "source_camera": "Camera",
                 "source_gallery": "Gallery",
                 "hint": "Tap a photo to view it large. Press and hold a photo and drag it to another position – the first photo is the cover and appears in lists and on the bird detail page.",
                 "done": "Done",
-                "count_preview_one": "{{count}} photo",
-                "count_preview_other": "{{count}} photos",
                 "loading": "Loading photo",
                 "local_only": "Only on this device – your plan syncs fewer photos per bird"
             },
@@ -1168,7 +1104,6 @@
                 "subTitle": "Information about the bird's offspring"
             }
         },
-        "more_after_save": "Photos, parents, condition and sale can be added once the bird is created.",
         "profile": {
             "broods": "Broods",
             "in_brood(day)": "Breeding · day {{day}}",
@@ -1272,7 +1207,6 @@
         "brood_short": "BROOD",
         "day(day)": "Day {{day}}",
         "start_label(date)": "Start: {{date}}",
-        "no_current_brood": "No active brood",
         "kpi": {
             "broods": "Broods",
             "eggs": "Eggs",
@@ -1292,28 +1226,12 @@
         "edit": "Edit clutch",
         "empty": "No clutch added yet",
         "since": "Since {{date}}",
-        "eggs_count(param=count)": {
-            "zero": "No eggs",
-            "one": "1 egg",
-            "other": "{{count}} eggs"
-        },
         "kpi": {
             "eggs": "Eggs",
             "hatched": "Hatched",
             "fledged": "Fledged"
         },
-        "hatched_count(param=count)": {
-            "zero": "None hatched",
-            "one": "1 hatched",
-            "other": "{{count}} hatched"
-        },
-        "fledged_count(param=count)": {
-            "zero": "None fledged",
-            "one": "1 fledged",
-            "other": "{{count}} fledged"
-        },
-        "notes": "Notes (optional)",
-        "created_information(date, time)": "Created on {{DateTime date}} at {{time}}"
+        "notes": "Notes (optional)"
     },
     "egg": {
         "name": "Egg",
@@ -1358,16 +1276,8 @@
             "reserved_info": "This bird is reserved.",
             "sold_info": "This bird has been sold."
         },
-        "all_label": "All",
-        "more_label": "More",
-        "less_label": "Less",
         "search": "Search",
         "search_hint": "Search ...",
-        "countbird(param=count)": {
-            "zero": "No birds",
-            "one": "1 bird",
-            "other": "{{count}} birds"
-        },
         "optional": "Optional",
         "apply": "Apply",
         "reset": "Reset",
@@ -1395,15 +1305,6 @@
             "at": "Bought on",
             "price": "Purchase price"
         },
-        "eggs_short": {
-            "one": "Egg",
-            "other": "Eggs"
-        },
-        "laid_short": "laid",
-        "fertilzed_short": "fert.",
-        "hatched_short": "hatch.",
-        "fledged_short": "fledg.",
-        "died_short": "died",
         "sorting": {
             "name": "Sorting",
             "updated": "Last updated",
@@ -1417,7 +1318,6 @@
         "notes": "Notes",
         "clutches": "Clutches",
         "laid": "Laid",
-        "fertilzed": "Fertilized",
         "hatched": "Hatched",
         "fledged": "Fledged",
         "origin": "Origin",
@@ -1436,11 +1336,9 @@
         "mother": "Mother",
         "partner": "Partner",
         "is_for_sale": "For sale",
-        "yes": "Yes",
         "no": "No",
         "unit": {
-            "m": "m",
-            "cm": "cm"
+            "m": "m"
         },
         "email": "Email",
         "password": "Password",
@@ -1483,21 +1381,12 @@
     },
     "auth": {
         "sign_in": "Sign in",
-        "sign_up": "Sign up",
-        "confirm_password": "Confirm password",
-        "passwords_do_not_match": "Passwords do not match",
-        "create_account": "Create account",
         "first_name": "First name",
         "last_name": "Last name",
-        "sign_in_text": "Sign in to continue. If you don't have an account yet, you can create one. Just switch to the \"Create account\" tab.",
-        "sign_up_text": "Create an account to continue. If you already have an account, you can simply sign in. Just switch to the \"Sign in\" tab.",
         "validators": {
             "email": "Please enter a valid email address",
-            "email_format": "Please enter a valid email address",
             "password": "Please enter a password",
-            "password_length": "The password must be at least 6 characters long",
             "first_name": "Please enter your first name",
-            "first_name_length": "The first name must be at least 3 characters long",
             "last_name": "Please enter your last name"
         }
     },
@@ -1774,7 +1663,6 @@
             "show_divider": "Show divider line",
             "show_page_numbers": "Show page numbers",
             "placeholders_hint": "Tap a placeholder to insert it",
-            "preview_title": "Preview",
             "preview_list": "Stock list",
             "preview_filter": "Species: Budgerigar",
             "preview_browser_hint": "The preview opens as a PDF in a new tab.",
@@ -1931,11 +1819,6 @@
             "signature_seller": "Place, date, signature of transferring party",
             "signature_buyer": "Place, date, signature of receiving party"
         }
-    },
-    "snackbars": {
-        "sign_in_failed": "Sign-in failed, please check your credentials and your internet connection.",
-        "sign_up_failed": "Sign-up failed, please check your input and your internet connection.",
-        "sign_up_success": "Sign-up successful, you will be signed in automatically."
     },
     "home": {
         "greeting(name)": "Hello, {{name}}",

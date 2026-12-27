@@ -89,8 +89,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
   late final TranslationsExportDe export = TranslationsExportDe.internal(_root);
   late final TranslationsDocumentsDe documents =
       TranslationsDocumentsDe.internal(_root);
-  late final TranslationsSnackbarsDe snackbars =
-      TranslationsSnackbarsDe.internal(_root);
   late final TranslationsHomeDe home = TranslationsHomeDe.internal(_root);
   late final TranslationsCalendarDe calendar =
       TranslationsCalendarDe.internal(_root);
@@ -219,12 +217,6 @@ class TranslationsAccountDe {
   /// de: 'Konto'
   String get title => 'Konto';
 
-  /// de: 'Logout'
-  String get logout => 'Logout';
-
-  /// de: 'Zu Lokal-Modus wechseln'
-  String get switch_to_local => 'Zu Lokal-Modus wechseln';
-
   late final TranslationsAccountSwitchToLocalDialogDe switch_to_local_dialog =
       TranslationsAccountSwitchToLocalDialogDe.internal(_root);
   late final TranslationsAccountLocalModeDe local_mode =
@@ -239,8 +231,6 @@ class TranslationsAccountDe {
       TranslationsAccountProfileDe.internal(_root);
   late final TranslationsAccountUserDe user =
       TranslationsAccountUserDe.internal(_root);
-  late final TranslationsAccountEventsDe events =
-      TranslationsAccountEventsDe.internal(_root);
   late final TranslationsAccountDemoDe demo =
       TranslationsAccountDemoDe.internal(_root);
   late final TranslationsAccountOnlineDe online =
@@ -272,12 +262,6 @@ class TranslationsBackupDe {
 
   /// de: 'Wird geladen…'
   String get loading => 'Wird geladen…';
-
-  /// de: 'Noch kein Backup vorhanden'
-  String get no_backup_yet => 'Noch kein Backup vorhanden';
-
-  /// de: 'Letztes Backup: {{date}}'
-  String last_backup({required Object Date}) => 'Letztes Backup: ${Date}';
 
   late final TranslationsBackupExternalDe external =
       TranslationsBackupExternalDe.internal(_root);
@@ -465,9 +449,6 @@ class TranslationsCagesDe {
   String get capacity_missing_hint =>
       'Kapazität nicht gesetzt — bitte Wert hinterlegen';
 
-  /// de: 'LEER'
-  String get empty_badge => 'LEER';
-
   /// de: '{{occupied}}/{{capacity}} Plätze belegt'
   String places_occupied(
           {required Object Occupied, required Object Capacity}) =>
@@ -516,9 +497,6 @@ class TranslationsSpeciesDe {
 
   /// de: 'Name der Art'
   String get name => 'Name der Art';
-
-  /// de: 'Lateinischer Name'
-  String get latin_name => 'Lateinischer Name';
 
   /// de: 'Art'
   String get detail_title => 'Art';
@@ -675,8 +653,6 @@ class TranslationsContactsDe {
 
   late final TranslationsContactsSectionsDe sections =
       TranslationsContactsSectionsDe.internal(_root);
-  late final TranslationsContactsActionButtonDe action_button =
-      TranslationsContactsActionButtonDe.internal(_root);
   late final TranslationsContactsOverviewDe overview =
       TranslationsContactsOverviewDe.internal(_root);
   late final TranslationsContactsCardDe card =
@@ -809,19 +785,6 @@ class TranslationsBreedingPairsDe {
   /// de: '{{count}} Käfige'
   String cages_count({required Object Count}) => '${Count} Käfige';
 
-  /// de: '{{count}} aktive Brut'
-  String active_broods_one({required Object Count}) => '${Count} aktive Brut';
-
-  /// de: '{{count}} aktive Bruten'
-  String active_broods_other({required Object Count}) =>
-      '${Count} aktive Bruten';
-
-  /// de: '{{count}} Brut'
-  String broods_total_one({required Object Count}) => '${Count} Brut';
-
-  /// de: '{{count}} Bruten'
-  String broods_total_other({required Object Count}) => '${Count} Bruten';
-
   late final TranslationsBreedingPairsBroodStatusDe brood_status =
       TranslationsBreedingPairsBroodStatusDe.internal(_root);
 
@@ -870,15 +833,6 @@ class TranslationsResourcesDe {
 
   /// de: 'Ressourcen'
   String get title => 'Ressourcen';
-
-  /// de: '(zero) {In keinem Vogel verwendet} (one) {Verwendet in einem Vogel} (other) {Verwendet in {{n}} Vögel}'
-  String usage_count({required num count, required Object N}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-        count,
-        zero: 'In keinem Vogel verwendet',
-        one: 'Verwendet in einem Vogel',
-        other: 'Verwendet in ${N} Vögel',
-      );
 
   late final TranslationsResourcesSectionDe section =
       TranslationsResourcesSectionDe.internal(_root);
@@ -954,14 +908,8 @@ class TranslationsPedigreeDe {
   /// de: 'Nachkommen'
   String get section_descendants => 'Nachkommen';
 
-  /// de: 'Keine Nachkommen erfasst'
-  String get no_descendants => 'Keine Nachkommen erfasst';
-
   /// de: 'Unbekannt'
   String get unknown => 'Unbekannt';
-
-  /// de: 'Elternteil zuweisen'
-  String get assign_parent => 'Elternteil zuweisen';
 
   /// de: 'Vater hinzufügen'
   String get add_father => 'Vater hinzufügen';
@@ -1005,9 +953,6 @@ class TranslationsPedigreeDe {
 
   late final TranslationsPedigreeStatsDe stats =
       TranslationsPedigreeStatsDe.internal(_root);
-
-  /// de: 'Wischen für mehr Übersicht'
-  String get swipe_hint => 'Wischen für mehr Übersicht';
 
   /// de: 'Externer Ahne'
   String get external => 'Externer Ahne';
@@ -1123,28 +1068,11 @@ class TranslationsBirdDe {
   /// de: 'Vogel hinzufügen'
   String get add => 'Vogel hinzufügen';
 
-  /// de: 'Farbe auswählen'
-  String get select_color_label => 'Farbe auswählen';
-
-  /// de: 'Art auswählen'
-  String get select_species_label => 'Art auswählen';
-
-  /// de: 'Voliere auswählen'
-  String get select_cage_label => 'Voliere auswählen';
-
-  /// de: 'Besitzer auswählen'
-  String get select_owner_label => 'Besitzer auswählen';
-
   /// de: 'Verkauft an auswählen'
   String get select_sold_to_label => 'Verkauft an auswählen';
 
   /// de: 'Gekauft von auswählen'
   String get select_bought_from_label => 'Gekauft von auswählen';
-
-  /// de: 'Erstellt am {{DateTime date}} um {{time}}'
-  String created_information(
-          {required Object DateTimeDate, required Object Time}) =>
-      'Erstellt am ${DateTimeDate} um ${Time}';
 
   late final TranslationsBirdTabsDe tabs =
       TranslationsBirdTabsDe.internal(_root);
@@ -1152,11 +1080,6 @@ class TranslationsBirdDe {
       TranslationsBirdSummaryDe.internal(_root);
   late final TranslationsBirdSectionsDe sections =
       TranslationsBirdSectionsDe.internal(_root);
-
-  /// de: 'Fotos, Eltern, Zustand und Verkauf ergänzt du nach dem Anlegen.'
-  String get more_after_save =>
-      'Fotos, Eltern, Zustand und Verkauf ergänzt du nach dem Anlegen.';
-
   late final TranslationsBirdProfileDe profile =
       TranslationsBirdProfileDe.internal(_root);
   late final TranslationsBirdCreateDe create =
@@ -1199,9 +1122,6 @@ class TranslationsPairDetailDe {
 
   /// de: 'Start: {{date}}'
   String start_label({required Object Date}) => 'Start: ${Date}';
-
-  /// de: 'Keine aktive Brut'
-  String get no_current_brood => 'Keine aktive Brut';
 
   late final TranslationsPairDetailKpiDe kpi =
       TranslationsPairDetailKpiDe.internal(_root);
@@ -1249,43 +1169,11 @@ class TranslationsBroodDe {
   /// de: 'Seit {{date}}'
   String since({required Object Date}) => 'Seit ${Date}';
 
-  /// de: '(zero) {Keine Eier} (one) {1 Ei} (other) {{{count}} Eier}'
-  String eggs_count({required num count, required Object Count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-        count,
-        zero: 'Keine Eier',
-        one: '1 Ei',
-        other: '${Count} Eier',
-      );
-
   late final TranslationsBroodKpiDe kpi =
       TranslationsBroodKpiDe.internal(_root);
 
-  /// de: '(zero) {Keine geschlüpft} (one) {1 geschlüpft} (other) {{{count}} geschlüpft}'
-  String hatched_count({required num count, required Object Count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-        count,
-        zero: 'Keine geschlüpft',
-        one: '1 geschlüpft',
-        other: '${Count} geschlüpft',
-      );
-
-  /// de: '(zero) {Keine ausgeflogen} (one) {1 ausgeflogen} (other) {{{count}} ausgeflogen}'
-  String fledged_count({required num count, required Object Count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-        count,
-        zero: 'Keine ausgeflogen',
-        one: '1 ausgeflogen',
-        other: '${Count} ausgeflogen',
-      );
-
   /// de: 'Notizen (optional)'
   String get notes => 'Notizen (optional)';
-
-  /// de: 'Erstellt am {{DateTime date}} um {{time}}'
-  String created_information(
-          {required Object DateTimeDate, required Object Time}) =>
-      'Erstellt am ${DateTimeDate} um ${Time}';
 }
 
 // Path: egg
@@ -1342,29 +1230,11 @@ class TranslationsCommonDe {
   late final TranslationsCommonSaleStatusDe sale_status =
       TranslationsCommonSaleStatusDe.internal(_root);
 
-  /// de: 'Alle'
-  String get all_label => 'Alle';
-
-  /// de: 'Mehr'
-  String get more_label => 'Mehr';
-
-  /// de: 'Weniger'
-  String get less_label => 'Weniger';
-
   /// de: 'Suchen'
   String get search => 'Suchen';
 
   /// de: 'Suchen ...'
   String get search_hint => 'Suchen ...';
-
-  /// de: '(zero) {Keine Vögel} (one) {1 Vogel} (other) {{{count}} Vögel}'
-  String countbird({required num count, required Object Count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-        count,
-        zero: 'Keine Vögel',
-        one: '1 Vogel',
-        other: '${Count} Vögel',
-      );
 
   /// de: 'Optional'
   String get optional => 'Optional';
@@ -1393,30 +1263,6 @@ class TranslationsCommonDe {
       TranslationsCommonSellDe.internal(_root);
   late final TranslationsCommonBoughtDe bought =
       TranslationsCommonBoughtDe.internal(_root);
-
-  /// de: '(one) {Ei} (other) {Eier}'
-  String eggs_short({required num n}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-        n,
-        one: 'Ei',
-        other: 'Eier',
-      );
-
-  /// de: 'gel.'
-  String get laid_short => 'gel.';
-
-  /// de: 'bef.'
-  String get fertilzed_short => 'bef.';
-
-  /// de: 'geschl.'
-  String get hatched_short => 'geschl.';
-
-  /// de: 'ausgef.'
-  String get fledged_short => 'ausgef.';
-
-  /// de: 'gest.'
-  String get died_short => 'gest.';
-
   late final TranslationsCommonSortingDe sorting =
       TranslationsCommonSortingDe.internal(_root);
 
@@ -1440,9 +1286,6 @@ class TranslationsCommonDe {
 
   /// de: 'Gelegt'
   String get laid => 'Gelegt';
-
-  /// de: 'Befruchtet'
-  String get fertilzed => 'Befruchtet';
 
   /// de: 'Geschlüpft'
   String get hatched => 'Geschlüpft';
@@ -1489,9 +1332,6 @@ class TranslationsCommonDe {
   /// de: 'Zum Verkauf'
   String get is_for_sale => 'Zum Verkauf';
 
-  /// de: 'Ja'
-  String get yes => 'Ja';
-
   /// de: 'Nein'
   String get no => 'Nein';
 
@@ -1535,31 +1375,11 @@ class TranslationsAuthDe {
   /// de: 'Anmelden'
   String get sign_in => 'Anmelden';
 
-  /// de: 'Registrieren'
-  String get sign_up => 'Registrieren';
-
-  /// de: 'Passwort bestätigen'
-  String get confirm_password => 'Passwort bestätigen';
-
-  /// de: 'Passwörter stimmen nicht überein'
-  String get passwords_do_not_match => 'Passwörter stimmen nicht überein';
-
-  /// de: 'Konto erstellen'
-  String get create_account => 'Konto erstellen';
-
   /// de: 'Vorname'
   String get first_name => 'Vorname';
 
   /// de: 'Nachname'
   String get last_name => 'Nachname';
-
-  /// de: 'Melden Sie sich an, um fortzufahren. Wenn Sie noch kein Konto haben, können Sie eines erstellen. Wechseln Sie einfach zur Registerkarte "Konto erstellen".'
-  String get sign_in_text =>
-      'Melden Sie sich an, um fortzufahren. Wenn Sie noch kein Konto haben, können Sie eines erstellen. Wechseln Sie einfach zur Registerkarte "Konto erstellen".';
-
-  /// de: 'Erstellen Sie ein Konto, um fortzufahren. Wenn Sie bereits ein Konto haben, können Sie sich einfach anmelden. Wechseln Sie einfach zur Registerkarte "Anmelden".'
-  String get sign_up_text =>
-      'Erstellen Sie ein Konto, um fortzufahren. Wenn Sie bereits ein Konto haben, können Sie sich einfach anmelden. Wechseln Sie einfach zur Registerkarte "Anmelden".';
 
   late final TranslationsAuthValidatorsDe validators =
       TranslationsAuthValidatorsDe.internal(_root);
@@ -1828,27 +1648,6 @@ class TranslationsDocumentsDe {
       TranslationsDocumentsPedigreeDe.internal(_root);
   late final TranslationsDocumentsReceiptDe receipt =
       TranslationsDocumentsReceiptDe.internal(_root);
-}
-
-// Path: snackbars
-class TranslationsSnackbarsDe {
-  TranslationsSnackbarsDe.internal(this._root);
-
-  final Translations _root; // ignore: unused_field
-
-  // Translations
-
-  /// de: 'Anmeldung fehlgeschlagen, bitte überprüfen Sie Ihre Anmeldedaten und Ihre Internetverbindung.'
-  String get sign_in_failed =>
-      'Anmeldung fehlgeschlagen, bitte überprüfen Sie Ihre Anmeldedaten und Ihre Internetverbindung.';
-
-  /// de: 'Registrierung fehlgeschlagen, bitte überprüfen Sie Ihre Eingaben und Ihre Internetverbindung.'
-  String get sign_up_failed =>
-      'Registrierung fehlgeschlagen, bitte überprüfen Sie Ihre Eingaben und Ihre Internetverbindung.';
-
-  /// de: 'Registrierung erfolgreich, Sie werden automatisch angemeldet.'
-  String get sign_up_success =>
-      'Registrierung erfolgreich, Sie werden automatisch angemeldet.';
 }
 
 // Path: home
@@ -2802,12 +2601,6 @@ class TranslationsFinancesViewDe {
   /// de: 'Keine Buchungen im Zeitraum'
   String get empty => 'Keine Buchungen im Zeitraum';
 
-  /// de: 'Nach Kategorie filtern'
-  String get categories_filter_title => 'Nach Kategorie filtern';
-
-  /// de: 'Alle Kategorien'
-  String get all_categories => 'Alle Kategorien';
-
   /// de: 'Erfasse Einnahmen und Ausgaben – etwa Futter, Tierarzt oder Verkäufe.'
   String get empty_message =>
       'Erfasse Einnahmen und Ausgaben – etwa Futter, Tierarzt oder Verkäufe.';
@@ -2851,9 +2644,6 @@ class TranslationsFinancesScopeDe {
   /// de: 'Bis'
   String get to_short => 'Bis';
 
-  /// de: 'Datum wählen'
-  String get pick_date => 'Datum wählen';
-
   /// de: 'Vorheriger Zeitraum'
   String get previous => 'Vorheriger Zeitraum';
 
@@ -2872,17 +2662,11 @@ class TranslationsFinancesFilterDe {
   /// de: 'Vogel'
   String get bird => 'Vogel';
 
-  /// de: 'Zeitraum'
-  String get date_range => 'Zeitraum';
-
   /// de: 'Von'
   String get from => 'Von';
 
   /// de: 'Bis'
   String get to => 'Bis';
-
-  /// de: 'Alle'
-  String get all_years => 'Alle';
 }
 
 // Path: finances.sorting
@@ -3089,27 +2873,6 @@ class TranslationsAccountUserDe {
 
   /// de: 'Nachname: {{value}}'
   String last_name({required Object Value}) => 'Nachname: ${Value}';
-}
-
-// Path: account.events
-class TranslationsAccountEventsDe {
-  TranslationsAccountEventsDe.internal(this._root);
-
-  final Translations _root; // ignore: unused_field
-
-  // Translations
-
-  /// de: 'Wechsel fehlgeschlagen: {{error}}'
-  String switch_failed({required Object Error}) =>
-      'Wechsel fehlgeschlagen: ${Error}';
-
-  /// de: '(one) {1 Eintrag übertragen. Lokal-Modus aktiv.} (other) {{{count}} Einträge übertragen. Lokal-Modus aktiv.}'
-  String switched_to_local({required num count, required Object Count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-        count,
-        one: '1 Eintrag übertragen. Lokal-Modus aktiv.',
-        other: '${Count} Einträge übertragen. Lokal-Modus aktiv.',
-      );
 }
 
 // Path: account.demo
@@ -3432,14 +3195,6 @@ class TranslationsBackupExternalDe {
 
   /// de: 'Zuletzt extern gesichert: heute'
   String get today => 'Zuletzt extern gesichert: heute';
-
-  /// de: '(one) {Zuletzt extern gesichert: vor 1 Tag} (other) {Zuletzt extern gesichert: vor {{count}} Tagen}'
-  String days_ago({required num count, required Object Count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(
-        count,
-        one: 'Zuletzt extern gesichert: vor 1 Tag',
-        other: 'Zuletzt extern gesichert: vor ${Count} Tagen',
-      );
 }
 
 // Path: backup.actions
@@ -3450,20 +3205,11 @@ class TranslationsBackupActionsDe {
 
   // Translations
 
-  /// de: 'Letztes Backup teilen'
-  String get share_latest => 'Letztes Backup teilen';
-
-  /// de: 'Backup jetzt erstellen'
-  String get create_now => 'Backup jetzt erstellen';
-
   /// de: 'Backup erstellen & speichern'
   String get create_and_save => 'Backup erstellen & speichern';
 
   /// de: 'Backup wiederherstellen'
   String get restore => 'Backup wiederherstellen';
-
-  /// de: 'Alle Backups verwalten…'
-  String get manage => 'Alle Backups verwalten…';
 
   /// de: 'Neu'
   String get kNew => 'Neu';
@@ -3561,10 +3307,6 @@ class TranslationsBackupRestoreDialogDe {
 
   /// de: 'Backup wiederherstellen'
   String get title => 'Backup wiederherstellen';
-
-  /// de: 'Aktuelle lokale Daten werden mit dem ausgewählten Backup überschrieben. Fortfahren?'
-  String get content_picked =>
-      'Aktuelle lokale Daten werden mit dem ausgewählten Backup überschrieben. Fortfahren?';
 
   /// de: 'Aktuelle lokale Daten werden mit dem Backup "{{name}}" überschrieben. Fortfahren?'
   String content_named({required Object Name}) =>
@@ -3682,14 +3424,8 @@ class TranslationsBackupCloudDe {
   /// de: 'Automatisch in Cloud sichern'
   String get enable => 'Automatisch in Cloud sichern';
 
-  /// de: 'Cloud-Ordner wählen…'
-  String get choose_location => 'Cloud-Ordner wählen…';
-
   /// de: 'Kein Cloud-Ordner gewählt'
   String get location_none => 'Kein Cloud-Ordner gewählt';
-
-  /// de: 'Ziel: {{name}}'
-  String location_set({required Object Name}) => 'Ziel: ${Name}';
 
   /// de: 'Jetzt synchronisieren'
   String get sync_now => 'Jetzt synchronisieren';
@@ -3984,24 +3720,6 @@ class TranslationsContactsSectionsDe {
   String get meta => 'Metadaten';
 }
 
-// Path: contacts.action_button
-class TranslationsContactsActionButtonDe {
-  TranslationsContactsActionButtonDe.internal(this._root);
-
-  final Translations _root; // ignore: unused_field
-
-  // Translations
-
-  /// de: 'Webseite öffnen'
-  String get open_website_tooltipp => 'Webseite öffnen';
-
-  /// de: 'E-Mail schreiben'
-  String get send_email_tooltipp => 'E-Mail schreiben';
-
-  /// de: 'Anrufen'
-  String get call_tooltipp => 'Anrufen';
-}
-
 // Path: contacts.overview
 class TranslationsContactsOverviewDe {
   TranslationsContactsOverviewDe.internal(this._root);
@@ -4018,9 +3736,6 @@ class TranslationsContactsOverviewDe {
 
   /// de: '{{count}} verkauft'
   String sold_chip({required Object Count}) => '${Count} verkauft';
-
-  /// de: 'Alle Kontakte'
-  String get all_contacts => 'Alle Kontakte';
 
   /// de: 'Name, Ort suchen …'
   String get search_hint => 'Name, Ort suchen …';
@@ -4402,17 +4117,11 @@ class TranslationsBirdsOverviewDe {
   /// de: '{{count}} Verkauf'
   String for_sale({required Object Count}) => '${Count} Verkauf';
 
-  /// de: 'Gruppieren: Käfig'
-  String get group_by_cage => 'Gruppieren: Käfig';
-
   /// de: 'Ohne Käfig'
   String get no_cage => 'Ohne Käfig';
 
   /// de: 'Vögel'
   String get birds_label => 'Vögel';
-
-  /// de: 'Verkauf'
-  String get sale_badge => 'Verkauf';
 
   /// de: 'Keine Vögel gefunden'
   String get empty => 'Keine Vögel gefunden';
@@ -4471,9 +4180,6 @@ class TranslationsBirdsFilterDe {
 
   /// de: '{{count}} Vögel anzeigen'
   String show_results({required Object Count}) => '${Count} Vögel anzeigen';
-
-  /// de: 'Sortieren'
-  String get sort_title => 'Sortieren';
 
   /// de: 'Weitere'
   String get more_title => 'Weitere';
@@ -4615,9 +4321,6 @@ class TranslationsPedigreeStatsDe {
 
   /// de: 'Inzucht'
   String get inbreeding => 'Inzucht';
-
-  /// de: 'Keine Inzucht'
-  String get no_inbreeding => 'Keine Inzucht';
 }
 
 // Path: bird.tabs
@@ -4630,9 +4333,6 @@ class TranslationsBirdTabsDe {
 
   /// de: 'Allgemein'
   String get general => 'Allgemein';
-
-  /// de: 'Zustand'
-  String get state_and_life => 'Zustand';
 
   /// de: 'Zucht'
   String get breeding => 'Zucht';
@@ -5077,9 +4777,6 @@ class TranslationsCommonUnitDe {
 
   /// de: 'm'
   String get m => 'm';
-
-  /// de: 'cm'
-  String get cm => 'cm';
 }
 
 // Path: common.hint
@@ -5211,22 +4908,11 @@ class TranslationsAuthValidatorsDe {
   /// de: 'Bitte geben Sie eine gültige E-Mail-Adresse ein'
   String get email => 'Bitte geben Sie eine gültige E-Mail-Adresse ein';
 
-  /// de: 'Bitte geben Sie eine gültige E-Mail-Adresse ein'
-  String get email_format => 'Bitte geben Sie eine gültige E-Mail-Adresse ein';
-
   /// de: 'Bitte geben Sie ein Passwort ein'
   String get password => 'Bitte geben Sie ein Passwort ein';
 
-  /// de: 'Das Passwort muss mindestens 6 Zeichen lang sein'
-  String get password_length =>
-      'Das Passwort muss mindestens 6 Zeichen lang sein';
-
   /// de: 'Bitte geben Sie Ihren Vornamen ein'
   String get first_name => 'Bitte geben Sie Ihren Vornamen ein';
-
-  /// de: 'Der Vorname muss mindestens 3 Zeichen lang sein'
-  String get first_name_length =>
-      'Der Vorname muss mindestens 3 Zeichen lang sein';
 
   /// de: 'Bitte geben Sie Ihren Nachnamen ein'
   String get last_name => 'Bitte geben Sie Ihren Nachnamen ein';
@@ -5993,9 +5679,6 @@ class TranslationsExportHeaderDe {
 
   /// de: 'Platzhalter antippen zum Einfügen'
   String get placeholders_hint => 'Platzhalter antippen zum Einfügen';
-
-  /// de: 'Vorschau'
-  String get preview_title => 'Vorschau';
 
   /// de: 'Bestandsliste'
   String get preview_list => 'Bestandsliste';
@@ -8314,15 +7997,6 @@ class TranslationsBirdSectionsPhotosDe {
   /// de: 'Fotos dieses Vogels verwalten'
   String get sub_title => 'Fotos dieses Vogels verwalten';
 
-  /// de: 'Kamera'
-  String get add_camera => 'Kamera';
-
-  /// de: 'Galerie'
-  String get add_gallery => 'Galerie';
-
-  /// de: 'Speichere den Vogel zuerst, um Fotos hinzuzufügen.'
-  String get save_first => 'Speichere den Vogel zuerst, um Fotos hinzuzufügen.';
-
   /// de: 'Noch keine Fotos'
   String get empty => 'Noch keine Fotos';
 
@@ -8332,14 +8006,8 @@ class TranslationsBirdSectionsPhotosDe {
   /// de: 'Löschen'
   String get delete_confirm => 'Löschen';
 
-  /// de: 'Fotos verwalten'
-  String get manage => 'Fotos verwalten';
-
   /// de: 'Foto aufnehmen'
   String get capture => 'Foto aufnehmen';
-
-  /// de: 'oder aus Galerie wählen · mehrere möglich'
-  String get capture_sub => 'oder aus Galerie wählen · mehrere möglich';
 
   /// de: 'Fotos dieses Vogels'
   String get section_label => 'Fotos dieses Vogels';
@@ -8349,9 +8017,6 @@ class TranslationsBirdSectionsPhotosDe {
 
   /// de: 'Titel'
   String get cover_badge => 'Titel';
-
-  /// de: 'Als Titelbild festlegen'
-  String get set_cover => 'Als Titelbild festlegen';
 
   /// de: 'Entfernen'
   String get remove => 'Entfernen';
@@ -8368,12 +8033,6 @@ class TranslationsBirdSectionsPhotosDe {
 
   /// de: 'Fertig'
   String get done => 'Fertig';
-
-  /// de: '{{count}} Foto'
-  String count_preview_one({required Object Count}) => '${Count} Foto';
-
-  /// de: '{{count}} Fotos'
-  String count_preview_other({required Object Count}) => '${Count} Fotos';
 
   /// de: 'Foto wird geladen'
   String get loading => 'Foto wird geladen';

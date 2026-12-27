@@ -116,9 +116,6 @@ class TranslationsEs extends Translations
   late final _TranslationsDocumentsEs documents =
       _TranslationsDocumentsEs._(_root);
   @override
-  late final _TranslationsSnackbarsEs snackbars =
-      _TranslationsSnackbarsEs._(_root);
-  @override
   late final _TranslationsHomeEs home = _TranslationsHomeEs._(_root);
   @override
   late final _TranslationsCalendarEs calendar =
@@ -260,10 +257,6 @@ class _TranslationsAccountEs extends TranslationsAccountDe {
   @override
   String get title => 'Cuenta';
   @override
-  String get logout => 'Cerrar sesión';
-  @override
-  String get switch_to_local => 'Cambiar a modo local';
-  @override
   late final _TranslationsAccountSwitchToLocalDialogEs switch_to_local_dialog =
       _TranslationsAccountSwitchToLocalDialogEs._(_root);
   @override
@@ -284,9 +277,6 @@ class _TranslationsAccountEs extends TranslationsAccountDe {
   @override
   late final _TranslationsAccountUserEs user =
       _TranslationsAccountUserEs._(_root);
-  @override
-  late final _TranslationsAccountEventsEs events =
-      _TranslationsAccountEventsEs._(_root);
   @override
   late final _TranslationsAccountDemoEs demo =
       _TranslationsAccountDemoEs._(_root);
@@ -321,11 +311,6 @@ class _TranslationsBackupEs extends TranslationsBackupDe {
   String get empty => 'Todavía no hay copias de seguridad.';
   @override
   String get loading => 'Cargando…';
-  @override
-  String get no_backup_yet => 'Todavía no hay copia de seguridad';
-  @override
-  String last_backup({required Object Date}) =>
-      'Última copia de seguridad: ${Date}';
   @override
   late final _TranslationsBackupExternalEs external =
       _TranslationsBackupExternalEs._(_root);
@@ -488,8 +473,6 @@ class _TranslationsCagesEs extends TranslationsCagesDe {
   String get capacity_missing_hint =>
       'Capacidad no definida — introduce un valor';
   @override
-  String get empty_badge => 'VACÍA';
-  @override
   String places_occupied(
           {required Object Occupied, required Object Capacity}) =>
       '${Occupied}/${Capacity} plazas ocupadas';
@@ -530,8 +513,6 @@ class _TranslationsSpeciesEs extends TranslationsSpeciesDe {
   String get delete => '¿Eliminar la especie?';
   @override
   String get name => 'Nombre de la especie';
-  @override
-  String get latin_name => 'Nombre latino';
   @override
   String get detail_title => 'Especie';
   @override
@@ -650,9 +631,6 @@ class _TranslationsContactsEs extends TranslationsContactsDe {
   late final _TranslationsContactsSectionsEs sections =
       _TranslationsContactsSectionsEs._(_root);
   @override
-  late final _TranslationsContactsActionButtonEs action_button =
-      _TranslationsContactsActionButtonEs._(_root);
-  @override
   late final _TranslationsContactsOverviewEs overview =
       _TranslationsContactsOverviewEs._(_root);
   @override
@@ -762,15 +740,6 @@ class _TranslationsBreedingPairsEs extends TranslationsBreedingPairsDe {
   @override
   String cages_count({required Object Count}) => '${Count} jaulas';
   @override
-  String active_broods_one({required Object Count}) => '${Count} nidada activa';
-  @override
-  String active_broods_other({required Object Count}) =>
-      '${Count} nidadas activas';
-  @override
-  String broods_total_one({required Object Count}) => '${Count} nidada';
-  @override
-  String broods_total_other({required Object Count}) => '${Count} nidadas';
-  @override
   late final _TranslationsBreedingPairsBroodStatusEs brood_status =
       _TranslationsBreedingPairsBroodStatusEs._(_root);
   @override
@@ -811,14 +780,6 @@ class _TranslationsResourcesEs extends TranslationsResourcesDe {
   // Translations
   @override
   String get title => 'Recursos';
-  @override
-  String usage_count({required num count, required Object N}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
-        count,
-        zero: 'No se usa en ningún pájaro',
-        one: 'Se usa en un pájaro',
-        other: 'Se usa en ${N} pájaros',
-      );
   @override
   late final _TranslationsResourcesSectionEs section =
       _TranslationsResourcesSectionEs._(_root);
@@ -897,11 +858,7 @@ class _TranslationsPedigreeEs extends TranslationsPedigreeDe {
   @override
   String get section_descendants => 'Descendientes';
   @override
-  String get no_descendants => 'No hay descendientes registrados';
-  @override
   String get unknown => 'Desconocido';
-  @override
-  String get assign_parent => 'Asignar progenitor';
   @override
   String get add_father => 'Añadir padre';
   @override
@@ -932,8 +889,6 @@ class _TranslationsPedigreeEs extends TranslationsPedigreeDe {
   @override
   late final _TranslationsPedigreeStatsEs stats =
       _TranslationsPedigreeStatsEs._(_root);
-  @override
-  String get swipe_hint => 'Desliza para ver mejor';
   @override
   String get external => 'Antepasado externo';
   @override
@@ -1023,21 +978,9 @@ class _TranslationsBirdEs extends TranslationsBirdDe {
   @override
   String get add => 'Añadir pájaro';
   @override
-  String get select_color_label => 'Seleccionar color';
-  @override
-  String get select_species_label => 'Seleccionar especie';
-  @override
-  String get select_cage_label => 'Seleccionar pajarera';
-  @override
-  String get select_owner_label => 'Seleccionar propietario';
-  @override
   String get select_sold_to_label => 'Seleccionar comprador';
   @override
   String get select_bought_from_label => 'Seleccionar vendedor';
-  @override
-  String created_information(
-          {required Object DateTimeDate, required Object Time}) =>
-      'Creado el ${DateTimeDate} a las ${Time}';
   @override
   late final _TranslationsBirdTabsEs tabs = _TranslationsBirdTabsEs._(_root);
   @override
@@ -1046,9 +989,6 @@ class _TranslationsBirdEs extends TranslationsBirdDe {
   @override
   late final _TranslationsBirdSectionsEs sections =
       _TranslationsBirdSectionsEs._(_root);
-  @override
-  String get more_after_save =>
-      'Fotos, padres, estado y venta se añaden después de crear el ave.';
   @override
   late final _TranslationsBirdProfileEs profile =
       _TranslationsBirdProfileEs._(_root);
@@ -1087,8 +1027,6 @@ class _TranslationsPairDetailEs extends TranslationsPairDetailDe {
   @override
   String start_label({required Object Date}) => 'Inicio: ${Date}';
   @override
-  String get no_current_brood => 'No hay nidada activa';
-  @override
   late final _TranslationsPairDetailKpiEs kpi =
       _TranslationsPairDetailKpiEs._(_root);
   @override
@@ -1126,37 +1064,9 @@ class _TranslationsBroodEs extends TranslationsBroodDe {
   @override
   String since({required Object Date}) => 'Desde el ${Date}';
   @override
-  String eggs_count({required num count, required Object Count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
-        count,
-        zero: 'Sin huevos',
-        one: '1 huevo',
-        other: '${Count} huevos',
-      );
-  @override
   late final _TranslationsBroodKpiEs kpi = _TranslationsBroodKpiEs._(_root);
   @override
-  String hatched_count({required num count, required Object Count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
-        count,
-        zero: 'Ninguno eclosionado',
-        one: '1 eclosionado',
-        other: '${Count} eclosionados',
-      );
-  @override
-  String fledged_count({required num count, required Object Count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
-        count,
-        zero: 'Ninguno volado',
-        one: '1 volantón',
-        other: '${Count} volantones',
-      );
-  @override
   String get notes => 'Notas (opcional)';
-  @override
-  String created_information(
-          {required Object DateTimeDate, required Object Time}) =>
-      'Creado el ${DateTimeDate} a las ${Time}';
 }
 
 // Path: egg
@@ -1210,23 +1120,9 @@ class _TranslationsCommonEs extends TranslationsCommonDe {
   late final _TranslationsCommonSaleStatusEs sale_status =
       _TranslationsCommonSaleStatusEs._(_root);
   @override
-  String get all_label => 'Todos';
-  @override
-  String get more_label => 'Más';
-  @override
-  String get less_label => 'Menos';
-  @override
   String get search => 'Buscar';
   @override
   String get search_hint => 'Buscar ...';
-  @override
-  String countbird({required num count, required Object Count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
-        count,
-        zero: 'Sin pájaros',
-        one: '1 pájaro',
-        other: '${Count} pájaros',
-      );
   @override
   String get optional => 'Opcional';
   @override
@@ -1250,23 +1146,6 @@ class _TranslationsCommonEs extends TranslationsCommonDe {
   late final _TranslationsCommonBoughtEs bought =
       _TranslationsCommonBoughtEs._(_root);
   @override
-  String eggs_short({required num n}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
-        n,
-        one: 'Huevo',
-        other: 'Huevos',
-      );
-  @override
-  String get laid_short => 'pue.';
-  @override
-  String get fertilzed_short => 'fec.';
-  @override
-  String get hatched_short => 'ecl.';
-  @override
-  String get fledged_short => 'vol.';
-  @override
-  String get died_short => 'mue.';
-  @override
   late final _TranslationsCommonSortingEs sorting =
       _TranslationsCommonSortingEs._(_root);
   @override
@@ -1283,8 +1162,6 @@ class _TranslationsCommonEs extends TranslationsCommonDe {
   String get clutches => 'Puestas';
   @override
   String get laid => 'Puesto';
-  @override
-  String get fertilzed => 'Fecundado';
   @override
   String get hatched => 'Eclosionado';
   @override
@@ -1316,8 +1193,6 @@ class _TranslationsCommonEs extends TranslationsCommonDe {
   String get partner => 'Pareja';
   @override
   String get is_for_sale => 'En venta';
-  @override
-  String get yes => 'Sí';
   @override
   String get no => 'No';
   @override
@@ -1360,23 +1235,9 @@ class _TranslationsAuthEs extends TranslationsAuthDe {
   @override
   String get sign_in => 'Iniciar sesión';
   @override
-  String get sign_up => 'Registrarse';
-  @override
-  String get confirm_password => 'Confirmar contraseña';
-  @override
-  String get passwords_do_not_match => 'Las contraseñas no coinciden';
-  @override
-  String get create_account => 'Crear cuenta';
-  @override
   String get first_name => 'Nombre';
   @override
   String get last_name => 'Apellidos';
-  @override
-  String get sign_in_text =>
-      'Inicia sesión para continuar. Si todavía no tienes cuenta, puedes crear una. Cambia simplemente a la pestaña «Crear cuenta».';
-  @override
-  String get sign_up_text =>
-      'Crea una cuenta para continuar. Si ya tienes cuenta, puedes iniciar sesión sin más. Cambia simplemente a la pestaña «Iniciar sesión».';
   @override
   late final _TranslationsAuthValidatorsEs validators =
       _TranslationsAuthValidatorsEs._(_root);
@@ -1654,26 +1515,6 @@ class _TranslationsDocumentsEs extends TranslationsDocumentsDe {
   @override
   late final _TranslationsDocumentsReceiptEs receipt =
       _TranslationsDocumentsReceiptEs._(_root);
-}
-
-// Path: snackbars
-class _TranslationsSnackbarsEs extends TranslationsSnackbarsDe {
-  _TranslationsSnackbarsEs._(TranslationsEs root)
-      : this._root = root,
-        super.internal(root);
-
-  final TranslationsEs _root; // ignore: unused_field
-
-  // Translations
-  @override
-  String get sign_in_failed =>
-      'No se ha podido iniciar sesión, comprueba tus credenciales y tu conexión a Internet.';
-  @override
-  String get sign_up_failed =>
-      'No se ha podido completar el registro, comprueba tus datos y tu conexión a Internet.';
-  @override
-  String get sign_up_success =>
-      'Registro correcto, se iniciará tu sesión automáticamente.';
 }
 
 // Path: home
@@ -2509,10 +2350,6 @@ class _TranslationsFinancesViewEs extends TranslationsFinancesViewDe {
   @override
   String get empty => 'Sin movimientos en el periodo';
   @override
-  String get categories_filter_title => 'Filtrar por categoría';
-  @override
-  String get all_categories => 'Todas las categorías';
-  @override
   String get empty_message =>
       'Registra ingresos y gastos, por ejemplo comida, veterinario o ventas.';
   @override
@@ -2548,8 +2385,6 @@ class _TranslationsFinancesScopeEs extends TranslationsFinancesScopeDe {
   @override
   String get to_short => 'Hasta';
   @override
-  String get pick_date => 'Elegir fecha';
-  @override
   String get previous => 'Período anterior';
   @override
   String get next => 'Período siguiente';
@@ -2567,13 +2402,9 @@ class _TranslationsFinancesFilterEs extends TranslationsFinancesFilterDe {
   @override
   String get bird => 'Pájaro';
   @override
-  String get date_range => 'Periodo';
-  @override
   String get from => 'Desde';
   @override
   String get to => 'Hasta';
-  @override
-  String get all_years => 'Todos';
 }
 
 // Path: finances.sorting
@@ -2761,27 +2592,6 @@ class _TranslationsAccountUserEs extends TranslationsAccountUserDe {
   String first_name({required Object Value}) => 'Nombre: ${Value}';
   @override
   String last_name({required Object Value}) => 'Apellidos: ${Value}';
-}
-
-// Path: account.events
-class _TranslationsAccountEventsEs extends TranslationsAccountEventsDe {
-  _TranslationsAccountEventsEs._(TranslationsEs root)
-      : this._root = root,
-        super.internal(root);
-
-  final TranslationsEs _root; // ignore: unused_field
-
-  // Translations
-  @override
-  String switch_failed({required Object Error}) =>
-      'El cambio ha fallado: ${Error}';
-  @override
-  String switched_to_local({required num count, required Object Count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
-        count,
-        one: '1 entrada transferida. Modo local activo.',
-        other: '${Count} entradas transferidas. Modo local activo.',
-      );
 }
 
 // Path: account.demo
@@ -3054,13 +2864,6 @@ class _TranslationsBackupExternalEs extends TranslationsBackupExternalDe {
   String get never => 'Nunca guardada externamente';
   @override
   String get today => 'Última copia externa: hoy';
-  @override
-  String days_ago({required num count, required Object Count}) =>
-      (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(
-        count,
-        one: 'Última copia externa: hace 1 día',
-        other: 'Última copia externa: hace ${Count} días',
-      );
 }
 
 // Path: backup.actions
@@ -3073,15 +2876,9 @@ class _TranslationsBackupActionsEs extends TranslationsBackupActionsDe {
 
   // Translations
   @override
-  String get share_latest => 'Compartir última copia';
-  @override
-  String get create_now => 'Crear copia ahora';
-  @override
   String get create_and_save => 'Crear y guardar copia';
   @override
   String get restore => 'Restaurar copia de seguridad';
-  @override
-  String get manage => 'Gestionar todas las copias…';
   @override
   String get kNew => 'Nueva';
 }
@@ -3170,9 +2967,6 @@ class _TranslationsBackupRestoreDialogEs
   // Translations
   @override
   String get title => 'Restaurar copia de seguridad';
-  @override
-  String get content_picked =>
-      'Los datos locales actuales se sobrescribirán con la copia seleccionada. ¿Continuar?';
   @override
   String content_named({required Object Name}) =>
       'Los datos locales actuales se sobrescribirán con la copia\n"${Name}".\n\n¿Continuar?';
@@ -3275,11 +3069,7 @@ class _TranslationsBackupCloudEs extends TranslationsBackupCloudDe {
   @override
   String get enable => 'Guardar automáticamente en la nube';
   @override
-  String get choose_location => 'Elegir carpeta en la nube…';
-  @override
   String get location_none => 'No se ha elegido carpeta en la nube';
-  @override
-  String location_set({required Object Name}) => 'Destino: ${Name}';
   @override
   String get sync_now => 'Sincronizar ahora';
   @override
@@ -3542,24 +3332,6 @@ class _TranslationsContactsSectionsEs extends TranslationsContactsSectionsDe {
   String get meta => 'Metadatos';
 }
 
-// Path: contacts.action_button
-class _TranslationsContactsActionButtonEs
-    extends TranslationsContactsActionButtonDe {
-  _TranslationsContactsActionButtonEs._(TranslationsEs root)
-      : this._root = root,
-        super.internal(root);
-
-  final TranslationsEs _root; // ignore: unused_field
-
-  // Translations
-  @override
-  String get open_website_tooltipp => 'Abrir sitio web';
-  @override
-  String get send_email_tooltipp => 'Escribir correo';
-  @override
-  String get call_tooltipp => 'Llamar';
-}
-
 // Path: contacts.overview
 class _TranslationsContactsOverviewEs extends TranslationsContactsOverviewDe {
   _TranslationsContactsOverviewEs._(TranslationsEs root)
@@ -3575,8 +3347,6 @@ class _TranslationsContactsOverviewEs extends TranslationsContactsOverviewDe {
   String bought_chip({required Object Count}) => '${Count} comprados';
   @override
   String sold_chip({required Object Count}) => '${Count} vendidos';
-  @override
-  String get all_contacts => 'Todos los contactos';
   @override
   String get search_hint => 'Buscar nombre, ciudad …';
   @override
@@ -3931,13 +3701,9 @@ class _TranslationsBirdsOverviewEs extends TranslationsBirdsOverviewDe {
   @override
   String for_sale({required Object Count}) => '${Count} en venta';
   @override
-  String get group_by_cage => 'Agrupar: jaula';
-  @override
   String get no_cage => 'Sin jaula';
   @override
   String get birds_label => 'Pájaros';
-  @override
-  String get sale_badge => 'En venta';
   @override
   String get empty => 'No se han encontrado pájaros';
   @override
@@ -3988,8 +3754,6 @@ class _TranslationsBirdsFilterEs extends TranslationsBirdsFilterDe {
   // Translations
   @override
   String show_results({required Object Count}) => 'Mostrar ${Count} pájaros';
-  @override
-  String get sort_title => 'Ordenar';
   @override
   String get more_title => 'Más';
   @override
@@ -4113,8 +3877,6 @@ class _TranslationsPedigreeStatsEs extends TranslationsPedigreeStatsDe {
   String get descendants => 'Descendientes';
   @override
   String get inbreeding => 'Consanguinidad';
-  @override
-  String get no_inbreeding => 'Sin consanguinidad';
 }
 
 // Path: bird.tabs
@@ -4128,8 +3890,6 @@ class _TranslationsBirdTabsEs extends TranslationsBirdTabsDe {
   // Translations
   @override
   String get general => 'General';
-  @override
-  String get state_and_life => 'Estado';
   @override
   String get breeding => 'Cría';
   @override
@@ -4541,8 +4301,6 @@ class _TranslationsCommonUnitEs extends TranslationsCommonUnitDe {
   // Translations
   @override
   String get m => 'm';
-  @override
-  String get cm => 'cm';
 }
 
 // Path: common.hint
@@ -4661,16 +4419,9 @@ class _TranslationsAuthValidatorsEs extends TranslationsAuthValidatorsDe {
   @override
   String get email => 'Introduce una dirección de correo válida';
   @override
-  String get email_format => 'Introduce una dirección de correo válida';
-  @override
   String get password => 'Introduce una contraseña';
   @override
-  String get password_length =>
-      'La contraseña debe tener al menos 6 caracteres';
-  @override
   String get first_name => 'Introduce tu nombre';
-  @override
-  String get first_name_length => 'El nombre debe tener al menos 3 caracteres';
   @override
   String get last_name => 'Introduce tus apellidos';
 }
@@ -5366,8 +5117,6 @@ class _TranslationsExportHeaderEs extends TranslationsExportHeaderDe {
   String get show_page_numbers => 'Mostrar números de página';
   @override
   String get placeholders_hint => 'Toca un marcador para insertarlo';
-  @override
-  String get preview_title => 'Vista previa';
   @override
   String get preview_list => 'Inventario';
   @override
@@ -7415,31 +7164,19 @@ class _TranslationsBirdSectionsPhotosEs
   @override
   String get sub_title => 'Gestionar las fotos de este pájaro';
   @override
-  String get add_camera => 'Cámara';
-  @override
-  String get add_gallery => 'Galería';
-  @override
-  String get save_first => 'Guarda primero el pájaro para añadir fotos.';
-  @override
   String get empty => 'Todavía no hay fotos';
   @override
   String get delete_title => '¿Eliminar la foto?';
   @override
   String get delete_confirm => 'Eliminar';
   @override
-  String get manage => 'Gestionar fotos';
-  @override
   String get capture => 'Hacer foto';
-  @override
-  String get capture_sub => 'o elegir de la galería · varias posibles';
   @override
   String get section_label => 'Fotos de este pájaro';
   @override
   String get add_tile => 'Añadir';
   @override
   String get cover_badge => 'Portada';
-  @override
-  String get set_cover => 'Establecer como foto de portada';
   @override
   String get remove => 'Quitar';
   @override
@@ -7451,10 +7188,6 @@ class _TranslationsBirdSectionsPhotosEs
       'Toca una foto para verla en grande. Mantén pulsada una foto y arrástrala a otra posición – la primera foto es la de portada y aparece en las listas y en la página de detalle del pájaro.';
   @override
   String get done => 'Listo';
-  @override
-  String count_preview_one({required Object Count}) => '${Count} foto';
-  @override
-  String count_preview_other({required Object Count}) => '${Count} fotos';
   @override
   String get loading => 'Cargando foto';
   @override

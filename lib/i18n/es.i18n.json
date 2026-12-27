@@ -100,8 +100,6 @@
             "yesterday": "Ayer",
             "search_hint": "Buscar movimiento …",
             "empty": "Sin movimientos en el periodo",
-            "categories_filter_title": "Filtrar por categoría",
-            "all_categories": "Todas las categorías",
             "empty_message": "Registra ingresos y gastos, por ejemplo comida, veterinario o ventas.",
             "show_results(count)": "Mostrar {{count}} movimientos",
             "filtered_of(total)": "de {{total}} movimientos",
@@ -115,16 +113,13 @@
             "current_year": "ESTE AÑO",
             "from_short": "Desde",
             "to_short": "Hasta",
-            "pick_date": "Elegir fecha",
             "previous": "Período anterior",
             "next": "Período siguiente"
         },
         "filter": {
             "bird": "Pájaro",
-            "date_range": "Periodo",
             "from": "Desde",
-            "to": "Hasta",
-            "all_years": "Todos"
+            "to": "Hasta"
         },
         "sorting": {
             "date_desc": "Fecha (nuevo → antiguo)",
@@ -152,8 +147,6 @@
     },
     "account": {
         "title": "Cuenta",
-        "logout": "Cerrar sesión",
-        "switch_to_local": "Cambiar a modo local",
         "switch_to_local_dialog": {
             "title": "Cambiar a modo local",
             "content": "Todos tus datos se copiarán del servidor a la base de datos local. Después, la aplicación se reiniciará en modo local.\n\n¿Quieres continuar?",
@@ -188,13 +181,6 @@
             "email(value)": "Correo: {{value}}",
             "first_name(value)": "Nombre: {{value}}",
             "last_name(value)": "Apellidos: {{value}}"
-        },
-        "events": {
-            "switch_failed(error)": "El cambio ha fallado: {{error}}",
-            "switched_to_local(param=count)": {
-                "one": "1 entrada transferida. Modo local activo.",
-                "other": "{{count}} entradas transferidas. Modo local activo."
-            }
         },
         "demo": {
             "section": "Desarrollo",
@@ -420,22 +406,13 @@
         "page_title": "Copias de seguridad",
         "empty": "Todavía no hay copias de seguridad.",
         "loading": "Cargando…",
-        "no_backup_yet": "Todavía no hay copia de seguridad",
-        "last_backup(date)": "Última copia de seguridad: {{date}}",
         "external": {
             "never": "Nunca guardada externamente",
-            "today": "Última copia externa: hoy",
-            "days_ago(param=count)": {
-                "one": "Última copia externa: hace 1 día",
-                "other": "Última copia externa: hace {{count}} días"
-            }
+            "today": "Última copia externa: hoy"
         },
         "actions": {
-            "share_latest": "Compartir última copia",
-            "create_now": "Crear copia ahora",
             "create_and_save": "Crear y guardar copia",
             "restore": "Restaurar copia de seguridad",
-            "manage": "Gestionar todas las copias…",
             "new": "Nueva"
         },
         "manual_section": "Copia de seguridad manual",
@@ -469,7 +446,6 @@
         },
         "restore_dialog": {
             "title": "Restaurar copia de seguridad",
-            "content_picked": "Los datos locales actuales se sobrescribirán con la copia seleccionada. ¿Continuar?",
             "content_named(name)": "Los datos locales actuales se sobrescribirán con la copia\n\"{{name}}\".\n\n¿Continuar?",
             "confirm": "Restaurar"
         },
@@ -507,9 +483,7 @@
         "cloud": {
             "section_title": "Copia en la nube",
             "enable": "Guardar automáticamente en la nube",
-            "choose_location": "Elegir carpeta en la nube…",
             "location_none": "No se ha elegido carpeta en la nube",
-            "location_set(name)": "Destino: {{name}}",
             "sync_now": "Sincronizar ahora",
             "auto_title": "Copia automática en la nube",
             "auto_on": "Activa · guarda tus datos automáticamente",
@@ -625,7 +599,6 @@
         "birds_count_label": "Pájaros",
         "capacity_hint": "Actualmente ocupadas: {{occupied}}. No es posible bajar de {{occupied}}.",
         "capacity_missing_hint": "Capacidad no definida — introduce un valor",
-        "empty_badge": "VACÍA",
         "places_occupied": "{{occupied}}/{{capacity}} plazas ocupadas",
         "empty_filter": "No hay jaulas para este filtro",
         "filters": {
@@ -651,7 +624,6 @@
         "select": "Seleccionar especie",
         "delete": "¿Eliminar la especie?",
         "name": "Nombre de la especie",
-        "latin_name": "Nombre latino",
         "detail_title": "Especie",
         "section": {
             "identity": "Identidad",
@@ -740,16 +712,10 @@
             "address": "Dirección",
             "meta": "Metadatos"
         },
-        "actionButton": {
-            "open_website_tooltipp": "Abrir sitio web",
-            "send_email_tooltipp": "Escribir correo",
-            "call_tooltipp": "Llamar"
-        },
         "overview": {
             "total_label": "Contactos",
             "bought_chip(count)": "{{count}} comprados",
             "sold_chip(count)": "{{count}} vendidos",
-            "all_contacts": "Todos los contactos",
             "search_hint": "Buscar nombre, ciudad …",
             "activity_sold(ring)": "Vendido {{ring}}",
             "activity_bought(ring)": "Comprado {{ring}}"
@@ -848,10 +814,6 @@
         "pair_one": "Pareja",
         "pair_other": "Parejas",
         "cages_count(count)": "{{count}} jaulas",
-        "active_broods_one(count)": "{{count}} nidada activa",
-        "active_broods_other(count)": "{{count}} nidadas activas",
-        "broods_total_one(count)": "{{count}} nidada",
-        "broods_total_other(count)": "{{count}} nidadas",
         "brood_status": {
             "active": "activa",
             "inactive": "en pausa",
@@ -891,11 +853,6 @@
     },
     "resources": {
         "title": "Recursos",
-        "usage_count(param=count)": {
-            "zero": "No se usa en ningún pájaro",
-            "one": "Se usa en un pájaro",
-            "other": "Se usa en {{n}} pájaros"
-        },
         "section": {
             "identity": "Identidad",
             "basics": "Datos básicos",
@@ -937,10 +894,8 @@
         "overview": {
             "subtitle(birds, cages)": "{{birds}} pájaros · {{cages}} jaulas",
             "for_sale(count)": "{{count}} en venta",
-            "group_by_cage": "Agrupar: jaula",
             "no_cage": "Sin jaula",
             "birds_label": "Pájaros",
-            "sale_badge": "En venta",
             "empty": "No se han encontrado pájaros",
             "view_grouped": "Agrupar por pajarera",
             "view_list": "Mostrar como lista",
@@ -958,7 +913,6 @@
         },
         "filter": {
             "show_results(count)": "Mostrar {{count}} pájaros",
-            "sort_title": "Ordenar",
             "more_title": "Más",
             "show_deceased": "Mostrar fallecidos",
             "endangered_only": "Solo especies amenazadas",
@@ -1014,9 +968,7 @@
         "col_ancestors": "Antepasados",
         "section_ancestors": "Ascendientes",
         "section_descendants": "Descendientes",
-        "no_descendants": "No hay descendientes registrados",
         "unknown": "Desconocido",
-        "assign_parent": "Asignar progenitor",
         "add_father": "Añadir padre",
         "add_mother": "Añadir madre",
         "common_ancestor": "Antepasado común (consanguinidad)",
@@ -1034,10 +986,8 @@
             "generations": "Generaciones",
             "ancestors": "Ascendientes",
             "descendants": "Descendientes",
-            "inbreeding": "Consanguinidad",
-            "no_inbreeding": "Sin consanguinidad"
+            "inbreeding": "Consanguinidad"
         },
-        "swipe_hint": "Desliza para ver mejor",
         "external": "Antepasado externo",
         "external_from": "Antepasado externo · criador {{breeder}}",
         "zoom_in": "Acercar",
@@ -1072,16 +1022,10 @@
         "delete": "¿Eliminar el pájaro?",
         "duplicate": "Duplicar pájaro",
         "add": "Añadir pájaro",
-        "select_color_label": "Seleccionar color",
-        "select_species_label": "Seleccionar especie",
-        "select_cage_label": "Seleccionar pajarera",
-        "select_owner_label": "Seleccionar propietario",
         "select_sold_to_label": "Seleccionar comprador",
         "select_bought_from_label": "Seleccionar vendedor",
-        "created_information(date, time)": "Creado el {{DateTime date}} a las {{time}}",
         "tabs": {
             "general": "General",
-            "state_and_life": "Estado",
             "breeding": "Cría",
             "purchase_and_sale": "Finanzas"
         },
@@ -1131,26 +1075,18 @@
             "photos": {
                 "title": "Fotos",
                 "subTitle": "Gestionar las fotos de este pájaro",
-                "add_camera": "Cámara",
-                "add_gallery": "Galería",
-                "save_first": "Guarda primero el pájaro para añadir fotos.",
                 "empty": "Todavía no hay fotos",
                 "delete_title": "¿Eliminar la foto?",
                 "delete_confirm": "Eliminar",
-                "manage": "Gestionar fotos",
                 "capture": "Hacer foto",
-                "capture_sub": "o elegir de la galería · varias posibles",
                 "section_label": "Fotos de este pájaro",
                 "add_tile": "Añadir",
                 "cover_badge": "Portada",
-                "set_cover": "Establecer como foto de portada",
                 "remove": "Quitar",
                 "source_camera": "Cámara",
                 "source_gallery": "Galería",
                 "hint": "Toca una foto para verla en grande. Mantén pulsada una foto y arrástrala a otra posición – la primera foto es la de portada y aparece en las listas y en la página de detalle del pájaro.",
                 "done": "Listo",
-                "count_preview_one": "{{count}} foto",
-                "count_preview_other": "{{count}} fotos",
                 "loading": "Cargando foto",
                 "local_only": "Solo en este dispositivo: tu plan sincroniza menos fotos por ave"
             },
@@ -1168,7 +1104,6 @@
                 "subTitle": "Datos sobre los descendientes del pájaro"
             }
         },
-        "more_after_save": "Fotos, padres, estado y venta se añaden después de crear el ave.",
         "profile": {
             "broods": "Crías",
             "in_brood(day)": "En cría · día {{day}}",
@@ -1272,7 +1207,6 @@
         "brood_short": "NIDADA",
         "day(day)": "Día {{day}}",
         "start_label(date)": "Inicio: {{date}}",
-        "no_current_brood": "No hay nidada activa",
         "kpi": {
             "broods": "Nidadas",
             "eggs": "Huevos",
@@ -1292,28 +1226,12 @@
         "edit": "Editar puesta",
         "empty": "Todavía no se ha añadido ninguna puesta",
         "since": "Desde el {{date}}",
-        "eggs_count(param=count)": {
-            "zero": "Sin huevos",
-            "one": "1 huevo",
-            "other": "{{count}} huevos"
-        },
         "kpi": {
             "eggs": "Huevos",
             "hatched": "Eclosionados",
             "fledged": "Volantones"
         },
-        "hatched_count(param=count)": {
-            "zero": "Ninguno eclosionado",
-            "one": "1 eclosionado",
-            "other": "{{count}} eclosionados"
-        },
-        "fledged_count(param=count)": {
-            "zero": "Ninguno volado",
-            "one": "1 volantón",
-            "other": "{{count}} volantones"
-        },
-        "notes": "Notas (opcional)",
-        "created_information(date, time)": "Creado el {{DateTime date}} a las {{time}}"
+        "notes": "Notas (opcional)"
     },
     "egg": {
         "name": "Huevo",
@@ -1358,16 +1276,8 @@
             "reserved_info": "Este pájaro está reservado.",
             "sold_info": "Este pájaro se ha vendido."
         },
-        "all_label": "Todos",
-        "more_label": "Más",
-        "less_label": "Menos",
         "search": "Buscar",
         "search_hint": "Buscar ...",
-        "countbird(param=count)": {
-            "zero": "Sin pájaros",
-            "one": "1 pájaro",
-            "other": "{{count}} pájaros"
-        },
         "optional": "Opcional",
         "apply": "Aplicar",
         "reset": "Restablecer",
@@ -1395,15 +1305,6 @@
             "at": "Comprado el",
             "price": "Precio de compra"
         },
-        "eggs_short": {
-            "one": "Huevo",
-            "other": "Huevos"
-        },
-        "laid_short": "pue.",
-        "fertilzed_short": "fec.",
-        "hatched_short": "ecl.",
-        "fledged_short": "vol.",
-        "died_short": "mue.",
         "sorting": {
             "name": "Orden",
             "updated": "Última actualización",
@@ -1417,7 +1318,6 @@
         "notes": "Notas",
         "clutches": "Puestas",
         "laid": "Puesto",
-        "fertilzed": "Fecundado",
         "hatched": "Eclosionado",
         "fledged": "Volantón",
         "origin": "Procedencia",
@@ -1436,11 +1336,9 @@
         "mother": "Madre",
         "partner": "Pareja",
         "is_for_sale": "En venta",
-        "yes": "Sí",
         "no": "No",
         "unit": {
-            "m": "m",
-            "cm": "cm"
+            "m": "m"
         },
         "email": "Correo electrónico",
         "password": "Contraseña",
@@ -1483,21 +1381,12 @@
     },
     "auth": {
         "sign_in": "Iniciar sesión",
-        "sign_up": "Registrarse",
-        "confirm_password": "Confirmar contraseña",
-        "passwords_do_not_match": "Las contraseñas no coinciden",
-        "create_account": "Crear cuenta",
         "first_name": "Nombre",
         "last_name": "Apellidos",
-        "sign_in_text": "Inicia sesión para continuar. Si todavía no tienes cuenta, puedes crear una. Cambia simplemente a la pestaña «Crear cuenta».",
-        "sign_up_text": "Crea una cuenta para continuar. Si ya tienes cuenta, puedes iniciar sesión sin más. Cambia simplemente a la pestaña «Iniciar sesión».",
         "validators": {
             "email": "Introduce una dirección de correo válida",
-            "email_format": "Introduce una dirección de correo válida",
             "password": "Introduce una contraseña",
-            "password_length": "La contraseña debe tener al menos 6 caracteres",
             "first_name": "Introduce tu nombre",
-            "first_name_length": "El nombre debe tener al menos 3 caracteres",
             "last_name": "Introduce tus apellidos"
         }
     },
@@ -1774,7 +1663,6 @@
             "show_divider": "Mostrar línea divisoria",
             "show_page_numbers": "Mostrar números de página",
             "placeholders_hint": "Toca un marcador para insertarlo",
-            "preview_title": "Vista previa",
             "preview_list": "Inventario",
             "preview_filter": "Especie: Periquito común",
             "preview_browser_hint": "La vista previa se abre como PDF en una pestaña nueva.",
@@ -1931,11 +1819,6 @@
             "signature_seller": "Lugar, fecha y firma de la parte cedente",
             "signature_buyer": "Lugar, fecha y firma de la parte receptora"
         }
-    },
-    "snackbars": {
-        "sign_in_failed": "No se ha podido iniciar sesión, comprueba tus credenciales y tu conexión a Internet.",
-        "sign_up_failed": "No se ha podido completar el registro, comprueba tus datos y tu conexión a Internet.",
-        "sign_up_success": "Registro correcto, se iniciará tu sesión automáticamente."
     },
     "home": {
         "greeting(name)": "Hola, {{name}}",
