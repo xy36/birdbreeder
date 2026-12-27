@@ -14,7 +14,10 @@ void main() {
 
   setUp(() {
     service = FakeAccountService();
-    cubit = OnlineAccountCubit(service);
+    cubit = OnlineAccountCubit(
+      service,
+      providerRetries: const [Duration.zero, Duration.zero],
+    );
     events = [];
     cubit.presentation.listen(events.add);
   });
@@ -69,12 +72,30 @@ void main() {
     });
 
     test('is not offered while the server does not answer', () async {
+      final cubit = OnlineAccountCubit(service, providerRetries: const []);
+      addTearDown(cubit.close);
       service
         ..google = true
         ..failWith = AccountError.network;
       await cubit.loadProviders();
       expect(cubit.state.googleAvailable, isFalse);
       expect(events, isEmpty);
+    });
+
+    test('is offered once the server answers after a failure', () async {
+      service
+        ..google = true
+        ..failWith = AccountError.network;
+      await cubit.loadProviders();
+      expect(service.calls, hasLength(2));
+      expect(cubit.state.googleAvailable, isTrue);
+    });
+
+    test('stops asking once the page is closed', () async {
+      final loading = cubit.loadProviders();
+      await cubit.close();
+      await loading;
+      expect(service.calls, isEmpty);
     });
 
     test('is not offered on iOS', () async {

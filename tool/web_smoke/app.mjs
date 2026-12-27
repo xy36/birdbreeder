@@ -13,7 +13,34 @@ export const test = base.extend({
     await server.stop();
   },
   baseURL: async ({ server }, use) => use(server.url),
+  // The screenshot of a failure is not in the log, so describe every tab there.
+  // Needs `context` to run before that closes.
+  report: [async ({ browser, context: _ }, use, testInfo) => {
+    await use();
+    if (testInfo.status === testInfo.expectedStatus) return;
+    for (const context of browser.contexts()) {
+      for (const page of context.pages()) console.log(await describe(page));
+    }
+  }, { auto: true }],
 });
+
+/** What a tab shows, and whether it still draws; a hung one says neither. */
+async function describe(page) {
+  const state = page.evaluate(async () => {
+    const drawn = await Promise.race([
+      new Promise((done) => requestAnimationFrame(() => done(true))),
+      new Promise((done) => setTimeout(() => done(false), 2000)),
+    ]);
+    const labels = [...document.querySelectorAll('flt-semantics')]
+      .map((node) => node.getAttribute('aria-label')
+        ?? (node.childElementCount ? '' : node.textContent))
+      .filter(Boolean);
+    return `visibility ${document.visibilityState}, drawing ${drawn}, `
+      + `shows: ${labels.join(' | ').slice(0, 1500)}`;
+  }).catch((error) => `no answer: ${error.message}`);
+  const hung = new Promise((done) => setTimeout(done, 5000, 'tab hangs'));
+  return `Tab ${page.url()}: ${await Promise.race([state, hung])}`;
+}
 
 export const texts = JSON.parse(
   readFileSync(new URL('../../lib/i18n/de.i18n.json', import.meta.url), 'utf8'),
