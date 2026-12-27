@@ -40,7 +40,7 @@ class _NewBirdFormState extends State<NewBirdForm> {
   bool _manualParents = false;
 
   void _setOrigin(BirdOrigin origin) {
-    if (origin != BirdOrigin.own) context.read<BirdCubit>().takeFromEgg(null);
+    if (origin != BirdOrigin.own) context.read<BirdCubit>().discardEgg();
     setState(() => _origin = origin);
   }
 
@@ -58,6 +58,8 @@ class _NewBirdFormState extends State<NewBirdForm> {
     final egg = context.read<BirdCubit>().sourceEgg;
     final manual = _manualParents || eggs.count == 0;
     return FormBuilder(
+      // The bird holds the values; else rebuilt fields show their old ones.
+      clearValueOnUnregister: true,
       child: PlainSectionScope(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -112,10 +114,10 @@ class _NewBirdFormState extends State<NewBirdForm> {
               _Panel(children: [PurchaseSection(widget.bird)]),
             if (_origin != BirdOrigin.other) const SizedBox(height: 16),
             _Label(tr.details),
-            // Rebuilt per egg: the fields keep their own state and would
-            // otherwise not show what the egg filled in.
+            // Rebuilt per egg and origin: the fields keep their own state and
+            // would otherwise not show what the egg filled in or took along.
             KeyedSubtree(
-              key: ValueKey(egg?.id),
+              key: ValueKey((egg?.id, _origin)),
               child: _Panel(
                 children: [
                   IdentificationSection(widget.bird),
