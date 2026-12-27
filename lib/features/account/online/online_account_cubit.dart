@@ -70,13 +70,20 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
   /// Creates the cubit and follows the account service's sign-in state.
   ///
   /// [restart] starts the app afresh once the data left the device, so no
-  /// screen keeps showing what was removed.
+  /// screen keeps showing what was removed. [providerRetries] are the waits
+  /// before [loadProviders] asks again.
   OnlineAccountCubit(
     this._service, {
     LeaveAccount? leave,
     Future<void> Function()? restart,
     FinalSync? finalSync,
-  })  : _leave = leave,
+    List<Duration> providerRetries = const [
+      Duration(seconds: 1),
+      Duration(seconds: 4),
+      Duration(seconds: 15),
+    ],
+  })  : _providerRetries = providerRetries,
+        _leave = leave,
         _finalSync = finalSync,
         _restart = restart,
         super(OnlineAccountState(user: _service.current)) {
@@ -86,6 +93,7 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
   final AccountService _service;
   final LeaveAccount? _leave;
   final FinalSync? _finalSync;
+  final List<Duration> _providerRetries;
   final Future<void> Function()? _restart;
   late final StreamSubscription<AccountUser?> _subscription;
 
@@ -102,19 +110,25 @@ class OnlineAccountCubit extends Cubit<OnlineAccountState>
   /// Finds out whether the page can offer to sign in with Google.
   ///
   /// Not on iOS: there Apple also asks for "Sign in with Apple", which
-  /// comes with the developer account. Without an answer from the server
-  /// the page shows only email and password.
+  /// comes with the developer account. Without an answer the page shows only
+  /// email and password and asks again a few times: one lost request must
+  /// not hide the only way in for someone who signed up with Google.
   Future<void> loadProviders() async {
     if (AppPlatform.isIOS) return;
-    try {
-      final available = await _service.googleAvailable();
-      emit(state.copyWith(googleAvailable: available));
-    } on AccountException catch (error) {
-      developer.log(
-        'No answer on the ways to sign in',
-        name: 'birdbreeder.account',
-        error: error,
-      );
+    for (final wait in [Duration.zero, ..._providerRetries]) {
+      await Future<void>.delayed(wait);
+      if (isClosed) return;
+      try {
+        final available = await _service.googleAvailable();
+        if (!isClosed) emit(state.copyWith(googleAvailable: available));
+        return;
+      } on AccountException catch (error) {
+        developer.log(
+          'No answer on the ways to sign in',
+          name: 'birdbreeder.account',
+          error: error,
+        );
+      }
     }
   }
 
