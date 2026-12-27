@@ -64,10 +64,23 @@ function answer(request, response) {
 
 /** Starts the server on a free port. */
 export async function serve() {
-  const server = createServer(answer);
+  let deployed;
+  const server = createServer((request, response) => {
+    if (deployed && request.url.startsWith('/version.json')) {
+      response.setHeader('Content-Type', types['.json']);
+      response.end(JSON.stringify(deployed));
+      return;
+    }
+    answer(request, response);
+  });
   await new Promise((done) => server.listen(0, 'localhost', done));
   return {
     url: `http://localhost:${server.address().port}`,
+    /** Announces another version, as a new deployment does. */
+    deploy(version) {
+      const current = readFileSync(join(root, 'version.json'), 'utf8');
+      deployed = { ...JSON.parse(current), version };
+    },
     async stop() {
       const closed = new Promise((done) => server.close(done));
       server.closeAllConnections();
