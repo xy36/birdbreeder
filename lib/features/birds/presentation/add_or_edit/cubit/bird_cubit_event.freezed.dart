@@ -52,7 +52,6 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(BirdCubitEventDeleted value)? deleted,
     TResult Function(BirdCubitEventSaved value)? saved,
-    TResult Function(BirdCubitEventDuplicated value)? duplicated,
     TResult Function(BirdCubitEventError value)? error,
     required TResult orElse(),
   }) {
@@ -62,8 +61,6 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
         return deleted(_that);
       case BirdCubitEventSaved() when saved != null:
         return saved(_that);
-      case BirdCubitEventDuplicated() when duplicated != null:
-        return duplicated(_that);
       case BirdCubitEventError() when error != null:
         return error(_that);
       case _:
@@ -88,7 +85,6 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
   TResult map<TResult extends Object?>({
     required TResult Function(BirdCubitEventDeleted value) deleted,
     required TResult Function(BirdCubitEventSaved value) saved,
-    required TResult Function(BirdCubitEventDuplicated value) duplicated,
     required TResult Function(BirdCubitEventError value) error,
   }) {
     final _that = this;
@@ -97,8 +93,6 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
         return deleted(_that);
       case BirdCubitEventSaved():
         return saved(_that);
-      case BirdCubitEventDuplicated():
-        return duplicated(_that);
       case BirdCubitEventError():
         return error(_that);
       case _:
@@ -122,7 +116,6 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(BirdCubitEventDeleted value)? deleted,
     TResult? Function(BirdCubitEventSaved value)? saved,
-    TResult? Function(BirdCubitEventDuplicated value)? duplicated,
     TResult? Function(BirdCubitEventError value)? error,
   }) {
     final _that = this;
@@ -131,8 +124,6 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
         return deleted(_that);
       case BirdCubitEventSaved() when saved != null:
         return saved(_that);
-      case BirdCubitEventDuplicated() when duplicated != null:
-        return duplicated(_that);
       case BirdCubitEventError() when error != null:
         return error(_that);
       case _:
@@ -156,7 +147,6 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? deleted,
     TResult Function(List<PriceBookingQuestion> questions)? saved,
-    TResult Function()? duplicated,
     TResult Function()? error,
     required TResult orElse(),
   }) {
@@ -166,8 +156,6 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
         return deleted();
       case BirdCubitEventSaved() when saved != null:
         return saved(_that.questions);
-      case BirdCubitEventDuplicated() when duplicated != null:
-        return duplicated();
       case BirdCubitEventError() when error != null:
         return error();
       case _:
@@ -192,7 +180,6 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
   TResult when<TResult extends Object?>({
     required TResult Function() deleted,
     required TResult Function(List<PriceBookingQuestion> questions) saved,
-    required TResult Function() duplicated,
     required TResult Function() error,
   }) {
     final _that = this;
@@ -201,8 +188,6 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
         return deleted();
       case BirdCubitEventSaved():
         return saved(_that.questions);
-      case BirdCubitEventDuplicated():
-        return duplicated();
       case BirdCubitEventError():
         return error();
       case _:
@@ -226,7 +211,6 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? deleted,
     TResult? Function(List<PriceBookingQuestion> questions)? saved,
-    TResult? Function()? duplicated,
     TResult? Function()? error,
   }) {
     final _that = this;
@@ -235,8 +219,6 @@ extension BirdCubitEventPatterns on BirdCubitEvent {
         return deleted();
       case BirdCubitEventSaved() when saved != null:
         return saved(_that.questions);
-      case BirdCubitEventDuplicated() when duplicated != null:
-        return duplicated();
       case BirdCubitEventError() when error != null:
         return error();
       case _:
@@ -337,26 +319,6 @@ class _$BirdCubitEventSavedCopyWithImpl<$Res>
           : questions // ignore: cast_nullable_to_non_nullable
               as List<PriceBookingQuestion>,
     ));
-  }
-}
-
-/// @nodoc
-
-class BirdCubitEventDuplicated implements BirdCubitEvent {
-  const BirdCubitEventDuplicated();
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is BirdCubitEventDuplicated);
-  }
-
-  @override
-  int get hashCode => runtimeType.hashCode;
-
-  @override
-  String toString() {
-    return 'BirdCubitEvent.duplicated()';
   }
 }
 
