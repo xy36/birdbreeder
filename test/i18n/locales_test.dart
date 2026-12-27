@@ -25,8 +25,8 @@ void main() {
       for (final locale in AppLocale.values) {
         await LocaleService.apply(locale);
         final tag = locale.languageTag;
-        final one = t.brood.eggs_count(count: 1, Count: 1);
-        final many = t.brood.eggs_count(count: 5, Count: 5);
+        final one = t.species.stock_summary(count: 1, Count: 1);
+        final many = t.species.stock_summary(count: 5, Count: 5);
 
         expect(one, isNotEmpty, reason: tag);
         expect(many, contains('5'), reason: tag);

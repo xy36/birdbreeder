@@ -89,23 +89,6 @@ class $AssetsImagesGen {
   List<AssetGenImage> get values => [loginImage];
 }
 
-class $AssetsThemesGen {
-  const $AssetsThemesGen();
-
-  /// File path: assets/themes/appainter_theme_blue.json
-  String get appainterThemeBlue => 'assets/themes/appainter_theme_blue.json';
-
-  /// File path: assets/themes/appainter_theme_green.json
-  String get appainterThemeGreen => 'assets/themes/appainter_theme_green.json';
-
-  /// File path: assets/themes/appainter_theme_red.json
-  String get appainterThemeRed => 'assets/themes/appainter_theme_red.json';
-
-  /// List of all assets
-  List<String> get values =>
-      [appainterThemeBlue, appainterThemeGreen, appainterThemeRed];
-}
-
 class $AssetsFontsGoogleGen {
   const $AssetsFontsGoogleGen();
 
@@ -160,7 +143,6 @@ class Assets {
   static const $AssetsBrandingGen branding = $AssetsBrandingGen();
   static const $AssetsFontsGen fonts = $AssetsFontsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
-  static const $AssetsThemesGen themes = $AssetsThemesGen();
 }
 
 class AssetGenImage {

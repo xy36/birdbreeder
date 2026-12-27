@@ -100,8 +100,6 @@
             "yesterday": "Gestern",
             "search_hint": "Suche Buchung …",
             "empty": "Keine Buchungen im Zeitraum",
-            "categories_filter_title": "Nach Kategorie filtern",
-            "all_categories": "Alle Kategorien",
             "empty_message": "Erfasse Einnahmen und Ausgaben – etwa Futter, Tierarzt oder Verkäufe.",
             "show_results(count)": "{{count}} Buchungen anzeigen",
             "filtered_of(total)": "von {{total}} Buchungen",
@@ -115,16 +113,13 @@
             "current_year": "DIESES JAHR",
             "from_short": "Von",
             "to_short": "Bis",
-            "pick_date": "Datum wählen",
             "previous": "Vorheriger Zeitraum",
             "next": "Nächster Zeitraum"
         },
         "filter": {
             "bird": "Vogel",
-            "date_range": "Zeitraum",
             "from": "Von",
-            "to": "Bis",
-            "all_years": "Alle"
+            "to": "Bis"
         },
         "sorting": {
             "date_desc": "Datum (neu → alt)",
@@ -152,8 +147,6 @@
     },
     "account": {
         "title": "Konto",
-        "logout": "Logout",
-        "switch_to_local": "Zu Lokal-Modus wechseln",
         "switch_to_local_dialog": {
             "title": "Zu Lokal-Modus wechseln",
             "content": "Alle deine Daten werden vom Server in die lokale Datenbank kopiert. Danach wird die App im Lokal-Modus neu gestartet.\n\nMöchtest du fortfahren?",
@@ -188,13 +181,6 @@
             "email(value)": "Email: {{value}}",
             "first_name(value)": "Vorname: {{value}}",
             "last_name(value)": "Nachname: {{value}}"
-        },
-        "events": {
-            "switch_failed(error)": "Wechsel fehlgeschlagen: {{error}}",
-            "switched_to_local(param=count)": {
-                "one": "1 Eintrag übertragen. Lokal-Modus aktiv.",
-                "other": "{{count}} Einträge übertragen. Lokal-Modus aktiv."
-            }
         },
         "demo": {
             "section": "Entwicklung",
@@ -420,22 +406,13 @@
         "page_title": "Backups",
         "empty": "Noch keine Backups vorhanden.",
         "loading": "Wird geladen…",
-        "no_backup_yet": "Noch kein Backup vorhanden",
-        "last_backup(date)": "Letztes Backup: {{date}}",
         "external": {
             "never": "Noch nie extern gesichert",
-            "today": "Zuletzt extern gesichert: heute",
-            "days_ago(param=count)": {
-                "one": "Zuletzt extern gesichert: vor 1 Tag",
-                "other": "Zuletzt extern gesichert: vor {{count}} Tagen"
-            }
+            "today": "Zuletzt extern gesichert: heute"
         },
         "actions": {
-            "share_latest": "Letztes Backup teilen",
-            "create_now": "Backup jetzt erstellen",
             "create_and_save": "Backup erstellen & speichern",
             "restore": "Backup wiederherstellen",
-            "manage": "Alle Backups verwalten…",
             "new": "Neu"
         },
         "manual_section": "Manuelles Backup",
@@ -469,7 +446,6 @@
         },
         "restore_dialog": {
             "title": "Backup wiederherstellen",
-            "content_picked": "Aktuelle lokale Daten werden mit dem ausgewählten Backup überschrieben. Fortfahren?",
             "content_named(name)": "Aktuelle lokale Daten werden mit dem Backup\n\"{{name}}\" überschrieben.\n\nFortfahren?",
             "confirm": "Wiederherstellen"
         },
@@ -507,9 +483,7 @@
         "cloud": {
             "section_title": "Cloud-Backup",
             "enable": "Automatisch in Cloud sichern",
-            "choose_location": "Cloud-Ordner wählen…",
             "location_none": "Kein Cloud-Ordner gewählt",
-            "location_set(name)": "Ziel: {{name}}",
             "sync_now": "Jetzt synchronisieren",
             "auto_title": "Automatisches Cloud-Backup",
             "auto_on": "Aktiv · sichert deine Daten automatisch",
@@ -625,7 +599,6 @@
         "birds_count_label": "Vögel",
         "capacity_hint": "Aktuell belegt: {{occupied}}. Reduzierung unter {{occupied}} nicht möglich.",
         "capacity_missing_hint": "Kapazität nicht gesetzt — bitte Wert hinterlegen",
-        "empty_badge": "LEER",
         "places_occupied": "{{occupied}}/{{capacity}} Plätze belegt",
         "empty_filter": "Keine Käfige für diesen Filter",
         "filters": {
@@ -651,7 +624,6 @@
         "select": "Art auswählen",
         "delete": "Art löschen?",
         "name": "Name der Art",
-        "latin_name": "Lateinischer Name",
         "detail_title": "Art",
         "section": {
             "identity": "Identität",
@@ -740,16 +712,10 @@
             "address": "Adresse",
             "meta": "Metadaten"
         },
-        "actionButton": {
-            "open_website_tooltipp": "Webseite öffnen",
-            "send_email_tooltipp": "E-Mail schreiben",
-            "call_tooltipp": "Anrufen"
-        },
         "overview": {
             "total_label": "Kontakte",
             "bought_chip(count)": "{{count}} gekauft",
             "sold_chip(count)": "{{count}} verkauft",
-            "all_contacts": "Alle Kontakte",
             "search_hint": "Name, Ort suchen …",
             "activity_sold(ring)": "Verkauft {{ring}}",
             "activity_bought(ring)": "Gekauft {{ring}}"
@@ -848,10 +814,6 @@
         "pair_one": "Paar",
         "pair_other": "Paare",
         "cages_count(count)": "{{count}} Käfige",
-        "active_broods_one(count)": "{{count}} aktive Brut",
-        "active_broods_other(count)": "{{count}} aktive Bruten",
-        "broods_total_one(count)": "{{count}} Brut",
-        "broods_total_other(count)": "{{count}} Bruten",
         "brood_status": {
             "active": "aktiv",
             "inactive": "pausiert",
@@ -891,11 +853,6 @@
     },
     "resources": {
         "title": "Ressourcen",
-        "usage_count(param=count)": {
-            "zero": "In keinem Vogel verwendet",
-            "one": "Verwendet in einem Vogel",
-            "other": "Verwendet in {{n}} Vögel"
-        },
         "section": {
             "identity": "Identität",
             "basics": "Grunddaten",
@@ -937,10 +894,8 @@
         "overview": {
             "subtitle(birds, cages)": "{{birds}} Vögel · {{cages}} Käfige",
             "for_sale(count)": "{{count}} Verkauf",
-            "group_by_cage": "Gruppieren: Käfig",
             "no_cage": "Ohne Käfig",
             "birds_label": "Vögel",
-            "sale_badge": "Verkauf",
             "empty": "Keine Vögel gefunden",
             "view_grouped": "Nach Voliere gruppieren",
             "view_list": "Als Liste anzeigen",
@@ -958,7 +913,6 @@
         },
         "filter": {
             "show_results(count)": "{{count}} Vögel anzeigen",
-            "sort_title": "Sortieren",
             "more_title": "Weitere",
             "show_deceased": "Verstorbene anzeigen",
             "endangered_only": "Nur gefährdete Arten",
@@ -1014,9 +968,7 @@
         "col_ancestors": "Ahnen",
         "section_ancestors": "Vorfahren",
         "section_descendants": "Nachkommen",
-        "no_descendants": "Keine Nachkommen erfasst",
         "unknown": "Unbekannt",
-        "assign_parent": "Elternteil zuweisen",
         "add_father": "Vater hinzufügen",
         "add_mother": "Mutter hinzufügen",
         "common_ancestor": "Gemeinsamer Vorfahre (Inzucht)",
@@ -1034,10 +986,8 @@
             "generations": "Generationen",
             "ancestors": "Vorfahren",
             "descendants": "Nachkommen",
-            "inbreeding": "Inzucht",
-            "no_inbreeding": "Keine Inzucht"
+            "inbreeding": "Inzucht"
         },
-        "swipe_hint": "Wischen für mehr Übersicht",
         "external": "Externer Ahne",
         "external_from": "Externer Ahne · Züchter {{breeder}}",
         "zoom_in": "Vergrößern",
@@ -1072,16 +1022,10 @@
         "delete": "Vogel löschen?",
         "duplicate": "Vogel duplizieren",
         "add": "Vogel hinzufügen",
-        "select_color_label": "Farbe auswählen",
-        "select_species_label": "Art auswählen",
-        "select_cage_label": "Voliere auswählen",
-        "select_owner_label": "Besitzer auswählen",
         "select_sold_to_label": "Verkauft an auswählen",
         "select_bought_from_label": "Gekauft von auswählen",
-        "created_information(date, time)": "Erstellt am {{DateTime date}} um {{time}}",
         "tabs": {
             "general": "Allgemein",
-            "state_and_life": "Zustand",
             "breeding": "Zucht",
             "purchase_and_sale": "Finanzen"
         },
@@ -1131,26 +1075,18 @@
             "photos": {
                 "title": "Fotos",
                 "subTitle": "Fotos dieses Vogels verwalten",
-                "add_camera": "Kamera",
-                "add_gallery": "Galerie",
-                "save_first": "Speichere den Vogel zuerst, um Fotos hinzuzufügen.",
                 "empty": "Noch keine Fotos",
                 "delete_title": "Foto löschen?",
                 "delete_confirm": "Löschen",
-                "manage": "Fotos verwalten",
                 "capture": "Foto aufnehmen",
-                "capture_sub": "oder aus Galerie wählen · mehrere möglich",
                 "section_label": "Fotos dieses Vogels",
                 "add_tile": "Hinzufügen",
                 "cover_badge": "Titel",
-                "set_cover": "Als Titelbild festlegen",
                 "remove": "Entfernen",
                 "source_camera": "Kamera",
                 "source_gallery": "Galerie",
                 "hint": "Tippe auf ein Foto, um es groß anzuzeigen. Halte ein Foto gedrückt und ziehe es an eine andere Position – das erste Foto ist das Titelbild und erscheint in Listen und auf der Vogel-Detailseite.",
                 "done": "Fertig",
-                "count_preview_one": "{{count}} Foto",
-                "count_preview_other": "{{count}} Fotos",
                 "loading": "Foto wird geladen",
                 "local_only": "Nur auf diesem Gerät – dein Tarif synchronisiert weniger Fotos pro Vogel"
             },
@@ -1168,7 +1104,6 @@
                 "subTitle": "Informationen zu den Nachkommen des Vogels"
             }
         },
-        "more_after_save": "Fotos, Eltern, Zustand und Verkauf ergänzt du nach dem Anlegen.",
         "profile": {
             "broods": "Bruten",
             "in_brood(day)": "In Brut · Tag {{day}}",
@@ -1272,7 +1207,6 @@
         "brood_short": "BRUT",
         "day(day)": "Tag {{day}}",
         "start_label(date)": "Start: {{date}}",
-        "no_current_brood": "Keine aktive Brut",
         "kpi": {
             "broods": "Bruten",
             "eggs": "Eier",
@@ -1292,28 +1226,12 @@
         "edit": "Gelege bearbeiten",
         "empty": "Noch kein Gelege hinzugefügt",
         "since": "Seit {{date}}",
-        "eggs_count(param=count)": {
-            "zero": "Keine Eier",
-            "one": "1 Ei",
-            "other": "{{count}} Eier"
-        },
         "kpi": {
             "eggs": "Eier",
             "hatched": "Geschlüpft",
             "fledged": "Ausgeflogen"
         },
-        "hatched_count(param=count)": {
-            "zero": "Keine geschlüpft",
-            "one": "1 geschlüpft",
-            "other": "{{count}} geschlüpft"
-        },
-        "fledged_count(param=count)": {
-            "zero": "Keine ausgeflogen",
-            "one": "1 ausgeflogen",
-            "other": "{{count}} ausgeflogen"
-        },
-        "notes": "Notizen (optional)",
-        "created_information(date, time)": "Erstellt am {{DateTime date}} um {{time}}"
+        "notes": "Notizen (optional)"
     },
     "egg": {
         "name": "Ei",
@@ -1358,16 +1276,8 @@
             "reserved_info": "Dieser Vogel ist reserviert.",
             "sold_info": "Dieser Vogel wurde verkauft."
         },
-        "all_label": "Alle",
-        "more_label": "Mehr",
-        "less_label": "Weniger",
         "search": "Suchen",
         "search_hint": "Suchen ...",
-        "countbird(param=count)": {
-            "zero": "Keine Vögel",
-            "one": "1 Vogel",
-            "other": "{{count}} Vögel"
-        },
         "optional": "Optional",
         "apply": "Übernehmen",
         "reset": "Zurücksetzen",
@@ -1395,15 +1305,6 @@
             "at": "Gekauft am",
             "price": "Kaufpreis"
         },
-        "eggs_short": {
-            "one": "Ei",
-            "other": "Eier"
-        },
-        "laid_short": "gel.",
-        "fertilzed_short": "bef.",
-        "hatched_short": "geschl.",
-        "fledged_short": "ausgef.",
-        "died_short": "gest.",
         "sorting": {
             "name": "Sortierung",
             "updated": "Zuletzt aktualisiert",
@@ -1417,7 +1318,6 @@
         "notes": "Notizen",
         "clutches": "Gelege",
         "laid": "Gelegt",
-        "fertilzed": "Befruchtet",
         "hatched": "Geschlüpft",
         "fledged": "Ausgeflogen",
         "origin": "Herkunft",
@@ -1436,11 +1336,9 @@
         "mother": "Mutter",
         "partner": "Partner",
         "is_for_sale": "Zum Verkauf",
-        "yes": "Ja",
         "no": "Nein",
         "unit": {
-            "m": "m",
-            "cm": "cm"
+            "m": "m"
         },
         "email": "E-Mail",
         "password": "Passwort",
@@ -1483,21 +1381,12 @@
     },
     "auth": {
         "sign_in": "Anmelden",
-        "sign_up": "Registrieren",
-        "confirm_password": "Passwort bestätigen",
-        "passwords_do_not_match": "Passwörter stimmen nicht überein",
-        "create_account": "Konto erstellen",
         "first_name": "Vorname",
         "last_name": "Nachname",
-        "sign_in_text": "Melden Sie sich an, um fortzufahren. Wenn Sie noch kein Konto haben, können Sie eines erstellen. Wechseln Sie einfach zur Registerkarte \"Konto erstellen\".",
-        "sign_up_text": "Erstellen Sie ein Konto, um fortzufahren. Wenn Sie bereits ein Konto haben, können Sie sich einfach anmelden. Wechseln Sie einfach zur Registerkarte \"Anmelden\".",
         "validators": {
             "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
-            "email_format": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
             "password": "Bitte geben Sie ein Passwort ein",
-            "password_length": "Das Passwort muss mindestens 6 Zeichen lang sein",
             "first_name": "Bitte geben Sie Ihren Vornamen ein",
-            "first_name_length": "Der Vorname muss mindestens 3 Zeichen lang sein",
             "last_name": "Bitte geben Sie Ihren Nachnamen ein"
         }
     },
@@ -1774,7 +1663,6 @@
             "show_divider": "Trennlinie anzeigen",
             "show_page_numbers": "Seitenzahlen anzeigen",
             "placeholders_hint": "Platzhalter antippen zum Einfügen",
-            "preview_title": "Vorschau",
             "preview_list": "Bestandsliste",
             "preview_filter": "Art: Wellensittich",
             "preview_browser_hint": "Die Vorschau öffnet sich als PDF in einem neuen Tab.",
@@ -1931,11 +1819,6 @@
             "signature_seller": "Ort, Datum, Unterschrift abgebende Person",
             "signature_buyer": "Ort, Datum, Unterschrift übernehmende Person"
         }
-    },
-    "snackbars": {
-        "sign_in_failed": "Anmeldung fehlgeschlagen, bitte überprüfen Sie Ihre Anmeldedaten und Ihre Internetverbindung.",
-        "sign_up_failed": "Registrierung fehlgeschlagen, bitte überprüfen Sie Ihre Eingaben und Ihre Internetverbindung.",
-        "sign_up_success": "Registrierung erfolgreich, Sie werden automatisch angemeldet."
     },
     "home": {
         "greeting(name)": "Hallo, {{name}}",
