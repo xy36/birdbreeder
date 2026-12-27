@@ -35,12 +35,19 @@ class BirdCubit extends Cubit<BirdState>
   /// The hatched egg a new bird is created from, linked to it on save.
   Egg? sourceEgg;
 
+  /// The bird before and after an egg filled it in, to take that back.
+  ({Bird before, Bird after})? _filledIn;
+
   /// Fills a new bird from [egg]: its brood's parents, the species, color,
-  /// cage and lifecycle dates. Passing null forgets the egg again but keeps
-  /// what was filled in, so switching to manual parents loses nothing.
+  /// cage and lifecycle dates. Whatever an egg picked before filled in goes.
+  ///
+  /// Passing null forgets the egg again but keeps what was filled in, so
+  /// switching to manual parents loses nothing.
   void takeFromEgg(Egg? egg) {
+    if (egg != null && egg.id == sourceEgg?.id) return;
     sourceEgg = egg;
     if (egg == null) return;
+    final bird = _withoutEgg();
     final resources = birdBreederCubit.state.birdBreederResources;
     final brood =
         resources.broods.where((b) => b.id == egg.broodId).firstOrNull;
@@ -49,22 +56,54 @@ class BirdCubit extends Cubit<BirdState>
         .firstOrNull;
     final mother =
         resources.birds.where((b) => b.id == pair?.motherId).firstOrNull;
+    final filled = bird.copyWith(
+      fatherId: pair?.fatherId ?? bird.fatherId,
+      motherId: pair?.motherId ?? bird.motherId,
+      speciesId: egg.speciesId ?? mother?.speciesId ?? bird.speciesId,
+      colorId: egg.colorId ?? bird.colorId,
+      cageId: egg.cageId ?? brood?.cage ?? bird.cageId,
+      ringNumber: egg.ringnumber ?? bird.ringNumber,
+      broodId: egg.broodId,
+      // Bred here, even if it already belongs to someone else.
+      breederId: Bird.create().addUserAsOwner().ownerId,
+      laidAt: egg.laidAt,
+      hatchedAt: egg.hatchedAt,
+      fledgedAt: egg.fledgedAt,
+      bornAt: egg.hatchedAt,
+    );
+    _filledIn = (before: bird, after: filled);
+    changeBird(filled);
+  }
+
+  /// Takes back what an egg filled in, for a bird that is not home-bred.
+  void discardEgg() {
+    sourceEgg = null;
+    if (_filledIn == null) return;
+    changeBird(_withoutEgg());
+    _filledIn = null;
+  }
+
+  /// The bird without the values of an egg; the user's own changes stay.
+  Bird _withoutEgg() {
     final bird = state.bird;
-    changeBird(
-      bird.copyWith(
-        fatherId: pair?.fatherId ?? bird.fatherId,
-        motherId: pair?.motherId ?? bird.motherId,
-        speciesId: egg.speciesId ?? mother?.speciesId ?? bird.speciesId,
-        colorId: egg.colorId ?? bird.colorId,
-        cageId: egg.cageId ?? brood?.cage ?? bird.cageId,
-        ringNumber: egg.ringnumber ?? bird.ringNumber,
-        broodId: egg.broodId,
-        breederId: bird.ownerId,
-        laidAt: egg.laidAt,
-        hatchedAt: egg.hatchedAt,
-        fledgedAt: egg.fledgedAt,
-        bornAt: egg.hatchedAt,
-      ),
+    final filledIn = _filledIn;
+    if (filledIn == null) return bird;
+    final (:before, :after) = filledIn;
+    T own<T>(T Function(Bird bird) value) =>
+        value(value(bird) == value(after) ? before : bird);
+    return bird.copyWith(
+      fatherId: own((b) => b.fatherId),
+      motherId: own((b) => b.motherId),
+      speciesId: own((b) => b.speciesId),
+      colorId: own((b) => b.colorId),
+      cageId: own((b) => b.cageId),
+      ringNumber: own((b) => b.ringNumber),
+      broodId: own((b) => b.broodId),
+      breederId: own((b) => b.breederId),
+      laidAt: own((b) => b.laidAt),
+      hatchedAt: own((b) => b.hatchedAt),
+      fledgedAt: own((b) => b.fledgedAt),
+      bornAt: own((b) => b.bornAt),
     );
   }
 

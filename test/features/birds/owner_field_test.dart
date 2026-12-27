@@ -4,7 +4,9 @@ import 'package:birdbreeder/features/birds/presentation/add_or_edit/widgets/purc
 import 'package:birdbreeder/features/birds/presentation/create/new_bird_form.dart';
 import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
+import 'package:birdbreeder/models/breeding/entity/brood.dart';
 import 'package:birdbreeder/models/contact/entity/contact.dart';
+import 'package:birdbreeder/models/egg/entity/egg.dart';
 import 'package:birdbreeder/services/authentication/i_authentication_service.dart';
 import 'package:birdbreeder/services/authentication/local_authentication_service.dart';
 import 'package:birdbreeder/services/injection.dart';
@@ -32,6 +34,28 @@ void main() {
       ..registerSingleton<IAuthenticationService>(LocalAuthenticationService());
     registerSeededResources(
       exportTestResources(
+        broods: [
+          Brood(
+            id: 'brood',
+            start: DateTime(2026, 3),
+            end: null,
+            notes: null,
+            cage: null,
+            breedingPair: 'pair',
+          ),
+        ],
+        eggs: [
+          for (final (id, number, ring) in [('a', 1, 'DE-1'), ('b', 2, null)])
+            Egg(
+              id: id,
+              broodId: 'brood',
+              number: number,
+              laidAt: DateTime(2026, 3),
+              hatchedAt: DateTime(2026, 3, 20),
+              status: EggStatus.hatched,
+              ringnumber: ring,
+            ),
+        ],
         contacts: [
           Contact.create().copyWith(id: 'me', lastName: 'Ich', isAppUser: true),
           Contact.create().copyWith(id: 'other', lastName: 'Nachbar'),
@@ -103,6 +127,28 @@ void main() {
       expect(hint, findsOneWidget);
     });
   }
+
+  testWidgets('the fields show only what the picked egg fills in',
+      (tester) async {
+    await pump(tester, (bird) => NewBirdForm(bird: bird));
+    final ring = find.widgetWithText(TextField, 'DE-1');
+    Future<void> tap(String text) async {
+      await tester.tap(find.text(text));
+      await tester.pumpAndSettle();
+    }
+
+    await tap(t.home.hatches.egg(Number: 1));
+    expect(ring, findsOneWidget);
+    await tap(t.home.hatches.egg(Number: 2));
+    expect(ring, findsNothing);
+
+    await tap(t.home.hatches.egg(Number: 1));
+    await tap(t.bird.create.pick_parents);
+    expect(ring, findsOneWidget);
+    await tap(t.bird.create.origin.bought);
+    expect(ring, findsNothing);
+    expect(form.state.bird.broodId, isNull);
+  });
 
   testWidgets('the owner can be changed when editing', (tester) async {
     await pump(
