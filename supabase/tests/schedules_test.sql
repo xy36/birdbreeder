@@ -1,7 +1,7 @@
 -- Package 4.7: the scheduled jobs, run with timestamps moved into the past.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(26);
+select plan(18);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'a@test.local');
@@ -39,45 +39,12 @@ where id = '44444444-4444-4444-4444-444444444444';
 select is((pg_temp.ws()).deletion_due_at, null,
   'buying a plan again cancels the deletion');
 
--- Reminders -----------------------------------------------------------------
+-- No deletion after a plan (B-97) -------------------------------------------
 
-update public.workspaces
-set plan = 'free', deletion_due_at = now() + interval '40 days'
-where id = '44444444-4444-4444-4444-444444444444';
-select is(public.queue_deletion_reminders(), 0, 'no mail 40 days ahead');
-
-update public.workspaces set deletion_due_at = now() + interval '20 days'
-where id = '44444444-4444-4444-4444-444444444444';
-select is(public.queue_deletion_reminders(), 1, '30 days ahead: one mail');
-select is(public.queue_deletion_reminders(), 0, 'and only once');
-
-update public.workspaces set deletion_due_at = now() + interval '5 days'
-where id = '44444444-4444-4444-4444-444444444444';
-select is(public.queue_deletion_reminders(), 1, '7 days ahead: one more');
 select is(
-  (select array_agg(kind order by kind) from public.mail_outbox),
-  array['deletion_30d', 'deletion_7d'], 'both reminders are queued');
-
--- Deleting a due Bestand ----------------------------------------------------
-
-insert into public.birds (workspace_id, id) values
-  ('44444444-4444-4444-4444-444444444444', 'b1');
-insert into storage.objects (bucket_id, name) values
-  ('bird-images',
-   '44444444-4444-4444-4444-444444444444/'
-   || repeat('a', 64) || '.jpg');
-select is(public.delete_due_workspaces(), 0, 'a Bestand not yet due stays');
-
-update public.workspaces set deletion_due_at = now() - interval '1 minute'
-where id = '44444444-4444-4444-4444-444444444444';
-select is(public.delete_due_workspaces(), 1, 'a due Bestand is deleted');
-select is((select count(*)::int from public.birds where id = 'b1'), 0,
-  'with its records');
-select is(
-  (select count(*)::int from public.storage_cleanup
-   where bucket = 'bird-images'
-     and path like '44444444-4444-4444-4444-444444444444/%'),
-  1, 'its photos are queued for the storage cleanup');
+  (select count(*)::int from cron.job
+   where jobname in ('queue-deletion-reminders', 'delete-due-workspaces')),
+  0, 'no job deletes a Bestand');
 
 -- Old trash and rate limits ---------------------------------------------------
 
@@ -150,7 +117,7 @@ select is(
     'purge-old-deletions', 'clear-rate-limits', 'call-storage-cleanup',
     'queue-orphaned-bird-images', 'expire-transfers',
     'queue-accepted-transfer-files')),
-  9, 'every job is scheduled');
+  7, 'every job is scheduled');
 
 select * from finish();
 rollback;

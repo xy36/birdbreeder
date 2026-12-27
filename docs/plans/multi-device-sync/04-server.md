@@ -208,16 +208,14 @@ und verlassen sich auf RLS. Beides wird mit pgTAP getestet.
 |---|---|---|
 | Übergaben ablaufen lassen | stündlich | SQL: `open` + abgelaufen → `expired`, Pfade unter `transfers/<id>/` kommen in `storage_cleanup` |
 | Abo-Ende | täglich | SQL: `plan_expires_at` überschritten → `plan = free` (B-97: keine Löschfrist mehr) |
-| Lösch-Erinnerungen | täglich | Ohne Wirkung seit B-97: Nichts setzt mehr `deletion_due_at`. |
-| Bestände löschen | täglich | SQL löscht fachliche Daten fälliger Bestände. Bilder kommen in `storage_cleanup`. |
 | Verwaiste Bilder | wöchentlich | SQL findet Hashes ohne `bird_images`-Verweis → `storage_cleanup` |
 | Rate-Limit-Tabelle leeren | täglich | SQL |
 | Speicher aufräumen | stündlich | `pg_net` ruft `storage-cleanup` auf. Storage-Objekte werden über die Storage-API gelöscht, nicht per SQL. |
 
 Stand 14.12.2026 (Paket 4.7): Alle Jobs sind als SQL-Funktionen umgesetzt
-und eingeplant. Den Versand von Lösch-Erinnerungen (`send-mail`,
-`mail_outbox`) braucht es seit B-97 nicht mehr, weil nach dem Ende eines Abos
-nichts mehr gelöscht wird. Ein erneuter Kauf hebt den Löschtermin auf.
+und eingeplant. Die Jobs für Lösch-Erinnerungen und fällige Bestände sind
+seit 27.12.2026 entfernt, weil nach dem Ende eines Abos nichts mehr gelöscht
+wird (B-97). `mail_outbox` und `deletion_due_at` bleiben ungenutzt bestehen.
 Papierkorb-Einträge älter als 90 Tage löscht `purge_old_deletions`. Der
 Aufruf von `storage-cleanup` braucht die Vault-Secrets `project_url` und
 `service_role_key`.

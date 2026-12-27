@@ -39,8 +39,16 @@ class _NewBirdFormState extends State<NewBirdForm> {
   BirdOrigin _origin = BirdOrigin.own;
   bool _manualParents = false;
 
+  @override
+  void initState() {
+    super.initState();
+    context.read<BirdCubit>().homeBred = _origin == BirdOrigin.own;
+  }
+
   void _setOrigin(BirdOrigin origin) {
-    if (origin != BirdOrigin.own) context.read<BirdCubit>().discardEgg();
+    final cubit = context.read<BirdCubit>()
+      ..homeBred = origin == BirdOrigin.own;
+    if (origin != BirdOrigin.own) cubit.discardEgg();
     setState(() => _origin = origin);
   }
 

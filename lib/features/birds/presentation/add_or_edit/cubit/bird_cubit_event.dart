@@ -12,6 +12,5 @@ class BirdCubitEvent with _$BirdCubitEvent {
     @Default(<PriceBookingQuestion>[]) List<PriceBookingQuestion> questions,
   }) = BirdCubitEventSaved;
 
-  const factory BirdCubitEvent.duplicated() = BirdCubitEventDuplicated;
   const factory BirdCubitEvent.error() = BirdCubitEventError;
 }
