@@ -52,4 +52,46 @@ void main() {
     await tester.tap(find.text(tr.reload));
     expect(reloads, 1);
   });
+
+  testWidgets('screen readers find it above the pages', (tester) async {
+    final updates = _StubUpdates();
+    addTearDown(updates.close);
+    await tester.pumpWidget(
+      TranslationProvider(
+        child: MaterialApp(
+          builder: (context, child) =>
+              WebUpdateBanner(updates: updates, child: child!),
+          home: const Scaffold(body: Text('app')),
+        ),
+      ),
+    );
+    updates.announce();
+    await tester.pump();
+
+    expect(find.semantics.byLabel(tr.reload), findsOne);
+    expect(
+      tester.getTopLeft(find.text(tr.available)).dy,
+      lessThan(tester.getTopLeft(find.text('app')).dy),
+    );
+  });
+
+  testWidgets('what was typed stays when it appears', (tester) async {
+    final updates = _StubUpdates();
+    addTearDown(updates.close);
+    await tester.pumpWidget(
+      TranslationProvider(
+        child: MaterialApp(
+          home: WebUpdateBanner(
+            updates: updates,
+            child: const Scaffold(body: TextField()),
+          ),
+        ),
+      ),
+    );
+    await tester.enterText(find.byType(TextField), 'AZ 12');
+    updates.announce();
+    await tester.pump();
+
+    expect(find.text('AZ 12'), findsOneWidget);
+  });
 }

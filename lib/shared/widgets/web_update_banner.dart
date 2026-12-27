@@ -28,16 +28,19 @@ class WebUpdateBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final updates = this.updates;
     if (updates == null) return child;
-    return BlocBuilder<WebUpdateCubit, bool>(
-      bloc: updates,
-      builder: (context, available) => available
-          ? Column(
-              children: [
-                _Bar(onReload: onReload),
-                Expanded(child: child),
-              ],
-            )
-          : child,
+    // The app stays the first child of the same column, so it keeps its
+    // state when the bar appears. Painted after the app, the bar also stays
+    // audible: a page hides everything painted before it from screen readers.
+    return Column(
+      verticalDirection: VerticalDirection.up,
+      children: [
+        Expanded(child: child),
+        BlocBuilder<WebUpdateCubit, bool>(
+          bloc: updates,
+          builder: (context, available) =>
+              available ? _Bar(onReload: onReload) : const SizedBox.shrink(),
+        ),
+      ],
     );
   }
 }

@@ -57,6 +57,33 @@ test('only one tab uses the data', async ({ page, context }) => {
   expect(problems).toEqual([]);
 });
 
+test('an update reaches two open tabs one after the other', async ({ page, context, server }) => {
+  await createProfile(page);
+  const second = await context.newPage();
+  const problems = [...watch(page), ...watch(second)];
+  await open(second);
+  await expect(button(second, texts.web_tabs.use_here)).toBeVisible();
+
+  // The running tab looks for a new version when it gets the focus back.
+  server.deploy('999.0.0');
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event('blur'));
+    window.dispatchEvent(new Event('focus'));
+  });
+  const reload = button(page, texts.web_update.reload);
+  await expect(reload).toBeVisible();
+  await Promise.all([page.waitForEvent('load'), reload.click()]);
+  await showSemantics(page);
+
+  // The updated tab goes on with the data and has nothing left to offer; the
+  // other one stays paused, so no old app touches the updated database.
+  await expect(home(page)).toBeVisible();
+  await expect(reload).toBeHidden();
+  await expect(button(second, texts.web_tabs.use_here)).toBeVisible();
+  await expect(home(second)).toBeHidden();
+  expect(problems).toEqual([]);
+});
+
 test('the reset leaves nothing in the browser', async ({ page, context }) => {
   const problems = watch(page);
   await createProfile(page);

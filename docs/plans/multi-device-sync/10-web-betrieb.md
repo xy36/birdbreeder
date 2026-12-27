@@ -91,6 +91,9 @@ Updates, Fehlerfälle und Sicherheit.
   Version, fordert sie alte Tabs auf, sich neu zu laden. Alte Tabs schreiben bis
   dahin nichts mehr. Ist ein alter Tab mit einem neueren Schema konfrontiert,
   lädt er neu, statt die Datenbank zu öffnen.
+- **Stand:** Es läuft immer nur ein Tab (Web Lock), alle anderen sind pausiert.
+  Damit greift nie eine alte Version auf eine umgestellte Datenbank zu. Der
+  Browsertest `tool/web_smoke` prüft das auch während eines Updates.
 
 ## Speicher im Browser
 
