@@ -116,6 +116,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(form.state.bird.ownerId, 'me');
       expect(find.text('Ich'), findsNothing);
+      expect(form.homeBred, origin == t.bird.create.origin.own);
 
       await tester.tap(link);
       await tester.pumpAndSettle();

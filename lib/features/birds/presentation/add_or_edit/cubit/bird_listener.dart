@@ -15,8 +15,6 @@ class BirdListener extends BlocPresentationListener<BirdCubit, BirdCubitEvent> {
               case BirdCubitEventDeleted():
                 context.snackInfo(context.tr.bird.deleted);
                 await context.router.maybePop();
-              case BirdCubitEventDuplicated():
-                context.snackInfo(context.tr.bird.duplicate);
               case BirdCubitEventError():
                 context.snackError(context.tr.common.something_went_wrong);
               case BirdCubitEventSaved():

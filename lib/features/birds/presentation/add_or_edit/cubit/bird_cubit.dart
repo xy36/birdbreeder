@@ -35,6 +35,10 @@ class BirdCubit extends Cubit<BirdState>
   /// The hatched egg a new bird is created from, linked to it on save.
   Egg? sourceEgg;
 
+  /// Whether a new bird was bred here, so saving it names the user as the
+  /// breeder unless another one is set.
+  bool homeBred = false;
+
   /// The bird before and after an egg filled it in, to take that back.
   ({Bird before, Bird after})? _filledIn;
 
@@ -65,7 +69,7 @@ class BirdCubit extends Cubit<BirdState>
       ringNumber: egg.ringnumber ?? bird.ringNumber,
       broodId: egg.broodId,
       // Bred here, even if it already belongs to someone else.
-      breederId: Bird.create().addUserAsOwner().ownerId,
+      breederId: _userId,
       laidAt: egg.laidAt,
       hatchedAt: egg.hatchedAt,
       fledgedAt: egg.fledgedAt,
@@ -74,6 +78,8 @@ class BirdCubit extends Cubit<BirdState>
     _filledIn = (before: bird, after: filled);
     changeBird(filled);
   }
+
+  String? get _userId => Bird.create().addUserAsOwner().ownerId;
 
   /// Takes back what an egg filled in, for a bird that is not home-bred.
   void discardEgg() {
@@ -119,7 +125,11 @@ class BirdCubit extends Cubit<BirdState>
   Future<void> save() async {
     final before = state.mode == BirdMode.edit ? initialBird : null;
     final result = switch (state.mode) {
-      BirdMode.create => await birdBreederCubit.addBird(state.bird),
+      BirdMode.create => await birdBreederCubit.addBird(
+          homeBred
+              ? state.bird.copyWith(breederId: state.bird.breederId ?? _userId)
+              : state.bird,
+        ),
       BirdMode.edit => await birdBreederCubit.updateBird(state.bird),
     };
 
@@ -166,28 +176,6 @@ class BirdCubit extends Cubit<BirdState>
       after: after,
       finances: resources.finances,
       categories: resources.financesCategories,
-    );
-  }
-
-  Future<void> duplicate() async {
-    final result = await birdBreederCubit.addBird(
-      state.bird.copyWith(
-        id: '',
-        ringNumber: 'Copy of ${state.bird.ringNumber ?? ''}',
-      ),
-    );
-
-    if (result == null) {
-      return emit(
-        BirdLoaded(
-          bird: state.bird,
-          mode: state.mode,
-        ),
-      );
-    }
-
-    emitPresentation(
-      const BirdCubitEvent.duplicated(),
     );
   }
 
