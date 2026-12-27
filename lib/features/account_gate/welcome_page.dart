@@ -36,6 +36,7 @@ class _WelcomePageState extends State<WelcomePage> {
       await gate.demo.start(
         context.read<BirdBreederCubit>(),
         lastName: tr.gate.demo_breeder,
+        texts: tr,
       );
     } on DemoDataException catch (error, stackTrace) {
       developer.log(

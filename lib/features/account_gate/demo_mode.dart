@@ -1,5 +1,6 @@
 import 'package:birdbreeder/features/account/demo/demo_data.dart';
 import 'package:birdbreeder/features/account/demo/store_demo_data.dart';
+import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/models/contact/entity/contact.dart';
 import 'package:birdbreeder/shared/cubits/bird_breeder_cubit/bird_breeder_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -26,10 +27,11 @@ class DemoMode {
   }
 
   /// Fills the empty app with the example Bestand of a breeder called
-  /// [lastName].
+  /// [lastName], in the language of [texts].
   Future<void> start(
     BirdBreederCubit records, {
     required String lastName,
+    required Translations texts,
   }) async {
     // Marked first: an interrupted start must not leave example data that
     // looks like the user's own.
@@ -44,6 +46,7 @@ class DemoMode {
         now: DateTime.now(),
         ownerId: breeder.id,
         idPrefix: 'demo-',
+        texts: texts,
       ),
     );
   }

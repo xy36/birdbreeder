@@ -2451,5 +2451,61 @@
         "offer_hide_hint": "You will find this again under “Account”.",
         "offer_action": "View",
         "offer_hide": "Hide"
+    },
+    "demo_data": {
+        "country": "Germany",
+        "pet_shop": "Pet shop",
+        "species": {
+            "canary": "Canary",
+            "zebra_finch": "Zebra finch",
+            "budgerigar": "Budgerigar"
+        },
+        "colors": {
+            "yellow": "Yellow",
+            "intense_red": "Intense red",
+            "green": "Green",
+            "grey": "Grey",
+            "white": "White",
+            "sky_blue": "Sky blue"
+        },
+        "cages": {
+            "breeding_box": "Breeding box {{name}}",
+            "flight_aviary": "Flight aviary",
+            "young_aviary": "Young bird aviary",
+            "quarantine": "Quarantine"
+        },
+        "rooms": {
+            "breeding_room": "Breeding room",
+            "bird_room": "Bird room",
+            "basement": "Basement"
+        },
+        "death": {
+            "cause": "Respiratory infection",
+            "note": "Died after a short illness."
+        },
+        "categories": {
+            "feed": "Feed & supplies",
+            "vet": "Vet",
+            "purchases": "Bird purchases",
+            "sales": "Bird sales"
+        },
+        "bookings": {
+            "canary_feed": "Canary seed 5 kg",
+            "egg_feed": "Egg food and sprouting seed",
+            "nest_material": "Nesting material and nest pans",
+            "checkup": "Flock health check",
+            "budgerigar_hen": "Budgerigar hen",
+            "canary_hen_sale": "Sale of a canary hen",
+            "zebra_finch_pair": "Pair of zebra finches",
+            "budgerigar_cock": "Budgerigar cock"
+        },
+        "health": {
+            "deworming": "Deworming",
+            "deworming_dose": "1 drop on the neck",
+            "pox_vaccination": "Pox vaccination",
+            "cold": "Mild cold",
+            "cold_note": "Well again after three days under the heat lamp.",
+            "claws": "Claws trimmed"
+        }
     }
 }

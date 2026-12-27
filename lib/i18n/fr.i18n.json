@@ -2451,5 +2451,61 @@
         "offer_hide_hint": "Vous retrouverez ceci sous « Compte ».",
         "offer_action": "Voir",
         "offer_hide": "Masquer"
+    },
+    "demo_data": {
+        "country": "Allemagne",
+        "pet_shop": "Animalerie",
+        "species": {
+            "canary": "Canari",
+            "zebra_finch": "Diamant mandarin",
+            "budgerigar": "Perruche ondulée"
+        },
+        "colors": {
+            "yellow": "Jaune",
+            "intense_red": "Rouge intensif",
+            "green": "Vert",
+            "grey": "Gris",
+            "white": "Blanc",
+            "sky_blue": "Bleu ciel"
+        },
+        "cages": {
+            "breeding_box": "Box d’élevage {{name}}",
+            "flight_aviary": "Volière de vol",
+            "young_aviary": "Volière des jeunes",
+            "quarantine": "Quarantaine"
+        },
+        "rooms": {
+            "breeding_room": "Salle d’élevage",
+            "bird_room": "Pièce aux oiseaux",
+            "basement": "Cave"
+        },
+        "death": {
+            "cause": "Infection respiratoire",
+            "note": "Mort après une courte maladie."
+        },
+        "categories": {
+            "feed": "Alimentation et accessoires",
+            "vet": "Vétérinaire",
+            "purchases": "Achat d’oiseaux",
+            "sales": "Vente d’oiseaux"
+        },
+        "bookings": {
+            "canary_feed": "Graines pour canaris 5 kg",
+            "egg_feed": "Pâtée aux œufs et graines germées",
+            "nest_material": "Matériel de nidification et nids",
+            "checkup": "Contrôle sanitaire de l’élevage",
+            "budgerigar_hen": "Perruche ondulée femelle",
+            "canary_hen_sale": "Vente d’une femelle canari",
+            "zebra_finch_pair": "Couple de diamants mandarins",
+            "budgerigar_cock": "Perruche ondulée mâle"
+        },
+        "health": {
+            "deworming": "Vermifugation",
+            "deworming_dose": "1 goutte dans la nuque",
+            "pox_vaccination": "Vaccin contre la variole",
+            "cold": "Léger rhume",
+            "cold_note": "Rétabli après trois jours sous la lampe chauffante.",
+            "claws": "Griffes coupées"
+        }
     }
 }

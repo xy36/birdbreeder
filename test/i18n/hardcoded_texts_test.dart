@@ -6,7 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 ///
 /// Finds the two ways they slipped past them so far: a plain string handed to
 /// a widget, and a German sentence or word returned from code.
-/// The example data of the demo is left out.
 void main() {
   test('no widget shows a text that is not translated', () {
     final inWidget = RegExp(
@@ -23,7 +22,6 @@ void main() {
         .listSync(recursive: true)
         .whereType<File>()
         .where((file) => file.path.endsWith('.dart'))
-        .where((file) => !file.path.endsWith('demo_data.dart'))
         .where((file) => !file.path.contains('.g.dart'))
         .where((file) => !file.path.contains('.freezed.dart'))) {
       final code = file

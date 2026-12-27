@@ -2451,5 +2451,61 @@
         "offer_hide_hint": "Unter „Konto“ findest du das später wieder.",
         "offer_action": "Ansehen",
         "offer_hide": "Ausblenden"
+    },
+    "demo_data": {
+        "country": "Deutschland",
+        "pet_shop": "Zoohandlung",
+        "species": {
+            "canary": "Kanarienvogel",
+            "zebra_finch": "Zebrafink",
+            "budgerigar": "Wellensittich"
+        },
+        "colors": {
+            "yellow": "Gelb",
+            "intense_red": "Rot intensiv",
+            "green": "Grün",
+            "grey": "Grau",
+            "white": "Weiß",
+            "sky_blue": "Himmelblau"
+        },
+        "cages": {
+            "breeding_box": "Zuchtbox {{name}}",
+            "flight_aviary": "Flugvoliere",
+            "young_aviary": "Jungtiervoliere",
+            "quarantine": "Quarantäne"
+        },
+        "rooms": {
+            "breeding_room": "Zuchtraum",
+            "bird_room": "Vogelzimmer",
+            "basement": "Keller"
+        },
+        "death": {
+            "cause": "Atemwegsinfektion",
+            "note": "Nach kurzer Krankheit verstorben."
+        },
+        "categories": {
+            "feed": "Futter & Zubehör",
+            "vet": "Tierarzt",
+            "purchases": "Vogelkauf",
+            "sales": "Vogelverkauf"
+        },
+        "bookings": {
+            "canary_feed": "Kanarienfutter 5 kg",
+            "egg_feed": "Eifutter und Keimfutter",
+            "nest_material": "Nistmaterial und Nestschalen",
+            "checkup": "Bestandsuntersuchung",
+            "budgerigar_hen": "Wellensittich-Henne",
+            "canary_hen_sale": "Verkauf Kanarienhenne",
+            "zebra_finch_pair": "Zebrafinken-Paar",
+            "budgerigar_cock": "Wellensittich-Hahn"
+        },
+        "health": {
+            "deworming": "Entwurmung",
+            "deworming_dose": "1 Tropfen in den Nacken",
+            "pox_vaccination": "Pockenimpfung",
+            "cold": "Leichte Erkältung",
+            "cold_note": "Nach drei Tagen Rotlicht wieder fit.",
+            "claws": "Krallen gekürzt"
+        }
     }
 }

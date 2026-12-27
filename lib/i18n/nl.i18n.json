@@ -2451,5 +2451,61 @@
         "offer_hide_hint": "Je vindt dit later terug onder ‘Account’.",
         "offer_action": "Bekijken",
         "offer_hide": "Verbergen"
+    },
+    "demo_data": {
+        "country": "Duitsland",
+        "pet_shop": "Dierenwinkel",
+        "species": {
+            "canary": "Kanarie",
+            "zebra_finch": "Zebravink",
+            "budgerigar": "Grasparkiet"
+        },
+        "colors": {
+            "yellow": "Geel",
+            "intense_red": "Rood intensief",
+            "green": "Groen",
+            "grey": "Grijs",
+            "white": "Wit",
+            "sky_blue": "Hemelsblauw"
+        },
+        "cages": {
+            "breeding_box": "Broedkooi {{name}}",
+            "flight_aviary": "Vliegvolière",
+            "young_aviary": "Jongenvolière",
+            "quarantine": "Quarantaine"
+        },
+        "rooms": {
+            "breeding_room": "Broedruimte",
+            "bird_room": "Vogelkamer",
+            "basement": "Kelder"
+        },
+        "death": {
+            "cause": "Luchtweginfectie",
+            "note": "Overleden na een korte ziekte."
+        },
+        "categories": {
+            "feed": "Voer & toebehoren",
+            "vet": "Dierenarts",
+            "purchases": "Vogelaankoop",
+            "sales": "Vogelverkoop"
+        },
+        "bookings": {
+            "canary_feed": "Kanariezaad 5 kg",
+            "egg_feed": "Eivoer en kiemzaad",
+            "nest_material": "Nestmateriaal en nestkommen",
+            "checkup": "Gezondheidscontrole van de vogels",
+            "budgerigar_hen": "Grasparkietpop",
+            "canary_hen_sale": "Verkoop kanariepop",
+            "zebra_finch_pair": "Koppel zebravinken",
+            "budgerigar_cock": "Grasparkietman"
+        },
+        "health": {
+            "deworming": "Ontworming",
+            "deworming_dose": "1 druppel in de nek",
+            "pox_vaccination": "Pokkenvaccinatie",
+            "cold": "Lichte verkoudheid",
+            "cold_note": "Na drie dagen onder de warmtelamp weer fit.",
+            "claws": "Nagels geknipt"
+        }
     }
 }

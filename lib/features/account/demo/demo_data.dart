@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:birdbreeder/i18n/strings.g.dart';
 import 'package:birdbreeder/models/bird/entity/bird.dart';
 import 'package:birdbreeder/models/bird/sex_enum.dart';
 import 'package:birdbreeder/models/breeding/entity/breeding_pair.dart';
@@ -27,20 +28,22 @@ import 'package:birdbreeder/models/ressources/entity/species.dart';
 /// at each other before anything is stored, and loading the set twice does
 /// not collide.
 class DemoData {
-  DemoData._(this._prefix, this._now, this._ownerId);
+  DemoData._(this._prefix, this._now, this._ownerId, this._texts);
 
-  /// Builds the data set for [now], owned by the contact [ownerId] (the app
-  /// user, if one exists).
+  /// Builds the data set for [now] in the language of [texts], owned by the
+  /// contact [ownerId] (the app user, if one exists).
   factory DemoData.build({
     required DateTime now,
     required String? ownerId,
     required String idPrefix,
+    required Translations texts,
   }) =>
-      DemoData._(idPrefix, now, ownerId).._fill();
+      DemoData._(idPrefix, now, ownerId, texts.demo_data).._fill();
 
   final String _prefix;
   final DateTime _now;
   final String? _ownerId;
+  final TranslationsDemoDataDe _texts;
 
   final contacts = <Contact>[];
   final species = <Species>[];
@@ -89,7 +92,7 @@ class DemoData {
           address: null,
           city: city,
           postalCode: null,
-          country: 'Deutschland',
+          country: _texts.country,
           website: null,
         );
     contacts.addAll([
@@ -105,12 +108,12 @@ class DemoData {
         'kSchulz',
         firstName: 'Anna',
         lastName: 'Schulz',
-        city: 'Göttingen',
+        city: 'Fulda',
         email: 'anna.schulz@example.com',
       ),
       contact(
         'kZoo',
-        firstName: 'Zoohandlung',
+        firstName: _texts.pet_shop,
         lastName: 'Federleicht',
         city: 'Hannover',
       ),
@@ -121,33 +124,37 @@ class DemoData {
     species.addAll([
       Species(
         id: _id('sCan'),
-        name: 'Kanarienvogel',
+        name: _texts.species.canary,
         latName: 'Serinus canaria forma domestica',
         incubationDays: 14,
         fledgeDays: 18,
       ),
       Species(
         id: _id('sZeb'),
-        name: 'Zebrafink',
+        name: _texts.species.zebra_finch,
         latName: 'Taeniopygia guttata',
         incubationDays: 14,
         fledgeDays: 21,
       ),
       Species(
         id: _id('sWel'),
-        name: 'Wellensittich',
+        name: _texts.species.budgerigar,
         latName: 'Melopsittacus undulatus',
         incubationDays: 18,
         fledgeDays: 30,
       ),
     ]);
     colors.addAll([
-      BirdColor(id: _id('fGelb'), name: 'Gelb', hex: '#F2C94C'),
-      BirdColor(id: _id('fRot'), name: 'Rot intensiv', hex: '#D9603B'),
-      BirdColor(id: _id('fGruen'), name: 'Grün', hex: '#6B8E3E'),
-      BirdColor(id: _id('fGrau'), name: 'Grau', hex: '#9A9A9A'),
-      BirdColor(id: _id('fWeiss'), name: 'Weiß', hex: '#F4F1EA'),
-      BirdColor(id: _id('fBlau'), name: 'Himmelblau', hex: '#5B8FD9'),
+      BirdColor(id: _id('fGelb'), name: _texts.colors.yellow, hex: '#F2C94C'),
+      BirdColor(
+        id: _id('fRot'),
+        name: _texts.colors.intense_red,
+        hex: '#D9603B',
+      ),
+      BirdColor(id: _id('fGruen'), name: _texts.colors.green, hex: '#6B8E3E'),
+      BirdColor(id: _id('fGrau'), name: _texts.colors.grey, hex: '#9A9A9A'),
+      BirdColor(id: _id('fWeiss'), name: _texts.colors.white, hex: '#F4F1EA'),
+      BirdColor(id: _id('fBlau'), name: _texts.colors.sky_blue, hex: '#5B8FD9'),
     ]);
     Cage cage(
       String key,
@@ -168,12 +175,48 @@ class DemoData {
           capacity: capacity,
         );
     cages.addAll([
-      cage('cA1', 'Zuchtbox A1', CageType.breedingBox, 'Zuchtraum', 2),
-      cage('cA2', 'Zuchtbox A2', CageType.breedingBox, 'Zuchtraum', 2),
-      cage('cA3', 'Zuchtbox A3', CageType.breedingBox, 'Zuchtraum', 2),
-      cage('cFlug', 'Flugvoliere', CageType.aviary, 'Vogelzimmer', 12),
-      cage('cJung', 'Jungtiervoliere', CageType.aviary, 'Vogelzimmer', 8),
-      cage('cQuar', 'Quarantäne', CageType.quarantine, 'Keller', 2),
+      cage(
+        'cA1',
+        _texts.cages.breeding_box(Name: 'A1'),
+        CageType.breedingBox,
+        _texts.rooms.breeding_room,
+        2,
+      ),
+      cage(
+        'cA2',
+        _texts.cages.breeding_box(Name: 'A2'),
+        CageType.breedingBox,
+        _texts.rooms.breeding_room,
+        2,
+      ),
+      cage(
+        'cA3',
+        _texts.cages.breeding_box(Name: 'A3'),
+        CageType.breedingBox,
+        _texts.rooms.breeding_room,
+        2,
+      ),
+      cage(
+        'cFlug',
+        _texts.cages.flight_aviary,
+        CageType.aviary,
+        _texts.rooms.bird_room,
+        12,
+      ),
+      cage(
+        'cJung',
+        _texts.cages.young_aviary,
+        CageType.aviary,
+        _texts.rooms.bird_room,
+        8,
+      ),
+      cage(
+        'cQuar',
+        _texts.cages.quarantine,
+        CageType.quarantine,
+        _texts.rooms.basement,
+        2,
+      ),
     ]);
   }
 
@@ -378,8 +421,8 @@ class DemoData {
         brood: 'r0',
       ).copyWith(
         diedAt: _ago(150),
-        deathCause: 'Atemwegsinfektion',
-        notes: 'Nach kurzer Krankheit verstorben.',
+        deathCause: _texts.death.cause,
+        notes: _texts.death.note,
       ),
       // Zebra finch pair.
       _bird(
@@ -587,13 +630,28 @@ class DemoData {
     financeCategories.addAll([
       category(
         'gFut',
-        'Futter & Zubehör',
+        _texts.categories.feed,
         'FF6B8E3E',
         FinanceCategoryKind.expense,
       ),
-      category('gArzt', 'Tierarzt', 'FFC0504D', FinanceCategoryKind.expense),
-      category('gKauf', 'Vogelkauf', 'FF8A4B1E', FinanceCategoryKind.expense),
-      category('gVerk', 'Vogelverkauf', 'FF3F6B4E', FinanceCategoryKind.income),
+      category(
+        'gArzt',
+        _texts.categories.vet,
+        'FFC0504D',
+        FinanceCategoryKind.expense,
+      ),
+      category(
+        'gKauf',
+        _texts.categories.purchases,
+        'FF8A4B1E',
+        FinanceCategoryKind.expense,
+      ),
+      category(
+        'gVerk',
+        _texts.categories.sales,
+        'FF3F6B4E',
+        FinanceCategoryKind.income,
+      ),
     ]);
     Finance booking(
       String key,
@@ -612,15 +670,29 @@ class DemoData {
           birdId: birdKey == null ? null : _id(birdKey),
         );
     finances.addAll([
-      booking('e1', 'gFut', 24.90, 'Kanarienfutter 5 kg', 3),
-      booking('e2', 'gFut', 12.50, 'Eifutter und Keimfutter', 9),
-      booking('e3', 'gFut', 18, 'Nistmaterial und Nestschalen', 26),
-      booking('e4', 'gArzt', 45, 'Bestandsuntersuchung', 33),
-      booking('e5', 'gFut', 24.90, 'Kanarienfutter 5 kg', 41),
-      booking('e6', 'gKauf', 22, 'Wellensittich-Henne', 5, birdKey: 'w4'),
-      booking('i1', 'gVerk', 40, 'Verkauf Kanarienhenne', 60, birdKey: 'b11'),
-      booking('i2', 'gVerk', 55, 'Zebrafinken-Paar', 20),
-      booking('i3', 'gVerk', 30, 'Wellensittich-Hahn', 2),
+      booking('e1', 'gFut', 24.90, _texts.bookings.canary_feed, 3),
+      booking('e2', 'gFut', 12.50, _texts.bookings.egg_feed, 9),
+      booking('e3', 'gFut', 18, _texts.bookings.nest_material, 26),
+      booking('e4', 'gArzt', 45, _texts.bookings.checkup, 33),
+      booking('e5', 'gFut', 24.90, _texts.bookings.canary_feed, 41),
+      booking(
+        'e6',
+        'gKauf',
+        22,
+        _texts.bookings.budgerigar_hen,
+        5,
+        birdKey: 'w4',
+      ),
+      booking(
+        'i1',
+        'gVerk',
+        40,
+        _texts.bookings.canary_hen_sale,
+        60,
+        birdKey: 'b11',
+      ),
+      booking('i2', 'gVerk', 55, _texts.bookings.zebra_finch_pair, 20),
+      booking('i3', 'gVerk', 30, _texts.bookings.budgerigar_cock, 2),
     ]);
   }
 
@@ -661,8 +733,8 @@ class DemoData {
         'b6',
         HealthRecordKind.medication,
         2,
-        name: 'Entwurmung',
-        dose: '1 Tropfen in den Nacken',
+        name: _texts.health.deworming,
+        dose: _texts.health.deworming_dose,
         endsInDays: 3,
       ),
       entry('h7', 'b6', weight, 2, grams: 22.6),
@@ -671,17 +743,17 @@ class DemoData {
         'b1',
         HealthRecordKind.vaccination,
         200,
-        name: 'Pockenimpfung',
+        name: _texts.health.pox_vaccination,
       ),
       entry(
         'h9',
         'b7',
         HealthRecordKind.illness,
         45,
-        name: 'Leichte Erkältung',
-        notes: 'Nach drei Tagen Rotlicht wieder fit.',
+        name: _texts.health.cold,
+        notes: _texts.health.cold_note,
       ),
-      entry('h10', 'b2', HealthRecordKind.care, 14, name: 'Krallen gekürzt'),
+      entry('h10', 'b2', HealthRecordKind.care, 14, name: _texts.health.claws),
     ]);
   }
 }
