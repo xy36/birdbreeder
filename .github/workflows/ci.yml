@@ -134,6 +134,11 @@ jobs:
         with:
           version: 3.6.0
 
+      # Linux may hand these ports to any outgoing connection, and then the
+      # database cannot start.
+      - name: Reserve the ports of Supabase
+        run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54320-54329
+
       # The database, auth, storage and the API: the sync and transfer RPCs
       # need nothing else.
       - name: Start local Supabase
