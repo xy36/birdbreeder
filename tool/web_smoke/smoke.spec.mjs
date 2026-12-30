@@ -1,6 +1,7 @@
 // Smoke test of the web app in a build without a server: it starts, saves in
 // the browser's own database, finds the data again after a reload and offline,
 // and lets only one tab use it.
+import { fileURLToPath } from 'node:url';
 import {
   button,
   expect,
@@ -31,6 +32,36 @@ test('keeps the data over a reload and without the server', async ({ page, serve
   await page.reload();
   await showSemantics(page);
   await expect(home(page)).toBeVisible();
+
+  expect(problems).toEqual([]);
+});
+
+test('restores a backup of the phone app from v1.13', async ({ page }) => {
+  const problems = watch(page);
+  await open(page);
+  const pick = async (file) => {
+    const chooser = page.waitForEvent('filechooser');
+    await button(page, texts.onboarding.restore_backup).click();
+    await (await chooser).setFiles(file);
+  };
+
+  await pick({
+    name: 'notes.txt',
+    mimeType: 'text/plain',
+    buffer: Buffer.from('no backup'),
+  });
+  await expect(page.getByText(/Wiederherstellen fehlgeschlagen/).first())
+    .toBeVisible();
+
+  await pick(fileURLToPath(new URL(
+    '../../test/fixtures/backups/v1_13.bbb.zip',
+    import.meta.url,
+  )));
+  const loaded = page.waitForEvent('load');
+  await button(page, texts.backup.restore_sheet.confirm_button).click();
+  await loaded;
+  await showSemantics(page);
+  await expect(page.getByText(/, Alt\b/).first()).toBeVisible();
 
   expect(problems).toEqual([]);
 });

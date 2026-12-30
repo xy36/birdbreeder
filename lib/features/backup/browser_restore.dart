@@ -9,9 +9,8 @@ import 'package:file_picker/file_picker.dart';
 /// A file that is no backup, or one from a newer app, is reported and
 /// changes nothing.
 Future<void> pickAndRestoreInBrowser(BuildContext context) async {
-  final picked = await FilePicker.platform.pickFiles(withData: true);
-  final file = picked?.files.firstOrNull;
-  final bytes = file?.bytes;
+  final file = await FilePicker.pickFile();
+  final bytes = await file?.readAsBytes();
   if (file == null || bytes == null || !context.mounted) return;
   try {
     BackupService.databaseOf(bytes);

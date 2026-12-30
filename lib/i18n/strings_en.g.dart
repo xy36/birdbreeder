@@ -4608,8 +4608,6 @@ class _TranslationsCsvImportErrorsEn extends TranslationsCsvImportErrorsDe {
   @override
   String get not_csv_file => 'The selected file is not a CSV file.';
   @override
-  String get could_not_read_file => 'File could not be read';
-  @override
   String get error_reading_file => 'Error reading the file';
   @override
   String get ring_number_exists => 'Ring number already exists';

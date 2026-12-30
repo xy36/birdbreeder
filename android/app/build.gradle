@@ -55,13 +55,14 @@ android {
         // Host of the website for verified app links to /t/<code> (package 3.7).
         // Unset, the filter points at a reserved name that never resolves.
         manifestPlaceholders += [
-            webHost: System.getenv("BIRDBREEDER_WEB_HOST") ?: "birdbreeder.invalid"
+            webHost: System.getenv("BIRDBREEDER_WEB_HOST") ?: "birdbreeder.invalid",
+            appName: "birdbreeder"
         ]
     }
 
     signingConfigs {
         release {
-            if (System.getenv()["CI"]) { // CI=true is exported by Codemagic
+            if (System.getenv()["CM_KEYSTORE_PATH"]) { // set by Codemagic
                 storeFile file(System.getenv()["CM_KEYSTORE_PATH"])
                 storePassword System.getenv()["CM_KEYSTORE_PASSWORD"]
                 keyAlias System.getenv()["CM_KEY_ALIAS"]
@@ -82,6 +83,12 @@ android {
         }
         debug {
             signingConfig signingConfigs.debug
+        }
+        // The test app: installs next to the real one, with data of its own.
+        profile {
+            signingConfig signingConfigs.debug
+            applicationIdSuffix ".dev"
+            manifestPlaceholders += [appName: "Birdbreeder Test"]
         }
     }
 }

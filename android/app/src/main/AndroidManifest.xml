@@ -4,7 +4,7 @@
   <!-- No automatic copy in the user's Google account (B-109): the database
        holds contacts, and the server already keeps the data. -->
   <application
-    android:label="birdbreeder"
+    android:label="${appName}"
     android:allowBackup="false"
     android:name="${applicationName}"
     android:icon="@mipmap/ic_launcher">

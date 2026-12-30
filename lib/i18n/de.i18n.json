@@ -1470,7 +1470,6 @@
         "errors": {
             "selectCsvFile": "Bitte wähle eine CSV-Datei aus",
             "notCsvFile": "Die ausgewählte Datei ist keine CSV-Datei.",
-            "couldNotReadFile": "Datei konnte nicht gelesen werden",
             "errorReadingFile": "Fehler beim Lesen der Datei",
             "ringNumberExists": "Ringnummer bereits vorhanden",
             "couldNotCreateBird": "Vogel konnte nicht erstellt werden",

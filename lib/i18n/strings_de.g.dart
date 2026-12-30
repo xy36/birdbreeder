@@ -5154,9 +5154,6 @@ class TranslationsCsvImportErrorsDe {
   /// de: 'Die ausgewählte Datei ist keine CSV-Datei.'
   String get not_csv_file => 'Die ausgewählte Datei ist keine CSV-Datei.';
 
-  /// de: 'Datei konnte nicht gelesen werden'
-  String get could_not_read_file => 'Datei konnte nicht gelesen werden';
-
   /// de: 'Fehler beim Lesen der Datei'
   String get error_reading_file => 'Fehler beim Lesen der Datei';
 

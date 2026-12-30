@@ -405,9 +405,7 @@ class BackupService {
   /// shared files and strip the extension. The actual format is detected
   /// by content (magic bytes) in [overwriteDatabase].
   static Future<File?> pickRestoreFile() async {
-    final result = await FilePicker.platform.pickFiles();
-    if (result == null || result.files.isEmpty) return null;
-    final path = result.files.single.path;
+    final path = (await FilePicker.pickFile())?.path;
     if (path == null) return null;
     return File(path);
   }

@@ -30,15 +30,9 @@ class CsvBirdImportCubit extends Cubit<CsvBirdImportState> {
 
   Future<void> pickAndParseFile() async {
     try {
-      final result = await FilePicker.platform.pickFiles(
-        withData: true,
-      );
+      final file = await FilePicker.pickFile();
+      if (file == null) return;
 
-      if (result == null || result.files.isEmpty) {
-        return; // User cancelled
-      }
-
-      final file = result.files.first;
       final fileName = file.name;
 
       // Validate file extension manually
@@ -54,19 +48,7 @@ class CsvBirdImportCubit extends Cubit<CsvBirdImportState> {
 
       emit(CsvBirdImportState.parsing(fileName: fileName));
 
-      String csvContent;
-      if (file.bytes != null) {
-        csvContent = utf8.decode(file.bytes!);
-      } else if (file.path != null) {
-        csvContent = await file.xFile.readAsString();
-      } else {
-        emit(
-          CsvBirdImportState.error(
-            message: t.csv_import.errors.could_not_read_file,
-          ),
-        );
-        return;
-      }
+      final csvContent = utf8.decode(await file.readAsBytes());
 
       final rows = _parseCsv(csvContent);
 
