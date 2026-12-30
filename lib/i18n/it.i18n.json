@@ -1470,7 +1470,6 @@
         "errors": {
             "selectCsvFile": "Scegli un file CSV",
             "notCsvFile": "Il file selezionato non è un file CSV.",
-            "couldNotReadFile": "Impossibile leggere il file",
             "errorReadingFile": "Errore durante la lettura del file",
             "ringNumberExists": "Numero anello già esistente",
             "couldNotCreateBird": "Impossibile creare l'uccello",

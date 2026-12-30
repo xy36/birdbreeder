@@ -130,22 +130,14 @@ class BackupCubit extends Cubit<BackupState>
   /// file at a time so a browser never holds them all at once.
   Future<void> importPhotos() async {
     try {
-      final picked = await FilePicker.platform.pickFiles(
-        allowMultiple: true,
-        withReadStream: true,
+      final picked = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['zip'],
       );
-      if (picked == null) return;
+      if (picked.isEmpty) return;
       var count = 0;
-      for (final file in picked.files) {
-        final stream = file.readStream;
-        if (stream == null) continue;
-        final bytes = await stream.fold<BytesBuilder>(
-          BytesBuilder(copy: false),
-          (builder, chunk) => builder..add(chunk),
-        );
-        count += await PhotoArchive.importArchive(bytes.takeBytes());
+      for (final file in picked) {
+        count += await PhotoArchive.importArchive(await file.readAsBytes());
       }
       emitPresentation(BackupCubitEvent.photosImported(count));
     } on Object catch (e, st) {

@@ -73,8 +73,8 @@ class PassportImportPage extends StatelessWidget {
   /// Messengers rename attachments, so any file is accepted; reading it
   /// tells whether it is a passport.
   static Future<List<int>?> _pickFile() async {
-    final result = await FilePicker.platform.pickFiles(withData: true);
-    return result?.files.firstOrNull?.bytes;
+    final file = await FilePicker.pickFile();
+    return file?.readAsBytes();
   }
 
   /// Stores a passport photo with its preview in the image store.
