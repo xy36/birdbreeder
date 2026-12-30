@@ -117,6 +117,10 @@ switched on (B-106). Once per project:
    `https://<web app>/**` and `birdbreeder://login`. Any other address falls
    back to the site URL.
 
+To try it on an Android phone, run the workflow *Android test app*: it builds
+"Birdbreeder Test" for the dev server, which installs next to the real app.
+Every build is signed with a new key, so uninstall the last one first.
+
 ## Account mails
 
 `supabase/templates/auth_mails.json` holds the texts of the mails Supabase

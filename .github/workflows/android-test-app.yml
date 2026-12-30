@@ -1,0 +1,79 @@
+name: Android test app
+
+# Builds the app for the dev server as "Birdbreeder Test", which installs next
+# to the real app and has its own data. Run it by hand, open the finished run
+# on the phone and download the file under "Artifacts".
+
+on:
+  workflow_dispatch:
+  # Nothing else checks that the Android app still builds.
+  pull_request:
+    paths:
+      - android/**
+      - pubspec.lock
+      - .fvmrc
+      - .github/workflows/android-test-app.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-test-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Android test app
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Read Flutter version from .fvmrc
+        id: fvm
+        run: echo "flutter=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ steps.fvm.outputs.flutter }}
+          channel: stable
+          cache: true
+
+      # Everything built in here is public: the address of the dev server and
+      # its publishable key are in the web app as well.
+      - name: Build
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+          WEBSITE_URL: ${{ vars.WEBSITE_URL }}
+        run: |
+          flutter pub get
+          flutter build apk --profile --target-platform android-arm64 \
+            -t lib/main_development.dart --no-pub \
+            --dart-define=BIRDBREEDER_ENV=dev \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY" \
+            --dart-define=BIRDBREEDER_WEB_URL="$WEBSITE_URL"
+
+      - name: Check that it does not replace the real app
+        run: |
+          apk=build/app/outputs/flutter-apk/app-profile.apk
+          aapt=$(ls "$ANDROID_HOME"/build-tools/*/aapt | tail -1)
+          "$aapt" dump badging "$apk" | grep -E "^package|^application-label:"
+          "$aapt" dump badging "$apk" \
+            | grep -q "^package: name='com.xy36.birdbreeder.dev'"
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: birdbreeder-test-android
+          path: build/app/outputs/flutter-apk/app-profile.apk
+          retention-days: 14
