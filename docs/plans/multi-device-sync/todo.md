@@ -28,8 +28,11 @@ Aufgaben, die nur du erledigen kannst. Stand: 23.12.2026. Erledigtes abhaken
 - [x] **DNS (B-80):** Domain bei Cloudflare (Free) hinzufügen, bei checkdomain
   die externen Nameserver eintragen (vorher DNSSEC dort abschalten, falls
   aktiv). Schritte in [10 Web-Betrieb](10-web-betrieb.md#dns-und-domain-b-80).
-- [ ] **Rechtstexte:** Impressum, Datenschutzerklärung, AGB (Rechtstext-Dienst
-  auswählen, Kapitel 07).
+- [ ] **Rechtstexte:** am 30.12.2026 zurückgestellt, bis `prod` wirklich
+  kommt. Fertig sein müssen Impressum, Datenschutzerklärung und die Verträge
+  zur Auftragsverarbeitung, bevor andere Züchter ein Konto anlegen. Angaben
+  zum Ausfüllen: [Kapitel 12](12-datenschutz-angaben.md). Vorschlag: zuerst
+  ein kostenloser Generator, AGB und Widerruf erst zum Abo-Start.
 
 ## Vor Phase 4 (Abo-Start, Gate G2)
 
